@@ -1,4 +1,4 @@
-import { afterRenderEffect, Component, computed, ElementRef, inject, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
+import { afterRenderEffect, Component, computed, effect, ElementRef, inject, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
 import type { CountryInfo, EventDef, OptionDef } from '@geosim/engine';
 
 const FORM_FIELDS = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
@@ -104,7 +104,7 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
       }
 
       @if (pending(); as option) {
-        <div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-hint">
+        <div class="confirm" role="alertdialog" [attr.aria-modal]="expanded() ? 'true' : null" aria-labelledby="confirm-title" aria-describedby="confirm-hint">
           <p id="confirm-title">Decide: <strong>{{ option.label }}</strong>?</p>
           <p id="confirm-hint" class="hint">This choice can't be undone.</p>
           <div class="confirm-actions">
@@ -121,6 +121,7 @@ export class EventWindow {
   readonly countries = input<CountryInfo[]>([]);
   readonly showHistorical = input(false);
   readonly chose = output<string>();
+  readonly expandedChange = output<boolean>();
 
   protected readonly expanded = linkedSignal<EventDef, boolean>({ source: this.event, computation: () => false });
   protected readonly pending = linkedSignal<EventDef, OptionDef | null>({ source: this.event, computation: () => null });
@@ -131,8 +132,15 @@ export class EventWindow {
   private readonly confirmBtn = viewChild<ElementRef<HTMLElement>>('confirmBtn');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private pendingIndex = -1;
+  private reportedExpanded = false;
 
   constructor() {
+    effect(() => {
+      const expanded = this.expanded();
+      if (expanded === this.reportedExpanded) return;
+      this.reportedExpanded = expanded;
+      this.expandedChange.emit(expanded);
+    });
     afterRenderEffect(() => this.confirmBtn()?.nativeElement.focus());
     // Each new event moves focus to its title, unless the player is busy elsewhere on the page.
     afterRenderEffect(() => {

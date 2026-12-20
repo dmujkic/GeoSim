@@ -1,4 +1,4 @@
-import { Component, PendingTasks, computed, inject, signal } from '@angular/core';
+import { Component, PendingTasks, computed, inject, linkedSignal, signal } from '@angular/core';
 import { MAP_NOTICE_URL } from './config';
 import { loadContent } from './content/content-loader';
 import { EventWindow } from './event/event-window';
@@ -30,9 +30,9 @@ import { TopBar } from './shell/top-bar';
         }
         @default {
           @if (game.world(); as world) {
-            <app-top-bar [date]="world.date" [phaseName]="game.phase()?.name ?? ''" [tension]="world.world.tension" [divergence]="game.divergence()" />
+            <app-top-bar [attr.inert]="inertAttr()" [date]="world.date" [phaseName]="game.phase()?.name ?? ''" [tension]="world.world.tension" [divergence]="game.divergence()" />
             <main class="desk">
-              <div class="map-area">
+              <div class="map-area" [attr.inert]="inertAttr()">
                 @if (mapError(); as error) {
                   <p class="banner">The map could not be loaded ({{ error }}). <button type="button" class="secondary" (click)="retryMap()">Retry</button></p>
                 }
@@ -48,7 +48,7 @@ import { TopBar } from './shell/top-bar';
                 @switch (game.status()) {
                   @case ('event') {
                     @if (game.currentEvent(); as event) {
-                      <app-event-window [event]="event" [countries]="game.content()?.countries ?? []" (chose)="game.choose($event)" />
+                      <app-event-window [event]="event" [countries]="game.content()?.countries ?? []" (chose)="game.choose($event)" (expandedChange)="eventExpanded.set($event)" />
                     }
                   }
                   @case ('result') {
@@ -67,7 +67,7 @@ import { TopBar } from './shell/top-bar';
               </aside>
             </main>
             @if (upcoming().length) {
-              <footer class="coming-up">
+              <footer class="coming-up" [attr.inert]="inertAttr()">
                 Coming up:
                 @for (event of upcoming(); track event.id) {
                   <span>{{ event.title }}</span>
@@ -89,6 +89,11 @@ export class App {
   protected readonly loadError = signal<string | null>(null);
   protected readonly mapError = signal<string | null>(null);
   protected readonly noticeUrl = MAP_NOTICE_URL;
+
+  /** Whether the event window covers the screen; resets whenever the game moves to another status. */
+  protected readonly eventExpanded = linkedSignal({ source: this.game.status, computation: () => false });
+  /** `inert` as an attribute: jsdom (unit tests) does not implement the `inert` property. */
+  protected readonly inertAttr = computed(() => (this.eventExpanded() ? '' : null));
 
   protected readonly firstPhaseName = computed(() => this.game.content()?.phases[0]?.name ?? '');
   protected readonly marker = computed(() => this.game.currentEvent()?.location?.point ?? null);

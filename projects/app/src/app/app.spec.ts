@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { testContent } from '../testing/test-content';
+import { berlinEvent, occupationEvent, testContent } from '../testing/test-content';
 import { App } from './app';
 
 const topology = {
@@ -51,6 +51,25 @@ describe('App', () => {
     await fixture.whenStable();
     expect(el.querySelector('app-result-panel')?.textContent).toContain('Rebuild Germany');
     expect(el.querySelector('.coming-up')?.textContent).toContain('Berlin is cut off');
+  });
+
+  it('makes the page behind a full-screen event inert', async () => {
+    // Berlin without its requirement, so "Coming up" is shown during the first event.
+    const content = { ...testContent, events: [occupationEvent, { ...berlinEvent, requires: undefined }] };
+    stubFetch({ 'content/': () => new Response(JSON.stringify(content)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const { fixture, el } = await render();
+    (el.querySelector('.start-screen button.primary') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    const behind = () => [el.querySelector('app-top-bar'), el.querySelector('.map-area'), el.querySelector('.coming-up')];
+    expect(behind().every((e) => e !== null && !e.hasAttribute('inert'))).toBe(true);
+
+    (el.querySelector('app-event-window .link-btn') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(behind().every((e) => e?.hasAttribute('inert'))).toBe(true);
+
+    (el.querySelector('app-event-window .icon-btn') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(behind().some((e) => e?.hasAttribute('inert'))).toBe(false);
   });
 
   it('shows a fatal message when the content cannot load', async () => {

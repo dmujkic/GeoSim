@@ -100,6 +100,21 @@ describe('EventWindow', () => {
     expect(el.querySelector('.confirm')).toBeNull();
   });
 
+  it('reports when it expands and collapses', async () => {
+    await setup();
+    const states: boolean[] = [];
+    fixture.componentInstance.expandedChange.subscribe((v) => states.push(v));
+    await click('.link-btn');
+    await click('.icon-btn');
+    await key(' ');
+    await key('Escape');
+    expect(states).toEqual([true, false, true, false]);
+    await key(' ');
+    fixture.componentRef.setInput('event', berlinEvent);
+    await fixture.whenStable();
+    expect(states).toEqual([true, false, true, false, true, false]);
+  });
+
   it('resets when the event changes', async () => {
     await setup();
     await key(' ');
@@ -188,14 +203,25 @@ describe('EventWindow', () => {
       expect(document.activeElement).toBe(options()[0]);
     });
 
-    it('marks the confirmation as modal and described by its hint', async () => {
+    it('keeps the tile confirmation inline (not modal) and described by its hint', async () => {
       await setup();
       options()[0].click();
       await fixture.whenStable();
       const dialog = el.querySelector('.confirm') as HTMLElement;
-      expect(dialog.getAttribute('aria-modal')).toBe('true');
+      expect(dialog.getAttribute('role')).toBe('alertdialog');
+      expect(dialog.hasAttribute('aria-modal')).toBe(false);
       const hint = el.querySelector(`#${dialog.getAttribute('aria-describedby')}`);
       expect(hint?.textContent).toContain("can't be undone");
+    });
+
+    it('marks the confirmation as modal when the window is expanded', async () => {
+      await setup();
+      await click('.link-btn');
+      options()[0].click();
+      await fixture.whenStable();
+      const dialog = el.querySelector('.confirm') as HTMLElement;
+      expect(dialog.getAttribute('role')).toBe('alertdialog');
+      expect(dialog.getAttribute('aria-modal')).toBe('true');
     });
 
     it('opens option 2 when a digit is pressed while an option button has focus', async () => {
