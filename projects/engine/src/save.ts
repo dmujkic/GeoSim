@@ -2,7 +2,11 @@ import type { ContentBundle, WorldState } from './types';
 import { createWorld, replay, type Choice, type ReplayResult } from './game';
 import { EngineError } from './state';
 
+/** The save layout this version reads and writes. Bump it when SaveGame changes incompatibly. */
+export const SAVE_FORMAT = 1;
+
 export interface SaveGame {
+  format: number;
   saveId: string;
   playerId: string;
   phase: number;
@@ -40,6 +44,9 @@ export function parseSave(input: unknown): SaveGame {
     if (typeof v !== 'string' || v === '') throw new SaveFormatError(`"${key}" must be a non-empty string`);
     return v;
   };
+  const format = input.format === undefined ? SAVE_FORMAT : input.format;
+  if (typeof format !== 'number') throw new SaveFormatError('"format" must be a number');
+  if (format !== SAVE_FORMAT) throw new SaveFormatError(`Unsupported save format ${format}; this version reads format ${SAVE_FORMAT}`);
   const saveId = str('saveId');
   const playerId = str('playerId');
   const phase = input.phase;
@@ -56,6 +63,7 @@ export function parseSave(input: unknown): SaveGame {
     return { eventId: c.eventId, optionId: c.optionId };
   });
   return {
+    format: SAVE_FORMAT,
     saveId,
     playerId,
     phase,

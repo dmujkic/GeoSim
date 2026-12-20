@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { parseSave, exportSave, importSave, loadSaveWorld, SaveFormatError, type SaveGame } from '../src/save';
+import { parseSave, exportSave, importSave, loadSaveWorld, SaveFormatError, SAVE_FORMAT, type SaveGame } from '../src/save';
 import { fixtureContent } from './fixture-content';
 
 const valid: SaveGame = {
+  format: 1,
   saveId: 's1',
   playerId: 'p1',
   phase: 1,
@@ -21,6 +22,10 @@ describe('parseSave', () => {
   it('accepts a valid save', () => {
     expect(parseSave(JSON.parse(JSON.stringify(valid)))).toEqual(valid);
   });
+  it('treats a save without a format as format 1', () => {
+    const { format: _format, ...old } = valid;
+    expect(parseSave(JSON.parse(JSON.stringify(old)))).toEqual({ ...valid, format: SAVE_FORMAT });
+  });
   it.each([
     [{ ...valid, saveId: '' }, '"saveId" must be a non-empty string'],
     [{ ...valid, phase: 0 }, '"phase" must be a positive integer'],
@@ -29,6 +34,9 @@ describe('parseSave', () => {
     [{ ...valid, phase: 2, startMode: 'continue' }, '"previousSaveId" is required when startMode is "continue"'],
     [{ ...valid, startMode: 'continue', previousSaveId: 's0' }, 'Phase 1 must start from history'],
     ['hello', 'A save must be a JSON object'],
+    [{ ...valid, format: 2 }, 'Unsupported save format 2; this version reads format 1'],
+    [{ ...valid, format: '1' }, '"format" must be a number'],
+    [{ ...valid, format: null }, '"format" must be a number'],
   ])('rejects invalid saves (%#)', (input, message) => {
     expect(() => parseSave(input)).toThrow(SaveFormatError);
     expect(() => parseSave(input)).toThrow(message);
@@ -37,6 +45,7 @@ describe('parseSave', () => {
 
 describe('import and export', () => {
   it('round-trips', () => {
+    expect(JSON.parse(exportSave(valid)).format).toBe(1);
     expect(importSave(exportSave(valid))).toEqual(valid);
   });
   it('rejects text that is not JSON', () => {
