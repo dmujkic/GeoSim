@@ -53,6 +53,13 @@ describe('PhaseReportView', () => {
     expect(el.textContent).toContain('Missing from your world: Germany is divided');
   });
 
+  it('moves focus to its heading when it opens', async () => {
+    const { el } = await setup();
+    const heading = el.querySelector('#report-title');
+    expect(heading?.getAttribute('tabindex')).toBe('-1');
+    expect(document.activeElement).toBe(heading);
+  });
+
   it('can play the phase again', async () => {
     const { el, restarts, fixture } = await setup();
     (el.querySelector('button.primary') as HTMLButtonElement).click();

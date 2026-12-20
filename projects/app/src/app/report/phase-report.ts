@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { afterNextRender, Component, ElementRef, input, output, viewChild } from '@angular/core';
 import type { FlagDivergence, IndicatorKey } from '@geosim/engine';
 import type { PhaseReport } from '../game/game.service';
 import { formatYearMonth } from '../shared/format';
@@ -16,7 +16,7 @@ const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as
   selector: 'app-phase-report',
   template: `
     <section class="phase-report" aria-labelledby="report-title">
-      <h1 id="report-title">{{ report().phaseName }}: your world vs. history</h1>
+      <h1 id="report-title" tabindex="-1" #heading>{{ report().phaseName }}: your world vs. history</h1>
       <p>Divergence from history: {{ report().divergence }}%</p>
 
       <table class="indicators">
@@ -56,6 +56,12 @@ const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as
 export class PhaseReportView {
   readonly report = input.required<PhaseReport>();
   readonly restart = output<void>();
+
+  private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
+
+  constructor() {
+    afterNextRender(() => this.heading().nativeElement.focus());
+  }
 
   protected readonly labels = LABELS;
   protected readonly verdicts = VERDICTS;

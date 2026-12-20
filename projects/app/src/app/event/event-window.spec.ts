@@ -129,6 +129,53 @@ describe('EventWindow', () => {
       expect(document.activeElement).toBe(buttonByText('Confirm'));
     });
 
+    it('focuses the title when it first shows an event', async () => {
+      (document.activeElement as HTMLElement | null)?.blur();
+      await setup();
+      expect(document.activeElement).toBe(el.querySelector('#event-title'));
+    });
+
+    it('focuses the new title when the event changes while focus is on the page body', async () => {
+      await setup();
+      (document.activeElement as HTMLElement | null)?.blur();
+      expect(document.activeElement).toBe(document.body);
+      fixture.componentRef.setInput('event', berlinEvent);
+      await fixture.whenStable();
+      const title = el.querySelector('#event-title');
+      expect(title?.textContent).toBe(berlinEvent.title);
+      expect(document.activeElement).toBe(title);
+    });
+
+    it('focuses the new title when the event changes while focus is inside the window', async () => {
+      await setup();
+      options()[0].focus();
+      fixture.componentRef.setInput('event', berlinEvent);
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(el.querySelector('#event-title'));
+    });
+
+    it('never takes focus from elsewhere on the page', async () => {
+      await setup();
+      const outside = document.createElement('button');
+      document.body.append(outside);
+      outside.focus();
+      fixture.componentRef.setInput('event', berlinEvent);
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(outside);
+      outside.remove();
+    });
+
+    it('refocuses Confirm when another option is clicked while confirming', async () => {
+      await setup();
+      options()[0].click();
+      await fixture.whenStable();
+      options()[1].focus();
+      options()[1].click();
+      await fixture.whenStable();
+      expect(el.querySelector('.confirm')?.textContent).toContain('Deindustrialize Germany');
+      expect(document.activeElement).toBe(buttonByText('Confirm'));
+    });
+
     it('returns focus to the option that opened the confirmation on cancel', async () => {
       await setup();
       options()[1].click();

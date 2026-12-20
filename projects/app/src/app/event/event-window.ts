@@ -1,4 +1,4 @@
-import { afterRenderEffect, Component, computed, ElementRef, input, linkedSignal, output, viewChild, viewChildren } from '@angular/core';
+import { afterRenderEffect, Component, computed, ElementRef, inject, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
 import type { CountryInfo, EventDef, OptionDef } from '@geosim/engine';
 
 const FORM_FIELDS = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
@@ -129,10 +129,19 @@ export class EventWindow {
   private readonly toggleBtn = viewChild.required<ElementRef<HTMLElement>>('toggleBtn');
   private readonly optionBtns = viewChildren<ElementRef<HTMLElement>>('optionBtn');
   private readonly confirmBtn = viewChild<ElementRef<HTMLElement>>('confirmBtn');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private pendingIndex = -1;
 
   constructor() {
     afterRenderEffect(() => this.confirmBtn()?.nativeElement.focus());
+    // Each new event moves focus to its title, unless the player is busy elsewhere on the page.
+    afterRenderEffect(() => {
+      this.event();
+      untracked(() => {
+        const active = document.activeElement;
+        if (active === null || active === document.body || this.host.nativeElement.contains(active)) this.title().nativeElement.focus();
+      });
+    });
   }
 
   protected readonly deciderName = computed(() => {
@@ -153,6 +162,8 @@ export class EventWindow {
   protected ask(option: OptionDef, index: number): void {
     this.pendingIndex = index;
     this.pending.set(option);
+    // Already confirming another option: the Confirm button stays rendered, so refocus it here.
+    this.confirmBtn()?.nativeElement.focus();
   }
 
   protected cancel(): void {

@@ -36,6 +36,13 @@ describe('ResultPanel', () => {
     expect(decodeURIComponent(href)).toContain('Content version: test-1');
   });
 
+  it('moves focus to its heading when it opens', async () => {
+    const { el } = await setup();
+    const heading = el.querySelector('#result-title');
+    expect(heading?.getAttribute('tabindex')).toBe('-1');
+    expect(document.activeElement).toBe(heading);
+  });
+
   it('continues', async () => {
     const { el, count, fixture } = await setup();
     (el.querySelector('button.primary') as HTMLButtonElement).click();

@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from '@angular/core';
+import { afterNextRender, Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
 import type { ContentBundle } from '@geosim/engine';
 import { REPORT_ISSUE_URL } from '../config';
 import type { ChoiceResult } from '../game/game.service';
@@ -10,7 +10,7 @@ import { formatDelta } from '../shared/format';
   template: `
     <section class="result-panel" aria-labelledby="result-title">
       <h3>You chose</h3>
-      <h2 id="result-title">{{ option()?.label }}</h2>
+      <h2 id="result-title" tabindex="-1" #heading>{{ option()?.label }}</h2>
       <p>{{ option()?.outcomeText }}</p>
       @if (changes().length) {
         <ul class="changes">
@@ -45,6 +45,12 @@ export class ResultPanel {
   readonly result = input.required<ChoiceResult>();
   readonly content = input.required<ContentBundle>();
   readonly continued = output<void>();
+
+  private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
+
+  constructor() {
+    afterNextRender(() => this.heading().nativeElement.focus());
+  }
 
   protected readonly option = computed(() => this.result().event.options.find((o) => o.id === this.result().optionId));
   protected readonly changes = computed(() => valueChanges(this.result().before, this.result().after, this.content()));
