@@ -1,0 +1,21 @@
+{
+  "name": "@geosim/map-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "fetch": "tsx src/fetch-cshapes.ts",
+    "build": "tsx src/build-map.ts"
+  },
+  "dependencies": {
+    "@geosim/engine": "*",
+    "mapshaper": "0.8.24"
+  },
+  "devDependencies": {
+    "@types/geojson": "7946.0.16",
+    "@types/node": "^24",
+    "tsx": "4.23.16"
+  }
+}
