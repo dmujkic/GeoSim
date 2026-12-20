@@ -195,6 +195,7 @@ export class GameService {
 
   /** Rebuilds a save. If it no longer fits the content, sets `restoreProblem` and changes nothing else. */
   restore(saveId: string): void {
+    this.dismissRestore();
     const content = this.requireContent();
     const known = this.saves.saves().find((s) => s.saveId === saveId) ?? null;
     try {
@@ -259,7 +260,10 @@ export class GameService {
     this.restore(saveId);
     if (this.restoreProblem()) return;
     const world = this.world();
-    if (!world || this.status() !== 'phase-end') throw new Error('Only a finished phase can be continued');
+    if (!world || this.status() !== 'phase-end') {
+      this.leave();
+      throw new Error('Only a finished phase can be continued');
+    }
     await this.startPhase(world.phase + 1, 'continue');
   }
 

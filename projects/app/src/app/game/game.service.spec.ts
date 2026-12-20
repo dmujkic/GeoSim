@@ -286,4 +286,25 @@ describe('GameService', () => {
     expect(game.divergence()).toBeGreaterThan(0);
     expect(game.divergence()).toBe(game.report()?.divergence);
   });
+
+  it('clears an earlier restore problem when another save restores cleanly', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    const good = game.save()!.saveId;
+    game.leave();
+    game.restore('missing');
+    expect(game.restoreProblem()).not.toBeNull();
+    game.restore(good);
+    expect(game.restoreProblem()).toBeNull();
+    expect(game.currentEvent()?.id).toBe('occupation_policy');
+  });
+
+  it('goes back to the start screen when continuing an unfinished save', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    const id = game.save()!.saveId;
+    game.leave();
+    await expect(game.continueFrom(id)).rejects.toThrow('Only a finished phase can be continued');
+    expect(game.status()).toBe('start');
+  });
 });
