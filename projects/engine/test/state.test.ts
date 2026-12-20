@@ -1,11 +1,24 @@
 import { describe, it, expect } from 'vitest';
-import { parsePath, getValue, relationKey, hasFlag, clone, clamp, isNumericPath, EngineError } from '../src/state';
+import { parsePath, getValue, relationKey, hasFlag, clone, clamp, isNumericPath, compareIds, EngineError } from '../src/state';
 import { makeWorld } from './fixtures';
 
 describe('relationKey', () => {
   it('sorts the pair', () => {
     expect(relationKey('USA', 'SUN')).toBe('SUN:USA');
     expect(relationKey('SUN', 'USA')).toBe('SUN:USA');
+  });
+});
+
+describe('compareIds', () => {
+  it('orders by code unit, independent of locale', () => {
+    const sorted = ['z', 't_x', 'y1', 'b', 's1', 'i2', 'aa_x'].sort(compareIds);
+    expect(sorted).toEqual(['aa_x', 'b', 'i2', 's1', 't_x', 'y1', 'z']);
+    expect(compareIds('aa_x', 'b')).toBe(-1);
+    expect(compareIds('i2', 'y1')).toBe(-1);
+    expect(compareIds('s1', 't_x')).toBe(-1);
+    expect(compareIds('t_x', 'z')).toBe(-1);
+    expect(compareIds('b', 'aa_x')).toBe(1);
+    expect(compareIds('b', 'b')).toBe(0);
   });
 });
 

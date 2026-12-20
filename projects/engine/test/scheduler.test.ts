@@ -70,6 +70,15 @@ describe('findNextEvent', () => {
     expect(findNextEvent(w, fixtureContent)).toBeNull();
   });
 
+  it('breaks same-priority ties by code-unit id order', () => {
+    const window = { from: '1945-09', to: '1945-09' } as const;
+    const content = {
+      ...fixtureContent,
+      events: [makeEvent({ id: 'b_second', window }), makeEvent({ id: 'aa_first', window })],
+    };
+    expect(findNextEvent(makeWorld(), content)?.event.id).toBe('aa_first');
+  });
+
   it('fires systemic events when a threshold is crossed', () => {
     const w = makeWorld({ firedEvents: ['occupation_policy'] });
     w.countries.DEU.stability = 10;

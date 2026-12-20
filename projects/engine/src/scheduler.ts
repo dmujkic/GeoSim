@@ -1,6 +1,7 @@
 import type { ContentBundle, EventDef, WorldState } from './types';
 import { evaluate, specificity } from './conditions';
 import { applyDue } from './effects';
+import { compareIds } from './state';
 import { getPhase } from './content';
 import { compareYM, fromIndex, toIndex, type YearMonth } from './time';
 
@@ -31,14 +32,14 @@ export function resolveSlots(events: EventDef[]): EventDef[] {
     else bySlot.set(e.slot, [...(bySlot.get(e.slot) ?? []), e]);
   }
   for (const group of bySlot.values()) {
-    const sorted = [...group].sort((a, b) => specificity(b.requires) - specificity(a.requires) || a.id.localeCompare(b.id));
+    const sorted = [...group].sort((a, b) => specificity(b.requires) - specificity(a.requires) || compareIds(a.id, b.id));
     result.push(sorted[0] as EventDef);
   }
   return result;
 }
 
 function byPriority(a: EventDef, b: EventDef): number {
-  return (b.priority ?? 0) - (a.priority ?? 0) || a.id.localeCompare(b.id);
+  return (b.priority ?? 0) - (a.priority ?? 0) || compareIds(a.id, b.id);
 }
 
 /** Walk month by month from the world's date to the phase end and return the first event to fire. */

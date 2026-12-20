@@ -21,6 +21,11 @@ export type ParsedPath =
   | { kind: 'country'; country: string; key: CountryKey & keyof CountryState }
   | { kind: 'relation'; key: string };
 
+/** Locale-independent id order (UTF-16 code units), so sorting is identical on every machine. */
+export function compareIds(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 export function relationKey(a: string, b: string): string {
   return [a, b].sort().join(':');
 }

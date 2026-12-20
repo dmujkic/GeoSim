@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import type { ContentBundle, EventDef, PhaseDef, CodexEntry } from '@geosim/engine';
+import { compareIds, type ContentBundle, type EventDef, type PhaseDef, type CodexEntry } from '@geosim/engine';
 import type { Issue } from './issues';
 import { manifestSchema, countriesFileSchema, flagsFileSchema, phaseSchema, eventFileSchema, codexEntrySchema } from './schema';
 
@@ -65,7 +65,7 @@ export async function loadContent(dir: string): Promise<{ bundle: ContentBundle 
       for (const e of file?.events ?? []) events.push({ ...e, phase: Number(m[1]) });
     }
   }
-  events.sort((a, b) => a.id.localeCompare(b.id));
+  events.sort((a, b) => compareIds(a.id, b.id));
 
   const codex: CodexEntry[] = [];
   for (const f of await listYaml(join(dir, 'codex'))) {
