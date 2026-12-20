@@ -6,3 +6,4 @@ export * from './effects';
 export * from './content';
 export * from './scheduler';
 export * from './game';
+export * from './baseline';

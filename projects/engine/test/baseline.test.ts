@@ -1,0 +1,66 @@
+import { describe, it, expect } from 'vitest';
+import { runBaseline, divergence, keyDivergences } from '../src/baseline';
+import { createWorld, replay, endPhase } from '../src/game';
+import { makeWorld } from './fixtures';
+import { fixtureContent } from './fixture-content';
+
+const DIVERGED = [
+  { eventId: 'occupation_policy', optionId: 'pastoralize' },
+  { eventId: 'stability_crisis_deu', optionId: 'send_aid' },
+  { eventId: 'neutrality_talks', optionId: 'accept_neutrality' },
+];
+
+function playDiverged() {
+  const r = replay(fixtureContent, createWorld(fixtureContent, 1), DIVERGED);
+  expect(r.error).toBeUndefined();
+  return endPhase(r.world, fixtureContent);
+}
+
+describe('runBaseline', () => {
+  it('plays the whole phase with historical choices', () => {
+    const w = runBaseline(fixtureContent, 1);
+    expect(w.log.map((l) => `${l.eventId}:${l.optionId}`)).toEqual(['occupation_policy:rebuild', 'berlin_crisis:airlift', 'marshall_echo:accept']);
+    expect(w.date).toBe('1946-12');
+  });
+
+  it('can stop at a date', () => {
+    const w = runBaseline(fixtureContent, 1, '1945-12');
+    expect(w.log.map((l) => l.eventId)).toEqual(['occupation_policy']);
+    expect(w.date).toBe('1945-12');
+  });
+});
+
+describe('divergence', () => {
+  it('is 0 for identical worlds', () => {
+    expect(divergence(makeWorld(), makeWorld())).toBe(0);
+  });
+  it('weights flags at 60%', () => {
+    expect(divergence(makeWorld({ flags: ['a'] }), makeWorld({ flags: ['b'] }))).toBe(60);
+  });
+  it('weights values at 40%', () => {
+    const player = makeWorld();
+    player.world.tension = 80; // one of 18 compared values differs by 0.5
+    expect(divergence(player, makeWorld())).toBe(1);
+  });
+  it('is above 0 for the diverged fixture path', () => {
+    const d = divergence(playDiverged(), runBaseline(fixtureContent, 1));
+    expect(d).toBeGreaterThan(0);
+    expect(d).toBeLessThanOrEqual(100);
+  });
+});
+
+describe('keyDivergences', () => {
+  it('lists non-historical choices and the flags they changed', () => {
+    const diff = keyDivergences(fixtureContent, playDiverged(), runBaseline(fixtureContent, 1));
+    expect(diff.choices).toEqual([
+      { date: '1945-09', eventId: 'occupation_policy', eventTitle: 'occupation_policy', chosenLabel: 'Deindustrialize Germany', historicalLabel: 'Rebuild Germany' },
+    ]);
+    const gained = diff.flags.find((f) => f.flag === 'germany_neutral');
+    expect(gained).toMatchObject({ kind: 'gained', description: 'germany neutral', cause: { eventId: 'occupation_policy', optionLabel: 'Deindustrialize Germany', setAt: '1945-09' } });
+    const lost = diff.flags.find((f) => f.flag === 'germany_divided');
+    expect(lost).toMatchObject({ kind: 'lost', cause: { eventId: 'occupation_policy', optionLabel: 'Rebuild Germany' } });
+    expect(diff.flags.map((f) => f.flag).sort()).toEqual(
+      ['berlin_airlift', 'germany_divided', 'germany_neutral', 'marshall_aid', 'marshall_plan', 'neutral_germany_treaty'].sort(),
+    );
+  });
+});
