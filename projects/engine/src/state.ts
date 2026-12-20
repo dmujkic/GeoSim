@@ -1,0 +1,79 @@
+import type { WorldState, CountryState, WorldValues } from './types';
+
+export class EngineError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'EngineError';
+  }
+}
+
+export const COUNTRY_NUMERIC_KEYS = ['stability', 'economy', 'military', 'freedom', 'alignmentStrength'] as const;
+export type NumericCountryKey = (typeof COUNTRY_NUMERIC_KEYS)[number];
+const COUNTRY_OTHER_KEYS = ['alignment', 'government', 'nuclear'] as const;
+type CountryKey = NumericCountryKey | (typeof COUNTRY_OTHER_KEYS)[number];
+export const WORLD_KEYS = ['tension', 'nuclearRisk', 'decolonization'] as const;
+type WorldKey = (typeof WORLD_KEYS)[number] & keyof WorldValues;
+
+const CODE = /^[A-Z]{3}$/;
+
+export type ParsedPath =
+  | { kind: 'world'; key: WorldKey }
+  | { kind: 'country'; country: string; key: CountryKey & keyof CountryState }
+  | { kind: 'relation'; key: string };
+
+export function relationKey(a: string, b: string): string {
+  return [a, b].sort().join(':');
+}
+
+export function parsePath(path: string): ParsedPath {
+  const dot = path.indexOf('.');
+  if (dot > 0) {
+    const head = path.slice(0, dot);
+    const key = path.slice(dot + 1);
+    if (head === 'world' && (WORLD_KEYS as readonly string[]).includes(key)) {
+      return { kind: 'world', key: key as WorldKey };
+    }
+    if (head === 'relations') {
+      const parts = key.split(':');
+      if (parts.length === 2 && parts.every((p) => CODE.test(p))) {
+        return { kind: 'relation', key: relationKey(parts[0] as string, parts[1] as string) };
+      }
+    }
+    if (CODE.test(head) && ([...COUNTRY_NUMERIC_KEYS, ...COUNTRY_OTHER_KEYS] as readonly string[]).includes(key)) {
+      return { kind: 'country', country: head, key: key as CountryKey };
+    }
+  }
+  throw new EngineError(`Invalid value path "${path}"`);
+}
+
+export function isNumericPath(p: ParsedPath): boolean {
+  return p.kind !== 'country' || (COUNTRY_NUMERIC_KEYS as readonly string[]).includes(p.key);
+}
+
+export function getValue(world: WorldState, path: string): number | string | boolean {
+  const p = parsePath(path);
+  switch (p.kind) {
+    case 'world':
+      return world.world[p.key];
+    case 'relation':
+      return world.relations[p.key] ?? 0;
+    case 'country': {
+      const c = world.countries[p.country];
+      if (!c) throw new EngineError(`Unknown country "${p.country}"`);
+      return c[p.key];
+    }
+  }
+}
+
+export function hasFlag(world: WorldState, flag: string): boolean {
+  return world.flags.includes(flag);
+}
+
+/** World state and content are plain JSON, so a JSON round-trip is a safe deep copy. */
+export function clone<T>(v: T): T {
+  return JSON.parse(JSON.stringify(v)) as T;
+}
+
+export function clamp(v: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, v));
+}

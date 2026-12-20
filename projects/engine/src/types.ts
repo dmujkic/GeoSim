@@ -1,0 +1,190 @@
+import type { YearMonth } from './time';
+
+export type Alignment = 'west' | 'east' | 'nonaligned';
+
+export interface CountryState {
+  stability: number;
+  economy: number;
+  military: number;
+  freedom: number;
+  alignment: Alignment;
+  alignmentStrength: number;
+  government: string;
+  population: number; // millions
+  nuclear: boolean;
+}
+
+export interface WorldValues {
+  tension: number;
+  nuclearRisk: number;
+  decolonization: number;
+}
+
+export interface War {
+  id: string;
+  sides: [string[], string[]];
+  start: YearMonth;
+  end?: YearMonth;
+  casualties: number;
+}
+
+export interface FlagSource {
+  eventId: string;
+  optionId: string;
+  setAt: YearMonth;
+}
+
+export interface CountryPatch {
+  alignment?: Alignment;
+  alignmentStrength?: number;
+  government?: string;
+  nuclear?: boolean;
+}
+
+export interface Effect {
+  /** Value path → delta, e.g. { "world.tension": 5, "DEU.economy": -10 } */
+  effects?: Record<string, number>;
+  setFlags?: string[];
+  clearFlags?: string[];
+  setCountry?: Record<string, CountryPatch>;
+  startWar?: { id: string; sides: [string[], string[]]; casualties?: number };
+  endWar?: string;
+  addCasualties?: Record<string, number>;
+}
+
+export interface LaterEffect extends Effect {
+  /** Delay such as "12m" or "2y" */
+  in: string;
+}
+
+export interface PendingEffect {
+  due: YearMonth;
+  effect: Effect;
+  eventId: string;
+  optionId: string;
+}
+
+export interface LogEntry {
+  date: YearMonth;
+  eventId: string;
+  optionId: string;
+}
+
+export interface WorldState {
+  date: YearMonth;
+  phase: number;
+  countries: Record<string, CountryState>;
+  world: WorldValues;
+  flags: string[]; // sorted, unique
+  flagSources: Record<string, FlagSource>;
+  relations: Record<string, number>; // key from relationKey()
+  wars: War[];
+  pending: PendingEffect[];
+  log: LogEntry[];
+  firedEvents: string[];
+  firedSlots: string[];
+}
+
+export type Condition =
+  | { all: Condition[] }
+  | { any: Condition[] }
+  | { not: Condition }
+  | { flag: string }
+  | { var: string; gte?: number; lte?: number; eq?: number | string | boolean };
+
+export type EventType = 'anchor' | 'variant' | 'echo' | 'systemic';
+export type Plausibility = 'real' | 'speculative';
+
+export interface Source {
+  citation: string;
+  url?: string;
+  accessed?: string;
+}
+
+export interface OptionDef extends Effect {
+  id: string;
+  label: string;
+  description: string;
+  proposedBy?: string;
+  historical?: boolean;
+  plausibility: Plausibility;
+  plausibilityNote?: string;
+  outcomeText: string;
+  later?: LaterEffect[];
+}
+
+export interface EventContext {
+  whyNow: string;
+  actors: string[];
+  background?: string;
+}
+
+export interface ReviewInfo {
+  status: 'draft' | 'ai-verified';
+  checkedAt?: string;
+  notes?: string;
+}
+
+export interface EventDef {
+  id: string;
+  phase: number;
+  slot?: string;
+  type: EventType;
+  window: { from: YearMonth; to: YearMonth };
+  priority?: number;
+  location?: { country?: string; point?: [number, number] };
+  decider?: string;
+  requires?: Condition;
+  title: string;
+  summary: string;
+  context?: EventContext;
+  historiansDebate?: string;
+  whatHappened?: string;
+  sources: Source[];
+  codexLinks?: string[];
+  review: ReviewInfo;
+  options: OptionDef[];
+}
+
+export interface WorldInit {
+  countries: Record<string, CountryState>;
+  world: WorldValues;
+  flags: string[];
+  relations: Record<string, number>;
+  wars: War[];
+}
+
+export interface PhaseDef {
+  id: number;
+  name: string;
+  start: YearMonth;
+  end: YearMonth;
+  historicalStart: WorldInit;
+}
+
+export interface FlagDef {
+  id: string;
+  description: string;
+}
+
+export interface CountryInfo {
+  id: string;
+  name: string;
+}
+
+export interface CodexEntry {
+  id: string;
+  title: string;
+  kind: 'person' | 'term' | 'organization' | 'place';
+  body: string;
+  sources?: Source[];
+}
+
+export interface ContentBundle {
+  version: string;
+  phases: PhaseDef[];
+  events: EventDef[];
+  flags: FlagDef[];
+  countries: CountryInfo[];
+  codex: CodexEntry[];
+}
