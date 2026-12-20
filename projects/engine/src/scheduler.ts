@@ -1,0 +1,56 @@
+import type { ContentBundle, EventDef, WorldState } from './types';
+import { evaluate, specificity } from './conditions';
+import { applyDue } from './effects';
+import { getPhase } from './content';
+import { compareYM, fromIndex, toIndex, type YearMonth } from './time';
+
+export interface NextEvent {
+  event: EventDef;
+  world: WorldState;
+}
+
+/** Events that could fire on `date` in this world, before slots are resolved. */
+export function eligibleAt(world: WorldState, content: ContentBundle, date: YearMonth): EventDef[] {
+  return content.events.filter(
+    (e) =>
+      e.phase === world.phase &&
+      !world.firedEvents.includes(e.id) &&
+      !(e.slot !== undefined && world.firedSlots.includes(e.slot)) &&
+      compareYM(e.window.from, date) <= 0 &&
+      compareYM(date, e.window.to) <= 0 &&
+      evaluate(e.requires, world),
+  );
+}
+
+/** Keep all unslotted events, and for each slot only its most specific event (ties: lowest id). */
+export function resolveSlots(events: EventDef[]): EventDef[] {
+  const result: EventDef[] = [];
+  const bySlot = new Map<string, EventDef[]>();
+  for (const e of events) {
+    if (e.slot === undefined) result.push(e);
+    else bySlot.set(e.slot, [...(bySlot.get(e.slot) ?? []), e]);
+  }
+  for (const group of bySlot.values()) {
+    const sorted = [...group].sort((a, b) => specificity(b.requires) - specificity(a.requires) || a.id.localeCompare(b.id));
+    result.push(sorted[0] as EventDef);
+  }
+  return result;
+}
+
+function byPriority(a: EventDef, b: EventDef): number {
+  return (b.priority ?? 0) - (a.priority ?? 0) || a.id.localeCompare(b.id);
+}
+
+/** Walk month by month from the world's date to the phase end and return the first event to fire. */
+export function findNextEvent(world: WorldState, content: ContentBundle): NextEvent | null {
+  const phase = getPhase(content, world.phase);
+  let w = world;
+  for (let m = toIndex(world.date); m <= toIndex(phase.end); m++) {
+    const date = fromIndex(m);
+    w = applyDue(w, date);
+    const ready = resolveSlots(eligibleAt(w, content, date)).sort(byPriority);
+    const first = ready[0];
+    if (first) return { event: first, world: w };
+  }
+  return null;
+}
