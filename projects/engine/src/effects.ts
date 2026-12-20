@@ -47,7 +47,7 @@ export function applyEffect(world: WorldState, effect: Effect, source: EffectSou
   if (effect.startWar) {
     const { id, sides, casualties } = effect.startWar;
     if (w.wars.some((war) => war.id === id)) throw new EngineError(`War "${id}" already exists`);
-    w.wars.push({ id, sides, start: w.date, casualties: casualties ?? 0 });
+    w.wars.push({ id, sides: [[...sides[0]], [...sides[1]]], start: w.date, casualties: casualties ?? 0 });
   }
 
   for (const [id, amount] of Object.entries(effect.addCasualties ?? {})) {

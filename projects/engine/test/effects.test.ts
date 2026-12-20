@@ -51,6 +51,13 @@ describe('applyEffect', () => {
     expect(() => applyEffect(w, { startWar: { id: 'korea', sides: [['USA'], ['SUN']] } }, src)).toThrow('War "korea" already exists');
   });
 
+  it('copies war sides so the world does not share arrays with content', () => {
+    const effect = { startWar: { id: 'korea', sides: [['USA'], ['SUN']] as [string[], string[]] } };
+    const w = applyEffect(makeWorld(), effect, src);
+    w.wars[0]!.sides[0].push('DEU');
+    expect(effect.startWar.sides[0]).toEqual(['USA']);
+  });
+
   it('does not mutate its input', () => {
     const before = makeWorld();
     applyEffect(before, { effects: { 'world.tension': 10 }, setFlags: ['x'] }, src);

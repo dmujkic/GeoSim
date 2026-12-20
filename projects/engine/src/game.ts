@@ -9,9 +9,16 @@ export interface Choice {
   optionId: string;
 }
 
+/**
+ * Outcome of replaying saved choices.
+ * - Check `error` before `finished`: a choice past the end of the phase returns `finished: true` together with an error.
+ * - `world` has not had `endPhase` applied; call `endPhase` before scoring it against `runBaseline`.
+ */
 export interface ReplayResult {
   world: WorldState;
+  /** How many choices were applied before stopping. */
   applied: number;
+  /** True when no further event can fire in this phase. */
   finished: boolean;
   error?: string;
 }
@@ -71,6 +78,11 @@ export function endPhase(world: WorldState, content: ContentBundle): WorldState 
   return applyDue(world, getPhase(content, world.phase).end);
 }
 
+/**
+ * Re-applies `choices` from `start`, checking each against the event the scheduler would fire next.
+ * Check `result.error` before `result.finished` (a past-the-end choice gives `finished: true` with an error).
+ * The returned world has not had `endPhase` applied: call `endPhase` before scoring it against `runBaseline`.
+ */
 export function replay(content: ContentBundle, start: WorldState, choices: Choice[]): ReplayResult {
   let w = start;
   for (let i = 0; i < choices.length; i++) {

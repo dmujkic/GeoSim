@@ -2,8 +2,8 @@ import type { WorldState } from './types';
 import { clamp } from './state';
 
 export type IndicatorKey = 'peace' | 'prosperity' | 'stability' | 'freedom' | 'nuclearRisk';
-export const INDICATOR_KEYS: IndicatorKey[] = ['peace', 'prosperity', 'stability', 'freedom', 'nuclearRisk'];
-export const LOWER_IS_BETTER: IndicatorKey[] = ['nuclearRisk'];
+export const INDICATOR_KEYS: readonly IndicatorKey[] = ['peace', 'prosperity', 'stability', 'freedom', 'nuclearRisk'];
+export const LOWER_IS_BETTER: readonly IndicatorKey[] = ['nuclearRisk'];
 export type Indicators = Record<IndicatorKey, number>;
 
 export interface IndicatorComparison {

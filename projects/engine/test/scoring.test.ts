@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { indicators, compareIndicators } from '../src/scoring';
+import { indicators, compareIndicators, INDICATOR_KEYS, LOWER_IS_BETTER } from '../src/scoring';
 import { makeWorld } from './fixtures';
 
 describe('indicators', () => {
@@ -32,5 +32,20 @@ describe('compareIndicators', () => {
       { key: 'freedom', player: 44, history: 44, verdict: 'same' },
       { key: 'nuclearRisk', player: 41, history: 30, verdict: 'worse' },
     ]);
+  });
+});
+
+describe('indicator key lists', () => {
+  it('are read-only', () => {
+    // Type-level check (npm run typecheck): mutating the shared lists must not compile.
+    const mutate = () => {
+      // @ts-expect-error INDICATOR_KEYS is readonly
+      INDICATOR_KEYS.push('peace');
+      // @ts-expect-error LOWER_IS_BETTER is readonly
+      LOWER_IS_BETTER.push('peace');
+    };
+    expect(typeof mutate).toBe('function');
+    expect(INDICATOR_KEYS).toEqual(['peace', 'prosperity', 'stability', 'freedom', 'nuclearRisk']);
+    expect(LOWER_IS_BETTER).toEqual(['nuclearRisk']);
   });
 });
