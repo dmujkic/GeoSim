@@ -1,0 +1,116 @@
+import { parsePath, isNumericPath, compareYM, type ContentBundle, type Condition, type Effect } from '@geosim/engine';
+import type { Issue } from './issues';
+import { explorePhase } from './explore';
+
+export function validateContent(b: ContentBundle): Issue[] {
+  const issues: Issue[] = [];
+  const error = (message: string, eventId?: string) => issues.push({ level: 'error', message, ...(eventId ? { eventId } : {}) });
+
+  const flagIds = new Set(b.flags.map((f) => f.id));
+  const countryIds = new Set(b.countries.map((c) => c.id));
+  const codexIds = new Set(b.codex.map((c) => c.id));
+
+  const dupes = (ids: string[], kind: string) => {
+    const seen = new Set<string>();
+    for (const id of ids) {
+      if (seen.has(id)) error(`Duplicate ${kind} id "${id}"`);
+      seen.add(id);
+    }
+  };
+  dupes(b.events.map((e) => e.id), 'event');
+  dupes(b.flags.map((f) => f.id), 'flag');
+  dupes(b.countries.map((c) => c.id), 'country');
+  dupes(b.codex.map((c) => c.id), 'codex entry');
+
+  const checkFlag = (flag: string, where: string, eventId?: string) => {
+    if (!flagIds.has(flag)) error(`${where}: unknown flag "${flag}"`, eventId);
+  };
+  const checkCountry = (code: string, where: string, eventId?: string) => {
+    if (!countryIds.has(code)) error(`${where}: unknown country "${code}"`, eventId);
+  };
+  const checkPath = (path: string, where: string, eventId: string, numeric: boolean) => {
+    try {
+      const p = parsePath(path);
+      if (p.kind === 'country') checkCountry(p.country, where, eventId);
+      if (p.kind === 'relation') p.key.split(':').forEach((c) => checkCountry(c, where, eventId));
+      if (numeric && !isNumericPath(p)) error(`${where}: "${path}" is not a numeric value`, eventId);
+    } catch (e) {
+      error(`${where}: ${(e as Error).message}`, eventId);
+    }
+  };
+  const checkCondition = (c: Condition, where: string, eventId: string): void => {
+    if ('all' in c) c.all.forEach((x) => checkCondition(x, where, eventId));
+    else if ('any' in c) c.any.forEach((x) => checkCondition(x, where, eventId));
+    else if ('not' in c) checkCondition(c.not, where, eventId);
+    else if ('flag' in c) checkFlag(c.flag, where, eventId);
+    else checkPath(c.var, where, eventId, false);
+  };
+  const checkEffect = (e: Effect, where: string, eventId: string) => {
+    Object.keys(e.effects ?? {}).forEach((p) => checkPath(p, where, eventId, true));
+    [...(e.setFlags ?? []), ...(e.clearFlags ?? [])].forEach((f) => checkFlag(f, where, eventId));
+    Object.keys(e.setCountry ?? {}).forEach((c) => checkCountry(c, where, eventId));
+    e.startWar?.sides.flat().forEach((c) => checkCountry(c, where, eventId));
+  };
+
+  for (const phase of b.phases) {
+    const where = `Phase ${phase.id}`;
+    if (compareYM(phase.start, phase.end) > 0) error(`${where}: start ${phase.start} is after end ${phase.end}`);
+    const start = phase.historicalStart;
+    for (const id of countryIds) if (!start.countries[id]) error(`${where}: historicalStart is missing country "${id}"`);
+    for (const id of Object.keys(start.countries)) checkCountry(id, `${where} historicalStart`);
+    start.flags.forEach((f) => checkFlag(f, `${where} historicalStart`));
+    for (const key of Object.keys(start.relations)) key.split(':').forEach((c) => checkCountry(c, `${where} relations`));
+    start.wars.forEach((w) => w.sides.flat().forEach((c) => checkCountry(c, `${where} wars`)));
+  }
+
+  for (const e of b.events) {
+    const phase = b.phases.find((p) => p.id === e.phase);
+    if (!phase) error(`Phase ${e.phase} does not exist`, e.id);
+    if (compareYM(e.window.from, e.window.to) > 0) error(`Window starts after it ends (${e.window.from}..${e.window.to})`, e.id);
+    else if (phase && (compareYM(e.window.from, phase.start) < 0 || compareYM(e.window.to, phase.end) > 0)) {
+      error(`Window ${e.window.from}..${e.window.to} is outside phase ${phase.id} (${phase.start}..${phase.end})`, e.id);
+    }
+    if (e.type === 'variant' && e.slot === undefined) error('A variant needs a slot', e.id);
+
+    if (e.type === 'anchor') {
+      const historical = e.options.filter((o) => o.historical).length;
+      if (historical !== 1) error(`An anchor needs exactly one historical option (found ${historical})`, e.id);
+      if (e.sources.length < 2) error(`An anchor needs at least 2 sources (found ${e.sources.length})`, e.id);
+    }
+    if (e.type === 'variant' && e.sources.length < 1) error('A variant needs at least 1 source', e.id);
+    if (e.type === 'anchor' || e.type === 'variant') {
+      if (!e.context) error('Needs "context"', e.id);
+      if (!e.whatHappened) error('Needs "whatHappened"', e.id);
+    }
+
+    const optionIds = new Set<string>();
+    for (const o of e.options) {
+      if (optionIds.has(o.id)) error(`Duplicate option id "${o.id}"`, e.id);
+      optionIds.add(o.id);
+      checkEffect(o, `Option "${o.id}"`, e.id);
+      (o.later ?? []).forEach((l) => checkEffect(l, `Option "${o.id}" later`, e.id));
+    }
+    if (e.decider) checkCountry(e.decider, 'Decider', e.id);
+    if (e.location?.country) checkCountry(e.location.country, 'Location', e.id);
+    if (e.requires) checkCondition(e.requires, 'Requires', e.id);
+    for (const link of e.codexLinks ?? []) if (!codexIds.has(link)) error(`Unknown codex entry "${link}"`, e.id);
+  }
+
+  if (issues.some((i) => i.level === 'error')) return issues;
+
+  for (const phase of b.phases) {
+    const result = explorePhase(b, phase.id);
+    result.errors.forEach((m) => error(`Phase ${phase.id}: ${m}`));
+    result.ambiguities.forEach((m) => error(m));
+    for (const e of b.events.filter((x) => x.phase === phase.id)) {
+      if (e.type === 'anchor' && !result.baselineFired.has(e.id)) {
+        error(`Anchor "${e.id}" is never reached by the historical baseline`, e.id);
+      }
+      if (!result.anyFired.has(e.id)) {
+        issues.push({ level: 'warning', eventId: e.id, message: 'Not reached by the historical path or any single-choice deviation' });
+      }
+    }
+  }
+
+  return issues;
+}

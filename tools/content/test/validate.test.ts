@@ -1,0 +1,129 @@
+import { describe, it, expect, beforeAll } from 'vitest';
+import type { ContentBundle, EventDef } from '@geosim/engine';
+import { loadContent } from '../src/loader';
+import { validateContent } from '../src/validate';
+import { VALID_FILES, writeContent } from './helpers';
+
+let base: ContentBundle;
+
+beforeAll(async () => {
+  const { bundle } = await loadContent(await writeContent(VALID_FILES));
+  if (!bundle) throw new Error('fixture content failed to load');
+  base = bundle;
+});
+
+const edit = (fn: (b: ContentBundle) => void): ContentBundle => {
+  const b = structuredClone(base);
+  fn(b);
+  return b;
+};
+const event = (b: ContentBundle, id: string): EventDef => {
+  const e = b.events.find((x) => x.id === id);
+  if (!e) throw new Error(id);
+  return e;
+};
+const errors = (b: ContentBundle) => validateContent(b).filter((i) => i.level === 'error').map((i) => i.message);
+
+describe('validateContent', () => {
+  it('accepts valid content', () => {
+    expect(validateContent(base)).toEqual([]);
+  });
+
+  it('rejects duplicate ids', () => {
+    const b = edit((b) => b.events.push(structuredClone(event(b, 'occupation_policy'))));
+    expect(errors(b)).toContain('Duplicate event id "occupation_policy"');
+  });
+
+  it('rejects unknown flags', () => {
+    const b = edit((b) => event(b, 'berlin_crisis').options[0]!.setFlags!.push('nope'));
+    expect(errors(b)).toContain('Option "airlift": unknown flag "nope"');
+  });
+
+  it('rejects unknown countries and non-numeric effect paths', () => {
+    const b = edit((b) => {
+      event(b, 'berlin_crisis').options[0]!.effects = { 'FRA.economy': 1, 'DEU.alignment': 1 };
+    });
+    expect(errors(b)).toEqual(expect.arrayContaining(['Option "airlift": unknown country "FRA"', 'Option "airlift": "DEU.alignment" is not a numeric value']));
+  });
+
+  it('rejects invalid condition paths', () => {
+    const b = edit((b) => {
+      event(b, 'berlin_crisis').requires = { var: 'world.prestige', gte: 1 };
+    });
+    expect(errors(b)).toContain('Requires: Invalid value path "world.prestige"');
+  });
+
+  it('requires countries in every phase start', () => {
+    const b = edit((b) => b.countries.push({ id: 'FRA', name: 'France' }));
+    expect(errors(b)).toContain('Phase 1: historicalStart is missing country "FRA"');
+  });
+
+  it('checks windows against the phase', () => {
+    const b = edit((b) => {
+      event(b, 'berlin_crisis').window = { from: '1946-03', to: '1947-06' };
+    });
+    expect(errors(b)).toContain('Window 1946-03..1947-06 is outside phase 1 (1945-09..1946-12)');
+  });
+
+  it('requires a slot on variants', () => {
+    const b = edit((b) => {
+      delete event(b, 'neutrality_talks').slot;
+    });
+    expect(errors(b)).toContain('A variant needs a slot');
+  });
+
+  it('requires exactly one historical option and two sources on anchors', () => {
+    const b = edit((b) => {
+      const e = event(b, 'berlin_crisis');
+      e.options[1]!.historical = true;
+      e.sources = e.sources.slice(0, 1);
+    });
+    expect(errors(b)).toEqual(expect.arrayContaining(['An anchor needs exactly one historical option (found 2)', 'An anchor needs at least 2 sources (found 1)']));
+  });
+
+  it('requires context and whatHappened on anchors and variants', () => {
+    const b = edit((b) => {
+      delete event(b, 'neutrality_talks').whatHappened;
+    });
+    expect(errors(b)).toContain('Needs "whatHappened"');
+  });
+
+  it('rejects anchors the historical baseline never reaches', () => {
+    const b = edit((b) => {
+      const ghost = structuredClone(event(b, 'occupation_policy'));
+      ghost.id = 'ghost';
+      ghost.window = { from: '1946-03', to: '1946-12' };
+      ghost.requires = { flag: 'berlin_convoy' };
+      b.events.push(ghost);
+    });
+    expect(errors(b)).toContain('Anchor "ghost" is never reached by the historical baseline');
+  });
+
+  it('rejects ambiguous slots', () => {
+    const b = edit((b) => {
+      const alt = structuredClone(event(b, 'neutrality_talks'));
+      alt.id = 'berlin_alt';
+      alt.requires = { flag: 'germany_divided' };
+      b.events.push(alt);
+    });
+    expect(errors(b)).toContain('Slot "berlin" is ambiguous on 1946-03: berlin_alt and berlin_crisis match equally');
+  });
+
+  it('warns about events no explored path reaches', () => {
+    const b = edit((b) => {
+      const echo = structuredClone(event(b, 'neutrality_talks'));
+      echo.id = 'lonely_echo';
+      echo.type = 'echo';
+      delete echo.slot;
+      echo.requires = { flag: 'never_set' };
+      b.events.push(echo);
+    });
+    const issues = validateContent(b);
+    expect(issues.filter((i) => i.level === 'error')).toEqual([]);
+    expect(issues).toContainEqual({
+      level: 'warning',
+      eventId: 'lonely_echo',
+      message: 'Not reached by the historical path or any single-choice deviation',
+    });
+  });
+});
