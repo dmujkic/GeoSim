@@ -1,0 +1,114 @@
+import { describe, it, expect } from 'vitest';
+import { createWorld, choose, historicalOption, endPhase, replay } from '../src/game';
+import { getEvent } from '../src/content';
+import type { ContentBundle } from '../src/types';
+import { fixtureContent } from './fixture-content';
+
+const HISTORICAL = [
+  { eventId: 'occupation_policy', optionId: 'rebuild' },
+  { eventId: 'berlin_crisis', optionId: 'airlift' },
+  { eventId: 'marshall_echo', optionId: 'accept' },
+];
+
+describe('createWorld', () => {
+  it('builds the historical starting world', () => {
+    const w = createWorld(fixtureContent, 1);
+    expect(w.date).toBe('1945-09');
+    expect(w.phase).toBe(1);
+    expect(w.countries.DEU.economy).toBe(20);
+    expect(w.log).toEqual([]);
+  });
+
+  it('continues from a previous phase', () => {
+    const content: ContentBundle = {
+      ...fixtureContent,
+      phases: [...fixtureContent.phases, { ...fixtureContent.phases[0]!, id: 2, name: 'Phase 2', start: '1947-01', end: '1947-12' }],
+    };
+    const prev = { ...createWorld(content, 1), flags: ['germany_divided'], date: '1946-12' };
+    const w = createWorld(content, 2, prev);
+    expect(w.phase).toBe(2);
+    expect(w.date).toBe('1947-01');
+    expect(w.flags).toEqual(['germany_divided']);
+    expect(() => createWorld(content, 2, { ...prev, phase: 2 })).toThrow('Phase 2 can only continue from phase 1');
+  });
+
+  it('throws on unknown phases', () => {
+    expect(() => createWorld(fixtureContent, 7)).toThrow('Unknown phase 7');
+  });
+});
+
+describe('choose', () => {
+  it('applies the option, logs it and marks the event and slot as fired', () => {
+    const w0 = { ...createWorld(fixtureContent, 1), date: '1946-03', flags: ['germany_divided'] };
+    const w = choose(w0, getEvent(fixtureContent, 'berlin_crisis'), 'convoy');
+    expect(w.world.tension).toBe(45);
+    expect(w.flags).toContain('berlin_convoy');
+    expect(w.pending).toHaveLength(1);
+    expect(w.log).toEqual([{ date: '1946-03', eventId: 'berlin_crisis', optionId: 'convoy' }]);
+    expect(w.firedEvents).toEqual(['berlin_crisis']);
+    expect(w.firedSlots).toEqual(['berlin']);
+  });
+
+  it('rejects unknown options', () => {
+    expect(() => choose(createWorld(fixtureContent, 1), getEvent(fixtureContent, 'berlin_crisis'), 'nuke')).toThrow(
+      'Event "berlin_crisis" has no option "nuke"',
+    );
+  });
+});
+
+describe('historicalOption', () => {
+  it('returns the historical option, else the first', () => {
+    expect(historicalOption(getEvent(fixtureContent, 'berlin_crisis')).id).toBe('airlift');
+    expect(historicalOption(getEvent(fixtureContent, 'neutrality_talks')).id).toBe('accept_neutrality');
+  });
+});
+
+describe('endPhase', () => {
+  it('applies remaining due effects and moves to the phase end', () => {
+    const w = endPhase(
+      { ...createWorld(fixtureContent, 1), pending: [{ due: '1946-06', effect: { setFlags: ['nato_early'] }, eventId: 'x', optionId: 'y' }] },
+      fixtureContent,
+    );
+    expect(w.date).toBe('1946-12');
+    expect(w.flags).toContain('nato_early');
+  });
+});
+
+describe('replay', () => {
+  it('replays the historical path to the end of the phase', () => {
+    const r = replay(fixtureContent, createWorld(fixtureContent, 1), HISTORICAL);
+    expect(r.error).toBeUndefined();
+    expect(r.applied).toBe(3);
+    expect(r.finished).toBe(true);
+    expect(r.world.log.map((l) => `${l.date} ${l.eventId}:${l.optionId}`)).toEqual([
+      '1945-09 occupation_policy:rebuild',
+      '1946-03 berlin_crisis:airlift',
+      '1946-03 marshall_echo:accept',
+    ]);
+  });
+
+  it('is deterministic', () => {
+    const a = replay(fixtureContent, createWorld(fixtureContent, 1), HISTORICAL);
+    const b = replay(fixtureContent, createWorld(fixtureContent, 1), HISTORICAL);
+    expect(a).toEqual(b);
+  });
+
+  it('stops at the last valid choice when the save does not match the content', () => {
+    const r = replay(fixtureContent, createWorld(fixtureContent, 1), [HISTORICAL[0]!, { eventId: 'marshall_echo', optionId: 'accept' }]);
+    expect(r.applied).toBe(1);
+    expect(r.error).toBe('Choice 2: expected event "berlin_crisis" but the save has "marshall_echo"');
+    expect(r.world.log).toHaveLength(1);
+  });
+
+  it('reports unknown options', () => {
+    const r = replay(fixtureContent, createWorld(fixtureContent, 1), [{ eventId: 'occupation_policy', optionId: 'annex' }]);
+    expect(r.applied).toBe(0);
+    expect(r.error).toBe('Choice 1: event "occupation_policy" has no option "annex"');
+  });
+
+  it('reports choices after the end of the phase', () => {
+    const r = replay(fixtureContent, createWorld(fixtureContent, 1), [...HISTORICAL, { eventId: 'extra', optionId: 'x' }]);
+    expect(r.applied).toBe(3);
+    expect(r.error).toBe('Choice 4 (extra) comes after the end of the phase');
+  });
+});
