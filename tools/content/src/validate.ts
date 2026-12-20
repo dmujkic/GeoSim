@@ -37,14 +37,17 @@ export function validateContent(b: ContentBundle): Issue[] {
   const checkCountry = (code: string, where: string, eventId?: string) => {
     if (!countryIds.has(code)) error(`${where}: unknown country "${code}"`, eventId);
   };
-  const checkPath = (path: string, where: string, eventId: string, numeric: boolean) => {
+  /** Checks the path and returns whether it is numeric (undefined if invalid). */
+  const checkPath = (path: string, where: string, eventId: string, numeric: boolean): boolean | undefined => {
     try {
       const p = parsePath(path);
       if (p.kind === 'country') checkCountry(p.country, where, eventId);
       if (p.kind === 'relation') p.key.split(':').forEach((c) => checkCountry(c, where, eventId));
       if (numeric && !isNumericPath(p)) error(`${where}: "${path}" is not a numeric value`, eventId);
+      return isNumericPath(p);
     } catch (e) {
       error(`${where}: ${(e as Error).message}`, eventId);
+      return undefined;
     }
   };
   const checkCondition = (c: Condition, where: string, eventId: string): void => {
@@ -52,7 +55,9 @@ export function validateContent(b: ContentBundle): Issue[] {
     else if ('any' in c) c.any.forEach((x) => checkCondition(x, where, eventId));
     else if ('not' in c) checkCondition(c.not, where, eventId);
     else if ('flag' in c) checkFlag(c.flag, where, eventId);
-    else checkPath(c.var, where, eventId, false);
+    else if (checkPath(c.var, where, eventId, false) === false && (c.gte !== undefined || c.lte !== undefined)) {
+      error(`${where}: "${c.var}" is not numeric, so gte/lte cannot apply`, eventId);
+    }
   };
   const checkEffect = (e: Effect, where: string, eventId: string) => {
     Object.keys(e.effects ?? {}).forEach((p) => checkPath(p, where, eventId, true));
@@ -64,6 +69,7 @@ export function validateContent(b: ContentBundle): Issue[] {
     });
   };
 
+  if (b.phases.length === 0) error('No phases found (expected files in phases/)');
   for (const phase of b.phases) {
     const where = `Phase ${phase.id}`;
     if (compareYM(phase.start, phase.end) > 0) error(`${where}: start ${phase.start} is after end ${phase.end}`);
@@ -94,10 +100,12 @@ export function validateContent(b: ContentBundle): Issue[] {
     }
     if (e.type === 'variant' && e.slot === undefined) error('A variant needs a slot', e.id);
 
+    const historical = e.options.filter((o) => o.historical).length;
     if (e.type === 'anchor') {
-      const historical = e.options.filter((o) => o.historical).length;
       if (historical !== 1) error(`An anchor needs exactly one historical option (found ${historical})`, e.id);
       if (e.sources.length < 2) error(`An anchor needs at least 2 sources (found ${e.sources.length})`, e.id);
+    } else if (historical > 1) {
+      error(`At most one option can be historical (found ${historical})`, e.id);
     }
     if (e.type === 'variant' && e.sources.length < 1) error('A variant needs at least 1 source', e.id);
     if (e.type === 'anchor' || e.type === 'variant') {

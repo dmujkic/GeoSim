@@ -132,6 +132,38 @@ describe('validateContent', () => {
     expect(errors(b)).toEqual(expect.arrayContaining(['An anchor needs exactly one historical option (found 2)', 'An anchor needs at least 2 sources (found 1)']));
   });
 
+  it('allows at most one historical option on any event, without double-reporting anchors', () => {
+    const b = edit((b) => {
+      event(b, 'neutrality_talks').options.forEach((o) => (o.historical = true));
+      event(b, 'berlin_crisis').options[1]!.historical = true;
+    });
+    const messages = validateContent(b).map((i) => `${i.eventId}: ${i.message}`);
+    expect(messages).toContain('neutrality_talks: At most one option can be historical (found 2)');
+    expect(messages).toContain('berlin_crisis: An anchor needs exactly one historical option (found 2)');
+    expect(messages).not.toContain('berlin_crisis: At most one option can be historical (found 2)');
+  });
+
+  it('rejects gte/lte on non-numeric condition paths', () => {
+    const b = edit((b) => {
+      event(b, 'berlin_crisis').requires = { all: [{ flag: 'germany_divided' }, { var: 'DEU.alignment', gte: 1 }] };
+    });
+    expect(errors(b)).toContain('Requires: "DEU.alignment" is not numeric, so gte/lte cannot apply');
+  });
+
+  it('accepts eq on non-numeric condition paths', () => {
+    const b = edit((b) => {
+      event(b, 'berlin_crisis').requires = { all: [{ flag: 'germany_divided' }, { var: 'DEU.alignment', eq: 'nonaligned' }] };
+    });
+    expect(validateContent(b)).toEqual([]);
+  });
+
+  it('requires at least one phase', () => {
+    const b = edit((b) => {
+      b.phases = [];
+    });
+    expect(errors(b)).toContain('No phases found (expected files in phases/)');
+  });
+
   it('requires context and whatHappened on anchors and variants', () => {
     const b = edit((b) => {
       delete event(b, 'neutrality_talks').whatHappened;
