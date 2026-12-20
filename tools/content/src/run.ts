@@ -23,7 +23,7 @@ export function formatIssue(i: Issue): string {
 export async function runCli(argv: string[], opts: CliOptions): Promise<number> {
   const log = opts.log ?? console.log;
   const [command, ...flags] = argv;
-  if (command !== 'check' && command !== 'build') {
+  if ((command !== 'check' && command !== 'build') || flags.some((f) => f !== '--production')) {
     log('Usage: content <check|build> [--production]');
     return 2;
   }

@@ -13,3 +13,4 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run content:check
+      - run: npm run content:check:production

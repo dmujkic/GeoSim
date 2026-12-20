@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFile } from 'node:fs/promises';
+import { readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { runCli, formatIssue } from '../src/run';
 import { VALID_FILES, writeContent } from './helpers';
@@ -11,10 +11,11 @@ async function setup(files = VALID_FILES) {
 }
 
 describe('runCli', () => {
-  it('checks valid content', async () => {
+  it('checks valid content without writing a file', async () => {
     const opts = await setup();
     expect(await runCli(['check'], opts)).toBe(0);
     expect(opts.lines.at(-1)).toBe('0 error(s), 0 warning(s)');
+    await expect(access(opts.outFile)).rejects.toThrow();
   });
 
   it('builds all events, or only ai-verified ones with --production', async () => {
@@ -37,6 +38,13 @@ describe('runCli', () => {
     const opts = await setup();
     expect(await runCli(['deploy'], opts)).toBe(2);
     expect(opts.lines).toEqual(['Usage: content <check|build> [--production]']);
+  });
+
+  it('rejects unknown flags without building', async () => {
+    const opts = await setup();
+    expect(await runCli(['build', '--prodution'], opts)).toBe(2);
+    expect(opts.lines).toEqual(['Usage: content <check|build> [--production]']);
+    await expect(access(opts.outFile)).rejects.toThrow();
   });
 });
 
