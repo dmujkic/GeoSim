@@ -1,0 +1,39 @@
+import { compareYM, type MapUnit } from '@geosim/engine';
+import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson';
+import { feature } from 'topojson-client';
+import type { GeometryCollection, Topology } from 'topojson-specification';
+import { MAP_URL } from '../config';
+
+export interface UnitProperties {
+  gwcode: number;
+  name: string;
+  from: string;
+  to: string;
+}
+
+export type MapUnitFeature = Feature<Polygon | MultiPolygon, UnitProperties>;
+
+export async function loadBorders(url = MAP_URL): Promise<MapUnitFeature[]> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Could not load the map (${res.status})`);
+  const topology = (await res.json()) as Topology<{ borders: GeometryCollection<UnitProperties> }>;
+  const collection = feature(topology, topology.objects.borders) as FeatureCollection<Polygon | MultiPolygon, UnitProperties>;
+  return collection.features;
+}
+
+export function unitsAt(units: MapUnitFeature[], date: string): MapUnitFeature[] {
+  return units.filter((u) => compareYM(u.properties.from, date) <= 0 && compareYM(date, u.properties.to) <= 0);
+}
+
+export function countryForUnit(gwcode: number, date: string, mapUnits: MapUnit[]): string | undefined {
+  return mapUnits.find(
+    (u) => u.gwcode === gwcode && (u.from === undefined || compareYM(u.from, date) <= 0) && (u.to === undefined || compareYM(date, u.to) <= 0),
+  )?.country;
+}
+
+export function unitLabel(unitName: string, countryName?: string): string {
+  if (!countryName) return unitName;
+  const a = unitName.toLowerCase();
+  const b = countryName.toLowerCase();
+  return a.includes(b) || b.includes(a) ? unitName : `${unitName} (${countryName})`;
+}

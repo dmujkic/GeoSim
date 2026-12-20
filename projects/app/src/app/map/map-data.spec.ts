@@ -1,0 +1,64 @@
+import type { MapUnit } from '@geosim/engine';
+import { countryForUnit, loadBorders, unitLabel, unitsAt, type MapUnitFeature } from './map-data';
+
+const square = (gwcode: number, name: string, from: string, to: string): MapUnitFeature => ({
+  type: 'Feature',
+  properties: { gwcode, name, from, to },
+  geometry: { type: 'Polygon', coordinates: [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]] },
+});
+
+describe('unitsAt', () => {
+  it('keeps units that exist in the given month', () => {
+    const units = [square(750, 'British India', '1937-04', '1947-08'), square(750, 'India', '1947-09', '1949-01')];
+    expect(unitsAt(units, '1947-08').map((u) => u.properties.name)).toEqual(['British India']);
+    expect(unitsAt(units, '1947-09').map((u) => u.properties.name)).toEqual(['India']);
+  });
+});
+
+describe('countryForUnit', () => {
+  const mapUnits: MapUnit[] = [
+    { gwcode: 2, country: 'USA' },
+    { gwcode: 750, country: 'GBR', to: '1947-08' },
+  ];
+  it('finds the country, respecting from/to', () => {
+    expect(countryForUnit(2, '1948-06', mapUnits)).toBe('USA');
+    expect(countryForUnit(750, '1947-08', mapUnits)).toBe('GBR');
+    expect(countryForUnit(750, '1947-09', mapUnits)).toBeUndefined();
+    expect(countryForUnit(999, '1947-09', mapUnits)).toBeUndefined();
+  });
+});
+
+describe('unitLabel', () => {
+  it('adds the ruling country only when the names differ', () => {
+    expect(unitLabel('Algeria', 'France')).toBe('Algeria (France)');
+    expect(unitLabel('United States of America', 'United States')).toBe('United States of America');
+    expect(unitLabel('Iceland')).toBe('Iceland');
+  });
+});
+
+describe('loadBorders', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('turns the TopoJSON "borders" object into features', async () => {
+    const topology = {
+      type: 'Topology',
+      arcs: [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]],
+      objects: {
+        borders: {
+          type: 'GeometryCollection',
+          geometries: [{ type: 'Polygon', arcs: [[0]], properties: { gwcode: 2, name: 'United States of America', from: '1886-01', to: '1959-01' } }],
+        },
+      },
+    };
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(topology))));
+    const units = await loadBorders('map.json');
+    expect(units).toHaveLength(1);
+    expect(units[0]?.properties.name).toBe('United States of America');
+    expect(units[0]?.geometry.type).toBe('Polygon');
+  });
+
+  it('reports a failed download', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })));
+    await expect(loadBorders('map.json')).rejects.toThrow('Could not load the map (404)');
+  });
+});
