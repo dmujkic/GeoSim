@@ -2,7 +2,7 @@
   "name": "geosim",
   "private": true,
   "type": "module",
-  "workspaces": ["projects/engine", "tools/content", "tools/map"],
+  "workspaces": ["projects/engine", "tools/content", "tools/map", "projects/app"],
   "engines": { "node": ">=24" },
   "scripts": {
     "test": "npm run test --workspaces --if-present",
@@ -11,7 +11,10 @@
     "content:check:production": "npm run check -w @geosim/content-tools -- --production",
     "content:build": "npm run build -w @geosim/content-tools",
     "map:fetch": "npm run fetch -w @geosim/map-tools",
-    "map:build": "npm run build -w @geosim/map-tools"
+    "map:build": "npm run build -w @geosim/map-tools",
+    "app:content": "npm run build:app -w @geosim/content-tools",
+    "app:start": "npm run app:content && npm run start -w @geosim/app",
+    "app:build": "npm run build:app:production -w @geosim/content-tools && npm run build -w @geosim/app"
   },
   "devDependencies": {
     "typescript": "6.0.3",

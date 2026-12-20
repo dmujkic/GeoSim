@@ -19,3 +19,8 @@ coverage/
 
 # Raw downloads (map data)
 .cache/
+
+# App build inputs and test output
+projects/app/public/content/
+projects/app/test-results/
+projects/app/playwright-report/
