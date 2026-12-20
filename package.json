@@ -14,7 +14,8 @@
     "map:build": "npm run build -w @geosim/map-tools",
     "app:content": "npm run build:app -w @geosim/content-tools",
     "app:start": "npm run app:content && npm run start -w @geosim/app",
-    "app:build": "npm run build:app:production -w @geosim/content-tools && npm run build -w @geosim/app"
+    "app:build": "npm run build:app:production -w @geosim/content-tools && npm run build -w @geosim/app",
+    "app:e2e": "npm run app:content && npm run e2e -w @geosim/app"
   },
   "devDependencies": {
     "typescript": "6.0.3",

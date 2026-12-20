@@ -15,3 +15,16 @@ jobs:
       - run: npm run content:check
       - run: npm run content:check:production
       - run: npm run app:build
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run app:e2e
+        env:
+          CI: 'true'
