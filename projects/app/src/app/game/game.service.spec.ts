@@ -50,6 +50,20 @@ describe('GameService', () => {
     expect(report?.diff.choices).toEqual([]);
   });
 
+  it('shows no divergence while following history, even with an event pending', () => {
+    game.load(testContent);
+    game.startPhase(1);
+    expect(game.status()).toBe('event');
+    expect(game.divergence()).toBe(0);
+    game.choose('rebuild');
+    expect(game.divergence()).toBe(0);
+    game.continue();
+    expect(game.currentEvent()?.id).toBe('berlin_crisis');
+    expect(game.divergence()).toBe(0);
+    game.choose('airlift');
+    expect(game.divergence()).toBe(0);
+  });
+
   it('measures divergence and reports a diverged path', () => {
     game.load(testContent);
     game.startPhase(1);

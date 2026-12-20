@@ -43,6 +43,23 @@ export function runBaseline(content: ContentBundle, phaseId: number, until?: Yea
   return until !== undefined ? applyDue(w, until) : endPhase(w, content);
 }
 
+/**
+ * History at the point the player has reached: every historical event before the player's month,
+ * plus the events in the player's month that the player has already decided. Delayed effects are
+ * applied up to the player's date.
+ */
+export function baselineAt(content: ContentBundle, player: WorldState): WorldState {
+  let w = createWorld(content, player.phase);
+  for (;;) {
+    const next = findNextEvent(w, content);
+    if (!next) break;
+    const order = compareYM(next.world.date, player.date);
+    if (order > 0 || (order === 0 && !player.firedEvents.includes(next.event.id))) break;
+    w = choose(next.world, next.event, historicalOption(next.event).id);
+  }
+  return applyDue(w, player.date);
+}
+
 export function divergence(player: WorldState, baseline: WorldState): number {
   const a = new Set(player.flags);
   const b = new Set(baseline.flags);

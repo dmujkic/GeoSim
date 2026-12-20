@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { runBaseline, divergence, keyDivergences } from '../src/baseline';
+import { runBaseline, baselineAt, divergence, keyDivergences } from '../src/baseline';
 import { createWorld, replay, endPhase } from '../src/game';
+import { findNextEvent } from '../src/scheduler';
 import { makeWorld } from './fixtures';
 import { fixtureContent } from './fixture-content';
 
@@ -62,5 +63,46 @@ describe('keyDivergences', () => {
     expect(diff.flags.map((f) => f.flag).sort()).toEqual(
       ['berlin_airlift', 'germany_divided', 'germany_neutral', 'marshall_aid', 'marshall_plan', 'neutral_germany_treaty'].sort(),
     );
+  });
+});
+
+describe('baselineAt', () => {
+  const pending = (choices: { eventId: string; optionId: string }[]) => {
+    const r = replay(fixtureContent, createWorld(fixtureContent, 1), choices);
+    expect(r.error).toBeUndefined();
+    return findNextEvent(r.world, fixtureContent)!.world;
+  };
+
+  it('is empty history at the phase start, with the first event pending', () => {
+    const player = pending([]);
+    const base = baselineAt(fixtureContent, player);
+    expect(base.log).toEqual([]);
+    expect(divergence(player, base)).toBe(0);
+  });
+
+  it('excludes undecided events in the player month but applies delayed effects up to it', () => {
+    const player = pending([{ eventId: 'occupation_policy', optionId: 'rebuild' }]);
+    expect(player.date).toBe('1946-03');
+    const base = baselineAt(fixtureContent, player);
+    expect(base.log.map((l) => l.eventId)).toEqual(['occupation_policy']);
+    expect(base.flags).toContain('marshall_aid');
+    expect(divergence(player, base)).toBe(0);
+  });
+
+  it('includes events in the player month once the player has decided them', () => {
+    const r = replay(fixtureContent, createWorld(fixtureContent, 1), [
+      { eventId: 'occupation_policy', optionId: 'rebuild' },
+      { eventId: 'berlin_crisis', optionId: 'airlift' },
+    ]);
+    expect(r.error).toBeUndefined();
+    const base = baselineAt(fixtureContent, r.world);
+    expect(base.log.map((l) => l.eventId)).toEqual(['occupation_policy', 'berlin_crisis']);
+    expect(divergence(r.world, base)).toBe(0);
+  });
+
+  it('shows divergence on a diverged path', () => {
+    const player = pending([{ eventId: 'occupation_policy', optionId: 'pastoralize' }]);
+    expect(player.date).toBe('1945-09');
+    expect(divergence(player, baselineAt(fixtureContent, player))).toBeGreaterThan(0);
   });
 });

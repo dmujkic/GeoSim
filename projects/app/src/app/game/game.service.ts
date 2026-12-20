@@ -1,5 +1,6 @@
 import { Injectable, computed, signal } from '@angular/core';
 import {
+  baselineAt,
   choose as chooseOption,
   compareIndicators,
   createWorld,
@@ -58,7 +59,7 @@ export class GameService {
   readonly divergence = computed(() => {
     const content = this.content();
     const world = this.world();
-    return content && world ? measureDivergence(world, runBaseline(content, world.phase, world.date)) : 0;
+    return content && world ? measureDivergence(world, baselineAt(content, world)) : 0;
   });
 
   readonly report = computed<PhaseReport | null>(() => {
