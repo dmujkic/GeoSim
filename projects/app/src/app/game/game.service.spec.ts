@@ -19,7 +19,8 @@ describe('GameService', () => {
     expect(game.playableEventCount(1)).toBe(0);
     game.load(testContent);
     expect(game.playableEventCount(1)).toBe(2);
-    expect(game.playableEventCount(2)).toBe(0);
+    expect(game.playableEventCount(2)).toBe(1);
+    expect(game.playableEventCount(3)).toBe(0);
     game.load({ ...testContent, events: [] });
     expect(game.playableEventCount(1)).toBe(0);
   });

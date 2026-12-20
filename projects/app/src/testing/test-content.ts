@@ -1,4 +1,4 @@
-import type { ContentBundle, EventDef } from '@geosim/engine';
+import type { ContentBundle, EventDef, PhaseDef } from '@geosim/engine';
 
 const sources = [{ citation: 'Test source A' }, { citation: 'Test source B', url: 'https://example.org/b' }];
 
@@ -55,26 +55,41 @@ export const berlinEvent: EventDef = {
   ],
 };
 
+export const aidEvent: EventDef = {
+  id: 'aid_question',
+  phase: 2,
+  type: 'anchor',
+  window: { from: '1947-03', to: '1947-06' },
+  decider: 'USA',
+  location: { country: 'DEU', point: [10.4, 51.1] },
+  title: 'Aid for Europe',
+  summary: 'Fund the recovery of Western Europe?',
+  whatHappened: 'Congress funded the Marshall Plan.',
+  sources,
+  review: { status: 'ai-verified' },
+  options: [
+    { id: 'fund', label: 'Fund recovery', description: 'Large grants.', historical: true, plausibility: 'real', outcomeText: 'Aid flows.', effects: { 'DEU.economy': 10 } },
+    { id: 'withhold', label: 'Withhold aid', description: 'Keep the money at home.', plausibility: 'real', outcomeText: 'Europe struggles.', effects: { 'DEU.economy': -10, 'world.tension': 5 } },
+  ],
+};
+
+const historicalStart: PhaseDef['historicalStart'] = {
+  world: { tension: 30, nuclearRisk: 20, decolonization: 10 },
+  flags: [],
+  relations: { 'SUN:USA': 20 },
+  wars: [],
+  countries: {
+    USA: { stability: 80, economy: 85, military: 90, freedom: 80, alignment: 'west', alignmentStrength: 100, government: 'democracy', population: 140, nuclear: true },
+    SUN: { stability: 70, economy: 40, military: 95, freedom: 10, alignment: 'east', alignmentStrength: 100, government: 'communist', population: 170, nuclear: false },
+    DEU: { stability: 40, economy: 20, military: 0, freedom: 30, alignment: 'nonaligned', alignmentStrength: 0, government: 'occupied', population: 65, nuclear: false },
+  },
+};
+
 export const testContent: ContentBundle = {
   version: 'test-1',
   phases: [
-    {
-      id: 1,
-      name: 'The postwar settlement',
-      start: '1945-09',
-      end: '1946-12',
-      historicalStart: {
-        world: { tension: 30, nuclearRisk: 20, decolonization: 10 },
-        flags: [],
-        relations: { 'SUN:USA': 20 },
-        wars: [],
-        countries: {
-          USA: { stability: 80, economy: 85, military: 90, freedom: 80, alignment: 'west', alignmentStrength: 100, government: 'democracy', population: 140, nuclear: true },
-          SUN: { stability: 70, economy: 40, military: 95, freedom: 10, alignment: 'east', alignmentStrength: 100, government: 'communist', population: 170, nuclear: false },
-          DEU: { stability: 40, economy: 20, military: 0, freedom: 30, alignment: 'nonaligned', alignmentStrength: 0, government: 'occupied', population: 65, nuclear: false },
-        },
-      },
-    },
+    { id: 1, name: 'The postwar settlement', start: '1945-09', end: '1946-12', historicalStart },
+    { id: 2, name: 'The hot edges', start: '1947-01', end: '1947-12', historicalStart: { ...historicalStart, flags: ['germany_divided'] } },
   ],
   countries: [
     { id: 'USA', name: 'United States' },
@@ -93,5 +108,5 @@ export const testContent: ContentBundle = {
     { gwcode: 365, country: 'SUN' },
     { gwcode: 260, country: 'DEU' },
   ],
-  events: [berlinEvent, occupationEvent],
+  events: [berlinEvent, occupationEvent, aidEvent],
 };
