@@ -100,6 +100,17 @@ describe('baselineAt', () => {
     expect(divergence(r.world, base)).toBe(0);
   });
 
+  it('on a diverged path, keeps only the history before the player month', () => {
+    const player = pending([
+      { eventId: 'occupation_policy', optionId: 'pastoralize' },
+      { eventId: 'stability_crisis_deu', optionId: 'send_aid' },
+    ]);
+    expect(player.date).toBe('1946-03');
+    const base = baselineAt(fixtureContent, player);
+    expect(base.log).toEqual([{ date: '1945-09', eventId: 'occupation_policy', optionId: 'rebuild' }]);
+    expect(divergence(player, base)).toBeGreaterThan(0);
+  });
+
   it('shows divergence on a diverged path', () => {
     const player = pending([{ eventId: 'occupation_policy', optionId: 'pastoralize' }]);
     expect(player.date).toBe('1945-09');
