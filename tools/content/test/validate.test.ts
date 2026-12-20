@@ -58,6 +58,18 @@ describe('validateContent', () => {
     expect(errors(b)).toContain('Phase 1: historicalStart is missing country "FRA"');
   });
 
+  it('rejects unsorted and self relation keys', () => {
+    const b = edit((b) => {
+      b.phases[0]!.historicalStart.relations = { 'USA:SUN': -50, 'USA:USA': 10 };
+    });
+    expect(errors(b)).toEqual(
+      expect.arrayContaining([
+        'Phase 1 relations: key "USA:SUN" must be written in sorted order as "SUN:USA"',
+        'Phase 1 relations: "USA:USA" relates a country to itself',
+      ]),
+    );
+  });
+
   it('checks windows against the phase', () => {
     const b = edit((b) => {
       event(b, 'berlin_crisis').window = { from: '1946-03', to: '1947-06' };

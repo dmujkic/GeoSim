@@ -32,6 +32,15 @@ describe('createWorld', () => {
     expect(() => createWorld(content, 2, { ...prev, phase: 2 })).toThrow('Phase 2 can only continue from phase 1');
   });
 
+  it('normalizes relation keys from the historical start', () => {
+    const phase = fixtureContent.phases[0]!;
+    const content: ContentBundle = {
+      ...fixtureContent,
+      phases: [{ ...phase, historicalStart: { ...phase.historicalStart, relations: { 'USA:SUN': -50 } } }],
+    };
+    expect(createWorld(content, 1).relations).toEqual({ 'SUN:USA': -50 });
+  });
+
   it('throws on unknown phases', () => {
     expect(() => createWorld(fixtureContent, 7)).toThrow('Unknown phase 7');
   });

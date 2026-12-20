@@ -2,7 +2,7 @@ import type { ContentBundle, EventDef, OptionDef, WorldState } from './types';
 import { applyEffect, applyDue, scheduleLater } from './effects';
 import { findNextEvent } from './scheduler';
 import { getPhase } from './content';
-import { clone, EngineError } from './state';
+import { clone, EngineError, parsePath } from './state';
 
 export interface Choice {
   eventId: string;
@@ -14,6 +14,16 @@ export interface ReplayResult {
   applied: number;
   finished: boolean;
   error?: string;
+}
+
+/** Content may write a pair in either order; lookups always use the sorted key. */
+function normalizeRelations(relations: Record<string, number>): Record<string, number> {
+  const result: Record<string, number> = {};
+  for (const [key, value] of Object.entries(relations)) {
+    const p = parsePath(`relations.${key}`);
+    if (p.kind === 'relation') result[p.key] = value;
+  }
+  return result;
 }
 
 export function createWorld(content: ContentBundle, phaseId: number, previous?: WorldState): WorldState {
@@ -32,7 +42,7 @@ export function createWorld(content: ContentBundle, phaseId: number, previous?: 
     world: init.world,
     flags: [...init.flags].sort(),
     flagSources: {},
-    relations: init.relations,
+    relations: normalizeRelations(init.relations),
     wars: init.wars,
     pending: [],
     log: [],

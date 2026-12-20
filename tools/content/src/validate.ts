@@ -1,4 +1,4 @@
-import { parsePath, isNumericPath, compareYM, type ContentBundle, type Condition, type Effect } from '@geosim/engine';
+import { parsePath, isNumericPath, compareYM, relationKey, type ContentBundle, type Condition, type Effect } from '@geosim/engine';
 import type { Issue } from './issues';
 import { explorePhase } from './explore';
 
@@ -59,7 +59,12 @@ export function validateContent(b: ContentBundle): Issue[] {
     for (const id of countryIds) if (!start.countries[id]) error(`${where}: historicalStart is missing country "${id}"`);
     for (const id of Object.keys(start.countries)) checkCountry(id, `${where} historicalStart`);
     start.flags.forEach((f) => checkFlag(f, `${where} historicalStart`));
-    for (const key of Object.keys(start.relations)) key.split(':').forEach((c) => checkCountry(c, `${where} relations`));
+    for (const key of Object.keys(start.relations)) {
+      const [a = '', b = ''] = key.split(':'); // the schema guarantees "XXX:YYY"
+      [a, b].forEach((c) => checkCountry(c, `${where} relations`));
+      if (a === b) error(`${where} relations: "${key}" relates a country to itself`);
+      else if (key !== relationKey(a, b)) error(`${where} relations: key "${key}" must be written in sorted order as "${relationKey(a, b)}"`);
+    }
     start.wars.forEach((w) => w.sides.flat().forEach((c) => checkCountry(c, `${where} wars`)));
   }
 

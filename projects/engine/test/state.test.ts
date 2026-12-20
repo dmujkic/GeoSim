@@ -38,6 +38,9 @@ describe('parsePath', () => {
       expect(() => parsePath(p)).toThrow(EngineError);
     },
   );
+  it('rejects a relation from a country to itself', () => {
+    expect(() => parsePath('relations.USA:USA')).toThrow(new EngineError('Invalid value path "relations.USA:USA"'));
+  });
   it('knows which paths are numeric', () => {
     expect(isNumericPath(parsePath('DEU.economy'))).toBe(true);
     expect(isNumericPath(parsePath('DEU.alignment'))).toBe(false);

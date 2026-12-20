@@ -40,7 +40,7 @@ export function parsePath(path: string): ParsedPath {
     }
     if (head === 'relations') {
       const parts = key.split(':');
-      if (parts.length === 2 && parts.every((p) => CODE.test(p))) {
+      if (parts.length === 2 && parts.every((p) => CODE.test(p)) && parts[0] !== parts[1]) {
         return { kind: 'relation', key: relationKey(parts[0] as string, parts[1] as string) };
       }
     }
