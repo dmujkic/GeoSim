@@ -54,6 +54,7 @@ describe('EventWindow', () => {
     await setup(berlinEvent);
     expect(el.querySelector('.historical')).toBeNull();
     expect(el.querySelector('.speculative')?.textContent).toContain('What if');
+    fixture.destroy();
     await setup(berlinEvent, true);
     expect(el.querySelector('.historical')?.textContent).toContain('Historical');
   });
@@ -61,6 +62,7 @@ describe('EventWindow', () => {
   it('marks draft events', async () => {
     await setup(berlinEvent);
     expect(el.querySelector('.badge-draft')).not.toBeNull();
+    fixture.destroy();
     await setup(occupationEvent);
     expect(el.querySelector('.badge-draft')).toBeNull();
   });
@@ -106,5 +108,139 @@ describe('EventWindow', () => {
     await fixture.whenStable();
     expect(el.querySelector('.confirm')).toBeNull();
     expect(el.querySelector('section.event-window')?.classList.contains('expanded')).toBe(false);
+  });
+
+  describe('keyboard and focus', () => {
+    const press = async (target: EventTarget, k: string, init: KeyboardEventInit = {}) => {
+      target.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...init }));
+      await fixture.whenStable();
+    };
+    const options = () => [...el.querySelectorAll<HTMLButtonElement>('button.option')];
+    const expanded = () => el.querySelector('section.event-window')?.classList.contains('expanded');
+
+    it('focuses the Confirm button when a confirmation opens', async () => {
+      await setup();
+      options()[0].click();
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(buttonByText('Confirm'));
+      buttonByText('Cancel').click();
+      await fixture.whenStable();
+      await key('2');
+      expect(document.activeElement).toBe(buttonByText('Confirm'));
+    });
+
+    it('returns focus to the option that opened the confirmation on cancel', async () => {
+      await setup();
+      options()[1].click();
+      await fixture.whenStable();
+      buttonByText('Cancel').click();
+      await fixture.whenStable();
+      expect(document.activeElement).toBe(options()[1]);
+      await key('1');
+      await key('Escape');
+      expect(document.activeElement).toBe(options()[0]);
+    });
+
+    it('marks the confirmation as modal and described by its hint', async () => {
+      await setup();
+      options()[0].click();
+      await fixture.whenStable();
+      const dialog = el.querySelector('.confirm') as HTMLElement;
+      expect(dialog.getAttribute('aria-modal')).toBe('true');
+      const hint = el.querySelector(`#${dialog.getAttribute('aria-describedby')}`);
+      expect(hint?.textContent).toContain("can't be undone");
+    });
+
+    it('opens option 2 when a digit is pressed while an option button has focus', async () => {
+      await setup();
+      options()[0].focus();
+      await press(options()[0], '2');
+      expect(el.querySelector('.confirm')?.textContent).toContain('Deindustrialize Germany');
+    });
+
+    it('lets Space and Enter keep their native meaning on buttons', async () => {
+      await setup();
+      options()[0].focus();
+      await press(options()[0], ' ');
+      expect(expanded()).toBe(false);
+      await press(options()[0], 'Enter');
+      expect(el.querySelector('.confirm')).toBeNull();
+      options()[0].click();
+      await fixture.whenStable();
+      const cancel = buttonByText('Cancel');
+      cancel.focus();
+      await press(cancel, 'Enter');
+      await press(cancel, ' ');
+      expect(chosen).toEqual([]);
+      expect(el.querySelector('.confirm')).not.toBeNull();
+      expect(expanded()).toBe(false);
+    });
+
+    it('ignores digits while a confirmation is open', async () => {
+      await setup();
+      await key('1');
+      await key('2');
+      expect(el.querySelector('.confirm')?.textContent).toContain('Rebuild Germany');
+    });
+
+    it('ignores everything but Escape inside form fields', async () => {
+      await setup();
+      const input = document.createElement('input');
+      document.body.append(input);
+      input.focus();
+      await press(input, ' ');
+      await press(input, '1');
+      expect(expanded()).toBe(false);
+      expect(el.querySelector('.confirm')).toBeNull();
+      await key(' ');
+      await press(input, 'Escape');
+      expect(expanded()).toBe(false);
+      input.remove();
+    });
+
+    it('ignores modified, repeated, composing and already handled keys', async () => {
+      await setup();
+      for (const init of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }, { isComposing: true }]) {
+        await press(document, '1', init);
+        expect(el.querySelector('.confirm')).toBeNull();
+      }
+      await press(document, ' ', { repeat: true });
+      expect(expanded()).toBe(false);
+      const handled = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+      handled.preventDefault();
+      document.dispatchEvent(handled);
+      await fixture.whenStable();
+      expect(expanded()).toBe(false);
+    });
+
+    it('does not toggle on Space while a confirmation is open', async () => {
+      await setup();
+      await key('1');
+      const space = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+      document.dispatchEvent(space);
+      await fixture.whenStable();
+      expect(expanded()).toBe(false);
+      expect(space.defaultPrevented).toBe(true);
+      const onButton = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+      buttonByText('Cancel').dispatchEvent(onButton);
+      expect(onButton.defaultPrevented).toBe(false);
+    });
+
+    it('moves focus to the title on expand and back to the toggle on collapse', async () => {
+      await setup();
+      const toggle = el.querySelector('.icon-btn') as HTMLButtonElement;
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      await click('.link-btn');
+      expect(toggle.getAttribute('aria-expanded')).toBe('true');
+      expect(document.activeElement).toBe(el.querySelector('#event-title'));
+      const section = el.querySelector('section.event-window') as HTMLElement;
+      expect(section.getAttribute('role')).toBe('dialog');
+      expect(section.getAttribute('aria-modal')).toBe('true');
+      await key('Escape');
+      expect(toggle.getAttribute('aria-expanded')).toBe('false');
+      expect(document.activeElement).toBe(toggle);
+      expect(section.getAttribute('role')).toBe('region');
+      expect(section.hasAttribute('aria-modal')).toBe(false);
+    });
   });
 });

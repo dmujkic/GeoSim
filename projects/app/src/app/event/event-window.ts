@@ -1,24 +1,40 @@
-import { Component, computed, input, linkedSignal, output } from '@angular/core';
+import { afterRenderEffect, Component, computed, ElementRef, input, linkedSignal, output, viewChild, viewChildren } from '@angular/core';
 import type { CountryInfo, EventDef, OptionDef } from '@geosim/engine';
 
-const INTERACTIVE = new Set(['BUTTON', 'A', 'INPUT', 'TEXTAREA', 'SELECT']);
+const FORM_FIELDS = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
+
+function inFormField(el: HTMLElement | null): boolean {
+  return el !== null && (FORM_FIELDS.has(el.tagName) || el.isContentEditable);
+}
+
+function onButtonOrLink(el: HTMLElement | null): boolean {
+  if (el === null) return false;
+  const role = el.getAttribute('role');
+  return el.tagName === 'BUTTON' || el.tagName === 'A' || role === 'button' || role === 'link';
+}
 
 @Component({
   selector: 'app-event-window',
   host: { '(document:keydown)': 'onKey($event)' },
   template: `
-    <section class="event-window" [class.expanded]="expanded()" role="region" aria-labelledby="event-title">
+    <section
+      class="event-window"
+      [class.expanded]="expanded()"
+      [attr.role]="expanded() ? 'dialog' : 'region'"
+      [attr.aria-modal]="expanded() ? 'true' : null"
+      aria-labelledby="event-title"
+    >
       <header class="ew-head">
         <div>
           @if (isDraft()) {
             <span class="badge-draft">Draft</span>
           }
-          <h2 id="event-title">{{ event().title }}</h2>
+          <h2 id="event-title" tabindex="-1" #title>{{ event().title }}</h2>
           @if (deciderName(); as name) {
             <p class="decider">You decide as: <strong>{{ name }}</strong></p>
           }
         </div>
-        <button type="button" class="icon-btn" (click)="toggle()" [attr.aria-label]="expanded() ? 'Back to the map' : 'Read the full context'">
+        <button type="button" class="icon-btn" #toggleBtn (click)="toggle()" [attr.aria-expanded]="expanded()" [attr.aria-label]="expanded() ? 'Back to the map' : 'Read the full context'">
           {{ expanded() ? '⤡' : '⤢' }}
         </button>
       </header>
@@ -46,7 +62,7 @@ const INTERACTIVE = new Set(['BUTTON', 'A', 'INPUT', 'TEXTAREA', 'SELECT']);
       <ol class="options">
         @for (option of event().options; track option.id; let i = $index) {
           <li>
-            <button type="button" class="option" (click)="ask(option)">
+            <button type="button" class="option" #optionBtn (click)="ask(option, i)">
               <span class="key">{{ i + 1 }}</span>
               <span class="label">{{ option.label }}</span>
               @if (showHistorical() && option.historical) {
@@ -88,11 +104,11 @@ const INTERACTIVE = new Set(['BUTTON', 'A', 'INPUT', 'TEXTAREA', 'SELECT']);
       }
 
       @if (pending(); as option) {
-        <div class="confirm" role="alertdialog" aria-labelledby="confirm-title">
+        <div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-hint">
           <p id="confirm-title">Decide: <strong>{{ option.label }}</strong>?</p>
-          <p class="hint">This choice can't be undone.</p>
+          <p id="confirm-hint" class="hint">This choice can't be undone.</p>
           <div class="confirm-actions">
-            <button type="button" class="primary" (click)="confirm()">Confirm</button>
+            <button type="button" class="primary" #confirmBtn (click)="confirm()">Confirm</button>
             <button type="button" class="secondary" (click)="cancel()">Cancel</button>
           </div>
         </div>
@@ -109,6 +125,16 @@ export class EventWindow {
   protected readonly expanded = linkedSignal<EventDef, boolean>({ source: this.event, computation: () => false });
   protected readonly pending = linkedSignal<EventDef, OptionDef | null>({ source: this.event, computation: () => null });
 
+  private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
+  private readonly toggleBtn = viewChild.required<ElementRef<HTMLElement>>('toggleBtn');
+  private readonly optionBtns = viewChildren<ElementRef<HTMLElement>>('optionBtn');
+  private readonly confirmBtn = viewChild<ElementRef<HTMLElement>>('confirmBtn');
+  private pendingIndex = -1;
+
+  constructor() {
+    afterRenderEffect(() => this.confirmBtn()?.nativeElement.focus());
+  }
+
   protected readonly deciderName = computed(() => {
     const id = this.event().decider;
     return id ? (this.countries().find((c) => c.id === id)?.name ?? id) : null;
@@ -116,15 +142,22 @@ export class EventWindow {
   protected readonly isDraft = computed(() => this.event().review.status === 'draft');
 
   protected toggle(): void {
-    this.expanded.update((v) => !v);
+    this.setExpanded(!this.expanded());
   }
 
-  protected ask(option: OptionDef): void {
+  private setExpanded(value: boolean): void {
+    this.expanded.set(value);
+    (value ? this.title() : this.toggleBtn()).nativeElement.focus();
+  }
+
+  protected ask(option: OptionDef, index: number): void {
+    this.pendingIndex = index;
     this.pending.set(option);
   }
 
   protected cancel(): void {
     this.pending.set(null);
+    this.optionBtns()[this.pendingIndex]?.nativeElement.focus();
   }
 
   protected confirm(): void {
@@ -135,28 +168,31 @@ export class EventWindow {
   }
 
   protected onKey(e: KeyboardEvent): void {
+    if (e.defaultPrevented || e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     const target = e.target instanceof HTMLElement ? e.target : null;
-    const onControl = target !== null && INTERACTIVE.has(target.tagName);
     if (e.key === 'Escape') {
       if (this.pending()) this.cancel();
-      else if (this.expanded()) this.expanded.set(false);
+      else if (this.expanded()) this.setExpanded(false);
       return;
     }
-    if (onControl) return;
+    if (inFormField(target)) return;
+    const native = onButtonOrLink(target);
     if (this.pending()) {
-      if (e.key === 'Enter') {
+      if (e.key === ' ' && !native) e.preventDefault();
+      else if (e.key === 'Enter' && !native) {
         e.preventDefault();
         this.confirm();
       }
       return;
     }
     if (e.key === ' ') {
+      if (native) return;
       e.preventDefault();
       this.toggle();
       return;
     }
     const n = Number(e.key);
     const option = Number.isInteger(n) && n >= 1 ? this.event().options[n - 1] : undefined;
-    if (option) this.ask(option);
+    if (option) this.ask(option, n - 1);
   }
 }
