@@ -17,6 +17,7 @@ jobs:
       - run: npm run app:build
   e2e:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,3 +29,10 @@ jobs:
       - run: npm run app:e2e
         env:
           CI: 'true'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: |
+            projects/app/test-results/
+            projects/app/playwright-report/
