@@ -2,11 +2,13 @@
   "name": "geosim",
   "private": true,
   "type": "module",
-  "workspaces": ["projects/engine"],
+  "workspaces": ["projects/engine", "tools/content"],
   "engines": { "node": ">=24" },
   "scripts": {
     "test": "npm run test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "content:check": "npm run check -w @geosim/content-tools",
+    "content:build": "npm run build -w @geosim/content-tools"
   },
   "devDependencies": {
     "typescript": "6.0.3",
