@@ -46,7 +46,9 @@ export function runBaseline(content: ContentBundle, phaseId: number, until?: Yea
 /**
  * History at the point the player has reached: every historical event before the player's month,
  * plus the events in the player's month that the player has already decided. Delayed effects are
- * applied up to the player's date.
+ * applied up to the player's date. On diverged paths this is an approximation: a historical event in
+ * the player's month that the player never saw is left out, while the end-of-phase report uses the
+ * full runBaseline.
  */
 export function baselineAt(content: ContentBundle, player: WorldState): WorldState {
   let w = createWorld(content, player.phase);
