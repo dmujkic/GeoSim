@@ -1,12 +1,127 @@
-import { Component } from '@angular/core';
-import { formatYearMonth } from './shared/format';
-import { compareIds } from '@geosim/engine';
+import { Component, PendingTasks, computed, inject, signal } from '@angular/core';
+import { MAP_NOTICE_URL } from './config';
+import { loadContent } from './content/content-loader';
+import { EventWindow } from './event/event-window';
+import { ResultPanel } from './event/result-panel';
+import { GameService } from './game/game.service';
+import { upcomingEvents } from './game/upcoming';
+import { loadBorders, type MapUnitFeature } from './map/map-data';
+import { WorldMap } from './map/world-map';
+import { PhaseReportView } from './report/phase-report';
+import { StartScreen } from './shell/start-screen';
+import { TopBar } from './shell/top-bar';
 
 @Component({
   selector: 'app-root',
-  template: `<p>GeoSim {{ start }} {{ order }}</p>`,
+  imports: [TopBar, StartScreen, WorldMap, EventWindow, ResultPanel, PhaseReportView],
+  template: `
+    @if (loadError(); as error) {
+      <main class="fatal">
+        <h1>GeoSim could not start</h1>
+        <p>{{ error }}</p>
+      </main>
+    } @else {
+      @switch (game.status()) {
+        @case ('loading') {
+          <main class="loading"><p>Loading…</p></main>
+        }
+        @case ('start') {
+          <app-start-screen [phaseName]="firstPhaseName()" (start)="game.startPhase(1)" />
+        }
+        @default {
+          @if (game.world(); as world) {
+            <app-top-bar [date]="world.date" [phaseName]="game.phase()?.name ?? ''" [tension]="world.world.tension" [divergence]="game.divergence()" />
+            <main class="desk">
+              <div class="map-area">
+                @if (mapError(); as error) {
+                  <p class="banner">The map could not be loaded ({{ error }}). <button type="button" class="secondary" (click)="retryMap()">Retry</button></p>
+                }
+                <app-world-map
+                  [units]="borders()"
+                  [world]="world"
+                  [mapUnits]="game.content()?.mapUnits ?? []"
+                  [countries]="game.content()?.countries ?? []"
+                  [marker]="marker()"
+                />
+              </div>
+              <aside class="side">
+                @switch (game.status()) {
+                  @case ('event') {
+                    @if (game.currentEvent(); as event) {
+                      <app-event-window [event]="event" [countries]="game.content()?.countries ?? []" (chose)="game.choose($event)" />
+                    }
+                  }
+                  @case ('result') {
+                    @if (game.lastResult(); as result) {
+                      @if (game.content(); as content) {
+                        <app-result-panel [result]="result" [content]="content" (continued)="game.continue()" />
+                      }
+                    }
+                  }
+                  @case ('phase-end') {
+                    @if (game.report(); as report) {
+                      <app-phase-report [report]="report" (restart)="game.startPhase(1)" />
+                    }
+                  }
+                }
+              </aside>
+            </main>
+            @if (upcoming().length) {
+              <footer class="coming-up">
+                Coming up:
+                @for (event of upcoming(); track event.id) {
+                  <span>{{ event.title }}</span>
+                }
+              </footer>
+            }
+          }
+        }
+      }
+    }
+    <p class="credits">Borders: CShapes 2.0 (ETH Zürich), CC BY-NC-SA 4.0 · <a [href]="noticeUrl" target="_blank" rel="noopener">Map data notice</a></p>
+  `,
 })
 export class App {
-  protected readonly start = formatYearMonth('1945-09');
-  protected readonly order = compareIds('a', 'b');
+  protected readonly game = inject(GameService);
+  private readonly tasks = inject(PendingTasks);
+
+  protected readonly borders = signal<MapUnitFeature[]>([]);
+  protected readonly loadError = signal<string | null>(null);
+  protected readonly mapError = signal<string | null>(null);
+  protected readonly noticeUrl = MAP_NOTICE_URL;
+
+  protected readonly firstPhaseName = computed(() => this.game.content()?.phases[0]?.name ?? '');
+  protected readonly marker = computed(() => this.game.currentEvent()?.location?.point ?? null);
+  protected readonly upcoming = computed(() => {
+    const content = this.game.content();
+    const world = this.game.world();
+    return content && world && this.game.status() !== 'phase-end' ? upcomingEvents(world, content, this.game.currentEvent()?.id ?? null) : [];
+  });
+
+  constructor() {
+    void this.tasks.run(() => this.init());
+  }
+
+  protected retryMap(): void {
+    void this.tasks.run(() => this.loadMap());
+  }
+
+  private async init(): Promise<void> {
+    try {
+      this.game.load(await loadContent());
+    } catch (e) {
+      this.loadError.set((e as Error).message);
+      return;
+    }
+    await this.loadMap();
+  }
+
+  private async loadMap(): Promise<void> {
+    try {
+      this.borders.set(await loadBorders());
+      this.mapError.set(null);
+    } catch (e) {
+      this.mapError.set((e as Error).message);
+    }
+  }
 }
