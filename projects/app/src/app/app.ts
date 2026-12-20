@@ -26,7 +26,7 @@ import { TopBar } from './shell/top-bar';
           <main class="loading"><p>Loading…</p></main>
         }
         @case ('start') {
-          <app-start-screen [phaseName]="firstPhaseName()" (start)="game.startPhase(1)" />
+          <app-start-screen [phaseName]="firstPhaseName()" [ready]="game.playableEventCount(1) > 0" (start)="game.startPhase(1)" />
         }
         @default {
           @if (game.world(); as world) {

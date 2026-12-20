@@ -15,6 +15,15 @@ describe('GameService', () => {
     expect(game.status()).toBe('start');
   });
 
+  it('counts the playable events of a phase', () => {
+    expect(game.playableEventCount(1)).toBe(0);
+    game.load(testContent);
+    expect(game.playableEventCount(1)).toBe(2);
+    expect(game.playableEventCount(2)).toBe(0);
+    game.load({ ...testContent, events: [] });
+    expect(game.playableEventCount(1)).toBe(0);
+  });
+
   it('refuses to start without content', () => {
     expect(() => game.startPhase(1)).toThrow('Content is not loaded');
   });

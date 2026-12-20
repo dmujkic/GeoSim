@@ -72,6 +72,13 @@ describe('App', () => {
     expect(behind().some((e) => e?.hasAttribute('inert'))).toBe(false);
   });
 
+  it('does not let the player begin a phase without events', async () => {
+    stubFetch({ 'content/': () => new Response(JSON.stringify({ ...testContent, events: [] })), 'map/': () => new Response(JSON.stringify(topology)) });
+    const { el } = await render();
+    expect(el.querySelector('.start-screen')?.textContent).toContain('No events are ready for this phase yet. Check back soon.');
+    expect((el.querySelector('.start-screen button.primary') as HTMLButtonElement).disabled).toBe(true);
+  });
+
   it('shows a fatal message when the content cannot load', async () => {
     stubFetch({});
     const { el } = await render();

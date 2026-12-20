@@ -11,11 +11,15 @@ import { Component, input, output } from '@angular/core';
         your world with the real one.
       </p>
       <h2>Phase 1: {{ phaseName() }}</h2>
-      <button type="button" class="primary" (click)="start.emit()">Begin in September 1945</button>
+      @if (!ready()) {
+        <p class="not-ready">No events are ready for this phase yet. Check back soon.</p>
+      }
+      <button type="button" class="primary" [disabled]="!ready()" (click)="start.emit()">Begin in September 1945</button>
     </main>
   `,
 })
 export class StartScreen {
   readonly phaseName = input.required<string>();
+  readonly ready = input(true);
   readonly start = output<void>();
 }

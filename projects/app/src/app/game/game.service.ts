@@ -75,6 +75,11 @@ export class GameService {
     };
   });
 
+  /** How many events the content offers for a phase (0 before content is loaded). */
+  playableEventCount(phaseId: number): number {
+    return this.content()?.events.filter((e) => e.phase === phaseId).length ?? 0;
+  }
+
   load(content: ContentBundle): void {
     this.content.set(content);
     this.world.set(null);
