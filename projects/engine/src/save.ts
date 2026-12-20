@@ -44,23 +44,23 @@ export function parseSave(input: unknown): SaveGame {
     if (typeof v !== 'string' || v === '') throw new SaveFormatError(`"${key}" must be a non-empty string`);
     return v;
   };
-  const format = input.format === undefined ? SAVE_FORMAT : input.format;
+  const format = input['format'] === undefined ? SAVE_FORMAT : input['format'];
   if (typeof format !== 'number') throw new SaveFormatError('"format" must be a number');
   if (format !== SAVE_FORMAT) throw new SaveFormatError(`Unsupported save format ${format}; this version reads format ${SAVE_FORMAT}`);
   const saveId = str('saveId');
   const playerId = str('playerId');
-  const phase = input.phase;
+  const phase = input['phase'];
   if (typeof phase !== 'number' || !Number.isInteger(phase) || phase < 1) throw new SaveFormatError('"phase" must be a positive integer');
-  const startMode = input.startMode;
+  const startMode = input['startMode'];
   if (startMode !== 'continue' && startMode !== 'historical') throw new SaveFormatError('"startMode" must be "continue" or "historical"');
-  const previousSaveId = input.previousSaveId;
+  const previousSaveId = input['previousSaveId'];
   if (previousSaveId !== undefined && typeof previousSaveId !== 'string') throw new SaveFormatError('"previousSaveId" must be a string');
   if (startMode === 'continue' && phase === 1) throw new SaveFormatError('Phase 1 must start from history');
   if (startMode === 'continue' && !previousSaveId) throw new SaveFormatError('"previousSaveId" is required when startMode is "continue"');
-  if (!Array.isArray(input.choices)) throw new SaveFormatError('"choices" must be a list');
-  const choices = input.choices.map((c, i) => {
-    if (!isObject(c) || typeof c.eventId !== 'string' || typeof c.optionId !== 'string') throw new SaveFormatError(`Choice ${i + 1} is invalid`);
-    return { eventId: c.eventId, optionId: c.optionId };
+  if (!Array.isArray(input['choices'])) throw new SaveFormatError('"choices" must be a list');
+  const choices = input['choices'].map((c, i) => {
+    if (!isObject(c) || typeof c['eventId'] !== 'string' || typeof c['optionId'] !== 'string') throw new SaveFormatError(`Choice ${i + 1} is invalid`);
+    return { eventId: c['eventId'], optionId: c['optionId'] };
   });
   return {
     format: SAVE_FORMAT,

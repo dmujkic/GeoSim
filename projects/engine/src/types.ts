@@ -180,6 +180,14 @@ export interface CodexEntry {
   sources?: Source[];
 }
 
+/** Links a CShapes map unit (Gleditsch–Ward code) to a game country, optionally for part of the time. */
+export interface MapUnit {
+  gwcode: number;
+  country: string;
+  from?: YearMonth;
+  to?: YearMonth;
+}
+
 export interface ContentBundle {
   version: string;
   phases: PhaseDef[];
@@ -187,4 +195,5 @@ export interface ContentBundle {
   flags: FlagDef[];
   countries: CountryInfo[];
   codex: CodexEntry[];
+  mapUnits?: MapUnit[];
 }
