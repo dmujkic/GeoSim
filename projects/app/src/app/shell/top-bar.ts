@@ -1,5 +1,9 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { formatYearMonth } from '../shared/format';
+
+export type MenuItem = 'settings';
+
+const MENU: { id: MenuItem; label: string }[] = [{ id: 'settings', label: 'Settings' }];
 
 @Component({
   selector: 'app-top-bar',
@@ -10,9 +14,14 @@ import { formatYearMonth } from '../shared/format';
         <span class="phase"> · {{ phaseName() }}</span>
       </div>
       <div class="meters">
-        <label>Tension <meter min="0" max="100" low="34" high="67" optimum="0" [value]="tension()" [attr.aria-valuenow]="tension()"></meter></label>
+        <span class="tension">Tension <meter min="0" max="100" low="34" high="67" optimum="0" [value]="tension()" aria-hidden="true"></meter> <span class="tension-value">{{ tension() }}/100</span></span>
         <span>Divergence {{ divergence() }}%</span>
       </div>
+      <nav class="menu" aria-label="Game menu">
+        @for (item of menu; track item.id) {
+          <button type="button" class="link-btn" (click)="opened.emit(item.id)">{{ item.label }}</button>
+        }
+      </nav>
     </header>
   `,
 })
@@ -21,6 +30,8 @@ export class TopBar {
   readonly phaseName = input.required<string>();
   readonly tension = input.required<number>();
   readonly divergence = input.required<number>();
+  readonly opened = output<MenuItem>();
 
+  protected readonly menu = MENU;
   protected readonly month = computed(() => formatYearMonth(this.date()));
 }

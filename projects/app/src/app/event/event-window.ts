@@ -1,5 +1,6 @@
 import { afterRenderEffect, Component, computed, effect, ElementRef, inject, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
 import type { CountryInfo, EventDef, OptionDef } from '@geosim/engine';
+import { DialogService } from '../shell/dialog.service';
 
 const FORM_FIELDS = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
 
@@ -131,6 +132,7 @@ export class EventWindow {
   private readonly optionBtns = viewChildren<ElementRef<HTMLElement>>('optionBtn');
   private readonly confirmBtn = viewChild<ElementRef<HTMLElement>>('confirmBtn');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly dialogs = inject(DialogService);
   private pendingIndex = -1;
   private reportedExpanded = false;
 
@@ -187,6 +189,7 @@ export class EventWindow {
   }
 
   protected onKey(e: KeyboardEvent): void {
+    if (this.dialogs.isOpen()) return;
     if (e.defaultPrevented || e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     const target = e.target instanceof HTMLElement ? e.target : null;
     if (e.key === 'Escape') {

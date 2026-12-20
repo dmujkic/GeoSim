@@ -30,6 +30,7 @@ async function render() {
 }
 
 describe('App', () => {
+  beforeEach(() => localStorage.clear());
   afterEach(() => vi.unstubAllGlobals());
 
   it('loads content and the map, then plays an event through to the result', async () => {
@@ -99,5 +100,32 @@ describe('App', () => {
     await fixture.whenStable();
     expect(el.querySelector('.banner')).toBeNull();
     expect(el.querySelectorAll('path.unit').length).toBe(1);
+  });
+
+  it('opens settings over an inert page, applies them, and gives focus back on close', async () => {
+    stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const { fixture, el } = await render();
+    (el.querySelector('.start-screen button.primary') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(el.querySelector('.historical')).toBeNull();
+
+    const settingsBtn = [...el.querySelectorAll('.top-bar nav button')].find((b) => b.textContent?.trim() === 'Settings') as HTMLButtonElement;
+    settingsBtn.focus();
+    settingsBtn.click();
+    await fixture.whenStable();
+    expect(el.querySelector('.app-body')?.hasAttribute('inert')).toBe(true);
+    const dialog = el.querySelector('[role="dialog"]')!;
+    expect(dialog.closest('.app-body')).toBeNull();
+    expect(document.activeElement?.tagName).toBe('H2');
+
+    (dialog.querySelector('input[type="checkbox"]') as HTMLInputElement).click();
+    await fixture.whenStable();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    expect(el.querySelector('[role="dialog"]')).toBeNull();
+    expect(el.querySelector('.app-body')?.hasAttribute('inert')).toBe(false);
+    expect(document.activeElement).toBe(settingsBtn);
+    expect(el.querySelector('.historical')?.textContent).toContain('Historical');
+    expect(el.querySelector('section.event-window')?.classList.contains('expanded')).toBe(false);
   });
 });

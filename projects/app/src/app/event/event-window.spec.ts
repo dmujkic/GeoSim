@@ -1,5 +1,6 @@
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { berlinEvent, occupationEvent, testContent } from '../../testing/test-content';
+import { DialogService } from '../shell/dialog.service';
 import { EventWindow } from './event-window';
 
 describe('EventWindow', () => {
@@ -315,5 +316,18 @@ describe('EventWindow', () => {
       expect(section.getAttribute('role')).toBe('region');
       expect(section.hasAttribute('aria-modal')).toBe(false);
     });
+  });
+
+  it('ignores its keys while a dialog is open', async () => {
+    await setup();
+    const dialogs = TestBed.inject(DialogService);
+    dialogs.open({ kind: 'settings' });
+    await key('1');
+    await key(' ');
+    expect(el.querySelector('.confirm')).toBeNull();
+    expect(el.querySelector('section.event-window')?.classList.contains('expanded')).toBe(false);
+    dialogs.close();
+    await key('1');
+    expect(el.querySelector('.confirm')).not.toBeNull();
   });
 });

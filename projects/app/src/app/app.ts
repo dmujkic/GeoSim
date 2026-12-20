@@ -8,13 +8,17 @@ import { upcomingEvents } from './game/upcoming';
 import { loadBorders, type MapUnitFeature } from './map/map-data';
 import { WorldMap } from './map/world-map';
 import { PhaseReportView } from './report/phase-report';
+import { SettingsService } from './settings/settings.service';
+import { DialogOutlet } from './shell/dialog-outlet';
+import { DialogService } from './shell/dialog.service';
 import { StartScreen } from './shell/start-screen';
-import { TopBar } from './shell/top-bar';
+import { TopBar, type MenuItem } from './shell/top-bar';
 
 @Component({
   selector: 'app-root',
-  imports: [TopBar, StartScreen, WorldMap, EventWindow, ResultPanel, PhaseReportView],
+  imports: [TopBar, StartScreen, WorldMap, EventWindow, ResultPanel, PhaseReportView, DialogOutlet],
   template: `
+    <div class="app-body" [attr.inert]="dialogs.isOpen() ? '' : null">
     @if (loadError(); as error) {
       <main class="fatal">
         <h1>GeoSim could not start</h1>
@@ -30,7 +34,7 @@ import { TopBar } from './shell/top-bar';
         }
         @default {
           @if (game.world(); as world) {
-            <app-top-bar [attr.inert]="inertAttr()" [date]="world.date" [phaseName]="game.phase()?.name ?? ''" [tension]="world.world.tension" [divergence]="game.divergence()" />
+            <app-top-bar [attr.inert]="inertAttr()" [date]="world.date" [phaseName]="game.phase()?.name ?? ''" [tension]="world.world.tension" [divergence]="game.divergence()" (opened)="openMenu($event)" />
             <main class="desk">
               <div class="map-area" [attr.inert]="inertAttr()">
                 @if (mapError(); as error) {
@@ -48,7 +52,7 @@ import { TopBar } from './shell/top-bar';
                 @switch (game.status()) {
                   @case ('event') {
                     @if (game.currentEvent(); as event) {
-                      <app-event-window [event]="event" [countries]="game.content()?.countries ?? []" (chose)="game.choose($event)" (expandedChange)="eventExpanded.set($event)" />
+                      <app-event-window [event]="event" [countries]="game.content()?.countries ?? []" [showHistorical]="settings.settings().showHistorical" (chose)="game.choose($event)" (expandedChange)="eventExpanded.set($event)" />
                     }
                   }
                   @case ('result') {
@@ -78,12 +82,16 @@ import { TopBar } from './shell/top-bar';
         }
       }
     }
+    </div>
+    <app-dialog-outlet />
     <p class="credits">Borders: CShapes 2.0 (ETH Zürich), CC BY-NC-SA 4.0 · <a [href]="noticeUrl" target="_blank" rel="noopener">Map data notice</a></p>
   `,
 })
 export class App {
   protected readonly game = inject(GameService);
   private readonly tasks = inject(PendingTasks);
+  protected readonly dialogs = inject(DialogService);
+  protected readonly settings = inject(SettingsService);
 
   protected readonly borders = signal<MapUnitFeature[]>([]);
   protected readonly loadError = signal<string | null>(null);
@@ -110,6 +118,10 @@ export class App {
 
   constructor() {
     void this.tasks.run(() => this.init());
+  }
+
+  protected openMenu(item: MenuItem): void {
+    this.dialogs.open({ kind: item });
   }
 
   protected retryMap(): void {
