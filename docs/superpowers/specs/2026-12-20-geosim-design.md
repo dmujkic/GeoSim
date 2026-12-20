@@ -94,13 +94,13 @@ Roughly 20–25 anchor events. Candidates, with the decider:
 
 ## 4. Architecture
 
-### 4.1 Workspace layout (a single Angular workspace)
+### 4.1 Workspace layout (an npm workspaces monorepo)
 ```
 geosim/
 ├─ projects/engine/      plain TypeScript simulation: no Angular, no browser APIs
 ├─ projects/app/         Angular app: map, event tile, reports, encyclopedia
-├─ content/              YAML content plus JSON Schema
-├─ tools/                content checker; YAML → JSON build
+├─ content/              YAML content
+├─ tools/content/        content schema (zod, exportable as JSON Schema), checker, YAML → JSON build
 └─ docs/
 ```
 
@@ -155,7 +155,7 @@ options:
     plausibility: real          # real | speculative
     effects: { world.tension: +5, DEU.stability: +5 }
     setFlags: [ berlin_airlift ]
-    later: [ { in: 12m, effects: { setFlags: [ nato_founded_early ] } } ]
+    later: [ { in: 12m, setFlags: [ nato_founded_early ] } ]   # same fields as an option's effects
 ```
 The condition language is **data only**: `all`, `any`, `not`, flag checks, and number comparisons (`gte`, `lte`, `eq`) on world and country values. Content never contains code.
 
