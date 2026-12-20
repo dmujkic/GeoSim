@@ -1,0 +1,45 @@
+import { TestBed } from '@angular/core/testing';
+import { choose, createWorld } from '@geosim/engine';
+import { occupationEvent, testContent } from '../../testing/test-content';
+import { ResultPanel } from './result-panel';
+
+describe('ResultPanel', () => {
+  async function setup() {
+    const before = createWorld(testContent, 1);
+    const fixture = TestBed.createComponent(ResultPanel);
+    fixture.componentRef.setInput('result', { event: occupationEvent, optionId: 'pastoralize', before, after: choose(before, occupationEvent, 'pastoralize') });
+    fixture.componentRef.setInput('content', testContent);
+    let continued = 0;
+    fixture.componentInstance.continued.subscribe(() => continued++);
+    await fixture.whenStable();
+    return { el: fixture.nativeElement as HTMLElement, count: () => continued, fixture };
+  }
+
+  it('shows the choice, its outcome and the value changes', async () => {
+    const { el } = await setup();
+    expect(el.textContent).toContain('Deindustrialize Germany');
+    expect(el.textContent).toContain('Industry is dismantled.');
+    expect([...el.querySelectorAll('.change')].map((c) => c.textContent?.trim())).toEqual([
+      'Tension -5',
+      'Germany economy -20',
+      'Soviet Union–United States relations +10',
+    ]);
+  });
+
+  it('reveals what really happened, with sources and an error report link', async () => {
+    const { el } = await setup();
+    expect(el.querySelector('.what-happened')?.textContent).toContain('The United States moved toward rebuilding the western zones.');
+    expect(el.textContent).toContain('Test source A');
+    const href = el.querySelector('a.report-error')?.getAttribute('href') ?? '';
+    expect(href.startsWith('https://github.com/dmujkic/GeoSim/issues/new?title=')).toBe(true);
+    expect(decodeURIComponent(href)).toContain('Content error: The future of occupied Germany');
+    expect(decodeURIComponent(href)).toContain('Content version: test-1');
+  });
+
+  it('continues', async () => {
+    const { el, count, fixture } = await setup();
+    (el.querySelector('button.primary') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(count()).toBe(1);
+  });
+});
