@@ -1,6 +1,6 @@
 import { Injectable, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
 
-export type DialogRequest = { kind: 'settings' } | { kind: 'notice'; title: string; message: string };
+export type DialogRequest = { kind: 'settings' } | { kind: 'restore' } | { kind: 'notice'; title: string; message: string };
 
 /** Which dialog is open. Only one at a time; opening another replaces it. */
 @Injectable({ providedIn: 'root' })

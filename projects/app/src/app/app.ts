@@ -8,10 +8,14 @@ import { upcomingEvents } from './game/upcoming';
 import { loadBorders, type MapUnitFeature } from './map/map-data';
 import { WorldMap } from './map/world-map';
 import { PhaseReportView } from './report/phase-report';
+import { SaveService } from './saves/save.service';
+import { summarizeSaves } from './saves/save-summary';
 import { SettingsService } from './settings/settings.service';
 import { DialogOutlet } from './shell/dialog-outlet';
 import { DialogService } from './shell/dialog.service';
-import { StartScreen } from './shell/start-screen';
+import { FileDownloader } from './shared/file-downloader';
+import { phaseChoices } from './shell/phase-choices';
+import { StartScreen, type StartRequest } from './shell/start-screen';
 import { TopBar, type MenuItem } from './shell/top-bar';
 
 @Component({
@@ -30,7 +34,17 @@ import { TopBar, type MenuItem } from './shell/top-bar';
           <main class="loading"><p>Loading…</p></main>
         }
         @case ('start') {
-          <app-start-screen [phaseName]="firstPhaseName()" [ready]="game.playableEventCount(game.firstPhase()?.id ?? 1) > 0" (start)="startFirstPhase()" />
+          <app-start-screen
+              [phases]="phases()"
+              [saves]="summaries()"
+              [persistent]="saves.persistent()"
+              (start)="start($event)"
+              (resume)="resume($event)"
+              (exported)="exportTimeline($event)"
+              (deleted)="deleteSave($event)"
+              (imported)="importTimeline($event)"
+              (opened)="openMenu($event)"
+            />
         }
         @default {
           @if (game.world(); as world) {
@@ -52,7 +66,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                 @switch (game.status()) {
                   @case ('event') {
                     @if (game.currentEvent(); as event) {
-                      <app-event-window [event]="event" [countries]="game.content()?.countries ?? []" [showHistorical]="settings.settings().showHistorical" (chose)="game.choose($event)" (expandedChange)="eventExpanded.set($event)" />
+                      <app-event-window [event]="event" [countries]="game.content()?.countries ?? []" [showHistorical]="settings.settings().showHistorical" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)" />
                     }
                   }
                   @case ('result') {
@@ -64,7 +78,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                   }
                   @case ('phase-end') {
                     @if (game.report(); as report) {
-                      <app-phase-report [report]="report" (restart)="game.replayPhase()" />
+                      <app-phase-report [report]="report" (restart)="replay()" />
                     }
                   }
                 }
@@ -103,11 +117,17 @@ export class App {
   /** `inert` as an attribute: jsdom (unit tests) does not implement the `inert` property. */
   protected readonly inertAttr = computed(() => (this.eventExpanded() ? '' : null));
 
-  protected readonly firstPhaseName = computed(() => this.game.firstPhase()?.name ?? '');
-  protected startFirstPhase(): void {
-    const first = this.game.firstPhase();
-    if (first) void this.game.startPhase(first.id);
-  }
+  protected readonly saves = inject(SaveService);
+  private readonly downloader = inject(FileDownloader);
+
+  protected readonly summaries = computed(() => {
+    const content = this.game.content();
+    return content ? summarizeSaves(content, this.saves.saves()) : [];
+  });
+  protected readonly phases = computed(() => {
+    const content = this.game.content();
+    return content ? phaseChoices(content, this.summaries()) : [];
+  });
 
   protected readonly marker = computed(() => this.game.currentEvent()?.location?.point ?? null);
   protected readonly upcoming = computed(() => {
@@ -121,7 +141,60 @@ export class App {
   }
 
   protected openMenu(item: MenuItem): void {
+    if (item === 'start') {
+      this.game.leave();
+      return;
+    }
     this.dialogs.open({ kind: item });
+  }
+
+  protected choose(optionId: string): void {
+    void this.tasks.run(() => this.game.choose(optionId));
+  }
+
+  protected replay(): void {
+    void this.tasks.run(() => this.game.replayPhase());
+  }
+
+  protected start(request: StartRequest): void {
+    void this.tasks.run(async () => {
+      if (request.mode === 'continue' && request.fromSaveId) await this.game.continueFrom(request.fromSaveId);
+      else await this.game.startPhase(request.phaseId);
+      this.showRestoreProblem();
+    });
+  }
+
+  protected resume(saveId: string): void {
+    this.game.restore(saveId);
+    this.showRestoreProblem();
+  }
+
+  protected exportTimeline(saveId: string): void {
+    try {
+      const file = this.saves.exportTimeline(saveId);
+      this.downloader.save(file.filename, file.text);
+    } catch (e) {
+      this.dialogs.open({ kind: 'notice', title: 'This timeline could not be exported', message: (e as Error).message });
+    }
+  }
+
+  protected deleteSave(saveId: string): void {
+    void this.tasks.run(() => this.saves.remove(saveId));
+  }
+
+  protected importTimeline(text: string): void {
+    void this.tasks.run(async () => {
+      try {
+        const save = await this.saves.importText(text);
+        this.resume(save.saveId);
+      } catch (e) {
+        this.dialogs.open({ kind: 'notice', title: 'This file could not be imported', message: (e as Error).message });
+      }
+    });
+  }
+
+  private showRestoreProblem(): void {
+    if (this.game.restoreProblem()) this.dialogs.open({ kind: 'restore' });
   }
 
   protected retryMap(): void {
@@ -135,7 +208,7 @@ export class App {
       this.loadError.set((e as Error).message);
       return;
     }
-    await this.loadMap();
+    await Promise.all([this.saves.refresh(), this.loadMap()]);
   }
 
   private async loadMap(): Promise<void> {

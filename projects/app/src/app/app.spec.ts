@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { berlinEvent, occupationEvent, testContent } from '../testing/test-content';
 import { App } from './app';
+import { FileDownloader } from './shared/file-downloader';
+import { SaveService } from './saves/save.service';
 
 const topology = {
   type: 'Topology',
@@ -28,6 +30,8 @@ async function render() {
   await fixture.whenStable();
   return { fixture, el: fixture.nativeElement as HTMLElement };
 }
+
+const byText = (root: ParentNode, text: string) => [...root.querySelectorAll('button')].find((b) => b.textContent?.trim() === text) as HTMLButtonElement;
 
 describe('App', () => {
   beforeEach(() => localStorage.clear());
@@ -127,5 +131,68 @@ describe('App', () => {
     expect(document.activeElement).toBe(settingsBtn);
     expect(el.querySelector('.historical')?.textContent).toContain('Historical');
     expect(el.querySelector('section.event-window')?.classList.contains('expanded')).toBe(false);
+  });
+
+  it('saves as the player goes and resumes from the start screen', async () => {
+    stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const { fixture, el } = await render();
+    byText(el, 'Begin in September 1945').click();
+    await fixture.whenStable();
+    (el.querySelector('.option') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    byText(el, 'Confirm').click();
+    await fixture.whenStable();
+
+    byText(el.querySelector('.top-bar nav')!, 'Start screen').click();
+    await fixture.whenStable();
+    expect(el.querySelector('.save-state')?.textContent?.trim()).toBe('September 1945 · 1 decision');
+    (el.querySelector('button[aria-label="Resume Phase 1: The postwar settlement"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(el.querySelector('app-event-window h2')?.textContent).toBe('Berlin is cut off');
+  });
+
+  it('asks how to recover a save that no longer fits the content', async () => {
+    stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const saves = TestBed.inject(SaveService);
+    await saves.persist({ ...saves.create(1, 'historical', 'old'), choices: [{ eventId: 'occupation_policy', optionId: 'gone' }] });
+    const { fixture, el } = await render();
+    expect(el.querySelector('.save-state')?.textContent).toContain('This save no longer matches the game content');
+
+    (el.querySelector('button[aria-label="Resume Phase 1: The postwar settlement"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    const dialog = el.querySelector('[role="dialog"]')!;
+    expect(dialog.textContent).toContain('This save was made with content version old, and the game now uses test-1. 0 of 1 decisions still fit.');
+    expect(dialog.textContent).toContain('Replay from the last valid point, or start fresh?');
+    expect(el.querySelector('.app-body')?.hasAttribute('inert')).toBe(true);
+
+    byText(dialog, 'Start fresh').click();
+    await fixture.whenStable();
+    expect(el.querySelector('[role="dialog"]')).toBeNull();
+    expect(el.querySelector('app-event-window h2')?.textContent).toBe('The future of occupied Germany');
+    expect(saves.saves()[0]?.choices).toEqual([]);
+  });
+
+  it('exports a timeline, and explains a file it cannot import', async () => {
+    const downloads: [string, string][] = [];
+    TestBed.configureTestingModule({ providers: [{ provide: FileDownloader, useValue: { save: (name: string, text: string) => downloads.push([name, text]) } }] });
+    stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const saves = TestBed.inject(SaveService);
+    await saves.persist(saves.create(1, 'historical', 'test-1'));
+    const { fixture, el } = await render();
+
+    (el.querySelector('button[aria-label="Export Phase 1: The postwar settlement"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(downloads.length).toBe(1);
+    expect(downloads[0]![0]).toMatch(/^geosim-phase1-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(JSON.parse(downloads[0]![1]).kind).toBe('geosim-timeline');
+
+    const input = el.querySelector('input[type="file"]') as HTMLInputElement;
+    Object.defineProperty(input, 'files', { value: [new File(['not json'], 'bad.json')] });
+    input.dispatchEvent(new Event('change'));
+    await vi.waitFor(() => expect(el.querySelector('[role="dialog"]')).not.toBeNull());
+    await fixture.whenStable();
+    const dialog = el.querySelector('[role="dialog"]')!;
+    expect(dialog.textContent).toContain('This file could not be imported');
+    expect(dialog.textContent).toContain('This file is not valid JSON');
   });
 });

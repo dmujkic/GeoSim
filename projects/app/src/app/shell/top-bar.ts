@@ -1,9 +1,12 @@
 import { Component, computed, input, output } from '@angular/core';
 import { formatYearMonth } from '../shared/format';
 
-export type MenuItem = 'settings';
+export type MenuItem = 'start' | 'settings';
 
-const MENU: { id: MenuItem; label: string }[] = [{ id: 'settings', label: 'Settings' }];
+const MENU: { id: MenuItem; label: string }[] = [
+  { id: 'start', label: 'Start screen' },
+  { id: 'settings', label: 'Settings' },
+];
 
 @Component({
   selector: 'app-top-bar',

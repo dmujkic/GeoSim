@@ -1,7 +1,20 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
+import type { StartMode } from '../game/game.service';
+import { SaveList } from '../saves/save-list';
+import type { SaveSummary } from '../saves/save-summary';
+import { formatYearMonth } from '../shared/format';
+import type { PhaseChoice } from './phase-choices';
+import type { MenuItem } from './top-bar';
+
+export interface StartRequest {
+  phaseId: number;
+  mode: StartMode;
+  fromSaveId?: string;
+}
 
 @Component({
   selector: 'app-start-screen',
+  imports: [SaveList],
   template: `
     <main class="start-screen">
       <h1>GeoSim</h1>
@@ -10,16 +23,60 @@ import { Component, input, output } from '@angular/core';
         history, or try one of the roads not taken. Every event explains why it happened, and the end of each phase compares
         your world with the real one.
       </p>
-      <h2>Phase 1: {{ phaseName() }}</h2>
-      @if (!ready()) {
-        <p class="not-ready">No events are ready for this phase yet. Check back soon.</p>
+      @if (!persistent()) {
+        <p class="banner">This browser is not keeping saves (private browsing can do this). You can still play; export your timeline from the phase report to keep it.</p>
       }
-      <button type="button" class="primary" [disabled]="!ready()" (click)="start.emit()">Begin in September 1945</button>
+      @for (phase of phases(); track phase.id) {
+        <section class="phase-card" [attr.aria-labelledby]="'phase-' + phase.id">
+          <h2 [id]="'phase-' + phase.id">Phase {{ phase.id }}: {{ phase.name }}</h2>
+          @if (!phase.ready) {
+            <p class="not-ready">No events are ready for this phase yet. Check back soon.</p>
+          }
+          <div class="phase-actions">
+            <button type="button" class="primary" [disabled]="!phase.ready" (click)="start.emit({ phaseId: phase.id, mode: 'historical' })">
+              {{ phase.id === firstId() ? 'Begin' : 'Start from history' }} in {{ month(phase.start) }}
+            </button>
+            @if (phase.id !== firstId()) {
+              <button type="button" class="secondary" [disabled]="!phase.ready || !phase.continueFrom" (click)="continueWorld(phase)">Continue my world</button>
+            }
+          </div>
+          @if (phase.id !== firstId() && phase.ready && !phase.continueFrom) {
+            <p class="hint">Finish phase {{ phase.id - 1 }} to continue your own world here.</p>
+          }
+        </section>
+      }
+      <app-save-list [saves]="saves()" (resume)="resume.emit($event)" (exported)="exported.emit($event)" (deleted)="deleted.emit($event)" />
+      <p class="import">
+        <label>Import a timeline file <input type="file" accept=".json,application/json" (change)="onFile($event)" /></label>
+      </p>
+      <nav class="start-links" aria-label="More">
+        <button type="button" class="link-btn" (click)="opened.emit('settings')">Settings</button>
+      </nav>
     </main>
   `,
 })
 export class StartScreen {
-  readonly phaseName = input.required<string>();
-  readonly ready = input(true);
-  readonly start = output<void>();
+  readonly phases = input.required<PhaseChoice[]>();
+  readonly saves = input<SaveSummary[]>([]);
+  readonly persistent = input(true);
+  readonly start = output<StartRequest>();
+  readonly resume = output<string>();
+  readonly exported = output<string>();
+  readonly deleted = output<string>();
+  readonly imported = output<string>();
+  readonly opened = output<MenuItem>();
+
+  protected readonly firstId = computed(() => this.phases()[0]?.id);
+  protected readonly month = formatYearMonth;
+
+  protected continueWorld(phase: PhaseChoice): void {
+    if (phase.continueFrom) this.start.emit({ phaseId: phase.id, mode: 'continue', fromSaveId: phase.continueFrom });
+  }
+
+  protected async onFile(e: Event): Promise<void> {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) this.imported.emit(await file.text());
+  }
 }

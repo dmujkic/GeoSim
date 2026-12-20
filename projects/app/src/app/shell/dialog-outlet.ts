@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, PendingTasks, inject } from '@angular/core';
+import { GameService } from '../game/game.service';
 import { SettingsPanel } from '../settings/settings-panel';
 import { Dialog } from './dialog';
 import { DialogService, type DialogRequest } from './dialog.service';
@@ -10,6 +11,20 @@ import { DialogService, type DialogRequest } from './dialog.service';
   template: `
     @if (request('settings')) {
       <app-dialog heading="Settings" (closed)="dialogs.close()"><app-settings-panel /></app-dialog>
+    } @else if (request('restore')) {
+      @if (game.restoreProblem(); as problem) {
+        <app-dialog heading="This save needs attention" (closed)="cancelRestore()">
+          <p>{{ problem.message }}</p>
+          <p>{{ problem.canReplay ? 'Replay from the last valid point, or start fresh?' : 'You can start this phase again from the beginning.' }}</p>
+          <div class="dialog-actions">
+            @if (problem.canReplay) {
+              <button type="button" class="primary" (click)="resolveRestore('replay')">Replay from the last valid point</button>
+            }
+            <button type="button" [class]="problem.canReplay ? 'secondary' : 'primary'" (click)="resolveRestore('fresh')">Start fresh</button>
+            <button type="button" class="secondary" (click)="cancelRestore()">Cancel</button>
+          </div>
+        </app-dialog>
+      }
     } @else if (request('notice'); as notice) {
       <app-dialog [heading]="notice.title" (closed)="dialogs.close()">
         <p>{{ notice.message }}</p>
@@ -20,6 +35,18 @@ import { DialogService, type DialogRequest } from './dialog.service';
 })
 export class DialogOutlet {
   protected readonly dialogs = inject(DialogService);
+  protected readonly game = inject(GameService);
+  private readonly tasks = inject(PendingTasks);
+
+  protected resolveRestore(action: 'replay' | 'fresh'): void {
+    this.dialogs.close();
+    void this.tasks.run(() => this.game.resolveRestore(action));
+  }
+
+  protected cancelRestore(): void {
+    this.game.dismissRestore();
+    this.dialogs.close();
+  }
 
   /** The open request if it is of this kind, typed for the template. */
   protected request<K extends DialogRequest['kind']>(kind: K): Extract<DialogRequest, { kind: K }> | null {
