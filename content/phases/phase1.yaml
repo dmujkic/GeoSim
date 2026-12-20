@@ -1,0 +1,16 @@
+# Starting values are provisional placeholders; plan 3 researches and replaces them.
+id: 1
+name: The postwar settlement
+start: 1945-09
+end: 1949-12
+historicalStart:
+  world: { tension: 25, nuclearRisk: 15, decolonization: 10 }
+  flags: [occupation_zones]
+  relations: { "SUN:USA": 30, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35 }
+  wars: []
+  countries:
+    USA: { stability: 80, economy: 90, military: 90, freedom: 75, alignment: west, alignmentStrength: 100, government: democracy, population: 140, nuclear: true }
+    SUN: { stability: 65, economy: 35, military: 95, freedom: 5, alignment: east, alignmentStrength: 100, government: communist, population: 170, nuclear: false }
+    GBR: { stability: 70, economy: 45, military: 60, freedom: 80, alignment: west, alignmentStrength: 90, government: democracy, population: 49, nuclear: false }
+    FRA: { stability: 50, economy: 30, military: 35, freedom: 70, alignment: west, alignmentStrength: 60, government: democracy, population: 40, nuclear: false }
+    DEU: { stability: 20, economy: 10, military: 0, freedom: 20, alignment: nonaligned, alignmentStrength: 0, government: occupied, population: 65, nuclear: false }

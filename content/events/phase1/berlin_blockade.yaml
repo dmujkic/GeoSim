@@ -1,0 +1,53 @@
+events:
+  - id: berlin_blockade
+    slot: berlin_crisis_1948
+    type: anchor
+    window: { from: 1948-06, to: 1948-07 }
+    location: { country: DEU, point: [13.4, 52.5] }
+    decider: USA
+    requires: { flag: occupation_zones }
+    title: Berlin Blockade
+    summary: The Soviet Union has cut all road, rail and canal access to West Berlin.
+    context:
+      whyNow: >-
+        On 20 June 1948 the Western powers introduced the Deutsche Mark in their zones. Stalin saw
+        this as a step toward a separate West German state, and on 24 June Soviet forces blocked
+        all land and water routes into the western sectors of Berlin, which lay deep inside the
+        Soviet zone.
+      actors: [Harry S. Truman, Joseph Stalin, Lucius D. Clay, Ernst Reuter]
+    whatHappened: >-
+      The United States and Britain chose an airlift. Over about eleven months they flew some
+      2.3 million tons of supplies into the city. Stalin lifted the blockade on 12 May 1949.
+      General Lucius Clay had proposed forcing an armed convoy through, but Truman rejected it as
+      too risky.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Berlin Airlift, 1948–1949"'
+        url: https://history.state.gov/milestones/1945-1952/berlin-airlift
+      - citation: 'Daniel F. Harrington, "Berlin on the Brink: The Blockade, the Airlift, and the Early Cold War" (University Press of Kentucky, 2012)'
+    review: { status: draft }
+    options:
+      - id: airlift
+        label: Organize an airlift
+        description: Supply the two million people of West Berlin entirely by air.
+        historical: true
+        plausibility: real
+        outcomeText: Cargo planes begin landing in West Berlin around the clock.
+        effects: { world.tension: 5 }
+        setFlags: [berlin_airlift]
+      - id: convoy
+        label: Force an armed convoy through
+        description: Send an armed column down the autobahn and dare the Soviets to stop it.
+        proposedBy: Lucius D. Clay
+        plausibility: real
+        plausibilityNote: General Clay proposed this; Truman and his advisers judged it too likely to start a war.
+        outcomeText: Soviet troops block the road. Neither side fires, but tension soars.
+        effects: { world.tension: 15 }
+        setFlags: [berlin_convoy]
+      - id: withdraw
+        label: Negotiate a withdrawal from Berlin
+        description: Accept that Berlin cannot be held and negotiate an exit.
+        plausibility: real
+        plausibilityNote: Some officials in Washington doubted that Berlin could be held.
+        outcomeText: The Western powers leave Berlin, and allies across Europe question American resolve.
+        effects: { world.tension: -5, USA.stability: -5 }
+        setFlags: [berlin_withdrawal]

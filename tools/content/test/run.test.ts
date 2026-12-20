@@ -1,0 +1,48 @@
+import { describe, it, expect } from 'vitest';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { runCli, formatIssue } from '../src/run';
+import { VALID_FILES, writeContent } from './helpers';
+
+async function setup(files = VALID_FILES) {
+  const contentDir = await writeContent(files);
+  const lines: string[] = [];
+  return { contentDir, outFile: join(contentDir, 'out', 'content.json'), log: (l: string) => lines.push(l), lines };
+}
+
+describe('runCli', () => {
+  it('checks valid content', async () => {
+    const opts = await setup();
+    expect(await runCli(['check'], opts)).toBe(0);
+    expect(opts.lines.at(-1)).toBe('0 error(s), 0 warning(s)');
+  });
+
+  it('builds all events, or only ai-verified ones with --production', async () => {
+    const opts = await setup();
+    expect(await runCli(['build'], opts)).toBe(0);
+    expect(JSON.parse(await readFile(opts.outFile, 'utf8')).events).toHaveLength(3);
+    expect(await runCli(['build', '--production'], opts)).toBe(0);
+    const built = JSON.parse(await readFile(opts.outFile, 'utf8'));
+    expect(built.version).toBe('0.0.1-test');
+    expect(built.events.map((e: { id: string }) => e.id)).toEqual(['occupation_policy']);
+  });
+
+  it('fails on invalid content', async () => {
+    const opts = await setup({ ...VALID_FILES, 'flags.yaml': 'flags: []\n' });
+    expect(await runCli(['check'], opts)).toBe(1);
+    expect(opts.lines.some((l) => l.startsWith('ERROR [occupation_policy]: Option "rebuild": unknown flag "germany_divided"'))).toBe(true);
+  });
+
+  it('prints usage for unknown commands', async () => {
+    const opts = await setup();
+    expect(await runCli(['deploy'], opts)).toBe(2);
+    expect(opts.lines).toEqual(['Usage: content <check|build> [--production]']);
+  });
+});
+
+describe('formatIssue', () => {
+  it('includes the file and event when present', () => {
+    expect(formatIssue({ level: 'warning', message: 'm', file: 'f.yaml', eventId: 'e' })).toBe('WARNING [f.yaml e]: m');
+    expect(formatIssue({ level: 'error', message: 'm' })).toBe('ERROR: m');
+  });
+});
