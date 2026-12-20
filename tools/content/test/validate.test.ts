@@ -70,6 +70,45 @@ describe('validateContent', () => {
     );
   });
 
+  it('rejects effects on undeclared wars', () => {
+    const b = edit((b) => {
+      const airlift = event(b, 'berlin_crisis').options[0]!;
+      airlift.endWar = 'korea';
+      airlift.later = [{ in: '6m', addCasualties: { korea: 10 } }];
+    });
+    expect(errors(b)).toEqual(expect.arrayContaining(['Option "airlift": unknown war "korea"', 'Option "airlift" later: unknown war "korea"']));
+  });
+
+  it('accepts effects on wars declared in a phase start or by startWar', () => {
+    const b = edit((b) => {
+      b.phases[0]!.historicalStart.wars = [{ id: 'civil', sides: [['USA'], ['SUN']], start: '1945-09', casualties: 0 }];
+      event(b, 'berlin_crisis').options[0]!.addCasualties = { civil: 5 };
+      const convoy = event(b, 'berlin_crisis').options[1]!;
+      convoy.startWar = { id: 'berlin_war', sides: [['USA'], ['SUN']] };
+      convoy.later = [{ in: '3m', endWar: 'berlin_war' }];
+    });
+    expect(validateContent(b)).toEqual([]);
+  });
+
+  it('rejects duplicate war ids in a phase start', () => {
+    const b = edit((b) => {
+      const war = { id: 'civil', sides: [['USA'], ['SUN']] as [string[], string[]], start: '1945-09', casualties: 0 };
+      b.phases[0]!.historicalStart.wars = [war, structuredClone(war)];
+    });
+    expect(errors(b)).toContain('Phase 1 wars: duplicate war id "civil"');
+  });
+
+  it('warns when more than one option starts the same war', () => {
+    const b = edit((b) => {
+      const startWar = { id: 'berlin_war', sides: [['USA'], ['SUN']] as [string[], string[]] };
+      event(b, 'berlin_crisis').options[1]!.startWar = startWar;
+      event(b, 'neutrality_talks').options[1]!.startWar = structuredClone(startWar);
+    });
+    const issues = validateContent(b);
+    expect(issues.filter((i) => i.level === 'error')).toEqual([]);
+    expect(issues).toContainEqual({ level: 'warning', message: 'War id "berlin_war" is started by more than one option' });
+  });
+
   it('checks windows against the phase', () => {
     const b = edit((b) => {
       event(b, 'berlin_crisis').window = { from: '1946-03', to: '1947-06' };

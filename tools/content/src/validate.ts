@@ -1,4 +1,4 @@
-import { parsePath, isNumericPath, compareYM, relationKey, type ContentBundle, type Condition, type Effect } from '@geosim/engine';
+import { parsePath, isNumericPath, compareYM, relationKey, type ContentBundle, type Condition, type Effect, type OptionDef } from '@geosim/engine';
 import type { Issue } from './issues';
 import { explorePhase } from './explore';
 
@@ -21,6 +21,15 @@ export function validateContent(b: ContentBundle): Issue[] {
   dupes(b.flags.map((f) => f.id), 'flag');
   dupes(b.countries.map((c) => c.id), 'country');
   dupes(b.codex.map((c) => c.id), 'codex entry');
+
+  const effectsOf = (o: OptionDef): Effect[] => [o, ...(o.later ?? [])];
+  const startedWars = b.events.flatMap((e) => e.options.flatMap(effectsOf)).flatMap((x) => (x.startWar ? [x.startWar.id] : []));
+  const warIds = new Set([...b.phases.flatMap((p) => p.historicalStart.wars.map((w) => w.id)), ...startedWars]);
+  for (const id of new Set(startedWars)) {
+    if (startedWars.filter((x) => x === id).length > 1) {
+      issues.push({ level: 'warning', message: `War id "${id}" is started by more than one option` });
+    }
+  }
 
   const checkFlag = (flag: string, where: string, eventId?: string) => {
     if (!flagIds.has(flag)) error(`${where}: unknown flag "${flag}"`, eventId);
@@ -50,6 +59,9 @@ export function validateContent(b: ContentBundle): Issue[] {
     [...(e.setFlags ?? []), ...(e.clearFlags ?? [])].forEach((f) => checkFlag(f, where, eventId));
     Object.keys(e.setCountry ?? {}).forEach((c) => checkCountry(c, where, eventId));
     e.startWar?.sides.flat().forEach((c) => checkCountry(c, where, eventId));
+    [...(e.endWar ? [e.endWar] : []), ...Object.keys(e.addCasualties ?? {})].forEach((id) => {
+      if (!warIds.has(id)) error(`${where}: unknown war "${id}"`, eventId);
+    });
   };
 
   for (const phase of b.phases) {
@@ -66,6 +78,11 @@ export function validateContent(b: ContentBundle): Issue[] {
       else if (key !== relationKey(a, b)) error(`${where} relations: key "${key}" must be written in sorted order as "${relationKey(a, b)}"`);
     }
     start.wars.forEach((w) => w.sides.flat().forEach((c) => checkCountry(c, `${where} wars`)));
+    const warSeen = new Set<string>();
+    for (const w of start.wars) {
+      if (warSeen.has(w.id)) error(`${where} wars: duplicate war id "${w.id}"`);
+      warSeen.add(w.id);
+    }
   }
 
   for (const e of b.events) {
