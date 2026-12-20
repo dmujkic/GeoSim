@@ -24,6 +24,14 @@ describe('GameService', () => {
     expect(game.playableEventCount(1)).toBe(0);
   });
 
+  it('exposes its state read-only', () => {
+    for (const state of [game.content, game.world, game.currentEvent, game.lastResult]) {
+      expect('set' in state).toBe(false);
+    }
+    // @ts-expect-error state changes only through the service's methods
+    expect(() => game.world.set(null)).toThrow();
+  });
+
   it('refuses to start without content', () => {
     expect(() => game.startPhase(1)).toThrow('Content is not loaded');
   });

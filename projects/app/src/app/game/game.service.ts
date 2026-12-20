@@ -36,10 +36,15 @@ export type GameStatus = 'loading' | 'start' | 'event' | 'result' | 'phase-end';
 
 @Injectable({ providedIn: 'root' })
 export class GameService {
-  readonly content = signal<ContentBundle | null>(null);
-  readonly world = signal<WorldState | null>(null);
-  readonly currentEvent = signal<EventDef | null>(null);
-  readonly lastResult = signal<ChoiceResult | null>(null);
+  private readonly _content = signal<ContentBundle | null>(null);
+  private readonly _world = signal<WorldState | null>(null);
+  private readonly _currentEvent = signal<EventDef | null>(null);
+  private readonly _lastResult = signal<ChoiceResult | null>(null);
+
+  readonly content = this._content.asReadonly();
+  readonly world = this._world.asReadonly();
+  readonly currentEvent = this._currentEvent.asReadonly();
+  readonly lastResult = this._lastResult.asReadonly();
 
   readonly status = computed<GameStatus>(() => {
     if (!this.content()) return 'loading';
@@ -81,15 +86,15 @@ export class GameService {
   }
 
   load(content: ContentBundle): void {
-    this.content.set(content);
-    this.world.set(null);
-    this.currentEvent.set(null);
-    this.lastResult.set(null);
+    this._content.set(content);
+    this._world.set(null);
+    this._currentEvent.set(null);
+    this._lastResult.set(null);
   }
 
   startPhase(phaseId = 1): void {
     const content = this.requireContent();
-    this.lastResult.set(null);
+    this._lastResult.set(null);
     this.advance(createWorld(content, phaseId));
   }
 
@@ -98,15 +103,15 @@ export class GameService {
     const event = this.currentEvent();
     if (!world || !event) throw new Error('There is no event to decide');
     const after = chooseOption(world, event, optionId);
-    this.lastResult.set({ event, optionId, before: world, after });
-    this.world.set(after);
-    this.currentEvent.set(null);
+    this._lastResult.set({ event, optionId, before: world, after });
+    this._world.set(after);
+    this._currentEvent.set(null);
   }
 
   continue(): void {
     const world = this.world();
     if (!world) return;
-    this.lastResult.set(null);
+    this._lastResult.set(null);
     this.advance(world);
   }
 
@@ -114,11 +119,11 @@ export class GameService {
     const content = this.requireContent();
     const next = findNextEvent(world, content);
     if (next) {
-      this.world.set(next.world);
-      this.currentEvent.set(next.event);
+      this._world.set(next.world);
+      this._currentEvent.set(next.event);
     } else {
-      this.world.set(endPhase(world, content));
-      this.currentEvent.set(null);
+      this._world.set(endPhase(world, content));
+      this._currentEvent.set(null);
     }
   }
 
