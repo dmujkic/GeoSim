@@ -3,6 +3,19 @@ import { loadContent } from '../src/loader';
 import { VALID_FILES, writeContent } from './helpers';
 
 describe('loadContent', () => {
+  it('loads optional map units', async () => {
+    const { bundle, issues } = await loadContent(
+      await writeContent({ ...VALID_FILES, 'map-units.yaml': 'units:\n  - { gwcode: 2, country: USA }\n  - { gwcode: 750, country: USA, to: 1947-08 }\n' }),
+    );
+    expect(issues).toEqual([]);
+    expect(bundle?.mapUnits).toEqual([{ gwcode: 2, country: 'USA' }, { gwcode: 750, country: 'USA', to: '1947-08' }]);
+  });
+
+  it('defaults map units to an empty list', async () => {
+    const { bundle } = await loadContent(await writeContent(VALID_FILES));
+    expect(bundle?.mapUnits).toEqual([]);
+  });
+
   it('loads a valid content folder', async () => {
     const { bundle, issues } = await loadContent(await writeContent(VALID_FILES));
     expect(issues).toEqual([]);

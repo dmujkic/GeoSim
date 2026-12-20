@@ -1,0 +1,18 @@
+# Which game country each CShapes map unit belongs to, by Gleditsch–Ward code (gwcode).
+# Colonies map to the country that ruled them. `from`/`to` limit an entry to part of the time.
+# Plan 3 completes this list for phase 1.
+units:
+  - { gwcode: 2, country: USA }    # United States of America
+  - { gwcode: 3, country: USA }    # Alaska
+  - { gwcode: 4, country: USA }    # Hawaii
+  - { gwcode: 365, country: SUN }  # Russia (Soviet Union)
+  - { gwcode: 200, country: GBR }  # United Kingdom
+  - { gwcode: 220, country: FRA }  # France
+  - { gwcode: 260, country: DEU }  # German Federal Republic (western zones before 1949)
+  - { gwcode: 265, country: DEU }  # German Democratic Republic (Soviet zone before 1949)
+  - { gwcode: 615, country: FRA }  # Algeria
+  - { gwcode: 616, country: FRA }  # Tunisia
+  - { gwcode: 600, country: FRA }  # Morocco (French protectorate)
+  - { gwcode: 501, country: GBR }  # Kenya
+  - { gwcode: 475, country: GBR }  # Nigeria
+  - { gwcode: 750, country: GBR, to: 1947-08 }  # British India, until independence

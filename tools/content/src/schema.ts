@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Condition, EventDef, PhaseDef, CodexEntry } from '@geosim/engine';
+import type { Condition, EventDef, PhaseDef, CodexEntry, MapUnit } from '@geosim/engine';
 
 const ym = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'must be YYYY-MM');
 const code = z.string().regex(/^[A-Z]{3}$/, 'must be a 3-letter country code');
@@ -115,7 +115,12 @@ export const codexEntrySchema = z.strictObject({
   sources: z.array(sourceSchema).optional(),
 });
 
+export const mapUnitsFileSchema = z.strictObject({
+  units: z.array(z.strictObject({ gwcode: z.number().int().positive(), country: code, from: ym.optional(), to: ym.optional() })),
+});
+
 // Compile-time checks that the schemas match the engine's types.
 export const _eventMatches = (e: z.infer<typeof eventSchema>): Omit<EventDef, 'phase'> => e;
 export const _phaseMatches = (p: z.infer<typeof phaseSchema>): PhaseDef => p;
 export const _codexMatches = (c: z.infer<typeof codexEntrySchema>): CodexEntry => c;
+export const _mapUnitMatches = (u: z.infer<typeof mapUnitsFileSchema>['units'][number]): MapUnit => u;

@@ -2,9 +2,9 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import { compareIds, type ContentBundle, type EventDef, type PhaseDef, type CodexEntry } from '@geosim/engine';
+import { compareIds, type ContentBundle, type EventDef, type PhaseDef, type CodexEntry, type MapUnit } from '@geosim/engine';
 import type { Issue } from './issues';
-import { manifestSchema, countriesFileSchema, flagsFileSchema, phaseSchema, eventFileSchema, codexEntrySchema } from './schema';
+import { manifestSchema, countriesFileSchema, flagsFileSchema, phaseSchema, eventFileSchema, codexEntrySchema, mapUnitsFileSchema } from './schema';
 
 async function listYaml(dir: string): Promise<string[]> {
   try {
@@ -73,9 +73,14 @@ export async function loadContent(dir: string): Promise<{ bundle: ContentBundle 
     if (entry) codex.push(entry);
   }
 
+  let mapUnits: MapUnit[] = [];
+  if ((await listYaml(dir)).includes('map-units.yaml')) {
+    mapUnits = (await read('map-units.yaml', mapUnitsFileSchema))?.units ?? [];
+  }
+
   if (issues.length > 0 || !manifest || !countries || !flags) return { bundle: null, issues };
   return {
-    bundle: { version: manifest.version, phases, events, flags: flags.flags, countries: countries.countries, codex },
+    bundle: { version: manifest.version, phases, events, flags: flags.flags, countries: countries.countries, codex, mapUnits },
     issues,
   };
 }

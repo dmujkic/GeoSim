@@ -37,14 +37,25 @@ describe('runCli', () => {
   it('prints usage for unknown commands', async () => {
     const opts = await setup();
     expect(await runCli(['deploy'], opts)).toBe(2);
-    expect(opts.lines).toEqual(['Usage: content <check|build> [--production]']);
+    expect(opts.lines).toEqual(['Usage: content <check|build> [--production] [--out=<file>]']);
   });
 
   it('rejects unknown flags without building', async () => {
     const opts = await setup();
     expect(await runCli(['build', '--prodution'], opts)).toBe(2);
-    expect(opts.lines).toEqual(['Usage: content <check|build> [--production]']);
+    expect(opts.lines).toEqual(['Usage: content <check|build> [--production] [--out=<file>]']);
     await expect(access(opts.outFile)).rejects.toThrow();
+  });
+
+  it('writes to --out=, resolved against cwd', async () => {
+    const opts = await setup();
+    expect(await runCli(['build', '--out=custom/out.json'], { ...opts, cwd: opts.contentDir })).toBe(0);
+    expect(JSON.parse(await readFile(join(opts.contentDir, 'custom', 'out.json'), 'utf8')).version).toBe('0.0.1-test');
+  });
+
+  it('rejects an empty --out=', async () => {
+    const opts = await setup();
+    expect(await runCli(['build', '--out='], opts)).toBe(2);
   });
 });
 

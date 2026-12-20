@@ -209,4 +209,32 @@ describe('validateContent', () => {
       message: 'Not reached by the historical path or any single-choice deviation',
     });
   });
+  it('checks map units', () => {
+    const b = edit((b) => {
+      b.mapUnits = [
+        { gwcode: 2, country: 'USA' },
+        { gwcode: 220, country: 'FRA' },
+        { gwcode: 750, country: 'USA', from: '1947-09', to: '1947-08' },
+        { gwcode: 365, country: 'SUN', to: '1946-01' },
+        { gwcode: 365, country: 'SUN', from: '1945-12' },
+      ];
+    });
+    expect(errors(b)).toEqual(
+      expect.arrayContaining([
+        'Map unit 220: unknown country "FRA"',
+        'Map unit 750: from 1947-09 is after to 1947-08',
+        'Map unit 365 has overlapping entries',
+      ]),
+    );
+  });
+
+  it('accepts non-overlapping map unit periods', () => {
+    const b = edit((b) => {
+      b.mapUnits = [
+        { gwcode: 365, country: 'SUN', to: '1945-12' },
+        { gwcode: 365, country: 'USA', from: '1946-01' },
+      ];
+    });
+    expect(validateContent(b)).toEqual([]);
+  });
 });

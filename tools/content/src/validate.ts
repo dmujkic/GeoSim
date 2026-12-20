@@ -126,6 +126,18 @@ export function validateContent(b: ContentBundle): Issue[] {
     for (const link of e.codexLinks ?? []) if (!codexIds.has(link)) error(`Unknown codex entry "${link}"`, e.id);
   }
 
+  const units = b.mapUnits ?? [];
+  const lo = (u: { from?: string }) => u.from ?? '0000-01';
+  const hi = (u: { to?: string }) => u.to ?? '9999-12';
+  units.forEach((u, i) => {
+    if (!countryIds.has(u.country)) error(`Map unit ${u.gwcode}: unknown country "${u.country}"`);
+    if (u.from && u.to && compareYM(u.from, u.to) > 0) error(`Map unit ${u.gwcode}: from ${u.from} is after to ${u.to}`);
+    const overlaps = units.some(
+      (o, j) => j > i && o.gwcode === u.gwcode && compareYM(lo(u), hi(o)) <= 0 && compareYM(lo(o), hi(u)) <= 0,
+    );
+    if (overlaps) error(`Map unit ${u.gwcode} has overlapping entries`);
+  });
+
   if (issues.some((i) => i.level === 'error')) return issues;
 
   for (const phase of b.phases) {
