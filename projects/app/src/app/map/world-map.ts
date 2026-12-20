@@ -95,6 +95,12 @@ export class WorldMap {
   constructor() {
     afterNextRender(() => {
       const behavior = zoom<SVGSVGElement, unknown>()
+        // Work in viewBox units: without an explicit extent d3-zoom uses the rendered pixel size,
+        // which would not match translateExtent below.
+        .extent([
+          [0, 0],
+          [WIDTH, HEIGHT],
+        ])
         .scaleExtent([1, 8])
         .translateExtent([
           [0, 0],
