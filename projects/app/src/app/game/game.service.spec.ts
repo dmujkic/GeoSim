@@ -1,12 +1,19 @@
 import { TestBed } from '@angular/core/testing';
+import { compareIndicators, indicators, runBaseline, type SaveGame } from '@geosim/engine';
 import { testContent } from '../../testing/test-content';
+import { MemorySaveRepository } from '../saves/memory-save-repository';
+import { SAVE_REPOSITORY } from '../saves/save-repository';
+import { SaveService } from '../saves/save.service';
 import { GameService } from './game.service';
 
 describe('GameService', () => {
   let game: GameService;
+  let saves: SaveService;
 
   beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [{ provide: SAVE_REPOSITORY, useFactory: () => new MemorySaveRepository() }] });
     game = TestBed.inject(GameService);
+    saves = TestBed.inject(SaveService);
   });
 
   it('is loading until content arrives, then waits for a start', () => {
@@ -105,5 +112,178 @@ describe('GameService', () => {
     expect(game.status()).toBe('event');
     expect(game.lastResult()).toBeNull();
     expect(game.world()?.log).toEqual([]);
+  });
+
+  it('derives the first phase from content', () => {
+    expect(game.firstPhase()).toBeNull();
+    game.load({ ...testContent, phases: [...testContent.phases].reverse() });
+    expect(game.firstPhase()?.id).toBe(1);
+  });
+
+  it('autosaves when a phase starts and after every choice', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    const id = game.save()?.saveId;
+    expect(saves.saves()).toEqual([expect.objectContaining({ saveId: id, phase: 1, startMode: 'historical', choices: [] })]);
+    await game.choose('rebuild');
+    expect(game.choices()).toEqual([{ eventId: 'occupation_policy', optionId: 'rebuild' }]);
+    expect(saves.saves()[0]?.choices).toEqual([{ eventId: 'occupation_policy', optionId: 'rebuild' }]);
+  });
+
+  it('resumes a save at the event that was waiting', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    await game.choose('rebuild');
+    const id = game.save()!.saveId;
+    game.leave();
+    expect(game.status()).toBe('start');
+    game.restore(id);
+    expect(game.restoreProblem()).toBeNull();
+    expect(game.status()).toBe('event');
+    expect(game.currentEvent()?.id).toBe('berlin_crisis');
+    expect(game.world()?.flags).toContain('germany_divided');
+    expect(game.choices().length).toBe(1);
+  });
+
+  it('opens a finished save at its report', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    await game.choose('pastoralize');
+    game.continue();
+    const id = game.save()!.saveId;
+    game.leave();
+    game.restore(id);
+    expect(game.status()).toBe('phase-end');
+    expect(game.report()?.diff.choices.map((c) => c.eventId)).toEqual(['occupation_policy']);
+  });
+
+  it('offers to replay from the last valid point when the content changed', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    await game.choose('rebuild');
+    const save = { ...game.save()!, contentVersion: 'old', choices: [...game.save()!.choices, { eventId: 'berlin_crisis', optionId: 'gone' }] };
+    await saves.persist(save);
+    game.leave();
+
+    game.restore(save.saveId);
+    expect(game.status()).toBe('start');
+    expect(game.restoreProblem()).toEqual({
+      message: 'This save was made with content version old, and the game now uses test-1. 1 of 2 decisions still fit.',
+      validChoices: 1,
+      totalChoices: 2,
+      canReplay: true,
+    });
+    await game.resolveRestore('replay');
+    expect(game.restoreProblem()).toBeNull();
+    expect(game.currentEvent()?.id).toBe('berlin_crisis');
+    expect(saves.saves()[0]).toMatchObject({ saveId: save.saveId, contentVersion: 'test-1', choices: [{ eventId: 'occupation_policy', optionId: 'rebuild' }] });
+  });
+
+  it('can start a broken save fresh, keeping the save', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    const save: SaveGame = { ...game.save()!, choices: [{ eventId: 'occupation_policy', optionId: 'gone' }] };
+    await saves.persist(save);
+    game.leave();
+    game.restore(save.saveId);
+    expect(game.restoreProblem()?.message).toBe('This save does not match the game content. 0 of 1 decisions still fit.');
+    await game.resolveRestore('fresh');
+    expect(game.save()?.saveId).toBe(save.saveId);
+    expect(game.currentEvent()?.id).toBe('occupation_policy');
+    expect(saves.saves()[0]?.choices).toEqual([]);
+  });
+
+  it('explains a save that cannot be rebuilt at all, and can only start fresh', async () => {
+    game.load(testContent);
+    const orphan = { ...saves.create(2, 'continue', 'test-1', 'deleted') };
+    await saves.persist(orphan);
+    game.restore(orphan.saveId);
+    expect(game.restoreProblem()).toEqual({
+      message: "This save can't be rebuilt: The earlier phase this save continues from has been deleted",
+      validChoices: 0,
+      totalChoices: 0,
+      canReplay: false,
+    });
+    await game.resolveRestore('fresh');
+    expect(game.save()).toMatchObject({ phase: 2, startMode: 'historical' });
+    expect(game.currentEvent()?.id).toBe('aid_question');
+  });
+
+  it('can dismiss a restore problem', async () => {
+    game.load(testContent);
+    game.restore('missing');
+    expect(game.restoreProblem()?.canReplay).toBe(false);
+    game.dismissRestore();
+    expect(game.restoreProblem()).toBeNull();
+    expect(game.status()).toBe('start');
+  });
+
+  it('continues into the next phase with the player world, compared with history', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    await game.choose('pastoralize');
+    game.continue();
+    expect(game.nextPhase()?.id).toBe(2);
+    const first = game.save()!;
+
+    await game.startPhase(2, 'continue');
+    expect(game.save()).toMatchObject({ phase: 2, startMode: 'continue', previousSaveId: first.saveId });
+    expect(game.world()?.flags).toContain('germany_neutral');
+    expect(game.currentEvent()?.id).toBe('aid_question');
+    expect(game.choices()).toEqual([]);
+    // History has Germany divided, not neutral: the continued world starts out diverged.
+    expect(game.divergence()).toBeGreaterThan(0);
+
+    await game.choose('fund');
+    expect(game.choices()).toEqual([{ eventId: 'aid_question', optionId: 'fund' }]);
+    game.continue();
+    expect(game.status()).toBe('phase-end');
+    expect(game.nextPhase()).toBeNull();
+    expect(game.report()?.indicators).toEqual(compareIndicators(indicators(game.world()!), indicators(runBaseline(testContent, 2))));
+    expect(game.report()?.divergence).toBeGreaterThan(0);
+  });
+
+  it('only continues from a finished previous phase', async () => {
+    game.load(testContent);
+    expect(() => game.startPhase(2, 'continue')).toThrow('Phase 2 can only continue from a finished phase 1');
+    await game.startPhase(1);
+    expect(() => game.startPhase(2, 'continue')).toThrow('Phase 2 can only continue from a finished phase 1');
+  });
+
+  it('continues from a finished save chosen on the start screen', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    await game.choose('rebuild');
+    game.continue();
+    await game.choose('airlift');
+    game.continue();
+    const first = game.save()!.saveId;
+    game.leave();
+    await game.continueFrom(first);
+    expect(game.save()).toMatchObject({ phase: 2, startMode: 'continue', previousSaveId: first });
+    expect(game.currentEvent()?.id).toBe('aid_question');
+  });
+
+  it('replays a phase from the same start in a new save', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    await game.choose('pastoralize');
+    game.continue();
+    const first = game.save()!.saveId;
+    await game.replayPhase();
+    expect(game.save()?.saveId).not.toBe(first);
+    expect(game.currentEvent()?.id).toBe('occupation_policy');
+    expect(game.choices()).toEqual([]);
+    expect(saves.saves().length).toBe(2);
+  });
+
+  it('keeps showing divergence at the end of a diverged phase', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    await game.choose('pastoralize');
+    game.continue();
+    expect(game.status()).toBe('phase-end');
+    expect(game.divergence()).toBeGreaterThan(0);
+    expect(game.divergence()).toBe(game.report()?.divergence);
   });
 });

@@ -1,4 +1,4 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import {
   baselineAt,
   choose as chooseOption,
@@ -10,13 +10,18 @@ import {
   getPhase,
   indicators,
   keyDivergences,
+  loadTimeline,
   runBaseline,
+  type Choice,
   type ContentBundle,
   type EventDef,
   type IndicatorComparison,
+  type PhaseDef,
   type PhaseDiff,
+  type SaveGame,
   type WorldState,
 } from '@geosim/engine';
+import { SaveService } from '../saves/save.service';
 
 export interface ChoiceResult {
   event: EventDef;
@@ -33,18 +38,47 @@ export interface PhaseReport {
 }
 
 export type GameStatus = 'loading' | 'start' | 'event' | 'result' | 'phase-end';
+export type StartMode = SaveGame['startMode'];
+
+/** Why a save could not be resumed as it was (spec §10). */
+export interface RestoreProblem {
+  message: string;
+  /** How many of the save's decisions still replay with this content. */
+  validChoices: number;
+  totalChoices: number;
+  /** False when nothing of the save can be rebuilt, so only starting fresh is possible. */
+  canReplay: boolean;
+}
+
+interface PendingRestore {
+  save: SaveGame | null;
+  /** The starting world of the save's phase, when it can be rebuilt. */
+  start: WorldState | null;
+  /** The world after the decisions that still replay. */
+  replayed: WorldState | null;
+  applied: number;
+}
 
 @Injectable({ providedIn: 'root' })
 export class GameService {
+  private readonly saves = inject(SaveService);
+
   private readonly _content = signal<ContentBundle | null>(null);
   private readonly _world = signal<WorldState | null>(null);
   private readonly _currentEvent = signal<EventDef | null>(null);
   private readonly _lastResult = signal<ChoiceResult | null>(null);
+  private readonly _save = signal<SaveGame | null>(null);
+  /** The world this phase started from; its log length marks where this phase's decisions begin. */
+  private readonly _phaseStart = signal<WorldState | null>(null);
+  private readonly _restoreProblem = signal<RestoreProblem | null>(null);
+  private pendingRestore: PendingRestore | null = null;
 
   readonly content = this._content.asReadonly();
   readonly world = this._world.asReadonly();
   readonly currentEvent = this._currentEvent.asReadonly();
   readonly lastResult = this._lastResult.asReadonly();
+  readonly save = this._save.asReadonly();
+  readonly restoreProblem = this._restoreProblem.asReadonly();
 
   readonly status = computed<GameStatus>(() => {
     if (!this.content()) return 'loading';
@@ -58,6 +92,24 @@ export class GameService {
     const content = this.content();
     const world = this.world();
     return content && world ? getPhase(content, world.phase) : null;
+  });
+
+  readonly firstPhase = computed<PhaseDef | null>(() => [...(this.content()?.phases ?? [])].sort((a, b) => a.id - b.id)[0] ?? null);
+
+  /** The phase after the current one, when the content has events for it. */
+  readonly nextPhase = computed<PhaseDef | null>(() => {
+    const content = this.content();
+    const world = this.world();
+    const next = content && world ? content.phases.find((p) => p.id === world.phase + 1) : undefined;
+    return next && this.playableEventCount(next.id) > 0 ? next : null;
+  });
+
+  /** This phase's decisions, oldest first (a continued world's log also holds earlier phases). */
+  readonly choices = computed<Choice[]>(() => {
+    const world = this.world();
+    const start = this._phaseStart();
+    if (!world || !start) return [];
+    return world.log.slice(start.log.length).map(({ eventId, optionId }) => ({ eventId, optionId }));
   });
 
   /** How far the player's world has drifted from real history at the same date (0–100). */
@@ -87,18 +139,43 @@ export class GameService {
 
   load(content: ContentBundle): void {
     this._content.set(content);
+    this.leave();
+  }
+
+  /** Back to the start screen. The game is already saved. */
+  leave(): void {
     this._world.set(null);
     this._currentEvent.set(null);
     this._lastResult.set(null);
+    this._save.set(null);
+    this._phaseStart.set(null);
+    this.dismissRestore();
   }
 
-  startPhase(phaseId = 1): void {
+  /**
+   * Starts a phase in a new save. 'continue' carries the finished world of the phase before it
+   * (status 'phase-end' on phase phaseId - 1); 'historical' starts from the phase's real starting world.
+   */
+  startPhase(phaseId: number, mode: StartMode = 'historical'): Promise<void> {
     const content = this.requireContent();
-    this._lastResult.set(null);
-    this.advance(createWorld(content, phaseId));
+    let previous: WorldState | undefined;
+    let previousSaveId: string | undefined;
+    if (mode === 'continue') {
+      const world = this.world();
+      const save = this.save();
+      if (!world || !save || this.status() !== 'phase-end' || world.phase !== phaseId - 1) {
+        throw new Error(`Phase ${phaseId} can only continue from a finished phase ${phaseId - 1}`);
+      }
+      previous = world;
+      previousSaveId = save.saveId;
+    }
+    const start = createWorld(content, phaseId, previous);
+    const save = this.saves.create(phaseId, mode, content.version, previousSaveId);
+    this.enter(save, start, start);
+    return this.saves.persist(save);
   }
 
-  choose(optionId: string): void {
+  choose(optionId: string): Promise<void> {
     const world = this.world();
     const event = this.currentEvent();
     if (!world || !event) throw new Error('There is no event to decide');
@@ -106,6 +183,7 @@ export class GameService {
     this._lastResult.set({ event, optionId, before: world, after });
     this._world.set(after);
     this._currentEvent.set(null);
+    return this.autosave();
   }
 
   continue(): void {
@@ -113,6 +191,103 @@ export class GameService {
     if (!world) return;
     this._lastResult.set(null);
     this.advance(world);
+  }
+
+  /** Rebuilds a save. If it no longer fits the content, sets `restoreProblem` and changes nothing else. */
+  restore(saveId: string): void {
+    const content = this.requireContent();
+    const known = this.saves.saves().find((s) => s.saveId === saveId) ?? null;
+    try {
+      const timeline = this.saves.timeline(saveId);
+      const save = timeline[timeline.length - 1] as SaveGame;
+      const loaded = loadTimeline(content, timeline);
+      const start = createWorld(content, save.phase, loaded.previous);
+      if (!loaded.error) {
+        this.enter(save, start, loaded.world);
+        return;
+      }
+      const fit = `${loaded.applied} of ${save.choices.length} decisions still fit.`;
+      this.pendingRestore = { save, start, replayed: loaded.world, applied: loaded.applied };
+      this._restoreProblem.set({
+        message: loaded.versionMismatch
+          ? `This save was made with content version ${save.contentVersion}, and the game now uses ${content.version}. ${fit}`
+          : `This save does not match the game content. ${fit}`,
+        validChoices: loaded.applied,
+        totalChoices: save.choices.length,
+        canReplay: true,
+      });
+    } catch (e) {
+      this.pendingRestore = { save: known, start: null, replayed: null, applied: 0 };
+      this._restoreProblem.set({
+        message: `This save can't be rebuilt: ${(e as Error).message}`,
+        validChoices: 0,
+        totalChoices: known?.choices.length ?? 0,
+        canReplay: false,
+      });
+    }
+  }
+
+  /**
+   * 'replay': keep the decisions that still fit and play on from there (the save is rewritten).
+   * 'fresh': clear the save's decisions and begin its phase again from the same starting world;
+   * when that world cannot be rebuilt, start the phase (or the first phase) from history instead.
+   */
+  async resolveRestore(action: 'replay' | 'fresh'): Promise<void> {
+    const pending = this.pendingRestore;
+    if (!pending) return;
+    const content = this.requireContent();
+    this.dismissRestore();
+    if (pending.save && pending.start) {
+      if (action === 'replay' && pending.replayed) {
+        this.enter({ ...pending.save, choices: pending.save.choices.slice(0, pending.applied) }, pending.start, pending.replayed);
+      } else {
+        this.enter({ ...pending.save, choices: [] }, pending.start, pending.start);
+      }
+      return this.autosave();
+    }
+    const phaseId = content.phases.some((p) => p.id === pending.save?.phase) ? (pending.save as SaveGame).phase : this.firstPhase()?.id;
+    if (phaseId !== undefined) await this.startPhase(phaseId);
+  }
+
+  dismissRestore(): void {
+    this.pendingRestore = null;
+    this._restoreProblem.set(null);
+  }
+
+  /** Opens a finished save and starts the next phase from its world. */
+  async continueFrom(saveId: string): Promise<void> {
+    this.restore(saveId);
+    if (this.restoreProblem()) return;
+    const world = this.world();
+    if (!world || this.status() !== 'phase-end') throw new Error('Only a finished phase can be continued');
+    await this.startPhase(world.phase + 1, 'continue');
+  }
+
+  /** Plays the current phase again from the same starting world, in a new save. */
+  replayPhase(): Promise<void> {
+    const content = this.requireContent();
+    const save = this.save();
+    const start = this._phaseStart();
+    if (!save || !start) throw new Error('There is no phase to replay');
+    const fresh = this.saves.create(save.phase, save.startMode, content.version, save.previousSaveId);
+    this.enter(fresh, start, start);
+    return this.saves.persist(fresh);
+  }
+
+  private enter(save: SaveGame, start: WorldState, world: WorldState): void {
+    this._save.set(save);
+    this._phaseStart.set(start);
+    this._lastResult.set(null);
+    this.advance(world);
+  }
+
+  private autosave(): Promise<void> {
+    const save = this.save();
+    const content = this.content();
+    if (!save || !content) return Promise.resolve();
+    const updated: SaveGame = { ...save, contentVersion: content.version, choices: this.choices(), updatedAt: new Date().toISOString() };
+    this._save.set(updated);
+    return this.saves.persist(updated);
   }
 
   private advance(world: WorldState): void {

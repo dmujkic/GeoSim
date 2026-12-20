@@ -26,7 +26,7 @@ import { TopBar } from './shell/top-bar';
           <main class="loading"><p>Loading…</p></main>
         }
         @case ('start') {
-          <app-start-screen [phaseName]="firstPhaseName()" [ready]="game.playableEventCount(1) > 0" (start)="game.startPhase(1)" />
+          <app-start-screen [phaseName]="firstPhaseName()" [ready]="game.playableEventCount(game.firstPhase()?.id ?? 1) > 0" (start)="startFirstPhase()" />
         }
         @default {
           @if (game.world(); as world) {
@@ -60,7 +60,7 @@ import { TopBar } from './shell/top-bar';
                   }
                   @case ('phase-end') {
                     @if (game.report(); as report) {
-                      <app-phase-report [report]="report" (restart)="game.startPhase(1)" />
+                      <app-phase-report [report]="report" (restart)="game.replayPhase()" />
                     }
                   }
                 }
@@ -95,7 +95,12 @@ export class App {
   /** `inert` as an attribute: jsdom (unit tests) does not implement the `inert` property. */
   protected readonly inertAttr = computed(() => (this.eventExpanded() ? '' : null));
 
-  protected readonly firstPhaseName = computed(() => this.game.content()?.phases[0]?.name ?? '');
+  protected readonly firstPhaseName = computed(() => this.game.firstPhase()?.name ?? '');
+  protected startFirstPhase(): void {
+    const first = this.game.firstPhase();
+    if (first) void this.game.startPhase(first.id);
+  }
+
   protected readonly marker = computed(() => this.game.currentEvent()?.location?.point ?? null);
   protected readonly upcoming = computed(() => {
     const content = this.game.content();
