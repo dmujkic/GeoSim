@@ -36,3 +36,45 @@ jobs:
           path: |
             projects/app/test-results/
             projects/app/playwright-report/
+  # Builds the exact bundle GitHub Pages serves (production content, base href /GeoSim/) and smoke-tests it.
+  prod-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run app:e2e:prod
+        env:
+          CI: 'true'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results-prod
+          path: projects/app/test-results-prod/
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: projects/app/dist/app/browser
+  # Publishes to https://dmujkic.github.io/GeoSim/. Skipped while the repository is private
+  # (GitHub Pages for private repositories needs a paid plan).
+  deploy:
+    needs: [test, e2e, prod-smoke]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
