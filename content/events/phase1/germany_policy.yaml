@@ -1,0 +1,77 @@
+events:
+  - id: germany_policy
+    type: anchor
+    window: { from: 1946-09, to: 1946-09 }
+    location: { country: DEU, point: [9.18, 48.78] }
+    decider: USA
+    title: The future of occupied Germany
+    summary: A year into the occupation, Germany is hungry and divided into four zones. Should the United States rebuild its economy?
+    context:
+      whyNow: >-
+        At Potsdam in 1945 the Allies agreed to disarm and demilitarize Germany under four zones of occupation,
+        dismantle industry that could serve war, and take reparations, each power mainly from its own zone. A
+        year later Germans are short of food and the occupying powers are at odds over Germany's future.
+        Secretary of State James Byrnes is due to speak in Stuttgart on 6 September 1946.
+      actors: [James F. Byrnes, Lucius D. Clay, Harry S. Truman]
+      background: >-
+        During the war, Treasury Secretary Henry Morgenthau had proposed turning Germany into a largely
+        agricultural country. Western officials now feared that poverty and hunger would drive Germans to
+        communism. General Lucius Clay, the American military governor, put it bluntly: there was no choice
+        between being a communist on 1,500 calories a day and a believer in democracy on a thousand.
+    historiansDebate: >-
+      How to read the speech is debated. It was seen as a first firm stand against the Soviet Union, and
+      Byrnes himself said a month later that the aim was to win the German people in a battle with Russia
+      over minds. Critics note that its words on Poland's border were also propaganda aimed at Germans, which
+      cost the United States goodwill in Poland and strengthened the Polish communists.
+    whatHappened: >-
+      In his "Restatement of Policy on Germany" in Stuttgart, Byrnes rejected the economic policies of the
+      Morgenthau Plan and promised help to rebuild the German economy. He said American troops would stay in
+      Europe and that the United States would not support any division of Germany its people did not want. He
+      also left the final extent of Poland's new western border to a future peace settlement, which pleased
+      Germans and angered Poland's government.
+    sources:
+      - citation: 'Wikipedia, "Restatement of Policy on Germany"'
+        url: https://en.wikipedia.org/wiki/Restatement_of_Policy_on_Germany
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "The Potsdam Conference, 1945"'
+        url: https://history.state.gov/milestones/1937-1945/potsdam-conf
+        accessed: 2026-12-21
+    codexLinks: [james_byrnes, lucius_clay, morgenthau_plan, potsdam_conference, occupation_zones]
+    review: { status: draft }
+    options:
+      - id: rebuild
+        label: Rebuild the German economy
+        description: Announce that the United States will help Germany recover and that American troops will stay in Europe.
+        proposedBy: James F. Byrnes
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Germans hear for the first time that recovery is the goal. Moscow sees a Western bid for Germany's
+          loyalty.
+        effects: { DEU.economy: 8, DEU.stability: 5, DEU.alignmentStrength: 10, world.tension: 4, relations.SUN:USA: -5 }
+        setFlags: [germany_rebuilding]
+      - id: punitive
+        label: Keep the punitive line
+        description: Hold to strict limits on German industry and keep dismantling factories for reparations.
+        proposedBy: Supporters of the Morgenthau approach
+        plausibility: real
+        plausibilityNote: >-
+          The occupation began under strict limits on German industry; keeping them would have avoided a quarrel
+          with Moscow, at the price of a hungry Germany.
+        outcomeText: >-
+          Factories stay idle and rations stay low. The western zones become a costly burden, and German
+          communists gain ground.
+        effects: { DEU.economy: -5, DEU.stability: -8, DEU.alignmentStrength: -10, world.tension: -2 }
+        setFlags: [germany_punitive]
+      - id: neutral_germany
+        label: Seek a neutral, united Germany
+        description: Offer Moscow one disarmed, neutral Germany under four-power guarantees.
+        plausibility: real
+        plausibilityNote: >-
+          A united Germany was still the stated aim of all four powers in 1946. Agreeing on its terms with
+          Moscow had already proved impossible at the foreign ministers' meetings.
+        outcomeText: >-
+          Talks drag on for months. Germany's economy waits while the powers argue over reparations and
+          borders.
+        effects: { DEU.economy: -3, DDR.economy: -3, world.tension: -3, relations.SUN:USA: 5 }
+        setFlags: [germany_neutral_talks]

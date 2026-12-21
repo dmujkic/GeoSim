@@ -1,0 +1,84 @@
+events:
+  - id: marshall_mission
+    type: anchor
+    window: { from: 1945-12, to: 1945-12 }
+    location: { country: CHN, point: [106.5, 29.6] }
+    decider: USA
+    title: The Marshall mission to China
+    summary: China's Nationalists and Communists are drifting back toward civil war. Can Washington broker a unity government?
+    context:
+      whyNow: >-
+        With Japan defeated, the uneasy wartime truce between Chiang Kai-shek's Nationalist government and
+        Mao Zedong's Communists is breaking down. American planes had flown tens of thousands of Nationalist
+        troops into Japanese-held territory to accept the surrender, while Soviet forces held Manchuria.
+        President Truman is sending General George C. Marshall as his special envoy; he arrives on
+        20 December 1945.
+      actors: [George C. Marshall, Chiang Kai-shek, Mao Zedong, Zhou Enlai, Harry S. Truman]
+      background: >-
+        The two parties had fought on and off since 1927. During the war, U.S. officials reported dictatorial
+        suppression of dissent and corruption in Nationalist areas, while the Communists won rural support
+        with land reform and their fight against Japan. In talks in 1945 Chiang and Mao agreed in principle on
+        democracy, a unified army and equality for all parties, but neither trusted the other.
+    historiansDebate: >-
+      Whether any American policy could have changed the outcome is still argued. Critics at the time,
+      including Senator Joseph McCarthy and General MacArthur in 1951, blamed the mission, and Marshall's
+      suspension of arms sales to the Nationalists, for helping the Communists. Most historians instead point
+      to the mistrust between the two sides, and to the Nationalists' corruption and loss of popular support,
+      as the decisive factors.
+    whatHappened: >-
+      Marshall drew both sides into negotiations that lasted more than a year, but no lasting agreement was
+      reached and both used the time to prepare for war. By 1946 they were fighting an all-out civil war. To
+      press for a ceasefire, U.S. arms sales to the Nationalists were suspended from July 1946 to May 1947.
+      Marshall left China in January 1947, when the mission formally ended, and soon became Secretary of
+      State.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Chinese Revolution of 1949"'
+        url: https://history.state.gov/milestones/1945-1952/chinese-rev
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Marshall Mission"'
+        url: https://en.wikipedia.org/wiki/Marshall_Mission
+        accessed: 2026-12-21
+    codexLinks: [george_marshall, chiang_kai_shek, mao_zedong, kuomintang, harry_truman]
+    review: { status: draft }
+    options:
+      - id: mediate
+        label: Mediate a coalition government
+        description: Send Marshall to bring both sides into a unity government and a single national army.
+        proposedBy: Harry S. Truman
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Marshall wins a ceasefire and months of talks, but both sides keep preparing for war. By mid-1946 the
+          fighting resumes on a large scale.
+        effects: { CHN.stability: -5 }
+        setFlags: [china_mediation]
+        later:
+          - { in: 6m, startWar: { id: chinese_civil_war, sides: [[CHN], [CHN]], casualties: 100000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }
+      - id: back_nationalists
+        label: Back the Nationalists without conditions
+        description: Give Chiang Kai-shek the arms, money and advisers he asks for, and drop the push for a coalition.
+        plausibility: real
+        plausibilityNote: >-
+          Supporters of Chiang in Washington argued for this. It would have tied the United States to a government
+          its own officials described as corrupt and repressive.
+        outcomeText: >-
+          American aid pours in. The Nationalists go on the offensive at once, and Moscow increases its help to
+          the Communists in Manchuria.
+        effects: { CHN.military: 5, CHN.alignmentStrength: 10, world.tension: 4, relations.SUN:USA: -5 }
+        setFlags: [china_full_backing]
+        later:
+          - { in: 3m, startWar: { id: chinese_civil_war_us_backed, sides: [[CHN], [CHN]], casualties: 150000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }
+      - id: pull_out
+        label: Stay out of China's quarrel
+        description: Bring the remaining American forces home and leave the Chinese to settle their own future.
+        plausibility: real
+        plausibilityNote: >-
+          During the war Ambassador Gauss had suggested letting the Nationalist government "go down the drain";
+          no one in Washington wanted to be blamed for the "loss" of China.
+        outcomeText: >-
+          The Americans leave. Without a mediator the civil war resumes quickly, and the Nationalists accuse
+          Washington of abandoning an ally.
+        effects: { CHN.alignmentStrength: -15, USA.stability: -2 }
+        setFlags: [china_us_withdrawal]
+        later:
+          - { in: 4m, startWar: { id: chinese_civil_war_no_us, sides: [[CHN], [CHN]], casualties: 100000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }

@@ -1,0 +1,82 @@
+events:
+  - id: indochina_war
+    type: anchor
+    window: { from: 1946-11, to: 1946-11 }
+    location: { country: VNM, point: [106.7, 20.9] }
+    decider: FRA
+    title: Fighting in Haiphong
+    summary: Talks with Hồ Chí Minh's government have stalled, and French and Vietnamese forces are clashing in the port of Haiphong.
+    context:
+      whyNow: >-
+        In March 1946 France recognised the Democratic Republic of Vietnam as a free state within the French
+        Union, and French troops returned to the north. But talks in France broke down over Vietnamese
+        independence and over Cochinchina, the south, where High Commissioner Thierry d'Argenlieu had set up a
+        separate republic. In November 1946 fighting broke out in Haiphong over control of customs at the port.
+      actors: [Hồ Chí Minh, Georges Thierry d'Argenlieu, Jean Sainteny, Võ Nguyên Giáp, Marius Moutet]
+      background: >-
+        Hồ Chí Minh declared Vietnam's independence on 2 September 1945, after Emperor Bảo Đại abdicated. Under
+        the Potsdam arrangements, Chinese troops occupied the north and British troops the south, where the
+        British helped the French return. A famine in 1944–45 had killed one to two million people in northern
+        Vietnam.
+    historiansDebate: >-
+      Who bears most responsibility for the war is still argued: French officials such as d'Argenlieu, who
+      opposed the March accord as too soft and worked to keep Cochinchina separate, or a Viet Minh leadership
+      that was preparing for war while it negotiated. Estimates of the civilians killed in the bombardment of
+      Haiphong vary widely.
+    whatHappened: >-
+      On 23 November 1946 the French navy bombarded the Vietnamese quarters of Haiphong, killing large numbers
+      of civilians. On 19 December fighting broke out in Hanoi, and Hồ Chí Minh's government left the capital
+      for the countryside. The First Indochina War lasted until 1954, when the French garrison at Điện Biên
+      Phủ fell and France withdrew from Vietnam.
+    sources:
+      - citation: 'Wikipedia, "First Indochina War"'
+        url: https://en.wikipedia.org/wiki/First_Indochina_War
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Dien Bien Phu and the Fall of French Indochina, 1954"'
+        url: https://history.state.gov/milestones/1953-1960/dien-bien-phu
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Ho–Sainteny agreement"'
+        url: https://en.wikipedia.org/wiki/Ho%E2%80%93Sainteny_agreement
+        accessed: 2026-12-21
+    codexLinks: [ho_chi_minh, viet_minh, french_union, georges_thierry_dargenlieu]
+    review: { status: draft }
+    options:
+      - id: force
+        label: Reassert control by force
+        description: Use the army and navy to restore French authority in the north and keep Cochinchina separate.
+        proposedBy: Georges Thierry d'Argenlieu
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The navy shells Haiphong and fighting spreads to Hanoi. Hồ Chí Minh's government takes to the hills,
+          and a long colonial war begins.
+        effects: { VNM.stability: -15, VNM.economy: -5, FRA.economy: -3, world.tension: 4 }
+        setFlags: [indochina_war]
+        startWar: { id: first_indochina_war, sides: [[FRA], [VNM]], casualties: 10000 }
+        later:
+          - { in: 2y, addCasualties: { first_indochina_war: 40000 }, effects: { FRA.stability: -3 } }
+      - id: keep_accords
+        label: Return to the March 1946 accords
+        description: Order a ceasefire and reopen talks on the basis of the agreement with Hồ Chí Minh, including a vote in Cochinchina.
+        plausibility: real
+        plausibilityNote: >-
+          Sainteny had negotiated the March accord, and the September modus vivendi signed by Hồ Chí Minh and
+          Minister Moutet kept it alive. D'Argenlieu and the French settlers opposed it.
+        outcomeText: >-
+          An uneasy truce holds. Vietnam stays inside the French Union for now, but the question of
+          independence is only postponed.
+        effects: { VNM.stability: 5, FRA.stability: -3, world.decolonization: 3 }
+        setFlags: [indochina_negotiated]
+      - id: independence
+        label: Recognise Vietnam's full independence
+        description: Accept Hồ Chí Minh's government as independent and unite the three parts of Vietnam.
+        plausibility: speculative
+        plausibilityNote: >-
+          No French government of 1946 was willing to give up Indochina, which most French leaders saw as part
+          of restoring France as a great power.
+        outcomeText: >-
+          France leaves the north with its pride hurt. Vietnam is independent under a communist-led government,
+          and other colonies watch closely.
+        effects: { VNM.stability: 10, VNM.freedom: -3, FRA.stability: -8, world.decolonization: 8 }
+        setFlags: [vietnam_independent]
+        setCountry: { VNM: { alignment: nonaligned, alignmentStrength: 30, government: communist } }

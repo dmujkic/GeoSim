@@ -1,0 +1,79 @@
+events:
+  - id: iran_crisis
+    type: anchor
+    window: { from: 1946-03, to: 1946-03 }
+    location: { country: IRN, point: [46.3, 38.1] }
+    decider: USA
+    title: Soviet troops stay in Iran
+    summary: The deadline for Soviet troops to leave northern Iran has passed, and two Soviet-backed breakaway governments rule there.
+    context:
+      whyNow: >-
+        Britain and the Soviet Union occupied Iran in 1941 and promised to withdraw within six months of the
+        war's end. American and British troops left on time, but the deadline of 2 March 1946 passed with
+        Soviet troops still in the north. Under Soviet protection, the Azerbaijan People's Government and the
+        Kurdish Republic of Mahabad had been proclaimed there in late 1945. Iran had already complained to the
+        new UN Security Council.
+      actors: [Harry S. Truman, Joseph Stalin, Ahmad Qavam]
+      background: >-
+        Iran had served as a supply route for Allied aid to the Soviet Union during the war. At the Tehran
+        Conference in 1943 the Big Three had promised to respect Iran's sovereignty and territorial integrity.
+        Iranian Prime Minister Ahmad Qavam was negotiating directly with Moscow while the case was before the
+        Security Council.
+    historiansDebate: >-
+      In 1952 Truman said he had sent Stalin an "ultimatum" to get out of Iran. The White House soon explained
+      that he meant American leadership at the UN and through diplomatic channels, and the State Department
+      found no record of any ultimatum. Historians also give weight to Qavam's diplomacy and to the oil
+      concession he offered Moscow, so how much American pressure decided the outcome remains disputed.
+    whatHappened: >-
+      The United States protested and backed Iran's complaints in the UN Security Council. On 24 March 1946
+      Stalin ordered his troops out; they were gone by early May, after Qavam had signed an agreement offering
+      the Soviets an oil concession, subject to approval by Iran's parliament. In December 1946 the Iranian
+      army, with American support, retook Azerbaijan and Mahabad. The Kurdish Republic's leaders were tried and
+      hanged. In October 1947 the new parliament rejected the Soviet oil agreement by 102 votes to 2.
+    sources:
+      - citation: 'Wikipedia, "Iran crisis of 1946"'
+        url: https://en.wikipedia.org/wiki/Iran_crisis_of_1946
+        accessed: 2026-12-21
+      - citation: 'Foreign Relations of the United States, 1946, Vol. VII, Document 256 (Editorial Note on the "ultimatum")'
+        url: https://history.state.gov/historicaldocuments/frus1946v07/d256
+        accessed: 2026-12-21
+      - citation: 'Foreign Relations of the United States, 1946, Vol. VII, Document 360 (Ambassador Allen on the situation in Iran, May 1946)'
+        url: https://history.state.gov/historicaldocuments/frus1946v07/d360
+        accessed: 2026-12-21
+    codexLinks: [ahmad_qavam, harry_truman, joseph_stalin, un_security_council]
+    review: { status: draft }
+    options:
+      - id: un_pressure
+        label: Back Iran at the UN Security Council
+        description: Protest to Moscow and support Iran's complaint in the Security Council, keeping the issue in public view.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Under public pressure at the UN, and with an oil deal on offer from Tehran, Stalin orders his troops
+          home.
+        effects: { IRN.stability: 5, IRN.alignmentStrength: 10, world.tension: 4, relations.SUN:USA: -5 }
+        setFlags: [iran_crisis_un]
+      - id: accept_sphere
+        label: Accept a Soviet sphere in northern Iran
+        description: Treat northern Iran as a Soviet security interest, as Britain and Russia had divided Iran before.
+        plausibility: real
+        plausibilityNote: >-
+          Iran had long been divided into British and Russian zones of influence; leaving the north to Moscow
+          would have followed that old pattern, at Iran's expense.
+        outcomeText: >-
+          The breakaway governments stay under Soviet protection. Iran's government feels abandoned, and other
+          neighbours of the Soviet Union take note.
+        effects: { IRN.stability: -10, IRN.alignmentStrength: -15, world.tension: -2 }
+        setFlags: [iran_soviet_sphere]
+      - id: threaten_force
+        label: Warn Moscow that the United States is ready to use force
+        description: Send Stalin a direct warning, backed by military moves, that the troops must leave.
+        plausibility: speculative
+        plausibilityNote: >-
+          Truman later claimed he had sent an ultimatum, but no such document has been found. This option plays
+          out what a real one might have done.
+        outcomeText: >-
+          The troops leave, but the confrontation hardens attitudes in both capitals and makes later crises more
+          dangerous.
+        effects: { IRN.stability: 5, IRN.alignmentStrength: 10, world.tension: 10, world.nuclearRisk: 3, relations.SUN:USA: -15 }
+        setFlags: [iran_ultimatum]

@@ -1,0 +1,80 @@
+events:
+  - id: baruch_plan
+    type: anchor
+    window: { from: 1946-06, to: 1946-06 }
+    location: { country: USA, point: [-73.97, 40.75] }
+    decider: USA
+    title: Controlling the atom
+    summary: The United States must decide what plan for international control of atomic energy to put to the new UN commission.
+    context:
+      whyNow: >-
+        The United States is the only country with the atomic bomb. The UN Atomic Energy Commission meets for
+        the first time in June 1946, and Washington must present a plan. In March a committee under Dean
+        Acheson and David Lilienthal, with Robert Oppenheimer as its chief scientific consultant, proposed an
+        international Atomic Development Authority. Truman has chosen the financier Bernard Baruch to present
+        the American proposal.
+      actors: [Harry S. Truman, Bernard Baruch, Dean Acheson, David Lilienthal, J. Robert Oppenheimer]
+      background: >-
+        The Acheson–Lilienthal report would put mining of fissile materials and all facilities able to make
+        weapons under an international authority, licensing peaceful research. It depended on Soviet-American
+        cooperation, accepted that the Soviets would keep their Security Council veto, and did not say when the
+        United States would give up its bombs. Truman did not want any agreement that would end the American
+        programme without guarantees that the Soviet Union could not build a bomb.
+    historiansDebate: >-
+      Historians debate whether any plan could have succeeded. Moscow objected above all to giving up its
+      Security Council veto and to inspection while the United States kept its bombs, and Baruch's version
+      made both harder to accept. Yet the Soviet Union was fast-tracking its own bomb throughout the talks,
+      which suggests Stalin might have rejected any plan that left the American monopoly in place for a time.
+    whatHappened: >-
+      Baruch presented his plan on 14 June 1946. It added prohibitions and punishments to the Acheson–Lilienthal
+      scheme and would have removed the Security Council veto over sanctions against violators; the United
+      States would destroy its arsenal only once the system was fully in place. The Soviet Union rejected it
+      and proposed instead that the United States first eliminate its weapons before any controls. On
+      30 December 1946 the commission voted 10 to 0, with the Soviet Union and Poland abstaining, and the
+      plan failed because unanimity was required.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Acheson-Lilienthal & Baruch Plans, 1946"'
+        url: https://history.state.gov/milestones/1945-1952/baruch-plans
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Baruch Plan"'
+        url: https://en.wikipedia.org/wiki/Baruch_Plan
+        accessed: 2026-12-21
+    codexLinks: [bernard_baruch, dean_acheson, acheson_lilienthal_report, harry_truman, un_security_council]
+    review: { status: draft }
+    options:
+      - id: baruch
+        label: Present the Baruch Plan, with sanctions and no veto
+        description: Add strict punishments for violators, decided without a Security Council veto, and give up American bombs only at the end.
+        proposedBy: Bernard Baruch
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The Soviet Union refuses to give up its veto or accept inspection while the United States keeps its
+          bombs. The talks stall and the arms race begins.
+        effects: { world.nuclearRisk: 3, relations.SUN:USA: -5 }
+        setFlags: [baruch_plan]
+      - id: acheson_lilienthal
+        label: Offer the Acheson–Lilienthal plan unchanged
+        description: Propose the international Atomic Development Authority without Baruch's sanctions and veto clauses.
+        proposedBy: Dean Acheson and David Lilienthal
+        plausibility: real
+        plausibilityNote: >-
+          This was the committee's own plan. It left the Soviet veto in place, which its authors saw as the only
+          way to win Soviet cooperation.
+        outcomeText: >-
+          Moscow still distrusts inspection, but the talks last longer and the gap between the two sides looks
+          narrower.
+        effects: { world.nuclearRisk: -2, relations.SUN:USA: 5, world.tension: -2 }
+        setFlags: [acheson_lilienthal_offer]
+      - id: keep_monopoly
+        label: Keep the atomic monopoly
+        description: Make no serious offer, and rely on the American monopoly for as long as it lasts.
+        plausibility: real
+        plausibilityNote: >-
+          Truman refused any deal that would end the American programme without guarantees; dropping the
+          negotiations altogether would have followed that worry to its end.
+        outcomeText: >-
+          The United States keeps its secrets, and the world reads the silence as a sign that an arms race is
+          coming.
+        effects: { world.nuclearRisk: 6, world.tension: 4, relations.SUN:USA: -10 }
+        setFlags: [atomic_monopoly_kept]
