@@ -22,6 +22,7 @@ import {
   type WorldState,
 } from '@geosim/engine';
 import { SaveService } from '../saves/save.service';
+import { phaseProgress, type PhaseProgress } from './progress';
 
 export interface ChoiceResult {
   event: EventDef;
@@ -110,6 +111,13 @@ export class GameService {
     const start = this._phaseStart();
     if (!world || !start) return [];
     return world.log.slice(start.log.length).map(({ eventId, optionId }) => ({ eventId, optionId }));
+  });
+
+  /** Decisions made, events still to come and months passed in the current phase. */
+  readonly progress = computed<PhaseProgress | null>(() => {
+    const content = this.content();
+    const world = this.world();
+    return content && world ? phaseProgress(world, content) : null;
   });
 
   /** How far the player's world has drifted from real history at the same date (0–100). */

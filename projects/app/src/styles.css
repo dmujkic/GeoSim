@@ -38,7 +38,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 /* Layout */
 .top-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding: 0.6em 1.2em; border-bottom: 1px solid var(--paper-edge); background: var(--paper-dark); }
 .top-bar .date { font-size: 1.3rem; }
-.top-bar .meters { display: flex; gap: 1.5em; font-size: 0.9rem; color: var(--ink-soft); }
+.top-bar .meters { display: flex; flex-wrap: wrap; gap: 0.3em 1.5em; font-size: 0.9rem; color: var(--ink-soft); }
+.top-bar .meters > span { white-space: nowrap; }
 .desk { display: grid; grid-template-columns: minmax(0, 1fr) 26rem; gap: 1em; padding: 1em 1.2em; }
 .side { min-width: 0; }
 .coming-up { padding: 0.4em 1.2em; font-size: 0.85rem; color: var(--ink-soft); border-top: 1px solid var(--paper-edge); }
@@ -107,6 +108,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .top-bar { flex-wrap: wrap; }
 .top-bar .menu { display: flex; gap: 1em; font-size: 0.9rem; }
 .tension-value { font-variant-numeric: tabular-nums; }
+.top-bar { position: relative; }
+/* A thin line along the bottom edge of the top bar, so it adds no height. */
+.phase-progress { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 3px; margin: 0; border: none; appearance: none; background: transparent; }
+.phase-progress::-webkit-progress-bar { background: transparent; }
+.phase-progress::-webkit-progress-value { background: var(--accent); }
+.phase-progress::-moz-progress-bar { background: var(--accent); }
+.top-bar .decisions, .top-bar .followed { font-variant-numeric: tabular-nums; }
 
 /* Dialogs: the backdrop stops above the credit line, which must stay uncovered */
 .dialog-backdrop { position: fixed; inset: 0 0 var(--credits-height) 0; z-index: 30; background: rgba(43, 42, 38, 0.35); }

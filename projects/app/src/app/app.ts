@@ -48,7 +48,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
         }
         @default {
           @if (game.world(); as world) {
-            <app-top-bar [attr.inert]="inertAttr()" [date]="world.date" [phaseName]="game.phase()?.name ?? ''" [tension]="world.world.tension" [divergence]="game.divergence()" (opened)="openMenu($event)" />
+            <app-top-bar [attr.inert]="inertAttr()" [date]="world.date" [phaseName]="game.phase()?.name ?? ''" [tension]="world.world.tension" [divergence]="game.divergence()" [progress]="game.progress()" (opened)="openMenu($event)" />
             <main class="desk">
               <div class="map-area" [attr.inert]="inertAttr()">
                 @if (mapError(); as error) {
