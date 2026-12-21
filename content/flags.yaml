@@ -147,7 +147,7 @@ flags:
   - { id: bandung_nonalignment, description: Nehru championed non-alignment at Bandung }
   - { id: bandung_both_condemned, description: Bandung condemned Soviet domination along with Western colonialism }
   - { id: india_western_pact, description: India joined a Western alliance }
-  - { id: warsaw_pact, description: The Soviet Union founded the Warsaw Pact }
+  - { id: warsaw_pact, description: The Soviet Union founded the Warsaw Pact, fact: true, mentions: ["Warsaw Pact"] }
   - { id: no_warsaw_pact, description: The Soviet Union kept bilateral treaties instead of a Warsaw Pact }
   - { id: soviet_security_proposal, description: The Soviet Union proposed a pan-European security system }
   - { id: war_alert_1950s, description: The United States put its forces on alert during a war scare }
@@ -156,3 +156,30 @@ flags:
   - { id: stimulus_1950s, description: The United States spent its way out of a recession }
   - { id: empire_hold_on, description: Britain held on to its colonies by force }
   - { id: independence_timetables, description: Britain set timetables for colonial independence }
+  # Phase 3
+  - { id: secret_speech, description: Khrushchev denounced Stalin before the Twentieth Party Congress, fact: true, mentions: ["Secret Speech", "secret speech", "denounced Stalin", "denunciation of Stalin"] }
+  - { id: stalin_not_denounced, description: Khrushchev kept silent about Stalin at the Twentieth Congress }
+  - { id: stalin_denounced_openly, description: Khrushchev denounced Stalin openly to the whole country }
+  - { id: aswan_offer_withdrawn, description: The United States withdrew its offer to fund the Aswan Dam }
+  - { id: aswan_funded, description: The United States kept funding the Aswan Dam }
+  - { id: aswan_conditions, description: The United States made Aswan Dam funding conditional on Egypt dropping Soviet-bloc arms }
+  - { id: canal_nationalised, description: Nasser nationalised the Suez Canal Company, fact: true, mentions: ["nationalised the Suez", "nationalisation of the Suez", "nationalised the canal"] }
+  - { id: suez_invasion, description: Britain and France invaded Egypt over the Suez Canal, fact: true, mentions: ["Suez Crisis", "Suez crisis", "invasion of Egypt", "after Suez"] }
+  - { id: suez_negotiated, description: Britain kept negotiating over the Suez Canal }
+  - { id: suez_accepted, description: Britain accepted the nationalisation of the Suez Canal }
+  - { id: suez_withdrawal, description: The United States forced Britain and France out of Egypt }
+  - { id: suez_backed, description: The United States backed the Anglo-French invasion of Egypt }
+  - { id: suez_us_neutral, description: The United States stayed out of the Suez war }
+  - { id: polish_october, description: Moscow accepted Gomułka as Poland's leader }
+  - { id: poland_invaded, description: Soviet troops intervened in Poland in 1956 }
+  - { id: hungary_crushed, description: Soviet troops crushed the Hungarian revolution, fact: true, mentions: ["crushed in Hungary", "crushing of Hungary", "Kádár's Hungary"] }
+  - { id: hungary_neutral, description: Moscow let Hungary leave the Soviet bloc and become neutral }
+  - { id: hungary_compromise, description: Moscow kept Hungary in the pact but accepted Nagy's reforms }
+  - { id: eisenhower_doctrine, description: Congress approved the Eisenhower Doctrine for the Middle East }
+  - { id: middle_east_left_to_britain, description: The United States left the Middle East to Britain after Suez }
+  - { id: nasser_courted, description: The United States courted Nasser after Suez }
+  - { id: ghana_independent, description: Ghana became independent, fact: true, mentions: ["Ghana's independence", "independent Ghana"] }
+  - { id: ghana_delayed, description: Britain delayed the Gold Coast's independence }
+  - { id: space_race, description: The United States raced to catch up after Sputnik }
+  - { id: sputnik_downplayed, description: Washington played down Sputnik }
+  - { id: space_talks, description: Washington proposed space cooperation with Moscow after Sputnik }

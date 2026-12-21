@@ -1,0 +1,73 @@
+events:
+  - id: sputnik
+    type: anchor
+    window: { from: 1957-10, to: 1957-10 }
+    location: { country: SUN, point: [63.3, 45.9] }
+    decider: USA
+    title: Sputnik
+    summary: The Soviet Union has put the first artificial satellite into orbit. Americans fear they have fallen behind. How should Washington answer?
+    context:
+      whyNow: >-
+        On 4 October 1957 the Soviet Union launched Sputnik 1, the earth's first artificial satellite. The launch
+        shocked experts and citizens in the United States, who had hoped to get there first, and fed fears that
+        the American military had fallen behind in new technology. The same year the Soviet Union tested the
+        first intercontinental ballistic missile.
+      actors: [Dwight D. Eisenhower, Nikita Khrushchev]
+      background: >-
+        Both countries were developing satellites for a goal set by the International Council of Scientific
+        Unions, which had called for launches in late 1957 or 1958. American tests of rockets and missiles during
+        the decade had all ended in failure.
+    historiansDebate: >-
+      Sputnik fuelled both the space race and the arms race. Fear of a "missile gap" between the American and
+      Soviet nuclear arsenals was exploited in the 1960 election, which brought John F. Kennedy to power.
+    whatHappened: >-
+      Eisenhower tried to play down the launch, but poured money into the space programme. The first American
+      satellite, Vanguard, exploded on the launch pad in December 1957; Explorer reached orbit on 31 January 1958.
+      In 1958 Eisenhower set up the Advanced Research Projects Agency, signed the act creating NASA, and Congress
+      passed the National Defense Education Act. Talk of a treaty banning nuclear tests faded for several years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Sputnik, 1957"'
+        url: https://history.state.gov/milestones/1953-1960/sputnik
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Sputnik crisis"'
+        url: https://en.wikipedia.org/wiki/Sputnik_crisis
+        accessed: 2026-12-21
+    codexLinks: [dwight_eisenhower, nikita_khrushchev]
+    review: { status: draft }
+    options:
+      - id: catch_up
+        label: Pour money into catching up
+        description: Speed up the satellite and missile programmes, create a space agency and fund science education.
+        proposedBy: Dwight D. Eisenhower, while playing down the launch in public
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The space race begins. American schools, laboratories and missile factories get money they could only
+          dream of, and the arms race speeds up with them.
+        effects: { USA.economy: -2, USA.military: 2, USA.stability: 3, world.tension: 3, world.nuclearRisk: 2 }
+        setFlags: [space_race]
+        branches:
+          - if: { var: USA.economy, lte: 85 }
+            outcomeText: >-
+              The space race begins, but with the economy already strained, every new rocket means a cut
+              somewhere else, and Congress fights over each one.
+            effects: { USA.economy: -3, USA.stability: -3 }
+      - id: play_down
+        label: Play it down
+        description: Reassure Americans that the satellite changes nothing, and keep spending under control.
+        plausibility: real
+        plausibilityNote: Eisenhower did try to play down Sputnik's importance to the American people.
+        outcomeText: >-
+          Few believe the reassurance. Critics speak of a "missile gap", and the President looks complacent.
+        effects: { USA.stability: -5, SUN.stability: 3, world.tension: 1 }
+        setFlags: [sputnik_downplayed]
+      - id: space_cooperation
+        label: Propose space cooperation with Moscow
+        description: Offer to work with the Soviet Union on satellites and on limits for military rockets.
+        plausibility: speculative
+        plausibilityNote: After Sputnik both countries raced to develop missiles, and talk of a test-ban treaty faded for years.
+        outcomeText: >-
+          Moscow is in no hurry to share its lead. The talks go nowhere, but the tone between the two capitals
+          softens a little.
+        effects: { world.tension: -3, relations.SUN:USA: 5, USA.stability: -3 }
+        setFlags: [space_talks]

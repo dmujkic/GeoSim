@@ -1,0 +1,55 @@
+events:
+  - id: ghana_independence
+    type: anchor
+    window: { from: 1957-02, to: 1957-02 }
+    location: { country: GHA, point: [-0.19, 5.56] }
+    decider: GBR
+    title: Independence for the Gold Coast
+    summary: The Gold Coast's elected leaders under Kwame Nkrumah ask for independence. A bill to create Ghana is before Parliament.
+    context:
+      whyNow: >-
+        Kwame Nkrumah has been prime minister of the Gold Coast since 1952. Independence within the Commonwealth needs an act of the British Parliament,
+        which must also join four different territories: the Gold Coast Colony, Ashanti, the Northern
+        Territories and British Togoland, a UN trust territory.
+      actors: [Kwame Nkrumah, Charles Arden-Clarke]
+      background: >-
+        The main provisions of the act follow the Statute of Westminster of 1931 and the Ceylon Independence Act
+        of 1947.
+    historiansDebate: >-
+      Nkrumah, an influential advocate of Pan-Africanism, became Ghana's first prime minister and in 1960 its
+      president. His government became increasingly authoritarian in the 1960s; in 1964 Ghana became a one-party
+      state, and he was deposed in a coup in 1966.
+    whatHappened: >-
+      The Ghana Independence Act received royal assent on 7 February 1957, and Ghana came into being on 6 March
+      1957 as a fully self-governing state within the Commonwealth, with Nkrumah as prime minister.
+    sources:
+      - citation: 'Wikipedia, "Ghana Independence Act 1957"'
+        url: https://en.wikipedia.org/wiki/Ghana_Independence_Act_1957
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Kwame Nkrumah"'
+        url: https://en.wikipedia.org/wiki/Kwame_Nkrumah
+        accessed: 2026-12-21
+    codexLinks: [kwame_nkrumah]
+    review: { status: draft }
+    options:
+      - id: grant
+        label: Grant independence
+        description: Pass the act and make Ghana a self-governing state within the Commonwealth in March 1957.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Ghana is born to celebrations across Africa. Other colonies take note of how it was done.
+        effects: { world.decolonization: 6, GBR.stability: 1, relations.GBR:GHA: 30 }
+        setFlags: [ghana_independent]
+        setCountry: { GHA: { government: parliamentary democracy, alignment: nonaligned, alignmentStrength: 20 } }
+      - id: delay
+        label: Delay independence
+        description: Postpone the transfer of power until the territories agree on a constitution.
+        plausibility: speculative
+        outcomeText: >-
+          Nkrumah's party turns to protest. Strikes spread, and Britain finds that delay costs more than it
+          saves.
+        effects: { GHA.stability: -15, world.decolonization: -2, GBR.stability: -2, relations.GBR:GHA: -20 }
+        setFlags: [ghana_delayed]
+        later:
+          - { in: 18m, setFlags: [ghana_independent], effects: { world.decolonization: 4 }, setCountry: { GHA: { government: parliamentary democracy, alignment: nonaligned, alignmentStrength: 20 } } }

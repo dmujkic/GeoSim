@@ -1,0 +1,68 @@
+events:
+  - id: eisenhower_doctrine
+    type: anchor
+    window: { from: 1957-01, to: 1957-01 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    requires: { flag: suez_invasion }
+    title: A doctrine for the Middle East
+    summary: After Suez, Britain and France have lost prestige in the Middle East. Should the United States step into their place?
+    context:
+      whyNow: >-
+        The Suez Crisis encouraged pan-Arab feeling and raised Nasser's popularity and influence. Eisenhower
+        believes the loss of British and French prestige has left a power vacuum in the Middle East, and fears
+        that Soviet influence in Egypt and Syria will fill it.
+      actors: [Dwight D. Eisenhower, John Foster Dulles, Gamal Abdel Nasser]
+      background: >-
+        Eisenhower feared that Nasser would spread his pan-Arab policies and form dangerous alliances with Jordan
+        and Syria, and that radical nationalism would combine with international communism against Western
+        interests.
+    historiansDebate: >-
+      The doctrine was a reversal of earlier policy: the United States now carried the burden of military action
+      in the Middle East itself. It was not successfully applied in that year's crisis in Syria.
+    whatHappened: >-
+      Eisenhower announced the doctrine in January 1957 and Congress approved it by joint resolution on 9 March.
+      A country threatened by armed aggression from any nation "controlled by international communism" could ask
+      for American economic or military aid. Its first real test came in Lebanon in 1958, though Eisenhower never
+      formally invoked it there.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Eisenhower Doctrine, 1957"'
+        url: https://history.state.gov/milestones/1953-1960/eisenhower-doctrine
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Eisenhower Doctrine"'
+        url: https://en.wikipedia.org/wiki/Eisenhower_Doctrine
+        accessed: 2026-12-21
+    codexLinks: [dwight_eisenhower, gamal_abdel_nasser]
+    review: { status: draft }
+    options:
+      - id: doctrine
+        label: Ask Congress for the doctrine
+        description: Offer economic and military aid, and American troops if needed, to Middle Eastern states threatened by communist-controlled aggression.
+        proposedBy: Dwight D. Eisenhower
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Congress agrees. Pro-Western governments welcome the promise; Arab nationalists see a new foreign
+          master taking the place of the old ones.
+        effects: { world.tension: 2, relations.EGY:USA: -5 }
+        setFlags: [eisenhower_doctrine]
+      - id: leave_to_allies
+        label: Leave the region to Britain
+        description: Rely on Britain and the Baghdad Pact to keep the Middle East in the Western camp.
+        plausibility: speculative
+        plausibilityNote: Eisenhower believed Suez had cost Britain and France their prestige in the region.
+        outcomeText: >-
+          London tries to rebuild its position, but its credit in the Arab world is spent. Moscow's influence in
+          Cairo and Damascus keeps growing.
+        effects: { relations.EGY:SUN: 10, GBR.economy: -2 }
+        setFlags: [middle_east_left_to_britain]
+      - id: court_nasser
+        label: Court Nasser instead
+        description: Offer Egypt aid and support for Arab nationalism, to keep it away from Moscow.
+        plausibility: speculative
+        plausibilityNote: Eisenhower feared Nasser's pan-Arab policies and his alliances with Jordan and Syria.
+        outcomeText: >-
+          Cairo accepts the money and keeps its options open. London and the conservative Arab monarchies are
+          alarmed.
+        effects: { relations.EGY:USA: 15, relations.GBR:USA: -5, EGY.economy: 3 }
+        setFlags: [nasser_courted]

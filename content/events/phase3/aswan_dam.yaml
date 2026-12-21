@@ -1,0 +1,72 @@
+events:
+  - id: aswan_dam
+    type: anchor
+    window: { from: 1956-07, to: 1956-07 }
+    location: { country: EGY, point: [32.88, 23.97] }
+    decider: USA
+    title: The Aswan Dam
+    summary: Egypt wants Western money for a great dam on the Nile. Nasser has bought Soviet-bloc arms and recognised Communist China. Should Washington keep its offer?
+    context:
+      whyNow: >-
+        In December 1955 the United States and Britain pledged $56 million and $14 million toward building the
+        Aswan High Dam, which Egypt saw as pivotal to its industrialisation. In September 1955 Nasser had
+        announced an arms deal with Czechoslovakia acting as a middleman for the Soviet Union. On 16 May 1956 he
+        recognised the People's Republic of China, which angered Secretary of State Dulles.
+      actors: [Dwight D. Eisenhower, John Foster Dulles, Gamal Abdel Nasser]
+      background: >-
+        Nasser had first turned to the United States for arms, but would not accept its conditions: defensive use
+        only, and American personnel to supervise and train. Britain cited the Czech arms deal as a reason to go
+        back on its promise of funds for the dam.
+    historiansDebate: >-
+      Several factors lay behind the American decision: Dulles believed the Soviet Union would not fulfil its
+      commitments, he was angered most by Egypt's recognition of China, and the project seemed beyond Egypt's
+      economic means.
+    whatHappened: >-
+      On 19 July 1956 Eisenhower withdrew the American offer of funding. A week later, on 26 July, Nasser
+      announced the nationalisation of the Suez Canal Company. The dam was later built, between 1960 and 1970,
+      with Soviet help.
+    sources:
+      - citation: 'Wikipedia, "Aswan Dam"'
+        url: https://en.wikipedia.org/wiki/Aswan_Dam
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Suez Crisis"'
+        url: https://en.wikipedia.org/wiki/Suez_Crisis
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "The Suez Crisis, 1956"'
+        url: https://history.state.gov/milestones/1953-1960/suez
+        accessed: 2026-12-21
+    codexLinks: [gamal_abdel_nasser, john_foster_dulles, dwight_eisenhower]
+    review: { status: draft }
+    options:
+      - id: withdraw_offer
+        label: Withdraw the offer
+        description: Cancel the American funding for the dam.
+        proposedBy: John Foster Dulles
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Nasser hears the news as an insult. Within a week he answers by seizing the one great asset the West
+          still holds in Egypt.
+        effects: { relations.EGY:USA: -20, relations.EGY:SUN: 15, EGY.alignmentStrength: -10 }
+        setFlags: [aswan_offer_withdrawn]
+        later:
+          - { in: 1m, setFlags: [canal_nationalised], effects: { EGY.stability: 10, world.tension: 4, relations.EGY:GBR: -25, relations.EGY:FRA: -20 } }
+      - id: keep_funding
+        label: Keep the offer
+        description: Fund the dam despite the arms deal and the recognition of China, to keep Egypt open to the West.
+        plausibility: real
+        plausibilityNote: Since December 1955 the United States had been ready to fund the dam to improve relations with Nasser.
+        outcomeText: >-
+          The money flows, and so do arguments in Congress. Nasser keeps buying Soviet-bloc arms, but Egypt's
+          great project now depends on Washington.
+        effects: { relations.EGY:USA: 10, EGY.economy: 5, USA.economy: -1 }
+        setFlags: [aswan_funded]
+      - id: conditions
+        label: Fund it only if Nasser drops the Soviet arms
+        description: Make the dam conditional on Egypt ending its arms purchases from the Soviet bloc.
+        plausibility: speculative
+        plausibilityNote: Nasser had already refused American conditions on arms supplies.
+        outcomeText: >-
+          Nasser refuses to be told where to buy his weapons. Talks drag on, and Moscow offers to step in.
+        effects: { relations.EGY:USA: -10, relations.EGY:SUN: 10 }
+        setFlags: [aswan_conditions]

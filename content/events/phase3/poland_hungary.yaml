@@ -1,0 +1,192 @@
+events:
+  - id: polish_october
+    type: anchor
+    window: { from: 1956-10, to: 1956-10 }
+    location: { country: POL, point: [21.01, 52.23] }
+    decider: SUN
+    requires: { flag: secret_speech }
+    title: Gomułka returns
+    summary: Polish communists want Władysław Gomułka as their leader, against Moscow's wishes. Soviet troops are on the move.
+    context:
+      whyNow: >-
+        Poland's hardline Stalinists were weakened in 1956 by the Secret Speech in February, the death of the
+        Polish leader Bierut in March and violent protests in Poznań in June. Gomułka's reformers are coming to
+        power. Khrushchev has flown to Warsaw with Mikoyan, Bulganin, Molotov and Kaganovich; Polish and Soviet
+        troops are on alert, and Soviet forces in Poland have left their bases.
+      actors: [Nikita Khrushchev, Władysław Gomułka, Konstantin Rokossovsky]
+      background: >-
+        After Stalin's death, de-Stalinisation prompted debates about fundamental issues across the Eastern Bloc.
+        The defection of a senior Polish secret police officer, Józef Światło, had embarrassed the party and
+        weakened the Ministry of Public Security.
+    historiansDebate: >-
+      Some social scientists call it the Polish October Revolution: less dramatic than the Hungarian
+      Revolution, it may have had an even deeper effect on the Eastern Bloc and on Moscow's relations with its
+      satellites.
+    whatHappened: >-
+      The negotiations of 19–20 October were tense. The Soviets compromised: Gomułka was confirmed as First
+      Secretary, and Poland gained more autonomy in exchange for staying loyal to Moscow. The Polish October
+      brought a temporary liberalisation and the end of Stalinism in Poland, though Gomułka's rule became more
+      oppressive in the 1960s. News from Poland helped spark the revolution in Hungary.
+    sources:
+      - citation: 'Wikipedia, "Polish October"'
+        url: https://en.wikipedia.org/wiki/Polish_October
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Khrushchev and the Twentieth Congress of the Communist Party, 1956"'
+        url: https://history.state.gov/milestones/1953-1960/khrushchev-20th-congress
+        accessed: 2026-12-21
+    codexLinks: [wladyslaw_gomulka, nikita_khrushchev]
+    review: { status: draft }
+    options:
+      - id: accept_gomulka
+        label: Accept Gomułka
+        description: Let him lead the Polish party, with more autonomy for Poland, as long as it stays loyal to Moscow.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The troops go back to their bases. Warsaw cheers Gomułka, and Poland breathes more freely, inside the
+          bloc.
+        effects: { POL.stability: 10, POL.freedom: 10, POL.alignmentStrength: -5, world.tension: -2 }
+        setFlags: [polish_october]
+      - id: intervene
+        label: Send in the troops
+        description: Use the Soviet forces in Poland to stop Gomułka and keep the Stalinists in power.
+        plausibility: real
+        plausibilityNote: Soviet armoured divisions had already left their bases and were moving during the talks.
+        outcomeText: >-
+          Polish and Soviet troops clash. The party leadership is replaced at gunpoint, and Poland is held, at a
+          terrible price.
+        effects: { POL.stability: -25, POL.freedom: -10, world.tension: 8, relations.SUN:USA: -15, SUN.stability: -3 }
+        setFlags: [poland_invaded]
+        branches:
+          - if: { var: relations.SUN:USA, lte: -30 }
+            outcomeText: >-
+              Polish and Soviet troops clash. With relations with the West already at their worst, Washington
+              puts its forces on alert, and Europe holds its breath.
+            effects: { world.tension: 5, world.nuclearRisk: 5 }
+
+  - id: hungarian_revolution
+    slot: hungary
+    type: anchor
+    window: { from: 1956-11, to: 1956-11 }
+    location: { country: HUN, point: [19.04, 47.5] }
+    decider: SUN
+    requires: { all: [{ flag: secret_speech }, { flag: warsaw_pact }] }
+    title: Revolution in Hungary
+    summary: Imre Nagy's new government has declared Hungary's withdrawal from the Warsaw Pact. Should Moscow crush the revolution?
+    context:
+      whyNow: >-
+        The revolution began in Budapest on 23 October 1956, when students called on the public to protest the
+        Soviet Union's domination of Hungary. Workers' councils took over local government. Imre Nagy's new
+        government disbanded the secret police on 28 October, declared Hungary's withdrawal from the Warsaw
+        Pact on 1 November and pledged free elections. On 30 October the Soviet Presidium decided against
+        intervening.
+      actors: [Nikita Khrushchev, Imre Nagy, János Kádár]
+      background: >-
+        Mao at first opposed a second intervention, then changed his mind and supported it.
+    historiansDebate: >-
+      Repression killed about 2,000 Hungarians and 700 Soviet soldiers, by one count; other estimates of the
+      Hungarian dead are higher. In real history the Suez Crisis of the same days made Western military
+      intervention in Hungary politically impossible. The UN Security Council discussed the invasion without decisive result; the
+      Suez Crisis made it hard for the West to condemn Soviet intervention while its own allies were in Egypt.
+    whatHappened: >-
+      After negotiating the withdrawal of Soviet troops on 3 November, the Soviet Union attacked on 4 November and
+      defeated the revolutionaries by 10 November. János Kádár formed a new government. About 200,000 Hungarians
+      fled abroad, mostly to Austria. Nagy took refuge in the Yugoslav embassy, was arrested on leaving it and was
+      executed in June 1958 after a secret trial.
+    sources:
+      - citation: 'Wikipedia, "Hungarian Revolution of 1956"'
+        url: https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1956
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Khrushchev and the Twentieth Congress of the Communist Party, 1956"'
+        url: https://history.state.gov/milestones/1953-1960/khrushchev-20th-congress
+        accessed: 2026-12-21
+    codexLinks: [imre_nagy, janos_kadar, nikita_khrushchev, warsaw_pact_term]
+    review: { status: draft }
+    options:
+      - id: crush
+        label: Crush the revolution
+        description: Send the army into Budapest, depose Nagy and install a new government under János Kádár.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Soviet tanks retake Budapest street by street. Kádár takes power, and tens of thousands flee west. In
+          Western Europe, many communists tear up their party cards.
+        effects: { HUN.stability: -20, HUN.freedom: -15, HUN.alignmentStrength: 20, world.tension: 6, relations.SUN:USA: -15, SUN.stability: 3 }
+        setFlags: [hungary_crushed]
+        branches:
+          - if: { not: { flag: suez_invasion } }
+            outcomeText: >-
+              Soviet tanks retake Budapest. With no war in Egypt to divide and distract the West, the whole Western
+              world turns on Moscow, and the United Nations condemns the invasion almost unanimously.
+            effects: { world.tension: 4, relations.SUN:USA: -10, SUN.stability: -3 }
+      - id: let_go
+        label: Let Hungary go
+        description: Withdraw the Soviet troops and accept Nagy's government and Hungary's neutrality.
+        plausibility: real
+        plausibilityNote: On 30 October the Soviet Presidium decided against intervening, before changing course.
+        outcomeText: >-
+          Soviet troops leave. Hungary becomes neutral, and in Prague, Warsaw and East Berlin people ask why not
+          them too.
+        effects: { HUN.freedom: 30, HUN.stability: 10, world.tension: -5, relations.SUN:USA: 10, SUN.stability: -10, POL.stability: -5, CSK.stability: -5, DDR.stability: -5 }
+        setFlags: [hungary_neutral]
+        setCountry: { HUN: { alignment: nonaligned, alignmentStrength: 20, government: multi-party democracy } }
+      - id: negotiate
+        label: Negotiate, but keep Hungary in the pact
+        description: Accept some of Nagy's reforms if Hungary stays in the Warsaw Pact.
+        plausibility: real
+        plausibilityNote: Soviet and Hungarian delegates were negotiating the withdrawal of Soviet troops on 3 November.
+        outcomeText: >-
+          The talks hold, just. Nagy stays, Soviet troops stay too, and Hungary becomes the bloc's most restless
+          member.
+        effects: { HUN.freedom: 15, HUN.stability: 5, world.tension: -2, SUN.stability: -4 }
+        setFlags: [hungary_compromise]
+
+  - id: hungary_without_pact
+    slot: hungary
+    type: variant
+    window: { from: 1956-11, to: 1956-11 }
+    location: { country: HUN, point: [19.04, 47.5] }
+    decider: SUN
+    requires: { all: [{ flag: secret_speech }, { not: { flag: warsaw_pact } }] }
+    title: Revolution in Hungary, without a Warsaw Pact
+    summary: In this world there is no Warsaw Pact. Hungarians have risen against their communist government. Should Moscow crush them?
+    context:
+      whyNow: >-
+        Here, Moscow never founded the Warsaw Pact in 1955, so Soviet troops in Hungary rest on older
+        agreements. The revolution began in Budapest on 23 October 1956, when students protested against Soviet
+        domination, and Imre Nagy's new government has promised free elections.
+      actors: [Nikita Khrushchev, Imre Nagy, János Kádár]
+      background: >-
+        In real history Nagy's government declared Hungary's withdrawal from the Warsaw Pact on 1 November, and
+        the Soviet Union crushed the revolution from 4 November.
+    historiansDebate: >-
+      This is a speculative variant. Without a pact to leave, Hungary's break would have looked less like a
+      defection from an alliance, but Moscow's interests in Hungary were the same.
+    whatHappened: >-
+      This did not happen. In real history Soviet forces crushed the revolution between 4 and 10 November 1956,
+      János Kádár formed a new government, and about 200,000 Hungarians fled abroad.
+    sources:
+      - citation: 'Wikipedia, "Hungarian Revolution of 1956"'
+        url: https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1956
+        accessed: 2026-12-21
+    codexLinks: [imre_nagy, janos_kadar, nikita_khrushchev]
+    review: { status: draft }
+    options:
+      - id: crush
+        label: Crush the revolution
+        description: Send the army into Budapest and install a new government.
+        plausibility: speculative
+        outcomeText: >-
+          Soviet tanks retake Budapest. Without even an alliance to point to, Moscow's action looks like
+          plain conquest.
+        effects: { HUN.stability: -20, HUN.freedom: -15, HUN.alignmentStrength: 20, world.tension: 7, relations.SUN:USA: -18 }
+        setFlags: [hungary_crushed]
+      - id: let_go
+        label: Let Hungary go
+        description: Withdraw the troops and accept a neutral Hungary.
+        plausibility: speculative
+        outcomeText: >-
+          Hungary becomes neutral, and the rest of Eastern Europe watches closely.
+        effects: { HUN.freedom: 30, HUN.stability: 10, world.tension: -5, relations.SUN:USA: 10, SUN.stability: -10 }
+        setFlags: [hungary_neutral]
+        setCountry: { HUN: { alignment: nonaligned, alignmentStrength: 20, government: multi-party democracy } }

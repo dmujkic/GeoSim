@@ -112,10 +112,16 @@ function runPath(
   return { steps, world: w, facts };
 }
 
-/** End worlds of the phase before `phaseId`: its historical path and every single-choice deviation from it. */
-function previousPhaseEnds(content: ContentBundle, phaseId: number): { world: WorldState; choice?: string }[] {
+/**
+ * End worlds of the phase before `phaseId`: its historical path and every single-choice deviation from it,
+ * played from history and from every end world of the phases before it (followed by history). So a choice
+ * two or more phases back is carried forward too.
+ */
+function previousPhaseEnds(content: ContentBundle, phaseId: number, memo = new Map<number, { world: WorldState; choice?: string }[]>()): { world: WorldState; choice?: string }[] {
   const previous = content.phases.find((p) => p.id === phaseId - 1);
   if (!previous) return [];
+  const cached = memo.get(previous.id);
+  if (cached) return cached;
   const ignore = new Set<string>();
   const base = runPath(content, previous.id, ignore);
   const ends: { world: WorldState; choice?: string }[] = [{ world: base.world }];
@@ -124,7 +130,13 @@ function previousPhaseEnds(content: ContentBundle, phaseId: number): { world: Wo
       if (optionId !== step.historicalId) ends.push({ world: runPath(content, previous.id, ignore, { step: i, optionId }).world, choice: `${step.eventId}:${optionId}` });
     }
   });
-  return ends.map((e) => ({ ...e, world: endPhase(e.world, content) }));
+  for (const earlier of previousPhaseEnds(content, previous.id, memo)) {
+    if (earlier.choice === undefined) continue; // history continued is the historical path above
+    ends.push({ world: runPath(content, previous.id, ignore, undefined, createWorld(content, previous.id, earlier.world)).world, choice: earlier.choice });
+  }
+  const result = ends.map((e) => ({ ...e, world: endPhase(e.world, content) }));
+  memo.set(previous.id, result);
+  return result;
 }
 
 export function explorePhase(content: ContentBundle, phaseId: number): Exploration {
@@ -197,7 +209,7 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   }
   for (const { event, option } of withBranches) {
     for (const end of ends) {
-      const cause = `${end.choice ?? 'history'} in phase ${phaseId - 1}, then ${event.id}:${option.id}`;
+      const cause = `${end.choice ? `${end.choice} (an earlier phase)` : `history in phase ${phaseId - 1}`}, then ${event.id}:${option.id}`;
       try {
         runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end.world), { check, cause }, { eventId: event.id, optionId: option.id, branchesSeen });
       } catch (e) {
@@ -213,7 +225,7 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   // Only one phase back, and only history after the start: see follow-ups for deeper chains.
   ends.forEach((end, i) => {
     try {
-      const cause = `${end.choice ?? 'history'} in phase ${phaseId - 1}`;
+      const cause = end.choice ? `${end.choice} (an earlier phase)` : `history in phase ${phaseId - 1}`;
       for (const s of runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end.world), { check, cause }).steps) anyFired.add(s.eventId);
     } catch (e) {
       errors.push(`Continuing from phase ${phaseId - 1} (world ${i + 1}) failed: ${(e as Error).message}`);

@@ -1,0 +1,197 @@
+events:
+  - id: suez_crisis
+    slot: suez
+    type: anchor
+    window: { from: 1956-10, to: 1956-10 }
+    location: { country: EGY, point: [32.55, 30.6] }
+    decider: GBR
+    requires: { all: [{ flag: canal_nationalised }, { flag: israel_founded }] }
+    title: The Suez Canal
+    summary: Nasser has nationalised the Suez Canal Company. Mediation has failed. Will Britain use force?
+    context:
+      whyNow: >-
+        On 26 July 1956 Nasser announced the nationalisation of the Suez Canal Company, the British-French
+        enterprise that had run the canal since 1869. He offered compensation, but London and Paris were
+        outraged. Dulles proposed a Suez Canal Users' Association of eighteen maritime nations to run the canal;
+        this and other mediation failed. Britain and France have been consulting Israel in secret, which regards
+        Nasser as a threat to its security.
+      actors: [Anthony Eden, David Ben-Gurion, Gamal Abdel Nasser, John Foster Dulles]
+      background: >-
+        Ivone Kirkpatrick, the Foreign Office's permanent under-secretary, wrote that if Middle Eastern oil were
+        denied to Britain for a year or two, its gold reserves would disappear and the sterling area would
+        disintegrate. The Eisenhower administration feared war between its
+        allies and an influential Middle Eastern power, and possible Soviet intervention.
+    historiansDebate: >-
+      The crisis showed that Britain and France could no longer carry out an independent foreign policy without
+      American consent. It strengthened Nasser's standing and humiliated Britain and France, and historians have
+      questioned Britain's role as a great power after it.
+    whatHappened: >-
+      Under a secret plan, Israel attacked across the Sinai on 29 October 1956. Britain and France then landed
+      troops, on the pretext of separating the two sides. Under heavy pressure from the United States, the
+      Soviet Union and the United Nations, Britain and France withdrew in December; Israel withdrew in March
+      1957 after Egypt agreed to a UN Emergency Force in Sinai and Gaza. The canal was closed from October 1956
+      to March 1957, and Eden resigned in January 1957.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Suez Crisis, 1956"'
+        url: https://history.state.gov/milestones/1953-1960/suez
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Suez Crisis"'
+        url: https://en.wikipedia.org/wiki/Suez_Crisis
+        accessed: 2026-12-21
+    codexLinks: [gamal_abdel_nasser, anthony_eden, david_ben_gurion]
+    review: { status: draft }
+    options:
+      - id: invade
+        label: Invade with France and Israel
+        description: Let Israel attack in Sinai, then land British and French troops to "separate" the armies and retake the canal.
+        proposedBy: Anthony Eden
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Paratroopers land at Port Said. Egypt blocks the canal with sunken ships, and the world turns on
+          London and Paris.
+        effects: { world.tension: 8, relations.EGY:GBR: -30, relations.EGY:FRA: -30, relations.GBR:USA: -15, EGY.stability: -5 }
+        setFlags: [suez_invasion]
+        startWar: { id: suez_war, sides: [[GBR, FRA, ISR], [EGY]], casualties: 2000 }
+        branches:
+          - if: { var: GBR.economy, lte: 47 }
+            outcomeText: >-
+              Paratroopers land at Port Said, and the run on the pound begins at once. With Britain's reserves
+              already thin, the Treasury warns that the country cannot afford a long fight.
+            effects: { GBR.economy: -5, GBR.stability: -5 }
+      - id: negotiate
+        label: Keep negotiating
+        description: Work through the canal users' association and the United Nations for international control of the canal.
+        proposedBy: John Foster Dulles
+        plausibility: real
+        outcomeText: >-
+          The talks drag on. Egyptian pilots keep ships moving through the canal, and Nasser's prestige grows
+          with every week he holds it.
+        effects: { EGY.stability: 5, GBR.stability: -3, relations.GBR:USA: 5 }
+        setFlags: [suez_negotiated]
+      - id: accept
+        label: Accept the nationalisation
+        description: Take Nasser's offer of compensation for the company's shareholders.
+        plausibility: speculative
+        plausibilityNote: London and Paris were outraged by the nationalisation; Nasser had offered full compensation.
+        outcomeText: >-
+          Shareholders are paid. Eden's critics call it a second Munich, but the canal stays open, and Britain
+          keeps its oil.
+        effects: { GBR.stability: -6, EGY.stability: 8, relations.EGY:GBR: 10, world.decolonization: 3 }
+        setFlags: [suez_accepted]
+
+  - id: suez_without_israel
+    slot: suez
+    type: variant
+    window: { from: 1956-10, to: 1956-10 }
+    location: { country: EGY, point: [32.55, 30.6] }
+    decider: GBR
+    requires: { all: [{ flag: canal_nationalised }, { not: { flag: israel_founded } }] }
+    title: The Suez Canal, without Israel
+    summary: In this world there is no state of Israel. Nasser has nationalised the Suez Canal Company. Will Britain and France act alone?
+    context:
+      whyNow: >-
+        Here, no Jewish state was founded in 1948, so there is no Israeli army to open a war in the Sinai. Nasser
+        announced the nationalisation of the Suez Canal Company on 26 July 1956 and offered compensation, but
+        London and Paris were outraged, and Dulles's mediation has failed.
+      actors: [Anthony Eden, Gamal Abdel Nasser]
+      background: >-
+        In real history Britain and France planned their invasion together with Israel, which regarded Nasser as
+        a threat; Israel attacked first, and Anglo-French troops landed on the pretext of separating the armies.
+    historiansDebate: >-
+      This is a speculative variant. Without Israel's attack, Britain and France would have needed another
+      pretext for landing in Egypt.
+    whatHappened: >-
+      This did not happen. In real history Israel attacked across the Sinai on 29 October 1956, Britain and
+      France landed troops, and American, Soviet and UN pressure forced them to withdraw in December.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Suez Crisis, 1956"'
+        url: https://history.state.gov/milestones/1953-1960/suez
+        accessed: 2026-12-21
+    codexLinks: [gamal_abdel_nasser, anthony_eden]
+    review: { status: draft }
+    options:
+      - id: invade_alone
+        label: Invade with France alone
+        description: Land British and French troops to retake the canal, without any pretext of separating armies.
+        plausibility: speculative
+        outcomeText: >-
+          The landing looks like what it is: an old empire taking back a canal. Almost no one stands with London
+          and Paris.
+        effects: { world.tension: 9, relations.EGY:GBR: -35, relations.EGY:FRA: -35, relations.GBR:USA: -20, world.decolonization: 3 }
+        setFlags: [suez_invasion]
+        startWar: { id: suez_war, sides: [[GBR, FRA], [EGY]], casualties: 1500 }
+      - id: negotiate
+        label: Keep negotiating
+        description: Work through the canal users' association and the United Nations.
+        plausibility: speculative
+        outcomeText: >-
+          The talks drag on, and Nasser's prestige grows with every week he holds the canal.
+        effects: { EGY.stability: 5, GBR.stability: -3 }
+        setFlags: [suez_negotiated]
+
+  - id: suez_us_response
+    type: echo
+    window: { from: 1956-11, to: 1956-11 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    requires: { flag: suez_invasion }
+    title: Allies at war in Egypt
+    summary: British and French troops are fighting in Egypt. What will Eisenhower do?
+    context:
+      whyNow: >-
+        British and French troops have landed in Egypt, after months in which Washington tried to broker a
+        diplomatic settlement. Moscow may intervene to help Nasser.
+      actors: [Dwight D. Eisenhower, John Foster Dulles, Anthony Eden]
+      background: >-
+        The Eisenhower administration wanted to keep the United States apart from European colonialism, and
+        feared that the Soviets would come to Nasser's aid.
+    historiansDebate: >-
+      Washington's public censure of two of its closest allies soured relations with London and Paris for a
+      time, and helped bring about Eden's resignation in January 1957. By March 1957 relations with Britain had
+      recovered under his successor, Harold Macmillan.
+    whatHappened: >-
+      The United States pressured Britain and France to accept a UN ceasefire on 6 November 1956, and voted for
+      UN resolutions condemning the invasion and creating a UN peacekeeping force.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Suez Crisis, 1956"'
+        url: https://history.state.gov/milestones/1953-1960/suez
+        accessed: 2026-12-21
+    codexLinks: [dwight_eisenhower, anthony_eden]
+    review: { status: draft }
+    regardless: [israel_founded] # the text speaks only of British and French troops
+    options:
+      - id: force_ceasefire
+        label: Force a ceasefire and withdrawal
+        description: Press London and Paris to accept a UN ceasefire and vote for UN resolutions condemning the invasion.
+        proposedBy: Dwight D. Eisenhower
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          London and Paris give way. A UN force arrives, Nasser emerges the victor, and Britain learns the limits
+          of its power.
+        effects: { relations.GBR:USA: -10, relations.FRA:USA: -10, GBR.stability: -8, EGY.stability: 10, world.tension: -5, world.decolonization: 5, relations.EGY:USA: 10 }
+        endWar: suez_war
+        setFlags: [suez_withdrawal]
+      - id: back_allies
+        label: Stand by the allies
+        description: Block UN action against Britain and France and let them finish the operation.
+        plausibility: speculative
+        plausibilityNote: Washington wanted to keep the United States apart from European colonialism.
+        outcomeText: >-
+          The canal is taken, but the Arab world and much of Asia turn against the West, and Moscow claims to be
+          the friend of the colonised.
+        effects: { relations.GBR:USA: 10, relations.EGY:USA: -30, world.tension: 6, world.decolonization: -5, relations.EGY:SUN: 20 }
+        setFlags: [suez_backed]
+        later:
+          - { in: 4m, endWar: suez_war, effects: { GBR.economy: -5 } }
+      - id: stand_aside
+        label: Stay out of it
+        description: Neither help nor hinder the allies, and leave the matter to the United Nations.
+        plausibility: speculative
+        outcomeText: >-
+          The fighting goes on for weeks before exhaustion and world opinion end it. No one thanks Washington.
+        effects: { world.tension: 3, relations.EGY:USA: -5, relations.GBR:USA: -3 }
+        setFlags: [suez_us_neutral]
+        later:
+          - { in: 2m, endWar: suez_war, effects: { GBR.economy: -3, EGY.stability: 5 } }
