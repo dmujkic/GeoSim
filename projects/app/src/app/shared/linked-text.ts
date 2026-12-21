@@ -7,7 +7,7 @@ import { linkCodexTerms, type CodexEntry } from '@geosim/engine';
  */
 @Component({
   selector: 'app-linked-text',
-  template: `@for (segment of segments(); track $index) {@if (segment.entryId; as id) {<a class="term" [href]="'#codex-' + id" [attr.aria-label]="label(segment.text, id)" (click)="$event.preventDefault(); open.emit(id)">{{ segment.text }}</a>} @else {{{ segment.text }}}}`,
+  template: `@for (segment of segments(); track $index) {@if (segment.entryId; as id) {<a class="term" [href]="'#codex-' + id" [attr.aria-label]="label(segment.text, id)" (click)="follow($event, id)">{{ segment.text }}</a>} @else {{{ segment.text }}}}`,
 })
 export class LinkedText {
   readonly text = input.required<string>();
@@ -15,6 +15,16 @@ export class LinkedText {
   readonly open = output<string>();
 
   protected readonly segments = computed(() => linkCodexTerms(this.text(), this.entries()));
+
+  /**
+   * A plain click opens the entry here. A click meant for a new tab or window (modifier keys, middle
+   * button) is left to the browser: the app opens the entry named in the address when it starts.
+   */
+  protected follow(event: MouseEvent, id: string): void {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    this.open.emit(id);
+  }
 
   protected label(text: string, id: string): string {
     const title = this.entries().find((e) => e.id === id)?.title ?? text;

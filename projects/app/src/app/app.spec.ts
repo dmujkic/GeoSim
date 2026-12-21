@@ -97,6 +97,15 @@ describe('App', () => {
     expect(el.querySelectorAll('[role="dialog"] .codex-list button').length).toBe(2);
   });
 
+  it('opens the encyclopedia entry named in the address, then clears it', async () => {
+    history.replaceState(null, '', '#codex-harry_truman');
+    stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const { fixture, el } = await render();
+    await fixture.whenStable();
+    expect(el.querySelector('[role="dialog"] .codex-entry h3')?.textContent).toBe('Harry S. Truman');
+    expect(location.hash).toBe('');
+  });
+
   it('shows the About page from the start screen and the menu', async () => {
     stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
     const { fixture, el } = await render();

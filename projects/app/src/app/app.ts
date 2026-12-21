@@ -164,6 +164,12 @@ export class App {
 
   constructor() {
     void this.tasks.run(() => this.init());
+    // An encyclopedia link opened in a new tab or bookmarked (#codex-<id>) opens that entry once content is loaded.
+    effect(() => {
+      const codex = this.game.content()?.codex;
+      if (!codex) return;
+      untracked(() => this.openCodexFromAddress(codex.map((e) => e.id)));
+    });
     // Load the map of the current phase whenever the player moves to another phase.
     effect(() => {
       const url = this.mapUrl();
@@ -186,6 +192,13 @@ export class App {
       observer.observe(el);
       destroyRef.onDestroy(() => observer.disconnect());
     });
+  }
+
+  private openCodexFromAddress(ids: string[]): void {
+    const match = /^#codex-([a-z0-9_]+)$/.exec(location.hash);
+    if (!match) return;
+    history.replaceState(history.state, '', location.pathname + location.search);
+    if (ids.includes(match[1])) this.dialogs.open({ kind: 'codex', entryId: match[1] });
   }
 
   protected openMenu(item: MenuItem): void {

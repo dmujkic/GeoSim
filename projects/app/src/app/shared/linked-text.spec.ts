@@ -19,5 +19,11 @@ describe('LinkedText', () => {
     expect(button.getAttribute('aria-label')).toBe('Truman: open “Harry S. Truman” in the encyclopedia');
     button.click();
     expect(opened).toEqual(['harry_truman']);
+
+    // A click meant for a new tab is left to the browser.
+    const newTab = new MouseEvent('click', { bubbles: true, cancelable: true, metaKey: true });
+    button.dispatchEvent(newTab);
+    expect(newTab.defaultPrevented).toBe(false);
+    expect(opened).toEqual(['harry_truman']);
   });
 });
