@@ -1,5 +1,5 @@
 import type { MapUnit } from '@geosim/engine';
-import { countryForUnit, loadBorders, unitLabel, unitsAt, type MapUnitFeature } from './map-data';
+import { countryForUnit, loadBorders, unitLabel, unitName, unitsAt, type MapUnitFeature } from './map-data';
 
 const square = (gwcode: number, name: string, from: string, to: string): MapUnitFeature => ({
   type: 'Feature',
@@ -25,6 +25,15 @@ describe('countryForUnit', () => {
     expect(countryForUnit(750, '1947-08', mapUnits)).toBe('GBR');
     expect(countryForUnit(750, '1947-09', mapUnits)).toBeUndefined();
     expect(countryForUnit(999, '1947-09', mapUnits)).toBeUndefined();
+  });
+});
+
+describe('unitName', () => {
+  const mapUnits: MapUnit[] = [{ gwcode: 265, country: 'DDR', to: '1949-10', name: 'Soviet occupation zone' }, { gwcode: 2, country: 'USA' }];
+  it('returns the display-name override while its entry applies', () => {
+    expect(unitName(265, '1946-01', mapUnits)).toBe('Soviet occupation zone');
+    expect(unitName(265, '1950-01', mapUnits)).toBeUndefined();
+    expect(unitName(2, '1946-01', mapUnits)).toBeUndefined();
   });
 });
 

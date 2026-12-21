@@ -233,8 +233,30 @@ describe('validateContent', () => {
       b.mapUnits = [
         { gwcode: 365, country: 'SUN', to: '1945-12' },
         { gwcode: 365, country: 'USA', from: '1946-01' },
+        { gwcode: 260, country: 'DEU', name: 'Western occupation zones' },
       ];
     });
     expect(validateContent(b)).toEqual([]);
+  });
+
+  it('requires a map unit for every country once map units exist', () => {
+    const b = edit((b) => {
+      b.mapUnits = [{ gwcode: 2, country: 'USA' }];
+    });
+    expect(errors(b)).toEqual(expect.arrayContaining(['Country "SUN" has no map unit', 'Country "DEU" has no map unit']));
+    expect(errors(b)).not.toContain('Country "USA" has no map unit');
+  });
+
+  it('does not require map units when there are none', () => {
+    expect(errors(base).filter((m) => m.includes('has no map unit'))).toEqual([]);
+  });
+
+  it('warns when only one option is plausibility "real"', () => {
+    const msg = 'Only one option is plausibility "real", so the "What if" badges reveal the historical option';
+    const one = edit((b) => {
+      for (const o of event(b, 'berlin_crisis').options) if (!o.historical) o.plausibility = 'speculative';
+    });
+    expect(validateContent(one)).toContainEqual({ level: 'warning', eventId: 'berlin_crisis', message: msg });
+    expect(validateContent(base).some((i) => i.message === msg)).toBe(false);
   });
 });

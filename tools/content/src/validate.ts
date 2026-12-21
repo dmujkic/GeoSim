@@ -113,6 +113,15 @@ export function validateContent(b: ContentBundle): Issue[] {
       if (!e.whatHappened) error('Needs "whatHappened"', e.id);
     }
 
+    const real = e.options.filter((o) => o.plausibility === 'real').length;
+    if (e.options.length > 1 && real === 1) {
+      issues.push({
+        level: 'warning',
+        eventId: e.id,
+        message: 'Only one option is plausibility "real", so the "What if" badges reveal the historical option',
+      });
+    }
+
     const optionIds = new Set<string>();
     for (const o of e.options) {
       if (optionIds.has(o.id)) error(`Duplicate option id "${o.id}"`, e.id);
@@ -137,6 +146,10 @@ export function validateContent(b: ContentBundle): Issue[] {
     );
     if (overlaps) error(`Map unit ${u.gwcode} has overlapping entries`);
   });
+  if (units.length > 0) {
+    const mapped = new Set(units.map((u) => u.country));
+    for (const id of countryIds) if (!mapped.has(id)) error(`Country "${id}" has no map unit`);
+  }
 
   if (issues.some((i) => i.level === 'error')) return issues;
 

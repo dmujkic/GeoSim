@@ -1,18 +1,125 @@
 # Which game country each CShapes map unit belongs to, by Gleditsch–Ward code (gwcode).
-# Colonies map to the country that ruled them. `from`/`to` limit an entry to part of the time.
-# Plan 3 completes this list for phase 1.
+# Colonies map to the country that ruled them, until CShapes starts the unit of the independent state.
+# `from`/`to` limit an entry to part of the time; `name` replaces the map data's name on the map.
+# Units of countries the game does not model are left out and drawn as "Other".
 units:
+  # United States and its territories
   - { gwcode: 2, country: USA }    # United States of America
   - { gwcode: 3, country: USA }    # Alaska
   - { gwcode: 4, country: USA }    # Hawaii
+  - { gwcode: 6, country: USA }    # Puerto Rico
+  - { gwcode: 840, country: USA, to: 1946-07 }  # Philippines, independent on 4 July 1946
+
+  # Soviet Union
   - { gwcode: 365, country: SUN }  # Russia (Soviet Union)
+
+  # United Kingdom and its colonies, mandates and protectorates
   - { gwcode: 200, country: GBR }  # United Kingdom
+  - { gwcode: 31, country: GBR }   # Bahamas
+  - { gwcode: 51, country: GBR }   # Jamaica
+  - { gwcode: 52, country: GBR }   # Trinidad and Tobago
+  - { gwcode: 53, country: GBR }   # Barbados
+  - { gwcode: 80, country: GBR }   # British Honduras (Belize)
+  - { gwcode: 110, country: GBR }  # British Guiana
+  - { gwcode: 338, country: GBR }  # Malta
+  - { gwcode: 352, country: GBR }  # Cyprus
+  - { gwcode: 420, country: GBR }  # Gambia
+  - { gwcode: 451, country: GBR }  # Sierra Leone
+  - { gwcode: 452, country: GBR }  # Gold Coast (Ghana)
+  - { gwcode: 462, country: GBR }  # British Togoland
+  - { gwcode: 472, country: GBR }  # British Cameroons
+  - { gwcode: 475, country: GBR }  # Nigeria
+  - { gwcode: 500, country: GBR }  # Uganda
+  - { gwcode: 501, country: GBR }  # Kenya
+  - { gwcode: 510, country: GBR }  # Tanganyika
+  - { gwcode: 511, country: GBR }  # Zanzibar
+  - { gwcode: 521, country: GBR }  # British Somaliland
+  - { gwcode: 551, country: GBR }  # Northern Rhodesia (Zambia)
+  - { gwcode: 552, country: GBR }  # Southern Rhodesia (Zimbabwe)
+  - { gwcode: 553, country: GBR }  # Nyasaland (Malawi)
+  - { gwcode: 570, country: GBR }  # Basutoland (Lesotho)
+  - { gwcode: 571, country: GBR }  # Bechuanaland (Botswana)
+  - { gwcode: 572, country: GBR }  # Swaziland
+  - { gwcode: 590, country: GBR }  # Mauritius
+  - { gwcode: 663, country: GBR, to: 1946-05 }  # Transjordan, a mandate until independence in 1946
+  - { gwcode: 665, country: GBR, to: 1948-05 }  # Palestine, a mandate until May 1948
+  - { gwcode: 681, country: GBR }  # Aden
+  - { gwcode: 6812, country: GBR } # East Aden Protectorate
+  - { gwcode: 750, country: GBR, to: 1947-08 }  # British India, until independence
+  - { gwcode: 775, country: GBR, to: 1948-01 }  # Burma, independent in January 1948
+  - { gwcode: 780, country: GBR, to: 1948-02 }  # Ceylon, independent in February 1948
+  - { gwcode: 820, country: GBR }  # Malayan Union / Federation of Malaya
+  - { gwcode: 821, country: GBR }  # Federated Malay States
+  - { gwcode: 822, country: GBR }  # Unfederated Malay States
+  - { gwcode: 823, country: GBR }  # North Borneo
+  - { gwcode: 824, country: GBR }  # Sarawak
+  - { gwcode: 827, country: GBR }  # Straits Settlements
+  - { gwcode: 830, country: GBR }  # Singapore
+  - { gwcode: 835, country: GBR }  # Brunei
+  - { gwcode: 940, country: GBR }  # Solomon Islands
+  - { gwcode: 950, country: GBR }  # Fiji
+
+  # France and its colonies, protectorates and mandates
   - { gwcode: 220, country: FRA }  # France
-  - { gwcode: 260, country: DEU }  # German Federal Republic (western zones before 1949)
-  - { gwcode: 265, country: DEU }  # German Democratic Republic (Soviet zone before 1949)
+  - { gwcode: 65, country: FRA }   # Guadeloupe
+  - { gwcode: 66, country: FRA }   # Martinique
+  - { gwcode: 120, country: FRA }  # French Guiana
+  - { gwcode: 1201, country: FRA } # Inini
+  - { gwcode: 432, country: FRA }  # French Sudan (Mali)
+  - { gwcode: 433, country: FRA }  # Senegal
+  - { gwcode: 434, country: FRA }  # Dahomey (Benin)
+  - { gwcode: 435, country: FRA }  # Mauritania
+  - { gwcode: 436, country: FRA }  # Niger
+  - { gwcode: 437, country: FRA }  # Côte d'Ivoire
+  - { gwcode: 438, country: FRA }  # French Guinea
+  - { gwcode: 439, country: FRA }  # Upper Volta
+  - { gwcode: 461, country: FRA }  # French Togoland
+  - { gwcode: 471, country: FRA }  # French Cameroons
+  - { gwcode: 481, country: FRA }  # Gabon
+  - { gwcode: 482, country: FRA }  # Ubangi-Shari (Central African Republic)
+  - { gwcode: 483, country: FRA }  # Chad
+  - { gwcode: 484, country: FRA }  # Middle Congo
+  - { gwcode: 522, country: FRA }  # French Somaliland (Djibouti)
+  - { gwcode: 580, country: FRA }  # Madagascar
+  - { gwcode: 581, country: FRA }  # Comoros
+  - { gwcode: 585, country: FRA }  # Réunion
+  - { gwcode: 600, country: FRA }  # Morocco (French protectorate)
   - { gwcode: 615, country: FRA }  # Algeria
   - { gwcode: 616, country: FRA }  # Tunisia
-  - { gwcode: 600, country: FRA }  # Morocco (French protectorate)
-  - { gwcode: 501, country: GBR }  # Kenya
-  - { gwcode: 475, country: GBR }  # Nigeria
-  - { gwcode: 750, country: GBR, to: 1947-08 }  # British India, until independence
+  - { gwcode: 811, country: FRA }  # Cambodia
+  - { gwcode: 812, country: FRA }  # Laos
+  - { gwcode: 930, country: FRA }  # New Caledonia
+  - { gwcode: 960, country: FRA }  # French Polynesia
+
+  # Netherlands and Surinam
+  - { gwcode: 210, country: NLD }  # Netherlands
+  - { gwcode: 115, country: NLD }  # Surinam
+
+  # Germany: the four zones are drawn as two units; display names until the two states existed
+  - { gwcode: 260, country: DEU, to: 1949-04, name: Western occupation zones }
+  - { gwcode: 260, country: DEU, from: 1949-05 }  # German Federal Republic (founded 23 May 1949)
+  - { gwcode: 265, country: DDR, to: 1949-09, name: Soviet occupation zone }
+  - { gwcode: 265, country: DDR, from: 1949-10 }  # German Democratic Republic (founded 7 October 1949)
+
+  # Korea: the two occupation zones, from 1948 two states
+  - { gwcode: 732, country: KOR, to: 1948-07, name: American occupation zone of Korea }
+  - { gwcode: 732, country: KOR, from: 1948-08 }  # Republic of Korea (15 August 1948)
+  - { gwcode: 731, country: PRK, to: 1948-08, name: Soviet occupation zone of Korea }
+  - { gwcode: 731, country: PRK, from: 1948-09 }  # Democratic People's Republic of Korea (9 September 1948)
+
+  # Other countries
+  - { gwcode: 325, country: ITA }  # Italy
+  - { gwcode: 290, country: POL }  # Poland
+  - { gwcode: 315, country: CSK }  # Czechoslovakia
+  - { gwcode: 345, country: YUG }  # Yugoslavia
+  - { gwcode: 350, country: GRC }  # Greece
+  - { gwcode: 640, country: TUR }  # Turkey
+  - { gwcode: 630, country: IRN }  # Iran
+  - { gwcode: 666, country: ISR }  # Israel, from June 1948 in the map data
+  - { gwcode: 651, country: EGY }  # Egypt
+  - { gwcode: 750, country: IND, from: 1947-09 }  # India
+  - { gwcode: 770, country: PAK }  # Pakistan, from September 1947 in the map data
+  - { gwcode: 710, country: CHN }  # China
+  - { gwcode: 740, country: JPN }  # Japan
+  - { gwcode: 815, country: VNM }  # Vietnam (Tonkin, Annam, Cochinchina)
+  - { gwcode: 850, country: IDN }  # Indonesia (Netherlands East Indies)

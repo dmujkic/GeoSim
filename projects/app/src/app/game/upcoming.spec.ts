@@ -19,3 +19,17 @@ describe('upcomingEvents', () => {
     expect(upcomingEvents(w, testContent, null)).toEqual([]);
   });
 });
+
+describe('upcomingEvents with slot variants', () => {
+  const base = testContent.events.find((e) => e.id === 'berlin_crisis')!;
+  const anchor = { ...base, id: 'slot_anchor', slot: 'test_slot', requires: undefined };
+  const variant = { ...base, id: 'slot_variant', slot: 'test_slot', type: 'variant' as const, requires: { flag: 'germany_divided' } };
+  const content = { ...testContent, events: [anchor, variant] };
+
+  it('lists only the variant that would win the slot', () => {
+    const w = { ...createWorld(content, 1), date: '1945-10', flags: ['germany_divided'] };
+    expect(upcomingEvents(w, content, null).map((e) => e.id)).toEqual(['slot_variant']);
+    const plain = { ...createWorld(content, 1), date: '1945-10', flags: [] };
+    expect(upcomingEvents(plain, content, null).map((e) => e.id)).toEqual(['slot_anchor']);
+  });
+});

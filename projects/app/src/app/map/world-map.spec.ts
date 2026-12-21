@@ -69,7 +69,7 @@ describe('WorldMap', () => {
     const { el } = await render();
     expect(el.querySelector('.legend')?.textContent).toContain('West');
     expect(el.querySelector('.legend')?.textContent).toContain('East');
-    expect(el.querySelector('.legend')?.textContent).toContain('Non-aligned');
+    expect(el.querySelector('.legend')?.textContent).toContain('Neutral / unaligned');
   });
   it('draws smaller markers for upcoming events', async () => {
     const { fixture, el } = await render([13.4, 52.5]);

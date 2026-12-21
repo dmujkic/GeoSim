@@ -1,16 +1,40 @@
-# Starting values are provisional placeholders; plan 3 researches and replaces them.
+# Phase 1 starts in September 1945, after Japan's surrender.
+# Country values (stability, economy, military, freedom, alignmentStrength; 0–100) are game-design
+# judgements of each country's relative position, not historical measurements. Populations are rounded
+# estimates in millions for about 1946, for the territory each game country covers (India and Pakistan:
+# the territories that became them in 1947; Israel: the Jewish population of Mandatory Palestine).
+# Before 1947 India and Pakistan are British colonies; Israel is not yet a state.
 id: 1
 name: The postwar settlement
 start: 1945-09
 end: 1949-12
 historicalStart:
-  world: { tension: 25, nuclearRisk: 15, decolonization: 10 }
-  flags: [occupation_zones]
-  relations: { "SUN:USA": 30, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35 }
+  world: { tension: 25, nuclearRisk: 15, decolonization: 15 }
+  flags: [occupation_zones, korea_occupation_zones]
+  relations: { "SUN:USA": 30, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35, "CHN:USA": 70, "SUN:YUG": 80 }
   wars: []
   countries:
     USA: { stability: 80, economy: 90, military: 90, freedom: 75, alignment: west, alignmentStrength: 100, government: democracy, population: 140, nuclear: true }
     SUN: { stability: 65, economy: 35, military: 95, freedom: 5, alignment: east, alignmentStrength: 100, government: communist, population: 170, nuclear: false }
-    GBR: { stability: 70, economy: 45, military: 60, freedom: 80, alignment: west, alignmentStrength: 90, government: democracy, population: 49, nuclear: false }
-    FRA: { stability: 50, economy: 30, military: 35, freedom: 70, alignment: west, alignmentStrength: 60, government: democracy, population: 40, nuclear: false }
-    DEU: { stability: 20, economy: 10, military: 0, freedom: 20, alignment: nonaligned, alignmentStrength: 0, government: occupied, population: 65, nuclear: false }
+    GBR: { stability: 70, economy: 45, military: 60, freedom: 80, alignment: west, alignmentStrength: 85, government: democracy, population: 49, nuclear: false }
+    FRA: { stability: 50, economy: 30, military: 35, freedom: 70, alignment: west, alignmentStrength: 60, government: provisional government, population: 40, nuclear: false }
+    DEU: { stability: 20, economy: 10, military: 0, freedom: 20, alignment: west, alignmentStrength: 20, government: occupied, population: 46, nuclear: false }
+    DDR: { stability: 20, economy: 10, military: 0, freedom: 10, alignment: east, alignmentStrength: 30, government: occupied, population: 18, nuclear: false }
+    ITA: { stability: 40, economy: 20, military: 15, freedom: 55, alignment: west, alignmentStrength: 40, government: provisional government, population: 45, nuclear: false }
+    NLD: { stability: 55, economy: 25, military: 15, freedom: 80, alignment: west, alignmentStrength: 70, government: democracy, population: 9, nuclear: false }
+    POL: { stability: 30, economy: 15, military: 20, freedom: 15, alignment: east, alignmentStrength: 60, government: provisional government, population: 24, nuclear: false }
+    CSK: { stability: 55, economy: 35, military: 20, freedom: 55, alignment: nonaligned, alignmentStrength: 30, government: democracy, population: 12, nuclear: false }
+    YUG: { stability: 45, economy: 15, military: 40, freedom: 10, alignment: east, alignmentStrength: 80, government: communist, population: 16, nuclear: false }
+    GRC: { stability: 30, economy: 15, military: 20, freedom: 45, alignment: west, alignmentStrength: 60, government: monarchy, population: 7.5, nuclear: false }
+    TUR: { stability: 60, economy: 30, military: 40, freedom: 30, alignment: nonaligned, alignmentStrength: 30, government: single party, population: 19, nuclear: false }
+    IRN: { stability: 35, economy: 20, military: 15, freedom: 25, alignment: nonaligned, alignmentStrength: 20, government: monarchy, population: 16, nuclear: false }
+    ISR: { stability: 40, economy: 35, military: 15, freedom: 50, alignment: nonaligned, alignmentStrength: 0, government: mandate, population: 0.6, nuclear: false }
+    EGY: { stability: 45, economy: 25, military: 15, freedom: 30, alignment: west, alignmentStrength: 40, government: monarchy, population: 19, nuclear: false }
+    IND: { stability: 40, economy: 15, military: 25, freedom: 30, alignment: west, alignmentStrength: 50, government: colony, population: 330, nuclear: false }
+    PAK: { stability: 40, economy: 15, military: 20, freedom: 30, alignment: west, alignmentStrength: 50, government: colony, population: 75, nuclear: false }
+    CHN: { stability: 30, economy: 15, military: 50, freedom: 15, alignment: west, alignmentStrength: 50, government: one-party nationalist, population: 530, nuclear: false }
+    JPN: { stability: 30, economy: 10, military: 0, freedom: 20, alignment: west, alignmentStrength: 20, government: occupied, population: 73, nuclear: false }
+    KOR: { stability: 25, economy: 10, military: 0, freedom: 20, alignment: west, alignmentStrength: 30, government: occupied, population: 19, nuclear: false }
+    PRK: { stability: 25, economy: 10, military: 0, freedom: 10, alignment: east, alignmentStrength: 30, government: occupied, population: 9, nuclear: false }
+    VNM: { stability: 20, economy: 10, military: 10, freedom: 15, alignment: nonaligned, alignmentStrength: 20, government: provisional government, population: 24, nuclear: false }
+    IDN: { stability: 20, economy: 10, military: 10, freedom: 30, alignment: nonaligned, alignmentStrength: 10, government: provisional government, population: 70, nuclear: false }

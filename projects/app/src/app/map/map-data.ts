@@ -30,10 +30,19 @@ export function unitsAt(units: MapUnitFeature[], date: string): MapUnitFeature[]
   return units.filter((u) => compareYM(u.properties.from, date) <= 0 && compareYM(date, u.properties.to) <= 0);
 }
 
-export function countryForUnit(gwcode: number, date: string, mapUnits: MapUnit[]): string | undefined {
+function findMapUnit(gwcode: number, date: string, mapUnits: MapUnit[]): MapUnit | undefined {
   return mapUnits.find(
     (u) => u.gwcode === gwcode && (u.from === undefined || compareYM(u.from, date) <= 0) && (u.to === undefined || compareYM(date, u.to) <= 0),
-  )?.country;
+  );
+}
+
+export function countryForUnit(gwcode: number, date: string, mapUnits: MapUnit[]): string | undefined {
+  return findMapUnit(gwcode, date, mapUnits)?.country;
+}
+
+/** The content's display name for a unit, when it overrides the map data's name. */
+export function unitName(gwcode: number, date: string, mapUnits: MapUnit[]): string | undefined {
+  return findMapUnit(gwcode, date, mapUnits)?.name;
 }
 
 export function unitLabel(unitName: string, countryName?: string): string {

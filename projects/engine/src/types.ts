@@ -186,6 +186,8 @@ export interface MapUnit {
   country: string;
   from?: YearMonth;
   to?: YearMonth;
+  /** Name shown on the map instead of the map data's own name, e.g. "Soviet occupation zone". */
+  name?: string;
 }
 
 export interface ContentBundle {

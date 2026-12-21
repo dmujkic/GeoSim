@@ -3,7 +3,7 @@ import type { Alignment, CountryInfo, MapUnit, WorldState } from '@geosim/engine
 import { geoEqualEarth, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, type ZoomTransform } from 'd3-zoom';
-import { countryForUnit, unitLabel, unitsAt, type MapUnitFeature } from './map-data';
+import { countryForUnit, unitLabel, unitName, unitsAt, type MapUnitFeature } from './map-data';
 
 const WIDTH = 960;
 const HEIGHT = 500;
@@ -54,8 +54,8 @@ interface Shape {
       </svg>
       <figcaption class="map-caption">
         <span class="legend">
-          <i class="swatch bloc-west"></i>West <i class="swatch bloc-east"></i>East
-          <i class="swatch bloc-nonaligned"></i>Non-aligned <i class="swatch bloc-none"></i>Other
+          <i class="swatch bloc-west"></i>West <i class="swatch bloc-east"></i>East <i class="swatch bloc-nonaligned"></i>Neutral / unaligned
+          <i class="swatch bloc-none"></i>Other
         </span>
         <span class="hover-name">{{ hovered() ?? '' }}</span>
       </figcaption>
@@ -105,7 +105,7 @@ export class WorldMap {
       return {
         key: `${unit.properties.gwcode}-${unit.properties.from}`,
         d: this.pathOf(unit),
-        label: unitLabel(unit.properties.name, countryName),
+        label: unitLabel(unitName(unit.properties.gwcode, world.date, this.mapUnits()) ?? unit.properties.name, countryName),
         country,
         bloc: (country ? world.countries[country]?.alignment : undefined) ?? 'none',
       };

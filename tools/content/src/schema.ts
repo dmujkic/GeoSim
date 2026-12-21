@@ -116,7 +116,9 @@ export const codexEntrySchema = z.strictObject({
 });
 
 export const mapUnitsFileSchema = z.strictObject({
-  units: z.array(z.strictObject({ gwcode: z.number().int().positive(), country: code, from: ym.optional(), to: ym.optional() })),
+  units: z.array(
+    z.strictObject({ gwcode: z.number().int().positive(), country: code, from: ym.optional(), to: ym.optional(), name: text.optional() }),
+  ),
 });
 
 // Compile-time checks that the schemas match the engine's types.

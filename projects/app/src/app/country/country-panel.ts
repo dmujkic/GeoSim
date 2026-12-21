@@ -3,7 +3,7 @@ import type { Alignment } from '@geosim/engine';
 import { formatYearMonth } from '../shared/format';
 import type { CountryDetails } from './country-details';
 
-const BLOCS: Record<Alignment, string> = { west: 'West', east: 'East', nonaligned: 'Non-aligned' };
+const BLOCS: Record<Alignment, string> = { west: 'West', east: 'East', nonaligned: 'Neutral / unaligned' };
 
 @Component({
   selector: 'app-country-panel',
