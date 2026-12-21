@@ -26,6 +26,20 @@ describe('ResultPanel', () => {
     ]);
   });
 
+  it('shows the outcome as it played out in the player\'s world', async () => {
+    const event = {
+      ...occupationEvent,
+      options: occupationEvent.options.map((o) => (o.id === 'pastoralize' ? { ...o, branches: [{ if: { var: 'world.tension', gte: 0 }, outcomeText: 'Riots follow.' }] } : o)),
+    };
+    const before = createWorld(testContent, 1);
+    const fixture = TestBed.createComponent(ResultPanel);
+    fixture.componentRef.setInput('result', { event, optionId: 'pastoralize', before, after: choose(before, event, 'pastoralize') });
+    fixture.componentRef.setInput('content', testContent);
+    await fixture.whenStable();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Riots follow.');
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Industry is dismantled.');
+  });
+
   it('reveals what really happened, with sources and an error report link', async () => {
     const { el } = await setup();
     expect(el.querySelector('.what-happened')?.textContent).toContain('The United States moved toward rebuilding the western zones.');

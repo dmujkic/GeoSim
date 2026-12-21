@@ -7,6 +7,7 @@ export function validateContent(b: ContentBundle): Issue[] {
   const error = (message: string, eventId?: string) => issues.push({ level: 'error', message, ...(eventId ? { eventId } : {}) });
 
   const flagIds = new Set(b.flags.map((f) => f.id));
+  const factIds = new Set(b.flags.filter((f) => f.fact).map((f) => f.id));
   const countryIds = new Set(b.countries.map((c) => c.id));
   const codexIds = new Set(b.codex.map((c) => c.id));
 
@@ -159,6 +160,22 @@ export function validateContent(b: ContentBundle): Issue[] {
       optionIds.add(o.id);
       checkEffect(o, `Option "${o.id}"`, e.id);
       (o.later ?? []).forEach((l) => checkEffect(l, `Option "${o.id}" later`, e.id));
+      if (o.requires) {
+        checkCondition(o.requires, `Option "${o.id}" requires`, e.id);
+        if (o.historical) error(`Option "${o.id}" is historical, so it must always be available (no "requires")`, e.id);
+        if (!o.unavailableNote) error(`Option "${o.id}" has "requires" but no "unavailableNote" telling the player why it is closed`, e.id);
+      } else if (o.unavailableNote) {
+        error(`Option "${o.id}" has an "unavailableNote" but no "requires"`, e.id);
+      }
+      (o.branches ?? []).forEach((br, i) => {
+        checkCondition(br.if, `Option "${o.id}" branch ${i + 1}`, e.id);
+        checkEffect(br, `Option "${o.id}" branch ${i + 1}`, e.id);
+        (br.later ?? []).forEach((l) => checkEffect(l, `Option "${o.id}" branch ${i + 1} later`, e.id));
+      });
+    }
+    if (!e.options.some((o) => !o.requires)) error('Every option has "requires": at least one must always be available', e.id);
+    for (const f of e.regardless ?? []) {
+      if (!factIds.has(f)) error(`"regardless" names "${f}", which is not a fact flag`, e.id);
     }
     if (e.decider) checkCountry(e.decider, 'Decider', e.id);
     if (e.location?.country) checkCountry(e.location.country, 'Location', e.id);
@@ -193,6 +210,7 @@ export function validateContent(b: ContentBundle): Issue[] {
     const result = explorePhase(b, phase.id);
     result.errors.forEach((m) => error(`Phase ${phase.id}: ${m}`));
     result.ambiguities.forEach((m) => error(m));
+    result.premiseGaps.forEach((g) => error(g.message, g.eventId));
     for (const e of b.events.filter((x) => x.phase === phase.id)) {
       if (e.type === 'anchor' && !result.baselineFired.has(e.id)) {
         error(`Anchor "${e.id}" is never reached by the historical baseline`, e.id);

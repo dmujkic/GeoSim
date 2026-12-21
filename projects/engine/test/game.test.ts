@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { createWorld, choose, historicalOption, endPhase, replay } from '../src/game';
+import { createWorld, choose, historicalOption, endPhase, replay, optionAvailable, outcomeText } from '../src/game';
+import type { EventDef } from '../src/types';
 import { getEvent } from '../src/content';
 import { clone } from '../src/state';
 import type { ContentBundle } from '../src/types';
@@ -109,6 +110,64 @@ describe('choose', () => {
     expect(() => choose(createWorld(fixtureContent, 1), getEvent(fixtureContent, 'berlin_crisis'), 'nuke')).toThrow(
       'Event "berlin_crisis" has no option "nuke"',
     );
+  });
+});
+
+describe('options that depend on the world', () => {
+  const event: EventDef = {
+    ...getEvent(fixtureContent, 'berlin_crisis'),
+    options: [
+      { id: 'airlift', label: 'Airlift', description: '.', plausibility: 'real', historical: true, outcomeText: 'Planes fly.', effects: { 'world.tension': 1 } },
+      {
+        id: 'convoy',
+        label: 'Convoy',
+        description: '.',
+        plausibility: 'real',
+        outcomeText: 'Trucks roll.',
+        effects: { 'world.tension': 5 },
+        requires: { var: 'USA.military', gte: 50 },
+        unavailableNote: 'The army is too weak.',
+        branches: [
+          { if: { var: 'world.tension', gte: 60 }, outcomeText: 'Shots are fired.', effects: { 'world.nuclearRisk': 10 }, setFlags: ['berlin_shots'] },
+          { if: { var: 'world.tension', gte: 0 }, effects: { 'world.nuclearRisk': 1 } },
+        ],
+      },
+    ],
+  };
+  const at = (tension: number, military: number) => {
+    const w = { ...createWorld(fixtureContent, 1), date: '1946-03', flags: ['germany_divided'] };
+    w.world.tension = tension;
+    w.countries['USA']!.military = military;
+    return w;
+  };
+
+  it('refuses an option whose condition does not hold', () => {
+    expect(optionAvailable(at(40, 10), event.options[1]!)).toBe(false);
+    expect(() => choose(at(40, 10), event, 'convoy')).toThrow('Option "convoy" of event "berlin_crisis" is not available in this world');
+    expect(optionAvailable(at(40, 80), event.options[1]!)).toBe(true);
+  });
+
+  it('applies the first matching outcome branch on top of the option, judged before its effects', () => {
+    const before = at(58, 80); // the option's +5 would reach 63, but branches are judged on the world as it was
+    const w = choose(before, event, 'convoy');
+    expect(w.world.tension).toBe(63);
+    expect(w.world.nuclearRisk).toBe(before.world.nuclearRisk + 1);
+    expect(w.log.at(-1)).toEqual({ date: '1946-03', eventId: 'berlin_crisis', optionId: 'convoy', branch: 1 });
+    expect(outcomeText(event.options[1]!, 1)).toBe('Trucks roll.');
+
+    const tense = choose(at(65, 80), event, 'convoy');
+    expect(tense.flags).toContain('berlin_shots');
+    expect(tense.log.at(-1)?.branch).toBe(0);
+    expect(outcomeText(event.options[1]!, 0)).toBe('Shots are fired.');
+    expect(outcomeText(event.options[1]!)).toBe('Trucks roll.');
+  });
+
+  it('rejects a saved choice that is not available in the replayed world', () => {
+    const content: ContentBundle = { ...fixtureContent, events: fixtureContent.events.map((e) => (e.id === 'occupation_policy' ? { ...e, options: e.options.map((o) => (o.id === 'occupation_policy' || o.historical ? o : { ...o, requires: { flag: 'never' }, unavailableNote: '.' })) } : e)) };
+    const other = getEvent(content, 'occupation_policy').options.find((o) => !o.historical)!;
+    const r = replay(content, createWorld(content, 1), [{ eventId: 'occupation_policy', optionId: other.id }]);
+    expect(r.applied).toBe(0);
+    expect(r.error).toBe(`Choice 1: option "${other.id}" of event "occupation_policy" is not available in this world`);
   });
 });
 

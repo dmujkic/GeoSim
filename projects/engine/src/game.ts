@@ -2,6 +2,7 @@ import type { ContentBundle, EventDef, OptionDef, WorldState } from './types';
 import { applyEffect, applyDue, scheduleLater } from './effects';
 import { findNextEvent } from './scheduler';
 import { getPhase } from './content';
+import { evaluate } from './conditions';
 import { clone, EngineError, parsePath } from './state';
 
 export interface Choice {
@@ -83,13 +84,36 @@ export function historicalOption(event: EventDef): OptionDef {
   return event.options.find((o) => o.historical) ?? (event.options[0] as OptionDef);
 }
 
+/** Whether the option can be chosen in this world. */
+export function optionAvailable(world: WorldState, option: OptionDef): boolean {
+  return evaluate(option.requires, world);
+}
+
+/** The index of the option's outcome branch that applies in this world, if any. */
+export function outcomeBranch(world: WorldState, option: OptionDef): number | undefined {
+  const i = (option.branches ?? []).findIndex((b) => evaluate(b.if, world));
+  return i === -1 ? undefined : i;
+}
+
+/** The outcome text the player sees, given the branch that applied. */
+export function outcomeText(option: OptionDef, branch?: number): string {
+  return (branch === undefined ? undefined : option.branches?.[branch]?.outcomeText) ?? option.outcomeText;
+}
+
 export function choose(world: WorldState, event: EventDef, optionId: string): WorldState {
   const option = event.options.find((o) => o.id === optionId);
   if (!option) throw new EngineError(`Event "${event.id}" has no option "${optionId}"`);
+  if (!optionAvailable(world, option)) throw new EngineError(`Option "${optionId}" of event "${event.id}" is not available in this world`);
   const source = { eventId: event.id, optionId };
+  const branchIndex = outcomeBranch(world, option);
   let w = applyEffect(world, option, source);
   w = scheduleLater(w, option.later ?? [], source);
-  w.log.push({ date: w.date, eventId: event.id, optionId });
+  if (branchIndex !== undefined) {
+    const branch = option.branches![branchIndex]!;
+    w = applyEffect(w, branch, source);
+    w = scheduleLater(w, branch.later ?? [], source);
+  }
+  w.log.push({ date: w.date, eventId: event.id, optionId, ...(branchIndex === undefined ? {} : { branch: branchIndex }) });
   w.firedEvents.push(event.id);
   if (event.slot !== undefined) w.firedSlots.push(event.slot);
   return w;
@@ -115,8 +139,12 @@ export function replay(content: ContentBundle, start: WorldState, choices: Choic
     if (next.event.id !== choice.eventId) {
       return { world: w, applied: i, finished: false, error: `Choice ${i + 1}: expected event "${next.event.id}" but the save has "${choice.eventId}"` };
     }
-    if (!next.event.options.some((o) => o.id === choice.optionId)) {
+    const option = next.event.options.find((o) => o.id === choice.optionId);
+    if (!option) {
       return { world: w, applied: i, finished: false, error: `Choice ${i + 1}: event "${choice.eventId}" has no option "${choice.optionId}"` };
+    }
+    if (!optionAvailable(next.world, option)) {
+      return { world: w, applied: i, finished: false, error: `Choice ${i + 1}: option "${choice.optionId}" of event "${choice.eventId}" is not available in this world` };
     }
     w = choose(next.world, next.event, choice.optionId);
   }

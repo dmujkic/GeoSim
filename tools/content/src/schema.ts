@@ -43,6 +43,8 @@ const effectShape = {
 
 const sourceSchema = z.strictObject({ citation: text, url: z.url().optional(), accessed: z.string().optional() });
 
+const laterSchema = z.strictObject({ in: z.string().regex(/^\d+(m|y)$/, 'must look like 12m or 2y'), ...effectShape });
+
 const optionSchema = z.strictObject({
   id,
   label: text,
@@ -52,7 +54,10 @@ const optionSchema = z.strictObject({
   plausibility: z.enum(['real', 'speculative']),
   plausibilityNote: text.optional(),
   outcomeText: text,
-  later: z.array(z.strictObject({ in: z.string().regex(/^\d+(m|y)$/, 'must look like 12m or 2y'), ...effectShape })).optional(),
+  later: z.array(laterSchema).optional(),
+  requires: conditionSchema.optional(),
+  unavailableNote: text.optional(),
+  branches: z.array(z.strictObject({ if: conditionSchema, outcomeText: text.optional(), later: z.array(laterSchema).optional(), ...effectShape })).min(1).optional(),
   ...effectShape,
 });
 
@@ -74,6 +79,7 @@ export const eventSchema = z.strictObject({
   codexLinks: z.array(id).optional(),
   review: z.strictObject({ status: z.enum(['draft', 'ai-verified']), checkedAt: z.string().optional(), notes: z.string().optional() }),
   options: z.array(optionSchema).min(1),
+  regardless: z.array(id).min(1).optional(),
 });
 
 export const eventFileSchema = z.strictObject({ events: z.array(eventSchema).min(1) });
@@ -107,7 +113,7 @@ export const phaseSchema = z.strictObject({
 
 export const manifestSchema = z.strictObject({ version: text });
 export const countriesFileSchema = z.strictObject({ countries: z.array(z.strictObject({ id: code, name: text, fromPhase: z.number().int().min(1).optional() })).min(1) });
-export const flagsFileSchema = z.strictObject({ flags: z.array(z.strictObject({ id, description: text })) });
+export const flagsFileSchema = z.strictObject({ flags: z.array(z.strictObject({ id, description: text, fact: z.boolean().optional() })) });
 export const codexEntrySchema = z.strictObject({
   id,
   title: text,

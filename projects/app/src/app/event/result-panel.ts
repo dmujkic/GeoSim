@@ -1,5 +1,5 @@
 import { afterNextRender, Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
-import type { ContentBundle } from '@geosim/engine';
+import { outcomeText, type ContentBundle } from '@geosim/engine';
 import type { ChoiceResult } from '../game/game.service';
 import { valueChanges } from '../game/value-changes';
 import { formatDelta } from '../shared/format';
@@ -13,7 +13,7 @@ import { reportErrorUrl } from '../shared/report-url';
     <section class="result-panel" aria-labelledby="result-title">
       <p class="kicker">You chose</p>
       <h2 id="result-title" tabindex="-1" #heading>{{ option()?.label }}</h2>
-      <p>{{ option()?.outcomeText }}</p>
+      <p>{{ outcome() }}</p>
       @if (changes().length) {
         <ul class="changes">
           @for (change of changes(); track change.label) {
@@ -58,6 +58,11 @@ export class ResultPanel {
   }
 
   protected readonly option = computed(() => this.result().event.options.find((o) => o.id === this.result().optionId));
+  /** The outcome as it played out in the player's world (an option can turn out differently there). */
+  protected readonly outcome = computed(() => {
+    const option = this.option();
+    return option ? outcomeText(option, this.result().after.log.at(-1)?.branch) : '';
+  });
   protected readonly changes = computed(() => valueChanges(this.result().before, this.result().after, this.content()));
   protected readonly reportUrl = computed(() => reportErrorUrl(this.content().version, this.result().event));
   protected readonly delta = formatDelta;

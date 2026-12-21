@@ -1,5 +1,6 @@
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { berlinEvent, occupationEvent, testContent } from '../../testing/test-content';
+import { createWorld } from '@geosim/engine';
 import { DialogService } from '../shell/dialog.service';
 import { EventWindow } from './event-window';
 
@@ -42,6 +43,23 @@ describe('EventWindow', () => {
     expect(el.textContent).toContain('Rebuild Germany, or strip its industry?');
     expect([...el.querySelectorAll('.option .label')].map((e) => e.textContent)).toEqual(['Rebuild Germany', 'Deindustrialize Germany']);
     expect(el.textContent).not.toContain('Why now?');
+  });
+
+  it('shows an option the world rules out as closed, with the reason, and will not choose it', async () => {
+    const event = {
+      ...occupationEvent,
+      options: occupationEvent.options.map((o) => (o.historical ? o : { ...o, requires: { flag: 'never_set' }, unavailableNote: 'Nobody would back it now.' })),
+    };
+    await setup(event);
+    fixture.componentRef.setInput('world', createWorld(testContent, 1));
+    await fixture.whenStable();
+    const closed = event.options.findIndex((o) => !o.historical);
+    const button = el.querySelectorAll<HTMLButtonElement>('button.option')[closed]!;
+    expect(button.disabled).toBe(true);
+    expect(el.querySelector('.closed')?.textContent).toBe('Not possible in your world: Nobody would back it now.');
+    expect(button.getAttribute('aria-describedby')).toBe(el.querySelector('.closed')?.id);
+    await key(String(closed + 1));
+    expect(el.querySelector('.confirm')).toBeNull();
   });
 
   it('links to its encyclopedia entries', async () => {

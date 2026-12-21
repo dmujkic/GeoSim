@@ -201,6 +201,53 @@ describe('validateContent', () => {
     expect(errors(b)).toContain('Slot "berlin" is ambiguous on 1946-03: berlin_alt and berlin_crisis match equally');
   });
 
+  it('checks option conditions, unavailable notes and outcome branches', () => {
+    const b = edit((b) => {
+      const [rebuild, pastoralize] = event(b, 'occupation_policy').options as [EventDef['options'][number], EventDef['options'][number]];
+      rebuild.requires = { flag: 'berlin_airlift' };
+      pastoralize.unavailableNote = 'Closed.';
+      pastoralize.branches = [{ if: { flag: 'no_such_flag' }, effects: { 'XXX.economy': 1 } }];
+    });
+    expect(errors(b)).toEqual(
+      expect.arrayContaining([
+        'Option "rebuild" is historical, so it must always be available (no "requires")',
+        'Option "rebuild" has "requires" but no "unavailableNote" telling the player why it is closed',
+        'Option "pastoralize" has an "unavailableNote" but no "requires"',
+        'Option "pastoralize" branch 1: unknown flag "no_such_flag"',
+      ]),
+    );
+    const allClosed = edit((b) => {
+      for (const o of event(b, 'neutrality_talks').options) Object.assign(o, { requires: { flag: 'berlin_airlift' }, unavailableNote: 'Closed.' });
+    });
+    expect(errors(allClosed)).toContain('Every option has "requires": at least one must always be available');
+  });
+
+  it('rejects a branch of a historical option that fires on the historical path', () => {
+    const b = edit((b) => {
+      const rebuild = event(b, 'occupation_policy').options.find((o) => o.historical)!;
+      rebuild.branches = [{ if: { var: 'world.tension', gte: 0 }, outcomeText: 'Different.' }];
+    });
+    expect(errors(b)).toContain('Phase 1: Historical path: branch 1 of "occupation_policy:rebuild" applies, so history would not play as written');
+  });
+
+  it('requires later events to handle a fact that a choice undid', () => {
+    const withLateEcho = (regardless?: string[]) =>
+      edit((b) => {
+        b.flags.find((f) => f.id === 'germany_divided')!.fact = true;
+        const late = structuredClone(event(b, 'occupation_policy'));
+        late.id = 'late_echo';
+        late.type = 'echo';
+        late.window = { from: '1946-10', to: '1946-12' };
+        if (regardless) late.regardless = regardless;
+        b.events.push(late);
+      });
+    const gap = validateContent(withLateEcho()).find((i) => i.eventId === 'late_echo' && i.level === 'error');
+    expect(gap?.message).toContain('"late_echo" can fire without the fact "germany_divided" (after occupation_policy:pastoralize)');
+    // berlin_crisis requires the fact, so it is handled; "regardless" accepts the gap.
+    expect(errors(withLateEcho(['germany_divided']))).toEqual([]);
+    expect(errors(withLateEcho(['berlin_airlift']))).toContain('"regardless" names "berlin_airlift", which is not a fact flag');
+  });
+
   it('warns about events no explored path reaches', () => {
     const b = edit((b) => {
       const echo = structuredClone(event(b, 'neutrality_talks'));

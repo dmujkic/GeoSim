@@ -68,6 +68,8 @@ export interface LogEntry {
   date: YearMonth;
   eventId: string;
   optionId: string;
+  /** Index of the option's outcome branch that applied, if any. */
+  branch?: number;
 }
 
 export interface WorldState {
@@ -101,6 +103,17 @@ export interface Source {
   accessed?: string;
 }
 
+/**
+ * A different result of an option in a world that differs from history: when `if` holds as the decision
+ * is made (before the option's own effects), its effects are added to the option's and its text replaces
+ * the option's outcome text. The first matching branch applies.
+ */
+export interface OutcomeBranch extends Effect {
+  if: Condition;
+  outcomeText?: string;
+  later?: LaterEffect[];
+}
+
 export interface OptionDef extends Effect {
   id: string;
   label: string;
@@ -111,6 +124,10 @@ export interface OptionDef extends Effect {
   plausibilityNote?: string;
   outcomeText: string;
   later?: LaterEffect[];
+  /** The option can only be chosen when this holds; otherwise it is shown with `unavailableNote`. */
+  requires?: Condition;
+  unavailableNote?: string;
+  branches?: OutcomeBranch[];
 }
 
 export interface EventContext {
@@ -144,6 +161,11 @@ export interface EventDef {
   codexLinks?: string[];
   review: ReviewInfo;
   options: OptionDef[];
+  /**
+   * Fact flags (see FlagDef.fact) this event's text and options do not depend on, so it may fire in a
+   * world where a choice undid them. The validator requires every other undone fact to be handled.
+   */
+  regardless?: string[];
 }
 
 export interface WorldInit {
@@ -170,6 +192,12 @@ export interface PhaseDef {
 export interface FlagDef {
   id: string;
   description: string;
+  /**
+   * A historical fact later events may take for granted (a state exists, a war ended, an alliance was
+   * founded). Choices that undo it clear or never set it; the validator then checks that every later event
+   * either requires the fact (or its absence), or lists it under `regardless`.
+   */
+  fact?: boolean;
 }
 
 export interface CountryInfo {

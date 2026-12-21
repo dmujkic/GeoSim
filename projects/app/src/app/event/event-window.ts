@@ -1,5 +1,5 @@
 import { afterNextRender, afterRenderEffect, Component, computed, effect, ElementRef, inject, Injector, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
-import type { CodexEntry, CountryInfo, EventDef, OptionDef } from '@geosim/engine';
+import { optionAvailable, type CodexEntry, type CountryInfo, type EventDef, type OptionDef, type WorldState } from '@geosim/engine';
 import { LinkedText } from '../shared/linked-text';
 import { reportErrorUrl } from '../shared/report-url';
 import { DialogService } from '../shell/dialog.service';
@@ -74,7 +74,7 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
       <ol class="options">
         @for (option of event().options; track option.id; let i = $index) {
           <li>
-            <button type="button" class="option" #optionBtn (click)="ask(option, i)">
+            <button type="button" class="option" #optionBtn [disabled]="!isOpen(option)" [attr.aria-describedby]="isOpen(option) ? null : 'closed-' + option.id" (click)="ask(option, i)">
               <span class="key">{{ i + 1 }}</span>
               <span class="label">{{ option.label }}</span>
               @if (revealed() && option.historical) {
@@ -83,6 +83,9 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
                 <span class="speculative">What if</span>
               }
             </button>
+            @if (!isOpen(option)) {
+              <p class="closed" [id]="'closed-' + option.id">Not possible in your world: {{ option.unavailableNote }}</p>
+            }
             @if (expanded()) {
               <p class="option-desc"><app-linked-text [text]="option.description" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
               @if (option.proposedBy; as proposedBy) {
@@ -134,6 +137,8 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
 })
 export class EventWindow {
   readonly event = input.required<EventDef>();
+  /** The world as the decision is made; decides which options are open. */
+  readonly world = input<WorldState | null>(null);
   readonly countries = input<CountryInfo[]>([]);
   protected readonly codexLinks = computed(() => {
     const entries = this.codex();
@@ -204,7 +209,13 @@ export class EventWindow {
     afterNextRender(() => this.optionBtns()[index]?.nativeElement.focus(), { injector: this.injector });
   }
 
+  protected isOpen(option: OptionDef): boolean {
+    const world = this.world();
+    return world === null || optionAvailable(world, option);
+  }
+
   protected ask(option: OptionDef, index: number): void {
+    if (!this.isOpen(option)) return;
     this.pendingIndex = index;
     this.pending.set(option);
     // Already confirming another option: the Confirm button stays rendered, so refocus it here.

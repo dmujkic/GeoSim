@@ -81,6 +81,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .options { list-style: none; padding: 0; margin: 1em 0; display: grid; gap: 0.5em; }
 .option { display: flex; gap: 0.6em; align-items: baseline; width: 100%; text-align: left; background: #fff; border: 1px solid var(--paper-edge); padding: 0.5em 0.7em; border-radius: 3px; }
 .option:hover { border-color: var(--accent); }
+.option:disabled { background: transparent; color: var(--ink-soft); border-style: dashed; cursor: not-allowed; }
+.option:disabled:hover { border-color: var(--paper-edge); }
+.closed { margin: 0.3em 0 0 2em; font-size: 0.9rem; color: var(--ink-soft); font-style: italic; }
 .option .key { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--ink-soft); }
 .historical, .speculative { margin-left: auto; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
 .option-desc, .proposed, .note { margin: 0.3em 0 0 2em; font-size: 0.9rem; }

@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
-import { compareYM, createWorld, findNextEvent, choose, endPhase, runBaseline, type ContentBundle } from '@geosim/engine';
+import { compareYM, createWorld, findNextEvent, choose, endPhase, runBaseline, optionAvailable, type ContentBundle } from '@geosim/engine';
 import { loadContent } from '../src/loader';
 
 const root = (path: string) => fileURLToPath(new URL(`../../../${path}`, import.meta.url));
@@ -57,7 +57,8 @@ describe('the real content', () => {
         for (let step = 0; step < 200; step++) {
           const n = findNextEvent(w, content);
           if (!n) break;
-          const option = n.event.options[Math.floor(next() * n.event.options.length)]!;
+          const open = n.event.options.filter((o) => optionAvailable(n.world, o));
+          const option = open[Math.floor(next() * open.length)]!;
           w = choose(n.world, n.event, option.id);
         }
         expect(() => endPhase(w, content)).not.toThrow();

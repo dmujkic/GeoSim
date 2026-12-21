@@ -1,10 +1,41 @@
-import { createWorld, endPhase, findNextEvent, choose, historicalOption, eligibleAt, specificity, type ContentBundle, type WorldState } from '@geosim/engine';
+import { createWorld, endPhase, findNextEvent, choose, historicalOption, eligibleAt, specificity, optionAvailable, outcomeBranch, type Condition, type ContentBundle, type EventDef, type WorldState } from '@geosim/engine';
 
 export interface Exploration {
   baselineFired: Set<string>;
   anyFired: Set<string>;
   ambiguities: string[];
   errors: string[];
+  /** Events that fired in a world where a choice had undone a fact they do not handle. */
+  premiseGaps: { eventId: string; message: string }[];
+}
+
+/** What a path is checked against: the fact flags present when each event fired in history. */
+interface PremiseCheck {
+  historyFacts: Map<string, Set<string>>;
+  found: Map<string, { eventId: string; message: string }>;
+}
+
+function flagsIn(c: Condition | undefined): string[] {
+  if (!c) return [];
+  if ('all' in c) return c.all.flatMap(flagsIn);
+  if ('any' in c) return c.any.flatMap(flagsIn);
+  if ('not' in c) return flagsIn(c.not);
+  return 'flag' in c ? [c.flag] : [];
+}
+
+function checkPremises(event: EventDef, world: WorldState, check: PremiseCheck, cause: string): void {
+  const inHistory = check.historyFacts.get(event.id);
+  if (!inHistory) return; // an event history never reaches (a variant) is written for the world that reaches it
+  const handled = new Set([...flagsIn(event.requires), ...(event.regardless ?? [])]);
+  for (const fact of inHistory) {
+    if (world.flags.includes(fact) || handled.has(fact)) continue;
+    const key = `${event.id}:${fact}`;
+    if (check.found.has(key)) continue;
+    check.found.set(key, {
+      eventId: event.id,
+      message: `"${event.id}" can fire without the fact "${fact}" (after ${cause}), which history had when it fired. Require the fact (and add a variant for the other world), or list it under "regardless" if the event does not depend on it.`,
+    });
+  }
 }
 
 interface Step {
@@ -36,34 +67,41 @@ function runPath(
   ambiguities: Set<string>,
   deviation?: { step: number; optionId: string },
   start?: WorldState,
-): { steps: Step[]; world: WorldState } {
+  premises?: { check: PremiseCheck; cause: string },
+): { steps: Step[]; world: WorldState; facts: Map<string, Set<string>> } {
   let w = start ?? createWorld(content, phaseId);
   const steps: Step[] = [];
+  const facts = new Map<string, Set<string>>();
+  const factIds = new Set(content.flags.filter((f) => f.fact).map((f) => f.id));
   for (;;) {
     const next = findNextEvent(w, content);
     if (!next) break;
     checkAmbiguity(next.world, content, ambiguities);
+    if (premises) checkPremises(next.event, next.world, premises.check, premises.cause);
+    facts.set(next.event.id, new Set(next.world.flags.filter((f) => factIds.has(f))));
     const historicalId = historicalOption(next.event).id;
     const optionId = deviation && deviation.step === steps.length ? deviation.optionId : historicalId;
-    steps.push({ eventId: next.event.id, optionIds: next.event.options.map((o) => o.id), historicalId });
+    // Options closed in this world are not choosable, so a deviation to one is not a path.
+    const available = next.event.options.filter((o) => optionAvailable(next.world, o)).map((o) => o.id);
+    steps.push({ eventId: next.event.id, optionIds: available, historicalId });
     w = choose(next.world, next.event, optionId);
   }
-  return { steps, world: w };
+  return { steps, world: w, facts };
 }
 
 /** End worlds of the phase before `phaseId`: its historical path and every single-choice deviation from it. */
-function previousPhaseEnds(content: ContentBundle, phaseId: number): WorldState[] {
+function previousPhaseEnds(content: ContentBundle, phaseId: number): { world: WorldState; choice?: string }[] {
   const previous = content.phases.find((p) => p.id === phaseId - 1);
   if (!previous) return [];
   const ignore = new Set<string>();
   const base = runPath(content, previous.id, ignore);
-  const ends = [base.world];
+  const ends: { world: WorldState; choice?: string }[] = [{ world: base.world }];
   base.steps.forEach((step, i) => {
     for (const optionId of step.optionIds) {
-      if (optionId !== step.historicalId) ends.push(runPath(content, previous.id, ignore, { step: i, optionId }).world);
+      if (optionId !== step.historicalId) ends.push({ world: runPath(content, previous.id, ignore, { step: i, optionId }).world, choice: `${step.eventId}:${optionId}` });
     }
   });
-  return ends.map((w) => endPhase(w, content));
+  return ends.map((e) => ({ ...e, world: endPhase(e.world, content) }));
 }
 
 export function explorePhase(content: ContentBundle, phaseId: number): Exploration {
@@ -73,11 +111,24 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   const anyFired = new Set<string>();
 
   let baseline: Step[];
+  let check: PremiseCheck;
   try {
-    baseline = runPath(content, phaseId, ambiguities).steps;
+    const run = runPath(content, phaseId, ambiguities);
+    baseline = run.steps;
+    check = { historyFacts: run.facts, found: new Map() };
   } catch (e) {
     errors.push(`Historical baseline failed: ${(e as Error).message}`);
-    return { baselineFired, anyFired, ambiguities: [...ambiguities], errors };
+    return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [] };
+  }
+  // History must play as written: a branch of a historical option may not fire on the historical path.
+  let hw = createWorld(content, phaseId);
+  for (;;) {
+    const next = findNextEvent(hw, content);
+    if (!next) break;
+    const option = historicalOption(next.event);
+    const branch = outcomeBranch(next.world, option);
+    if (branch !== undefined) errors.push(`Historical path: branch ${branch + 1} of "${next.event.id}:${option.id}" applies, so history would not play as written`);
+    hw = choose(next.world, next.event, option.id);
   }
   for (const s of baseline) {
     baselineFired.add(s.eventId);
@@ -88,7 +139,8 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
     for (const optionId of step.optionIds) {
       if (optionId === step.historicalId) continue;
       try {
-        for (const s of runPath(content, phaseId, ambiguities, { step: i, optionId }).steps) anyFired.add(s.eventId);
+        const cause = `${step.eventId}:${optionId}`;
+        for (const s of runPath(content, phaseId, ambiguities, { step: i, optionId }, undefined, { check, cause }).steps) anyFired.add(s.eventId);
       } catch (e) {
         errors.push(`Path with ${step.eventId}:${optionId} failed: ${(e as Error).message}`);
       }
@@ -97,7 +149,7 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
 
   // Worlds continued from the phase before reach events (such as variants) that history alone does not.
   // Only one phase back, and only history after the start: see follow-ups for deeper chains.
-  let ends: WorldState[] = [];
+  let ends: { world: WorldState; choice?: string }[] = [];
   try {
     ends = previousPhaseEnds(content, phaseId);
   } catch (e) {
@@ -105,11 +157,12 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   }
   ends.forEach((end, i) => {
     try {
-      for (const s of runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end)).steps) anyFired.add(s.eventId);
+      const cause = `${end.choice ?? 'history'} in phase ${phaseId - 1}`;
+      for (const s of runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end.world), { check, cause }).steps) anyFired.add(s.eventId);
     } catch (e) {
       errors.push(`Continuing from phase ${phaseId - 1} (world ${i + 1}) failed: ${(e as Error).message}`);
     }
   });
 
-  return { baselineFired, anyFired, ambiguities: [...ambiguities], errors };
+  return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [...check.found.values()] };
 }
