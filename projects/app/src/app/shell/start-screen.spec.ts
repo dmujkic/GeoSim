@@ -64,6 +64,8 @@ describe('StartScreen', () => {
     await vi.waitFor(() => expect(imported).toEqual(['{"kind":"geosim-timeline"}']));
     button('Settings')!.click();
     await fixture.whenStable();
-    expect(opened).toEqual(['settings']);
+    button('About our research')!.click();
+    await fixture.whenStable();
+    expect(opened).toEqual(['settings', 'about']);
   });
 });

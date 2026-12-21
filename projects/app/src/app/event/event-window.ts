@@ -1,5 +1,6 @@
 import { afterRenderEffect, Component, computed, effect, ElementRef, inject, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
 import type { CodexEntry, CountryInfo, EventDef, OptionDef } from '@geosim/engine';
+import { reportErrorUrl } from '../shared/report-url';
 import { DialogService } from '../shell/dialog.service';
 
 const FORM_FIELDS = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
@@ -108,6 +109,7 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
             }
           </ul>
         }
+        <p><a class="report-error" [href]="reportUrl()" target="_blank" rel="noopener">Report an error</a></p>
       } @else {
         <button type="button" class="link-btn read-more" (click)="toggle()">Read the full context ⤢</button>
       }
@@ -135,9 +137,11 @@ export class EventWindow {
   readonly codex = input<CodexEntry[]>([]);
   readonly openCodex = output<string>();
   readonly showHistorical = input(false);
+  readonly contentVersion = input('');
   readonly chose = output<string>();
   readonly expandedChange = output<boolean>();
 
+  protected readonly reportUrl = computed(() => reportErrorUrl(this.contentVersion(), this.event()));
   protected readonly expanded = linkedSignal<EventDef, boolean>({ source: this.event, computation: () => false });
   protected readonly pending = linkedSignal<EventDef, OptionDef | null>({ source: this.event, computation: () => null });
 

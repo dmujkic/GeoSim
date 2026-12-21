@@ -30,10 +30,17 @@ describe('ResultPanel', () => {
     const { el } = await setup();
     expect(el.querySelector('.what-happened')?.textContent).toContain('The United States moved toward rebuilding the western zones.');
     expect(el.textContent).toContain('Test source A');
-    const href = el.querySelector('a.report-error')?.getAttribute('href') ?? '';
-    expect(href.startsWith('https://github.com/dmujkic/GeoSim/issues/new?title=')).toBe(true);
-    expect(decodeURIComponent(href)).toContain('Content error: The future of occupied Germany');
-    expect(decodeURIComponent(href)).toContain('Content version: test-1');
+    const url = new URL(el.querySelector('a.report-error')?.getAttribute('href') ?? '');
+    expect(url.searchParams.get('template')).toBe('content-error.yml');
+    expect(url.searchParams.get('title')).toBe('Content error: The future of occupied Germany');
+    expect(url.searchParams.get('event')).toBe('occupation_policy');
+    expect(url.searchParams.get('content-version')).toBe('test-1');
+  });
+
+  it('puts its heading first', async () => {
+    const { el } = await setup();
+    expect([...el.querySelectorAll('h2, h3')].map((h) => h.tagName)).toEqual(['H2', 'H3']);
+    expect(el.querySelector('.kicker')?.textContent).toBe('You chose');
   });
 
   it('moves focus to its heading when it opens', async () => {

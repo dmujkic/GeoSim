@@ -1,0 +1,31 @@
+name: Content error
+description: Report a factual mistake, a wrong source or misleading text in GeoSim.
+title: "Content error"
+labels: ["content-error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep GeoSim accurate. Corrections are checked against sources and released in a new content version.
+  - type: input
+    id: event
+    attributes:
+      label: Event
+      description: Filled in by the game when you report from an event. Leave it empty for general problems.
+  - type: input
+    id: content-version
+    attributes:
+      label: Content version
+      description: Filled in by the game.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Quote the text if you can, and say what you think is correct.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Books, articles or archives that support the correction (optional, but very helpful).

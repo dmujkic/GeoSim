@@ -51,6 +51,7 @@ export interface StartRequest {
       </p>
       <nav class="start-links" aria-label="More">
         <button type="button" class="link-btn" (click)="opened.emit('settings')">Settings</button>
+        <button type="button" class="link-btn" (click)="opened.emit('about')">About our research</button>
       </nav>
     </main>
   `,

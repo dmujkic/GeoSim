@@ -15,6 +15,7 @@ describe('EventWindow', () => {
     fixture.componentRef.setInput('countries', testContent.countries);
     fixture.componentRef.setInput('codex', testContent.codex);
     fixture.componentRef.setInput('showHistorical', showHistorical);
+    fixture.componentRef.setInput('contentVersion', 'test-1');
     chosen = [];
     codexOpened = [];
     fixture.componentInstance.openCodex.subscribe((id) => codexOpened.push(id));
@@ -66,6 +67,14 @@ describe('EventWindow', () => {
     expect(el.querySelector('.sources a')?.getAttribute('href')).toBe('https://example.org/b');
     await click('.icon-btn');
     expect(el.querySelector('section.event-window')?.classList.contains('expanded')).toBe(false);
+  });
+
+  it('offers an error report in the full view', async () => {
+    await setup();
+    expect(el.querySelector('a.report-error')).toBeNull();
+    await click('.link-btn.read-more');
+    const url = new URL(el.querySelector('a.report-error')?.getAttribute('href') ?? '');
+    expect(url.searchParams.get('event')).toBe('occupation_policy');
   });
 
   it('hides the historical marker unless asked, and labels speculative options', async () => {

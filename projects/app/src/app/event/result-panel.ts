@@ -1,15 +1,15 @@
 import { afterNextRender, Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
 import type { ContentBundle } from '@geosim/engine';
-import { REPORT_ISSUE_URL } from '../config';
 import type { ChoiceResult } from '../game/game.service';
 import { valueChanges } from '../game/value-changes';
 import { formatDelta } from '../shared/format';
+import { reportErrorUrl } from '../shared/report-url';
 
 @Component({
   selector: 'app-result-panel',
   template: `
     <section class="result-panel" aria-labelledby="result-title">
-      <h3>You chose</h3>
+      <p class="kicker">You chose</p>
       <h2 id="result-title" tabindex="-1" #heading>{{ option()?.label }}</h2>
       <p>{{ option()?.outcomeText }}</p>
       @if (changes().length) {
@@ -54,11 +54,6 @@ export class ResultPanel {
 
   protected readonly option = computed(() => this.result().event.options.find((o) => o.id === this.result().optionId));
   protected readonly changes = computed(() => valueChanges(this.result().before, this.result().after, this.content()));
-  protected readonly reportUrl = computed(() => {
-    const event = this.result().event;
-    const title = encodeURIComponent(`Content error: ${event.title}`);
-    const body = encodeURIComponent(`Event: ${event.id}\nContent version: ${this.content().version}\n\nWhat is wrong:\n`);
-    return `${REPORT_ISSUE_URL}?title=${title}&body=${body}`;
-  });
+  protected readonly reportUrl = computed(() => reportErrorUrl(this.content().version, this.result().event));
   protected readonly delta = formatDelta;
 }

@@ -97,6 +97,22 @@ describe('App', () => {
     expect(el.querySelectorAll('[role="dialog"] .codex-list button').length).toBe(2);
   });
 
+  it('shows the About page from the start screen and the menu', async () => {
+    stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const { fixture, el } = await render();
+    byText(el, 'About our research').click();
+    await fixture.whenStable();
+    expect(el.querySelector('[role="dialog"] h2')?.textContent).toBe('About');
+    expect(el.querySelector('[role="dialog"]')?.textContent).toContain('content version test-1');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    byText(el, 'Begin in September 1945').click();
+    await fixture.whenStable();
+    byText(el.querySelector('.top-bar nav')!, 'About').click();
+    await fixture.whenStable();
+    expect(el.querySelector('[role="dialog"] h2')?.textContent).toBe('About');
+  });
+
   it('does not let the player begin a phase without events', async () => {
     stubFetch({ 'content/': () => new Response(JSON.stringify({ ...testContent, events: [] })), 'map/': () => new Response(JSON.stringify(topology)) });
     const { el } = await render();
