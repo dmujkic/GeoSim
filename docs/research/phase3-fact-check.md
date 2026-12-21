@@ -21,7 +21,7 @@ only their statements about real history were checked.
 |---|---|---|---|---|---|
 | A, 1956–57 | 11 events, 6 entries | 230 | 11 | 0 | 12 of 12 supported |
 | B, 1958–60 | 10 events, 4 entries | 230 | 9 | 0 | 7 of 8 supported; the eighth (an Algerian death-toll figure) corrected to the source's wording |
-| C, 1961–62 | 9 events, 1 entry | 120 | 10 | 0 (one date taken from outside the sources) | see below |
+| C, 1961–62 | 9 events, 1 entry | 120 | 10 | 0 (one date taken from outside the sources) | 12 of 12 supported |
 
 Notable fixes, caught by the drafting session before the check: the warning that losing Middle Eastern oil
 would empty Britain's gold reserves was written by the Foreign Office's Ivone Kirkpatrick, not by Eden.
@@ -37,6 +37,6 @@ remove and, if necessary, assassinate Lumumba as the State Department's history 
 
 ## Status
 
-All 30 phase 3 events are `ai-verified` once the batch C re-check passes. Ten events offer only one option
+All 30 phase 3 events are `ai-verified`. Ten events offer only one option
 the sources show as really considered, so their "What if" badges reveal history (validator warnings); the
 sources did not record real alternatives, and none were invented.

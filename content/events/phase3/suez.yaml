@@ -39,7 +39,7 @@ events:
         url: https://en.wikipedia.org/wiki/Suez_Crisis
         accessed: 2026-12-21
     codexLinks: [gamal_abdel_nasser, anthony_eden, david_ben_gurion]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
       - id: invade
         label: Invade with France and Israel
@@ -110,7 +110,7 @@ events:
         url: https://history.state.gov/milestones/1953-1960/suez
         accessed: 2026-12-21
     codexLinks: [gamal_abdel_nasser, anthony_eden]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
       - id: invade_alone
         label: Invade with France alone
@@ -159,7 +159,7 @@ events:
         url: https://history.state.gov/milestones/1953-1960/suez
         accessed: 2026-12-21
     codexLinks: [dwight_eisenhower, anthony_eden]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     regardless: [israel_founded] # the text speaks only of British and French troops
     options:
       - id: force_ceasefire

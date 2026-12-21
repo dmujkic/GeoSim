@@ -33,7 +33,7 @@ events:
         url: https://en.wikipedia.org/wiki/Bay_of_Pigs_Invasion
         accessed: 2026-12-21
     codexLinks: [john_f_kennedy, fidel_castro, cia]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
       - id: go_ahead
         label: Let the invasion go ahead
@@ -62,13 +62,15 @@ events:
         plausibility: speculative
         plausibilityNote: The operation was designed to be clandestine, without open American forces.
         outcomeText: >-
-          American planes turn the battle, but the world sees an American invasion. Latin America is outraged,
-          and Moscow promises Cuba protection.
-        effects: { USA.stability: -3, relations.CUB:USA: -30, relations.CUB:SUN: 30, world.tension: 6, world.nuclearRisk: 3 }
-        setFlags: [bay_of_pigs_air_support]
+          American planes turn the battle and Castro's government falls, but the world sees an American
+          invasion. Latin America is outraged, and Moscow loses its new ally.
+        effects: { USA.stability: -3, world.tension: 6, world.nuclearRisk: 3, relations.SUN:USA: -10 }
+        setFlags: [bay_of_pigs_air_support, castro_overthrown]
+        clearFlags: [castro_cuba]
+        setCountry: { CUB: { alignment: west, alignmentStrength: 40, government: provisional government } }
         branches:
           - if: { var: relations.SUN:USA, lte: -45 }
             outcomeText: >-
-              American planes turn the battle, and with relations already this bad Moscow threatens to defend
-              Cuba by force. The crisis lasts for weeks.
+              American planes turn the battle, and with relations already this bad Moscow threatens to answer
+              elsewhere. Castro's government falls, but the crisis lasts for weeks.
             effects: { world.tension: 5, world.nuclearRisk: 5 }

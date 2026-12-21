@@ -92,4 +92,4 @@ Plan 5 (`docs/superpowers/plans/2026-12-21-plan-5-phase3-content.md`) added phas
 
 - Ten phase 3 events (and their validator warnings) offer only one option the sources show as really considered, so the "What if" badges reveal history: Suez's American response, the Eisenhower Doctrine, Ghana, Lebanon, Lushan, the Berlin ultimatum, the Sino-Soviet split, the Cuban embargo, the Bay of Pigs and the Checkpoint standoff. Research real alternatives (for example memoirs, FRUS documents) rather than inventing them.
 - The Checkpoint standoff's month is not in its source; its window spans September to December 1961.
-- Phase 3's Cuban events assume the People's Republic and Castro's Cuba as given; a world in which the Bay of Pigs succeeded with air support still meets the missile crisis. A variant for a Cuba without Castro would make that path richer.
+- A world in which the Bay of Pigs succeeded with American air support skips the missile crisis (Castro is gone). A variant for that Cuba (a Soviet answer elsewhere, Berlin perhaps) would make the path richer than a gap.
