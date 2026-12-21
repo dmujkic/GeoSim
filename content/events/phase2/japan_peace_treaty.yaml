@@ -1,5 +1,6 @@
 events:
   - id: japan_peace_treaty
+    slot: japan_peace
     type: anchor
     window: { from: 1951-09, to: 1951-09 }
     location: { country: USA, point: [-122.42, 37.78] }
@@ -50,11 +51,86 @@ events:
         effects: { JPN.stability: 10, JPN.economy: 5, JPN.freedom: 10, JPN.alignmentStrength: 30, world.tension: 2 }
         setFlags: [japan_treaty]
         setCountry: { JPN: { government: democracy } }
+        branches:
+          - if: { flag: japan_emperor_tried }
+            outcomeText: >-
+              Japan regains its sovereignty as an American ally, but many Japanese have not forgiven the Emperor's
+              trial, and the treaty is signed amid protests. Moscow and Beijing denounce it.
+            effects: { JPN.stability: -6, JPN.alignmentStrength: -10 }
       - id: general_peace
         label: Meet the Soviet objections
         description: Invite China, add guarantees against Japanese militarism and keep Japan out of military alliances, in the hope of a peace all the Allies can sign.
         proposedBy: Andrei Gromyko, for the Soviet Union
         plausibility: real
+        plausibilityNote: Gromyko set out these objections at the conference, and India stayed away judging that the treaty limited Japan's sovereignty.
+        outcomeText: >-
+          The occupation goes on. Japanese impatience grows, and so does support for neutrality.
+        effects: { JPN.stability: -3, JPN.alignmentStrength: -5 }
+        setFlags: [japan_occupation_continues]
+      - id: punitive_peace
+        label: A strict peace with reparations
+        description: Make Japan pay reparations and limit its industry before ending the occupation.
+        plausibility: speculative
+        plausibilityNote: American policy had turned from punishing Japan to rebuilding it since 1947–48.
+        outcomeText: >-
+          Japan signs, but resentfully. Its recovery slows, and nationalists and communists both gain.
+        effects: { JPN.stability: -5, JPN.economy: -5, JPN.alignmentStrength: 10 }
+        setFlags: [japan_treaty]
+        setCountry: { JPN: { government: democracy } }
+  - id: japan_peace_no_un_war
+    slot: japan_peace
+    type: variant
+    window: { from: 1951-09, to: 1951-09 }
+    location: { country: USA, point: [-122.42, 37.78] }
+    decider: USA
+    requires: { not: { flag: korea_intervention } }
+    title: A peace treaty with Japan, without a UN war in Korea
+    summary: In this world no UN army fought in Korea. Japan is still occupied. What kind of peace should end the occupation?
+    context:
+      whyNow: >-
+        Here, no UN command went to war in Korea, so Japan has not become a supply base for UN forces. Washington
+        still wants Japan as an ally in Asia. John Foster Dulles has negotiated a treaty that would end the
+        occupation and restore Japan's sovereignty, and a conference meets in San Francisco in September 1951.
+      actors: [John Foster Dulles, Dean Acheson, Shigeru Yoshida, Andrei Gromyko]
+      background: >-
+        In real history the Korean War made Japan the main supply base for UN forces and a key ally. From 1947–48
+        American policy had shifted from punishing Japan to rebuilding it.
+    historiansDebate: >-
+      This is a speculative variant. In real history the treaty was negotiated while the Korean War was being
+      fought, and it was signed together with a security pact that let American troops stay in Japan.
+    whatHappened: >-
+      This did not happen. In real history forty-nine nations signed the treaty on 8 September 1951, during the
+      Korean War; it ended the occupation and came into force in April 1952, and a security treaty signed the same
+      day allowed American troops to stay in Japan.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Korean War and Japan''s Recovery"'
+        url: https://history.state.gov/milestones/1945-1952/korean-war
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Occupation and Reconstruction of Japan, 1945–52"'
+        url: https://history.state.gov/milestones/1945-1952/japan-reconstruction
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Treaty of San Francisco"'
+        url: https://en.wikipedia.org/wiki/Treaty_of_San_Francisco
+        accessed: 2026-12-21
+    codexLinks: [john_foster_dulles, shigeru_yoshida, dean_acheson]
+    review: { status: draft }
+    options:
+      - id: generous_peace
+        label: A generous peace and an alliance
+        description: End the occupation without reparations and sign a security treaty keeping American bases in Japan.
+        proposedBy: John Foster Dulles
+        plausibility: speculative
+        outcomeText: >-
+          Japan regains its sovereignty as an American ally, with American bases on its soil. Moscow and Beijing
+          denounce the treaty.
+        effects: { JPN.stability: 10, JPN.economy: 5, JPN.freedom: 10, JPN.alignmentStrength: 30, world.tension: 2 }
+        setFlags: [japan_treaty]
+        setCountry: { JPN: { government: democracy } }
+      - id: general_peace
+        label: Meet the Soviet objections
+        description: Invite China, add guarantees against Japanese militarism and keep Japan out of military alliances, in the hope of a peace all the Allies can sign.
+        proposedBy: Andrei Gromyko, for the Soviet Union
+        plausibility: speculative
         plausibilityNote: Gromyko set out these objections at the conference, and India stayed away judging that the treaty limited Japan's sovereignty.
         outcomeText: >-
           The occupation goes on. Japanese impatience grows, and so does support for neutrality.

@@ -56,17 +56,26 @@ events:
         effects: { USA.military: 3, KOR.stability: -10, KOR.alignmentStrength: 10, world.tension: 3, world.nuclearRisk: 2 }
         setFlags: [korea_intervention]
         startWar: { id: korean_war, sides: [[KOR, USA], [PRK]], casualties: 100000 }
+        branches:
+          - if: { flag: nsc68_rejected }
+            outcomeText: >-
+              Without the rearmament NSC-68 called for, American forces arrive late and short of men. The first months
+              are even more costly, and the war divides Americans more deeply.
+            effects: { USA.stability: -4, KOR.stability: -5 }
+            addCasualties: { korean_war: 30000 }
       - id: air_sea_only
         label: Send air and naval support only
         description: Help the South Korean army from the air and sea, but commit no American ground troops.
         plausibility: real
         plausibilityNote: Truman's first order, on 27 June, sent only air and sea forces. By early August the South's army and its allies held only the Pusan Perimeter.
         outcomeText: >-
-          American planes slow the advance, but the South Korean army cannot hold. By autumn most of the
-          peninsula is under the North.
+          American planes slow the advance, but the South Korean army cannot hold. By the end of the year the
+          North has taken the whole peninsula.
         effects: { KOR.stability: -20, PRK.stability: 5, USA.stability: -3, world.tension: 3 }
         setFlags: [korea_limited_support]
         startWar: { id: korean_war_limited, sides: [[KOR], [PRK]], casualties: 80000 }
+        later:
+          - { in: 5m, endWar: korean_war_limited, setFlags: [korea_unified_north], effects: { USA.stability: -3, world.tension: 2 }, setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist } } }
       - id: stay_out
         label: Stay out of a Korean civil war
         description: Condemn the attack at the UN but send no forces to a peninsula Washington had not counted as vital.
@@ -121,10 +130,12 @@ events:
         plausibilityNote: Without a UN-recognised southern government, few allies would have joined.
         outcomeText: >-
           American troops hold part of the South, but the war is seen abroad as an American intervention in a
-          civil war.
+          civil war. After a year of fighting, a ceasefire leaves the peninsula divided.
         effects: { USA.stability: -3, KOR.stability: -10, world.tension: 6, world.nuclearRisk: 2 }
-        setFlags: [korea_intervention]
+        setFlags: [korea_us_alone]
         startWar: { id: korean_war, sides: [[KOR, USA], [PRK]], casualties: 100000 }
+        later:
+          - { in: 13m, endWar: korean_war, setFlags: [korea_us_alone_ceasefire], effects: { world.tension: -3, USA.stability: -2 } }
       - id: let_it_go
         label: Let Korea decide its own fate
         description: Protest, but accept that Korea will be united under the North.

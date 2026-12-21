@@ -66,6 +66,8 @@ events:
           Moscow both condemn London.
         effects: { IRN.stability: -12, GBR.stability: -3, GBR.alignmentStrength: -5, world.decolonization: -5, world.tension: 5, relations.GBR:IRN: -50 }
         setFlags: [abadan_seized]
+        requires: { var: GBR.economy, gte: 45 }
+        unavailableNote: Britain's economy is too weak in your world to risk a war over Abadan.
       - id: negotiate
         label: Accept nationalisation and negotiate
         description: Recognise Iran's ownership and bargain over compensation and a share of the profits.

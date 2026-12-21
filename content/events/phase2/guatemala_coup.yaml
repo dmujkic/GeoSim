@@ -52,6 +52,12 @@ events:
         effects: { GTM.freedom: -25, GTM.stability: -5, GTM.alignmentStrength: 30, world.tension: 1 }
         setFlags: [guatemala_coup]
         setCountry: { GTM: { alignment: west, government: military dictatorship } }
+        branches:
+          - if: { any: [{ flag: iran_no_coup }, { flag: iran_mosaddegh_supported }] }
+            outcomeText: >-
+              With no success in Iran to build on, the operation is improvised and nearly fails. Árbenz falls, but the
+              American hand is plain for all to see.
+            effects: { USA.stability: -2, world.tension: 2 }
       - id: diplomacy
         label: Isolate Árbenz diplomatically
         description: Keep up criticism and an arms embargo through the Organization of American States, but no invasion.

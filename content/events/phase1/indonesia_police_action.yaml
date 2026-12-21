@@ -64,9 +64,11 @@ events:
           was ruinously expensive, which made patience hard to sell in The Hague.
         outcomeText: >-
           The ceasefire holds, uneasily. Militias and Dutch troops clash locally, and the cost of the army in
-          Indonesia keeps rising.
+          Indonesia keeps rising. In the end the Netherlands hands sovereignty to an Indonesian federation.
         effects: { IDN.stability: 3, NLD.economy: -3, world.decolonization: 3 }
         setFlags: [linggadjati_kept]
+        later:
+          - { in: 29m, setFlags: [indonesia_independent], effects: { world.decolonization: 5 }, setCountry: { IDN: { alignment: nonaligned, alignmentStrength: 30, government: republic } } }
       - id: recognise
         label: Recognise the Republic's independence
         description: Accept the Republic as an independent state and negotiate the terms of a Dutch withdrawal.
@@ -78,5 +80,5 @@ events:
           The Dutch government falls, but a new one honours the decision. Indonesia becomes independent two
           years early, and Dutch investors fear the worst.
         effects: { IDN.stability: 10, IDN.freedom: 10, NLD.stability: -8, NLD.economy: -3, world.decolonization: 10 }
-        setFlags: [indonesia_recognised]
+        setFlags: [indonesia_recognised, indonesia_independent]
         setCountry: { IDN: { government: republic, alignment: nonaligned, alignmentStrength: 30 } }

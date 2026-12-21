@@ -68,3 +68,9 @@ events:
           at a few small islands.
         effects: { world.tension: 5, world.nuclearRisk: 8, relations.CHN:USA: -10 }
         setFlags: [taiwan_nuclear_threat]
+        branches:
+          - if: { any: [{ flag: korea_war_widened }, { var: world.nuclearRisk, gte: 45 }] }
+            outcomeText: >-
+              In a world this close to nuclear war, Beijing takes the threat as more than words. Both sides prepare
+              for war, and the crisis is the most dangerous yet.
+            effects: { world.tension: 6, world.nuclearRisk: 8 }

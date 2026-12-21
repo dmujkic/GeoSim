@@ -4,6 +4,7 @@ events:
     window: { from: 1953-06, to: 1953-06 }
     location: { country: DDR, point: [13.4, 52.52] }
     decider: SUN
+    requires: { flag: germany_divided }
     title: Uprising in East Germany
     summary: Workers in East Berlin have struck against higher work norms, and protests are spreading across East Germany. Moscow must decide how to respond.
     context:
@@ -49,6 +50,12 @@ events:
           has seen workers rise against a workers' state.
         effects: { DDR.stability: 5, DDR.freedom: -5, world.tension: 2 }
         setFlags: [east_german_rising_crushed]
+        branches:
+          - if: { flag: stalinist_continuity }
+            outcomeText: >-
+              Under a leadership that keeps Stalin's line, the repression goes further: mass arrests follow the tanks,
+              and the regime promises nothing in return.
+            effects: { DDR.freedom: -10, DDR.stability: -5, world.tension: 3 }
       - id: concessions
         label: Give way on work norms and push the New Course
         description: Order the East German government to withdraw the higher norms and offer more concessions, without using troops.

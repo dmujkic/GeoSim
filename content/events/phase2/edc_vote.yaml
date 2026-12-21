@@ -4,6 +4,7 @@ events:
     window: { from: 1954-08, to: 1954-08 }
     location: { country: FRA, point: [2.32, 48.86] }
     decider: FRA
+    requires: { all: [{ flag: germany_divided }, { flag: nato_founded }] }
     title: A European army?
     summary: The treaty for a European Defence Community, with West German soldiers in a European army, comes before the French National Assembly.
     context:
@@ -50,6 +51,8 @@ events:
           its own army.
         effects: { FRA.stability: 2, DEU.alignmentStrength: 5, world.tension: 1 }
         setFlags: [edc_rejected]
+        later:
+          - { in: 8m, setFlags: [west_germany_in_nato] }
       - id: ratify
         label: Ratify the European Defence Community
         description: Approve the treaty and build a European army with West German units under common command.

@@ -8,6 +8,7 @@ export function validateContent(b: ContentBundle): Issue[] {
 
   const flagIds = new Set(b.flags.map((f) => f.id));
   const factIds = new Set(b.flags.filter((f) => f.fact).map((f) => f.id));
+  for (const f of b.flags) if (f.mentions && !f.fact) error(`Flag "${f.id}" has "mentions" but is not a fact`);
   const countryIds = new Set(b.countries.map((c) => c.id));
   const codexIds = new Set(b.codex.map((c) => c.id));
 

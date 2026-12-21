@@ -123,11 +123,14 @@ events:
         plausibility: speculative
         plausibilityNote: This goes far beyond anything the Truman administration was prepared to do; in real history even its aid fell short of what Chiang wanted.
         outcomeText: >-
-          American divisions land in southern China. The Communists halt at the front line, and the United
-          States finds itself in a war with no end in sight.
+          American divisions land in southern China, but they cannot save a government that has lost its
+          people's support. Within months the Nationalist front collapses, the troops are withdrawn, and the
+          Communists proclaim their republic anyway. Washington has spent lives and prestige for nothing.
         effects: { USA.stability: -10, USA.economy: -5, world.tension: 8, world.nuclearRisk: 5, relations.SUN:USA: -15 }
         setFlags: [us_troops_china]
         addCasualties: { chinese_civil_war_us_backed: 100000 }
+        later:
+          - { in: 3m, endWar: chinese_civil_war_us_backed, setFlags: [prc_proclaimed], effects: { CHN.stability: 5, USA.stability: -5, world.tension: 3, relations.CHN:USA: -110, relations.CHN:SUN: 70 }, setCountry: { CHN: { alignment: east, alignmentStrength: 85, government: communist } } }
       - id: cut_losses
         label: Cut losses and evacuate Chiang to Taiwan
         description: End aid on the mainland and help the Nationalist government withdraw to Taiwan.

@@ -66,6 +66,8 @@ events:
         effects: { FRA.stability: -8, FRA.economy: -3, VNM.stability: -5, world.decolonization: -5, world.tension: 2 }
         setFlags: [indochina_war_continues]
         addCasualties: { first_indochina_war: 30000 }
+        requires: { var: FRA.stability, gte: 42 }
+        unavailableNote: France is too divided in your world to keep fighting in Indochina.
       - id: united_vietnam
         label: Agree to a united Vietnam after elections
         description: Accept a ceasefire with nationwide elections soon, and no partition line.

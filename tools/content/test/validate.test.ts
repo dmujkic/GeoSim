@@ -220,6 +220,10 @@ describe('validateContent', () => {
       for (const o of event(b, 'neutrality_talks').options) Object.assign(o, { requires: { flag: 'berlin_airlift' }, unavailableNote: 'Closed.' });
     });
     expect(errors(allClosed)).toContain('Every option has "requires": at least one must always be available');
+    const closedInHistory = edit((b) => {
+      Object.assign(event(b, 'occupation_policy').options.find((o) => !o.historical)!, { requires: { flag: 'never_set' }, unavailableNote: 'Closed.' });
+    });
+    expect(errors(closedInHistory)).toContain('Phase 1: Historical path: option "occupation_policy:pastoralize" is closed, but every option should be open in history');
   });
 
   it('rejects a branch of a historical option that fires on the historical path', () => {

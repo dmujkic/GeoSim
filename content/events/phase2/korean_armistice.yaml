@@ -50,6 +50,12 @@ events:
         effects: { world.tension: -6, KOR.stability: 3, PRK.stability: 3, relations.CHN:USA: 5 }
         setFlags: [korean_armistice]
         endWar: korean_war
+        branches:
+          - if: { flag: stalinist_continuity }
+            outcomeText: >-
+              With Moscow keeping Stalin's hard line, the Communist side haggles over every point. The ceasefire comes
+              at last, but months later and after more deaths.
+            effects: { world.tension: 2, USA.stability: -2 }
       - id: back_rhee
         label: Back Rhee and fight on to unify Korea
         description: Refuse the armistice and keep fighting to unify Korea by force, as Rhee wanted.
@@ -62,6 +68,8 @@ events:
         effects: { world.tension: 5, USA.stability: -5, KOR.stability: -5 }
         setFlags: [korea_war_continues]
         addCasualties: { korean_war: 150000 }
+        requires: { var: USA.stability, gte: 60 }
+        unavailableNote: Americans are too weary of the war in your world to keep fighting for Rhee's aims.
       - id: atomic_ultimatum
         label: Openly threaten atomic attack
         description: Tell Beijing publicly that without an armistice the United States will use atomic weapons.

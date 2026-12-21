@@ -4,6 +4,8 @@ events:
     window: { from: 1955-05, to: 1955-05 }
     location: { country: POL, point: [21.01, 52.23] }
     decider: SUN
+    requires: { flag: west_germany_in_nato }
+    regardless: [tito_split] # only the branch for a Yugoslavia that stayed with Moscow mentions it
     title: An answer to NATO
     summary: West Germany has joined NATO. Moscow must decide how to bind its Eastern European allies to it.
     context:
@@ -48,6 +50,12 @@ events:
           Europe now has two armed blocs facing each other. Moscow's grip on its allies tightens.
         effects: { POL.alignmentStrength: 10, CSK.alignmentStrength: 10, DDR.alignmentStrength: 15, world.tension: 1 }
         setFlags: [warsaw_pact]
+        branches:
+          - if: { flag: yugoslavia_submits }
+            outcomeText: >-
+              Yugoslavia, which never broke with Moscow in your world, joins as well. The new alliance reaches the
+              Adriatic, and the West faces a single bloc from the Baltic to the Balkans.
+            effects: { YUG.alignmentStrength: 10, world.tension: 2 }
       - id: bilateral
         label: Keep the bilateral treaties
         description: Rely on the existing treaties with each Eastern European state, without a new multilateral alliance.

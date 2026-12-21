@@ -66,6 +66,12 @@ events:
         outcomeText: Soviet troops block the road. Neither side fires, but tension soars.
         effects: { world.tension: 8, world.nuclearRisk: 5, DEU.alignmentStrength: 10 }
         setFlags: [berlin_convoy]
+        branches:
+          - if: { var: relations.SUN:USA, lte: -25 }
+            outcomeText: >-
+              With relations already this bad, Soviet troops open fire on the convoy. Shots are exchanged before both
+              sides pull back, and the world comes close to war.
+            effects: { world.tension: 10, world.nuclearRisk: 8 }
       - id: withdraw
         label: Negotiate a withdrawal from Berlin
         description: Accept that Berlin cannot be held and negotiate an exit.

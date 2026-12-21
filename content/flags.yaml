@@ -1,4 +1,8 @@
 flags:
+  - { id: korea_us_alone, description: The United States fought in Korea without a UN mandate }
+  - { id: korea_us_alone_ceasefire, description: A ceasefire ended the American war in Korea and left the peninsula divided }
+  - { id: germany_divided, description: Germany is divided into Western and Soviet-run parts, fact: true, mentions: ["East Germany", "West Germany", "Federal Republic", "German Democratic Republic", "East German", "West German", "East Berlin", "West Berlin"] }
+  - { id: west_germany_in_nato, description: West Germany joined NATO, fact: true, mentions: ["entered NATO", "joined NATO", "join NATO", "NATO member"] }
   - { id: occupation_zones, description: Germany is divided into four Allied occupation zones }
   - { id: berlin_airlift, description: The Western powers supplied West Berlin by air }
   - { id: berlin_convoy, description: The Western powers tried to force an armed convoy into Berlin }
@@ -19,13 +23,13 @@ flags:
   - { id: germany_rebuilding, description: The United States set out to rebuild the German economy }
   - { id: germany_punitive, description: The United States kept strict limits on German industry }
   - { id: germany_neutral_talks, description: "The United States sought a neutral, united Germany" }
-  - { id: indochina_war, description: France went to war to restore its rule in Vietnam }
+  - { id: indochina_war, description: France went to war to restore its rule in Vietnam, fact: true, mentions: ["Indochina", "Viet Minh", "Việt Minh"] }
   - { id: indochina_negotiated, description: France returned to the March 1946 accords with Hồ Chí Minh }
   - { id: vietnam_independent, description: France recognised Vietnam's independence in 1946 }
-  - { id: truman_doctrine, description: The United States proclaimed the Truman Doctrine and aided Greece and Turkey }
+  - { id: truman_doctrine, description: The United States proclaimed the Truman Doctrine and aided Greece and Turkey, fact: true, mentions: ["Truman Doctrine"] }
   - { id: truman_aid_only, description: The United States aided Greece and Turkey without proclaiming a doctrine }
   - { id: greece_left_to_britain, description: The United States declined to take over Britain's role in Greece }
-  - { id: india_partitioned, description: British India was partitioned into India and Pakistan }
+  - { id: india_partitioned, description: British India was partitioned into India and Pakistan, fact: true, mentions: ["Pakistan", "Kashmir"] }
   - { id: india_transfer_1948, description: Britain kept the June 1948 date for leaving India }
   - { id: india_union_attempt, description: Britain made a last attempt to keep India united }
   - { id: marshall_plan, description: The United States offered Marshall Plan aid to Europe }
@@ -42,31 +46,31 @@ flags:
   - { id: british_withdrawal_palestine, description: Britain refused to enforce partition and left Palestine }
   - { id: partition_enforced, description: Britain used its troops to carry out the partition of Palestine }
   - { id: palestine_trusteeship, description: Britain backed a UN trusteeship for Palestine instead of partition }
-  - { id: czech_coup, description: The Communists took power in Czechoslovakia }
+  - { id: czech_coup, description: The Communists took power in Czechoslovakia, fact: true, mentions: ["Prague coup", "communist Czechoslovakia"] }
   - { id: czech_elections, description: Czechoslovakia's Communists accepted free elections in 1948 }
   - { id: czech_invasion, description: Soviet troops entered Czechoslovakia to put the Communists in power }
   - { id: italy_us_intervention, description: The United States secretly funded the Christian Democrats in Italy's 1948 election }
   - { id: italy_open_support, description: The United States backed Italy's centre openly but without secret money }
   - { id: italy_hands_off, description: The United States stayed out of Italy's 1948 election }
-  - { id: korea_separate_elections, description: Separate elections were held in southern Korea in 1948 }
+  - { id: korea_separate_elections, description: Separate elections were held in southern Korea in 1948, fact: true, mentions: ["South Korea", "North Korea", "Republic of Korea", "Syngman Rhee", "Kim Il-sung", "38th parallel"] }
   - { id: korea_mutual_withdrawal, description: American and Soviet troops left Korea in 1948 }
   - { id: korea_joint_talks, description: The United States postponed elections in Korea for north–south talks }
-  - { id: israel_founded, description: The State of Israel was proclaimed on 14 May 1948 }
+  - { id: israel_founded, description: The State of Israel was proclaimed on 14 May 1948, fact: true, mentions: ["Israel", "Israeli"] }
   - { id: israel_armistice, description: Armistice agreements ended the 1948 Arab–Israeli war }
   - { id: israel_delayed, description: The Jewish leadership accepted a truce and postponed a state }
-  - { id: tito_split, description: Yugoslavia broke with Stalin and was expelled from the Cominform }
+  - { id: tito_split, description: Yugoslavia broke with Stalin and was expelled from the Cominform, fact: true, mentions: ["Tito", "Yugoslavia"] }
   - { id: yugoslavia_submits, description: Yugoslavia submitted to the Cominform in 1948 }
   - { id: balkan_rivalry, description: Yugoslavia tried to rally the Balkans against Moscow }
   - { id: dutch_second_offensive, description: The Netherlands launched a second offensive and captured Yogyakarta }
   - { id: dutch_negotiate_1948, description: The Netherlands negotiated with the Indonesian Republic instead of attacking again }
-  - { id: indonesia_independent, description: The Netherlands recognised Indonesian independence }
-  - { id: nato_founded, description: The North Atlantic Treaty was signed }
+  - { id: indonesia_independent, description: The Netherlands recognised Indonesian independence, fact: true, mentions: ["Indonesia", "Sukarno", "Bandung"] }
+  - { id: nato_founded, description: The North Atlantic Treaty was signed, fact: true, mentions: ["NATO", "North Atlantic Treaty", "Atlantic alliance"] }
   - { id: western_union_pact, description: The United States backed a smaller pact with the Brussels Treaty powers }
   - { id: aid_without_alliance, description: The United States gave Western Europe military aid without an alliance }
   - { id: china_aid_ended, description: The United States stopped trying to save the Chinese Nationalists }
   - { id: china_last_aid, description: The United States poured in last-minute aid to the Chinese Nationalists }
   - { id: china_contacts, description: The United States kept open contacts with the Chinese Communists }
-  - { id: prc_proclaimed, description: Mao Zedong proclaimed the People's Republic of China }
+  - { id: prc_proclaimed, description: Mao Zedong proclaimed the People's Republic of China, fact: true, mentions: ["People's Republic of China", "People's Republic", "Mao", "Mao Zedong", "Beijing", "Peking", "Communist China", "Zhou Enlai", "Taiwan"] }
   - { id: us_troops_china, description: American troops fought in the Chinese civil war }
   - { id: soviet_bomb, description: The Soviet Union tested its first atomic bomb }
   - { id: hbomb_program, description: The United States decided to build the hydrogen bomb }
@@ -85,23 +89,23 @@ flags:
   - { id: france_communists_return, description: The French Communists returned to government }
   - { id: nsc68_adopted, description: The United States adopted NSC-68's military build-up }
   - { id: nsc68_rejected, description: The United States turned down NSC-68's military build-up }
-  - { id: ecsc_founded, description: France and West Germany pooled their coal and steel in a European community }
+  - { id: ecsc_founded, description: France and West Germany pooled their coal and steel in a European community, fact: true, mentions: ["Coal and Steel Community", "ECSC", "Schuman Plan"] }
   - { id: ruhr_controls_kept, description: France kept its controls over German coal }
   - { id: coal_steel_intergovernmental, description: Western Europe tried a looser coal and steel scheme including Britain }
-  - { id: korea_intervention, description: The United States fought for South Korea under the UN flag }
+  - { id: korea_intervention, description: The United States fought for South Korea under the UN flag, fact: true, mentions: ["UN Command", "UN forces", "United Nations forces"] }
   - { id: korea_limited_support, description: The United States gave South Korea only air and naval support }
   - { id: korea_unified_north, description: Korea was united under the communist North }
   - { id: korea_crossed_38th, description: UN forces crossed the 38th parallel to unite Korea }
   - { id: korea_held_at_parallel, description: UN forces stopped at the 38th parallel }
   - { id: korea_ceasefire_1951, description: The Korean War ended in a ceasefire on the 38th parallel }
-  - { id: china_in_korea, description: China entered the Korean War }
+  - { id: china_in_korea, description: China entered the Korean War, fact: true, mentions: ["Chinese troops", "Chinese forces", "Chinese People's Volunteers", "Chinese intervention"] }
   - { id: korea_unified_south, description: Korea was united under the South after China stayed out }
   - { id: macarthur_relieved, description: Truman relieved MacArthur of his command }
   - { id: korea_war_widened, description: The United States carried the Korean War into China }
   - { id: iran_oil_boycott, description: Britain answered Iran's oil nationalisation with a boycott }
   - { id: abadan_seized, description: Britain seized the Abadan refinery by force }
   - { id: iran_oil_deal, description: Britain accepted Iran's oil nationalisation and negotiated }
-  - { id: japan_treaty, description: A peace treaty ended the occupation of Japan }
+  - { id: japan_treaty, description: A peace treaty ended the occupation of Japan, fact: true, mentions: ["peace treaty with Japan", "San Francisco treaty", "San Francisco Peace Treaty"] }
   - { id: japan_occupation_continues, description: The occupation of Japan continued past 1951 }
   - { id: stalin_note_rejected, description: The West rejected Stalin's offer of a neutral united Germany }
   - { id: stalin_note_talks, description: The West tested Stalin's offer of a united Germany in talks }
@@ -115,23 +119,23 @@ flags:
   - { id: east_german_rising_crushed, description: Soviet troops crushed the East German uprising }
   - { id: east_german_concessions, description: Moscow answered the East German uprising with concessions }
   - { id: soviet_german_offer_1953, description: Moscow dropped Ulbricht and offered talks on Germany }
-  - { id: korean_armistice, description: An armistice ended the fighting in Korea }
+  - { id: korean_armistice, description: An armistice ended the fighting in Korea, fact: true, mentions: ["armistice", "Korean War ended", "after the Korean War"] }
   - { id: korea_war_continues, description: The United States backed Rhee and fought on in Korea }
   - { id: atomic_ultimatum_1953, description: The United States openly threatened atomic attack to end the Korean War }
-  - { id: iran_coup_1953, description: A CIA-backed coup overthrew Mosaddegh }
+  - { id: iran_coup_1953, description: A CIA-backed coup overthrew Mosaddegh, fact: true, mentions: ["Zahedi"] }
   - { id: iran_mosaddegh_supported, description: The United States backed Mosaddegh's government }
   - { id: iran_no_coup, description: The United States refused to join a coup in Iran }
   - { id: iran_divided, description: Iran was split between a Western-backed south and a Soviet-backed north }
-  - { id: dien_bien_phu_fallen, description: The French garrison at Dien Bien Phu fell }
+  - { id: dien_bien_phu_fallen, description: The French garrison at Dien Bien Phu fell, fact: true, mentions: ["Dien Bien Phu", "Điện Biên Phủ"] }
   - { id: vulture_launched, description: American bombers struck the Viet Minh at Dien Bien Phu }
   - { id: us_troops_indochina, description: American ground troops fought in Indochina in 1954 }
   - { id: guatemala_coup, description: A CIA-backed coup overthrew Guatemala's government }
   - { id: guatemala_isolated, description: The United States isolated Guatemala but did not invade }
   - { id: guatemala_reform_accepted, description: The United States accepted Guatemala's land reform }
-  - { id: vietnam_partitioned, description: The Geneva Accords partitioned Vietnam at the 17th parallel }
+  - { id: vietnam_partitioned, description: The Geneva Accords partitioned Vietnam at the 17th parallel, fact: true, mentions: ["South Vietnam", "North Vietnam", "17th parallel", "Diệm", "Diem"] }
   - { id: indochina_war_continues, description: France fought on in Indochina after Dien Bien Phu }
   - { id: vietnam_unity_agreed, description: France agreed to a united Vietnam after elections }
-  - { id: edc_rejected, description: France rejected the European Defence Community }
+  - { id: edc_rejected, description: France rejected the European Defence Community, fact: true, mentions: ["European Defence Community", "EDC"] }
   - { id: edc_ratified, description: France ratified the European Defence Community }
   - { id: france_blocks_german_army, description: France opposed any West German rearmament }
   - { id: taiwan_treaty, description: The United States signed a defence treaty with Taiwan }

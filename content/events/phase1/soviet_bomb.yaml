@@ -78,3 +78,5 @@ events:
         effects: { world.nuclearRisk: 4, world.tension: -1, relations.SUN:USA: 5 }
         setFlags: [soviet_bomb, atomic_talks_1949]
         setCountry: { SUN: { nuclear: true } }
+        requires: { var: relations.SUN:USA, gte: -30 }
+        unavailableNote: Relations with Moscow have broken down too far in your world for talks to be possible.

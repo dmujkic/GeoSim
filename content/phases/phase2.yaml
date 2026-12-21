@@ -22,7 +22,7 @@ transition:
     CHN: { alignmentStrength: 80 }
 historicalStart:
   world: { tension: 58, nuclearRisk: 28, decolonization: 44 }
-  flags: [baruch_plan, berlin_airlift, british_withdrawal_palestine, china_aid_ended, china_mediation, czech_coup, dutch_police_action, dutch_second_offensive, elysee_accords, germany_rebuilding, greek_border_closed, hbomb_program, india_partitioned, indochina_war, indonesia_independent, iran_crisis_un, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, kashmir_ceasefire, kashmir_war, korea_occupation_zones, korea_separate_elections, marshall_plan, marshall_soviet_boycott, nato_founded, occupation_zones, prc_proclaimed, soviet_bomb, tito_split, truman_doctrine]
+  flags: [baruch_plan, berlin_airlift, british_withdrawal_palestine, china_aid_ended, china_mediation, czech_coup, dutch_police_action, dutch_second_offensive, elysee_accords, germany_divided, germany_rebuilding, greek_border_closed, hbomb_program, india_partitioned, indochina_war, indonesia_independent, iran_crisis_un, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, kashmir_ceasefire, kashmir_war, korea_occupation_zones, korea_separate_elections, marshall_plan, marshall_soviet_boycott, nato_founded, occupation_zones, prc_proclaimed, soviet_bomb, tito_split, truman_doctrine]
   relations: { "SUN:USA": -25, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35, "CHN:USA": -40, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": -15, "CHN:SUN": 70, "TWN:USA": 60 }
   wars:
     - { id: first_indochina_war, sides: [[FRA], [VNM]], start: 1946-11, casualties: 50000 }

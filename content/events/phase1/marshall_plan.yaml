@@ -80,3 +80,5 @@ events:
           Moscow's grip on its neighbours loosens.
         effects: { world.tension: 1, FRA.economy: 6, ITA.economy: 6, GBR.economy: 5, DEU.economy: 5, NLD.economy: 5, POL.economy: 5, CSK.economy: 6, CSK.alignmentStrength: -10, POL.alignmentStrength: -15, relations.SUN:USA: -3 }
         setFlags: [marshall_plan, marshall_east_allowed]
+        requires: { var: relations.SUN:USA, gte: 0 }
+        unavailableNote: Relations with Washington are already too hostile in your world for Moscow to let its neighbours take American aid.

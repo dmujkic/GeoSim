@@ -15,8 +15,8 @@ events:
         besiegers with B-29s and carrier aircraft: Operation Vulture.
       actors: [Dwight D. Eisenhower, John Foster Dulles, Arthur Radford, Matthew Ridgway, Võ Nguyên Giáp]
       background: >-
-        By 1954 the United States was already helping to finance France's war. Washington needed French help to
-        build NATO and rebuild West Germany, and feared that if one country of Southeast Asia fell to communism the
+        By 1954 the United States was already helping to finance France's war. Washington needed French cooperation
+        in Europe, and feared that if one country of Southeast Asia fell to communism the
         rest would follow. General Matthew Ridgway warned that air power alone could not save the garrison, that
         only several divisions of ground troops could, and that China would probably intervene.
     historiansDebate: >-
@@ -74,3 +74,5 @@ events:
         effects: { world.tension: 8, USA.stability: -8, USA.economy: -3, relations.CHN:USA: -15 }
         setFlags: [us_troops_indochina]
         addCasualties: { first_indochina_war: 50000 }
+        requires: { var: USA.stability, gte: 65 }
+        unavailableNote: Support at home has fallen too low in your world for another American ground war in Asia.

@@ -71,4 +71,7 @@ events:
           plans have to start again.
         effects: { DEU.alignmentStrength: -30, DDR.freedom: 20, world.tension: -5 }
         setFlags: [germany_neutral_1952]
+        clearFlags: [germany_divided]
         setCountry: { DEU: { alignment: nonaligned }, DDR: { alignment: nonaligned } }
+        requires: { var: relations.SUN:USA, gte: -35 }
+        unavailableNote: Relations with Moscow have broken down too far in your world for the West to trust a deal on Germany.

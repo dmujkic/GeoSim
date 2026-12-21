@@ -53,6 +53,12 @@ events:
           to be bound together.
         effects: { FRA.economy: 4, DEU.economy: 5, DEU.alignmentStrength: 10, ITA.economy: 2, NLD.economy: 2, FRA.stability: 2 }
         setFlags: [ecsc_founded]
+        branches:
+          - if: { flag: germany_punitive }
+            outcomeText: >-
+              With German industry held back since 1946, the pool starts smaller and France leads it. West Germany gains
+              less at first, but the partnership still takes root.
+            effects: { DEU.economy: -3, FRA.economy: 2 }
       - id: ruhr_control
         label: Keep control over German coal
         description: Hold on to the International Authority for the Ruhr and French claims to the Saar instead of sharing power.

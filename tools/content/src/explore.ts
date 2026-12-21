@@ -1,4 +1,4 @@
-import { createWorld, endPhase, findNextEvent, choose, historicalOption, eligibleAt, specificity, optionAvailable, outcomeBranch, type Condition, type ContentBundle, type EventDef, type WorldState } from '@geosim/engine';
+import { createWorld, endPhase, findNextEvent, choose, historicalOption, eligibleAt, specificity, optionAvailable, outcomeBranch, evaluate, type Condition, type ContentBundle, type EventDef, type WorldState } from '@geosim/engine';
 
 export interface Exploration {
   baselineFired: Set<string>;
@@ -11,6 +11,7 @@ export interface Exploration {
 
 /** What a path is checked against: the fact flags present when each event fired in history. */
 interface PremiseCheck {
+  mentions: Map<string, string[] | undefined>;
   historyFacts: Map<string, Set<string>>;
   found: Map<string, { eventId: string; message: string }>;
 }
@@ -23,17 +24,31 @@ function flagsIn(c: Condition | undefined): string[] {
   return 'flag' in c ? [c.flag] : [];
 }
 
+/** The text a player reads as describing their own world (not the notes about real history). */
+function worldText(event: EventDef, world: WorldState): string {
+  const parts = [event.title, event.summary, event.context?.whyNow ?? '', event.context?.background ?? ''];
+  // An outcome branch's text is only shown in the worlds where it applies.
+  for (const o of event.options) parts.push(o.label, o.description, o.outcomeText, ...(o.branches ?? []).filter((b) => evaluate(b.if, world)).map((b) => b.outcomeText ?? ''));
+  return parts.join('\n');
+}
+
+function mentions(text: string, words: string[] | undefined): boolean {
+  return !words || words.some((w) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u').test(text));
+}
+
 function checkPremises(event: EventDef, world: WorldState, check: PremiseCheck, cause: string): void {
   const inHistory = check.historyFacts.get(event.id);
   if (!inHistory) return; // an event history never reaches (a variant) is written for the world that reaches it
   const handled = new Set([...flagsIn(event.requires), ...(event.regardless ?? [])]);
+  const text = worldText(event, world);
   for (const fact of inHistory) {
     if (world.flags.includes(fact) || handled.has(fact)) continue;
+    if (!mentions(text, check.mentions.get(fact))) continue;
     const key = `${event.id}:${fact}`;
     if (check.found.has(key)) continue;
     check.found.set(key, {
       eventId: event.id,
-      message: `"${event.id}" can fire without the fact "${fact}" (after ${cause}), which history had when it fired. Require the fact (and add a variant for the other world), or list it under "regardless" if the event does not depend on it.`,
+      message: `"${event.id}" can fire without the fact "${fact}" (after ${cause}), which history had when it fired, and its text takes the fact for granted. Require the fact (and add a variant for the other world), or list it under "regardless" if the event still reads true without it.`,
     });
   }
 }
@@ -115,7 +130,7 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   try {
     const run = runPath(content, phaseId, ambiguities);
     baseline = run.steps;
-    check = { historyFacts: run.facts, found: new Map() };
+    check = { mentions: new Map(content.flags.filter((f) => f.fact).map((f) => [f.id, f.mentions])), historyFacts: run.facts, found: new Map() };
   } catch (e) {
     errors.push(`Historical baseline failed: ${(e as Error).message}`);
     return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [] };
@@ -126,6 +141,9 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
     const next = findNextEvent(hw, content);
     if (!next) break;
     const option = historicalOption(next.event);
+    for (const o of next.event.options) {
+      if (!optionAvailable(next.world, o)) errors.push(`Historical path: option "${next.event.id}:${o.id}" is closed, but every option should be open in history`);
+    }
     const branch = outcomeBranch(next.world, option);
     if (branch !== undefined) errors.push(`Historical path: branch ${branch + 1} of "${next.event.id}:${option.id}" applies, so history would not play as written`);
     hw = choose(next.world, next.event, option.id);

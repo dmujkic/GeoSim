@@ -11,7 +11,7 @@ events:
         In the early hours of 1 November 1954, All Saints' Day, militants of the National Liberation Front (FLN),
         founded that June, carried out 70 attacks across French Algeria against police, soldiers and European
         civilians; ten people were killed. Interior Minister François Mitterrand has already sent police
-        reinforcements and paratroopers. Months earlier, Prime Minister Mendès France ended the war in Indochina.
+        reinforcements and paratroopers.
       actors: [Pierre Mendès France, François Mitterrand, Ferhat Abbas, Messali Hadj]
       background: >-
         Algeria was governed as departments of France and was home to European settlers, the pieds-noirs. At first most
@@ -55,6 +55,12 @@ events:
         startWar: { id: algerian_war, sides: [[FRA], [FRA]], casualties: 1000 }
         later:
           - { in: 1y, addCasualties: { algerian_war: 20000 }, effects: { FRA.stability: -3 } }
+        branches:
+          - if: { any: [{ flag: indochina_war_continues }, { flag: vulture_launched }, { flag: us_troops_indochina }] }
+            outcomeText: >-
+              With much of the army still tied down in Indochina, France sends what troops it can spare. The rebellion
+              spreads faster, and the government is fighting two colonial wars at once.
+            effects: { FRA.stability: -5, FRA.economy: -3 }
       - id: reforms
         label: Win Muslim Algerians over with reforms
         description: Pair security measures with economic and political reforms for the Muslim population.

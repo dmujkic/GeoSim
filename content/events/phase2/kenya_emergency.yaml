@@ -74,3 +74,5 @@ events:
           road to independence begins earlier.
         effects: { GBR.stability: -3, world.decolonization: 5 }
         setFlags: [kenya_reform]
+        requires: { var: GBR.economy, gte: 40 }
+        unavailableNote: Britain cannot pay for land reform in Kenya with its economy as weak as it is in your world.

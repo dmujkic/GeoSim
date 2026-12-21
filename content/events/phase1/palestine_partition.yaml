@@ -64,6 +64,8 @@ events:
           turn against Britain.
         effects: { GBR.economy: -5, GBR.stability: -5, EGY.alignmentStrength: -15, world.tension: 3, ISR.stability: -5 }
         setFlags: [partition_enforced]
+        requires: { var: GBR.economy, gte: 50 }
+        unavailableNote: Britain's economy is too weak in your world to take on a war in Palestine.
       - id: trusteeship
         label: Back a UN trusteeship instead of partition
         description: Propose that Palestine be placed under a temporary UN trusteeship while a settlement is sought.
