@@ -76,3 +76,12 @@ Still open:
 - The reachability explorer looks only one phase back and plays only history after a continued start. Once phase 3 exists, a variant needing a phase 1 deviation carried through phase 2 would be reported unreachable; chain end worlds across phases (with deduplication) then.
 - South Vietnam (`RVN`) exists from January 1950 with its own population, although its territory is on the map only from May 1954 and Vietnam's population is also counted in `VNM`. Indicators weight by population, so this double-counts about 12 million people until 1954.
 - Subagents share the session's scratchpad: one fact-checker overwrote a helper script there. Tell agents to use their own `mktemp -d` folder (done for later checks).
+
+## After the consequences pass
+
+Later events now follow the player's world: fact flags with mention words and a premise check in `content:check`, options that close in a world that rules them out, and outcome branches that depend on the world or on earlier choices (see `content/GUIDELINES.md`, "Consequences"). Open:
+
+- The explorer still checks only one deviation before an event (plus one chosen branch option, and one phase back). Chains of several deviations are covered only by the random playthroughs in `real-content.test.ts`, which check that nothing breaks, not the premise check.
+- Mention words are matched exactly; a fact whose text is phrased in a new way can slip through. Review `mentions` when adding events that build on a fact.
+- Context text (why now, background) cannot vary with the world; a world that needs different context needs a variant. If variants multiply, consider conditional context paragraphs.
+- Several what-ifs skip later events (a neutral Germany skips the East German uprising, the European army vote and the Warsaw Pact). Variants written for those worlds would make them richer than a gap.

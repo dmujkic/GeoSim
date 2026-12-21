@@ -7,6 +7,8 @@ export interface Exploration {
   errors: string[];
   /** Events that fired in a world where a choice had undone a fact they do not handle. */
   premiseGaps: { eventId: string; message: string }[];
+  /** Outcome branches no explored path (history, one deviation, or one deviation then that option) applies. */
+  unseenBranches: { eventId: string; message: string }[];
 }
 
 /** What a path is checked against: the fact flags present when each event fired in history. */
@@ -16,19 +18,15 @@ interface PremiseCheck {
   found: Map<string, { eventId: string; message: string }>;
 }
 
-function flagsIn(c: Condition | undefined): string[] {
-  if (!c) return [];
-  if ('all' in c) return c.all.flatMap(flagsIn);
-  if ('any' in c) return c.any.flatMap(flagsIn);
-  if ('not' in c) return flagsIn(c.not);
-  return 'flag' in c ? [c.flag] : [];
-}
-
 /** The text a player reads as describing their own world (not the notes about real history). */
 function worldText(event: EventDef, world: WorldState): string {
-  const parts = [event.title, event.summary, event.context?.whyNow ?? '', event.context?.background ?? ''];
+  const parts = [event.title, event.summary, event.context?.whyNow ?? '', event.context?.background ?? '', ...(event.context?.actors ?? [])];
   // An outcome branch's text is only shown in the worlds where it applies.
-  for (const o of event.options) parts.push(o.label, o.description, o.outcomeText, ...(o.branches ?? []).filter((b) => evaluate(b.if, world)).map((b) => b.outcomeText ?? ''));
+  for (const o of event.options) {
+    parts.push(o.label, o.description, o.outcomeText, o.proposedBy ?? '', o.plausibilityNote ?? '');
+    if (!evaluate(o.requires, world)) parts.push(o.unavailableNote ?? '');
+    parts.push(...(o.branches ?? []).filter((b) => evaluate(b.if, world)).map((b) => b.outcomeText ?? ''));
+  }
   return parts.join('\n');
 }
 
@@ -39,10 +37,11 @@ function mentions(text: string, words: string[] | undefined): boolean {
 function checkPremises(event: EventDef, world: WorldState, check: PremiseCheck, cause: string): void {
   const inHistory = check.historyFacts.get(event.id);
   if (!inHistory) return; // an event history never reaches (a variant) is written for the world that reaches it
-  const handled = new Set([...flagsIn(event.requires), ...(event.regardless ?? [])]);
   const text = worldText(event, world);
   for (const fact of inHistory) {
-    if (world.flags.includes(fact) || handled.has(fact)) continue;
+    if (world.flags.includes(fact) || (event.regardless ?? []).includes(fact)) continue;
+    // Handled if the event is written for the world without the fact: with the fact it would not fire.
+    if (!evaluate(event.requires, { ...world, flags: [...world.flags, fact] })) continue;
     if (!mentions(text, check.mentions.get(fact))) continue;
     const key = `${event.id}:${fact}`;
     if (check.found.has(key)) continue;
@@ -83,6 +82,7 @@ function runPath(
   deviation?: { step: number; optionId: string },
   start?: WorldState,
   premises?: { check: PremiseCheck; cause: string },
+  then?: { eventId: string; optionId: string; branchesSeen: Set<string> },
 ): { steps: Step[]; world: WorldState; facts: Map<string, Set<string>> } {
   let w = start ?? createWorld(content, phaseId);
   const steps: Step[] = [];
@@ -95,7 +95,15 @@ function runPath(
     if (premises) checkPremises(next.event, next.world, premises.check, premises.cause);
     facts.set(next.event.id, new Set(next.world.flags.filter((f) => factIds.has(f))));
     const historicalId = historicalOption(next.event).id;
-    const optionId = deviation && deviation.step === steps.length ? deviation.optionId : historicalId;
+    let optionId = deviation && deviation.step === steps.length ? deviation.optionId : historicalId;
+    if (then && next.event.id === then.eventId) {
+      const chosen = next.event.options.find((o) => o.id === then.optionId);
+      if (chosen && optionAvailable(next.world, chosen)) {
+        optionId = chosen.id;
+        const branch = outcomeBranch(next.world, chosen);
+        if (branch !== undefined) then.branchesSeen.add(`${next.event.id}:${chosen.id}:${branch}`);
+      }
+    }
     // Options closed in this world are not choosable, so a deviation to one is not a path.
     const available = next.event.options.filter((o) => optionAvailable(next.world, o)).map((o) => o.id);
     steps.push({ eventId: next.event.id, optionIds: available, historicalId });
@@ -133,7 +141,7 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
     check = { mentions: new Map(content.flags.filter((f) => f.fact).map((f) => [f.id, f.mentions])), historyFacts: run.facts, found: new Map() };
   } catch (e) {
     errors.push(`Historical baseline failed: ${(e as Error).message}`);
-    return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [] };
+    return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [], unseenBranches: [] };
   }
   // History must play as written: a branch of a historical option may not fire on the historical path.
   let hw = createWorld(content, phaseId);
@@ -165,14 +173,44 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
     }
   });
 
-  // Worlds continued from the phase before reach events (such as variants) that history alone does not.
-  // Only one phase back, and only history after the start: see follow-ups for deeper chains.
+  // Outcome branches apply in worlds that already differ from history: choose each option that has branches
+  // after every single deviation (and on history), so their effects and texts are checked too.
+  const branchesSeen = new Set<string>();
+  const withBranches = content.events.filter((e) => e.phase === phaseId).flatMap((e) => e.options.filter((o) => o.branches).map((o) => ({ event: e, option: o })));
+  const firsts: ({ step: number; optionId: string } | undefined)[] = [undefined];
+  baseline.forEach((step, i) => step.optionIds.forEach((optionId) => optionId !== step.historicalId && firsts.push({ step: i, optionId })));
+  for (const { event, option } of withBranches) {
+    for (const first of firsts) {
+      const cause = first ? `${baseline[first.step]!.eventId}:${first.optionId}, then ${event.id}:${option.id}` : `${event.id}:${option.id}`;
+      try {
+        runPath(content, phaseId, ambiguities, first, undefined, { check, cause }, { eventId: event.id, optionId: option.id, branchesSeen });
+      } catch (e) {
+        errors.push(`Path with ${cause} failed: ${(e as Error).message}`);
+      }
+    }
+  }
   let ends: { world: WorldState; choice?: string }[] = [];
   try {
     ends = previousPhaseEnds(content, phaseId);
   } catch (e) {
     errors.push(`Exploring phase ${phaseId - 1} for continued worlds failed: ${(e as Error).message}`);
   }
+  for (const { event, option } of withBranches) {
+    for (const end of ends) {
+      const cause = `${end.choice ?? 'history'} in phase ${phaseId - 1}, then ${event.id}:${option.id}`;
+      try {
+        runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end.world), { check, cause }, { eventId: event.id, optionId: option.id, branchesSeen });
+      } catch (e) {
+        errors.push(`Path with ${cause} failed: ${(e as Error).message}`);
+      }
+    }
+  }
+  const unseenBranches = withBranches.flatMap(({ event, option }) =>
+    (option.branches ?? []).flatMap((_, i) => (branchesSeen.has(`${event.id}:${option.id}:${i}`) ? [] : [{ eventId: event.id, message: `Branch ${i + 1} of option "${option.id}" never applies on any explored path` }])),
+  );
+
+  // Worlds continued from the phase before reach events (such as variants) that history alone does not.
+  // Only one phase back, and only history after the start: see follow-ups for deeper chains.
   ends.forEach((end, i) => {
     try {
       const cause = `${end.choice ?? 'history'} in phase ${phaseId - 1}`;
@@ -182,5 +220,5 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
     }
   });
 
-  return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [...check.found.values()] };
+  return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [...check.found.values()], unseenBranches };
 }

@@ -250,6 +250,33 @@ describe('validateContent', () => {
     // berlin_crisis requires the fact, so it is handled; "regardless" accepts the gap.
     expect(errors(withLateEcho(['germany_divided']))).toEqual([]);
     expect(errors(withLateEcho(['berlin_airlift']))).toContain('"regardless" names "berlin_airlift", which is not a fact flag');
+    // Naming the fact in a condition the event can meet without it does not handle it.
+    const loose = withLateEcho();
+    event(loose, 'late_echo').requires = { any: [{ flag: 'germany_divided' }, { var: 'world.tension', gte: 0 }] };
+    expect(validateContent(loose).some((i) => i.eventId === 'late_echo' && i.message.includes('"germany_divided"'))).toBe(true);
+    // An event written for the world without the fact handles it.
+    const written = withLateEcho();
+    event(written, 'late_echo').requires = { not: { flag: 'germany_divided' } };
+    expect(validateContent(written).some((i) => i.eventId === 'late_echo' && i.level === 'error')).toBe(false);
+  });
+
+  it('only flags a fact when the event text uses one of its mention words', () => {
+    const b = edit((b) => {
+      Object.assign(b.flags.find((f) => f.id === 'germany_divided')!, { fact: true, mentions: ['Soviet zone'] });
+      const late = structuredClone(event(b, 'occupation_policy'));
+      Object.assign(late, { id: 'late_echo', type: 'echo', window: { from: '1946-10', to: '1946-12' } });
+      b.events.push(late);
+    });
+    expect(errors(b)).toEqual([]);
+    event(b, 'late_echo').summary = 'Trouble in the Soviet zone.';
+    expect(validateContent(b).some((i) => i.eventId === 'late_echo' && i.level === 'error')).toBe(true);
+  });
+
+  it('warns about an outcome branch no explored path applies', () => {
+    const b = edit((b) => {
+      event(b, 'occupation_policy').options.find((o) => !o.historical)!.branches = [{ if: { flag: 'never_set' }, outcomeText: 'Never.' }];
+    });
+    expect(validateContent(b)).toContainEqual({ level: 'warning', eventId: 'occupation_policy', message: 'Branch 1 of option "pastoralize" never applies on any explored path' });
   });
 
   it('warns about events no explored path reaches', () => {

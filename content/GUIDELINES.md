@@ -56,6 +56,30 @@ ends near 60; systemic events (war scare, sterling crisis, French cabinet crisis
 when the world leaves history. Wars referenced by `endWar` or `addCasualties` must exist on every path that
 can reach the effect; `npm test` plays many mixed paths to catch this.
 
+## Consequences: worlds that differ from history
+
+Later events must read true in the world the player made, not only in history.
+
+- **Facts.** A flag marked `fact: true` in `flags.yaml` is a historical outcome later events may take for
+  granted (the People's Republic, NATO, a divided Germany…). Its `mentions` are the words that show a text
+  relies on it, matched exactly (case included) as whole words. A choice that undoes a fact clears it (`clearFlags`) or never sets it.
+- **The premise check.** `content:check` plays every single-choice deviation, and every world continued from
+  the phase before, and chooses each option that has outcome branches after each of those, so branch texts and
+  effects are covered too. If an event fires without a fact that history had at that point, and its player-facing
+  text (title, summary, why now, background, options, outcomes) uses one of the fact's `mentions`, it is an
+  error. Fix it by requiring the fact (skipping the event, or adding a variant for the other world), by
+  rewording the text so it no longer assumes the fact, or, when the text still reads true, by listing the
+  fact under the event's `regardless`.
+- **Closed options.** An option can have `requires` with an `unavailableNote` saying why it is closed in the
+  player's world. Every option must stay open on the historical path, and historical options never close.
+- **Outcome branches.** An option's `branches` change its result in a world that differs from history: the
+  first branch whose `if` holds (judged before the option's effects) adds its effects and replaces the
+  outcome text. No branch of a historical option may apply on the historical path.
+- Thresholds are game design. Check how often they bite across random playthroughs before settling on them:
+  a closure or branch that never happens is dead content.
+- `unavailableNote` and branch texts describe the player's world; like other outcome text they need no
+  source, but they must not misstate real history.
+
 ## Fact-check and release (spec §6.4)
 
 1. Draft with `review: { status: draft }`. Drafts show a DRAFT badge in development builds only.

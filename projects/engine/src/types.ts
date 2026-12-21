@@ -194,10 +194,13 @@ export interface FlagDef {
   description: string;
   /**
    * A historical fact later events may take for granted (a state exists, a war ended, an alliance was
-   * founded). Choices that undo it clear or never set it; the validator then checks that every later event
-   * either requires the fact (or its absence), or lists it under `regardless`.
+   * founded). Choices that undo it clear or never set it. The validator then checks every later event whose
+   * text uses one of `mentions` (and every later event, if `mentions` is empty): it must require the fact
+   * (or its absence), or list it under `regardless`.
    */
   fact?: boolean;
+  /** Words that show a text takes the fact for granted, e.g. "NATO" for the founding of NATO. Matched exactly, case included, as whole words. */
+  mentions?: string[];
 }
 
 export interface CountryInfo {

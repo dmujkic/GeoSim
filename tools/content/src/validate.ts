@@ -212,6 +212,7 @@ export function validateContent(b: ContentBundle): Issue[] {
     result.errors.forEach((m) => error(`Phase ${phase.id}: ${m}`));
     result.ambiguities.forEach((m) => error(m));
     result.premiseGaps.forEach((g) => error(g.message, g.eventId));
+    result.unseenBranches.forEach((g) => issues.push({ level: 'warning', ...g }));
     for (const e of b.events.filter((x) => x.phase === phase.id)) {
       if (e.type === 'anchor' && !result.baselineFired.has(e.id)) {
         error(`Anchor "${e.id}" is never reached by the historical baseline`, e.id);
