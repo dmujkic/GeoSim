@@ -1,0 +1,118 @@
+events:
+  - id: nuclear_brink
+    type: systemic
+    window: { from: 1957-01, to: 1962-12 }
+    decider: USA
+    requires: { var: world.nuclearRisk, gte: 52 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    title: On the nuclear brink
+    summary: In this world the risk of nuclear war has climbed far beyond its level in real history. Both sides' bombers and missiles are on alert.
+    context:
+      whyNow: >-
+        Crisis after crisis has brought the superpowers to the edge of nuclear war. Both now have
+        intercontinental missiles, and every alert risks an accident.
+      actors: [Nikita Khrushchev]
+    historiansDebate: >-
+      In real history the two superpowers came closest to nuclear war in the Cuban Missile Crisis of October
+      1962; afterwards they set up a direct "Hotline" and took the first steps toward a nuclear test ban.
+    whatHappened: >-
+      Real history did not reach this point outside the Cuban Missile Crisis.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Cuban Missile Crisis, October 1962"'
+        url: https://history.state.gov/milestones/1961-1968/cuban-missile-crisis
+        accessed: 2026-12-21
+    review: { status: draft }
+    options:
+      - id: hotline_and_talks
+        label: Open a direct line to Moscow
+        description: Propose a direct link between the two capitals and talks on limiting nuclear tests.
+        plausibility: speculative
+        outcomeText: The leaders start to talk directly. The alerts are lifted, slowly.
+        effects: { world.nuclearRisk: -10, world.tension: -6, relations.SUN:USA: 8, USA.stability: -2 }
+        setFlags: [early_hotline]
+      - id: build_up
+        label: Build more missiles
+        description: Answer strength with strength and close any gap with the Soviet arsenal.
+        plausibility: speculative
+        outcomeText: The arsenals grow on both sides. Deterrence holds, but the cost and the danger grow with them.
+        effects: { world.nuclearRisk: 4, world.tension: 3, USA.economy: -4, USA.military: 3 }
+        setFlags: [missile_build_up]
+  - id: bloc_unrest
+    type: systemic
+    window: { from: 1956-06, to: 1962-12 }
+    decider: SUN
+    requires: { var: SUN.stability, lte: 50 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    title: Unrest in the Soviet camp
+    summary: In this world the Soviet leadership has been badly shaken. Rivals in the Presidium and restless allies sense weakness.
+    context:
+      whyNow: >-
+        Setbacks have weakened the Soviet leadership far more than in real history. Its allies in Eastern Europe
+        test their freedom, and rivals in the Presidium wait for a chance to strike.
+      actors: [Nikita Khrushchev]
+    historiansDebate: >-
+      In real history de-Stalinisation set off calls for reform in Eastern Europe and protests in Poland and
+      Hungary in 1956, and the leadership struggles after Stalin's death went on for years.
+    whatHappened: >-
+      Real history did not reach this point in these years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Khrushchev and the Twentieth Congress of the Communist Party, 1956"'
+        url: https://history.state.gov/milestones/1953-1960/khrushchev-20th-congress
+        accessed: 2026-12-21
+    review: { status: draft }
+    options:
+      - id: crack_down
+        label: Crack down
+        description: Purge the doubters and tighten control over the allies.
+        plausibility: speculative
+        outcomeText: Order returns, enforced. The thaw is over, at home and in the bloc.
+        effects: { SUN.stability: 8, SUN.freedom: -8, POL.freedom: -5, HUN.freedom: -5, world.tension: 3 }
+        setFlags: [soviet_crackdown]
+      - id: reform
+        label: Reform and loosen the reins
+        description: Give the allies more room and the people more consumer goods.
+        plausibility: speculative
+        outcomeText: The pressure eases. The allies breathe more freely, and the hardliners in Moscow grumble.
+        effects: { SUN.stability: 4, SUN.economy: -3, SUN.freedom: 5, POL.stability: 3, world.tension: -2 }
+        setFlags: [soviet_reform_course]
+  - id: decolonization_stalls
+    type: systemic
+    window: { from: 1958-01, to: 1962-12 }
+    decider: GBR
+    requires: { var: world.decolonization, lte: 52 }
+    location: { country: GBR, point: [-0.13, 51.5] }
+    title: Empires under siege
+    summary: In this world the colonial empires have held on far longer than in real history. Revolts are spreading across Africa.
+    context:
+      whyNow: >-
+        Independence has come far more slowly than in real history, and nationalist movements across Africa are
+        turning from protest to armed revolt.
+      actors: [Harold Macmillan]
+    historiansDebate: >-
+      In real history Ghana became independent in 1957, the Belgian Congo in 1960 and Algeria in 1962, and the
+      decolonisation of sub-Saharan Africa ran from the late 1950s to the mid-1970s.
+    whatHappened: >-
+      Real history did not reach this point in these years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Congo, Decolonization, and the Cold War, 1960–1965"'
+        url: https://history.state.gov/milestones/1961-1968/congo-decolonization
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Ghana Independence Act 1957"'
+        url: https://en.wikipedia.org/wiki/Ghana_Independence_Act_1957
+        accessed: 2026-12-21
+    review: { status: draft }
+    options:
+      - id: timetables
+        label: Set timetables for independence
+        description: Announce dates for handing over power across the colonies.
+        plausibility: speculative
+        outcomeText: The revolts lose their urgency as the dates approach. The settlers protest loudly.
+        effects: { world.decolonization: 10, GBR.stability: -3, GBR.economy: -2 }
+        setFlags: [independence_timetables_1960s]
+      - id: fight
+        label: Fight to hold on
+        description: Send troops and declare emergencies to keep the colonies.
+        plausibility: speculative
+        outcomeText: The fighting spreads. Moscow and Beijing arm the rebels, and the cost mounts.
+        effects: { world.decolonization: -3, GBR.economy: -6, GBR.stability: -4, world.tension: 4 }
+        setFlags: [empire_fights_on]

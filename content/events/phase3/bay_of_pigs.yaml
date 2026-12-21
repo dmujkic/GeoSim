@@ -1,0 +1,74 @@
+events:
+  - id: bay_of_pigs
+    type: anchor
+    window: { from: 1961-04, to: 1961-04 }
+    location: { country: CUB, point: [-81.13, 22.08] }
+    decider: USA
+    requires: { flag: castro_cuba }
+    title: The invasion plan for Cuba
+    summary: The CIA has trained a brigade of Cuban exiles to invade Cuba and overthrow Castro. The new President must decide whether to let it go ahead.
+    context:
+      whyNow: >-
+        Castro's government has expropriated American economic assets and built close links with the Soviet
+        Union. In March 1960 Eisenhower directed the CIA to plan an invasion of Cuba; the CIA trained and funded
+        Brigade 2506, the armed wing of a front of exiled Cubans. After his election in November 1960, John F.
+        Kennedy learned of the plan.
+      actors: [John F. Kennedy, Fidel Castro, Dwight D. Eisenhower]
+      background: >-
+        Kennedy concluded that Castro was a Soviet client posing a threat to all of Latin America.
+    historiansDebate: >-
+      The failure strengthened Castro's position and led to a reassessment of Cuba policy. A committee under
+      General Maxwell Taylor and Robert Kennedy examined the defeat, and in November 1961 the administration
+      began a new covert programme, Operation Mongoose, to remove Castro, which also failed.
+    whatHappened: >-
+      After consulting his advisers, Kennedy consented. Launched from Guatemala, the attack went wrong almost
+      from the start: Brigade 2506 landed at the Bay of Pigs on 17 April 1961 and was defeated within two days
+      by Cuban forces under Castro's command. Castro then openly proclaimed his intention to adopt socialism and
+      draw closer to the Soviet Union.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Bay of Pigs Invasion and its Aftermath, April 1961–October 1962"'
+        url: https://history.state.gov/milestones/1961-1968/bay-of-pigs
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Bay of Pigs Invasion"'
+        url: https://en.wikipedia.org/wiki/Bay_of_Pigs_Invasion
+        accessed: 2026-12-21
+    codexLinks: [john_f_kennedy, fidel_castro, cia]
+    review: { status: draft }
+    options:
+      - id: go_ahead
+        label: Let the invasion go ahead
+        description: Approve the CIA's clandestine landing by the exile brigade, without open American forces.
+        proposedBy: The CIA, with plans begun under Eisenhower
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The brigade is crushed on the beaches in two days. Castro is stronger than ever, and he turns openly to
+          Moscow.
+        effects: { USA.stability: -5, relations.CUB:USA: -20, relations.CUB:SUN: 20, CUB.stability: 10, world.tension: 2 }
+        setFlags: [bay_of_pigs]
+      - id: cancel
+        label: Cancel the invasion
+        description: Disband the brigade and look for other ways to contain Castro.
+        plausibility: speculative
+        plausibilityNote: Kennedy believed Castro was a Soviet client threatening all of Latin America, and the plan had been under way since March 1960.
+        outcomeText: >-
+          The exiles feel betrayed, and critics call the President soft. But there is no fiasco, and Castro has
+          no victory to celebrate.
+        effects: { USA.stability: -2 }
+        setFlags: [bay_of_pigs_cancelled]
+      - id: open_support
+        label: Back the landing with American air power
+        description: Let the invasion go ahead and commit American aircraft if it falters.
+        plausibility: speculative
+        plausibilityNote: The operation was designed to be clandestine, without open American forces.
+        outcomeText: >-
+          American planes turn the battle, but the world sees an American invasion. Latin America is outraged,
+          and Moscow promises Cuba protection.
+        effects: { USA.stability: -3, relations.CUB:USA: -30, relations.CUB:SUN: 30, world.tension: 6, world.nuclearRisk: 3 }
+        setFlags: [bay_of_pigs_air_support]
+        branches:
+          - if: { var: relations.SUN:USA, lte: -45 }
+            outcomeText: >-
+              American planes turn the battle, and with relations already this bad Moscow threatens to defend
+              Cuba by force. The crisis lasts for weeks.
+            effects: { world.tension: 5, world.nuclearRisk: 5 }

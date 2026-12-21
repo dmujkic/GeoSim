@@ -1,0 +1,123 @@
+events:
+  - id: berlin_wall
+    type: anchor
+    window: { from: 1961-08, to: 1961-08 }
+    location: { country: DDR, point: [13.4, 52.52] }
+    decider: SUN
+    requires: { all: [{ flag: germany_divided }, { not: { flag: berlin_withdrawal } }, { not: { flag: berlin_free_city } }] }
+    title: Closing the border in Berlin
+    summary: East Germans keep leaving through West Berlin. Ulbricht wants to close the city. Will Khrushchev let him?
+    context:
+      whyNow: >-
+        The open border between the sectors of Berlin has allowed a mass exodus from the East. At Vienna in June
+        1961 Kennedy and Khrushchev found no solution on Berlin, and Khrushchev again gave the United States six
+        months to withdraw. Kennedy responded by calling up 150,000 reservists and raising defence spending.
+      actors: [Nikita Khrushchev, Walter Ulbricht, John F. Kennedy]
+      background: >-
+        The divided city highlighted the contrast between the communist and capitalist systems, and West Berlin
+        was becoming a liability for the Soviet Union and East Germany. Khrushchev was unwilling to face a
+        potential nuclear escalation over the city.
+    historiansDebate: >-
+      The wall stopped the flow of migrants and became the most iconic image of the Cold War in Europe. It
+      stood until 9 November 1989.
+    whatHappened: >-
+      On the morning of 13 August 1961 Berliners woke to find that, on Ulbricht's orders, a barbed-wire fence
+      had gone up overnight between East and West Berlin. It was soon expanded into concrete walls and guard
+      towers. The United States quickly condemned the wall.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Berlin Crisis, 1958–1961"'
+        url: https://history.state.gov/milestones/1953-1960/berlin-crises
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Berlin Wall"'
+        url: https://en.wikipedia.org/wiki/Berlin_Wall
+        accessed: 2026-12-21
+    codexLinks: [walter_ulbricht, nikita_khrushchev, john_f_kennedy]
+    review: { status: draft }
+    options:
+      - id: build_wall
+        label: Seal off West Berlin
+        description: Let East Germany close the sector border with barbed wire, and then a wall.
+        proposedBy: Walter Ulbricht
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Families are cut in two overnight. The exodus stops, and the West protests but does not tear the wire
+          down.
+        effects: { DDR.stability: 10, DDR.freedom: -10, world.tension: 2, relations.SUN:USA: -5, DEU.stability: -3 }
+        setFlags: [berlin_wall]
+      - id: seize_access
+        label: Hand the access routes to East Germany
+        description: Sign a separate peace treaty with East Germany and let it control access to West Berlin.
+        plausibility: real
+        plausibilityNote: Khrushchev had again given the West six months to leave Berlin; the East German regime wanted control of the city.
+        outcomeText: >-
+          East German guards start checking Western convoys. Washington calls up more reserves, and the world
+          waits for the first shot.
+        effects: { world.tension: 8, world.nuclearRisk: 6, relations.SUN:USA: -15 }
+        setFlags: [berlin_access_handed_over]
+        branches:
+          - if: { flag: berlin_show_of_force }
+            outcomeText: >-
+              East German guards start checking Western convoys, and the armoured escorts the West sent in 1958
+              refuse to stop. Shots are fired before both sides pull back.
+            effects: { world.tension: 5, world.nuclearRisk: 5 }
+      - id: let_them_go
+        label: Leave the border open
+        description: Keep the city open and try to make East Germany worth staying in.
+        plausibility: speculative
+        plausibilityNote: The exodus through West Berlin was the East German regime's most urgent problem.
+        outcomeText: >-
+          The flight to the West goes on. East Germany bleeds doctors, engineers and workers, and its economy
+          falters.
+        effects: { DDR.stability: -12, DDR.economy: -8, world.tension: -2 }
+        setFlags: [berlin_open_border]
+
+  - id: checkpoint_standoff
+    type: echo
+    window: { from: 1961-10, to: 1961-10 }
+    location: { country: DDR, point: [13.39, 52.51] }
+    decider: USA
+    requires: { flag: berlin_wall }
+    title: Tanks at the checkpoint
+    summary: American and Soviet tanks face each other across a checkpoint in the new wall. How should Kennedy end the standoff?
+    context:
+      whyNow: >-
+        A dispute over whether East German or Soviet guards may examine the papers of American diplomats has led
+        the United States to station tanks on its side of the checkpoint, pointing at the East German troops.
+        The Soviet Union has answered with tanks of its own.
+      actors: [John F. Kennedy, Nikita Khrushchev]
+      background: >-
+        Moscow feared the Americans would try to take down the wall or force their way through the checkpoint.
+    historiansDebate: >-
+      A wrong move during the face-off could have led to war, and any conventional clash between two nuclear
+      powers carried the risk of escalation.
+    whatHappened: >-
+      Kennedy used back channels to suggest that Khrushchev remove his tanks, promising that the U.S. Army
+      would reciprocate. The standoff ended peacefully.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Berlin Crisis, 1958–1961"'
+        url: https://history.state.gov/milestones/1953-1960/berlin-crises
+        accessed: 2026-12-21
+    codexLinks: [john_f_kennedy, nikita_khrushchev]
+    review: { status: draft }
+    options:
+      - id: back_channel
+        label: Use a back channel
+        description: Quietly suggest that both sides pull their tanks back together.
+        proposedBy: John F. Kennedy
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The Soviet tanks withdraw, and the American ones follow. Both leaders learn that they can talk.
+        effects: { world.tension: -3, relations.SUN:USA: 5 }
+        setFlags: [checkpoint_backchannel]
+      - id: push_through
+        label: Force the way through
+        description: Order the tanks forward to assert American rights of access.
+        plausibility: speculative
+        plausibilityNote: Moscow feared exactly this, and a clash between the two armies risked nuclear escalation.
+        outcomeText: >-
+          The tanks roll forward and stop at the line. For hours the world holds its breath before the Soviets
+          give way.
+        effects: { world.tension: 6, world.nuclearRisk: 6, relations.SUN:USA: -10 }
+        setFlags: [checkpoint_forced]

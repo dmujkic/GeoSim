@@ -1,0 +1,144 @@
+events:
+  - id: cuban_missile_crisis
+    type: anchor
+    window: { from: 1962-10, to: 1962-10 }
+    location: { country: CUB, point: [-83.0, 22.6] }
+    decider: USA
+    requires: { flag: castro_cuba }
+    title: Missiles in Cuba
+    summary: An American spy plane has photographed Soviet nuclear missile sites under construction in Cuba. What will Kennedy do?
+    context:
+      whyNow: >-
+        In July 1962 Khrushchev secretly agreed with Castro to place Soviet nuclear missiles in Cuba to deter an
+        invasion. On 4 September Kennedy publicly warned against bringing offensive weapons into Cuba. On
+        14 October a U-2 photographed sites for medium- and intermediate-range ballistic missiles under
+        construction; the pictures reached the White House the next day.
+      actors: [John F. Kennedy, Nikita Khrushchev, Fidel Castro]
+      background: >-
+        Kennedy summoned his closest advisers. Some, including all the Joint Chiefs of Staff, argued for an air
+        strike to destroy the missiles, followed by an invasion of Cuba; others favoured stern warnings to Cuba
+        and the Soviet Union.
+    historiansDebate: >-
+      It was the moment the two superpowers came closest to nuclear war. Kennedy and Khrushchev struggled
+      throughout to understand each other's true intentions; afterwards a direct "Hotline" was set up, and
+      both sides took the first steps toward a nuclear test ban.
+    whatHappened: >-
+      Kennedy chose a middle course. On 22 October he ordered a naval "quarantine" of Cuba, a word chosen to
+      distinguish it from a blockade, which assumed a state of war, and which won the support of the
+      Organization of American States. He demanded that the Soviets dismantle the bases, and announced on
+      television that any missile launched from Cuba would be treated as a Soviet attack on the United States.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Cuban Missile Crisis, October 1962"'
+        url: https://history.state.gov/milestones/1961-1968/cuban-missile-crisis
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Cuban Missile Crisis"'
+        url: https://en.wikipedia.org/wiki/Cuban_Missile_Crisis
+        accessed: 2026-12-21
+    codexLinks: [john_f_kennedy, nikita_khrushchev, fidel_castro]
+    review: { status: draft }
+    options:
+      - id: quarantine
+        label: Quarantine Cuba
+        description: Stop offensive weapons reaching Cuba with a naval quarantine, and demand the missiles be removed.
+        proposedBy: John F. Kennedy
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          American warships take up the quarantine line. Soviet ships approach, and the world waits to see who
+          will turn back.
+        effects: { world.tension: 6, world.nuclearRisk: 8 }
+        setFlags: [cuba_quarantine]
+      - id: air_strike
+        label: Bomb the missile sites
+        description: Destroy the missiles from the air, then invade Cuba.
+        proposedBy: The Joint Chiefs of Staff
+        plausibility: real
+        outcomeText: >-
+          The bombers strike the sites, but not every missile is found. Soviet soldiers die in the raids, and
+          Moscow must answer.
+        effects: { world.tension: 15, world.nuclearRisk: 20, relations.SUN:USA: -30, CUB.stability: -20 }
+        setFlags: [cuba_air_strike]
+        startWar: { id: cuba_war, sides: [[USA], [CUB]], casualties: 20000 }
+        later:
+          - { in: 2m, endWar: cuba_war, setFlags: [castro_overthrown], setCountry: { CUB: { alignment: west, alignmentStrength: 40, government: provisional government } }, effects: { world.tension: -5, relations.CUB:USA: 20 } }
+        branches:
+          - if: { var: relations.SUN:USA, lte: -45 }
+            outcomeText: >-
+              The bombers strike the sites. With relations already at their worst, Moscow answers in Berlin,
+              sealing off the city, and both sides' nuclear forces go to the highest alert.
+            effects: { world.tension: 8, world.nuclearRisk: 12 }
+      - id: warnings
+        label: Warn, and negotiate
+        description: Issue stern warnings to Cuba and the Soviet Union and seek a deal, without military action.
+        plausibility: real
+        plausibilityNote: Some of Kennedy's advisers favoured stern warnings to Cuba and the Soviet Union.
+        outcomeText: >-
+          The missiles become operational while diplomats talk. Moscow gains a stronger hand, and Kennedy's
+          critics say he has blinked.
+        effects: { world.tension: 3, world.nuclearRisk: 5, USA.stability: -6, SUN.stability: 3 }
+        setFlags: [cuba_missiles_stay]
+        requires: { var: USA.stability, gte: 50 }
+        unavailableNote: After the setbacks of your world, the President cannot afford to look weak.
+  - id: missile_crisis_deal
+    type: echo
+    window: { from: 1962-10, to: 1962-10 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { flag: cuba_quarantine }
+    title: Thirteen days
+    summary: The quarantine holds, American forces are at DEFCON 2, and a U-2 has been shot down over Cuba. How will Khrushchev end it?
+    context:
+      whyNow: >-
+        Some Soviet ships have turned back from the quarantine line; the missile sites are nearly operational.
+        On 26 October Khrushchev offered to remove the missiles if the United States promised not to invade
+        Cuba. On 27 October he added a demand for the removal of American Jupiter missiles from Turkey, and a
+        U-2 was shot down over Cuba. Kennedy has answered the first message, and Robert Kennedy has told the
+        Soviet ambassador privately that the Jupiters will be removed soon, but not as part of any public deal.
+      actors: [Nikita Khrushchev, John F. Kennedy, Anatoly Dobrynin]
+      background: >-
+        American forces had been placed at DEFCON 2, meaning that war involving the Strategic Air Command was
+        imminent.
+    historiansDebate: >-
+      Kennedy's choice to ignore Khrushchev's second message and answer the first was a risky move.
+    whatHappened: >-
+      On 28 October Khrushchev announced that the missiles would be dismantled and removed. The quarantine
+      continued until the Soviets agreed to remove their IL-28 bombers, and ended on 20 November 1962. The
+      Jupiter missiles were removed from Turkey in April 1963.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Cuban Missile Crisis, October 1962"'
+        url: https://history.state.gov/milestones/1961-1968/cuban-missile-crisis
+        accessed: 2026-12-21
+    codexLinks: [nikita_khrushchev, john_f_kennedy]
+    review: { status: draft }
+    options:
+      - id: withdraw_missiles
+        label: Withdraw the missiles
+        description: Remove the missiles in return for a promise not to invade Cuba, and a private promise on the missiles in Turkey.
+        proposedBy: Nikita Khrushchev
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The world steps back from the edge. Castro is furious, and Khrushchev's colleagues remember who
+          backed down. A hotline links Washington and Moscow.
+        effects: { world.tension: -10, world.nuclearRisk: -10, relations.SUN:USA: 10, SUN.stability: -4, relations.CUB:SUN: -10 }
+        setFlags: [missile_crisis_resolved]
+      - id: public_trade
+        label: Insist on a public trade for Turkey
+        description: Refuse to withdraw unless the United States publicly removes its Jupiter missiles from Turkey.
+        plausibility: real
+        plausibilityNote: Khrushchev's message of 27 October made the removal of the Jupiters from Turkey part of any deal.
+        outcomeText: >-
+          Days pass at the edge of war. In the end Washington agrees, but America's allies are shaken
+          and the crisis has lasted far longer.
+        effects: { world.tension: -4, world.nuclearRisk: -2, relations.SUN:USA: 3, relations.TUR:USA: -15 }
+        setFlags: [missile_crisis_public_trade]
+      - id: run_quarantine
+        label: Run the quarantine
+        description: Order the Soviet ships to sail on through the quarantine line.
+        plausibility: speculative
+        plausibilityNote: On 24 October Khrushchev had called the quarantine an act of aggression, but some Soviet ships then turned back.
+        outcomeText: >-
+          American destroyers fire across a freighter's bow and then into it. The superpowers are at the edge of
+          a nuclear war, and only exhaustion stops them going over it.
+        effects: { world.tension: 10, world.nuclearRisk: 15, relations.SUN:USA: -20 }
+        setFlags: [quarantine_run]

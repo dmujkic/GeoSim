@@ -1,0 +1,64 @@
+events:
+  - id: evian_accords
+    type: anchor
+    window: { from: 1962-03, to: 1962-03 }
+    location: { country: FRA, point: [6.59, 46.4] }
+    decider: FRA
+    requires: { all: [{ flag: algerian_war }, { any: [{ flag: algeria_self_determination }, { flag: algeria_early_talks }] }] }
+    title: Peace in Algeria
+    summary: French and Algerian negotiators at Évian have a deal for a ceasefire and independence. Will de Gaulle sign it?
+    context:
+      whyNow: >-
+        A referendum on 8 January 1961 approved self-determination for Algeria, and talks with the FLN began.
+        A generals' putsch in April 1961 tried to stop them and failed; the army was discredited, and the OAS
+        took up the cause of French Algeria with terrorist attacks. Negotiators have met at Évian since 7 March
+        1962.
+      actors: [Charles de Gaulle, Benyoucef Benkhedda]
+      background: >-
+        A major difficulty at the talks was de Gaulle's wish to grant independence only to Algeria's coastal
+        regions.
+    historiansDebate: >-
+      The planned withdrawal led to a crisis of the French state, with assassination attempts on de Gaulle
+      and attempts at military coups.
+    whatHappened: >-
+      The Évian Accords were signed on 18 March 1962 and a ceasefire took effect on 19 March. French voters
+      approved them by 91% in a referendum on 8 April, and in Algeria 99.72% voted for independence on 1 July.
+      Independence was proclaimed on 5 July 1962.
+    sources:
+      - citation: 'Wikipedia, "Évian Accords"'
+        url: https://en.wikipedia.org/wiki/%C3%89vian_Accords
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Algerian War"'
+        url: https://en.wikipedia.org/wiki/Algerian_War
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Provisional Government of the Algerian Republic"'
+        url: https://en.wikipedia.org/wiki/Provisional_Government_of_the_Algerian_Republic
+        accessed: 2026-12-21
+    codexLinks: [charles_de_gaulle, fln]
+    review: { status: draft }
+    options:
+      - id: sign
+        label: Sign the accords
+        description: Agree a ceasefire and independence for all of Algeria after a referendum.
+        proposedBy: Charles de Gaulle
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The war ends. Hundreds of thousands of settlers leave for France, and the OAS kills to the last. In July
+          Algeria is free.
+        effects: { FRA.stability: -4, FRA.economy: 3, world.decolonization: 8, relations.FRA:USA: 5 }
+        endWar: algerian_war
+        setFlags: [evian_accords]
+        later:
+          - { in: 4m, setFlags: [algeria_independent], setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: one-party state } }, effects: { DZA.stability: 10, DZA.freedom: 10 } }
+      - id: coast_only
+        label: Hold out for the coast only
+        description: Insist that independence cover only the coastal regions, keeping the Sahara French.
+        plausibility: real
+        plausibilityNote: De Gaulle's wish to grant independence only to the coastal regions was a major difficulty at the talks.
+        outcomeText: >-
+          The FLN walks out. The fighting goes on, and France keeps an army in Algeria for another year.
+        effects: { FRA.stability: -4, FRA.economy: -3, world.decolonization: -2 }
+        setFlags: [algeria_sahara_dispute]
+        later:
+          - { in: 12m, endWar: algerian_war, setFlags: [evian_accords, algeria_independent], setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: one-party state } }, effects: { world.decolonization: 6, FRA.stability: -2 } }

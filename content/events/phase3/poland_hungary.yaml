@@ -129,6 +129,8 @@ events:
         effects: { HUN.freedom: 30, HUN.stability: 10, world.tension: -5, relations.SUN:USA: 10, SUN.stability: -10, POL.stability: -5, CSK.stability: -5, DDR.stability: -5 }
         setFlags: [hungary_neutral]
         setCountry: { HUN: { alignment: nonaligned, alignmentStrength: 20, government: multi-party democracy } }
+        requires: { var: SUN.stability, gte: 55 }
+        unavailableNote: The Soviet leadership is too shaken in your world to risk losing Hungary as well.
       - id: negotiate
         label: Negotiate, but keep Hungary in the pact
         description: Accept some of Nagy's reforms if Hungary stays in the Warsaw Pact.

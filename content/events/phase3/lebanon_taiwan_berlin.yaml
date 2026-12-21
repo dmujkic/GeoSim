@@ -132,7 +132,7 @@ events:
         On 10 November 1958 Khrushchev demanded that the United States, Britain and France pull their forces
         out of West Berlin within six months. West Berlin lies deep inside East German territory, and the open
         border between the sectors lets people leave the East in large numbers.
-      actors: [Dwight D. Eisenhower, Nikita Khrushchev, Walter Ulbricht]
+      actors: [Dwight D. Eisenhower, Nikita Khrushchev]
       background: >-
         In 1948 the Western powers had supplied the city by air for a year during the Soviet blockade. By 1958 it
         was too populous and prosperous to be supplied by air. Khrushchev also wanted a means to check West
@@ -175,11 +175,13 @@ events:
           anything.
         effects: { DEU.stability: -10, relations.DEU:USA: -20, world.tension: -3, relations.SUN:USA: 10, SUN.stability: 3 }
         setFlags: [berlin_free_city]
+        requires: { var: relations.SUN:USA, gte: -40 }
+        unavailableNote: Relations with Moscow are too hostile in your world for any deal on Berlin.
       - id: show_force
         label: Answer with force
         description: Reinforce the garrison and prepare to force the access routes open if they are cut.
         plausibility: speculative
-        plausibilityNote: In 1958 a new blockade could not have been beaten by an airlift; any fight over the routes risked war between nuclear powers.
+        plausibilityNote: In 1958 a new blockade could not have been beaten by an airlift; any fight over the routes risked a wider war between the two powers.
         outcomeText: >-
           Convoys roll with armoured escorts. Moscow blinks, for now, but both sides' nuclear forces are on
           alert.

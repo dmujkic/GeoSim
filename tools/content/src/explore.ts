@@ -79,7 +79,7 @@ function runPath(
   content: ContentBundle,
   phaseId: number,
   ambiguities: Set<string>,
-  deviation?: { step: number; optionId: string },
+  deviation?: { step: number; optionId: string; eventId?: string },
   start?: WorldState,
   premises?: { check: PremiseCheck; cause: string },
   then?: { eventId: string; optionId: string; branchesSeen: Set<string> },
@@ -95,7 +95,11 @@ function runPath(
     if (premises) checkPremises(next.event, next.world, premises.check, premises.cause);
     facts.set(next.event.id, new Set(next.world.flags.filter((f) => factIds.has(f))));
     const historicalId = historicalOption(next.event).id;
-    let optionId = deviation && deviation.step === steps.length ? deviation.optionId : historicalId;
+    // A deviation names its step and, when known, its event: an earlier choice can shift the steps.
+    // It is skipped if an earlier choice on this path has closed the option.
+    const deviated = next.event.options.find((o) => o.id === deviation?.optionId);
+    const deviate = deviation && deviation.step === steps.length && (deviation.eventId === undefined || deviation.eventId === next.event.id) && deviated !== undefined && optionAvailable(next.world, deviated);
+    let optionId = deviate ? deviation.optionId : historicalId;
     if (then && next.event.id === then.eventId) {
       const chosen = next.event.options.find((o) => o.id === then.optionId);
       if (chosen && optionAvailable(next.world, chosen)) {
@@ -189,8 +193,8 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   // after every single deviation (and on history), so their effects and texts are checked too.
   const branchesSeen = new Set<string>();
   const withBranches = content.events.filter((e) => e.phase === phaseId).flatMap((e) => e.options.filter((o) => o.branches).map((o) => ({ event: e, option: o })));
-  const firsts: ({ step: number; optionId: string } | undefined)[] = [undefined];
-  baseline.forEach((step, i) => step.optionIds.forEach((optionId) => optionId !== step.historicalId && firsts.push({ step: i, optionId })));
+  const firsts: ({ step: number; optionId: string; eventId: string } | undefined)[] = [undefined];
+  baseline.forEach((step, i) => step.optionIds.forEach((optionId) => optionId !== step.historicalId && firsts.push({ step: i, optionId, eventId: step.eventId })));
   for (const { event, option } of withBranches) {
     for (const first of firsts) {
       const cause = first ? `${baseline[first.step]!.eventId}:${first.optionId}, then ${event.id}:${option.id}` : `${event.id}:${option.id}`;
