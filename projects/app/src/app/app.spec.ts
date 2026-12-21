@@ -195,4 +195,29 @@ describe('App', () => {
     expect(dialog.textContent).toContain('This file could not be imported');
     expect(dialog.textContent).toContain('This file is not valid JSON');
   });
+
+  it('continues into the next phase from the report, and exports from it', async () => {
+    const downloads: string[] = [];
+    TestBed.configureTestingModule({ providers: [{ provide: FileDownloader, useValue: { save: (name: string) => downloads.push(name) } }] });
+    stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const { fixture, el } = await render();
+    byText(el, 'Begin in September 1945').click();
+    await fixture.whenStable();
+    for (const option of ['Deindustrialize Germany']) {
+      ([...el.querySelectorAll('.option')].find((b) => b.textContent?.includes(option)) as HTMLButtonElement).click();
+      await fixture.whenStable();
+      byText(el, 'Confirm').click();
+      await fixture.whenStable();
+      byText(el, 'Continue').click();
+      await fixture.whenStable();
+    }
+    expect(el.querySelector('#report-title')?.textContent).toContain('The postwar settlement');
+    byText(el, 'Export my timeline').click();
+    expect(downloads.length).toBe(1);
+
+    byText(el, 'Continue to The hot edges with my world').click();
+    await fixture.whenStable();
+    expect(el.querySelector('.top-bar .phase')?.textContent).toContain('The hot edges');
+    expect(el.querySelector('app-event-window h2')?.textContent).toBe('Aid for Europe');
+  });
 });

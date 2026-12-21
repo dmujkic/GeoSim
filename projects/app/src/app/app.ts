@@ -78,7 +78,15 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                   }
                   @case ('phase-end') {
                     @if (game.report(); as report) {
-                      <app-phase-report [report]="report" (restart)="replay()" />
+                      <app-phase-report
+                        [report]="report"
+                        [nextPhaseName]="game.nextPhase()?.name ?? null"
+                        [persistent]="saves.persistent()"
+                        (continueNext)="continueNext()"
+                        (replay)="replay()"
+                        (exported)="exportCurrent()"
+                        (leave)="game.leave()"
+                      />
                     }
                   }
                 }
@@ -154,6 +162,16 @@ export class App {
 
   protected replay(): void {
     void this.tasks.run(() => this.game.replayPhase());
+  }
+
+  protected continueNext(): void {
+    const next = this.game.nextPhase();
+    if (next) void this.tasks.run(() => this.game.startPhase(next.id, 'continue'));
+  }
+
+  protected exportCurrent(): void {
+    const save = this.game.save();
+    if (save) this.exportTimeline(save.saveId);
   }
 
   protected start(request: StartRequest): void {

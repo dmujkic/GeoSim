@@ -22,13 +22,20 @@ const report: PhaseReport = {
 };
 
 describe('PhaseReportView', () => {
-  async function setup() {
+  async function setup(input: Partial<{ report: PhaseReport; nextPhaseName: string | null; persistent: boolean }> = {}) {
     const fixture = TestBed.createComponent(PhaseReportView);
-    fixture.componentRef.setInput('report', report);
-    let restarts = 0;
-    fixture.componentInstance.restart.subscribe(() => restarts++);
+    fixture.componentRef.setInput('report', input.report ?? report);
+    fixture.componentRef.setInput('nextPhaseName', input.nextPhaseName ?? null);
+    fixture.componentRef.setInput('persistent', input.persistent ?? true);
+    const events: string[] = [];
+    fixture.componentInstance.continueNext.subscribe(() => events.push('continue'));
+    fixture.componentInstance.replay.subscribe(() => events.push('replay'));
+    fixture.componentInstance.exported.subscribe(() => events.push('export'));
+    fixture.componentInstance.leave.subscribe(() => events.push('leave'));
     await fixture.whenStable();
-    return { el: fixture.nativeElement as HTMLElement, restarts: () => restarts, fixture };
+    const el = fixture.nativeElement as HTMLElement;
+    const button = (text: string) => [...el.querySelectorAll('button')].find((b) => b.textContent?.trim() === text) as HTMLButtonElement | undefined;
+    return { el, events, fixture, button };
   }
 
   it('compares the five indicators with history', async () => {
@@ -60,10 +67,40 @@ describe('PhaseReportView', () => {
     expect(document.activeElement).toBe(heading);
   });
 
-  it('can play the phase again', async () => {
-    const { el, restarts, fixture } = await setup();
-    (el.querySelector('button.primary') as HTMLButtonElement).click();
+  it('offers the next phase, a replay, an export and the start screen', async () => {
+    const { fixture, events, button } = await setup({ nextPhaseName: 'The hot edges' });
+    expect(button('Continue to The hot edges with my world')?.classList.contains('primary')).toBe(true);
+    for (const text of ['Continue to The hot edges with my world', 'Replay this phase', 'Export my timeline', 'Start screen']) button(text)!.click();
     await fixture.whenStable();
-    expect(restarts()).toBe(1);
+    expect(events).toEqual(['continue', 'replay', 'export', 'leave']);
+  });
+
+  it('makes replay the main action when there is no next phase', async () => {
+    const { el, button } = await setup();
+    expect(el.textContent).not.toContain('Continue to');
+    expect(button('Replay this phase')?.classList.contains('primary')).toBe(true);
+  });
+
+  it('reminds the player to export when saves do not survive the page', async () => {
+    expect((await setup()).el.textContent).not.toContain('not keeping saves');
+    expect((await setup({ persistent: false })).el.textContent).toContain('This browser is not keeping saves. Export your timeline to keep this world.');
+  });
+
+  it('uses a heading outline and labelled columns', async () => {
+    const { el } = await setup();
+    expect([...el.querySelectorAll('h1, h2, h3')].map((h) => h.tagName)).toEqual(['H1', 'H2']);
+    expect([...el.querySelectorAll('thead th')].map((th) => [th.textContent?.trim(), th.getAttribute('scope')])).toEqual([
+      ['Indicator', 'col'],
+      ['Your world', 'col'],
+      ['History', 'col'],
+      ['Compared with history', 'col'],
+    ]);
+  });
+
+  it('says so when the player followed history exactly', async () => {
+    const { el } = await setup({ report: { ...report, divergence: 0, diff: { choices: [], flags: [] } } });
+    expect(el.textContent).toContain('Divergence from history: 0%');
+    expect(el.textContent).toContain('You followed history exactly.');
+    expect(el.querySelector('h2')).toBeNull();
   });
 });

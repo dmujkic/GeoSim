@@ -21,7 +21,12 @@ const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as
 
       <table class="indicators">
         <thead>
-          <tr><th>Indicator</th><th>Your world</th><th>History</th><th></th></tr>
+          <tr>
+            <th scope="col">Indicator</th>
+            <th scope="col">Your world</th>
+            <th scope="col">History</th>
+            <th scope="col">Compared with history</th>
+          </tr>
         </thead>
         <tbody>
           @for (row of report().indicators; track row.key) {
@@ -36,7 +41,7 @@ const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as
       </table>
 
       @if (report().diff.choices.length || report().diff.flags.length) {
-        <h3>Where your world went its own way</h3>
+        <h2>Where your world went its own way</h2>
         <ul class="divergences">
           @for (c of report().diff.choices; track c.eventId) {
             <li>{{ month(c.date) }}: you chose “{{ c.chosenLabel }}”; history chose “{{ c.historicalLabel }}”</li>
@@ -49,13 +54,29 @@ const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as
         <p>You followed history exactly.</p>
       }
 
-      <button type="button" class="primary" (click)="restart.emit()">Play this phase again</button>
+      @if (!persistent()) {
+        <p class="banner">This browser is not keeping saves. Export your timeline to keep this world.</p>
+      }
+
+      <div class="report-actions">
+        @if (nextPhaseName(); as next) {
+          <button type="button" class="primary" (click)="continueNext.emit()">Continue to {{ next }} with my world</button>
+        }
+        <button type="button" [class]="nextPhaseName() ? 'secondary' : 'primary'" (click)="replay.emit()">Replay this phase</button>
+        <button type="button" class="secondary" (click)="exported.emit()">Export my timeline</button>
+        <button type="button" class="secondary" (click)="leave.emit()">Start screen</button>
+      </div>
     </section>
   `,
 })
 export class PhaseReportView {
   readonly report = input.required<PhaseReport>();
-  readonly restart = output<void>();
+  readonly nextPhaseName = input<string | null>(null);
+  readonly persistent = input(true);
+  readonly continueNext = output<void>();
+  readonly replay = output<void>();
+  readonly exported = output<void>();
+  readonly leave = output<void>();
 
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
 
