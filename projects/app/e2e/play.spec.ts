@@ -16,6 +16,24 @@ async function expectCreditUncovered(page: Page): Promise<void> {
   expect(onTop).toBe(true);
 }
 
+async function begin(page: Page): Promise<void> {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Begin in September 1945' }).click();
+  await expect(page.getByRole('heading', { name: 'Berlin Blockade' })).toBeVisible();
+}
+
+async function decide(page: Page, option: RegExp): Promise<void> {
+  await page.getByRole('button', { name: option }).click();
+  await page.getByRole('button', { name: 'Confirm', exact: true }).click();
+  await expect(page.getByText('What really happened')).toBeVisible();
+}
+
+/** Going to the start screen waits for the autosave: the save list refreshes only after a write. */
+async function toStartScreen(page: Page): Promise<void> {
+  await page.getByRole('navigation', { name: 'Game menu' }).getByRole('button', { name: 'Start screen' }).click();
+  await expect(page.getByRole('heading', { name: 'Your saves' })).toBeVisible();
+}
+
 // Seed-dependent: this walks the single draft seed event (Berlin Blockade, June 1948).
 // When plan 3 adds phase 1 events, update the expected first event, date and draft badge.
 test('plays the seed event from the start screen to the phase report', async ({ page }) => {
@@ -50,4 +68,101 @@ test('plays the seed event from the start screen to the phase report', async ({ 
   await expect(page.getByText('Divergence from history: 0%')).toBeVisible();
   await expect(page.getByText('You followed history exactly.')).toBeVisible();
   await expectCreditUncovered(page);
+});
+
+test('a save survives a page reload', async ({ page }) => {
+  await begin(page);
+  await toStartScreen(page);
+  await page.reload();
+  await page.getByRole('button', { name: 'Resume Phase 1: The postwar settlement' }).click();
+  await expect(page.getByRole('heading', { name: 'Berlin Blockade' })).toBeVisible();
+  await expect(page.locator('.top-bar .date')).toHaveText('June 1948');
+
+  await decide(page, /Organize an airlift/);
+  await toStartScreen(page);
+  await page.reload();
+  await page.getByRole('button', { name: 'View the report of Phase 1: The postwar settlement' }).click();
+  await expect(page.getByText('You followed history exactly.')).toBeVisible();
+});
+
+test('a diverged path shows up in the report', async ({ page }) => {
+  await begin(page);
+  await decide(page, /Force an armed convoy through/);
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(page.getByText(/Divergence from history: [1-9]\d*%/)).toBeVisible();
+  await expect(page.getByText('you chose “Force an armed convoy through”; history chose “Organize an airlift”')).toBeVisible();
+});
+
+test('a timeline can be exported, deleted and imported again', async ({ page }) => {
+  await begin(page);
+  await decide(page, /Organize an airlift/);
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export my timeline' }).click()]);
+  expect(download.suggestedFilename()).toMatch(/^geosim-phase1-\d{4}-\d{2}-\d{2}\.json$/);
+  const file = await download.path();
+
+  await page.locator('.report-actions').getByRole('button', { name: 'Start screen' }).click();
+  await page.getByRole('button', { name: 'Delete Phase 1: The postwar settlement' }).click();
+  await page.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Your saves' })).toHaveCount(0);
+
+  await page.getByLabel('Import a timeline file').setInputFiles(file);
+  await expect(page.getByText('You followed history exactly.')).toBeVisible();
+});
+
+test('a broken import file gets a clear message', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Import a timeline file').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"hello": 1}') });
+  const dialog = page.getByRole('dialog', { name: 'This file could not be imported' });
+  await expect(dialog).toContainText('This file is not a GeoSim timeline');
+  await expectCreditUncovered(page);
+});
+
+test('settings persist, scale the text and can mark the historical option', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Settings' });
+  await dialog.getByLabel('Larger').check();
+  await dialog.getByLabel('Show which option history took, before I choose').check();
+  await expectCreditUncovered(page);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Settings' })).toBeFocused();
+
+  await page.reload();
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('20.8px');
+  await page.getByRole('button', { name: 'Begin in September 1945' }).click();
+  await expect(page.locator('.option', { hasText: 'Organize an airlift' }).locator('.historical')).toBeVisible();
+});
+
+test('the country panel opens from the keyboard and from the map', async ({ page }) => {
+  await begin(page);
+  const countries = page.getByRole('navigation', { name: 'Game menu' }).getByRole('button', { name: 'Countries' });
+  await countries.focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('dialog', { name: 'Countries' }).getByRole('button', { name: 'United States' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'United States' })).toContainText('Bloc');
+  await page.keyboard.press('Escape');
+  await expect(countries).toBeFocused();
+
+  await expect.poll(() => page.locator('path.unit.has-country').count()).toBeGreaterThan(0);
+  await page.locator('path.unit.has-country').first().click({ force: true });
+  await expect(page.getByRole('dialog')).toContainText('Bloc');
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 375, height: 812 } });
+
+  test('the event tile is a bottom sheet above the credit line', async ({ page }) => {
+    await begin(page);
+    const side = page.locator('.side');
+    expect(await side.evaluate((e) => getComputedStyle(e).position)).toBe('fixed');
+    const box = await side.boundingBox();
+    expect(box!.y + box!.height).toBeLessThanOrEqual(812 - 30);
+    await expectCreditUncovered(page);
+    await page.getByRole('button', { name: 'Read the full context ⤢', exact: true }).click();
+    await expect(page.locator('section.event-window.expanded')).toBeVisible();
+    await expectCreditUncovered(page);
+  });
 });
