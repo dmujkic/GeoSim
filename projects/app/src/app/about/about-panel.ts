@@ -17,8 +17,8 @@ import { reportErrorUrl } from '../shared/report-url';
       Department's Office of the Historian, UN and archive documents, scholarly sources and reputable encyclopedias. A separate
       AI fact-check pass then opens each source again and checks each claim. Unsupported claims are corrected or removed, and claims
       historians disagree about move to the "Historians debate" section. Only events that pass this check reach this site.
-      For the current events the check was a separate pass by the same AI session that drafted them, not an independent reviewer;
-      an independent re-check is planned.
+      Events of 1950–1955 were checked by a separate AI agent that saw only the drafts and their sources. Events of 1945–1949 were
+      checked by the same AI session that drafted them, not an independent reviewer; an independent re-check is planned.
     </p>
     <p>
       Every event lists its sources. Alternatives marked "What if" are speculative; the others were really debated at the time.

@@ -223,14 +223,14 @@ test.describe('on a phone', () => {
   });
 });
 
-test('real content: always taking the historical option follows history exactly', async ({ page }) => {
-  test.setTimeout(180_000);
-  await page.goto('/');
+/** Real content: turn on the historical marker, then always take the historical option until the phase report. */
+async function showHistoricalOption(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByRole('dialog', { name: 'Settings' }).getByLabel('Show which option history took, before I choose').check();
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: /^Begin in / }).click();
+}
 
+async function followHistoryToReport(page: Page): Promise<void> {
   const report = page.getByText(/Divergence from history: \d+%/);
   for (let decisions = 0; decisions < 60; decisions++) {
     await expect(page.locator('app-event-window h2').or(report)).toBeVisible();
@@ -242,4 +242,25 @@ test('real content: always taking the historical option follows history exactly'
   }
   await expect(page.getByText('Divergence from history: 0%')).toBeVisible();
   await expect(page.getByText('You followed history exactly.')).toBeVisible();
+}
+
+test('real content: following history through phase 1 and on into phase 2 stays on history', async ({ page }) => {
+  test.setTimeout(300_000);
+  await page.goto('/');
+  await showHistoricalOption(page);
+  await page.getByRole('button', { name: /^Begin in / }).click();
+  await followHistoryToReport(page);
+
+  await page.getByRole('button', { name: /^Continue to .* with my world$/ }).click();
+  await expect(page.locator('.top-bar .phase')).toContainText('The hot edges');
+  await followHistoryToReport(page);
+});
+
+test('real content: phase 2 started from history follows history exactly', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto('/');
+  await showHistoricalOption(page);
+  await page.getByRole('button', { name: 'Start from history in January 1950' }).click();
+  await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
+  await followHistoryToReport(page);
 });

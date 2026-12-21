@@ -59,8 +59,10 @@ can reach the effect; `npm test` plays many mixed paths to catch this.
 ## Fact-check and release (spec §6.4)
 
 1. Draft with `review: { status: draft }`. Drafts show a DRAFT badge in development builds only.
-2. Fact-check: re-open every source, check every claim, fix or cut what is unsupported, record the result
-   (for phase 1: `docs/research/phase1-fact-check.md`).
+2. Fact-check by a separate agent that sees only the drafts, these guidelines and the sources: it opens every
+   source and marks every claim supported, unsupported or contradicted. Fix or cut what fails, have the fixes
+   re-checked the same way, and record the result (`docs/research/phase<N>-fact-check.md`). Phase 1 was checked
+   by its drafting session instead; an independent re-check is a follow-up.
 3. Mark passing entries `review: { status: ai-verified, checkedAt, notes }`. Only `ai-verified` events
    reach production builds.
 4. `npm run content:check` and `npm run content:check:production` must pass with no errors.
