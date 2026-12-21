@@ -1,0 +1,206 @@
+events:
+  - id: algeria_self_determination
+    type: anchor
+    window: { from: 1959-09, to: 1959-09 }
+    location: { country: DZA, point: [3.06, 36.75] }
+    decider: FRA
+    requires: { flag: algerian_war }
+    title: De Gaulle and Algeria
+    summary: The war in Algeria ties down half of France's army. President de Gaulle must say what future he offers Algeria.
+    context:
+      whyNow: >-
+        Since 1955 the UN General Assembly has considered the Algerian question every year, and the FLN's
+        position is gaining support. A colonial war that ties down half the manpower of France's armed forces
+        worries its allies. De Gaulle, elected president of the new Fifth Republic in 1959, has privately
+        rejected full integration of Algeria's Muslims into France.
+      actors: [Charles de Gaulle, Ferhat Abbas]
+      background: >-
+        In September 1958 the FLN proclaimed a Provisional Government of the Algerian Republic (GPRA), a
+        government-in-exile headed by Ferhat Abbas. It was recognised by Morocco, Tunisia, China and other countries, but not by the
+        Soviet Union.
+    historiansDebate: >-
+      Some European volunteer units in Algiers became convinced that de Gaulle had betrayed them, leading to the
+      "week of barricades" in January 1960. A generals' putsch in April 1961 tried to stop negotiations with the
+      FLN, and the OAS waged a terrorist campaign against both Algerians and pro-government French citizens.
+    whatHappened: >-
+      In a statement on 16 September 1959 de Gaulle reversed his stand and spoke of "self-determination",
+      which he saw as leading to majority rule in an Algeria formally associated with France. Abbas said it
+      might be a basis for settlement, but France refused to recognise the GPRA. A referendum on 8 January 1961
+      approved self-determination, and secret negotiations with the FLN began.
+    sources:
+      - citation: 'Wikipedia, "Algerian War"'
+        url: https://en.wikipedia.org/wiki/Algerian_War
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Provisional Government of the Algerian Republic"'
+        url: https://en.wikipedia.org/wiki/Provisional_Government_of_the_Algerian_Republic
+        accessed: 2026-12-21
+    codexLinks: [charles_de_gaulle, fln]
+    review: { status: draft }
+    options:
+      - id: self_determination
+        label: Offer self-determination
+        description: Promise Algerians the right to choose their future by vote once peace returns.
+        proposedBy: Charles de Gaulle
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The FLN sees an opening, and the settlers see betrayal. The war goes on, but its end is now in sight.
+        effects: { FRA.stability: -5, world.decolonization: 5, relations.FRA:USA: 5, DZA.stability: 3 }
+        setFlags: [algeria_self_determination]
+      - id: integration
+        label: Keep Algeria French
+        description: Pursue full integration and military victory, as the settlers and much of the army demand.
+        plausibility: real
+        plausibilityNote: European settlers and army units saw any other course as betrayal; de Gaulle had privately rejected integration.
+        outcomeText: >-
+          The army is pleased, and the war grinds on. France's isolation at the UN deepens, and its allies grow
+          impatient.
+        effects: { FRA.stability: 3, FRA.economy: -4, world.decolonization: -3, relations.FRA:USA: -5 }
+        setFlags: [algerie_francaise]
+      - id: talk_to_gpra
+        label: Negotiate with the GPRA now
+        description: Recognise the FLN's provisional government as a partner and open talks on independence.
+        plausibility: speculative
+        plausibilityNote: The French government refused to recognise the GPRA as the representative of Algeria's Muslims.
+        outcomeText: >-
+          Talks begin at once. In Algiers the settlers rise, and France comes close to civil war.
+        effects: { FRA.stability: -12, world.decolonization: 8, DZA.stability: 5 }
+        setFlags: [algeria_early_talks]
+
+  - id: u2_incident
+    type: anchor
+    window: { from: 1960-05, to: 1960-05 }
+    location: { country: SUN, point: [60.6, 56.84] }
+    decider: USA
+    title: The U-2 is down
+    summary: An American spy plane has been shot down over the Soviet Union, and its pilot is alive. The Paris summit is days away.
+    context:
+      whyNow: >-
+        On 1 May 1960 a CIA U-2 flown by Francis Gary Powers was shot down by a Soviet missile near Sverdlovsk.
+        Washington first claimed a weather plane had drifted off course; on 7 May Khrushchev revealed that
+        Powers was alive and that the plane and its cameras had been recovered. The summit in Paris, on Germany,
+        arms control and easing tensions, is about to begin.
+      actors: [Dwight D. Eisenhower, Nikita Khrushchev, Francis Gary Powers]
+      background: >-
+        Khrushchev had rejected Eisenhower's 1955 "open skies" proposal for mutual aerial inspection. The U-2
+        flights began in July 1956 and were approved by Eisenhower personally.
+    historiansDebate: >-
+      Khrushchev had committed himself to "peaceful coexistence"; had Eisenhower denied knowing of the flights
+      and apologised, Khrushchev would have continued with the summit.
+    whatHappened: >-
+      On 11 May Eisenhower acknowledged that he knew of the programme and the flight, said such flights were
+      necessary without an "open skies" agreement, and refused to apologise. Khrushchev demanded an apology and
+      an end to the flights; when Eisenhower refused, the Soviet delegation left Paris as the summit began.
+      Powers was later exchanged for a Soviet spy in 1962.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "U-2 Overflights and the Capture of Francis Gary Powers, 1960"'
+        url: https://history.state.gov/milestones/1953-1960/u2-incident
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "1960 U-2 incident"'
+        url: https://en.wikipedia.org/wiki/1960_U-2_incident
+        accessed: 2026-12-21
+    codexLinks: [dwight_eisenhower, nikita_khrushchev, cia]
+    review: { status: draft }
+    options:
+      - id: admit_no_apology
+        label: Admit it, but do not apologise
+        description: Acknowledge the flights as necessary for national defence and refuse to apologise or stop them.
+        proposedBy: Dwight D. Eisenhower
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Khrushchev walks out of the summit in Paris. Talk of détente is over until a new president comes.
+        effects: { world.tension: 3, relations.SUN:USA: -10 }
+        setFlags: [u2_no_apology]
+      - id: apologise
+        label: Apologise and stop the flights
+        description: Express regret, promise to end the overflights and save the summit.
+        plausibility: real
+        plausibilityNote: Khrushchev demanded an apology and an end to the flights as his condition for the summit.
+        outcomeText: >-
+          The summit goes ahead. Republicans attack the President for weakness, but Paris produces the first
+          tentative steps toward a test ban.
+        effects: { world.tension: -4, relations.SUN:USA: 10, USA.stability: -4, world.nuclearRisk: -2 }
+        setFlags: [u2_apology]
+      - id: deny
+        label: Stick to the cover story
+        description: Keep insisting that the plane was on a weather flight.
+        plausibility: real
+        plausibilityNote: Washington's first statement was that a weather plane had drifted into Soviet airspace.
+        outcomeText: >-
+          Khrushchev shows the cameras and the pilot to the world. Washington is caught lying, and the summit
+          collapses anyway.
+        effects: { world.tension: 4, relations.SUN:USA: -12, USA.stability: -5 }
+        setFlags: [u2_denied]
+
+  - id: congo_crisis
+    type: anchor
+    window: { from: 1960-08, to: 1960-08 }
+    location: { country: COD, point: [15.31, -4.32] }
+    decider: USA
+    title: Lumumba's Congo
+    summary: The newly independent Congo is in chaos, and Prime Minister Patrice Lumumba has accepted Soviet help. What should Washington do?
+    context:
+      whyNow: >-
+        The former Belgian Congo became independent on 30 June 1960, with Joseph Kasavubu as president and
+        Patrice Lumumba as prime minister. Within days the army mutinied against its Belgian officers; Belgium
+        sent troops without the Congolese government's permission, and the government appealed to the UN, which
+        created a peacekeeping force. Katanga declared independence on 11 July. Lumumba visited Washington in
+        late July, and Soviet bloc technicians and equipment have arrived.
+      actors: [Dwight D. Eisenhower, Patrice Lumumba, Joseph Kasavubu, Joseph Mobutu]
+      background: >-
+        Reports from the CIA's station chief in Léopoldville, Lawrence Devlin, described the situation as a
+        classic communist takeover. The Eisenhower administration feared the crisis would open the way to
+        Soviet intervention.
+    historiansDebate: >-
+      The Congo was the first of several proxy confrontations between the superpowers in newly independent
+      African states. American officials concluded that Lumumba had to be removed and developed plans to
+      assassinate him if necessary; Mobutu, whom they backed, later ruled the country until the mid-1990s.
+    whatHappened: >-
+      The United States worked to unseat Lumumba. On 5 September Kasavubu dismissed him; on 14 September
+      Colonel Joseph Mobutu took power in a coup and ordered the Soviets out. Lumumba was arrested and was killed
+      on 17 January 1961.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Congo, Decolonization, and the Cold War, 1960–1965"'
+        url: https://history.state.gov/milestones/1961-1968/congo-decolonization
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Congo Crisis"'
+        url: https://en.wikipedia.org/wiki/Congo_Crisis
+        accessed: 2026-12-21
+    codexLinks: [patrice_lumumba, joseph_mobutu, dwight_eisenhower, cia]
+    review: { status: draft }
+    options:
+      - id: remove_lumumba
+        label: Work to remove Lumumba
+        description: Back his rivals, with money and covert action, to get him out of power.
+        proposedBy: Eisenhower's national security team
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Lumumba falls, and Mobutu's soldiers send the Soviets home. Lumumba becomes a martyr across Africa, and
+          the Congo's turmoil is far from over.
+        effects: { COD.stability: -10, COD.freedom: -10, relations.SUN:USA: -5, world.decolonization: -2 }
+        setFlags: [lumumba_removed]
+        setCountry: { COD: { alignment: west, alignmentStrength: 40, government: military rule } }
+      - id: back_un
+        label: Leave it to the United Nations
+        description: Support the UN force and work for a political settlement without covert action against Lumumba.
+        plausibility: real
+        plausibilityNote: The United States supported the UN effort and at first sought a diplomatic solution.
+        outcomeText: >-
+          The UN force holds the country together, barely. Lumumba stays in office, quarrelling with Washington
+          and courting Moscow.
+        effects: { COD.stability: 3, relations.SUN:USA: 2 }
+        setFlags: [congo_un_route]
+        setCountry: { COD: { alignment: nonaligned, alignmentStrength: 20, government: parliamentary republic } }
+      - id: work_with_lumumba
+        label: Work with Lumumba
+        description: Offer the Congo's elected government aid on condition that Soviet personnel leave.
+        plausibility: speculative
+        plausibilityNote: After Lumumba's visit to Washington, American officials judged efforts to moderate him futile.
+        outcomeText: >-
+          Lumumba takes the aid but not the conditions. Neither superpower controls the Congo, and Katanga's
+          secession drags on.
+        effects: { COD.stability: 2, COD.economy: 3, relations.SUN:USA: 3 }
+        setFlags: [congo_lumumba_aided]
+        setCountry: { COD: { alignment: nonaligned, alignmentStrength: 15, government: parliamentary republic } }

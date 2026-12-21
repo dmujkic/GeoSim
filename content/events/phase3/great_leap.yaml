@@ -1,0 +1,111 @@
+events:
+  - id: great_leap
+    type: anchor
+    window: { from: 1958-01, to: 1958-01 }
+    location: { country: CHN, point: [116.4, 39.9] }
+    decider: CHN
+    requires: { flag: prc_proclaimed }
+    title: A Great Leap Forward?
+    summary: Mao wants to turn China from a farming country into an industrial one at breakneck speed, through mass mobilisation. How fast should China go?
+    context:
+      whyNow: >-
+        China's Second Five-Year Plan is due to begin in 1958. Mao is ready to unveil the Great Leap Forward:
+        rapid development of heavy and light industry, town and countryside together, by mobilising the
+        masses rather than by major new state investment. Peasants would feed themselves while supplying grain,
+        cash crops and even steel for industry.
+      actors: [Mao Zedong, Zhou Enlai, Peng Dehuai]
+      background: >-
+        The plan grew out of Mao's push for rapid development and a reaction against the Soviet model. In June
+        1956 Zhou Enlai, Li Xiannian and others had proposed curbing impetuousness and "rash advances" and
+        cutting capital construction. The Anti-Rightist Campaign from June 1957 purged critics of the party.
+    historiansDebate: >-
+      The famine of 1959–1961 that the Great Leap caused killed between 15 and 55 million people by different
+      estimates, making it the largest or second-largest famine in human history. The economist Dwight Perkins
+      called the Great Leap an expensive disaster.
+    whatHappened: >-
+      Mao unveiled the Great Leap Forward in January 1958. Collectivisation into people's communes was made
+      compulsory and private farming banned; resisters were punished as counter-revolutionaries. Procurement
+      quotas were set from false reports, and famine spread through the countryside. The campaign was
+      discontinued by 1961, and in 1962 Mao ceded day-to-day leadership to moderates such as Liu Shaoqi and
+      Deng Xiaoping.
+    sources:
+      - citation: 'Wikipedia, "Great Leap Forward"'
+        url: https://en.wikipedia.org/wiki/Great_Leap_Forward
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Sino-Soviet split"'
+        url: https://en.wikipedia.org/wiki/Sino-Soviet_split
+        accessed: 2026-12-21
+    codexLinks: [mao_zedong, zhou_enlai, peng_dehuai]
+    review: { status: draft }
+    options:
+      - id: leap
+        label: Launch the Great Leap Forward
+        description: Mobilise the whole country into communes and backyard industry to overtake the industrial powers within years.
+        proposedBy: Mao Zedong
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Communes swallow the villages, and furnaces burn in every yard. Officials report record harvests that
+          do not exist, and the state takes grain the peasants need to live.
+        effects: { CHN.economy: -10, CHN.stability: -10, CHN.freedom: -5, relations.CHN:SUN: -5 }
+        setFlags: [great_leap]
+      - id: cautious
+        label: Keep a cautious pace
+        description: Follow the slower course that Zhou Enlai and others urged in 1956, with planned investment and no forced communes.
+        proposedBy: Zhou Enlai and Li Xiannian, in 1956
+        plausibility: real
+        plausibilityNote: In June 1956 they had proposed curbing "rash advances"; the Anti-Rightist Campaign of 1957 made dissent dangerous.
+        outcomeText: >-
+          Growth is slower than Mao wants, and he does not forgive the cautious. But there is food on the table.
+        effects: { CHN.economy: 5, CHN.stability: 3 }
+        setFlags: [china_cautious_plan]
+  - id: lushan_conference
+    type: echo
+    window: { from: 1959-07, to: 1959-07 }
+    location: { country: CHN, point: [115.98, 29.56] }
+    decider: CHN
+    requires: { flag: great_leap }
+    title: Peng Dehuai's letter
+    summary: At the Lushan conference, Marshal Peng Dehuai has criticised the Great Leap. Mao must answer.
+    context:
+      whyNow: >-
+        At the Lushan Conference in July–August 1959 the party leadership discusses the first results of the
+        Great Leap. Many moderate leaders have reservations, but only Marshal Peng Dehuai, the Minister of
+        National Defence, has spoken out openly.
+      actors: [Mao Zedong, Peng Dehuai, Lin Biao]
+      background: >-
+        Famine was worsening because procurement quotas were set from false reports from the countryside.
+    historiansDebate: >-
+      After Lushan, campaigns against "rightists" intensified misreporting and coercive collection even as
+      output fell, deepening the rural famine.
+    whatHappened: >-
+      Mao dismissed Peng as Minister of National Defence, denounced him and his supporters, and launched the
+      "Anti-Right Deviation Struggle"; over 3 million party members were purged or penalised. Lin Biao replaced
+      Peng and purged his supporters from the military.
+    sources:
+      - citation: 'Wikipedia, "Great Leap Forward"'
+        url: https://en.wikipedia.org/wiki/Great_Leap_Forward
+        accessed: 2026-12-21
+    codexLinks: [mao_zedong, peng_dehuai]
+    review: { status: draft }
+    options:
+      - id: purge_peng
+        label: Purge Peng and press on
+        description: Dismiss Peng, denounce his "rightist" supporters and continue the Leap.
+        proposedBy: Mao Zedong
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          No one dares to report the truth now. The grain quotas stay, and the famine deepens across the
+          countryside.
+        effects: { CHN.economy: -10, CHN.stability: -10, CHN.freedom: -5 }
+        setFlags: [peng_purged]
+      - id: retreat
+        label: Listen and retreat
+        description: Accept the criticism, cut the procurement quotas and slow the Leap.
+        plausibility: speculative
+        plausibilityNote: Many moderate leaders had reservations about the Leap, but only Peng spoke out openly.
+        outcomeText: >-
+          The quotas come down and grain stays in the villages. The famine is not over, but it does not spread.
+        effects: { CHN.economy: 3, CHN.stability: 3 }
+        setFlags: [leap_slowed_1959]

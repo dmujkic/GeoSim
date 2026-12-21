@@ -19,8 +19,8 @@ events:
         back on its promise of funds for the dam.
     historiansDebate: >-
       Several factors lay behind the American decision: Dulles believed the Soviet Union would not fulfil its
-      commitments, he was angered most by Egypt's recognition of China, and the project seemed beyond Egypt's
-      economic means.
+      commitments, he was angered most by Egypt's recognition of China, and Eisenhower had the impression that
+      the project was beyond Egypt's economic capabilities.
     whatHappened: >-
       On 19 July 1956 Eisenhower withdrew the American offer of funding. A week later, on 26 July, Nasser
       announced the nationalisation of the Suez Canal Company. The dam was later built, between 1960 and 1970,
@@ -41,7 +41,7 @@ events:
       - id: withdraw_offer
         label: Withdraw the offer
         description: Cancel the American funding for the dam.
-        proposedBy: John Foster Dulles
+        proposedBy: Dwight D. Eisenhower
         historical: true
         plausibility: real
         outcomeText: >-
@@ -50,7 +50,7 @@ events:
         effects: { relations.EGY:USA: -20, relations.EGY:SUN: 15, EGY.alignmentStrength: -10 }
         setFlags: [aswan_offer_withdrawn]
         later:
-          - { in: 1m, setFlags: [canal_nationalised], effects: { EGY.stability: 10, world.tension: 4, relations.EGY:GBR: -25, relations.EGY:FRA: -20 } }
+          - { in: 1m, setFlags: [canal_nationalised], effects: { EGY.stability: 10, world.tension: 2, relations.EGY:GBR: -25, relations.EGY:FRA: -20 } }
       - id: keep_funding
         label: Keep the offer
         description: Fund the dam despite the arms deal and the recognition of China, to keep Egypt open to the West.

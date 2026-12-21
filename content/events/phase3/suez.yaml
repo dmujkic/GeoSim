@@ -50,7 +50,7 @@ events:
         outcomeText: >-
           Paratroopers land at Port Said. Egypt blocks the canal with sunken ships, and the world turns on
           London and Paris.
-        effects: { world.tension: 8, relations.EGY:GBR: -30, relations.EGY:FRA: -30, relations.GBR:USA: -15, EGY.stability: -5 }
+        effects: { world.tension: 4, relations.EGY:GBR: -30, relations.EGY:FRA: -30, relations.GBR:USA: -15, EGY.stability: -5 }
         setFlags: [suez_invasion]
         startWar: { id: suez_war, sides: [[GBR, FRA, ISR], [EGY]], casualties: 2000 }
         branches:

@@ -1,0 +1,114 @@
+events:
+  - id: sino_soviet_split
+    type: anchor
+    window: { from: 1960-07, to: 1960-07 }
+    location: { country: CHN, point: [116.4, 39.9] }
+    decider: SUN
+    requires: { flag: prc_proclaimed }
+    title: The quarrel with Beijing
+    summary: Chinese and Soviet communists are insulting each other in public. Khrushchev must decide how to answer Mao.
+    context:
+      whyNow: >-
+        In the late 1950s debates between Beijing and Moscow over de-Stalinisation and peaceful coexistence
+        with the West turned into open disputes. At the Romanian party congress in June 1960 Khrushchev called
+        Mao an ultra-leftist and a dogmatist, and the Chinese delegate Peng Zhen called Khrushchev a
+        revisionist and a tyrant. Mao had expected Khrushchev to deal aggressively with Eisenhower after the U-2
+        was shot down.
+      actors: [Nikita Khrushchev, Mao Zedong, Peng Zhen]
+      background: >-
+        Earlier in the decade the two countries had signed trade agreements and exchanged about 10,000
+        technicians and 1,500 political advisers. Mao and Khrushchev disliked each other, personally and
+        ideologically.
+    historiansDebate: >-
+      The split grew from different interpretations and applications of Marxism–Leninism, shaped by each
+      country's geopolitics.
+    whatHappened: >-
+      In response to the insults Khrushchev withdrew about 1,400 Soviet technicians from China, cancelling some
+      200 joint scientific projects; Chinese records say 1,390 technicians and 600 contracts. At the meeting of
+      communist parties in November 1960 Mao and Khrushchev each attacked the other's road to socialism.
+    sources:
+      - citation: 'Wikipedia, "Sino-Soviet split"'
+        url: https://en.wikipedia.org/wiki/Sino-Soviet_split
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Khrushchev and the Twentieth Congress of the Communist Party, 1956"'
+        url: https://history.state.gov/milestones/1953-1960/khrushchev-20th-congress
+        accessed: 2026-12-21
+    codexLinks: [nikita_khrushchev, mao_zedong]
+    review: { status: draft }
+    options:
+      - id: withdraw_technicians
+        label: Pull out the Soviet technicians
+        description: Recall the Soviet specialists from China and cancel the joint projects.
+        proposedBy: Nikita Khrushchev
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Half-built factories stand idle across China. The communist world now has two capitals that despise
+          each other.
+        effects: { relations.CHN:SUN: -40, CHN.economy: -5 }
+        setFlags: [sino_soviet_split]
+      - id: patch_up
+        label: Patch up the quarrel
+        description: Swallow the insults, keep the aid flowing and look for a compromise with Mao.
+        plausibility: speculative
+        plausibilityNote: Mao and Khrushchev disliked each other personally and ideologically, and the disputes were already public.
+        outcomeText: >-
+          The aid continues, and so do the arguments, behind closed doors. Beijing takes the concessions as
+          weakness.
+        effects: { relations.CHN:SUN: 5, SUN.economy: -2 }
+        setFlags: [sino_soviet_patched]
+  - id: cuba_embargo
+    type: anchor
+    window: { from: 1960-10, to: 1960-10 }
+    location: { country: CUB, point: [-82.38, 23.13] }
+    decider: USA
+    title: Castro's Cuba
+    summary: Fidel Castro's government has seized American refineries and other property. Should Washington cut off trade with Cuba?
+    context:
+      whyNow: >-
+        Batista fled Cuba on 1 January 1959, and a government led by Fidel Castro took power. After Cuba agreed
+        to buy Soviet oil, Washington urged Esso, Texaco and Shell not to refine it; Cuba confiscated their
+        refineries on 29 June and 1 July 1960, and the United States cancelled its purchases of Cuban sugar. In
+        October Cuba seized more American economic assets.
+      actors: [Dwight D. Eisenhower, Fidel Castro]
+      background: >-
+        The United States had imposed an arms embargo on Cuba in 1958, while Batista still ruled.
+    historiansDebate: >-
+      Cuba later held Soviet nuclear missiles during the Cuban Missile Crisis of 1962. The embargo was loosened
+      during the "Cuban thaw" of 2015–2017 and tightened sharply again afterwards.
+    whatHappened: >-
+      The United States answered the seizures with a total embargo on trade with Cuba, with exceptions for food
+      and medicine.
+    sources:
+      - citation: 'Wikipedia, "United States embargo against Cuba"'
+        url: https://en.wikipedia.org/wiki/United_States_embargo_against_Cuba
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Cuban Revolution"'
+        url: https://en.wikipedia.org/wiki/Cuban_Revolution
+        accessed: 2026-12-21
+    codexLinks: [fidel_castro, dwight_eisenhower]
+    review: { status: draft }
+    options:
+      - id: embargo
+        label: Embargo trade with Cuba
+        description: Ban trade with Cuba except for food and medicine.
+        proposedBy: Dwight D. Eisenhower
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Cuba's economy turns toward Moscow, which buys the sugar and sends the oil. Havana and Washington are
+          now enemies.
+        effects: { relations.CUB:USA: -40, relations.CUB:SUN: 30, CUB.economy: -10 }
+        setFlags: [castro_cuba, cuba_embargo]
+        setCountry: { CUB: { alignment: east, alignmentStrength: 40, government: revolutionary government } }
+      - id: negotiate
+        label: Negotiate compensation
+        description: Keep trading and press Havana to pay for the seized property.
+        plausibility: speculative
+        plausibilityNote: By October 1960 the two countries were already in a trade war of seizures and sanctions.
+        outcomeText: >-
+          Castro takes the trade and pays little. He still turns to Moscow, but more slowly, and Washington keeps
+          a foot in the door.
+        effects: { relations.CUB:USA: -10, relations.CUB:SUN: 15, USA.stability: -3 }
+        setFlags: [castro_cuba, cuba_trade_kept]
+        setCountry: { CUB: { alignment: nonaligned, alignmentStrength: 25, government: revolutionary government } }

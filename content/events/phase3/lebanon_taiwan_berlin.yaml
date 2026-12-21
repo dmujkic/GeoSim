@@ -1,0 +1,187 @@
+events:
+  - id: lebanon_1958
+    type: anchor
+    window: { from: 1958-07, to: 1958-07 }
+    location: { country: USA, point: [35.5, 33.89] }
+    decider: USA
+    title: Marines to Lebanon?
+    summary: A bloody coup in Iraq has killed its pro-Western king. Lebanon's president, Camille Chamoun, asks the United States for help.
+    context:
+      whyNow: >-
+        Lebanon has been in political crisis since May 1958. In July a bloody coup in Iraq killed the
+        pro-American King Faisal II, and a plot against the King of Jordan was uncovered. President Camille
+        Chamoun, whom the United States sees as openly anti-communist, asks for American help against his
+        internal opposition and threats from Syria and Egypt.
+      actors: [Dwight D. Eisenhower, Camille Chamoun]
+      background: >-
+        After the Suez Crisis, Arab hostility to the West and Soviet influence in Egypt and Syria had grown. In
+        1956 two Lebanese ministers resigned when Chamoun refused to condemn the British-French invasion of
+        Egypt, and Muslim opposition groups formed a National Union Front in 1957.
+    historiansDebate: >-
+      The intervention was meant both to help Chamoun's government against its opponents and to show the
+      Soviet Union that the United States would protect its interests in the Middle East; the threat was not
+      armed aggression or a direct Soviet incursion.
+    whatHappened: >-
+      Eisenhower ordered Operation Blue Bat on 15 July 1958. More than 14,000 men secured Beirut airport and
+      port. The intervention lasted about three months, until Chamoun completed his term; a reconciliation
+      government was formed and the United States withdrew.
+    sources:
+      - citation: 'Wikipedia, "1958 Lebanon crisis"'
+        url: https://en.wikipedia.org/wiki/1958_Lebanon_crisis
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "The Eisenhower Doctrine, 1957"'
+        url: https://history.state.gov/milestones/1953-1960/eisenhower-doctrine
+        accessed: 2026-12-21
+    codexLinks: [dwight_eisenhower]
+    review: { status: draft }
+    regardless: [suez_invasion] # the background is about real history before the crisis
+    options:
+      - id: land_marines
+        label: Land the Marines
+        description: Send American forces to secure Beirut's airport and port and support Chamoun's government.
+        proposedBy: Dwight D. Eisenhower
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Marines wade ashore past sunbathers. There is little fighting; a new president is chosen, and the
+          troops leave within months.
+        effects: { world.tension: 1, relations.EGY:USA: -5, USA.military: -1 }
+        setFlags: [lebanon_marines]
+      - id: stay_out
+        label: Stay out
+        description: Refuse to send troops and leave the Lebanese to settle their crisis.
+        plausibility: speculative
+        outcomeText: >-
+          Chamoun's government totters. Nasser's supporters gain ground, and America's friends in the region
+          wonder what its promises are worth.
+        effects: { relations.EGY:USA: 5, world.tension: -1, USA.stability: -2 }
+        setFlags: [lebanon_left_alone]
+
+  - id: taiwan_strait_1958
+    type: anchor
+    window: { from: 1958-08, to: 1958-08 }
+    location: { country: TWN, point: [118.32, 24.44] }
+    decider: USA
+    requires: { flag: prc_proclaimed }
+    title: Shelling of Jinmen again
+    summary: The People's Republic is again bombarding Jinmen and Mazu and blocking supplies to their garrisons. Should the United States help resupply them?
+    context:
+      whyNow: >-
+        The People's Republic has resumed its bombardment of Jinmen (Quemoy) and Mazu, islands held by
+        Chiang Kai-shek's forces just off the mainland, and is blocking efforts to resupply their garrisons.
+        Beijing also wants to protest American support for the Republic of China on Taiwan.
+      actors: [Dwight D. Eisenhower, John Foster Dulles, Chiang Kai-shek, Mao Zedong]
+      background: >-
+        In 1954–55 the People's Republic had shelled the islands, and Washington had signed a Mutual Defense
+        Treaty with Taiwan; it did not commit the United States to the offshore islands. Congress's Formosa
+        Resolution of January 1955 gave the President authority to defend Taiwan and the offshore islands.
+    historiansDebate: >-
+      In real history the People's Republic took advantage of the world's attention being on the American
+      intervention in Lebanon. Eisenhower feared that losing the islands would hurt Nationalist morale and could
+      be a step toward a Communist conquest of Taiwan.
+    whatHappened: >-
+      The United States arranged to resupply the garrisons, which brought an abrupt end to the bombardment.
+      The two sides then shelled each other's garrisons on alternate days for twenty years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Taiwan Straits Crises: 1954–55 and 1958"'
+        url: https://history.state.gov/milestones/1953-1960/taiwan-strait-crises
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Second Taiwan Strait Crisis"'
+        url: https://en.wikipedia.org/wiki/Second_Taiwan_Strait_Crisis
+        accessed: 2026-12-21
+    codexLinks: [chiang_kai_shek, mao_zedong, john_foster_dulles]
+    review: { status: draft }
+    options:
+      - id: resupply
+        label: Help resupply the islands
+        description: Escort and supply the Nationalist garrisons on Jinmen and Mazu.
+        proposedBy: Dwight D. Eisenhower
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The supply runs get through, and the shelling soon dies down to a ritual. The islands stay in
+          Nationalist hands.
+        effects: { world.tension: 1, relations.CHN:USA: -5, relations.TWN:USA: 5 }
+        setFlags: [taiwan_1958_resupplied]
+        branches:
+          - if: { var: world.tension, gte: 76 }
+            outcomeText: >-
+              In a world already this tense, Beijing tests the escorts with heavier fire before backing down.
+              For days the two sides stand at the edge of a wider war.
+            effects: { world.tension: 4, world.nuclearRisk: 4 }
+      - id: urge_withdrawal
+        label: Urge Chiang to give up the islands
+        description: Press the Nationalists to evacuate Jinmen and Mazu, as they had evacuated the Dachen Islands in 1955.
+        plausibility: real
+        plausibilityNote: In 1954–55 the Eisenhower administration had considered convincing Chiang to give up the islands.
+        outcomeText: >-
+          Chiang resists bitterly before giving way. Beijing claims a victory, and Nationalist morale sinks.
+        effects: { world.tension: -2, relations.TWN:USA: -15, TWN.stability: -8, CHN.stability: 3 }
+        setFlags: [offshore_islands_given_up]
+
+  - id: berlin_ultimatum
+    type: anchor
+    window: { from: 1958-11, to: 1958-11 }
+    location: { country: DDR, point: [13.4, 52.52] }
+    decider: USA
+    requires: { all: [{ flag: germany_divided }, { not: { flag: berlin_withdrawal } }] }
+    title: Khrushchev's Berlin ultimatum
+    summary: Khrushchev demands that the Western powers leave West Berlin within six months. How should Washington respond?
+    context:
+      whyNow: >-
+        On 10 November 1958 Khrushchev demanded that the United States, Britain and France pull their forces
+        out of West Berlin within six months. West Berlin lies deep inside East German territory, and the open
+        border between the sectors lets people leave the East in large numbers.
+      actors: [Dwight D. Eisenhower, Nikita Khrushchev, Walter Ulbricht]
+      background: >-
+        In 1948 the Western powers had supplied the city by air for a year during the Soviet blockade. By 1958 it
+        was too populous and prosperous to be supplied by air. Khrushchev also wanted a means to check West
+        Germany's growing military power.
+    historiansDebate: >-
+      The ultimatum began a three-year crisis over Berlin that ended with the building of the Berlin Wall in
+      1961.
+    whatHappened: >-
+      Eisenhower was determined not to give in. The two sides opened a foreign ministers' conference at Geneva
+      in the summer of 1959, and Khrushchev and Eisenhower made some progress toward understanding at Camp David
+      later that year, but no agreement on Berlin was reached.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Berlin Crisis, 1958–1961"'
+        url: https://history.state.gov/milestones/1953-1960/berlin-crises
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Berlin Crisis of 1958–1959"'
+        url: https://en.wikipedia.org/wiki/Berlin_Crisis_of_1958%E2%80%931959
+        accessed: 2026-12-21
+    codexLinks: [nikita_khrushchev, dwight_eisenhower, walter_ulbricht]
+    review: { status: draft }
+    options:
+      - id: stand_and_talk
+        label: Refuse, but negotiate
+        description: Reject the demand to leave West Berlin, but open talks with Moscow on Berlin and Germany.
+        proposedBy: Dwight D. Eisenhower
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The deadline passes without a crisis. Foreign ministers talk at Geneva, and Khrushchev visits America,
+          but Berlin stays divided and the refugees keep coming.
+        effects: { world.tension: 1, relations.SUN:USA: 3 }
+        setFlags: [berlin_talks_1959]
+      - id: leave_berlin
+        label: Accept a "free city"
+        description: Withdraw the Western garrisons and accept West Berlin as a demilitarised free city.
+        plausibility: speculative
+        plausibilityNote: Eisenhower believed that West Berlin's freedom required a continuing American presence.
+        outcomeText: >-
+          The garrisons go home. West Berliners feel abandoned, and Bonn asks whether America's word means
+          anything.
+        effects: { DEU.stability: -10, relations.DEU:USA: -20, world.tension: -3, relations.SUN:USA: 10, SUN.stability: 3 }
+        setFlags: [berlin_free_city]
+      - id: show_force
+        label: Answer with force
+        description: Reinforce the garrison and prepare to force the access routes open if they are cut.
+        plausibility: speculative
+        plausibilityNote: In 1958 a new blockade could not have been beaten by an airlift; any fight over the routes risked war between nuclear powers.
+        outcomeText: >-
+          Convoys roll with armoured escorts. Moscow blinks, for now, but both sides' nuclear forces are on
+          alert.
+        effects: { world.tension: 6, world.nuclearRisk: 5, relations.SUN:USA: -10 }
+        setFlags: [berlin_show_of_force]

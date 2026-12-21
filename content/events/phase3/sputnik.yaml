@@ -44,7 +44,7 @@ events:
         outcomeText: >-
           The space race begins. American schools, laboratories and missile factories get money they could only
           dream of, and the arms race speeds up with them.
-        effects: { USA.economy: -2, USA.military: 2, USA.stability: 3, world.tension: 3, world.nuclearRisk: 2 }
+        effects: { USA.economy: -2, USA.military: 2, USA.stability: 3, world.tension: 2, world.nuclearRisk: 2 }
         setFlags: [space_race]
         branches:
           - if: { var: USA.economy, lte: 85 }
