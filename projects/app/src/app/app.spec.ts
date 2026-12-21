@@ -136,6 +136,35 @@ describe('App', () => {
     expect(urls.filter((u) => u.startsWith('map/'))).toEqual(['map/borders-1945-1946.topo.json']);
   });
 
+  it('still shows the map after leaving while it was loading', async () => {
+    let release!: () => void;
+    const firstMap = new Promise<void>((resolve) => (release = resolve));
+    let mapRequests = 0;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (url.includes('content/')) return new Response(JSON.stringify(testContent));
+        if (url.includes('map/') && ++mapRequests === 1) await firstMap;
+        return url.includes('map/') ? new Response(JSON.stringify(topology)) : new Response('', { status: 404 });
+      }),
+    );
+    const { fixture, el } = await render();
+    (el.querySelector('.start-screen button.primary') as HTMLButtonElement).click();
+    const tick = async () => {
+      await new Promise((r) => setTimeout(r, 0));
+      fixture.detectChanges();
+    };
+    await tick();
+    byText(el.querySelector('.top-bar nav')!, 'Start screen').click(); // leave while the map is still loading
+    await tick();
+    release();
+    await fixture.whenStable();
+    (el.querySelector('button[aria-label="Resume Phase 1: The postwar settlement"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(el.querySelectorAll('path.unit').length).toBe(1);
+    expect(el.querySelector('.banner')).toBeNull();
+  });
+
   it('stays playable when the map cannot load, and can retry', async () => {
     stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)) });
     const { fixture, el } = await render();

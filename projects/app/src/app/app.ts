@@ -123,7 +123,9 @@ export class App {
     const phase = this.game.phase();
     return phase ? mapUrlFor(phase) : null;
   });
+  /** The map file now drawn, and the one being fetched (so the same file is not fetched twice at once). */
   private loadedMapUrl: string | null = null;
+  private loadingMapUrl: string | null = null;
   protected readonly loadError = signal<string | null>(null);
   protected readonly mapError = signal<string | null>(null);
   protected readonly noticeUrl = MAP_NOTICE_URL;
@@ -165,7 +167,13 @@ export class App {
     // Load the map of the current phase whenever the player moves to another phase.
     effect(() => {
       const url = this.mapUrl();
-      if (url !== null && url !== this.loadedMapUrl) untracked(() => void this.tasks.run(() => this.loadMap(url)));
+      if (url === null || url === this.loadedMapUrl || url === this.loadingMapUrl) return;
+      untracked(() => {
+        // Do not draw another phase's borders while this phase's map loads (or if it fails).
+        this.borders.set([]);
+        this.loadedMapUrl = null;
+        void this.tasks.run(() => this.loadMap(url));
+      });
     });
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
@@ -271,14 +279,19 @@ export class App {
   }
 
   private async loadMap(url: string): Promise<void> {
-    this.loadedMapUrl = url;
+    this.loadingMapUrl = url;
     try {
       const units = await loadBorders(url);
-      if (url !== this.mapUrl()) return; // the player has moved on to another phase meanwhile
+      // The player may have left or moved to another phase meanwhile: then this result is not wanted,
+      // and the effect loads the right file when that phase is played.
+      if (url !== this.mapUrl()) return;
       this.borders.set(units);
+      this.loadedMapUrl = url;
       this.mapError.set(null);
     } catch (e) {
-      this.mapError.set((e as Error).message);
+      if (url === this.mapUrl()) this.mapError.set((e as Error).message);
+    } finally {
+      if (this.loadingMapUrl === url) this.loadingMapUrl = null;
     }
   }
 }

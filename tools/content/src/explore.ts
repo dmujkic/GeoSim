@@ -96,13 +96,20 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   });
 
   // Worlds continued from the phase before reach events (such as variants) that history alone does not.
+  // Only one phase back, and only history after the start: see follow-ups for deeper chains.
+  let ends: WorldState[] = [];
   try {
-    for (const end of previousPhaseEnds(content, phaseId)) {
-      for (const s of runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end)).steps) anyFired.add(s.eventId);
-    }
+    ends = previousPhaseEnds(content, phaseId);
   } catch (e) {
-    errors.push(`Continuing from phase ${phaseId - 1} failed: ${(e as Error).message}`);
+    errors.push(`Exploring phase ${phaseId - 1} for continued worlds failed: ${(e as Error).message}`);
   }
+  ends.forEach((end, i) => {
+    try {
+      for (const s of runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end)).steps) anyFired.add(s.eventId);
+    } catch (e) {
+      errors.push(`Continuing from phase ${phaseId - 1} (world ${i + 1}) failed: ${(e as Error).message}`);
+    }
+  });
 
   return { baselineFired, anyFired, ambiguities: [...ambiguities], errors };
 }

@@ -253,6 +253,7 @@ test('real content: following history through phase 1 and on into phase 2 stays 
 
   await page.getByRole('button', { name: /^Continue to .* with my world$/ }).click();
   await expect(page.locator('.top-bar .phase')).toContainText('The hot edges');
+  await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
   await followHistoryToReport(page);
 });
 
