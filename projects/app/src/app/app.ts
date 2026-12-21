@@ -60,6 +60,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                   [mapUnits]="game.content()?.mapUnits ?? []"
                   [countries]="game.content()?.countries ?? []"
                   [marker]="marker()"
+                  [upcoming]="upcomingPoints()"
                   (countrySelected)="dialogs.open({ kind: 'country', countryId: $event })"
                 />
               </div>
@@ -139,6 +140,12 @@ export class App {
   });
 
   protected readonly marker = computed(() => this.game.currentEvent()?.location?.point ?? null);
+  protected readonly upcomingPoints = computed(() =>
+    this.upcoming()
+      .map((e) => e.location?.point)
+      .filter((p): p is [number, number] => p !== undefined),
+  );
+
   protected readonly upcoming = computed(() => {
     const content = this.game.content();
     const world = this.game.world();

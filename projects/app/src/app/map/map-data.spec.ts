@@ -62,3 +62,19 @@ describe('loadBorders', () => {
     await expect(loadBorders('map.json')).rejects.toThrow('Could not load the map (404)');
   });
 });
+
+describe('loadBorders on damaged files', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('reports a damaged map file instead of failing with a TypeError', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('{"type":"Topology"}')));
+    await expect(loadBorders('map.json')).rejects.toThrow('The map file is damaged');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('not json')));
+    await expect(loadBorders('map.json')).rejects.toThrow('The map file is damaged');
+  });
+
+  it('still reports HTTP failures with their status', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 503 })));
+    await expect(loadBorders('map.json')).rejects.toThrow('Could not load the map (503)');
+  });
+});

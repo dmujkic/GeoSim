@@ -16,9 +16,14 @@ export type MapUnitFeature = Feature<Polygon | MultiPolygon, UnitProperties>;
 export async function loadBorders(url = MAP_URL): Promise<MapUnitFeature[]> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Could not load the map (${res.status})`);
-  const topology = (await res.json()) as Topology<{ borders: GeometryCollection<UnitProperties> }>;
-  const collection = feature(topology, topology.objects.borders) as FeatureCollection<Polygon | MultiPolygon, UnitProperties>;
-  return collection.features;
+  try {
+    const topology = (await res.json()) as Topology<{ borders: GeometryCollection<UnitProperties> }>;
+    const collection = feature(topology, topology.objects.borders) as FeatureCollection<Polygon | MultiPolygon, UnitProperties>;
+    if (!Array.isArray(collection.features)) throw new Error('no features');
+    return collection.features;
+  } catch {
+    throw new Error('The map file is damaged');
+  }
 }
 
 export function unitsAt(units: MapUnitFeature[], date: string): MapUnitFeature[] {

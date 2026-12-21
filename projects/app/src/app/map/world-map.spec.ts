@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { createWorld } from '@geosim/engine';
+import { zoomIdentity, type ZoomTransform } from 'd3-zoom';
 import { testContent } from '../../testing/test-content';
 import type { MapUnitFeature } from './map-data';
 import { WorldMap } from './world-map';
@@ -69,5 +70,34 @@ describe('WorldMap', () => {
     expect(el.querySelector('.legend')?.textContent).toContain('West');
     expect(el.querySelector('.legend')?.textContent).toContain('East');
     expect(el.querySelector('.legend')?.textContent).toContain('Non-aligned');
+  });
+  it('draws smaller markers for upcoming events', async () => {
+    const { fixture, el } = await render([13.4, 52.5]);
+    fixture.componentRef.setInput('upcoming', [[0, 10], [20, 40]]);
+    await fixture.whenStable();
+    const upcoming = [...el.querySelectorAll('circle.upcoming-marker')];
+    expect(upcoming.length).toBe(2);
+    expect(upcoming.map((c) => c.getAttribute('r'))).toEqual(['3.5', '3.5']);
+    expect(el.querySelector('circle.crisis-marker')?.getAttribute('r')).toBe('6');
+  });
+
+  it('keeps markers the same size on screen when zoomed in', async () => {
+    const { fixture, el } = await render([13.4, 52.5]);
+    fixture.componentRef.setInput('upcoming', [[0, 10]]);
+    (fixture.componentInstance as unknown as { onZoom(t: ZoomTransform): void }).onZoom(zoomIdentity.scale(4));
+    await fixture.whenStable();
+    expect(el.querySelector('svg > g')?.getAttribute('transform')).toBe('translate(0,0) scale(4)');
+    expect(el.querySelector('circle.crisis-marker')?.getAttribute('r')).toBe('1.5');
+    expect(el.querySelector('circle.upcoming-marker')?.getAttribute('r')).toBe('0.875');
+  });
+
+  it('computes each unit outline once, however often the world changes', async () => {
+    const spy = vi.spyOn(WorldMap.prototype as unknown as { computePath(unit: MapUnitFeature): string }, 'computePath');
+    const { fixture } = await render();
+    expect(spy).toHaveBeenCalledTimes(3);
+    fixture.componentRef.setInput('world', { ...createWorld(testContent, 1), world: { tension: 50, nuclearRisk: 20, decolonization: 10 } });
+    await fixture.whenStable();
+    expect(spy).toHaveBeenCalledTimes(3);
+    spy.mockRestore();
   });
 });

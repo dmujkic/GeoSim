@@ -44,8 +44,11 @@ interface Shape {
               <title>{{ shape.label }}</title>
             </path>
           }
+          @for (point of upcomingPoints(); track $index) {
+            <circle class="upcoming-marker" [attr.cx]="point[0]" [attr.cy]="point[1]" [attr.r]="3.5 / scale()"></circle>
+          }
           @if (markerPoint(); as point) {
-            <circle class="crisis-marker" [attr.cx]="point[0]" [attr.cy]="point[1]" r="6"></circle>
+            <circle class="crisis-marker" [attr.cx]="point[0]" [attr.cy]="point[1]" [attr.r]="6 / scale()"></circle>
           }
         </g>
       </svg>
@@ -65,6 +68,7 @@ export class WorldMap {
   readonly mapUnits = input<MapUnit[]>([]);
   readonly countries = input<CountryInfo[]>([]);
   readonly marker = input<[number, number] | null>(null);
+  readonly upcoming = input<[number, number][]>([]);
   readonly countrySelected = output<string>();
 
   private readonly svg = viewChild.required<ElementRef<SVGSVGElement>>('svg');
@@ -74,7 +78,24 @@ export class WorldMap {
   protected readonly viewBox = `0 0 ${WIDTH} ${HEIGHT}`;
   protected readonly spherePath = this.path({ type: 'Sphere' }) ?? '';
   protected readonly transform = signal('');
+  protected readonly scale = signal(1);
   protected readonly hovered = signal<string | null>(null);
+
+  private readonly paths = new WeakMap<MapUnitFeature, string>();
+
+  /** Projects one unit outline. Cached per unit, because outlines never change while the world does. */
+  protected computePath(unit: MapUnitFeature): string {
+    return this.path(unit) ?? '';
+  }
+
+  private pathOf(unit: MapUnitFeature): string {
+    let d = this.paths.get(unit);
+    if (d === undefined) {
+      d = this.computePath(unit);
+      this.paths.set(unit, d);
+    }
+    return d;
+  }
 
   protected readonly shapes = computed<Shape[]>(() => {
     const world = this.world();
@@ -83,7 +104,7 @@ export class WorldMap {
       const countryName = country ? this.countries().find((c) => c.id === country)?.name : undefined;
       return {
         key: `${unit.properties.gwcode}-${unit.properties.from}`,
-        d: this.path(unit) ?? '',
+        d: this.pathOf(unit),
         label: unitLabel(unit.properties.name, countryName),
         country,
         bloc: (country ? world.countries[country]?.alignment : undefined) ?? 'none',
@@ -95,6 +116,17 @@ export class WorldMap {
     const marker = this.marker();
     return marker ? this.projection(marker) : null;
   });
+
+  protected readonly upcomingPoints = computed(() =>
+    this.upcoming()
+      .map((p) => this.projection(p))
+      .filter((p): p is [number, number] => p !== null),
+  );
+
+  protected onZoom(t: ZoomTransform): void {
+    this.transform.set(t.toString());
+    this.scale.set(t.k);
+  }
 
   protected select(shape: Shape): void {
     if (shape.country) this.countrySelected.emit(shape.country);
@@ -114,7 +146,7 @@ export class WorldMap {
           [0, 0],
           [WIDTH, HEIGHT],
         ])
-        .on('zoom', (event: { transform: ZoomTransform }) => this.transform.set(event.transform.toString()));
+        .on('zoom', (event: { transform: ZoomTransform }) => this.onZoom(event.transform));
       select(this.svg().nativeElement).call(behavior);
     });
   }

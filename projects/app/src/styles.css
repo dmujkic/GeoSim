@@ -145,3 +145,28 @@ input[type='radio']:focus-visible, input[type='checkbox']:focus-visible { outlin
 .country-list li, .country-events li { margin: 0.15em 0; }
 .kicker { margin: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
 .citation { font-size: 0.9rem; }
+
+.upcoming-marker { fill: var(--paper); stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0.85; }
+
+/* Wide screens: give the map more room and keep it in view while the side column scrolls */
+@media (min-width: 901px) {
+  .desk { grid-template-columns: minmax(0, 1fr) clamp(20rem, 26vw, 26rem); align-items: start; }
+  .map-area { position: sticky; top: 0.5rem; }
+  .map svg { max-height: calc(100vh - 9rem); }
+}
+
+/* Narrow screens (spec §7.4): the tile and the result become a sheet sliding up from the bottom;
+   full screen stays full screen. The sheet stops above the credit line. */
+@media (max-width: 700px) {
+  .side { position: fixed; left: 0; right: 0; bottom: 2.4rem; z-index: 5; max-height: 60vh; overflow: auto; }
+  .side .event-window:not(.expanded), .side .result-panel { border-radius: 10px 10px 0 0; box-shadow: 0 -4px 16px rgba(43, 42, 38, 0.2); animation: sheet-in 0.25s ease-out; }
+  .desk { padding-bottom: 62vh; }
+  .top-bar .menu { width: 100%; overflow-x: auto; }
+}
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side .event-window, .side .result-panel { animation: none; }
+}
