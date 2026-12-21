@@ -22,7 +22,7 @@ history were checked.
 |---|---|---|---|---|---|
 | A, 1950–52 | 10 events, 13 entries | 320 | 25 | 1 (Iran: the £100 million figure was a loss estimate, not earnings) | 24 of 24 supported |
 | B, 1952–54 | 10 events, 12 entries | 330 | 26 | 1 (Molotov was not in the leading trio after Stalin; Khrushchev was) | 22 of 22 supported |
-| C, 1954–55 | 7 events, 3 entries | not yet checked | | | |
+| C, 1954–55 | 7 events, 3 entries | 150 | 7 | 0 | 8 of 8 supported |
 
 Typical problems found and fixed: attributions the sources do not make ("historians debate…" where no
 source mentions a debate, "proposed by" for someone the sources only show as involved), details from a
@@ -31,7 +31,6 @@ the source ("turning point", "apology" for a statement of regret, "rearm" for "r
 
 ## Status
 
-The 20 events of batches A and B are `ai-verified`. Batch C (the Taiwan Strait crisis, the Algerian war,
-Bandung, the Warsaw Pact and three systemic events) stays `draft` until its independent check runs: the
-checking agent was stopped by an account usage limit on 2026-12-21. Draft events appear only in
-development builds.
+All 27 phase 2 events are `ai-verified`. The batch C check was interrupted once by an account usage
+limit and resumed after the reset. One of its findings turned a "speculative" option into a real one:
+Molotov did propose a European collective-security treaty in 1954.
