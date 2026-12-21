@@ -66,3 +66,14 @@ Still open from that list (tooling polish, not content):
 - `endWar` and `addCasualties` throw if the war does not exist. The new mixed-playthrough test catches this at test time; a static validator check (war referenced only on paths where it was started) would give clearer errors.
 - Variant and systemic events have no historical option, so the report's "history chose" line has nothing to show for them; check how the report reads after a variant fires.
 - The baseline world's prosperity indicator is low (about 23) because China and India dominate the population weighting with low economy values. Fine for comparisons with history, but revisit the scoring weights (§8.3) during play-testing.
+
+## Plan 4 (phase 2, 1950–1955)
+
+Plan 4 (`docs/superpowers/plans/2026-12-21-plan-4-phase2-content.md`) added phase 2 "The hot edges": 27 events (21 anchors, 2 variants that depend on phase 1 choices, 3 echoes, 3 systemic), 28 encyclopedia entries, Taiwan, Guatemala and South Vietnam as countries that start in phase 2, a 1950–1955 map, and a starting world derived from phase 1's historical end. Phase 2 events were fact-checked independently (spec §6.4), with every fix re-checked; see `docs/research/phase2-fact-check.md`.
+
+Still open:
+- **Phase 1 independent re-check.** Phase 1's check was done by its drafting session. Run the phase 2 procedure (separate agents per batch, fixes re-checked) on phase 1, then drop the "not an independent reviewer" sentence from the About page.
+- Phase 1 has no event for the founding of the two German states (1949), so its historical end still says "occupied" for both; phase 2's start corrects this by hand. A small phase 1 echo in 1949 would keep "continue my world" and "start from history" closer.
+- `derive-start` copies values, flags, relations and active wars; pending delayed effects from phase 1 are not carried into a phase's historical start. None are pending at the end of phase 1 today; a validator check would keep it so.
+- South Vietnam (`RVN`) exists from January 1950 with its own population, although its territory is on the map only from May 1954 and Vietnam's population is also counted in `VNM`. Indicators weight by population, so this double-counts about 12 million people until 1954.
+- Subagents share the session's scratchpad: one fact-checker overwrote a helper script there. Tell agents to use their own `mktemp -d` folder (done for later checks).
