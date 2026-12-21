@@ -5,7 +5,7 @@ import { LinkedText } from './linked-text';
 const entries: CodexEntry[] = [{ id: 'harry_truman', title: 'Harry S. Truman', kind: 'person', body: '.', aliases: ['Truman'] }];
 
 describe('LinkedText', () => {
-  it('renders encyclopedia names as buttons that open the entry', async () => {
+  it('renders encyclopedia names as links that open the entry', async () => {
     const fixture = TestBed.createComponent(LinkedText);
     fixture.componentRef.setInput('text', 'In 1947 Truman spoke to Congress.');
     fixture.componentRef.setInput('entries', entries);
@@ -14,7 +14,7 @@ describe('LinkedText', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toBe('In 1947 Truman spoke to Congress.');
-    const button = el.querySelector('button.term') as HTMLButtonElement;
+    const button = el.querySelector('a.term') as HTMLAnchorElement;
     expect(button.textContent).toBe('Truman');
     expect(button.getAttribute('aria-label')).toBe('Truman: open “Harry S. Truman” in the encyclopedia');
     button.click();

@@ -1,10 +1,13 @@
 import { Component, computed, input, output } from '@angular/core';
 import { linkCodexTerms, type CodexEntry } from '@geosim/engine';
 
-/** Text in which names that have an encyclopedia entry become buttons that open it. */
+/**
+ * Text in which names that have an encyclopedia entry become links that open it. Inline links (not
+ * buttons, which wrap like blocks) keep a name and a following "'s" on the same line.
+ */
 @Component({
   selector: 'app-linked-text',
-  template: `@for (segment of segments(); track $index) {@if (segment.entryId; as id) {<button type="button" class="link-btn term" [attr.aria-label]="label(segment.text, id)" (click)="open.emit(id)">{{ segment.text }}</button>} @else {{{ segment.text }}}}`,
+  template: `@for (segment of segments(); track $index) {@if (segment.entryId; as id) {<a class="term" [href]="'#codex-' + id" [attr.aria-label]="label(segment.text, id)" (click)="$event.preventDefault(); open.emit(id)">{{ segment.text }}</a>} @else {{{ segment.text }}}}`,
 })
 export class LinkedText {
   readonly text = input.required<string>();

@@ -163,6 +163,14 @@ input[type='radio']:focus-visible, input[type='checkbox']:focus-visible { outlin
   .desk { grid-template-columns: minmax(0, 1fr) clamp(20rem, 26vw, 26rem); align-items: start; }
   .map-area { position: sticky; top: 0.5rem; }
   .map svg { max-height: calc(100vh - 9rem); }
+  /* While playing, the game fills the window exactly: the page itself never scrolls, the side column
+     scrolls on its own when its content is long, and the map shrinks to fit the height left. */
+  .app-body:has(> .desk) { display: flex; flex-direction: column; height: calc(100dvh - var(--credits-height)); }
+  .app-body:has(> .desk) > .desk { flex: 1 1 auto; min-height: 0; align-items: stretch; }
+  .app-body:has(> .desk) .side { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .app-body:has(> .desk) .map-area { position: static; min-height: 0; display: flex; flex-direction: column; }
+  .app-body:has(> .desk) .map { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .app-body:has(> .desk) .map svg { flex: 0 1 auto; min-height: 0; max-height: 100%; }
 }
 
 /* Narrow screens (spec §7.4): the tile and the result become a sheet sliding up from the bottom;

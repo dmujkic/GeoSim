@@ -169,6 +169,21 @@ test('at larger text a dialog stops above the credit line', async ({ page }) => 
   }
 });
 
+test.describe('on a short desktop window', () => {
+  test.use({ viewport: { width: 1280, height: 600 } });
+
+  // Uses the real content: its event tiles are tall enough to overflow a short window.
+  test('real content: the game fits the window and only the side column scrolls', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: /^Begin in / }).click();
+    await expect(page.locator('app-event-window h2')).toBeVisible();
+    await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
+    const sizes = await page.evaluate(() => ({ page: document.scrollingElement!.scrollHeight, window: innerHeight }));
+    expect(sizes.page).toBeLessThanOrEqual(sizes.window);
+    await expectCreditUncovered(page);
+  });
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 } });
 

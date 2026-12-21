@@ -60,7 +60,7 @@ describe('EventWindow', () => {
   it('links names in the full context to the encyclopedia', async () => {
     await setup();
     await click('.read-more');
-    const term = el.querySelector('button.term') as HTMLButtonElement;
+    const term = el.querySelector('a.term') as HTMLAnchorElement;
     expect(term.textContent).toBe('Harry Truman');
     term.click();
     expect(codexOpened).toEqual(['harry_truman']);

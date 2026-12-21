@@ -41,7 +41,7 @@ describe('ResultPanel', () => {
     const { el, fixture } = await setup({ ...occupationEvent, whatHappened: 'Harry Truman chose to rebuild.' });
     const opened: string[] = [];
     fixture.componentInstance.openCodex.subscribe((id) => opened.push(id));
-    (el.querySelector('.what-happened button.term') as HTMLButtonElement).click();
+    (el.querySelector('.what-happened a.term') as HTMLAnchorElement).click();
     expect(opened).toEqual(['harry_truman']);
   });
 
