@@ -26,7 +26,7 @@ events:
         url: https://history.state.gov/milestones/1953-1960/khrushchev-20th-congress
         accessed: 2026-12-21
     codexLinks: [nikita_khrushchev]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
       - id: khrushchev_leads
         label: Khrushchev takes the lead
@@ -45,45 +45,46 @@ events:
     location: { country: GBR, point: [36.82, -1.29] }
     decider: GBR
     requires: { flag: kenya_emergency }
-    title: The end of the Kenya Emergency
-    summary: The Mau Mau rebellion has been defeated in the field, but the emergency is still in force. Should Britain end it and accept majority rule?
+    title: Kenya after the rebellion
+    summary: The Mau Mau rebellion has been defeated in the field. A conference at Lancaster House is about to meet. Should Britain accept majority rule?
     context:
       whyNow: >-
-        The rebellion that began in 1952 has been defeated militarily. In 1959 detainees were killed at the Hola
-        detention camp, a scandal in Britain. A conference on Kenya's future meets in London in January 1960.
+        The rebellion that began in 1952 has been defeated militarily. In 1959 guards killed eleven detainees at
+        the Hola detention camp. A conference at Lancaster House meets in January 1960.
       actors: [Jomo Kenyatta]
       background: >-
         By 1956 Britain had granted direct election of native Kenyan members of the Legislative Assembly, and
         soon increased the number of local seats to fourteen.
     historiansDebate: >-
-      The number of deaths attributable to the Emergency is disputed; the historian David Anderson estimates
-      25,000.
+      The number of deaths attributable to the Emergency is disputed: the historian David Anderson estimates
+      25,000, and the demographer John Blacker estimates 50,000.
     whatHappened: >-
       The rebellion is dated 1952–1960. The conference in January 1960 indicated that Britain would accept
-      "one person, one vote" majority rule.
+      "one person—one vote" majority rule.
     sources:
       - citation: 'Wikipedia, "Mau Mau rebellion"'
         url: https://en.wikipedia.org/wiki/Mau_Mau_rebellion
         accessed: 2026-12-21
     codexLinks: [jomo_kenyatta, mau_mau]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
       - id: end_emergency
-        label: End the emergency and accept majority rule
-        description: Wind up the emergency and move Kenya toward majority rule.
+        label: Accept majority rule
+        description: Tell the conference that Britain will accept "one person—one vote" majority rule in Kenya.
         historical: true
         plausibility: real
         outcomeText: >-
-          The detention camps empty. Settlers protest, but Kenya is on the road to independence.
+          The rebellion is over, and Kenya is on the road to majority rule and independence.
         effects: { GBR.stability: 1, world.decolonization: 4 }
         endWar: mau_mau_war
         setFlags: [kenya_emergency_ended]
       - id: keep_emergency
-        label: Keep the emergency in force
-        description: Hold on to the emergency powers until the settlers' future is secure.
+        label: Hold out for settler-led government
+        description: Insist on a multi-racial government in which the European settlers still dominate.
         plausibility: speculative
+        plausibilityNote: Before the conference, a European-dominated multi-racial government had been the expected outcome.
         outcomeText: >-
-          The camps stay full and the scandal grows. Two more years pass before London gives way.
+          African leaders refuse. Unrest returns, and two more years pass before London gives way.
         effects: { GBR.stability: -3, world.decolonization: -2 }
         setFlags: [kenya_emergency_kept]
         later:

@@ -1,6 +1,6 @@
 # Phase 3 fact-check log
 
-**Date:** 2026-12-21 · **Content version:** 0.5.0 · **Scope:** 30 events and 11 new encyclopedia entries for phase 3 (1956–1962).
+**Date:** 2026-12-21 · **Content version:** 0.5.0 · **Scope:** 32 events and 11 new encyclopedia entries for phase 3 (1956–1962).
 
 ## How the check was done
 
@@ -37,6 +37,9 @@ remove and, if necessary, assassinate Lumumba as the State Department's history 
 
 ## Status
 
-All 30 phase 3 events are `ai-verified`. Ten events offer only one option
+After the final review two echoes were added (Khrushchev's rise in worlds with a different succession, and
+the end of the Kenya rebellion in 1960) and several texts reworded; an independent agent checked them,
+flagged five claims (among them a "scandal in Britain" and the emergency's formal end, which the source does
+not give), and a second agent confirmed the rewrites. All 32 phase 3 events are `ai-verified`. Ten events offer only one option
 the sources show as really considered, so their "What if" badges reveal history (validator warnings); the
 sources did not record real alternatives, and none were invented.
