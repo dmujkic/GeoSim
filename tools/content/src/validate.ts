@@ -160,6 +160,10 @@ export function validateContent(b: ContentBundle): Issue[] {
   const hi = (u: { to?: string }) => u.to ?? '9999-12';
   units.forEach((u, i) => {
     if (!countryIds.has(u.country)) error(`Map unit ${u.gwcode}: unknown country "${u.country}"`);
+    const startPhase = b.phases.find((p) => p.id === (firstPhase.get(u.country) ?? 1));
+    if (startPhase && startPhase.id > 1 && compareYM(lo(u), startPhase.start) < 0) {
+      error(`Map unit ${u.gwcode}: country "${u.country}" exists only from phase ${startPhase.id} (${startPhase.start})`);
+    }
     if (u.from && u.to && compareYM(u.from, u.to) > 0) error(`Map unit ${u.gwcode}: from ${u.from} is after to ${u.to}`);
     const overlaps = units.some(
       (o, j) => j > i && o.gwcode === u.gwcode && compareYM(lo(u), hi(o)) <= 0 && compareYM(lo(o), hi(u)) <= 0,

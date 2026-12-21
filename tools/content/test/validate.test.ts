@@ -264,6 +264,23 @@ describe('validateContent', () => {
     );
   });
 
+  it('rejects a map unit that belongs to a country before the country exists', () => {
+    const b = edit((b) => {
+      b.countries.push({ id: 'TWN', name: 'Taiwan', fromPhase: 2 });
+      b.phases.push({ ...structuredClone(b.phases[0]!), id: 2, start: '1947-01', end: '1947-12' });
+      b.phases[1]!.historicalStart.countries.TWN = { ...b.phases[0]!.historicalStart.countries.USA! };
+      b.mapUnits = [
+        { gwcode: 2, country: 'USA' },
+        { gwcode: 365, country: 'SUN' },
+        { gwcode: 260, country: 'DEU' },
+        { gwcode: 713, country: 'TWN' },
+        { gwcode: 714, country: 'TWN', from: '1947-01' },
+      ];
+    });
+    expect(errors(b)).toContain('Map unit 713: country "TWN" exists only from phase 2 (1947-01)');
+    expect(errors(b).filter((m) => m.startsWith('Map unit 714'))).toEqual([]);
+  });
+
   it('requires a map unit for every country once map units exist', () => {
     const b = edit((b) => {
       b.mapUnits = [{ gwcode: 2, country: 'USA' }];

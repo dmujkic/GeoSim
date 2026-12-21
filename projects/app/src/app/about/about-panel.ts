@@ -36,8 +36,9 @@ import { reportErrorUrl } from '../shared/report-url';
     <p>
       Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0),
       <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by-nc-sa/4.0/</a>.
-      GeoSim keeps only the units that exist between September 1945 and December 1949, reduces their dates to months, keeps only
-      their code, name and dates, and simplifies the shapes. The derived map is shared under the same licence; see the
+      GeoSim makes one map per phase, keeping only the units that exist during that phase (from September 1945 onwards), reduces
+      their dates to months, keeps only their code, name and dates, and simplifies the shapes. The derived maps are shared under the
+      same licence; see the
       <a [href]="noticeUrl" target="_blank" rel="noopener">map data notice</a>.
     </p>
 
