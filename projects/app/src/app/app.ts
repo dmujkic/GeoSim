@@ -66,7 +66,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                 @switch (game.status()) {
                   @case ('event') {
                     @if (game.currentEvent(); as event) {
-                      <app-event-window [event]="event" [countries]="game.content()?.countries ?? []" [showHistorical]="settings.settings().showHistorical" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)" />
+                      <app-event-window [event]="event" [countries]="game.content()?.countries ?? []" [codex]="game.content()?.codex ?? []" [showHistorical]="settings.settings().showHistorical" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)" />
                     }
                   }
                   @case ('result') {
@@ -151,6 +151,10 @@ export class App {
   protected openMenu(item: MenuItem): void {
     if (item === 'start') {
       this.game.leave();
+      return;
+    }
+    if (item === 'codex') {
+      this.dialogs.open({ kind: 'codex', entryId: null });
       return;
     }
     this.dialogs.open({ kind: item });

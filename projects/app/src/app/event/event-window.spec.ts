@@ -7,13 +7,17 @@ describe('EventWindow', () => {
   let fixture: ComponentFixture<EventWindow>;
   let el: HTMLElement;
   let chosen: string[];
+  let codexOpened: string[];
 
   async function setup(event = occupationEvent, showHistorical = false) {
     fixture = TestBed.createComponent(EventWindow);
     fixture.componentRef.setInput('event', event);
     fixture.componentRef.setInput('countries', testContent.countries);
+    fixture.componentRef.setInput('codex', testContent.codex);
     fixture.componentRef.setInput('showHistorical', showHistorical);
     chosen = [];
+    codexOpened = [];
+    fixture.componentInstance.openCodex.subscribe((id) => codexOpened.push(id));
     fixture.componentInstance.chose.subscribe((id) => chosen.push(id));
     await fixture.whenStable();
     el = fixture.nativeElement as HTMLElement;
@@ -39,9 +43,22 @@ describe('EventWindow', () => {
     expect(el.textContent).not.toContain('Why now?');
   });
 
+  it('links to its encyclopedia entries', async () => {
+    await setup();
+    const links = [...el.querySelectorAll('.codex-links button')];
+    expect(links.map((b) => b.textContent?.trim())).toEqual(['Morgenthau Plan', 'Harry S. Truman']);
+    (links[0] as HTMLButtonElement).click();
+    expect(codexOpened).toEqual(['morgenthau_plan']);
+  });
+
+  it('skips encyclopedia links it cannot resolve, and hides the row when none are left', async () => {
+    await setup({ ...occupationEvent, codexLinks: ['unknown'] });
+    expect(el.querySelector('.codex-links')).toBeNull();
+  });
+
   it('expands to full screen with context, debate, option details and sources', async () => {
     await setup();
-    await click('.link-btn');
+    await click('.read-more');
     expect(el.querySelector('section.event-window')?.classList.contains('expanded')).toBe(true);
     for (const text of ['Why now?', 'Germany has surrendered.', 'Harry Truman · Henry Morgenthau Jr.', 'Historians debate', 'Proposed by Henry Morgenthau Jr.', 'Seriously debated in 1944.', 'Test source A']) {
       expect(el.textContent).toContain(text);
@@ -105,7 +122,7 @@ describe('EventWindow', () => {
     await setup();
     const states: boolean[] = [];
     fixture.componentInstance.expandedChange.subscribe((v) => states.push(v));
-    await click('.link-btn');
+    await click('.read-more');
     await click('.icon-btn');
     await key(' ');
     await key('Escape');
@@ -217,7 +234,7 @@ describe('EventWindow', () => {
 
     it('marks the confirmation as modal when the window is expanded', async () => {
       await setup();
-      await click('.link-btn');
+      await click('.read-more');
       options()[0].click();
       await fixture.whenStable();
       const dialog = el.querySelector('.confirm') as HTMLElement;
@@ -304,7 +321,7 @@ describe('EventWindow', () => {
       await setup();
       const toggle = el.querySelector('.icon-btn') as HTMLButtonElement;
       expect(toggle.getAttribute('aria-expanded')).toBe('false');
-      await click('.link-btn');
+      await click('.read-more');
       expect(toggle.getAttribute('aria-expanded')).toBe('true');
       expect(document.activeElement).toBe(el.querySelector('#event-title'));
       const section = el.querySelector('section.event-window') as HTMLElement;

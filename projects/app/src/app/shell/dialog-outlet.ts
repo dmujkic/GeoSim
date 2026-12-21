@@ -1,5 +1,6 @@
 import { Component, PendingTasks, inject } from '@angular/core';
 import { GameService } from '../game/game.service';
+import { CodexPanel } from '../codex/codex-panel';
 import { SettingsPanel } from '../settings/settings-panel';
 import { Dialog } from './dialog';
 import { DialogService, type DialogRequest } from './dialog.service';
@@ -7,10 +8,14 @@ import { DialogService, type DialogRequest } from './dialog.service';
 /** Renders whichever dialog DialogService has open. Placed outside `.app-body`, which goes inert meanwhile. */
 @Component({
   selector: 'app-dialog-outlet',
-  imports: [Dialog, SettingsPanel],
+  imports: [Dialog, SettingsPanel, CodexPanel],
   template: `
     @if (request('settings')) {
       <app-dialog heading="Settings" (closed)="dialogs.close()"><app-settings-panel /></app-dialog>
+    } @else if (request('codex'); as codex) {
+      <app-dialog heading="Encyclopedia" (closed)="dialogs.close()">
+        <app-codex-panel [entries]="game.content()?.codex ?? []" [entryId]="codex.entryId" />
+      </app-dialog>
     } @else if (request('restore')) {
       @if (game.restoreProblem(); as problem) {
         <app-dialog heading="This save needs attention" (closed)="cancelRestore()">

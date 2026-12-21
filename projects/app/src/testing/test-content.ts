@@ -4,6 +4,7 @@ const sources = [{ citation: 'Test source A' }, { citation: 'Test source B', url
 
 export const occupationEvent: EventDef = {
   id: 'occupation_policy',
+  codexLinks: ['morgenthau_plan', 'harry_truman'],
   phase: 1,
   type: 'anchor',
   window: { from: '1945-09', to: '1945-12' },
@@ -102,7 +103,10 @@ export const testContent: ContentBundle = {
     { id: 'berlin_airlift', description: 'Berlin was supplied by air' },
     { id: 'berlin_convoy', description: 'An armed convoy was sent to Berlin' },
   ],
-  codex: [],
+  codex: [
+    { id: 'morgenthau_plan', title: 'Morgenthau Plan', kind: 'term', body: 'A 1944 proposal to turn Germany into an agricultural country.', sources: [{ citation: 'Test source A' }] },
+    { id: 'harry_truman', title: 'Harry S. Truman', kind: 'person', body: 'President of the United States from 1945 to 1953.' },
+  ],
   mapUnits: [
     { gwcode: 2, country: 'USA' },
     { gwcode: 365, country: 'SUN' },

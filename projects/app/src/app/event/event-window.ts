@@ -1,5 +1,5 @@
 import { afterRenderEffect, Component, computed, effect, ElementRef, inject, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
-import type { CountryInfo, EventDef, OptionDef } from '@geosim/engine';
+import type { CodexEntry, CountryInfo, EventDef, OptionDef } from '@geosim/engine';
 import { DialogService } from '../shell/dialog.service';
 
 const FORM_FIELDS = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
@@ -41,6 +41,14 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
       </header>
 
       <p class="summary">{{ event().summary }}</p>
+      @if (codexLinks().length) {
+        <p class="codex-links">
+          In the encyclopedia:
+          @for (entry of codexLinks(); track entry.id) {
+            <button type="button" class="link-btn" (click)="openCodex.emit(entry.id)">{{ entry.title }}</button>
+          }
+        </p>
+      }
 
       @if (expanded()) {
         @if (event().context; as context) {
@@ -101,7 +109,7 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
           </ul>
         }
       } @else {
-        <button type="button" class="link-btn" (click)="toggle()">Read the full context ⤢</button>
+        <button type="button" class="link-btn read-more" (click)="toggle()">Read the full context ⤢</button>
       }
 
       @if (pending(); as option) {
@@ -120,6 +128,12 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
 export class EventWindow {
   readonly event = input.required<EventDef>();
   readonly countries = input<CountryInfo[]>([]);
+  protected readonly codexLinks = computed(() => {
+    const entries = this.codex();
+    return (this.event().codexLinks ?? []).map((id) => entries.find((e) => e.id === id)).filter((e): e is CodexEntry => e !== undefined);
+  });
+  readonly codex = input<CodexEntry[]>([]);
+  readonly openCodex = output<string>();
   readonly showHistorical = input(false);
   readonly chose = output<string>();
   readonly expandedChange = output<boolean>();

@@ -68,13 +68,33 @@ describe('App', () => {
     const behind = () => [el.querySelector('app-top-bar'), el.querySelector('.map-area'), el.querySelector('.coming-up')];
     expect(behind().every((e) => e !== null && !e.hasAttribute('inert'))).toBe(true);
 
-    (el.querySelector('app-event-window .link-btn') as HTMLButtonElement).click();
+    (el.querySelector('app-event-window .read-more') as HTMLButtonElement).click();
     await fixture.whenStable();
     expect(behind().every((e) => e?.hasAttribute('inert'))).toBe(true);
 
     (el.querySelector('app-event-window .icon-btn') as HTMLButtonElement).click();
     await fixture.whenStable();
     expect(behind().some((e) => e?.hasAttribute('inert'))).toBe(false);
+  });
+
+  it('opens the encyclopedia from an event link and from the menu', async () => {
+    stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const { fixture, el } = await render();
+    byText(el, 'Begin in September 1945').click();
+    await fixture.whenStable();
+    const link = byText(el.querySelector('.codex-links')!, 'Harry S. Truman');
+    link.focus();
+    link.click();
+    await fixture.whenStable();
+    expect(el.querySelector('[role="dialog"] .codex-entry h3')?.textContent).toBe('Harry S. Truman');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(link);
+
+    byText(el.querySelector('.top-bar nav')!, 'Encyclopedia').click();
+    await fixture.whenStable();
+    expect(el.querySelector('[role="dialog"] h2')?.textContent).toBe('Encyclopedia');
+    expect(el.querySelectorAll('[role="dialog"] .codex-list button').length).toBe(2);
   });
 
   it('does not let the player begin a phase without events', async () => {

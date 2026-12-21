@@ -128,3 +128,10 @@ input[type='radio']:focus-visible, input[type='checkbox']:focus-visible { outlin
 .start-screen { margin-top: 6vh; margin-bottom: 4rem; }
 .phase-report h2 { font-size: 1.15rem; margin-top: 1.2em; }
 .report-actions { display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 1.5em; }
+
+/* Encyclopedia */
+.codex-links { font-size: 0.85rem; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 0.2em 0.8em; align-items: baseline; }
+.codex-list { list-style: none; padding: 0; margin: 0 0 0.6em; columns: 2 12rem; }
+.codex-list li { margin: 0.15em 0; }
+.codex-entry h3 { font-size: 1.2rem; text-transform: none; letter-spacing: 0.01em; color: var(--ink); }
+.codex-kind { font-size: 0.8rem; color: var(--ink-soft); margin-top: -0.4em; }
