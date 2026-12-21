@@ -63,5 +63,5 @@ describe('the real content', () => {
         expect(() => endPhase(w, content)).not.toThrow();
       }
     }
-  });
+  }, 60_000); // 500 paths per phase; several seconds on CI
 });
