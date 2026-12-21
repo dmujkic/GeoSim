@@ -21,7 +21,13 @@ const TYPES = {
 };
 
 createServer(async (req, res) => {
-  const path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
+  let path;
+  try {
+    path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
+  } catch {
+    res.writeHead(400).end('Bad request');
+    return;
+  }
   if (!path.startsWith(base)) {
     res.writeHead(404).end('Not found');
     return;
@@ -38,4 +44,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end('Not found');
   }
-}).listen(Number(portArg), () => console.log(`Serving ${root} at http://localhost:${portArg}${base}`));
+}).listen(Number(portArg), '127.0.0.1', () => console.log(`Serving ${root} at http://127.0.0.1:${portArg}${base}`));

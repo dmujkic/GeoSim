@@ -1,5 +1,7 @@
 name: CI
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -57,7 +59,7 @@ jobs:
           name: playwright-results-prod
           path: projects/app/test-results-prod/
       - uses: actions/upload-pages-artifact@v5
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.repository.private
         with:
           path: projects/app/dist/app/browser
   # Publishes to https://dmujkic.github.io/GeoSim/. Skipped while the repository is private
