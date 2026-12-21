@@ -1,0 +1,90 @@
+events:
+  - id: khrushchev_rises
+    type: echo
+    window: { from: 1956-01, to: 1956-01 }
+    priority: 10
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { any: [{ flag: beria_rule }, { flag: stalinist_continuity }] }
+    title: A new man in the Kremlin
+    summary: In this world Stalin's succession went differently. By 1956 the Presidium has turned to Nikita Khrushchev.
+    context:
+      whyNow: >-
+        Here, the leadership that followed Stalin in 1953 was not the one of real history. Its rule has made
+        enemies in the Presidium and the army, and by the start of 1956 they have united behind the party's
+        First Secretary, Nikita Khrushchev.
+      actors: [Nikita Khrushchev]
+      background: >-
+        In real history Malenkov, Beria, Molotov and Khrushchev led the country together after Stalin's death;
+        Beria was executed, and by 1955 Khrushchev had consolidated his power and emerged as the sole leader.
+    historiansDebate: >-
+      This is a speculative echo of a different succession in 1953.
+    whatHappened: >-
+      This did not happen. In real history Khrushchev was the sole leader by 1955.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Khrushchev and the Twentieth Congress of the Communist Party, 1956"'
+        url: https://history.state.gov/milestones/1953-1960/khrushchev-20th-congress
+        accessed: 2026-12-21
+    codexLinks: [nikita_khrushchev]
+    review: { status: draft }
+    options:
+      - id: khrushchev_leads
+        label: Khrushchev takes the lead
+        description: The Presidium removes the old leadership and turns to Khrushchev.
+        plausibility: speculative
+        outcomeText: >-
+          The old leadership falls without a shot. Khrushchev promises the party a new start, and the world
+          waits to see what kind.
+        effects: { SUN.stability: -5, world.tension: -2 }
+        setFlags: [khrushchev_leader]
+        clearFlags: [beria_rule, stalinist_continuity]
+
+  - id: kenya_emergency_ends
+    type: echo
+    window: { from: 1960-01, to: 1960-01 }
+    location: { country: GBR, point: [36.82, -1.29] }
+    decider: GBR
+    requires: { flag: kenya_emergency }
+    title: The end of the Kenya Emergency
+    summary: The Mau Mau rebellion has been defeated in the field, but the emergency is still in force. Should Britain end it and accept majority rule?
+    context:
+      whyNow: >-
+        The rebellion that began in 1952 has been defeated militarily. In 1959 detainees were killed at the Hola
+        detention camp, a scandal in Britain. A conference on Kenya's future meets in London in January 1960.
+      actors: [Jomo Kenyatta]
+      background: >-
+        By 1956 Britain had granted direct election of native Kenyan members of the Legislative Assembly, and
+        soon increased the number of local seats to fourteen.
+    historiansDebate: >-
+      The number of deaths attributable to the Emergency is disputed; the historian David Anderson estimates
+      25,000.
+    whatHappened: >-
+      The rebellion is dated 1952–1960. The conference in January 1960 indicated that Britain would accept
+      "one person, one vote" majority rule.
+    sources:
+      - citation: 'Wikipedia, "Mau Mau rebellion"'
+        url: https://en.wikipedia.org/wiki/Mau_Mau_rebellion
+        accessed: 2026-12-21
+    codexLinks: [jomo_kenyatta, mau_mau]
+    review: { status: draft }
+    options:
+      - id: end_emergency
+        label: End the emergency and accept majority rule
+        description: Wind up the emergency and move Kenya toward majority rule.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The detention camps empty. Settlers protest, but Kenya is on the road to independence.
+        effects: { GBR.stability: 1, world.decolonization: 4 }
+        endWar: mau_mau_war
+        setFlags: [kenya_emergency_ended]
+      - id: keep_emergency
+        label: Keep the emergency in force
+        description: Hold on to the emergency powers until the settlers' future is secure.
+        plausibility: speculative
+        outcomeText: >-
+          The camps stay full and the scandal grows. Two more years pass before London gives way.
+        effects: { GBR.stability: -3, world.decolonization: -2 }
+        setFlags: [kenya_emergency_kept]
+        later:
+          - { in: 24m, endWar: mau_mau_war, setFlags: [kenya_emergency_ended], effects: { world.decolonization: 3 } }

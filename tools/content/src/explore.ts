@@ -95,10 +95,10 @@ function runPath(
     if (premises) checkPremises(next.event, next.world, premises.check, premises.cause);
     facts.set(next.event.id, new Set(next.world.flags.filter((f) => factIds.has(f))));
     const historicalId = historicalOption(next.event).id;
-    // A deviation names its step and, when known, its event: an earlier choice can shift the steps.
-    // It is skipped if an earlier choice on this path has closed the option.
+    // A deviation names its event when it can (each event fires at most once in a phase), because an
+    // earlier choice can shift the steps. It is skipped if an earlier choice on this path closed the option.
     const deviated = next.event.options.find((o) => o.id === deviation?.optionId);
-    const deviate = deviation && deviation.step === steps.length && (deviation.eventId === undefined || deviation.eventId === next.event.id) && deviated !== undefined && optionAvailable(next.world, deviated);
+    const deviate = deviation && (deviation.eventId === undefined ? deviation.step === steps.length : deviation.eventId === next.event.id) && deviated !== undefined && optionAvailable(next.world, deviated);
     let optionId = deviate ? deviation.optionId : historicalId;
     if (then && next.event.id === then.eventId) {
       const chosen = next.event.options.find((o) => o.id === then.optionId);
@@ -226,7 +226,7 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   );
 
   // Worlds continued from the phase before reach events (such as variants) that history alone does not.
-  // Only one phase back, and only history after the start: see follow-ups for deeper chains.
+  // Choices from every earlier phase are carried forward (see previousPhaseEnds); after the start, history.
   ends.forEach((end, i) => {
     try {
       const cause = end.choice ? `${end.choice} (an earlier phase)` : `history in phase ${phaseId - 1}`;

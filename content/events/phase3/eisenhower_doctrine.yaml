@@ -4,7 +4,7 @@ events:
     window: { from: 1957-01, to: 1957-01 }
     location: { country: USA, point: [-77.04, 38.9] }
     decider: USA
-    requires: { flag: suez_invasion }
+    requires: { all: [{ flag: suez_invasion }, { not: { flag: suez_backed } }] }
     title: A doctrine for the Middle East
     summary: After Suez, Britain and France have lost prestige in the Middle East. Should the United States step into their place?
     context:

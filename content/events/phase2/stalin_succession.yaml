@@ -45,7 +45,7 @@ events:
           An amnesty empties much of the camp system and the tone in Moscow softens. Behind the scenes, the
           struggle for power has only begun.
         effects: { SUN.freedom: 5, SUN.stability: -3, world.tension: -4, relations.SUN:USA: 5 }
-        setFlags: [soviet_thaw]
+        setFlags: [soviet_thaw, khrushchev_leader]
       - id: beria_rule
         label: Beria takes power
         description: Let the security chief, who controls the police, make himself Stalin's successor.

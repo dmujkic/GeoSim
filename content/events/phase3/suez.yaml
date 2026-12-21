@@ -79,7 +79,7 @@ events:
           keeps its oil.
         effects: { GBR.stability: -6, EGY.stability: 8, relations.EGY:GBR: 10, world.decolonization: 3 }
         setFlags: [suez_accepted]
-        requires: { var: GBR.stability, gte: 55 }
+        requires: { var: GBR.stability, gte: 63 }
         unavailableNote: Eden's government is too weak in your world to survive giving in to Nasser.
   - id: suez_without_israel
     slot: suez

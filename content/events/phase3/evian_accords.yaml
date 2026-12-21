@@ -4,7 +4,7 @@ events:
     window: { from: 1962-03, to: 1962-03 }
     location: { country: FRA, point: [6.59, 46.4] }
     decider: FRA
-    requires: { all: [{ flag: algerian_war }, { any: [{ flag: algeria_self_determination }, { flag: algeria_early_talks }] }] }
+    requires: { all: [{ any: [{ flag: algerian_war }, { flag: algeria_reforms }] }, { any: [{ flag: algeria_self_determination }, { flag: algeria_early_talks }] }] }
     title: Peace in Algeria
     summary: French and Algerian negotiators at Évian have a deal for a ceasefire and independence. Will de Gaulle sign it?
     context:
@@ -58,8 +58,8 @@ events:
         plausibility: real
         plausibilityNote: De Gaulle's wish to grant independence only to the coastal regions was a major difficulty at the talks.
         outcomeText: >-
-          The FLN walks out. The fighting goes on, and France keeps an army in Algeria for another year.
+          The FLN walks out. The fighting goes on for the rest of the year before France gives way.
         effects: { FRA.stability: -4, FRA.economy: -3, world.decolonization: -2 }
         setFlags: [algeria_sahara_dispute]
         later:
-          - { in: 12m, endWar: algerian_war, setFlags: [evian_accords, algeria_independent], setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: one-party state } }, effects: { world.decolonization: 6, FRA.stability: -2 } }
+          - { in: 9m, endWar: algerian_war, setFlags: [evian_accords, algeria_independent], setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: one-party state } }, effects: { world.decolonization: 6, FRA.stability: -2 } }

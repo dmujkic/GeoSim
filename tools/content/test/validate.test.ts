@@ -379,6 +379,31 @@ describe('validateContent', () => {
     expect(validateContent(b).filter((i) => i.eventId === 'after_convoy')).toEqual([]);
   });
 
+  it('carries a choice from two phases back forward', () => {
+    const b = edit((b) => {
+      b.phases.push({ ...structuredClone(b.phases[0]!), id: 2, start: '1947-01', end: '1947-12' });
+      b.phases.push({ ...structuredClone(b.phases[0]!), id: 3, start: '1948-01', end: '1948-12' });
+      const echo = structuredClone(event(b, 'occupation_policy'));
+      Object.assign(echo, { id: 'long_after_convoy', phase: 3, type: 'echo', slot: undefined, window: { from: '1948-03', to: '1948-03' }, requires: { flag: 'berlin_convoy' } });
+      for (const o of echo.options) delete o.historical;
+      b.events.push(echo);
+    });
+    expect(validateContent(b).filter((i) => i.eventId === 'long_after_convoy')).toEqual([]);
+  });
+
+  it('explores an option with branches after a deviation even when that option removes later events', () => {
+    // The pastoralize deviation skips berlin_crisis (it needs germany_divided); a branch on a later echo
+    // is then still reached after it.
+    const b = edit((b) => {
+      const late = structuredClone(event(b, 'occupation_policy'));
+      Object.assign(late, { id: 'late_echo', type: 'echo', window: { from: '1946-10', to: '1946-12' } });
+      const option = late.options.find((o) => !o.historical)!;
+      option.branches = [{ if: { flag: 'germany_neutral' }, outcomeText: 'Only after pastoralize.' }];
+      b.events.push(late);
+    });
+    expect(validateContent(b).filter((i) => i.eventId === 'late_echo')).toEqual([]);
+  });
+
   it('checks later-phase countries in a phase start, a fromPhase without a phase, and phase transitions', () => {
     const b = edit((b) => {
       b.countries.push({ id: 'TWN', name: 'Taiwan', fromPhase: 2 }, { id: 'GTM', name: 'Guatemala', fromPhase: 3 });

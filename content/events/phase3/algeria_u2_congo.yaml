@@ -4,7 +4,7 @@ events:
     window: { from: 1959-09, to: 1959-09 }
     location: { country: DZA, point: [3.06, 36.75] }
     decider: FRA
-    requires: { flag: algerian_war }
+    requires: { any: [{ flag: algerian_war }, { flag: algeria_reforms }] }
     title: De Gaulle and Algeria
     summary: The war in Algeria ties down half of France's army. President de Gaulle must say what future he offers Algeria.
     context:

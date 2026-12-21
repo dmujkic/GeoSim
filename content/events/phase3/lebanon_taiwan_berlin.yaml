@@ -14,9 +14,9 @@ events:
         internal opposition and threats from Syria and Egypt.
       actors: [Dwight D. Eisenhower, Camille Chamoun]
       background: >-
-        After the Suez Crisis, Arab hostility to the West and Soviet influence in Egypt and Syria had grown. In
-        1956 two Lebanese ministers resigned when Chamoun refused to condemn the British-French invasion of
-        Egypt, and Muslim opposition groups formed a National Union Front in 1957.
+        Arab hostility to the West and Soviet influence in Egypt and Syria have grown, and so have the
+        popularity and influence of Egypt's President Nasser. Muslim opposition groups formed a National Union
+        Front in 1957.
     historiansDebate: >-
       The intervention was meant both to help Chamoun's government against its opponents and to show the
       Soviet Union that the United States would protect its interests in the Middle East; the threat was not
@@ -34,7 +34,6 @@ events:
         accessed: 2026-12-21
     codexLinks: [dwight_eisenhower]
     review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
-    regardless: [suez_invasion] # the background is about real history before the crisis
     options:
       - id: land_marines
         label: Land the Marines
@@ -62,7 +61,7 @@ events:
     window: { from: 1958-08, to: 1958-08 }
     location: { country: TWN, point: [118.32, 24.44] }
     decider: USA
-    requires: { flag: prc_proclaimed }
+    requires: { all: [{ flag: prc_proclaimed }, { not: { flag: offshore_islands_abandoned } }] }
     title: Shelling of Jinmen again
     summary: The People's Republic is again bombarding Jinmen and Mazu and blocking supplies to their garrisons. Should the United States help resupply them?
     context:
@@ -72,11 +71,11 @@ events:
         Beijing also wants to protest American support for the Republic of China on Taiwan.
       actors: [Dwight D. Eisenhower, John Foster Dulles, Chiang Kai-shek, Mao Zedong]
       background: >-
-        In 1954–55 the People's Republic had shelled the islands, and Washington had signed a Mutual Defense
-        Treaty with Taiwan; it did not commit the United States to the offshore islands. Congress's Formosa
-        Resolution of January 1955 gave the President authority to defend Taiwan and the offshore islands.
+        The People's Republic had already shelled the islands in 1954–55.
     historiansDebate: >-
-      In real history the People's Republic took advantage of the world's attention being on the American
+      In real history Washington had signed a Mutual Defense Treaty with Taiwan after the first crisis, which
+      did not commit it to the offshore islands, and Congress's Formosa Resolution of January 1955 gave the
+      President authority to defend Taiwan and the offshore islands. In 1958 the People's Republic took advantage of the world's attention being on the American
       intervention in Lebanon. Eisenhower feared that losing the islands would hurt Nationalist morale and could
       be a step toward a Communist conquest of Taiwan.
     whatHappened: >-

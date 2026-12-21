@@ -46,6 +46,7 @@ events:
           Moscow.
         effects: { USA.stability: -5, relations.CUB:USA: -20, relations.CUB:SUN: 20, CUB.stability: 10, world.tension: 2 }
         setFlags: [bay_of_pigs]
+        setCountry: { CUB: { alignment: east, alignmentStrength: 50 } }
       - id: cancel
         label: Cancel the invasion
         description: Disband the brigade and look for other ways to contain Castro.

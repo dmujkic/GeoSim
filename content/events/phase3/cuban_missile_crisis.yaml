@@ -59,7 +59,7 @@ events:
         setFlags: [cuba_air_strike]
         startWar: { id: cuba_war, sides: [[USA], [CUB]], casualties: 20000 }
         later:
-          - { in: 2m, endWar: cuba_war, setFlags: [castro_overthrown], setCountry: { CUB: { alignment: west, alignmentStrength: 40, government: provisional government } }, effects: { world.tension: -5, relations.CUB:USA: 20 } }
+          - { in: 2m, endWar: cuba_war, setFlags: [castro_overthrown], clearFlags: [castro_cuba], setCountry: { CUB: { alignment: west, alignmentStrength: 40, government: provisional government } }, effects: { world.tension: -5, relations.CUB:USA: 20 } }
         branches:
           - if: { var: relations.SUN:USA, lte: -45 }
             outcomeText: >-

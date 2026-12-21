@@ -16,25 +16,25 @@ units:
   # United Kingdom and its colonies, mandates and protectorates
   - { gwcode: 200, country: GBR }  # United Kingdom
   - { gwcode: 31, country: GBR }   # Bahamas
-  - { gwcode: 51, country: GBR }   # Jamaica
-  - { gwcode: 52, country: GBR }   # Trinidad and Tobago
+  - { gwcode: 51, country: GBR, to: 1962-07 }   # Jamaica
+  - { gwcode: 52, country: GBR, to: 1962-07 }   # Trinidad and Tobago
   - { gwcode: 53, country: GBR }   # Barbados
   - { gwcode: 80, country: GBR }   # British Honduras (Belize)
   - { gwcode: 110, country: GBR }  # British Guiana
   - { gwcode: 338, country: GBR }  # Malta
-  - { gwcode: 352, country: GBR }  # Cyprus
+  - { gwcode: 352, country: GBR, to: 1960-07 }  # Cyprus
   - { gwcode: 420, country: GBR }  # Gambia
-  - { gwcode: 451, country: GBR }  # Sierra Leone
+  - { gwcode: 451, country: GBR, to: 1961-03 }  # Sierra Leone
   - { gwcode: 452, country: GBR, to: 1957-02 }  # Gold Coast
   - { gwcode: 452, country: GHA, from: 1957-03 }  # Ghana, independent from 6 March 1957
   - { gwcode: 462, country: GBR, to: 1955-12 }  # British Togoland
   - { gwcode: 472, country: GBR }  # British Cameroons
-  - { gwcode: 475, country: GBR }  # Nigeria
-  - { gwcode: 500, country: GBR }  # Uganda
+  - { gwcode: 475, country: GBR, to: 1960-08 }  # Nigeria
+  - { gwcode: 500, country: GBR, to: 1962-09 }  # Uganda
   - { gwcode: 501, country: GBR }  # Kenya
-  - { gwcode: 510, country: GBR }  # Tanganyika
+  - { gwcode: 510, country: GBR, to: 1961-11 }  # Tanganyika
   - { gwcode: 511, country: GBR }  # Zanzibar
-  - { gwcode: 521, country: GBR }  # British Somaliland
+  - { gwcode: 521, country: GBR, to: 1960-06 }  # British Somaliland
   - { gwcode: 551, country: GBR, to: 1953-07 }  # Northern Rhodesia (Zambia)
   - { gwcode: 550, country: GBR, from: 1953-08 }  # Federation of Rhodesia and Nyasaland
   - { gwcode: 552, country: GBR, to: 1953-07 }  # Southern Rhodesia (Zimbabwe)
@@ -50,7 +50,7 @@ units:
   - { gwcode: 750, country: GBR, to: 1947-08 }  # British India, until independence
   - { gwcode: 775, country: GBR, to: 1948-01 }  # Burma, independent in January 1948
   - { gwcode: 780, country: GBR, to: 1948-02 }  # Ceylon, independent in February 1948
-  - { gwcode: 820, country: GBR }  # Malayan Union / Federation of Malaya
+  - { gwcode: 820, country: GBR, to: 1957-07 }  # Malayan Union / Federation of Malaya
   - { gwcode: 821, country: GBR, to: 1946-03 }  # Federated Malay States
   - { gwcode: 822, country: GBR, to: 1946-03 }  # Unfederated Malay States
   - { gwcode: 823, country: GBR }  # North Borneo
@@ -67,28 +67,28 @@ units:
   - { gwcode: 66, country: FRA }   # Martinique
   - { gwcode: 120, country: FRA }  # French Guiana
   - { gwcode: 1201, country: FRA, to: 1946-03 } # Inini
-  - { gwcode: 432, country: FRA }  # French Sudan (Mali)
-  - { gwcode: 433, country: FRA }  # Senegal
-  - { gwcode: 434, country: FRA }  # Dahomey (Benin)
-  - { gwcode: 435, country: FRA }  # Mauritania
-  - { gwcode: 436, country: FRA }  # Niger
-  - { gwcode: 437, country: FRA }  # Côte d'Ivoire
-  - { gwcode: 438, country: FRA }  # French Guinea
-  - { gwcode: 439, country: FRA }  # Upper Volta
-  - { gwcode: 461, country: FRA }  # French Togoland
-  - { gwcode: 471, country: FRA }  # French Cameroons
-  - { gwcode: 481, country: FRA }  # Gabon
-  - { gwcode: 482, country: FRA }  # Ubangi-Shari (Central African Republic)
-  - { gwcode: 483, country: FRA }  # Chad
-  - { gwcode: 484, country: FRA }  # Middle Congo
+  - { gwcode: 432, country: FRA, to: 1960-05 }  # French Sudan (Mali)
+  - { gwcode: 433, country: FRA, to: 1960-05 }  # Senegal
+  - { gwcode: 434, country: FRA, to: 1960-06 }  # Dahomey (Benin)
+  - { gwcode: 435, country: FRA, to: 1960-10 }  # Mauritania
+  - { gwcode: 436, country: FRA, to: 1960-07 }  # Niger
+  - { gwcode: 437, country: FRA, to: 1960-07 }  # Côte d'Ivoire
+  - { gwcode: 438, country: FRA, to: 1958-09 }  # French Guinea
+  - { gwcode: 439, country: FRA, to: 1960-07 }  # Upper Volta
+  - { gwcode: 461, country: FRA, to: 1960-03 }  # French Togoland
+  - { gwcode: 471, country: FRA, to: 1959-11 }  # French Cameroons
+  - { gwcode: 481, country: FRA, to: 1960-07 }  # Gabon
+  - { gwcode: 482, country: FRA, to: 1960-07 }  # Ubangi-Shari (Central African Republic)
+  - { gwcode: 483, country: FRA, to: 1960-07 }  # Chad
+  - { gwcode: 484, country: FRA, to: 1960-07 }  # Middle Congo
   - { gwcode: 522, country: FRA }  # French Somaliland (Djibouti)
-  - { gwcode: 580, country: FRA }  # Madagascar
+  - { gwcode: 580, country: FRA, to: 1960-05 }  # Madagascar
   - { gwcode: 581, country: FRA }  # Comoros
   - { gwcode: 585, country: FRA }  # Réunion
-  - { gwcode: 600, country: FRA }  # Morocco (French protectorate)
+  - { gwcode: 600, country: FRA, to: 1956-02 }  # Morocco (French protectorate)
   - { gwcode: 615, country: FRA, to: 1962-06 }  # French Algeria
   - { gwcode: 615, country: DZA, from: 1962-07 }  # Algeria, independent from July 1962
-  - { gwcode: 616, country: FRA }  # Tunisia
+  - { gwcode: 616, country: FRA, to: 1955-12 }  # Tunisia
   - { gwcode: 811, country: FRA, to: 1953-10 }  # Cambodia, independent in November 1953
   - { gwcode: 812, country: FRA, to: 1954-04 }  # Laos, fully independent in 1954
   - { gwcode: 930, country: FRA }  # New Caledonia
@@ -96,7 +96,7 @@ units:
 
   # Netherlands and Surinam
   - { gwcode: 210, country: NLD }  # Netherlands
-  - { gwcode: 851, country: NLD, from: 1950-01 }  # West New Guinea, kept by the Netherlands in 1949
+  - { gwcode: 851, country: NLD, from: 1950-01, to: 1962-07 }  # West New Guinea, kept by the Netherlands in 1949, transferred in 1962
   - { gwcode: 115, country: NLD }  # Surinam
 
   # Germany: the four zones are drawn as two units; display names until the two states existed
@@ -136,4 +136,4 @@ units:
   # Countries new in phase 3
   - { gwcode: 310, country: HUN, from: 1956-01 }  # Hungary
   - { gwcode: 40, country: CUB, from: 1956-01 }  # Cuba
-  - { gwcode: 490, country: COD, from: 1956-01, name: Congo }  # Belgian Congo, independent from 30 June 1960
+  - { gwcode: 490, country: COD, from: 1960-06, name: Congo }  # the Congo, independent from 30 June 1960 (the Belgian Congo is drawn as outside the game)
