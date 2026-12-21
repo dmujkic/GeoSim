@@ -9,8 +9,8 @@ events:
     summary: East Germans keep leaving through West Berlin. Ulbricht wants to close the city. Will Khrushchev let him?
     context:
       whyNow: >-
-        The open border between the sectors of Berlin has allowed a mass exodus from the East. At Vienna in June
-        1961 Kennedy and Khrushchev found no solution on Berlin, and Khrushchev again gave the United States six
+        The open border between the sectors of Berlin has allowed a mass exodus from the East. At Vienna in the summer
+        of 1961 Kennedy and Khrushchev found no solution on Berlin, and Khrushchev again gave the United States six
         months to withdraw. Kennedy responded by calling up 150,000 reservists and raising defence spending.
       actors: [Nikita Khrushchev, Walter Ulbricht, John F. Kennedy]
       background: >-
@@ -49,7 +49,7 @@ events:
         label: Hand the access routes to East Germany
         description: Sign a separate peace treaty with East Germany and let it control access to West Berlin.
         plausibility: real
-        plausibilityNote: Khrushchev had again given the West six months to leave Berlin; the East German regime wanted control of the city.
+        plausibilityNote: Khrushchev had again given the West six months to leave Berlin.
         outcomeText: >-
           East German guards start checking Western convoys. Washington calls up more reserves, and the world
           waits for the first shot.
@@ -65,7 +65,7 @@ events:
         label: Leave the border open
         description: Keep the city open and try to make East Germany worth staying in.
         plausibility: speculative
-        plausibilityNote: The exodus through West Berlin was the East German regime's most urgent problem.
+        plausibilityNote: The exodus through West Berlin was a major problem for the East German regime.
         outcomeText: >-
           The flight to the West goes on. East Germany bleeds doctors, engineers and workers, and its economy
           falters.
@@ -74,7 +74,7 @@ events:
 
   - id: checkpoint_standoff
     type: echo
-    window: { from: 1961-10, to: 1961-10 }
+    window: { from: 1961-09, to: 1961-12 }
     location: { country: DDR, point: [13.39, 52.51] }
     decider: USA
     requires: { flag: berlin_wall }

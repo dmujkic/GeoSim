@@ -265,3 +265,15 @@ test('real content: phase 2 started from history follows history exactly', async
   await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
   await followHistoryToReport(page);
 });
+
+test('real content: phase 3 started from history follows history and continues from phase 2', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.goto('/');
+  await showHistoricalOption(page);
+  await page.getByRole('button', { name: 'Start from history in January 1950' }).click();
+  await followHistoryToReport(page);
+  await page.getByRole('button', { name: /^Continue to .* with my world$/ }).click();
+  await expect(page.locator('.top-bar .phase')).toContainText('Thaw and brinkmanship');
+  await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
+  await followHistoryToReport(page);
+});

@@ -85,3 +85,11 @@ Later events now follow the player's world: fact flags with mention words and a 
 - Mention words are matched exactly; a fact whose text is phrased in a new way can slip through. Review `mentions` when adding events that build on a fact.
 - Context text (why now, background) cannot vary with the world; a world that needs different context needs a variant. If variants multiply, consider conditional context paragraphs.
 - Several what-ifs skip later events (a neutral Germany skips the East German uprising, the European army vote and the Warsaw Pact). Variants written for those worlds would make them richer than a gap.
+
+## After plan 5
+
+Plan 5 (`docs/superpowers/plans/2026-12-21-plan-5-phase3-content.md`) added phase 3 "Thaw and brinkmanship" (1956–1962): 30 events (variants for worlds without Israel or without the Warsaw Pact), 11 encyclopedia entries, Hungary, Cuba, Ghana, the Congo and Algeria as countries, a 1956–1962 map, and a starting world derived from phase 2's historical end through a transition. Every event was checked independently and every fix re-checked; see `docs/research/phase3-fact-check.md`. The explorer now carries choices from all earlier phases forward. Open:
+
+- Ten phase 3 events (and their validator warnings) offer only one option the sources show as really considered, so the "What if" badges reveal history: Suez's American response, the Eisenhower Doctrine, Ghana, Lebanon, Lushan, the Berlin ultimatum, the Sino-Soviet split, the Cuban embargo, the Bay of Pigs and the Checkpoint standoff. Research real alternatives (for example memoirs, FRUS documents) rather than inventing them.
+- The Checkpoint standoff's month is not in its source; its window spans September to December 1961.
+- Phase 3's Cuban events assume the People's Republic and Castro's Cuba as given; a world in which the Bay of Pigs succeeded with air support still meets the missile crisis. A variant for a Cuba without Castro would make that path richer.
