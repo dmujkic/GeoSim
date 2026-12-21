@@ -2,7 +2,6 @@ import { compareYM, type MapUnit } from '@geosim/engine';
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson';
 import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
-import { MAP_URL } from '../config';
 
 export interface UnitProperties {
   gwcode: number;
@@ -13,7 +12,12 @@ export interface UnitProperties {
 
 export type MapUnitFeature = Feature<Polygon | MultiPolygon, UnitProperties>;
 
-export async function loadBorders(url = MAP_URL): Promise<MapUnitFeature[]> {
+/** Each phase has its own map file, named after the years it covers. */
+export function mapUrlFor(phase: { start: string; end: string }): string {
+  return `map/borders-${phase.start.slice(0, 4)}-${phase.end.slice(0, 4)}.topo.json`;
+}
+
+export async function loadBorders(url: string): Promise<MapUnitFeature[]> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Could not load the map (${res.status})`);
   try {

@@ -127,6 +127,15 @@ describe('App', () => {
     expect(el.querySelector('.fatal')?.textContent).toContain('Could not load the game content (404)');
   });
 
+  it('loads the map file of the phase being played', async () => {
+    stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const { fixture, el } = await render();
+    (el.querySelector('.start-screen button.primary') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    const urls = vi.mocked(fetch).mock.calls.map(([url]) => String(url));
+    expect(urls.filter((u) => u.startsWith('map/'))).toEqual(['map/borders-1945-1946.topo.json']);
+  });
+
   it('stays playable when the map cannot load, and can retry', async () => {
     stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)) });
     const { fixture, el } = await render();

@@ -1,5 +1,5 @@
 import type { MapUnit } from '@geosim/engine';
-import { countryForUnit, loadBorders, unitLabel, unitName, unitsAt, type MapUnitFeature } from './map-data';
+import { countryForUnit, loadBorders, mapUrlFor, unitLabel, unitName, unitsAt, type MapUnitFeature } from './map-data';
 
 const square = (gwcode: number, name: string, from: string, to: string): MapUnitFeature => ({
   type: 'Feature',
@@ -42,6 +42,13 @@ describe('unitLabel', () => {
     expect(unitLabel('Algeria', 'France')).toBe('Algeria (France)');
     expect(unitLabel('United States of America', 'United States')).toBe('United States of America');
     expect(unitLabel('Iceland')).toBe('Iceland');
+  });
+});
+
+describe('mapUrlFor', () => {
+  it('names the map file after the years of the phase', () => {
+    expect(mapUrlFor({ start: '1950-01', end: '1955-12' })).toBe('map/borders-1950-1955.topo.json');
+    expect(mapUrlFor({ start: '1945-09', end: '1949-12' })).toBe('map/borders-1945-1949.topo.json');
   });
 });
 

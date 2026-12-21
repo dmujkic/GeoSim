@@ -1,11 +1,11 @@
-import { Component, DestroyRef, ElementRef, PendingTasks, afterNextRender, computed, inject, linkedSignal, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, PendingTasks, afterNextRender, computed, effect, inject, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { MAP_NOTICE_URL } from './config';
 import { loadContent } from './content/content-loader';
 import { EventWindow } from './event/event-window';
 import { ResultPanel } from './event/result-panel';
 import { GameService } from './game/game.service';
 import { upcomingEvents } from './game/upcoming';
-import { loadBorders, type MapUnitFeature } from './map/map-data';
+import { loadBorders, mapUrlFor, type MapUnitFeature } from './map/map-data';
 import { WorldMap } from './map/world-map';
 import { PhaseReportView } from './report/phase-report';
 import { SaveService } from './saves/save.service';
@@ -118,6 +118,12 @@ export class App {
   protected readonly settings = inject(SettingsService);
 
   protected readonly borders = signal<MapUnitFeature[]>([]);
+  /** The map file of the phase being played; null on the start screen. */
+  private readonly mapUrl = computed(() => {
+    const phase = this.game.phase();
+    return phase ? mapUrlFor(phase) : null;
+  });
+  private loadedMapUrl: string | null = null;
   protected readonly loadError = signal<string | null>(null);
   protected readonly mapError = signal<string | null>(null);
   protected readonly noticeUrl = MAP_NOTICE_URL;
@@ -156,6 +162,11 @@ export class App {
 
   constructor() {
     void this.tasks.run(() => this.init());
+    // Load the map of the current phase whenever the player moves to another phase.
+    effect(() => {
+      const url = this.mapUrl();
+      if (url !== null && url !== this.loadedMapUrl) untracked(() => void this.tasks.run(() => this.loadMap(url)));
+    });
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       // The credit line wraps on narrow screens and at larger text: everything that must stay clear of it follows its real height.
@@ -245,7 +256,8 @@ export class App {
   }
 
   protected retryMap(): void {
-    void this.tasks.run(() => this.loadMap());
+    const url = this.mapUrl();
+    if (url !== null) void this.tasks.run(() => this.loadMap(url));
   }
 
   private async init(): Promise<void> {
@@ -255,12 +267,15 @@ export class App {
       this.loadError.set((e as Error).message);
       return;
     }
-    await Promise.all([this.saves.refresh(), this.loadMap()]);
+    await this.saves.refresh();
   }
 
-  private async loadMap(): Promise<void> {
+  private async loadMap(url: string): Promise<void> {
+    this.loadedMapUrl = url;
     try {
-      this.borders.set(await loadBorders());
+      const units = await loadBorders(url);
+      if (url !== this.mapUrl()) return; // the player has moved on to another phase meanwhile
+      this.borders.set(units);
       this.mapError.set(null);
     } catch (e) {
       this.mapError.set((e as Error).message);
