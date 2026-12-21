@@ -1,0 +1,57 @@
+# Phase 3 starts in January 1956.
+# Its historical start is derived (npm run content:derive-start -- 3): phase 2's historical end, continued
+# into phase 3 exactly as a player's world is. Continuing adds the countries new in phase 3 (Hungary, Cuba,
+# and Ghana, the Congo and Algeria, whose territories are on the map only from their independence) with their
+# values, takes populations (about 1956) from this file, and applies `transition`: the real changes by 1956
+# that phase 2 has no events for (Britain's first atomic test in 1952, West Germany's and Japan's recovery,
+# the West German and East German armies of 1955-56). So "start from history" and "continue a world that
+# followed history" are the same world. Values are game-design judgements, as in earlier phases.
+id: 3
+name: Thaw and brinkmanship
+start: 1956-01
+end: 1962-12
+# Changes by 1956 that phase 2 has no events for, applied when a world continues from phase 2.
+transition:
+  effects: { DEU.economy: 30, DEU.stability: 35, DEU.freedom: 45, DEU.military: 15, DDR.military: 10, JPN.economy: 20, JPN.stability: 15, JPN.freedom: 40, JPN.military: 10, ITA.economy: 15, FRA.economy: 10 }
+  setCountry:
+    GBR: { nuclear: true }
+historicalStart:
+  world: { tension: 63, nuclearRisk: 34, decolonization: 50 }
+  flags: [algerian_war, bandung_nonalignment, baruch_plan, berlin_airlift, british_withdrawal_palestine, china_aid_ended, china_in_korea, china_mediation, czech_coup, dien_bien_phu_fallen, dutch_police_action, dutch_second_offensive, east_german_rising_crushed, ecsc_founded, edc_rejected, elysee_accords, germany_divided, germany_rebuilding, greek_border_closed, guatemala_coup, hbomb_program, india_partitioned, indochina_war, indonesia_independent, iran_coup_1953, iran_crisis_un, iran_oil_boycott, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, japan_treaty, kashmir_ceasefire, kashmir_war, kenya_emergency, korea_crossed_38th, korea_intervention, korea_occupation_zones, korea_separate_elections, korean_armistice, macarthur_relieved, marshall_plan, marshall_soviet_boycott, nato_founded, nsc68_adopted, occupation_zones, prc_proclaimed, soviet_bomb, soviet_thaw, stalin_note_rejected, taiwan_treaty, tito_split, truman_doctrine, vietnam_partitioned, warsaw_pact, west_germany_in_nato]
+  relations: { "SUN:USA": -20, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35, "CHN:USA": -70, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": -15, "CHN:SUN": 70, "TWN:USA": 70, "GBR:IRN": -30 }
+  wars:
+    - { id: mau_mau_war, sides: [[GBR], [GBR]], start: 1952-10, casualties: 11000 }
+    - { id: algerian_war, sides: [[FRA], [FRA]], start: 1954-11, casualties: 21000 }
+  countries:
+    USA: { stability: 74, economy: 88, military: 98, freedom: 75, alignment: west, alignmentStrength: 100, government: democracy, population: 168, nuclear: true }
+    SUN: { stability: 62, economy: 35, military: 95, freedom: 10, alignment: east, alignmentStrength: 100, government: communist, population: 200, nuclear: true }
+    GBR: { stability: 68, economy: 50, military: 60, freedom: 80, alignment: west, alignmentStrength: 85, government: democracy, population: 51, nuclear: true }
+    FRA: { stability: 48, economy: 44, military: 35, freedom: 67, alignment: west, alignmentStrength: 65, government: democracy, population: 44, nuclear: false }
+    DEU: { stability: 65, economy: 58, military: 15, freedom: 65, alignment: west, alignmentStrength: 80, government: democracy, population: 52, nuclear: false }
+    DDR: { stability: 25, economy: 10, military: 10, freedom: 5, alignment: east, alignmentStrength: 75, government: communist, population: 17.5, nuclear: false }
+    ITA: { stability: 48, economy: 43, military: 15, freedom: 53, alignment: west, alignmentStrength: 70, government: democracy, population: 48.5, nuclear: false }
+    NLD: { stability: 47, economy: 34, military: 15, freedom: 80, alignment: west, alignmentStrength: 75, government: democracy, population: 10.9, nuclear: false }
+    POL: { stability: 30, economy: 12, military: 20, freedom: 15, alignment: east, alignmentStrength: 85, government: communist, population: 28, nuclear: false }
+    CSK: { stability: 50, economy: 32, military: 20, freedom: 15, alignment: east, alignmentStrength: 90, government: communist, population: 13.2, nuclear: false }
+    YUG: { stability: 40, economy: 13, military: 40, freedom: 10, alignment: nonaligned, alignmentStrength: 20, government: communist, population: 17.8, nuclear: false }
+    GRC: { stability: 48, economy: 15, military: 20, freedom: 45, alignment: west, alignmentStrength: 80, government: monarchy, population: 8, nuclear: false }
+    TUR: { stability: 60, economy: 30, military: 40, freedom: 30, alignment: west, alignmentStrength: 50, government: single party, population: 24.8, nuclear: false }
+    IRN: { stability: 40, economy: 17, military: 15, freedom: 10, alignment: west, alignmentStrength: 60, government: monarchy, population: 19.6, nuclear: false }
+    ISR: { stability: 40, economy: 35, military: 35, freedom: 70, alignment: nonaligned, alignmentStrength: 20, government: democracy, population: 1.8, nuclear: false }
+    EGY: { stability: 37, economy: 25, military: 15, freedom: 30, alignment: west, alignmentStrength: 40, government: monarchy, population: 23.5, nuclear: false }
+    IND: { stability: 23, economy: 15, military: 28, freedom: 55, alignment: nonaligned, alignmentStrength: 40, government: democracy, population: 400, nuclear: false }
+    PAK: { stability: 15, economy: 15, military: 20, freedom: 45, alignment: nonaligned, alignmentStrength: 20, government: dominion, population: 86, nuclear: false }
+    CHN: { stability: 22, economy: 10, military: 55, freedom: 15, alignment: east, alignmentStrength: 80, government: communist, population: 630, nuclear: false }
+    JPN: { stability: 65, economy: 35, military: 10, freedom: 75, alignment: west, alignmentStrength: 60, government: democracy, population: 90, nuclear: false }
+    KOR: { stability: 28, economy: 10, military: 10, freedom: 30, alignment: west, alignmentStrength: 70, government: republic, population: 22.5, nuclear: false }
+    PRK: { stability: 18, economy: 10, military: 30, freedom: 10, alignment: east, alignmentStrength: 60, government: communist, population: 9.3, nuclear: false }
+    VNM: { stability: 20, economy: 5, military: 10, freedom: 15, alignment: east, alignmentStrength: 60, government: communist, population: 14, nuclear: false }
+    IDN: { stability: 11, economy: 5, military: 10, freedom: 30, alignment: nonaligned, alignmentStrength: 30, government: republic, population: 85, nuclear: false }
+    TWN: { stability: 35, economy: 15, military: 30, freedom: 10, alignment: west, alignmentStrength: 75, government: one-party nationalist, population: 9.4, nuclear: false }
+    GTM: { stability: 35, economy: 15, military: 10, freedom: 20, alignment: west, alignmentStrength: 50, government: military dictatorship, population: 3.5, nuclear: false }
+    RVN: { stability: 25, economy: 10, military: 10, freedom: 15, alignment: west, alignmentStrength: 50, government: authoritarian, population: 12.6, nuclear: false }
+    HUN: { stability: 25, economy: 20, military: 15, freedom: 5, alignment: east, alignmentStrength: 70, government: communist, population: 9.8, nuclear: false }
+    CUB: { stability: 30, economy: 25, military: 10, freedom: 15, alignment: west, alignmentStrength: 50, government: military dictatorship, population: 6.5, nuclear: false }
+    GHA: { stability: 50, economy: 15, military: 5, freedom: 35, alignment: west, alignmentStrength: 40, government: British colony, population: 6, nuclear: false }
+    COD: { stability: 40, economy: 15, military: 5, freedom: 5, alignment: west, alignmentStrength: 40, government: Belgian colony, population: 13.5, nuclear: false }
+    DZA: { stability: 15, economy: 15, military: 5, freedom: 10, alignment: west, alignmentStrength: 30, government: French departments, population: 9.7, nuclear: false }

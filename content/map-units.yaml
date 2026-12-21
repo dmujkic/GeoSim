@@ -25,8 +25,9 @@ units:
   - { gwcode: 352, country: GBR }  # Cyprus
   - { gwcode: 420, country: GBR }  # Gambia
   - { gwcode: 451, country: GBR }  # Sierra Leone
-  - { gwcode: 452, country: GBR }  # Gold Coast (Ghana)
-  - { gwcode: 462, country: GBR }  # British Togoland
+  - { gwcode: 452, country: GBR, to: 1957-02 }  # Gold Coast
+  - { gwcode: 452, country: GHA, from: 1957-03 }  # Ghana, independent from 6 March 1957
+  - { gwcode: 462, country: GBR, to: 1955-12 }  # British Togoland
   - { gwcode: 472, country: GBR }  # British Cameroons
   - { gwcode: 475, country: GBR }  # Nigeria
   - { gwcode: 500, country: GBR }  # Uganda
@@ -34,10 +35,10 @@ units:
   - { gwcode: 510, country: GBR }  # Tanganyika
   - { gwcode: 511, country: GBR }  # Zanzibar
   - { gwcode: 521, country: GBR }  # British Somaliland
-  - { gwcode: 551, country: GBR }  # Northern Rhodesia (Zambia)
+  - { gwcode: 551, country: GBR, to: 1953-07 }  # Northern Rhodesia (Zambia)
   - { gwcode: 550, country: GBR, from: 1953-08 }  # Federation of Rhodesia and Nyasaland
-  - { gwcode: 552, country: GBR }  # Southern Rhodesia (Zimbabwe)
-  - { gwcode: 553, country: GBR }  # Nyasaland (Malawi)
+  - { gwcode: 552, country: GBR, to: 1953-07 }  # Southern Rhodesia (Zimbabwe)
+  - { gwcode: 553, country: GBR, to: 1953-07 }  # Nyasaland (Malawi)
   - { gwcode: 570, country: GBR }  # Basutoland (Lesotho)
   - { gwcode: 571, country: GBR }  # Bechuanaland (Botswana)
   - { gwcode: 572, country: GBR }  # Swaziland
@@ -85,7 +86,8 @@ units:
   - { gwcode: 581, country: FRA }  # Comoros
   - { gwcode: 585, country: FRA }  # Réunion
   - { gwcode: 600, country: FRA }  # Morocco (French protectorate)
-  - { gwcode: 615, country: FRA }  # Algeria
+  - { gwcode: 615, country: FRA, to: 1962-06 }  # French Algeria
+  - { gwcode: 615, country: DZA, from: 1962-07 }  # Algeria, independent from July 1962
   - { gwcode: 616, country: FRA }  # Tunisia
   - { gwcode: 811, country: FRA, to: 1953-10 }  # Cambodia, independent in November 1953
   - { gwcode: 812, country: FRA, to: 1954-04 }  # Laos, fully independent in 1954
@@ -123,7 +125,7 @@ units:
   - { gwcode: 770, country: PAK }  # Pakistan, from September 1947 in the map data
   - { gwcode: 710, country: CHN }  # China
   - { gwcode: 740, country: JPN }  # Japan
-  - { gwcode: 815, country: VNM }  # Vietnam (Tonkin, Annam, Cochinchina), until the 1954 partition
+  - { gwcode: 815, country: VNM, to: 1954-04 }  # Vietnam (Tonkin, Annam, Cochinchina), until the 1954 partition
   - { gwcode: 816, country: VNM, from: 1954-05 }  # Democratic Republic of Vietnam (north)
   - { gwcode: 817, country: RVN, from: 1954-05 }  # State of Vietnam / South Vietnam
 
@@ -131,3 +133,7 @@ units:
   - { gwcode: 713, country: TWN, from: 1950-01 }  # Taiwan
   - { gwcode: 90, country: GTM, from: 1950-01 }   # Guatemala
   - { gwcode: 850, country: IDN }  # Indonesia (Netherlands East Indies)
+  # Countries new in phase 3
+  - { gwcode: 310, country: HUN, from: 1956-01 }  # Hungary
+  - { gwcode: 40, country: CUB, from: 1956-01 }  # Cuba
+  - { gwcode: 490, country: COD, from: 1956-01, name: Congo }  # Belgian Congo, independent from 30 June 1960
