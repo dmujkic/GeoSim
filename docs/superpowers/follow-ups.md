@@ -2,45 +2,44 @@
 
 Findings from code reviews that were deliberately left for a later plan. Each plan should start by checking its section.
 
-## Plan 2b (saves, encyclopedia, settings, About, hosting)
+## Plan 2b (saves, encyclopedia, settings, About, hosting) — done
 
-**Before hosting**
-- Add a production-bundle smoke test (`ng build` + static server), since the dev e2e only covers draft content.
-- Choose a public "Report an error" destination: the repo is private, so the GitHub issue link only works for its owner.
-- Set `base-href` for the host. `CONTENT_URL` and `MAP_URL` are already relative.
+Plan 2b (`docs/superpowers/plans/2026-12-20-plan-2b-saves-codex-hosting.md`) resolved every item listed here before it, except one, which moves to the next plan that touches the event window:
+- **Small map in the full-screen event view (§7.4).** Deferred: the full view names the location, the main map shows the marker as soon as the view shrinks, and a second D3 map needs per-instance pattern ids and its own zoom. Decide once real events show whether players miss it.
 
-**Saves and continue (GameService API)**
-- `restore(save)`: replay the save's choices onto a new world. If the save no longer matches the content, use the spec §10 flow ("Replay from the last valid point, or start fresh?").
-- `startPhase(id, { mode: 'historical' | 'continue', from?: WorldState })`.
-- A readonly `choices` computed from `world().log`, and one autosave hook after `choose()`.
-- The baseline for a "continue" phase must still start from history (`createWorld(content, phase)`).
-- Derive the phase number and start date shown on the start screen from content instead of hard-coding "Phase 1" and "September 1945". Also derive `startPhase(1)` in `app.ts`.
+## Later (UI and saves polish, found in the plan 2b reviews)
 
-**Dialogs and accessibility**
-- Build one shared dialog primitive (focus return, `inert` background) for settings, the encyclopedia and import.
-- Give the map a keyboard and screen-reader route (e.g. a country list) for the country panel. Hover is currently mouse-only.
-- Heading levels: in `result-panel` the h3 comes before the h2, and in `phase-report` the headings go h1 → h3. The verdict `<th>` in the phase report is empty.
-- Top bar: show tension as text as well, and drop the non-standard `aria-valuenow` on `<meter>`.
+**Accessibility**
+- Focus return when a dialog's opener is `<body>`: Safari and Firefox do not focus a button on mouse click, and map paths are not focusable, so `DialogService` has nothing to return to. Let `open()` take an explicit opener, or track the last `pointerdown` target's `closest('button,a,[tabindex]')`.
+- Dialogs have no focus trap (Tab can reach the credits link outside the inert `.app-body`). Acceptable for now.
+- Deleting the last save focuses the "Your saves" heading, which then disappears; move focus to the start-screen heading instead.
+- No `isComposing` check on the dialog's Escape (matters once a dialog has a text field).
+- Replacing a `notice` with another `notice` reuses the dialog instance and does not re-focus its heading.
 
-**Map and layout**
-- Narrow-screen bottom sheet (spec §7.4).
-- Smaller markers for upcoming events (§7.3).
-- A small map in the full-screen event view (§7.4). If added, make the pattern ids unique per map.
-- Stop the crisis marker growing with zoom by counter-scaling it by 1/k.
-- Memoise unit paths per date: they are currently rebuilt on every world change.
-- Layout pass for the small map and empty space at about 1200×900.
-- Catch a malformed topology in `loadBorders` so the map banner shows instead of a TypeError.
+**Saves**
+- `restore()` reads the cached save list; a resume within milliseconds of a pending autosave (or two overlapping refreshes) can use a stale list. Update `_saves` in `persist()` before awaiting the repository.
+- After an IndexedDB failure the service falls back to memory: earlier IndexedDB saves vanish from the list, and `remove()` leaves the record in IndexedDB. The save-with-fallback block is duplicated in `persist` and `importText`.
+- Importing a timeline silently overwrites local saves with the same `saveId` (can roll back progress); consider asking.
+- `LocalSaveRepository` has no `onversionchange`/`onclose` handling; add it before the first schema bump (DB_VERSION 2).
+- A save made with another content version that still replays restores silently (§10 allows it); a short "made with an older content version" note would be kinder.
+- `GameService.enter()` sets the save before `advance()`; if `advance` ever threw, the state would be half-entered.
+
+**Layout and polish**
+- Phones: `.desk` keeps `padding-bottom: 62vh` even when no sheet is shown; the "Start screen" menu link wraps; the tension value touches its meter.
+- Wide screens: the 2:1 map leaves an empty band below it at about 1200×900.
+- The credits link opens `map/NOTICE.md` (served as text/markdown; Firefox may download it). Pointing it at the About dialog, which has the full credits, would be nicer.
+- Codex: escape the entry id in the `button[data-entry=…]` selector (`CSS.escape`).
 
 **Tests**
-- A "save survives a reload" e2e (spec §11).
-- A diverged-path e2e (§11).
-- No-divergence report test, report-URL encoding edge case, phase-end divergence test, and a log assertion for diverged `baselineAt`.
-
-**Housekeeping**
-- Remove unused `@angular/forms` and `@angular/router` (keep the router if 2b routes the encyclopedia or About page).
-- Remove the stray blank line in `app.config.ts`.
+- Untested: "Replay from the last valid point", Cancel/Escape and `canReplay: false` in the recovery dialog through App; 'fresh' on a broken continue-mode save; a `persist` rejection; `App.start()` error notice; the `SAVE_REPOSITORY` factory; the settings panel's "does not keep settings" banner.
+- `--text-size` set by `SettingsService` leaks between unit specs; reset it in `afterEach`.
+- e2e: the map-click test does not check which country opened; the settings test has no baseline; the broken-import test does not assert that no save was created.
+- The production smoke test only covers the not-ready start screen until production content has an `ai-verified` event; then its playable branch runs.
 
 ## Plan 3 (phase 1 research and content)
+
+- The About page and README describe the research process (AI research with cited sources, a separate AI fact-check that opens each source, only `ai-verified` events in production). Plan 3 must make that true, or the copy must change.
+- The live site (GitHub Pages, once the repo is public) shows "No events are ready for this phase yet" until at least one phase 1 event is `ai-verified`.
 
 - **Germany 1945–49 on the map.** Both occupation-era units map to DEU, which is non-aligned in phase 1, so the Soviet and western zones are drawn as "Non-aligned". CShapes also names them "German Federal Republic" and "German Democratic Republic" from 1945-06, before those states existed. Options:
   - Split the zones into separate game units.
