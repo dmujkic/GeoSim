@@ -39,7 +39,12 @@ export function createWorld(content: ContentBundle, phaseId: number, previous?: 
     if (previous.phase !== phaseId - 1) {
       throw new EngineError(`Phase ${phaseId} can only continue from phase ${phaseId - 1}`);
     }
-    return { ...clone(previous), date: phase.start, phase: phase.id };
+    const world = { ...clone(previous), date: phase.start, phase: phase.id };
+    // Countries that first exist in this phase join with their historical starting values.
+    for (const [id, state] of Object.entries(phase.historicalStart.countries)) {
+      if (!world.countries[id]) world.countries[id] = clone(state);
+    }
+    return world;
   }
   const init = clone(phase.historicalStart);
   return {

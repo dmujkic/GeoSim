@@ -170,6 +170,8 @@ export interface FlagDef {
 export interface CountryInfo {
   id: string;
   name: string;
+  /** The first phase in which the country exists (default 1). */
+  fromPhase?: number;
 }
 
 export interface CodexEntry {

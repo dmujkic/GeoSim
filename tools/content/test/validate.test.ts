@@ -247,6 +247,23 @@ describe('validateContent', () => {
     expect(errors(b)).toContain('Encyclopedia name "Truman" is used by both "harry_truman" and "truman_doctrine"');
   });
 
+  it('lets a country start in a later phase', () => {
+    const b = edit((b) => {
+      b.countries.push({ id: 'TWN', name: 'Taiwan', fromPhase: 2 });
+      b.phases[0]!.historicalStart.countries.TWN = { ...b.phases[0]!.historicalStart.countries.USA! };
+      event(b, 'berlin_crisis').options[0]!.effects = { 'TWN.economy': 1 };
+      b.phases.push({ ...structuredClone(b.phases[0]!), id: 2, start: '1947-01', end: '1947-12' });
+      delete b.phases[1]!.historicalStart.countries.TWN;
+    });
+    expect(errors(b)).toEqual(
+      expect.arrayContaining([
+        'Phase 1: historicalStart has country "TWN", which starts in phase 2',
+        'Phase 2: historicalStart is missing country "TWN"',
+        'Option "airlift": country "TWN" does not exist in phase 1',
+      ]),
+    );
+  });
+
   it('requires a map unit for every country once map units exist', () => {
     const b = edit((b) => {
       b.mapUnits = [{ gwcode: 2, country: 'USA' }];

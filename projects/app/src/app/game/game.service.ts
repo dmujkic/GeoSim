@@ -113,6 +113,12 @@ export class GameService {
     return world.log.slice(start.log.length).map(({ eventId, optionId }) => ({ eventId, optionId }));
   });
 
+  /** The content's countries that exist in the current world (some first appear in later phases). */
+  readonly countries = computed(() => {
+    const world = this.world();
+    return (this.content()?.countries ?? []).filter((c) => world?.countries[c.id] !== undefined);
+  });
+
   /** Decisions made, events still to come and months passed in the current phase. */
   readonly progress = computed<PhaseProgress | null>(() => {
     const content = this.content();

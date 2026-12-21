@@ -105,7 +105,7 @@ export const phaseSchema = z.strictObject({
 });
 
 export const manifestSchema = z.strictObject({ version: text });
-export const countriesFileSchema = z.strictObject({ countries: z.array(z.strictObject({ id: code, name: text })).min(1) });
+export const countriesFileSchema = z.strictObject({ countries: z.array(z.strictObject({ id: code, name: text, fromPhase: z.number().int().min(1).optional() })).min(1) });
 export const flagsFileSchema = z.strictObject({ flags: z.array(z.strictObject({ id, description: text })) });
 export const codexEntrySchema = z.strictObject({
   id,

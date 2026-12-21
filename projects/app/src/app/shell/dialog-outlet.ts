@@ -26,7 +26,7 @@ import { DialogService, type DialogRequest } from './dialog.service';
       </app-dialog>
     } @else if (request('countries')) {
       <app-dialog heading="Countries" (closed)="dialogs.close()">
-        <app-country-list [countries]="game.content()?.countries ?? []" (selected)="dialogs.open({ kind: 'country', countryId: $event })" />
+        <app-country-list [countries]="game.countries()" (selected)="dialogs.open({ kind: 'country', countryId: $event })" />
       </app-dialog>
     } @else if (request('country'); as country) {
       @if (details(country.countryId); as info) {

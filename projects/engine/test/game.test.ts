@@ -32,6 +32,25 @@ describe('createWorld', () => {
     expect(() => createWorld(content, 2, { ...prev, phase: 2 })).toThrow('Phase 2 can only continue from phase 1');
   });
 
+  it('adds countries that are new in the phase when continuing', () => {
+    const phase1 = fixtureContent.phases[0]!;
+    const twn = { ...phase1.historicalStart.countries.DEU!, government: 'nationalist', population: 8 };
+    const content: ContentBundle = {
+      ...fixtureContent,
+      countries: [...fixtureContent.countries, { id: 'TWN', name: 'Taiwan', fromPhase: 2 }],
+      phases: [
+        phase1,
+        { ...phase1, id: 2, name: 'Phase 2', start: '1947-01', end: '1947-12', historicalStart: { ...phase1.historicalStart, countries: { ...phase1.historicalStart.countries, TWN: twn } } },
+      ],
+    };
+    const prev = { ...createWorld(content, 1), date: '1946-12' };
+    prev.countries.DEU = { ...prev.countries.DEU!, economy: 77 };
+    const w = createWorld(content, 2, prev);
+    expect(w.countries.TWN).toEqual(twn);
+    expect(w.countries.DEU!.economy).toBe(77);
+    expect(createWorld(content, 1).countries.TWN).toBeUndefined();
+  });
+
   it('normalizes relation keys from the historical start', () => {
     const phase = fixtureContent.phases[0]!;
     const content: ContentBundle = {

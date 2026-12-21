@@ -44,6 +44,12 @@ describe('GameService', () => {
     expect(() => game.startPhase(1)).toThrow('Content is not loaded');
   });
 
+  it('lists only the countries that exist in the current world', () => {
+    game.load({ ...testContent, countries: [...testContent.countries, { id: 'TWN', name: 'Taiwan', fromPhase: 2 }] });
+    game.startPhase(1);
+    expect(game.countries().map((c) => c.id)).toEqual(['USA', 'SUN', 'DEU']);
+  });
+
   it('plays the historical path to the end of the phase', () => {
     game.load(testContent);
     game.startPhase(1);
