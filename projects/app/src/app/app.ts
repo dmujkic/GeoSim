@@ -1,4 +1,4 @@
-import { Component, PendingTasks, computed, inject, linkedSignal, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, PendingTasks, afterNextRender, computed, inject, linkedSignal, signal, viewChild } from '@angular/core';
 import { MAP_NOTICE_URL } from './config';
 import { loadContent } from './content/content-loader';
 import { EventWindow } from './event/event-window';
@@ -108,7 +108,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
     }
     </div>
     <app-dialog-outlet />
-    <p class="credits">Borders: CShapes 2.0 (ETH Zürich), CC BY-NC-SA 4.0 · <a [href]="noticeUrl" target="_blank" rel="noopener">Map data notice</a></p>
+    <p class="credits" #credits>Borders: CShapes 2.0 (ETH Zürich), CC BY-NC-SA 4.0 · <a [href]="noticeUrl" target="_blank" rel="noopener">Map data notice</a></p>
   `,
 })
 export class App {
@@ -152,8 +152,21 @@ export class App {
     return content && world && this.game.status() !== 'phase-end' ? upcomingEvents(world, content, this.game.currentEvent()?.id ?? null) : [];
   });
 
+  private readonly credits = viewChild.required<ElementRef<HTMLElement>>('credits');
+
   constructor() {
     void this.tasks.run(() => this.init());
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      // The credit line wraps on narrow screens and at larger text: everything that must stay clear of it follows its real height.
+      const el = this.credits().nativeElement;
+      const publish = () => document.documentElement.style.setProperty('--credits-height', `${el.offsetHeight}px`);
+      publish();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(publish);
+      observer.observe(el);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
   }
 
   protected openMenu(item: MenuItem): void {
@@ -188,9 +201,13 @@ export class App {
 
   protected start(request: StartRequest): void {
     void this.tasks.run(async () => {
-      if (request.mode === 'continue' && request.fromSaveId) await this.game.continueFrom(request.fromSaveId);
-      else await this.game.startPhase(request.phaseId);
-      this.showRestoreProblem();
+      try {
+        if (request.mode === 'continue' && request.fromSaveId) await this.game.continueFrom(request.fromSaveId);
+        else await this.game.startPhase(request.phaseId);
+        this.showRestoreProblem();
+      } catch (e) {
+        this.dialogs.open({ kind: 'notice', title: 'This phase could not be started', message: (e as Error).message });
+      }
     });
   }
 

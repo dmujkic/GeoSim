@@ -16,13 +16,14 @@
   --better: #2f6b3a;
   --worse: #9b2f1f;
   --text-size: 100%;
+  --credits-height: 2.4rem; /* kept in step with the real height of .credits by App */
   font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
   color: var(--ink);
   background: var(--paper);
 }
 * { box-sizing: border-box; }
 html { font-size: var(--text-size); }
-body { margin: 0; font-size: 1rem; line-height: 1.5; padding-bottom: 2.4rem; }
+body { margin: 0; font-size: 1rem; line-height: 1.5; padding-bottom: var(--credits-height); }
 h1, h2, h3 { font-weight: normal; letter-spacing: 0.01em; margin: 0 0 0.4em; }
 h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin-top: 1.2em; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -42,7 +43,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .coming-up { padding: 0.4em 1.2em; font-size: 0.85rem; color: var(--ink-soft); border-top: 1px solid var(--paper-edge); }
 .coming-up span + span::before { content: ' · '; }
 /* The map-data credit (CC BY-NC-SA) stays visible above every screen, including full-screen views. */
-.credits { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; margin: 0; padding: 0.4em 1.2em; font-size: 0.75rem; color: var(--ink-soft); background: var(--paper-dark); border-top: 1px solid var(--paper-edge); }
+.credits { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; padding: 0.4em 1.2em; font-size: 0.75rem; color: var(--ink-soft); background: var(--paper-dark); border-top: 1px solid var(--paper-edge); }
 .banner { background: #f3e2c7; border: 1px solid var(--paper-edge); padding: 0.5em 0.8em; }
 .loading, .fatal, .start-screen { max-width: 40rem; margin: 10vh auto; padding: 0 1.2em; }
 @media (max-width: 900px) { .desk { grid-template-columns: 1fr; } }
@@ -71,7 +72,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 
 /* Event window */
 .event-window { background: #fbf8f1; border: 1px solid var(--paper-edge); padding: 1em 1.2em; box-shadow: 0 2px 8px rgba(43, 42, 38, 0.15); position: relative; }
-.event-window.expanded { position: fixed; inset: 0 0 2.4rem 0; z-index: 10; overflow: auto; padding: 2em max(1.5em, calc((100vw - 52rem) / 2)); box-shadow: none; }
+.event-window.expanded { position: fixed; inset: 0 0 var(--credits-height) 0; z-index: 10; overflow: auto; padding: 2em max(1.5em, calc((100vw - 52rem) / 2)); box-shadow: none; }
 .ew-head { display: flex; justify-content: space-between; gap: 1em; }
 .decider { font-size: 0.9rem; color: var(--ink-soft); margin: 0; }
 .badge-draft { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; background: #e9c46a; padding: 0.1em 0.5em; border-radius: 2px; }
@@ -84,13 +85,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .proposed, .note { color: var(--ink-soft); font-style: italic; }
 .sources { font-size: 0.85rem; padding-left: 1.2em; }
 .confirm { margin-top: 1em; background: var(--paper); border: 2px solid var(--accent); padding: 1em; display: grid; gap: 0.5em; justify-items: start; }
-.expanded .confirm { position: fixed; inset: auto 2em 4em auto; max-width: 26rem; }
+.expanded .confirm { position: fixed; inset: auto 2em calc(var(--credits-height) + 1.5rem) auto; max-width: 26rem; }
 .confirm .hint { font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
 .confirm-actions { display: flex; gap: 0.5em; }
 
 /* Result and report */
 .result-panel, .phase-report { background: #fbf8f1; border: 1px solid var(--paper-edge); padding: 1em 1.2em; }
-.phase-report { position: fixed; inset: 0 0 2.4rem 0; z-index: 10; overflow: auto; padding: 2em max(1.5em, calc((100vw - 52rem) / 2)); }
+.phase-report { position: fixed; inset: 0 0 var(--credits-height) 0; z-index: 10; overflow: auto; padding: 2em max(1.5em, calc((100vw - 52rem) / 2)); }
 .changes { display: flex; flex-wrap: wrap; gap: 0.4em; list-style: none; padding: 0; }
 .change { font-size: 0.8rem; padding: 0.1em 0.5em; border-radius: 2px; background: var(--paper-dark); }
 .what-happened { border-top: 1px solid var(--paper-edge); margin-top: 1em; padding-top: 0.6em; }
@@ -107,8 +108,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .tension-value { font-variant-numeric: tabular-nums; }
 
 /* Dialogs: the backdrop stops above the credit line, which must stay uncovered */
-.dialog-backdrop { position: fixed; inset: 0 0 2.4rem 0; z-index: 30; background: rgba(43, 42, 38, 0.35); }
-.dialog { position: fixed; z-index: 31; top: 6vh; left: 50%; transform: translateX(-50%); width: min(40rem, calc(100vw - 2rem)); max-height: calc(94vh - 3.4rem); overflow: auto; background: #fbf8f1; border: 1px solid var(--paper-edge); padding: 1em 1.2em; box-shadow: 0 6px 24px rgba(43, 42, 38, 0.3); }
+.dialog-backdrop { position: fixed; inset: 0 0 var(--credits-height) 0; z-index: 30; background: rgba(43, 42, 38, 0.35); }
+.dialog { position: fixed; z-index: 31; top: 6vh; left: 50%; transform: translateX(-50%); width: min(40rem, calc(100vw - 2rem)); max-height: calc(94vh - var(--credits-height) - 1rem); overflow: auto; background: #fbf8f1; border: 1px solid var(--paper-edge); padding: 1em 1.2em; box-shadow: 0 6px 24px rgba(43, 42, 38, 0.3); }
 .dialog-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
 .dialog-actions { display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 1em; }
 .setting { border: none; padding: 0; margin: 0 0 1em; display: grid; gap: 0.3em; }
@@ -158,7 +159,7 @@ input[type='radio']:focus-visible, input[type='checkbox']:focus-visible { outlin
 /* Narrow screens (spec §7.4): the tile and the result become a sheet sliding up from the bottom;
    full screen stays full screen. The sheet stops above the credit line. */
 @media (max-width: 700px) {
-  .side { position: fixed; left: 0; right: 0; bottom: 3.2rem; z-index: 5; max-height: 60vh; overflow: auto; }
+  .side { position: fixed; left: 0; right: 0; bottom: calc(var(--credits-height) + 0.8rem); z-index: 5; max-height: 60vh; overflow: auto; }
   .side .event-window:not(.expanded), .side .result-panel { border-radius: 10px 10px 0 0; box-shadow: 0 -4px 16px rgba(43, 42, 38, 0.2); animation: sheet-in 0.25s ease-out; }
   .desk { padding-bottom: 62vh; }
   .top-bar .menu { width: 100%; overflow-x: auto; }

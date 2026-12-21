@@ -152,6 +152,19 @@ test('the country panel opens from the keyboard and from the map', async ({ page
   await expect(page.getByRole('dialog')).toContainText('Bloc');
 });
 
+test('at larger text a dialog stops above the credit line', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Settings' });
+  await dialog.getByLabel('Larger').check();
+  await expectCreditUncovered(page);
+  const creditsTop = (await page.locator('.credits').boundingBox())!.y;
+  for (const selector of ['.dialog-backdrop', '.dialog']) {
+    const box = (await page.locator(selector).boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(creditsTop + 1);
+  }
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
@@ -165,6 +178,28 @@ test.describe('on a phone', () => {
     await expectCreditUncovered(page);
     await page.getByRole('button', { name: 'Read the full context ⤢', exact: true }).click();
     await expect(page.locator('section.event-window.expanded')).toBeVisible();
+    await expectCreditUncovered(page);
+  });
+
+  test('the About dialog leaves the wrapped credit line uncovered', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'About' }).click();
+    await expect(page.getByRole('dialog', { name: 'About', exact: true })).toBeVisible();
+    expect((await page.locator('.credits').boundingBox())!.height).toBeGreaterThan(40);
+    await expectCreditUncovered(page);
+    const creditsTop = (await page.locator('.credits').boundingBox())!.y;
+    const dialog = (await page.locator('.dialog').boundingBox())!;
+    expect(dialog.y + dialog.height).toBeLessThanOrEqual(creditsTop + 1);
+  });
+
+  test('the expanded event window stops above the credit line', async ({ page }) => {
+    await begin(page);
+    await page.getByRole('button', { name: 'Read the full context ⤢', exact: true }).click();
+    const expanded = page.locator('section.event-window.expanded');
+    await expect(expanded).toBeVisible();
+    const box = (await expanded.boundingBox())!;
+    const creditsTop = (await page.locator('.credits').boundingBox())!.y;
+    expect(box.y + box.height).toBeLessThanOrEqual(creditsTop + 1);
     await expectCreditUncovered(page);
   });
 });
