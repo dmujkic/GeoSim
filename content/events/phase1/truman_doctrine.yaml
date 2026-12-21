@@ -1,0 +1,82 @@
+events:
+  - id: truman_doctrine
+    type: anchor
+    window: { from: 1947-03, to: 1947-03 }
+    location: { country: GRC, point: [23.7, 37.98] }
+    decider: USA
+    title: Britain pulls out of Greece
+    summary: Britain can no longer pay to support Greece against a communist insurgency. Will the United States take over?
+    context:
+      whyNow: >-
+        In February 1947 the British government told Washington that from 31 March it would stop its military
+        and economic aid to the Greek government, which was fighting a civil war against the Greek Communist
+        Party. Turkey, under Soviet pressure over the Turkish Straits, had also relied on British help. Truman
+        must decide what to ask of a Congress controlled by the Republicans.
+      actors: [Harry S. Truman, Dean Acheson, George C. Marshall, Arthur Vandenberg, George F. Kennan]
+      background: >-
+        By 1947 hopes of a lasting deal with Moscow had faded: Soviet troops had been slow to leave Iran, and
+        Moscow had pressed Turkey for bases and transit rights through the Straits. Washington believed the
+        Soviet Union was behind the Greek communists. In fact Stalin had refrained from helping them and had
+        pushed Tito to do the same; the Greek communists were helped by Yugoslavia against Stalin's wishes.
+    historiansDebate: >-
+      Many historians date the start of the Cold War to Truman's speech of 12 March 1947. They disagree over
+      whether its sweeping language was necessary. Marshall and Kennan criticised the draft for excess
+      rhetoric; Truman, following Senator Vandenberg's advice, believed Congress would only pay if the threat
+      was played up. Some historians also stress Western interest in Middle Eastern oil, which was deliberately
+      left out of the speech.
+    whatHappened: >-
+      On 12 March 1947 Truman asked Congress for $400 million in aid to Greece and Turkey and declared that the
+      United States must "support free peoples who are resisting attempted subjugation by armed minorities or
+      by outside pressures." Congress approved the aid in May 1947 by a large majority. American aid helped the
+      Greek government defeat the communist insurgency, and the doctrine became the basis of American policy
+      of containment.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Truman Doctrine, 1947"'
+        url: https://history.state.gov/milestones/1945-1952/truman-doctrine
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Truman Doctrine"'
+        url: https://en.wikipedia.org/wiki/Truman_Doctrine
+        accessed: 2026-12-21
+      - citation: 'Yale Law School, The Avalon Project, "President Harry S. Truman''s Address Before a Joint Session of Congress, March 12, 1947"'
+        url: https://avalon.law.yale.edu/20th_century/trudoc.asp
+        accessed: 2026-12-21
+    codexLinks: [harry_truman, truman_doctrine_term, containment, george_kennan, dean_acheson]
+    review: { status: draft }
+    options:
+      - id: doctrine
+        label: Aid Greece and Turkey, and proclaim a doctrine
+        description: Ask Congress for $400 million and declare a policy of supporting free peoples against subjugation everywhere.
+        proposedBy: Harry S. Truman, on Senator Vandenberg's advice
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Congress votes the money. American aid and advisers reach Greece and Turkey, and Moscow reads the
+          speech as a declaration of rivalry.
+        effects: { GRC.stability: 8, GRC.alignmentStrength: 15, TUR.alignmentStrength: 20, world.tension: 6, relations.SUN:USA: -10 }
+        setFlags: [truman_doctrine]
+        setCountry: { TUR: { alignment: west } }
+      - id: quiet_aid
+        label: Send the aid without the sweeping doctrine
+        description: Ask for aid to Greece and Turkey as a practical step, without promising to back free peoples everywhere.
+        proposedBy: George C. Marshall and George F. Kennan, who criticised the draft's rhetoric
+        plausibility: real
+        plausibilityNote: >-
+          Marshall and Kennan criticised the draft speech for excess rhetoric. Truman feared Congress would not
+          pay unless the threat was dramatised.
+        outcomeText: >-
+          Congress hesitates, then approves a smaller package. Greece and Turkey get help, and the rivalry with
+          Moscow stays less ideological for now.
+        effects: { GRC.stability: 4, GRC.alignmentStrength: 8, TUR.alignmentStrength: 10, world.tension: 2, relations.SUN:USA: -3 }
+        setFlags: [truman_aid_only]
+      - id: leave_it
+        label: Leave Greece to Britain and the UN
+        description: Decline to take over Britain's role and urge London and the United Nations to find another way.
+        plausibility: real
+        plausibilityNote: >-
+          Republicans controlled Congress, and isolationists such as Taft doubted that the United States should
+          take on commitments in the Mediterranean.
+        outcomeText: >-
+          British aid ends on schedule. The Greek government loses ground to the guerrillas, and Turkey faces
+          Soviet pressure alone.
+        effects: { GRC.stability: -12, GRC.alignmentStrength: -15, TUR.stability: -5, world.tension: -2 }
+        setFlags: [greece_left_to_britain]

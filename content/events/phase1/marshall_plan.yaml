@@ -1,0 +1,82 @@
+events:
+  - id: marshall_plan
+    type: anchor
+    window: { from: 1947-07, to: 1947-07 }
+    priority: 1
+    location: { country: FRA, point: [2.35, 48.86] }
+    decider: SUN
+    title: The Marshall Plan offer
+    summary: The United States offers aid to rebuild all of Europe, the Soviet Union included. How should Moscow answer?
+    context:
+      whyNow: >-
+        On 5 June 1947, at Harvard University, Secretary of State Marshall called for a comprehensive programme
+        to rebuild Europe after a harsh winter of economic decline. Aid was offered to the Soviet Union and its
+        neighbours too. Molotov has come to Paris to discuss the terms with Britain and France, and
+        Czechoslovakia and Poland have shown interest.
+      actors: [Joseph Stalin, Vyacheslav Molotov, George C. Marshall, Jan Masaryk]
+      background: >-
+        Stalin was at first open to the offer and told Eastern European governments not to reject economic
+        conditions. He changed course when he learned that credit would come only with economic cooperation
+        across Europe and that aid would also go to all of Germany. Molotov had already warned in 1946 that
+        American capital, given a free hand, would become master of the small, war-ruined states.
+    historiansDebate: >-
+      Historians debate whether the offer to the Soviet Union was sincere. The State Department's historians
+      note that Congress would probably not have funded the plan so generously if aid had gone to communist
+      countries, and the Soviet Union was invited to the July conference on the understanding that it would probably refuse. Others stress that
+      Stalin's fear of American economic influence in Eastern Europe, and his unwillingness to open Soviet
+      society to Westerners, made refusal almost certain.
+    whatHappened: >-
+      On Stalin's orders Molotov rejected the plan in Paris. Czechoslovakia's foreign minister Jan Masaryk was
+      summoned to Moscow and berated for considering it, and the Czechoslovak and Polish delegations stayed
+      away from the July conference; the other Eastern European states refused too. The Marshall Plan went
+      ahead for Western Europe alone, eventually providing over $12 billion. Moscow built its own system of
+      trade agreements, later Comecon.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Marshall Plan, 1948"'
+        url: https://history.state.gov/milestones/1945-1952/marshall-plan
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Marshall Plan"'
+        url: https://en.wikipedia.org/wiki/Marshall_Plan
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Molotov Plan"'
+        url: https://en.wikipedia.org/wiki/Molotov_Plan
+        accessed: 2026-12-21
+    codexLinks: [marshall_plan_term, vyacheslav_molotov, jan_masaryk, joseph_stalin, george_marshall]
+    review: { status: draft }
+    options:
+      - id: reject
+        label: Reject the plan and keep Eastern Europe out
+        description: Walk out of the Paris talks and make sure no country in the Soviet sphere takes American aid.
+        proposedBy: Joseph Stalin
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Molotov walks out. Prague and Warsaw are told to stay away, and Europe's economic division hardens
+          into a political one.
+        effects: { world.tension: 6, POL.economy: -3, CSK.economy: -3, CSK.alignmentStrength: 10, FRA.economy: 6, ITA.economy: 6, GBR.economy: 5, DEU.economy: 5, NLD.economy: 5, relations.SUN:USA: -10 }
+        setFlags: [marshall_plan, marshall_soviet_boycott]
+        setCountry: { CSK: { alignment: east } }
+      - id: join
+        label: Join the talks and bargain for better terms
+        description: Take part, demand aid without conditions on how the Soviet economy is run, and see what Washington will give.
+        plausibility: real
+        plausibilityNote: >-
+          Stalin at first told Eastern European governments to accept conditions and planned to take part.
+          Molotov reported that the conditions for credit were not negotiable.
+        outcomeText: >-
+          Long, bitter talks follow. Congress balks at aid for communist governments, and the plan that emerges
+          is smaller and slower, but the door between East and West stays open a little longer.
+        effects: { world.tension: -3, FRA.economy: 3, ITA.economy: 3, GBR.economy: 3, DEU.economy: 3, NLD.economy: 3, POL.economy: 3, CSK.economy: 4, SUN.economy: 3, relations.SUN:USA: 5 }
+        setFlags: [marshall_plan, marshall_soviet_join]
+      - id: let_east_join
+        label: Stay out, but let Eastern Europe decide for itself
+        description: Refuse aid for the Soviet Union but allow Czechoslovakia and Poland to take part if they wish.
+        plausibility: real
+        plausibilityNote: >-
+          Czechoslovakia was eager to accept and Poland seemed ready to follow. Stalin feared this would pull
+          them out of the Soviet sphere, which is why he stopped them.
+        outcomeText: >-
+          Czechoslovakia and Poland join the Paris conference. Aid flows east, and so does Western influence;
+          Moscow's grip on its neighbours loosens.
+        effects: { world.tension: 1, FRA.economy: 6, ITA.economy: 6, GBR.economy: 5, DEU.economy: 5, NLD.economy: 5, POL.economy: 5, CSK.economy: 6, CSK.alignmentStrength: -10, POL.alignmentStrength: -15, relations.SUN:USA: -3 }
+        setFlags: [marshall_plan, marshall_east_allowed]

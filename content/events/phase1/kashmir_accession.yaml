@@ -1,0 +1,85 @@
+events:
+  - id: kashmir_accession
+    type: echo
+    window: { from: 1947-10, to: 1947-10 }
+    location: { country: IND, point: [74.8, 34.1] }
+    decider: IND
+    requires: { flag: india_partitioned }
+    title: Kashmir asks for help
+    summary: Tribal militias from Pakistan are advancing on Srinagar. The Maharaja of Kashmir asks India for troops.
+    context:
+      whyNow: >-
+        When British rule ended, the princely states were left to join India or Pakistan, or to stay
+        independent. Maharaja Hari Singh, a Hindu ruler of a mostly Muslim state, had not decided. Facing an
+        uprising among his Muslim subjects in Poonch, he lost control of parts of the west. On 22 October 1947
+        tribal militias from Pakistan's frontier crossed into the state and moved on the capital, Srinagar. The
+        Maharaja asked India for help; India offered it only if he signed an Instrument of Accession.
+      actors: [Hari Singh, Jawaharlal Nehru, Lord Mountbatten, Muhammad Ali Jinnah]
+      background: >-
+        The Kashmir Valley was over 90 per cent Muslim, while Jammu had a large Hindu population in its eastern
+        districts and Ladakh was largely Buddhist. Both new states claimed Kashmir. The tribal militias stalled
+        at Baramulla, where they turned to plunder.
+    historiansDebate: >-
+      The legitimacy of the accession remains disputed. Pakistan's governor-general Jinnah called it
+      fraudulent, signed while a standstill agreement with Pakistan was in force; India points to the tribal
+      invasion as the immediate cause and to the signed Instrument. Historians also debate how far Pakistan's
+      government directed the invasion, and why the promised vote of the people was never held.
+    whatHappened: >-
+      Hari Singh signed the Instrument of Accession on 26 October 1947. The next day Mountbatten, now India's
+      governor-general, accepted it, writing that the state's accession should be settled by a reference to
+      the people once order was restored. Indian troops were flown into Srinagar. On 1 January 1948 India took
+      the case to the UN Security Council, saying it was ready to hold a plebiscite. The war ended in a
+      UN-mediated ceasefire on 1 January 1949, with Kashmir divided along the front line; the plebiscite never
+      took place.
+    sources:
+      - citation: 'Wikipedia, "Indo-Pakistani war of 1947–1948"'
+        url: https://en.wikipedia.org/wiki/Indo-Pakistani_war_of_1947%E2%80%931948
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Instrument of Accession (Jammu and Kashmir)"'
+        url: https://en.wikipedia.org/wiki/Instrument_of_Accession_(Jammu_and_Kashmir)
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "United Nations Security Council Resolution 47"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_47
+        accessed: 2026-12-21
+      - citation: 'United Nations Peacekeeping, "UNMOGIP: United Nations Military Observer Group in India and Pakistan"'
+        url: https://peacekeeping.un.org/en/mission/unmogip
+        accessed: 2026-12-21
+    codexLinks: [jawaharlal_nehru, lord_mountbatten, muhammad_ali_jinnah, princely_states]
+    review: { status: draft }
+    options:
+      - id: accept_accession
+        label: Accept the accession and fly in troops
+        description: Take Kashmir into India on the Maharaja's signature, send troops by air, and promise a vote of the people later.
+        proposedBy: Jawaharlal Nehru
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Indian troops land at Srinagar and hold the valley. Pakistan calls the accession a fraud, and a war
+          between the two new states begins.
+        effects: { IND.stability: -5, PAK.stability: -5, IND.military: 3, world.tension: 4, relations.IND:PAK: -30 }
+        setFlags: [kashmir_war]
+        startWar: { id: first_kashmir_war, sides: [[IND], [PAK]], casualties: 2000 }
+        later:
+          - { in: 14m, endWar: first_kashmir_war, setFlags: [kashmir_ceasefire], effects: { world.tension: -2 } }
+      - id: go_to_un
+        label: Take the crisis straight to the UN
+        description: Refuse to send troops before the UN Security Council has heard the case, and ask it to stop the invasion.
+        plausibility: real
+        plausibilityNote: >-
+          India did take the dispute to the Security Council, but only on 1 January 1948, after its troops had
+          secured Srinagar. Going first would have left the capital exposed to the militias.
+        outcomeText: >-
+          The Security Council debates while the militias press on. Much of the state falls under Pakistani
+          control before any ceasefire.
+        effects: { IND.stability: -8, PAK.stability: -3, world.tension: 2, relations.IND:PAK: -15 }
+        setFlags: [kashmir_un_first]
+      - id: stay_out
+        label: Refuse the accession and stay out
+        description: Tell the Maharaja that India will not take sides in a princely state's quarrel.
+        plausibility: speculative
+        plausibilityNote: Nehru was determined to keep Kashmir in India; no Indian government of 1947 is likely to have stood aside.
+        outcomeText: >-
+          The Maharaja's government collapses. Kashmir passes to Pakistan amid fighting, and Indian opinion is
+          furious with its leaders.
+        effects: { IND.stability: -10, PAK.stability: 3, relations.IND:PAK: -10 }
+        setFlags: [kashmir_to_pakistan]

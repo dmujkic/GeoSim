@@ -1,0 +1,82 @@
+events:
+  - id: indonesia_police_action
+    type: anchor
+    window: { from: 1947-07, to: 1947-07 }
+    location: { country: IDN, point: [106.8, -6.2] }
+    decider: NLD
+    title: The Dutch and the Indonesian Republic
+    summary: Talks with the Indonesian Republic are deadlocked. Dutch commanders and planters want to take back Java and Sumatra by force.
+    context:
+      whyNow: >-
+        Sukarno declared Indonesia's independence on 17 August 1945, two days after Japan's surrender, and the
+        Dutch set out to restore their rule. Under the Linggadjati agreement, signed in March 1947, the
+        Netherlands recognised the Republic's de facto authority in Java, Madura and Sumatra within a planned
+        loose federation under Dutch control. Now the agreement is deadlocked. A Dutch ultimatum to the Republic
+        expired on 16 July 1947.
+      actors: [Sukarno, Mohammad Hatta, Louis Beel, Hubertus van Mook, Simon Spoor]
+      background: >-
+        Some 100,000 Dutch troops, many of them conscripts, had been built up in Indonesia without being used,
+        at great cost to a country ruined by the war. The plantations of Java and Sumatra, a prime source of
+        foreign currency, were in Republican or militia hands. The Dutch planters' lobby and the army commander,
+        General Spoor, urged military action; in the Dutch parliament only the Communist Party opposed it.
+    historiansDebate: >-
+      The Dutch called the offensive a "police action", a misleading term that suggested limited force;
+      Indonesian history books call it the First Dutch Military Aggression. Historians stress its economic
+      aim, signalled by the code name Product, and argue that it was counterproductive: the Dutch army
+      underestimated Indonesian resistance, and the violence spurred guerrilla warfare rather than ending it.
+    whatHappened: >-
+      On 21 July 1947 the Dutch launched Operation Product, in violation of the Linggadjati agreement, and took
+      large, economically productive parts of Java and Sumatra. Australia, India, the Soviet Union and the
+      United States backed the Republic at the UN, and the Security Council set up a Committee of Good Offices.
+      The Renville agreement of January 1948 fixed a ceasefire along the line of the Dutch advance, leaving the
+      Republic cut off and short of food and supplies.
+    sources:
+      - citation: '"Dutch-Indonesian Wars", Encyclopedia of Modern Asia, via Encyclopedia.com'
+        url: https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/dutch-indonesian-wars
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Operation Product"'
+        url: https://en.wikipedia.org/wiki/Operation_Product
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Indonesian National Revolution"'
+        url: https://en.wikipedia.org/wiki/Indonesian_National_Revolution
+        accessed: 2026-12-21
+    codexLinks: [sukarno, linggadjati_agreement, un_security_council]
+    review: { status: draft }
+    options:
+      - id: offensive
+        label: Launch a "police action"
+        description: Send the army against Republican territory to seize the plantations, ports and cities of Java and Sumatra.
+        proposedBy: General Simon Spoor and the Dutch planters' lobby
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Dutch columns take the plantations and most cities within two weeks. The Republic fights on from the
+          countryside, and the case goes to the UN Security Council.
+        effects: { IDN.stability: -12, IDN.economy: -5, NLD.economy: 2, NLD.stability: -3, world.decolonization: -3, world.tension: 2 }
+        setFlags: [dutch_police_action]
+        startWar: { id: indonesian_revolution, sides: [[NLD], [IDN]], casualties: 20000 }
+      - id: keep_linggadjati
+        label: Keep negotiating under Linggadjati
+        description: Hold back the army and keep working toward the federation the agreement promised.
+        plausibility: real
+        plausibilityNote: >-
+          The Netherlands had signed the agreement only months before. Keeping 100,000 idle troops in Indonesia
+          was ruinously expensive, which made patience hard to sell in The Hague.
+        outcomeText: >-
+          The ceasefire holds, uneasily. Militias and Dutch troops clash locally, and the cost of the army in
+          Indonesia keeps rising.
+        effects: { IDN.stability: 3, NLD.economy: -3, world.decolonization: 3 }
+        setFlags: [linggadjati_kept]
+      - id: recognise
+        label: Recognise the Republic's independence
+        description: Accept the Republic as an independent state and negotiate the terms of a Dutch withdrawal.
+        plausibility: speculative
+        plausibilityNote: >-
+          Almost no Dutch party supported giving up the colony in 1947; the economic interests at stake were
+          seen as vital to the Netherlands' recovery.
+        outcomeText: >-
+          The Dutch government falls, but a new one honours the decision. Indonesia becomes independent two
+          years early, and Dutch investors fear the worst.
+        effects: { IDN.stability: 10, IDN.freedom: 10, NLD.stability: -8, NLD.economy: -3, world.decolonization: 10 }
+        setFlags: [indonesia_recognised]
+        setCountry: { IDN: { government: republic, alignment: nonaligned, alignmentStrength: 30 } }

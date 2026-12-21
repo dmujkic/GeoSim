@@ -1,0 +1,80 @@
+events:
+  - id: palestine_partition
+    type: anchor
+    window: { from: 1947-11, to: 1947-11 }
+    location: { country: ISR, point: [35.2, 31.8] }
+    decider: GBR
+    title: The UN votes to partition Palestine
+    summary: The UN General Assembly has voted to divide Palestine into a Jewish and an Arab state. Britain, still in charge, must decide what to do.
+    context:
+      whyNow: >-
+        In February 1947 Britain announced that it would end its mandate and handed the problem to the United
+        Nations. On 29 November 1947 the General Assembly voted 33 to 13, with 10 abstentions, for Resolution
+        181: two states, Jewish and Arab, with Jerusalem under international control, after the mandate ended.
+        Britain abstained. Arab leaders rejected any partition, and fighting between Arabs and Jews in Palestine
+        is spreading.
+      actors: [The British government, David Ben-Gurion, Harry S. Truman]
+      background: >-
+        Britain had ruled Palestine since 1922 under a League of Nations mandate that included the Balfour
+        Declaration's promise of a Jewish national home. Large-scale Jewish immigration, swelling with Nazi
+        persecution, met Arab demands for independence, and a rebellion in 1937 was followed by violence from
+        both sides. Arabs made up two-thirds of the population; the plan gave the Jewish state 56 per cent of
+        the land. Britain had said it could not implement any plan not accepted by both Arabs and Jews.
+    historiansDebate: >-
+      Historians disagree over Britain's responsibility for what followed. Some argue that its refusal to
+      implement the plan or hand over in an orderly way left a vacuum in which war was certain. Others argue
+      that, with both communities armed and Arab states threatening to intervene, no outside power could have
+      imposed partition without a long war. The meaning of 1948 itself, Israel's War of Independence and the
+      Palestinian Nakba (catastrophe), remains deeply contested.
+    whatHappened: >-
+      Britain refused to enforce the plan and prepared to leave; the mandate ended in mid-May 1948. The plan was never implemented. A civil war broke out at once in Palestine and turned into a
+      regional war when the mandate ended. By the war's end Israel held about 77 per cent of mandate Palestine,
+      and over half of the Palestinian Arab population had fled or been expelled.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Creation of Israel, 1948"'
+        url: https://history.state.gov/milestones/1945-1952/creation-israel
+        accessed: 2026-12-21
+      - citation: 'United Nations, "History of the Question of Palestine"'
+        url: https://www.un.org/unispal/history/
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "United Nations Partition Plan for Palestine"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Partition_Plan_for_Palestine
+        accessed: 2026-12-21
+    codexLinks: [un_partition_plan, david_ben_gurion, nakba]
+    review: { status: draft }
+    options:
+      - id: withdraw
+        label: Refuse to enforce the plan and leave by May 1948
+        description: Keep order as far as possible, but do not impose partition on either side, and end the mandate on schedule.
+        proposedBy: The Attlee government
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          British forces pull back step by step. Arab and Jewish forces fight for towns and roads, and civilians
+          on both sides flee the violence.
+        effects: { GBR.economy: 2, world.tension: 4, world.decolonization: 3, ISR.stability: -10, EGY.stability: -3 }
+        setFlags: [british_withdrawal_palestine]
+      - id: enforce
+        label: Use British troops to carry out partition
+        description: Stay on long enough to draw the borders and hand power to the two new states, by force if needed.
+        plausibility: speculative
+        plausibilityNote: >-
+          Britain had told the UN it would not implement a plan that either side rejected, and its exhausted
+          economy and army could ill afford another war.
+        outcomeText: >-
+          British troops are attacked by both sides. Casualties mount, the cost soars, and Arab governments
+          turn against Britain.
+        effects: { GBR.economy: -5, GBR.stability: -5, EGY.alignmentStrength: -15, world.tension: 5, ISR.stability: -5 }
+        setFlags: [partition_enforced]
+      - id: trusteeship
+        label: Back a UN trusteeship instead of partition
+        description: Propose that Palestine be placed under a temporary UN trusteeship while a settlement is sought.
+        plausibility: real
+        plausibilityNote: >-
+          The U.S. State Department favoured a trusteeship with separate Jewish and Arab provinces rather than
+          states. Jewish leaders, who had won the partition vote, would have fiercely opposed it.
+        outcomeText: >-
+          Partition is put on hold. Fighting continues while diplomats argue, and neither Jewish nor Arab
+          leaders accept the new plan.
+        effects: { GBR.economy: -3, world.tension: 2, ISR.stability: -5 }
+        setFlags: [palestine_trusteeship]

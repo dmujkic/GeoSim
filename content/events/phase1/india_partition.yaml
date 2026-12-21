@@ -1,0 +1,92 @@
+events:
+  - id: india_partition
+    type: anchor
+    window: { from: 1947-06, to: 1947-06 }
+    location: { country: IND, point: [77.2, 28.6] }
+    decider: GBR
+    title: Ending British rule in India
+    summary: Britain has promised to leave India by June 1948. The last viceroy proposes partition, and much sooner.
+    context:
+      whyNow: >-
+        Clement Attlee's Labour government, its treasury exhausted by the war, had decided to end British rule
+        and transfer power no later than June 1948. The 1946 Cabinet Mission's plan for a united, federal India
+        had failed amid distrust between the Indian National Congress and the Muslim League. The new viceroy,
+        Lord Mountbatten, was told to avoid partition if he could. By spring 1947 he had concluded that a deal
+        on unity was impossible, and he is ready to announce a plan to divide the country.
+      actors: [Clement Attlee, Lord Mountbatten, Jawaharlal Nehru, Muhammad Ali Jinnah, Vallabhbhai Patel, Mahatma Gandhi]
+      background: >-
+        Violence was already spreading. On 16 August 1946, Jinnah's call for a "Direct Action Day" in support of
+        Pakistan dissolved into rioting across north India in which thousands died. The last months of British
+        rule also saw a naval mutiny, strikes and mass demonstrations, while the forces at the government's
+        disposal were shrinking.
+    historiansDebate: >-
+      Historians argue over whether the speed of the British withdrawal caused or prevented bloodshed. Critics
+      say Mountbatten's haste, and the delay in announcing the new border until after independence, left
+      communities unprotected and let Britain avoid responsibility for the worst violence. Others argue that
+      leaders on all sides were losing control and that delay would have meant civil war. Whether Jinnah truly
+      wanted a separate state, or used the demand as a bargaining chip for a loose federation, is also debated.
+    whatHappened: >-
+      Mountbatten announced the plan on 3 June 1947 and advanced the handover to August. Pakistan and India
+      became independent on 14 and 15 August 1947; the border, drawn in haste by the British lawyer Cyril
+      Radcliffe, was announced only on 17 August. Punjab and Bengal were divided. Between 12 and 20 million
+      people were displaced, and estimates of the dead range from two hundred thousand to two million. The
+      princely states were left to choose between India and Pakistan.
+    sources:
+      - citation: 'Crispin Bates, "The Hidden Story of Partition and its Legacies", BBC History'
+        url: https://www.bbc.co.uk/history/british/modern/partition1947_01.shtml
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Partition of India"'
+        url: https://en.wikipedia.org/wiki/Partition_of_India
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "1946 Cabinet Mission to India"'
+        url: https://en.wikipedia.org/wiki/1946_Cabinet_Mission_to_India
+        accessed: 2026-12-21
+    codexLinks: [clement_attlee, lord_mountbatten, jawaharlal_nehru, muhammad_ali_jinnah, cabinet_mission]
+    review: { status: draft }
+    options:
+      - id: partition_now
+        label: Partition India and hand over power in August
+        description: Divide British India into India and Pakistan and transfer power within weeks, not a year.
+        proposedBy: Lord Mountbatten
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          India and Pakistan become independent in mid-August. Within days Punjab and Bengal erupt in killing,
+          and millions flee across the new border.
+        effects: { IND.stability: -15, PAK.stability: -20, IND.freedom: 25, PAK.freedom: 15, world.decolonization: 12, GBR.economy: 2 }
+        setFlags: [india_partitioned]
+        setCountry:
+          IND: { alignment: nonaligned, alignmentStrength: 30, government: democracy }
+          PAK: { alignment: nonaligned, alignmentStrength: 20, government: dominion }
+      - id: keep_1948_date
+        label: Partition, but keep the June 1948 deadline
+        description: Accept division but take the full year to plan borders, move troops and protect minorities.
+        plausibility: real
+        plausibilityNote: >-
+          June 1948 was the government's own deadline. Mountbatten feared that waiting would only let violence
+          and the collapse of authority spread further.
+        outcomeText: >-
+          Britain stays another year. Border commissions work more slowly, but riots continue and British
+          troops are stretched thin.
+        effects: { IND.stability: -8, PAK.stability: -10, GBR.economy: -3, world.decolonization: 4 }
+        setFlags: [india_transfer_1948]
+        later:
+          - in: 10m
+            effects: { IND.freedom: 25, PAK.freedom: 15, world.decolonization: 8 }
+            setFlags: [india_partitioned]
+            setCountry:
+              IND: { alignment: nonaligned, alignmentStrength: 30, government: democracy }
+              PAK: { alignment: nonaligned, alignmentStrength: 20, government: dominion }
+      - id: union_attempt
+        label: Make one last push for a united India
+        description: Revive the Cabinet Mission plan for a loose federation and refuse partition for now.
+        proposedBy: The Cabinet Mission and, at first, Mountbatten's own instructions
+        plausibility: real
+        plausibilityNote: >-
+          Attlee's instructions were to keep India united if possible. By 1947 Congress and the Muslim League
+          could not agree on how a federation would work.
+        outcomeText: >-
+          Talks resume, but neither Congress nor the League will give ground. Communal violence grows while the
+          deadline approaches.
+        effects: { IND.stability: -12, PAK.stability: -12, GBR.stability: -3 }
+        setFlags: [india_union_attempt]
