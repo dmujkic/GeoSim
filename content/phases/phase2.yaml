@@ -1,19 +1,29 @@
 # Phase 2 starts in January 1950.
-# The starting world is derived from where phase 1's historical path ends (npm run content:derive-start -- 2),
-# so starting from history matches continuing a world that followed history. Then, by hand, the real changes
-# by 1950 that phase 1 has no events for: the Federal Republic and the GDR were founded in 1949; Italy, France
-# and Poland had their postwar governments; North Korea had built an army; the People's Republic was hostile
-# to the United States, and the mainland civil war was over. New in phase 2: Taiwan (the Republic of China after
-# 1949), Guatemala, and South Vietnam (whose territory is on the map only from the 1954 partition; its values
-# stand for the French-backed State of Vietnam's south until then). Values are game-design judgements, as in phase 1.
+# Its historical start is derived (npm run content:derive-start -- 2): phase 1's historical end, continued
+# into phase 2 exactly as a player's world is. Continuing adds the countries new in phase 2 (Taiwan, the
+# Republic of China after 1949; Guatemala; South Vietnam, whose territory is on the map only from the 1954
+# partition) with their values and relations, takes populations from this file, and applies `transition`:
+# the real changes by 1950 that phase 1 has no events for (the Federal Republic and the GDR founded in 1949,
+# Italy's, France's and Poland's postwar governments, North Korea's new army). So "start from history" and
+# "continue a world that followed history" are the same world. Values are game-design judgements, as in phase 1.
 id: 2
 name: The hot edges
 start: 1950-01
 end: 1955-12
+# Changes by 1950 that phase 1 has no events for, applied when a world continues from phase 1.
+transition:
+  effects: { PRK.military: 30, KOR.military: 10 }
+  setCountry:
+    DEU: { government: democracy, alignmentStrength: 60 }
+    DDR: { government: communist, alignmentStrength: 60 }
+    ITA: { government: democracy }
+    FRA: { government: democracy }
+    POL: { government: communist, alignmentStrength: 75 }
+    CHN: { alignmentStrength: 80 }
 historicalStart:
   world: { tension: 58, nuclearRisk: 28, decolonization: 44 }
   flags: [baruch_plan, berlin_airlift, british_withdrawal_palestine, china_aid_ended, china_mediation, czech_coup, dutch_police_action, dutch_second_offensive, elysee_accords, germany_rebuilding, greek_border_closed, hbomb_program, india_partitioned, indochina_war, indonesia_independent, iran_crisis_un, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, kashmir_ceasefire, kashmir_war, korea_occupation_zones, korea_separate_elections, marshall_plan, marshall_soviet_boycott, nato_founded, occupation_zones, prc_proclaimed, soviet_bomb, tito_split, truman_doctrine]
-  relations: { "SUN:USA": -25, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35, "CHN:USA": -40, "CHN:SUN": 70, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": -15, "TWN:USA": 60 }
+  relations: { "SUN:USA": -25, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35, "CHN:USA": -40, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": -15, "CHN:SUN": 70, "TWN:USA": 60 }
   wars:
     - { id: first_indochina_war, sides: [[FRA], [VNM]], start: 1946-11, casualties: 50000 }
   countries:

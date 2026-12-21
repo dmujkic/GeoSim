@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createWorld, choose, historicalOption, endPhase, replay } from '../src/game';
 import { getEvent } from '../src/content';
+import { clone } from '../src/state';
 import type { ContentBundle } from '../src/types';
 import { fixtureContent } from './fixture-content';
 
@@ -49,6 +50,33 @@ describe('createWorld', () => {
     expect(w.countries.TWN).toEqual(twn);
     expect(w.countries.DEU!.economy).toBe(77);
     expect(createWorld(content, 1).countries.TWN).toBeUndefined();
+  });
+
+  it('applies the phase transition, the new populations and new countries\' relations when continuing', () => {
+    const phase1 = fixtureContent.phases[0]!;
+    const start2 = clone(phase1.historicalStart);
+    start2.countries.TWN = { ...start2.countries.DEU!, population: 8 };
+    start2.countries.USA = { ...start2.countries.USA!, population: 150 };
+    start2.relations = { ...start2.relations, 'TWN:USA': 60 };
+    const content: ContentBundle = {
+      ...fixtureContent,
+      countries: [...fixtureContent.countries, { id: 'TWN', name: 'Taiwan', fromPhase: 2 }],
+      phases: [
+        phase1,
+        {
+          ...phase1, id: 2, name: 'Phase 2', start: '1947-01', end: '1947-12', historicalStart: start2,
+          transition: { effects: { 'DEU.military': 30 }, setCountry: { DEU: { government: 'democracy' } } },
+        },
+      ],
+    };
+    const prev = { ...createWorld(content, 1), date: '1946-12' };
+    const w = createWorld(content, 2, prev);
+    expect(w.countries.DEU!.military).toBe(prev.countries.DEU!.military + 30);
+    expect(w.countries.DEU!.government).toBe('democracy');
+    expect(w.countries.USA!.population).toBe(150);
+    expect(w.relations['TWN:USA']).toBe(60);
+    // A historical start does not apply the transition: its values already include the changes.
+    expect(createWorld(content, 2).countries.DEU!.military).toBe(start2.countries.DEU!.military);
   });
 
   it('normalizes relation keys from the historical start', () => {

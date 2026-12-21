@@ -47,12 +47,12 @@ export function validateContent(b: ContentBundle): Issue[] {
     if (!flagIds.has(flag)) error(`${where}: unknown flag "${flag}"`, eventId);
   };
   const firstPhase = new Map(b.countries.map((c) => [c.id, c.fromPhase ?? 1]));
-  /** The phase of the event being checked, so that countries of later phases are rejected. */
-  let eventPhase: number | undefined;
+  /** The phase of the event or phase start being checked, so that countries of later phases are rejected. */
+  let currentPhase: number | undefined;
   const checkCountry = (code: string, where: string, eventId?: string) => {
     if (!countryIds.has(code)) error(`${where}: unknown country "${code}"`, eventId);
-    else if (eventPhase !== undefined && (firstPhase.get(code) ?? 1) > eventPhase) {
-      error(`${where}: country "${code}" does not exist in phase ${eventPhase}`, eventId);
+    else if (currentPhase !== undefined && (firstPhase.get(code) ?? 1) > currentPhase) {
+      error(`${where}: country "${code}" does not exist in phase ${currentPhase}`, eventId);
     }
   };
   /** Checks the path and returns whether it is numeric (undefined if invalid). */
@@ -98,6 +98,7 @@ export function validateContent(b: ContentBundle): Issue[] {
       if (from > phase.id && start.countries[id]) error(`${where}: historicalStart has country "${id}", which starts in phase ${from}`);
     }
     for (const id of Object.keys(start.countries)) checkCountry(id, `${where} historicalStart`);
+    currentPhase = phase.id;
     start.flags.forEach((f) => checkFlag(f, `${where} historicalStart`));
     for (const key of Object.keys(start.relations)) {
       const [a = '', b = ''] = key.split(':'); // the schema guarantees "XXX:YYY"
@@ -111,10 +112,17 @@ export function validateContent(b: ContentBundle): Issue[] {
       if (warSeen.has(w.id)) error(`${where} wars: duplicate war id "${w.id}"`);
       warSeen.add(w.id);
     }
+    if (phase.transition) checkEffect(phase.transition, `${where} transition`, '');
+    currentPhase = undefined;
+  }
+  for (const c of b.countries) {
+    if (c.fromPhase !== undefined && !b.phases.some((p) => p.id === c.fromPhase)) {
+      error(`Country "${c.id}" starts in phase ${c.fromPhase}, which does not exist`);
+    }
   }
 
   for (const e of b.events) {
-    eventPhase = e.phase;
+    currentPhase = e.phase;
     const phase = b.phases.find((p) => p.id === e.phase);
     if (!phase) error(`Phase ${e.phase} does not exist`, e.id);
     if (compareYM(e.window.from, e.window.to) > 0) error(`Window starts after it ends (${e.window.from}..${e.window.to})`, e.id);
@@ -158,7 +166,7 @@ export function validateContent(b: ContentBundle): Issue[] {
     for (const link of e.codexLinks ?? []) if (!codexIds.has(link)) error(`Unknown codex entry "${link}"`, e.id);
   }
 
-  eventPhase = undefined;
+  currentPhase = undefined;
   const units = b.mapUnits ?? [];
   const lo = (u: { from?: string }) => u.from ?? '0000-01';
   const hi = (u: { to?: string }) => u.to ?? '9999-12';

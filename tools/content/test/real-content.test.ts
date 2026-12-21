@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
-import { compareYM, createWorld, findNextEvent, choose, endPhase, type ContentBundle } from '@geosim/engine';
+import { compareYM, createWorld, findNextEvent, choose, endPhase, runBaseline, type ContentBundle } from '@geosim/engine';
 import { loadContent } from '../src/loader';
 
 const root = (path: string) => fileURLToPath(new URL(`../../../${path}`, import.meta.url));
@@ -24,6 +24,22 @@ describe('the real content', () => {
         (u) => !known.some((k) => k.gwcode === u.gwcode && compareYM(k.from, u.to ?? '9999-12') <= 0 && compareYM(u.from ?? '0000-01', k.to) <= 0),
       );
       expect(missing.map((u) => `${u.gwcode} in ${file}`)).toEqual([]);
+    }
+  });
+
+  it('starts every later phase from history exactly where continuing a historical world would', async () => {
+    const { bundle } = await loadContent(root('content'));
+    const content = bundle as ContentBundle;
+    for (const phase of content.phases.filter((p) => p.id > 1)) {
+      const fromHistory = createWorld(content, phase.id);
+      const continued = createWorld(content, phase.id, endPhase(runBaseline(content, phase.id - 1), content));
+      expect(continued.countries).toEqual(fromHistory.countries);
+      expect(continued.world).toEqual(fromHistory.world);
+      expect(continued.relations).toEqual(fromHistory.relations);
+      expect([...continued.flags].sort()).toEqual([...fromHistory.flags].sort());
+      const active = (w: typeof continued) => w.wars.filter((x) => x.end === undefined).map((x) => x.id).sort();
+      expect(active(continued)).toEqual(active(fromHistory));
+      expect(continued.pending).toEqual([]);
     }
   });
 

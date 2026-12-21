@@ -53,7 +53,7 @@ events:
         effects: { USA.stability: -3, world.tension: 1 }
         setFlags: [china_aid_ended]
         later:
-          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 10, world.tension: 1 }, setCountry: { CHN: { alignment: east, alignmentStrength: 70, government: communist } } }
+          - { in: 2m, endWar: chinese_civil_war, setFlags: [prc_proclaimed], effects: { CHN.stability: 10, world.tension: 1, relations.CHN:USA: -110, relations.CHN:SUN: 70 }, setCountry: { CHN: { alignment: east, alignmentStrength: 70, government: communist } } }
       - id: massive_aid
         label: Pour in aid to save Chiang
         description: Ask Congress for large new military aid and advisers to hold southern China for the Nationalists.
@@ -68,7 +68,7 @@ events:
         effects: { USA.economy: -2, world.tension: 3, relations.SUN:USA: -5 }
         setFlags: [china_last_aid]
         later:
-          - { in: 3m, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 3 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }
+          - { in: 3m, endWar: chinese_civil_war, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 3, relations.CHN:USA: -110, relations.CHN:SUN: 70 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }
       - id: open_contacts
         label: Prepare to deal with the Communists
         description: Stop aiding Chiang and keep diplomats in place to test whether a working relationship with Mao is possible.
@@ -82,7 +82,7 @@ events:
         effects: { USA.stability: -5, world.tension: 1 }
         setFlags: [china_contacts]
         later:
-          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 10, world.tension: 1 }, setCountry: { CHN: { alignment: east, alignmentStrength: 50, government: communist } } }
+          - { in: 2m, endWar: chinese_civil_war, setFlags: [prc_proclaimed], effects: { CHN.stability: 10, world.tension: 1, relations.CHN:USA: -110, relations.CHN:SUN: 70 }, setCountry: { CHN: { alignment: east, alignmentStrength: 50, government: communist } } }
   - id: china_endgame_committed
     slot: china_endgame
     type: variant
@@ -141,4 +141,4 @@ events:
         effects: { USA.stability: -8, world.tension: 3 }
         setFlags: [china_aid_ended]
         later:
-          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 2 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }
+          - { in: 2m, endWar: chinese_civil_war_us_backed, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 2, relations.CHN:USA: -110, relations.CHN:SUN: 70 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }

@@ -301,6 +301,25 @@ describe('validateContent', () => {
     expect(validateContent(b).filter((i) => i.eventId === 'after_convoy')).toEqual([]);
   });
 
+  it('checks later-phase countries in a phase start, a fromPhase without a phase, and phase transitions', () => {
+    const b = edit((b) => {
+      b.countries.push({ id: 'TWN', name: 'Taiwan', fromPhase: 2 }, { id: 'GTM', name: 'Guatemala', fromPhase: 3 });
+      b.phases[0]!.historicalStart.relations['TWN:USA'] = 60;
+      b.phases.push({ ...structuredClone(b.phases[0]!), id: 2, start: '1947-01', end: '1947-12' });
+      b.phases[1]!.historicalStart.relations = { 'SUN:USA': 20 };
+      b.phases[1]!.historicalStart.countries.TWN = { ...b.phases[0]!.historicalStart.countries.USA! };
+      b.phases[1]!.transition = { effects: { 'XYZ.economy': 1 }, setFlags: ['nope'] };
+    });
+    expect(errors(b)).toEqual(
+      expect.arrayContaining([
+        'Phase 1 relations: country "TWN" does not exist in phase 1',
+        'Country "GTM" starts in phase 3, which does not exist',
+        'Phase 2 transition: unknown country "XYZ"',
+        'Phase 2 transition: unknown flag "nope"',
+      ]),
+    );
+  });
+
   it('requires a map unit for every country once map units exist', () => {
     const b = edit((b) => {
       b.mapUnits = [{ gwcode: 2, country: 'USA' }];

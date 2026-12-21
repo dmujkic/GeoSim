@@ -160,6 +160,11 @@ export interface PhaseDef {
   start: YearMonth;
   end: YearMonth;
   historicalStart: WorldInit;
+  /**
+   * Real changes between the previous phase and this one that the previous phase has no events for.
+   * Applied only when a world continues from the previous phase; `historicalStart` already includes them.
+   */
+  transition?: Effect;
 }
 
 export interface FlagDef {

@@ -39,12 +39,28 @@ export function createWorld(content: ContentBundle, phaseId: number, previous?: 
     if (previous.phase !== phaseId - 1) {
       throw new EngineError(`Phase ${phaseId} can only continue from phase ${phaseId - 1}`);
     }
-    const world = { ...clone(previous), date: phase.start, phase: phase.id };
-    // Countries that first exist in this phase join with their historical starting values.
-    for (const [id, state] of Object.entries(phase.historicalStart.countries)) {
-      if (!world.countries[id]) world.countries[id] = clone(state);
+    const world: WorldState = { ...clone(previous), date: phase.start, phase: phase.id };
+    const start = phase.historicalStart;
+    const added = new Set<string>();
+    for (const [id, state] of Object.entries(start.countries)) {
+      const existing = world.countries[id];
+      if (existing) {
+        existing.population = state.population; // populations follow history, whatever the player chose
+      } else {
+        // Countries that first exist in this phase join with their historical starting values…
+        world.countries[id] = clone(state);
+        added.add(id);
+      }
     }
-    return world;
+    // …and with their starting relations and wars.
+    const isNew = (codes: string[]) => codes.some((c) => added.has(c));
+    for (const [key, value] of Object.entries(normalizeRelations(start.relations))) {
+      if (isNew(key.split(':')) && world.relations[key] === undefined) world.relations[key] = value;
+    }
+    for (const war of start.wars) {
+      if (isNew(war.sides.flat()) && !world.wars.some((w) => w.id === war.id)) world.wars.push(clone(war));
+    }
+    return phase.transition ? applyEffect(world, phase.transition, { eventId: `phase${phase.id}`, optionId: 'transition' }) : world;
   }
   const init = clone(phase.historicalStart);
   return {

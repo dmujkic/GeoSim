@@ -6,8 +6,8 @@ import { deriveStart } from './derive-start';
 
 const phaseId = Number(process.argv[2]);
 const { bundle, issues } = await loadContent(fileURLToPath(new URL('../../../content/', import.meta.url)));
-if (!bundle || !Number.isInteger(phaseId) || phaseId < 2) {
-  console.error(issues.map((i) => i.message).join('\n') || 'Usage: content:derive-start -- <phase number, 2 or more>');
+if (!bundle || !Number.isInteger(phaseId) || phaseId < 2 || !bundle.phases.some((p) => p.id === phaseId)) {
+  console.error(issues.map((i) => i.message).join('\n') || 'Usage: content:derive-start -- <number of an existing phase, 2 or more>');
   process.exit(1);
 }
-process.stdout.write(stringify({ historicalStart: deriveStart(bundle, phaseId) }, { flowLevel: 3 }));
+process.stdout.write(stringify({ historicalStart: deriveStart(bundle, phaseId) }));

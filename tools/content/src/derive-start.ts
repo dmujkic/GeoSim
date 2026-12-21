@@ -1,17 +1,18 @@
-import { runBaseline, type ContentBundle, type PhaseDef } from '@geosim/engine';
+import { createWorld, endPhase, runBaseline, type ContentBundle, type PhaseDef } from '@geosim/engine';
 
 /**
- * The historical starting world of `phaseId`, derived from where the historical baseline of the
- * phase before ends: values, flags, relations and wars still running. Countries that first appear in
- * `phaseId`, and the real changes between the phases, are then added by hand to the phase file.
+ * The historical starting world of `phaseId`: the end of the historical baseline of the phase before,
+ * continued into `phaseId` exactly as a player's world is (new countries, populations and the phase's
+ * `transition` come from the phase file). Writing this into the phase file keeps "start from history" and
+ * "continue a world that followed history" the same.
  */
 export function deriveStart(content: ContentBundle, phaseId: number): PhaseDef['historicalStart'] {
-  const end = runBaseline(content, phaseId - 1);
+  const continued = createWorld(content, phaseId, endPhase(runBaseline(content, phaseId - 1), content));
   return {
-    world: { ...end.world },
-    flags: [...end.flags],
-    relations: { ...end.relations },
-    wars: end.wars.filter((w) => w.end === undefined).map((w) => ({ id: w.id, sides: w.sides, start: w.start, casualties: w.casualties })),
-    countries: structuredClone(end.countries),
+    world: { ...continued.world },
+    flags: [...continued.flags],
+    relations: { ...continued.relations },
+    wars: continued.wars.filter((w) => w.end === undefined).map((w) => ({ id: w.id, sides: w.sides, start: w.start, casualties: w.casualties })),
+    countries: structuredClone(continued.countries),
   };
 }

@@ -81,4 +81,4 @@ events:
         effects: { CHN.alignmentStrength: -15, USA.stability: -2 }
         setFlags: [china_us_withdrawal]
         later:
-          - { in: 4m, startWar: { id: chinese_civil_war_no_us, sides: [[CHN], [CHN]], casualties: 100000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }
+          - { in: 4m, startWar: { id: chinese_civil_war, sides: [[CHN], [CHN]], casualties: 100000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }

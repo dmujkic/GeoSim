@@ -102,6 +102,7 @@ export const phaseSchema = z.strictObject({
     relations: z.record(z.string().regex(/^[A-Z]{3}:[A-Z]{3}$/, 'must look like SUN:USA'), z.number().min(-100).max(100)),
     wars: z.array(z.strictObject({ id, sides, start: ym, end: ym.optional(), casualties: z.number().min(0) })),
   }),
+  transition: z.strictObject(effectShape).optional(),
 });
 
 export const manifestSchema = z.strictObject({ version: text });
