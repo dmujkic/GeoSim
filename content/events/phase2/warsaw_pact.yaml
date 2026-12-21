@@ -10,16 +10,17 @@ events:
       whyNow: >-
         In early May 1955 the Federal Republic of Germany entered NATO. The Soviet leaders fear a stronger NATO
         and a rearmed West Germany. Civil unrest is also rising in Eastern Europe.
-      actors: [Nikita Khrushchev, Georgy Malenkov, Vyacheslav Molotov]
+      actors: [Vyacheslav Molotov]
       background: >-
         After the war the Soviet Union had signed bilateral treaties with each Eastern European state except
         East Germany, which was still Soviet-occupied territory. NATO had been founded in 1949; after the
         European Defence Community failed in 1954, the London and Paris Conferences opened the way for West
-        Germany to join it.
+        Germany to join it. In 1954 Foreign Minister Molotov had proposed a general European
+        collective-security treaty, which the Western governments rejected.
     historiansDebate: >-
       The pact promised mutual defence, non-interference and collective decisions, but the Soviet Union
-      controlled most of its decisions. Historians stress that it was used above all against its own members'
-      peoples: in Hungary in 1956, in Czechoslovakia in 1968 and in Poland in 1981.
+      controlled most of its decisions. The Soviet Union also used it to contain popular dissent in its satellites: in Hungary in 1956, in
+      Czechoslovakia in 1968 and in Poland in 1981.
     whatHappened: >-
       On 14 May 1955 the Soviet Union, Albania, Poland, Czechoslovakia, Hungary, Bulgaria, Romania and the
       German Democratic Republic founded the Warsaw Treaty Organization. Moscow hoped it would contain West
@@ -35,7 +36,7 @@ events:
       - citation: 'Wikipedia, "European Defence Community"'
         url: https://en.wikipedia.org/wiki/European_Defence_Community
         accessed: 2026-12-21
-    codexLinks: [warsaw_pact_term, nato, nikita_khrushchev]
+    codexLinks: [warsaw_pact_term, nato, vyacheslav_molotov]
     review: { status: draft }
     options:
       - id: found_pact
@@ -60,8 +61,9 @@ events:
       - id: security_conference
         label: Propose a pan-European security system instead
         description: Offer to dissolve both blocs in favour of a collective security treaty for all of Europe.
-        plausibility: speculative
-        plausibilityNote: With West Germany already in NATO, the Western powers had little reason to accept.
+        proposedBy: Vyacheslav Molotov, in 1954
+        plausibility: real
+        plausibilityNote: Molotov had proposed a general European collective-security treaty in 1954; the Western governments rejected it.
         outcomeText: >-
           The West rejects the offer as propaganda, but it wins Moscow some sympathy in neutral countries.
         effects: { world.tension: -2, relations.SUN:USA: 3 }

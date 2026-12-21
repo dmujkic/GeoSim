@@ -15,8 +15,7 @@ events:
         attending.
       actors: [Jawaharlal Nehru, Sukarno, Zhou Enlai]
       background: >-
-        India and China had worked out the Five Principles of Peaceful Coexistence in 1954. Some participants,
-        such as Pakistan, were allied with the West, and a major debate loomed over whether Soviet policies in
+        India and China had worked out the Five Principles of Peaceful Coexistence in 1954. Some participants were U.S. allies in Asia, and a major debate loomed over whether Soviet policies in
         Eastern Europe and Central Asia should be condemned along with Western colonialism.
     historiansDebate: >-
       Washington first feared that Bandung signalled a leftward shift among the new nations. Instead the
@@ -58,13 +57,13 @@ events:
         plausibility: real
         plausibilityNote: Whether to censure Soviet policies alongside Western colonialism was the major debate of the conference.
         outcomeText: >-
-          The communiqué condemns colonialism "in all its forms". Moscow is stung, Washington is pleased, and the
+          The communiqué condemns colonialism of every kind. Moscow is stung, Washington is pleased, and the
           conference's unity is strained.
         effects: { world.decolonization: 3, IND.alignmentStrength: 5, world.tension: 1 }
         setFlags: [bandung_both_condemned]
       - id: western_pact
         label: Join a Western alliance
-        description: Take India into a Western defence pact against communism, as some Asian states had.
+        description: Take India into a Western defence pact against communism.
         plausibility: speculative
         plausibilityNote: Nehru cautioned against military alliances with either side of the Cold War.
         outcomeText: >-
