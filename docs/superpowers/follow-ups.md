@@ -36,24 +36,33 @@ Plan 2b (`docs/superpowers/plans/2026-12-20-plan-2b-saves-codex-hosting.md`) res
 - e2e: the map-click test does not check which country opened; the settings test has no baseline; the broken-import test does not assert that no save was created.
 - The production smoke test only covers the not-ready start screen until production content has an `ai-verified` event; then its playable branch runs.
 
-## Plan 3 (phase 1 research and content)
+## Plan 3 (phase 1 research and content) — done
 
-- The About page and README describe the research process (AI research with cited sources, a separate AI fact-check that opens each source, only `ai-verified` events in production). Plan 3 must make that true, or the copy must change.
-- The live site (GitHub Pages, once the repo is public) shows "No events are ready for this phase yet" until at least one phase 1 event is `ai-verified`.
+Plan 3 (`docs/superpowers/plans/2026-12-21-plan-3-phase1-content.md`) delivered 30 phase 1 events (20 anchors, 3 variants, 4 echoes, 3 systemic), 55 encyclopedia entries, a researched starting world for 24 countries and a complete 1945–1949 map, all `ai-verified` (content 0.2.0). It resolved these items from the list it inherited:
+- About page and README now describe the research process as it was actually done (see the first item below).
+- The live site has `ai-verified` events, and the production smoke test's playable branch runs.
+- Germany on the map: two game countries (`DEU` western zones, `DDR` Soviet zone) with display names for the zones until the two states exist; Korea likewise. The legend says "Neutral / unaligned".
+- `map-units.yaml` is complete for phase 1; a test checks every gwcode exists in the TopoJSON, and the validator requires a map unit for every country.
+- The e2e UI tests run on a fixed bundle (`e2e/fixture-content.ts`), plus a content-agnostic test that follows history to a 0% report.
+- Validator warning when exactly one option is `real` and one is historical.
+- "Coming up" resolves slots like the scheduler.
+- The Berlin seed wording ("eleven months") was rewritten during fact-checking.
 
-- **Germany 1945–49 on the map.** Both occupation-era units map to DEU, which is non-aligned in phase 1, so the Soviet and western zones are drawn as "Non-aligned". CShapes also names them "German Federal Republic" and "German Democratic Republic" from 1945-06, before those states existed. Options:
-  - Split the zones into separate game units.
-  - Let `map-units.yaml` entries carry a display `name` override and a `bloc` (e.g. "Soviet occupation zone").
-  - Also consider renaming the "Non-aligned" legend to something less anachronistic before 1955, e.g. "Neutral / unaligned".
-- Complete `content/map-units.yaml` for phase 1. Validate that every gwcode exists in the TopoJSON and that every game country has at least one unit.
-- **Decouple the e2e from seed content.**
-  - Serve a fixed e2e bundle via `page.route` (reuse `src/testing/test-content.ts`) for the UI-mechanics test.
-  - Add a content-agnostic smoke test that always takes the historical option until the report appears, then expects 0% divergence.
-- Add a validator warning when an event has exactly one `plausibility: real` option. Otherwise the "What if" badges reveal the historical option, which the global constraint forbids.
-- When slot variants are authored, make "Coming up" respect slot resolution, since it could list two variants of one slot.
-- Map-units validator polish:
-  - Report each overlapping gwcode once.
-  - Reject a repeated `--out=`.
-  - Add a test for an invalid `map-units.yaml`.
+Still open from that list (tooling polish, not content):
+- Map-units validator polish: report each overlapping gwcode once; reject a repeated `--out=`; test an invalid `map-units.yaml`.
 - The map tools test fixture calls the pre-1947 unit "British India", but the data calls it "India". Also export `RAW_FILE` from one module.
-- Seed event wording: "over about eleven months" in `berlin_blockade.yaml` mixes the blockade's length with the airlift's tonnage. Fix it during fact-checking.
+- **Small map in the full-screen event view (§7.4).** Still deferred; decide after play-testing with the real events.
+
+## Found during plan 3
+
+**Research and verification**
+- **Independent re-check.** Plan 3 ran inline without subagents (a token-usage experiment), so the fact-check was a separate pass of the drafting session, not the independent check the spec's §6.4 step 2 describes. Before a wide release, have a fresh agent that sees only the YAML and its sources re-check every event and encyclopedia entry, then update `docs/research/phase1-fact-check.md` and the About text ("not an independent reviewer").
+- Many events lean on Wikipedia as one of their sources. Add more scholarly or archival sources (FRUS documents, Wilson Center Digital Archive, academic articles) when revisiting events, especially for India/Pakistan, Kashmir, Palestine/Israel, Korea and Indonesia.
+- Encyclopedia entries have no `review` field, so they cannot be marked draft or verified individually. Consider adding one.
+- The nightly source-link check (§6.3, non-blocking) does not exist yet. The fact-check showed sources change (a Wikipedia rate limit, a GlobalSecurity page that now covers a different topic); a scheduled CI job that fetches every `url` would catch rot.
+- Populations in `phases/phase1.yaml` are rounded estimates without a cited source, and the 0–100 values are design judgements (documented in the file). Cite a population source (for example the Maddison Project) when phase 2 adds its starting world.
+
+**Content tooling and engine**
+- `endWar` and `addCasualties` throw if the war does not exist. The new mixed-playthrough test catches this at test time; a static validator check (war referenced only on paths where it was started) would give clearer errors.
+- Variant and systemic events have no historical option, so the report's "history chose" line has nothing to show for them; check how the report reads after a variant fires.
+- The baseline world's prosperity indicator is low (about 23) because China and India dominate the population weighting with low economy values. Fine for comparisons with history, but revisit the scoring weights (§8.3) during play-testing.
