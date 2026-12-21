@@ -1,0 +1,75 @@
+events:
+  - id: bandung
+    type: anchor
+    window: { from: 1955-04, to: 1955-04 }
+    location: { country: IDN, point: [107.61, -6.91] }
+    decider: IND
+    title: The Bandung Conference
+    summary: Twenty-nine Asian and African governments meet in Indonesia. Nehru wants them to stand apart from both Cold War blocs.
+    context:
+      whyNow: >-
+        In April 1955 representatives of twenty-nine governments gather in Bandung, Indonesia, co-sponsored by
+        Burma, India, Indonesia, Pakistan and Ceylon. Most have recently emerged from colonial rule. Nehru, a key
+        organiser with Indonesia's Sukarno, has grown more interested in the conference out of concern about
+        American policy in Asia and his hope for peaceful coexistence with China. China's Zhou Enlai is
+        attending.
+      actors: [Jawaharlal Nehru, Sukarno, Zhou Enlai]
+      background: >-
+        India and China had worked out the Five Principles of Peaceful Coexistence in 1954. Some participants,
+        such as Pakistan, were allied with the West, and a major debate loomed over whether Soviet policies in
+        Eastern Europe and Central Asia should be condemned along with Western colonialism.
+    historiansDebate: >-
+      Washington first feared that Bandung signalled a leftward shift among the new nations. Instead the
+      participants showed a wide range of ideologies and loyalties. The conference laid the foundation of the
+      non-aligned movement, though the "spirit of Bandung" had weakened by the end of the 1960s.
+    whatHappened: >-
+      The final communiqué called for economic and cultural cooperation, human rights and self-determination,
+      an end to racial discrimination, and peaceful coexistence. Nehru argued for non-alignment and the Five
+      Principles and warned against military alliances with either side. Zhou Enlai took a moderate line that
+      quieted the fears of anticommunist delegates, and announced that China wanted to negotiate with the
+      United States.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Bandung Conference (Asian-African Conference), 1955"'
+        url: https://history.state.gov/milestones/1953-1960/bandung-conf
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Bandung Conference"'
+        url: https://en.wikipedia.org/wiki/Bandung_Conference
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "The Taiwan Straits Crises: 1954–55 and 1958"'
+        url: https://history.state.gov/milestones/1953-1960/taiwan-strait-crises
+        accessed: 2026-12-21
+    codexLinks: [jawaharlal_nehru, sukarno, zhou_enlai, non_aligned_movement]
+    review: { status: draft }
+    options:
+      - id: non_alignment
+        label: Champion non-alignment and peaceful coexistence
+        description: Urge the new nations to stay out of both blocs, on the basis of the Five Principles.
+        proposedBy: Jawaharlal Nehru
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Bandung becomes a symbol of the newly independent world speaking for itself. The superpowers start
+          competing for its favour.
+        effects: { IND.stability: 3, IND.alignmentStrength: 10, IDN.stability: 3, world.decolonization: 5, world.tension: -2 }
+        setFlags: [bandung_nonalignment]
+      - id: condemn_both
+        label: Condemn Soviet domination along with Western colonialism
+        description: Back the delegates who want Soviet rule in Eastern Europe and Central Asia censured alongside Western empires.
+        plausibility: real
+        plausibilityNote: Whether to censure Soviet policies alongside Western colonialism was the major debate of the conference.
+        outcomeText: >-
+          The communiqué condemns colonialism "in all its forms". Moscow is stung, Washington is pleased, and the
+          conference's unity is strained.
+        effects: { world.decolonization: 3, IND.alignmentStrength: 5, world.tension: 1 }
+        setFlags: [bandung_both_condemned]
+      - id: western_pact
+        label: Join a Western alliance
+        description: Take India into a Western defence pact against communism, as some Asian states had.
+        plausibility: speculative
+        plausibilityNote: Nehru cautioned against military alliances with either side of the Cold War.
+        outcomeText: >-
+          India's turn shocks the conference. China and the Soviet Union court Pakistan's rivals instead, and the
+          non-aligned idea loses its champion.
+        effects: { IND.alignmentStrength: 30, world.decolonization: -2, world.tension: 3 }
+        setFlags: [india_western_pact]
+        setCountry: { IND: { alignment: west } }

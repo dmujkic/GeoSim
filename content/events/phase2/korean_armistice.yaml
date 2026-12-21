@@ -30,6 +30,9 @@ events:
       - citation: 'Wikipedia, "Korean Armistice Agreement"'
         url: https://en.wikipedia.org/wiki/Korean_Armistice_Agreement
         accessed: 2026-12-21
+      - citation: 'Wikipedia, "Korean War"'
+        url: https://en.wikipedia.org/wiki/Korean_War
+        accessed: 2026-12-21
       - citation: 'Office of the Historian, U.S. Department of State, "Korean War and Japan''s Recovery"'
         url: https://history.state.gov/milestones/1945-1952/korean-war
         accessed: 2026-12-21
@@ -44,12 +47,12 @@ events:
         plausibility: real
         outcomeText: >-
           The guns fall silent along a demilitarized zone. Korea stays divided, without a peace treaty.
-        effects: { world.tension: -4, KOR.stability: 3, PRK.stability: 3, relations.CHN:USA: 5 }
+        effects: { world.tension: -6, KOR.stability: 3, PRK.stability: 3, relations.CHN:USA: 5 }
         setFlags: [korean_armistice]
         endWar: korean_war
       - id: back_rhee
         label: Back Rhee and fight on to unify Korea
-        description: Refuse the armistice and resume the offensive north.
+        description: Refuse the armistice and keep fighting to unify Korea by force, as Rhee wanted.
         proposedBy: Syngman Rhee
         plausibility: real
         plausibilityNote: Rhee refused to accept having failed to unify Korea by force, and South Korea never signed the armistice.
@@ -63,7 +66,7 @@ events:
         label: Openly threaten atomic attack
         description: Tell Beijing publicly that without an armistice the United States will use atomic weapons.
         plausibility: speculative
-        plausibilityNote: Nichols claimed Eisenhower threatened this discreetly; an open threat goes further than any record shows.
+        plausibilityNote: Nichols claimed Eisenhower threatened this only discreetly; an open public ultimatum is a hypothetical escalation.
         outcomeText: >-
           Beijing signs within weeks, but the world has watched an atomic ultimatum, and Moscow and Beijing
           draw their own conclusions.

@@ -20,9 +20,10 @@ events:
         China, isolated and fearing American intervention, came to Geneva to prevent it and break the American
         embargo.
     historiansDebate: >-
-      The accords ended France's war but not Vietnam's. Their final declaration called the 17th parallel only a
-      provisional border and was not legally binding. The United States did not sign it and set up its own
-      government in South Vietnam instead, and the line meant to be provisional hardened into a border.
+      Historians generally regard the conference as failing to secure a lasting peace in Indochina. Its final
+      declaration called the demarcation line provisional and was not legally binding; the United States did
+      not sign it and set up its own government in South Vietnam instead, and the planned reunification
+      elections never took place.
     whatHappened: >-
       By 21 July 1954 three ceasefire agreements ended the fighting in Vietnam, Laos and Cambodia. Vietnam
       was partitioned at the 17th parallel: the Democratic Republic's forces regrouped to the north and the
@@ -43,7 +44,7 @@ events:
       - id: partition
         label: Accept a partition at the 17th parallel
         description: End the war with a ceasefire, regrouping the Viet Minh in the north and the State of Vietnam in the south.
-        proposedBy: Pierre Mendès France
+        proposedBy: Mendès France's government; Phạm Văn Đồng had first proposed a partition
         historical: true
         plausibility: real
         outcomeText: >-
@@ -58,12 +59,13 @@ events:
       - id: fight_on
         label: Fight on
         description: Reject the terms, reinforce the army and keep fighting for Indochina.
-        proposedBy: Supporters of the war in the French parliament
+        
+
         plausibility: real
-        plausibilityNote: The Laniel government had fallen over the war, and Mendès France had staked his office on a ceasefire.
+        plausibilityNote: The Laniel government had fallen on a no-confidence vote, and Mendès France had staked his office on a ceasefire.
         outcomeText: >-
           More conscripts sail for Vietnam. The war drags on, and the French public turns against it.
-        effects: { FRA.stability: -8, FRA.economy: -3, VNM.stability: -5, world.tension: 2 }
+        effects: { FRA.stability: -8, FRA.economy: -3, VNM.stability: -5, world.decolonization: -5, world.tension: 2 }
         setFlags: [indochina_war_continues]
         addCasualties: { first_indochina_war: 30000 }
       - id: united_vietnam
@@ -71,7 +73,7 @@ events:
         description: Accept a ceasefire with nationwide elections soon, and no partition line.
         proposedBy: The Viet Minh delegation under Phạm Văn Đồng
         plausibility: real
-        plausibilityNote: Phạm Văn Đồng's proposals included elections for a unified government. The State of Vietnam opposed any deal that left the north to the Viet Minh.
+        plausibilityNote: Phạm Văn Đồng's proposals included elections for a unified government. The State of Vietnam rejected any partition of the country.
         outcomeText: >-
           The ceasefire holds and elections are set. Hồ Chí Minh's movement is the clear favourite to win them.
         effects: { FRA.stability: 3, VNM.stability: 10, world.decolonization: 8, world.tension: -2 }

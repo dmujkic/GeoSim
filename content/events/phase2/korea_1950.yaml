@@ -53,7 +53,7 @@ events:
         outcomeText: >-
           American troops arrive in time to hold a corner of the peninsula around Pusan. The Cold War has become
           a shooting war in Asia.
-        effects: { USA.military: 3, KOR.stability: -10, KOR.alignmentStrength: 10, world.tension: 4, world.nuclearRisk: 2 }
+        effects: { USA.military: 3, KOR.stability: -10, KOR.alignmentStrength: 10, world.tension: 3, world.nuclearRisk: 2 }
         setFlags: [korea_intervention]
         startWar: { id: korean_war, sides: [[KOR, USA], [PRK]], casualties: 100000 }
       - id: air_sea_only

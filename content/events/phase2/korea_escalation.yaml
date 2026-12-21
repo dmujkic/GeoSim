@@ -45,7 +45,7 @@ events:
         plausibility: real
         outcomeText: >-
           UN troops take Pyongyang and race toward the Chinese border. Victory seems weeks away.
-        effects: { PRK.stability: -20, KOR.stability: 5, world.tension: 3 }
+        effects: { PRK.stability: -20, KOR.stability: 5, world.tension: 2 }
         setFlags: [korea_crossed_38th]
       - id: stop
         label: Stop at the 38th parallel
@@ -103,7 +103,7 @@ events:
         outcomeText: >-
           Hundreds of thousands of Chinese troops cross the Yalu. UN forces are thrown back, and the war turns
           into a long, bloody struggle.
-        effects: { CHN.stability: -3, CHN.military: 5, PRK.stability: 10, world.tension: 6, world.nuclearRisk: 3, relations.CHN:USA: -30 }
+        effects: { CHN.stability: -3, CHN.military: 5, PRK.stability: 10, world.tension: 4, world.nuclearRisk: 3, relations.CHN:USA: -30 }
         setFlags: [china_in_korea]
         addCasualties: { korean_war: 300000 }
       - id: hold_back

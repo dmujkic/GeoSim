@@ -64,7 +64,7 @@ events:
         outcomeText: >-
           British troops hold the refinery, but Iran rises in fury, the Tudeh gains ground, and Washington and
           Moscow both condemn London.
-        effects: { IRN.stability: -12, GBR.stability: -3, GBR.alignmentStrength: -5, world.tension: 5, relations.GBR:IRN: -50 }
+        effects: { IRN.stability: -12, GBR.stability: -3, GBR.alignmentStrength: -5, world.decolonization: -5, world.tension: 5, relations.GBR:IRN: -50 }
         setFlags: [abadan_seized]
       - id: negotiate
         label: Accept nationalisation and negotiate

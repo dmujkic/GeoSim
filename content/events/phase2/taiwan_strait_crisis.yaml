@@ -1,0 +1,71 @@
+events:
+  - id: taiwan_strait_crisis
+    type: anchor
+    window: { from: 1954-09, to: 1954-09 }
+    location: { country: TWN, point: [118.32, 24.45] }
+    decider: USA
+    title: Shelling in the Taiwan Strait
+    summary: The People's Republic has begun shelling Jinmen, an island held by Chiang Kai-shek's forces two miles off the mainland. How far will the United States go to defend Taiwan?
+    context:
+      whyNow: >-
+        In September 1954 the People's Republic began to bombard Jinmen (Quemoy), and soon Mazu and the Dachen
+        Islands. After their defeat on the mainland, Chiang Kai-shek's Nationalists had kept troops on these
+        islands and launched minor raids on the coast from them. Beijing saw the new Southeast Asia Treaty
+        Organization and American talk of a defence treaty with Chiang as threats.
+      actors: [Dwight D. Eisenhower, John Foster Dulles, Chiang Kai-shek, Mao Zedong, Zhou Enlai]
+      background: >-
+        In late 1949 and early 1950 American officials had been ready to let the Communists take Taiwan. When the
+        Korean War began, the Seventh Fleet entered the Strait to keep the war from spreading south. American
+        policymakers did not want to be drawn into the civil war, but feared that losing the islands would be an
+        irreparable blow to Nationalist morale and legitimacy.
+    historiansDebate: >-
+      Why Beijing then turned to talks is uncertain: Soviet pressure to ease tensions, fear of a real war with
+      the United States, or changes in Chinese internal politics may each have played a part.
+    whatHappened: >-
+      The United States signed a Mutual Defense Treaty with the Republic of China that did not commit it to the
+      offshore islands but promised support in a wider war. In January 1955 Congress passed the Formosa
+      Resolution, giving Eisenhower full authority to defend Taiwan and the offshore islands. Chiang withdrew
+      from the Dachen Islands in exchange for a private promise to defend Jinmen and Mazu. The administration
+      weighed options up to the use of nuclear weapons, but in April 1955 Zhou Enlai announced at Bandung that
+      China wanted to negotiate, and talks with the United States began in September 1955.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Taiwan Straits Crises: 1954–55 and 1958"'
+        url: https://history.state.gov/milestones/1953-1960/taiwan-strait-crises
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "First Taiwan Strait Crisis"'
+        url: https://en.wikipedia.org/wiki/First_Taiwan_Strait_Crisis
+        accessed: 2026-12-21
+    codexLinks: [chiang_kai_shek, dwight_eisenhower, john_foster_dulles, zhou_enlai]
+    review: { status: draft }
+    options:
+      - id: treaty
+        label: A defence treaty for Taiwan, but not the islands
+        description: Sign a mutual defence treaty with Chiang that covers Taiwan, while keeping the offshore islands ambiguous.
+        proposedBy: John Foster Dulles
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The treaty binds the United States to Taiwan. The shelling goes on, and Congress gives Eisenhower a free
+          hand to decide how far to go.
+        effects: { TWN.stability: 5, TWN.alignmentStrength: 15, world.tension: 1, relations.CHN:USA: -5, relations.TWN:USA: 10 }
+        setFlags: [taiwan_treaty]
+      - id: give_up_islands
+        label: Press Chiang to give up the offshore islands
+        description: Persuade the Nationalists to withdraw from Jinmen and Mazu, and defend only Taiwan itself.
+        plausibility: real
+        plausibilityNote: The administration's options ranged from convincing Chiang to give up the islands to using nuclear weapons. Losing the islands risked Nationalist morale.
+        outcomeText: >-
+          Chiang reluctantly pulls back. The front moves to the middle of the Strait, and tension eases, but
+          Taipei feels let down.
+        effects: { TWN.stability: -5, world.tension: -2, relations.TWN:USA: -10 }
+        setFlags: [offshore_islands_abandoned]
+      - id: nuclear_threat
+        label: Threaten China with nuclear weapons
+        description: Warn Beijing that an attack on the islands could bring an American nuclear response.
+        plausibility: real
+        plausibilityNote: The use of nuclear weapons against the People's Republic was among the options the administration considered.
+        outcomeText: >-
+          Beijing halts its bombardment for now, but the world has seen the superpowers' nuclear arsenals pointed
+          at a few small islands.
+        effects: { world.tension: 5, world.nuclearRisk: 8, relations.CHN:USA: -10 }
+        setFlags: [taiwan_nuclear_threat]

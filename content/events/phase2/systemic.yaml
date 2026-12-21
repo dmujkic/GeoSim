@@ -1,0 +1,121 @@
+events:
+  - id: war_scare_1950s
+    type: systemic
+    window: { from: 1950-06, to: 1955-12 }
+    decider: USA
+    requires: { var: world.tension, gte: 76 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    title: The brink of a third world war
+    summary: In this world tension has climbed so high that both superpowers are preparing for general war.
+    context:
+      whyNow: >-
+        Crisis after crisis has pushed tension between the superpowers far beyond its level in real history.
+        Both sides now have atomic bombs, and every move is read as a preparation for attack.
+      actors: [Dwight D. Eisenhower]
+    historiansDebate: >-
+      In real history the crises of these years, from Korea to the Taiwan Strait, ended short of a general
+      war, though American planners weighed the use of nuclear weapons more than once.
+    whatHappened: >-
+      Real history did not reach this point in 1950–1955.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Taiwan Straits Crises: 1954–55 and 1958"'
+        url: https://history.state.gov/milestones/1953-1960/taiwan-strait-crises
+        accessed: 2026-12-21
+    review: { status: draft }
+    options:
+      - id: alert
+        label: Put the forces on alert
+        description: Disperse the bombers, call up reserves and warn Moscow.
+        plausibility: speculative
+        outcomeText: The alert deters Moscow for now, but one accident could start a war.
+        effects: { world.tension: 4, world.nuclearRisk: 8, USA.economy: -2 }
+        setFlags: [war_alert_1950s]
+      - id: summit
+        label: Propose a summit
+        description: Invite the Soviet leaders to talk, face to face.
+        plausibility: speculative
+        outcomeText: The leaders meet. Little is agreed, but the temperature drops.
+        effects: { world.tension: -10, world.nuclearRisk: -3, USA.stability: -2, relations.SUN:USA: 10 }
+        setFlags: [summit_1950s]
+  - id: us_recession
+    type: systemic
+    window: { from: 1951-01, to: 1955-12 }
+    decider: USA
+    requires: { var: USA.economy, lte: 86 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    title: Recession in the United States
+    summary: The American economy is shrinking. Should Washington cut defence spending or spend its way out?
+    context:
+      whyNow: >-
+        In this world the costs of war and rearmament have weakened the American economy more than in real
+        history, and output and jobs are falling.
+      actors: [Dwight D. Eisenhower]
+      background: >-
+        In real history a relatively mild and brief recession struck from mid-1953 to early 1954, after the
+        inflation of the Korean War years and tight monetary policy.
+    historiansDebate: >-
+      Economists describe the real 1953 recession as a V-shaped downturn: a sharp decline over three quarters
+      followed by a sharp recovery.
+    whatHappened: >-
+      In real history the 1953–54 recession cost roughly $56 billion and was followed by a sharp recovery.
+    sources:
+      - citation: 'Wikipedia, "Recession of 1953"'
+        url: https://en.wikipedia.org/wiki/Recession_of_1953
+        accessed: 2026-12-21
+    review: { status: draft }
+    options:
+      - id: cut_defence
+        label: Cut defence spending
+        description: Trim the military budget to balance the books and let the economy recover.
+        plausibility: speculative
+        outcomeText: The budget balances and the recovery comes, but allies worry about American staying power.
+        effects: { USA.economy: 4, USA.military: -4, world.tension: -1 }
+        setFlags: [defence_cuts_1950s]
+      - id: stimulus
+        label: Spend to restore growth
+        description: Ease credit and increase public spending, including on defence and roads.
+        plausibility: speculative
+        outcomeText: Growth returns quickly, with some inflation.
+        effects: { USA.economy: 5, USA.stability: 2 }
+        setFlags: [stimulus_1950s]
+  - id: colonial_revolt
+    type: systemic
+    window: { from: 1951-01, to: 1955-12 }
+    decider: GBR
+    requires: { var: world.decolonization, lte: 40 }
+    location: { country: GBR, point: [-0.13, 51.5] }
+    title: The empires under pressure
+    summary: In this world independence has come more slowly than in real history, and colonial revolts are spreading.
+    context:
+      whyNow: >-
+        In this world the colonial powers have held on harder and longer than they did in real history.
+        Nationalists from Africa to Asia are turning from petitions to arms.
+      actors: [Winston Churchill]
+      background: >-
+        In real history the process varied: some colonies won independence peacefully, others only after long
+        wars.
+    historiansDebate: >-
+      Historians of decolonization note that there was no single process: some independence came through orderly transfers, others only after protracted revolutions.
+    whatHappened: >-
+      In real history decolonization moved faster: by 1960 three dozen new states in Asia and Africa had won
+      autonomy or independence.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Decolonization of Asia and Africa, 1945–1960"'
+        url: https://history.state.gov/milestones/1945-1952/asia-and-africa
+        accessed: 2026-12-21
+    review: { status: draft }
+    options:
+      - id: hold_on
+        label: Hold on by force
+        description: Send troops and declare emergencies wherever revolts break out.
+        plausibility: speculative
+        outcomeText: The revolts are contained, at a heavy cost in money, lives and Britain's reputation.
+        effects: { GBR.economy: -4, GBR.stability: -3, world.tension: 2 }
+        setFlags: [empire_hold_on]
+      - id: timetable
+        label: Set timetables for independence
+        description: Promise self-government on fixed dates to the most restless colonies.
+        plausibility: speculative
+        outcomeText: The violence ebbs as nationalist leaders start preparing for power.
+        effects: { world.decolonization: 8, GBR.stability: -1 }
+        setFlags: [independence_timetables]

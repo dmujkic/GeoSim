@@ -49,7 +49,7 @@ events:
         outcomeText: >-
           Defense spending begins to climb steeply. The United States prepares to meet Soviet power anywhere,
           and Moscow sees the build-up as proof of hostile intent.
-        effects: { USA.military: 5, USA.economy: -2, world.tension: 2, world.nuclearRisk: 2 }
+        effects: { USA.military: 5, USA.economy: -2, world.tension: 1, world.nuclearRisk: 2 }
         setFlags: [nsc68_adopted]
       - id: budget_ceiling
         label: Keep the defense budget ceiling

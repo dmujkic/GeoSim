@@ -1,0 +1,79 @@
+events:
+  - id: algerian_war
+    type: anchor
+    window: { from: 1954-11, to: 1954-11 }
+    location: { country: FRA, point: [3.06, 36.75] }
+    decider: FRA
+    title: Uprising in Algeria
+    summary: A new movement, the FLN, has struck across Algeria in one night. France, which counts Algeria as part of itself, must decide how to answer.
+    context:
+      whyNow: >-
+        In the early hours of 1 November 1954, All Saints' Day, militants of the National Liberation Front (FLN),
+        founded that June, carried out 70 attacks across French Algeria against police, soldiers and European
+        civilians; ten people were killed. Interior Minister François Mitterrand has already sent police
+        reinforcements and paratroopers. Months earlier, Prime Minister Mendès France ended the war in Indochina.
+      actors: [Pierre Mendès France, François Mitterrand, Ferhat Abbas, Messali Hadj]
+      background: >-
+        Algeria was governed as departments of France and was home to European settlers, the pieds-noirs. At first most
+        Algerians favoured something close to the status quo: fewer than 500 fighters could be counted when the
+        war began, and the nationalist Ferhat Abbas still followed a moderate, electoral path. Killings by the
+        French-sponsored Red Hand group had helped radicalise opinion.
+    historiansDebate: >-
+      The war became a complex conflict of guerrilla warfare and war crimes, and also a civil war within and
+      between communities. The brutality of the methods used by French forces failed to win hearts and minds,
+      alienated support in France and discredited France abroad; repression was an early cause of Algerians
+      rallying to the FLN. How the war should be remembered remains contested in both countries.
+    whatHappened: >-
+      Mendès France told the National Assembly that "the Algerian departments are part of the French Republic"
+      and that there could be no secession, setting French policy for five years. The war lasted until 1962,
+      brought down the Fourth Republic and ended in Algerian independence, after Charles de Gaulle opened
+      negotiations with the FLN.
+    sources:
+      - citation: 'Wikipedia, "Algerian War"'
+        url: https://en.wikipedia.org/wiki/Algerian_War
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Toussaint Rouge"'
+        url: https://en.wikipedia.org/wiki/Toussaint_Rouge
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Decolonization of Asia and Africa, 1945–1960"'
+        url: https://history.state.gov/milestones/1945-1952/asia-and-africa
+        accessed: 2026-12-21
+    codexLinks: [pierre_mendes_france, fln]
+    review: { status: draft }
+    options:
+      - id: no_compromise
+        label: 'Algeria is France: send in the army'
+        description: Treat the rising as a rebellion inside France, reinforce the army and police, and refuse any talk of secession.
+        proposedBy: Pierre Mendès France and François Mitterrand
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Troops pour into Algeria. The rebels are few at first, but harsh reprisals push more Algerians toward
+          the FLN, and a long, cruel war begins.
+        effects: { FRA.stability: -5, FRA.economy: -3, FRA.freedom: -3, world.decolonization: -3, world.tension: 1 }
+        setFlags: [algerian_war]
+        startWar: { id: algerian_war, sides: [[FRA], [FRA]], casualties: 1000 }
+        later:
+          - { in: 1y, addCasualties: { algerian_war: 20000 }, effects: { FRA.stability: -3 } }
+      - id: reforms
+        label: Win Muslim Algerians over with reforms
+        description: Pair security measures with economic and political reforms for the Muslim population.
+        proposedBy: Jacques Soustelle, governor general from 1955
+        plausibility: real
+        plausibilityNote: Soustelle began an ambitious reform programme in 1955 before turning to repression after the massacres at Philippeville.
+        outcomeText: >-
+          Reforms begin, but slowly. Settlers resist them and the FLN keeps fighting, but some Algerians wait to
+          see what France offers.
+        effects: { FRA.stability: -2, FRA.economy: -2, world.decolonization: 1 }
+        setFlags: [algeria_reforms]
+        startWar: { id: algerian_war, sides: [[FRA], [FRA]], casualties: 1000 }
+      - id: talks
+        label: Open talks with moderate nationalists
+        description: Seek a political settlement with leaders such as Ferhat Abbas, who still followed an electoral path.
+        plausibility: real
+        plausibilityNote: Abbas maintained a moderate strategy at first; but Mendès France had declared that Algeria was irrevocably French.
+        outcomeText: >-
+          Settlers protest in the streets of Algiers and the government totters. But a negotiation begins, years
+          before it did in real history.
+        effects: { FRA.stability: -6, world.decolonization: 6 }
+        setFlags: [algeria_talks]

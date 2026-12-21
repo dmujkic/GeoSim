@@ -18,15 +18,13 @@ events:
         had organised the deportation of whole peoples during the war. His rivals feared he meant to take power
         for himself.
     historiansDebate: >-
-      Historians debate how far Beria, despite his record of terror, was a genuine reformer, and whether his
-      rivals turned on him out of principle or fear for their own lives. Other leaders suspected he might trade
+      Accounts of Beria's downfall vary considerably. He had run Stalin's police state, yet after Stalin's death he emerged as a reformer of the regime. Other leaders suspected he might trade
       German reunification for an end to the Cold War.
     whatHappened: >-
-      Malenkov, Beria and Molotov led the country together at first. Beria had an amnesty promulgated that freed
+      Malenkov, Beria and Khrushchev emerged as the dominant figures in a collective leadership. Beria had an amnesty promulgated that freed
       about 1.2 million of the Gulag's 2.75 million inmates, mostly petty offenders. In June 1953, after the East
       German uprising, Khrushchev persuaded the other leaders to move against Beria; he was arrested at a
-      Presidium meeting on 26 June and executed in December. Collective leadership continued, and Khrushchev
-      gradually rose to the top.
+      Presidium meeting on 26 June and executed in December. Collective leadership continued.
     sources:
       - citation: 'Wikipedia, "Death and state funeral of Joseph Stalin"'
         url: https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Joseph_Stalin
@@ -40,13 +38,13 @@ events:
       - id: collective
         label: Rule together and ease the terror
         description: Share power in a collective leadership and begin releasing prisoners and relaxing controls.
-        proposedBy: Malenkov, Beria and Khrushchev
+        proposedBy: The new leadership of Malenkov, Beria and Khrushchev
         historical: true
         plausibility: real
         outcomeText: >-
           An amnesty empties much of the camp system and the tone in Moscow softens. Behind the scenes, the
           struggle for power has only begun.
-        effects: { SUN.freedom: 5, SUN.stability: -3, world.tension: -3, relations.SUN:USA: 5 }
+        effects: { SUN.freedom: 5, SUN.stability: -3, world.tension: -4, relations.SUN:USA: 5 }
         setFlags: [soviet_thaw]
       - id: beria_rule
         label: Beria takes power
@@ -62,7 +60,7 @@ events:
         label: Carry on as Stalin did
         description: Keep the camps, the purges and the hard line abroad unchanged.
         plausibility: speculative
-        plausibilityNote: All of Stalin's main heirs moved quickly to ease at least part of his system.
+        plausibilityNote: The new leadership implemented reforms immediately after Stalin's death.
         outcomeText: >-
           Nothing changes. Fear stays in every office, and the Cold War stays frozen.
         effects: { SUN.freedom: -3, world.tension: 3 }
