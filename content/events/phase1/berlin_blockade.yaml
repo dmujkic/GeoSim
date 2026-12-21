@@ -56,7 +56,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: Cargo planes begin landing in West Berlin around the clock.
-        effects: { world.tension: 5, DEU.alignmentStrength: 15, DEU.stability: 5 }
+        effects: { world.tension: 2, DEU.alignmentStrength: 15, DEU.stability: 5 }
         setFlags: [berlin_airlift]
       - id: convoy
         label: Force an armed convoy through
@@ -65,7 +65,7 @@ events:
         plausibility: real
         plausibilityNote: General Clay argued for this; he put the chance of war at about 25 per cent, which Truman judged too high.
         outcomeText: Soviet troops block the road. Neither side fires, but tension soars.
-        effects: { world.tension: 15, world.nuclearRisk: 5, DEU.alignmentStrength: 10 }
+        effects: { world.tension: 8, world.nuclearRisk: 5, DEU.alignmentStrength: 10 }
         setFlags: [berlin_convoy]
       - id: withdraw
         label: Negotiate a withdrawal from Berlin
@@ -75,5 +75,5 @@ events:
           Abandoning Berlin was the third course Washington considered and rejected. West Berliners feared it
           enough to rally in their hundreds of thousands against it.
         outcomeText: The Western powers leave Berlin, and allies across Europe question American resolve.
-        effects: { world.tension: -5, USA.stability: -5, DEU.alignmentStrength: -15, DEU.stability: -5 }
+        effects: { world.tension: -3, USA.stability: -5, DEU.alignmentStrength: -15, DEU.stability: -5 }
         setFlags: [berlin_withdrawal]

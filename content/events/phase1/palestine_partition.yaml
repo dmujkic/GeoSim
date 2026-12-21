@@ -52,7 +52,7 @@ events:
         outcomeText: >-
           British forces pull back step by step. Arab and Jewish forces fight for towns and roads, and civilians
           on both sides flee the violence.
-        effects: { GBR.economy: 2, world.tension: 4, world.decolonization: 3, ISR.stability: -10, EGY.stability: -3 }
+        effects: { GBR.economy: 2, world.tension: 2, world.decolonization: 3, ISR.stability: -10, EGY.stability: -3 }
         setFlags: [british_withdrawal_palestine]
       - id: enforce
         label: Use British troops to carry out partition
@@ -64,7 +64,7 @@ events:
         outcomeText: >-
           British troops are attacked by both sides. Casualties mount, the cost soars, and Arab governments
           turn against Britain.
-        effects: { GBR.economy: -5, GBR.stability: -5, EGY.alignmentStrength: -15, world.tension: 5, ISR.stability: -5 }
+        effects: { GBR.economy: -5, GBR.stability: -5, EGY.alignmentStrength: -15, world.tension: 3, ISR.stability: -5 }
         setFlags: [partition_enforced]
       - id: trusteeship
         label: Back a UN trusteeship instead of partition
@@ -76,5 +76,5 @@ events:
         outcomeText: >-
           Partition is put on hold. Fighting continues while diplomats argue, and neither Jewish nor Arab
           leaders accept the new plan.
-        effects: { GBR.economy: -3, world.tension: 2, ISR.stability: -5 }
+        effects: { GBR.economy: -3, world.tension: 1, ISR.stability: -5 }
         setFlags: [palestine_trusteeship]

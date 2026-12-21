@@ -60,7 +60,7 @@ events:
         outcomeText: >-
           The trial makes the Emperor's responsibility a public question, but many Japanese are outraged and
           the occupation meets sullen resistance.
-        effects: { JPN.stability: -10, JPN.freedom: 5, world.tension: 2 }
+        effects: { JPN.stability: -10, JPN.freedom: 5, world.tension: 1 }
         setFlags: [japan_emperor_tried]
       - id: abdication
         label: Press Hirohito to abdicate

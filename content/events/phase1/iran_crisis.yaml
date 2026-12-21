@@ -51,7 +51,7 @@ events:
         outcomeText: >-
           Under public pressure at the UN, and with an oil deal on offer from Tehran, Stalin orders his troops
           home.
-        effects: { IRN.stability: 5, IRN.alignmentStrength: 10, world.tension: 4, relations.SUN:USA: -5 }
+        effects: { IRN.stability: 5, IRN.alignmentStrength: 10, world.tension: 1, relations.SUN:USA: -5 }
         setFlags: [iran_crisis_un]
       - id: accept_sphere
         label: Accept a Soviet sphere in northern Iran
@@ -63,7 +63,7 @@ events:
         outcomeText: >-
           The breakaway governments stay under Soviet protection. Iran's government feels abandoned, and other
           neighbours of the Soviet Union take note.
-        effects: { IRN.stability: -10, IRN.alignmentStrength: -15, world.tension: -2 }
+        effects: { IRN.stability: -10, IRN.alignmentStrength: -15, world.tension: -1 }
         setFlags: [iran_soviet_sphere]
       - id: threaten_force
         label: Warn Moscow that the United States is ready to use force
@@ -75,5 +75,5 @@ events:
         outcomeText: >-
           The troops leave, but the confrontation hardens attitudes in both capitals and makes later crises more
           dangerous.
-        effects: { IRN.stability: 5, IRN.alignmentStrength: 10, world.tension: 10, world.nuclearRisk: 3, relations.SUN:USA: -15 }
+        effects: { IRN.stability: 5, IRN.alignmentStrength: 10, world.tension: 5, world.nuclearRisk: 3, relations.SUN:USA: -15 }
         setFlags: [iran_ultimatum]

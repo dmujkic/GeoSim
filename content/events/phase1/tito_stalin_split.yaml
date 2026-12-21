@@ -51,7 +51,7 @@ events:
         outcomeText: >-
           The Cominform expels Yugoslavia. Tito purges Stalin's supporters and holds on, and the communist world
           has split for the first time.
-        effects: { YUG.alignmentStrength: -60, YUG.economy: -5, YUG.stability: -5, world.tension: 2, relations.SUN:YUG: -80 }
+        effects: { YUG.alignmentStrength: -60, YUG.economy: -5, YUG.stability: -5, world.tension: 1, relations.SUN:YUG: -80 }
         setFlags: [tito_split]
         setCountry: { YUG: { alignment: nonaligned } }
       - id: submit
@@ -76,6 +76,6 @@ events:
         outcomeText: >-
           Albania and Bulgaria refuse to follow, and Soviet pressure on Yugoslavia's borders grows. Belgrade is
           more isolated than ever.
-        effects: { YUG.alignmentStrength: -60, YUG.stability: -10, YUG.economy: -5, world.tension: 5, relations.SUN:YUG: -90 }
+        effects: { YUG.alignmentStrength: -60, YUG.stability: -10, YUG.economy: -5, world.tension: 3, relations.SUN:YUG: -90 }
         setFlags: [tito_split, balkan_rivalry]
         setCountry: { YUG: { alignment: nonaligned } }

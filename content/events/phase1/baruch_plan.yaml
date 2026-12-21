@@ -64,7 +64,7 @@ events:
         outcomeText: >-
           Moscow still distrusts inspection, but the talks last longer and the gap between the two sides looks
           narrower.
-        effects: { world.nuclearRisk: -2, relations.SUN:USA: 5, world.tension: -2 }
+        effects: { world.nuclearRisk: -2, relations.SUN:USA: 5, world.tension: -1 }
         setFlags: [acheson_lilienthal_offer]
       - id: keep_monopoly
         label: Keep the atomic monopoly
@@ -76,5 +76,5 @@ events:
         outcomeText: >-
           The United States keeps its secrets, and the world reads the silence as a sign that an arms race is
           coming.
-        effects: { world.nuclearRisk: 6, world.tension: 4, relations.SUN:USA: -10 }
+        effects: { world.nuclearRisk: 6, world.tension: 2, relations.SUN:USA: -10 }
         setFlags: [atomic_monopoly_kept]

@@ -52,7 +52,7 @@ events:
         outcomeText: >-
           Congress votes the money. American aid and advisers reach Greece and Turkey, and Moscow reads the
           speech as a declaration of rivalry.
-        effects: { GRC.stability: 8, GRC.alignmentStrength: 15, TUR.alignmentStrength: 20, world.tension: 6, relations.SUN:USA: -10 }
+        effects: { GRC.stability: 8, GRC.alignmentStrength: 15, TUR.alignmentStrength: 20, world.tension: 3, relations.SUN:USA: -10 }
         setFlags: [truman_doctrine]
         setCountry: { TUR: { alignment: west } }
       - id: quiet_aid
@@ -66,7 +66,7 @@ events:
         outcomeText: >-
           Congress hesitates, then approves a smaller package. Greece and Turkey get help, and the rivalry with
           Moscow stays less ideological for now.
-        effects: { GRC.stability: 4, GRC.alignmentStrength: 8, TUR.alignmentStrength: 10, world.tension: 2, relations.SUN:USA: -3 }
+        effects: { GRC.stability: 4, GRC.alignmentStrength: 8, TUR.alignmentStrength: 10, world.tension: 1, relations.SUN:USA: -3 }
         setFlags: [truman_aid_only]
       - id: leave_it
         label: Leave Greece to Britain and the UN
@@ -78,5 +78,5 @@ events:
         outcomeText: >-
           British aid ends on schedule. The Greek government loses ground to the guerrillas, and Turkey faces
           Soviet pressure alone.
-        effects: { GRC.stability: -12, GRC.alignmentStrength: -15, TUR.stability: -5, world.tension: -2 }
+        effects: { GRC.stability: -12, GRC.alignmentStrength: -15, TUR.stability: -5, world.tension: -1 }
         setFlags: [greece_left_to_britain]

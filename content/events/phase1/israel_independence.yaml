@@ -53,12 +53,12 @@ events:
         outcomeText: >-
           Israel is proclaimed and recognised by Washington within hours. Arab armies invade the next day, and
           hundreds of thousands of Palestinian Arabs flee or are driven from their homes in the war that follows.
-        effects: { ISR.stability: 10, ISR.military: 20, ISR.freedom: 20, EGY.stability: -5, world.tension: 6, world.decolonization: 4 }
+        effects: { ISR.stability: 10, ISR.military: 20, ISR.freedom: 20, EGY.stability: -5, world.tension: 3, world.decolonization: 4 }
         setFlags: [israel_founded]
         setCountry: { ISR: { government: democracy, alignment: nonaligned, alignmentStrength: 20 } }
         startWar: { id: arab_israeli_war_1948, sides: [[ISR], [EGY]], casualties: 10000 }
         later:
-          - { in: 9m, endWar: arab_israeli_war_1948, setFlags: [israel_armistice], effects: { world.tension: -3 } }
+          - { in: 9m, endWar: arab_israeli_war_1948, setFlags: [israel_armistice], effects: { world.tension: -2 } }
       - id: truce
         label: Accept the American truce and postpone a state
         description: Agree to a ceasefire and delay any declaration while the UN and Washington seek a settlement.
@@ -69,5 +69,5 @@ events:
         outcomeText: >-
           The British leave without a successor state. Fighting slows but does not stop, and the question of
           Palestine returns to the UN.
-        effects: { ISR.stability: -10, world.tension: 2 }
+        effects: { ISR.stability: -10, world.tension: 1 }
         setFlags: [israel_delayed]

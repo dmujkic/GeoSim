@@ -64,7 +64,7 @@ events:
         outcomeText: >-
           American aid pours in. The Nationalists go on the offensive at once, and Moscow increases its help to
           the Communists in Manchuria.
-        effects: { CHN.military: 5, CHN.alignmentStrength: 10, world.tension: 4, relations.SUN:USA: -5 }
+        effects: { CHN.military: 5, CHN.alignmentStrength: 10, world.tension: 2, relations.SUN:USA: -5 }
         setFlags: [china_full_backing]
         later:
           - { in: 3m, startWar: { id: chinese_civil_war_us_backed, sides: [[CHN], [CHN]], casualties: 150000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }

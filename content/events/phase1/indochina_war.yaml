@@ -50,7 +50,7 @@ events:
         outcomeText: >-
           The navy shells Haiphong and fighting spreads to Hanoi. Hồ Chí Minh's government takes to the hills,
           and a long colonial war begins.
-        effects: { VNM.stability: -15, VNM.economy: -5, FRA.economy: -3, world.tension: 4 }
+        effects: { VNM.stability: -15, VNM.economy: -5, FRA.economy: -3, world.tension: 2 }
         setFlags: [indochina_war]
         startWar: { id: first_indochina_war, sides: [[FRA], [VNM]], casualties: 10000 }
         later:

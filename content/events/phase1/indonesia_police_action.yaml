@@ -52,7 +52,7 @@ events:
         outcomeText: >-
           Dutch columns take the plantations and most cities within two weeks. The Republic fights on from the
           countryside, and the case goes to the UN Security Council.
-        effects: { IDN.stability: -12, IDN.economy: -5, NLD.economy: 2, NLD.stability: -3, world.decolonization: -3, world.tension: 2 }
+        effects: { IDN.stability: -12, IDN.economy: -5, NLD.economy: 2, NLD.stability: -3, world.decolonization: -3, world.tension: 1 }
         setFlags: [dutch_police_action]
         startWar: { id: indonesian_revolution, sides: [[NLD], [IDN]], casualties: 20000 }
       - id: keep_linggadjati

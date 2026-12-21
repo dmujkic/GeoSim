@@ -50,7 +50,7 @@ events:
         plausibility: real
         outcomeText: >-
           The race for the Super begins, and the arms race between the two superpowers speeds up.
-        effects: { world.nuclearRisk: 10, world.tension: 6, relations.SUN:USA: -5 }
+        effects: { world.nuclearRisk: 10, world.tension: 2, relations.SUN:USA: -5 }
         setFlags: [soviet_bomb, hbomb_program]
         setCountry: { SUN: { nuclear: true } }
       - id: no_crash_program
@@ -64,7 +64,7 @@ events:
         outcomeText: >-
           The United States builds more atomic bombs but not the Super. Hawks in Congress accuse Truman of
           weakness.
-        effects: { world.nuclearRisk: 5, world.tension: 3, USA.stability: -3 }
+        effects: { world.nuclearRisk: 5, world.tension: 2, USA.stability: -3 }
         setFlags: [soviet_bomb, hbomb_deferred]
         setCountry: { SUN: { nuclear: true } }
       - id: negotiate
@@ -77,6 +77,6 @@ events:
           disagreed, and the Baruch Plan talks had already failed.
         outcomeText: >-
           The Soviets agree to talk but refuse inspection. Time passes, and pressure to build the Super grows.
-        effects: { world.nuclearRisk: 4, world.tension: -2, relations.SUN:USA: 5 }
+        effects: { world.nuclearRisk: 4, world.tension: -1, relations.SUN:USA: 5 }
         setFlags: [soviet_bomb, atomic_talks_1949]
         setCountry: { SUN: { nuclear: true } }

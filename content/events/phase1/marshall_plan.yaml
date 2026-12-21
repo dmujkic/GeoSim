@@ -53,7 +53,7 @@ events:
         outcomeText: >-
           Molotov walks out. Prague and Warsaw are told to stay away, and Europe's economic division hardens
           into a political one.
-        effects: { world.tension: 6, POL.economy: -3, CSK.economy: -3, CSK.alignmentStrength: 10, FRA.economy: 6, ITA.economy: 6, GBR.economy: 5, DEU.economy: 5, NLD.economy: 5, relations.SUN:USA: -10 }
+        effects: { world.tension: 3, POL.economy: -3, CSK.economy: -3, CSK.alignmentStrength: 10, FRA.economy: 6, ITA.economy: 6, GBR.economy: 5, DEU.economy: 5, NLD.economy: 5, relations.SUN:USA: -10 }
         setFlags: [marshall_plan, marshall_soviet_boycott]
         setCountry: { CSK: { alignment: east } }
       - id: join
@@ -66,7 +66,7 @@ events:
         outcomeText: >-
           Long, bitter talks follow. Congress balks at aid for communist governments, and the plan that emerges
           is smaller and slower, but the door between East and West stays open a little longer.
-        effects: { world.tension: -3, FRA.economy: 3, ITA.economy: 3, GBR.economy: 3, DEU.economy: 3, NLD.economy: 3, POL.economy: 3, CSK.economy: 4, SUN.economy: 3, relations.SUN:USA: 5 }
+        effects: { world.tension: -2, FRA.economy: 3, ITA.economy: 3, GBR.economy: 3, DEU.economy: 3, NLD.economy: 3, POL.economy: 3, CSK.economy: 4, SUN.economy: 3, relations.SUN:USA: 5 }
         setFlags: [marshall_plan, marshall_soviet_join]
       - id: let_east_join
         label: Stay out, but let Eastern Europe decide for itself

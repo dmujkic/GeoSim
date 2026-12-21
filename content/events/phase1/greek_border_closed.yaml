@@ -49,7 +49,7 @@ events:
         outcomeText: >-
           Cut off from their bases, the guerrillas are beaten by autumn. Washington takes note of Tito's
           independence.
-        effects: { GRC.stability: 10, GRC.alignmentStrength: 5, YUG.economy: 3, relations.SUN:YUG: -10, world.tension: -2 }
+        effects: { GRC.stability: 10, GRC.alignmentStrength: 5, YUG.economy: 3, relations.SUN:YUG: -10, world.tension: -1 }
         setFlags: [greek_border_closed]
       - id: keep_support
         label: Keep supporting the Greek communists
@@ -60,5 +60,5 @@ events:
           communists had chosen Moscow's side against Tito.
         outcomeText: >-
           The guerrillas hold out in the mountains longer. Western aid to Yugoslavia is slow to come.
-        effects: { GRC.stability: -6, YUG.economy: -3, world.tension: 2 }
+        effects: { GRC.stability: -6, YUG.economy: -3, world.tension: 1 }
         setFlags: [yugoslavia_aids_greek_rebels]

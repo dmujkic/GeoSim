@@ -50,10 +50,10 @@ events:
         outcomeText: >-
           The documents appear, and the "Who lost China?" campaign only grows louder. Weeks later Mao proclaims
           the People's Republic, and Chiang flees to Taiwan.
-        effects: { USA.stability: -3, world.tension: 4 }
+        effects: { USA.stability: -3, world.tension: 1 }
         setFlags: [china_aid_ended]
         later:
-          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 10, world.tension: 4 }, setCountry: { CHN: { alignment: east, alignmentStrength: 70, government: communist } } }
+          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 10, world.tension: 1 }, setCountry: { CHN: { alignment: east, alignmentStrength: 70, government: communist } } }
       - id: massive_aid
         label: Pour in aid to save Chiang
         description: Ask Congress for large new military aid and advisers to hold southern China for the Nationalists.
@@ -65,10 +65,10 @@ events:
         outcomeText: >-
           Aid arrives, but Nationalist armies keep collapsing. The money and arms are lost, and Mao still takes
           power, now openly hostile to the United States.
-        effects: { USA.economy: -2, world.tension: 6, relations.SUN:USA: -5 }
+        effects: { USA.economy: -2, world.tension: 3, relations.SUN:USA: -5 }
         setFlags: [china_last_aid]
         later:
-          - { in: 3m, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 5 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }
+          - { in: 3m, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 3 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }
       - id: open_contacts
         label: Prepare to deal with the Communists
         description: Stop aiding Chiang and keep diplomats in place to test whether a working relationship with Mao is possible.
@@ -79,10 +79,10 @@ events:
         outcomeText: >-
           American diplomats stay in China a little longer. Mao keeps his distance, but the door is not slammed
           shut, and Truman's critics are furious.
-        effects: { USA.stability: -5, world.tension: 2 }
+        effects: { USA.stability: -5, world.tension: 1 }
         setFlags: [china_contacts]
         later:
-          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 10, world.tension: 2 }, setCountry: { CHN: { alignment: east, alignmentStrength: 50, government: communist } } }
+          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 10, world.tension: 1 }, setCountry: { CHN: { alignment: east, alignmentStrength: 50, government: communist } } }
   - id: china_endgame_committed
     slot: china_endgame
     type: variant
@@ -127,7 +127,7 @@ events:
         outcomeText: >-
           American divisions land in southern China. The Communists halt at the front line, and the United
           States finds itself in a war with no end in sight.
-        effects: { USA.stability: -10, USA.economy: -5, world.tension: 15, world.nuclearRisk: 5, relations.SUN:USA: -15 }
+        effects: { USA.stability: -10, USA.economy: -5, world.tension: 8, world.nuclearRisk: 5, relations.SUN:USA: -15 }
         setFlags: [us_troops_china]
         addCasualties: { chinese_civil_war_us_backed: 100000 }
       - id: cut_losses
@@ -138,7 +138,7 @@ events:
         outcomeText: >-
           The Nationalists escape to Taiwan. At home Truman is blamed for losing China after spending billions
           to save it.
-        effects: { USA.stability: -8, world.tension: 5 }
+        effects: { USA.stability: -8, world.tension: 3 }
         setFlags: [china_aid_ended]
         later:
-          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 4 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }
+          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 2 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }

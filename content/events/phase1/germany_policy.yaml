@@ -48,7 +48,7 @@ events:
         outcomeText: >-
           Germans hear for the first time that recovery is the goal. Moscow sees a Western bid for Germany's
           loyalty.
-        effects: { DEU.economy: 8, DEU.stability: 5, DEU.alignmentStrength: 10, world.tension: 4, relations.SUN:USA: -5 }
+        effects: { DEU.economy: 8, DEU.stability: 5, DEU.alignmentStrength: 10, world.tension: 2, relations.SUN:USA: -5 }
         setFlags: [germany_rebuilding]
       - id: punitive
         label: Keep the punitive line
@@ -61,7 +61,7 @@ events:
         outcomeText: >-
           Factories stay idle and rations stay low. The western zones become a costly burden, and German
           communists gain ground.
-        effects: { DEU.economy: -5, DEU.stability: -8, DEU.alignmentStrength: -10, world.tension: -2 }
+        effects: { DEU.economy: -5, DEU.stability: -8, DEU.alignmentStrength: -10, world.tension: -1 }
         setFlags: [germany_punitive]
       - id: neutral_germany
         label: Seek a neutral, united Germany
@@ -73,5 +73,5 @@ events:
         outcomeText: >-
           Talks drag on for months. Germany's economy waits while the powers argue over reparations and
           borders.
-        effects: { DEU.economy: -3, DDR.economy: -3, world.tension: -3, relations.SUN:USA: 5 }
+        effects: { DEU.economy: -3, DDR.economy: -3, world.tension: -2, relations.SUN:USA: 5 }
         setFlags: [germany_neutral_talks]

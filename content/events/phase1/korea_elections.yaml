@@ -52,7 +52,7 @@ events:
         outcomeText: >-
           The south votes and forms a government under Syngman Rhee. The north follows with its own state, and
           the 38th parallel becomes a border.
-        effects: { KOR.stability: 5, KOR.freedom: 10, KOR.alignmentStrength: 30, PRK.alignmentStrength: 30, world.tension: 5 }
+        effects: { KOR.stability: 5, KOR.freedom: 10, KOR.alignmentStrength: 30, PRK.alignmentStrength: 30, world.tension: 2 }
         setFlags: [korea_separate_elections]
         setCountry:
           KOR: { government: republic }
@@ -68,7 +68,7 @@ events:
         outcomeText: >-
           The armies leave. Left and right compete for power across the peninsula, and the north's disciplined
           forces gain the upper hand.
-        effects: { KOR.stability: -10, KOR.alignmentStrength: -20, PRK.military: 5, world.tension: -3 }
+        effects: { KOR.stability: -10, KOR.alignmentStrength: -20, PRK.military: 5, world.tension: -2 }
         setFlags: [korea_mutual_withdrawal]
       - id: unity_talks
         label: Postpone the vote and back north–south talks
@@ -80,5 +80,5 @@ events:
           American commander, General Hodge, denounced it.
         outcomeText: >-
           Talks drag on while both zones harden. The occupation continues, and so does unrest in the south.
-        effects: { KOR.stability: -5, world.tension: -2 }
+        effects: { KOR.stability: -5, world.tension: -1 }
         setFlags: [korea_joint_talks]

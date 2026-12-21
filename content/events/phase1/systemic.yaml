@@ -3,7 +3,7 @@ events:
     type: systemic
     window: { from: 1946-06, to: 1949-12 }
     decider: USA
-    requires: { var: world.tension, gte: 70 }
+    requires: { var: world.tension, gte: 62 }
     location: { country: USA, point: [-77.04, 38.9] }
     title: War scare
     summary: Tension with the Soviet Union has reached a point where generals and newspapers talk openly of war.
@@ -31,20 +31,20 @@ events:
         description: Call up reserves, move bombers forward and warn Moscow publicly.
         plausibility: speculative
         outcomeText: The show of force deters Moscow for now, but each side reads the other's moves as preparation for war.
-        effects: { world.tension: 5, world.nuclearRisk: 6, USA.economy: -3, USA.military: 5 }
+        effects: { world.tension: 3, world.nuclearRisk: 6, USA.economy: -3, USA.military: 5 }
         setFlags: [war_scare_mobilized]
       - id: back_channel
         label: Open a back channel to Moscow
         description: Send a trusted envoy to talk privately and look for ways to step back.
         plausibility: speculative
         outcomeText: Quiet talks lower the temperature. Critics at home accuse the administration of appeasement.
-        effects: { world.tension: -10, world.nuclearRisk: -3, USA.stability: -3, relations.SUN:USA: 10 }
+        effects: { world.tension: -5, world.nuclearRisk: -3, USA.stability: -3, relations.SUN:USA: 10 }
         setFlags: [war_scare_talks]
   - id: sterling_crisis
     type: systemic
-    window: { from: 1946-06, to: 1949-12 }
+    window: { from: 1947-08, to: 1949-12 }
     decider: GBR
-    requires: { var: GBR.economy, lte: 35 }
+    requires: { var: GBR.economy, lte: 47 }
     location: { country: GBR, point: [-0.13, 51.5] }
     title: Sterling crisis
     summary: Britain's dollar reserves are draining away. The government must act to save the pound.
@@ -90,7 +90,7 @@ events:
     type: systemic
     window: { from: 1946-06, to: 1949-12 }
     decider: FRA
-    requires: { var: FRA.stability, lte: 35 }
+    requires: { var: FRA.stability, lte: 44 }
     location: { country: FRA, point: [2.35, 48.86] }
     title: France without a government
     summary: Another French coalition has collapsed, and strikes and unrest are spreading.
@@ -133,5 +133,5 @@ events:
         plausibility: speculative
         plausibilityNote: The Communists had been excluded from government in May 1947, at the start of the Cold War in Western Europe.
         outcomeText: Strikes ease, but Washington warns that aid may suffer, and the coalition is divided over every vote.
-        effects: { FRA.stability: 6, FRA.alignmentStrength: -15, world.tension: 3 }
+        effects: { FRA.stability: 6, FRA.alignmentStrength: -15, world.tension: 2 }
         setFlags: [france_communists_return]

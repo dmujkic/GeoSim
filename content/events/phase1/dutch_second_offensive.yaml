@@ -46,7 +46,7 @@ events:
         outcomeText: >-
           Yogyakarta falls and Sukarno is captured, but guerrilla war spreads, the UN condemns the attack, and
           Washington threatens to cut off aid.
-        effects: { IDN.stability: -8, NLD.stability: -5, NLD.alignmentStrength: -5, world.decolonization: 3, world.tension: 2, relations.NLD:USA: -15 }
+        effects: { IDN.stability: -8, NLD.stability: -5, NLD.alignmentStrength: -5, world.decolonization: 3, world.tension: 1, relations.NLD:USA: -15 }
         setFlags: [dutch_second_offensive]
         addCasualties: { indonesian_revolution: 20000 }
         later:

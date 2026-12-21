@@ -55,7 +55,7 @@ events:
         plausibility: real
         outcomeText: >-
           The treaty is signed in Washington. Western Europe feels safer; Moscow calls it an aggressive bloc.
-        effects: { world.tension: 5, FRA.stability: 5, ITA.alignmentStrength: 10, NLD.alignmentStrength: 10, DEU.alignmentStrength: 10, relations.SUN:USA: -5 }
+        effects: { world.tension: 2, FRA.stability: 5, ITA.alignmentStrength: 10, NLD.alignmentStrength: 10, DEU.alignmentStrength: 10, relations.SUN:USA: -5 }
         setFlags: [nato_founded]
       - id: brussels_only
         label: Back a smaller pact with the Brussels powers
@@ -68,7 +68,7 @@ events:
         outcomeText: >-
           A compact Western European alliance takes shape with American backing, but Scandinavia and the
           Atlantic islands stay outside.
-        effects: { world.tension: 4, FRA.stability: 4, NLD.alignmentStrength: 8, relations.SUN:USA: -4 }
+        effects: { world.tension: 2, FRA.stability: 4, NLD.alignmentStrength: 8, relations.SUN:USA: -4 }
         setFlags: [western_union_pact]
       - id: aid_no_treaty
         label: Send military aid, but sign no alliance
@@ -80,7 +80,7 @@ events:
         outcomeText: >-
           Weapons and money cross the Atlantic, but without a treaty Europeans wonder whether America would
           really fight for them.
-        effects: { world.tension: 2, FRA.stability: -2, ITA.alignmentStrength: 3 }
+        effects: { world.tension: 1, FRA.stability: -2, ITA.alignmentStrength: 3 }
         setFlags: [aid_without_alliance]
   - id: nato_after_berlin
     slot: atlantic_alliance
@@ -126,7 +126,7 @@ events:
         outcomeText: >-
           The treaty and the troops reassure Western Europe, but Moscow, emboldened by Berlin, tests the new
           alliance.
-        effects: { world.tension: 8, FRA.stability: 5, DEU.alignmentStrength: 10, relations.SUN:USA: -8 }
+        effects: { world.tension: 4, FRA.stability: 5, DEU.alignmentStrength: 10, relations.SUN:USA: -8 }
         setFlags: [nato_founded]
       - id: hesitate
         label: Wait and see
@@ -135,5 +135,5 @@ events:
         plausibilityNote: An isolationist current in Congress would have welcomed a pause.
         outcomeText: >-
           Without a guarantee, some European governments start sounding out Moscow on their own.
-        effects: { world.tension: -2, FRA.stability: -6, ITA.alignmentStrength: -8, DEU.alignmentStrength: -10 }
+        effects: { world.tension: -1, FRA.stability: -6, ITA.alignmentStrength: -8, DEU.alignmentStrength: -10 }
         setFlags: [aid_without_alliance]

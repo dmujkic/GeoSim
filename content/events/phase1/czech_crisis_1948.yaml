@@ -51,7 +51,7 @@ events:
         outcomeText: >-
           Beneš gives in. A Communist-dominated government takes office, opponents are purged, and
           Czechoslovakia's democracy ends.
-        effects: { CSK.freedom: -40, CSK.stability: -5, CSK.alignmentStrength: 40, world.tension: 8, relations.SUN:USA: -10 }
+        effects: { CSK.freedom: -40, CSK.stability: -5, CSK.alignmentStrength: 40, world.tension: 4, relations.SUN:USA: -10 }
         setFlags: [czech_coup]
         setCountry: { CSK: { alignment: east, government: communist } }
       - id: face_elections
@@ -64,7 +64,7 @@ events:
         outcomeText: >-
           The Communists lose ground in a free election and go into opposition. Moscow is furious, but
           Czechoslovakia stays a democracy between East and West.
-        effects: { CSK.freedom: 5, CSK.stability: 3, CSK.alignmentStrength: -20, world.tension: -2 }
+        effects: { CSK.freedom: 5, CSK.stability: 3, CSK.alignmentStrength: -20, world.tension: -1 }
         setFlags: [czech_elections]
         setCountry: { CSK: { alignment: nonaligned } }
       - id: red_army
@@ -77,7 +77,7 @@ events:
         outcomeText: >-
           Soviet troops cross the border. The communists take power, but the invasion horrifies the world and
           brings Western Europe and the United States together faster than ever.
-        effects: { CSK.freedom: -45, CSK.stability: -15, CSK.alignmentStrength: 40, world.tension: 15, world.nuclearRisk: 3, relations.SUN:USA: -20 }
+        effects: { CSK.freedom: -45, CSK.stability: -15, CSK.alignmentStrength: 40, world.tension: 8, world.nuclearRisk: 3, relations.SUN:USA: -20 }
         setFlags: [czech_coup, czech_invasion]
         setCountry: { CSK: { alignment: east, government: communist } }
   - id: czech_crisis_marshall
@@ -127,7 +127,7 @@ events:
         outcomeText: >-
           The coup succeeds, and Washington cuts off aid at once. The shock in the West is even greater than in
           real history.
-        effects: { CSK.freedom: -40, CSK.economy: -5, CSK.alignmentStrength: 40, world.tension: 10, relations.SUN:USA: -12 }
+        effects: { CSK.freedom: -40, CSK.economy: -5, CSK.alignmentStrength: 40, world.tension: 5, relations.SUN:USA: -12 }
         setFlags: [czech_coup]
         setCountry: { CSK: { alignment: east, government: communist } }
       - id: face_elections
@@ -138,6 +138,6 @@ events:
         outcomeText: >-
           The Communists lose seats but stay a major party. Czechoslovakia becomes a bridge between East and
           West, much as Beneš had hoped.
-        effects: { CSK.freedom: 5, CSK.economy: 5, CSK.stability: 5, CSK.alignmentStrength: -20, world.tension: -4 }
+        effects: { CSK.freedom: 5, CSK.economy: 5, CSK.stability: 5, CSK.alignmentStrength: -20, world.tension: -2 }
         setFlags: [czech_elections]
         setCountry: { CSK: { alignment: nonaligned } }

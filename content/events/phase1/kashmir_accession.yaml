@@ -56,11 +56,11 @@ events:
         outcomeText: >-
           Indian troops land at Srinagar and hold the valley. Pakistan calls the accession a fraud, and a war
           between the two new states begins.
-        effects: { IND.stability: -5, PAK.stability: -5, IND.military: 3, world.tension: 4, relations.IND:PAK: -30 }
+        effects: { IND.stability: -5, PAK.stability: -5, IND.military: 3, world.tension: 2, relations.IND:PAK: -30 }
         setFlags: [kashmir_war]
         startWar: { id: first_kashmir_war, sides: [[IND], [PAK]], casualties: 2000 }
         later:
-          - { in: 14m, endWar: first_kashmir_war, setFlags: [kashmir_ceasefire], effects: { world.tension: -2 } }
+          - { in: 14m, endWar: first_kashmir_war, setFlags: [kashmir_ceasefire], effects: { world.tension: -1 } }
       - id: go_to_un
         label: Take the crisis straight to the UN
         description: Refuse to send troops before the UN Security Council has heard the case, and ask it to stop the invasion.
@@ -71,7 +71,7 @@ events:
         outcomeText: >-
           The Security Council debates while the militias press on. Much of the state falls under Pakistani
           control before any ceasefire.
-        effects: { IND.stability: -8, PAK.stability: -3, world.tension: 2, relations.IND:PAK: -15 }
+        effects: { IND.stability: -8, PAK.stability: -3, world.tension: 1, relations.IND:PAK: -15 }
         setFlags: [kashmir_un_first]
       - id: stay_out
         label: Refuse the accession and stay out
