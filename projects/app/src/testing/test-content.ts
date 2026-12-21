@@ -105,7 +105,7 @@ export const testContent: ContentBundle = {
   ],
   codex: [
     { id: 'morgenthau_plan', title: 'Morgenthau Plan', kind: 'term', body: 'A 1944 proposal to turn Germany into an agricultural country.', sources: [{ citation: 'Test source A' }] },
-    { id: 'harry_truman', title: 'Harry S. Truman', kind: 'person', body: 'President of the United States from 1945 to 1953.' },
+    { id: 'harry_truman', title: 'Harry S. Truman', kind: 'person', body: 'President of the United States from 1945 to 1953.', aliases: ['Harry Truman'] },
   ],
   mapUnits: [
     { gwcode: 2, country: 'USA' },

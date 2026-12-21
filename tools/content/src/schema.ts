@@ -112,6 +112,7 @@ export const codexEntrySchema = z.strictObject({
   title: text,
   kind: z.enum(['person', 'term', 'organization', 'place']),
   body: text,
+  aliases: z.array(text).optional(),
   sources: z.array(sourceSchema).optional(),
 });
 

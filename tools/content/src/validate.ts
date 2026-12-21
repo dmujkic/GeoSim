@@ -1,4 +1,4 @@
-import { parsePath, isNumericPath, compareYM, relationKey, type ContentBundle, type Condition, type Effect, type OptionDef } from '@geosim/engine';
+import { parsePath, isNumericPath, compareYM, relationKey, codexLinkNames, type ContentBundle, type Condition, type Effect, type OptionDef } from '@geosim/engine';
 import type { Issue } from './issues';
 import { explorePhase } from './explore';
 
@@ -21,6 +21,14 @@ export function validateContent(b: ContentBundle): Issue[] {
   dupes(b.flags.map((f) => f.id), 'flag');
   dupes(b.countries.map((c) => c.id), 'country');
   dupes(b.codex.map((c) => c.id), 'codex entry');
+  const codexNames = new Map<string, string>();
+  for (const entry of b.codex) {
+    for (const name of new Set(codexLinkNames(entry))) {
+      const other = codexNames.get(name);
+      if (other !== undefined && other !== entry.id) error(`Encyclopedia name "${name}" is used by both "${other}" and "${entry.id}"`);
+      else codexNames.set(name, entry.id);
+    }
+  }
 
   const effectsOf = (o: OptionDef): Effect[] => [o, ...(o.later ?? [])];
   const startedWars = b.events.flatMap((e) => e.options.flatMap(effectsOf)).flatMap((x) => (x.startWar ? [x.startWar.id] : []));

@@ -177,6 +177,8 @@ export interface CodexEntry {
   title: string;
   kind: 'person' | 'term' | 'organization' | 'place';
   body: string;
+  /** Other names the entry is linked from in event text, e.g. "Truman" for "Harry S. Truman". */
+  aliases?: string[];
   sources?: Source[];
 }
 

@@ -3,10 +3,12 @@ import type { ContentBundle } from '@geosim/engine';
 import type { ChoiceResult } from '../game/game.service';
 import { valueChanges } from '../game/value-changes';
 import { formatDelta } from '../shared/format';
+import { LinkedText } from '../shared/linked-text';
 import { reportErrorUrl } from '../shared/report-url';
 
 @Component({
   selector: 'app-result-panel',
+  imports: [LinkedText],
   template: `
     <section class="result-panel" aria-labelledby="result-title">
       <p class="kicker">You chose</p>
@@ -21,7 +23,9 @@ import { reportErrorUrl } from '../shared/report-url';
       }
       <div class="what-happened">
         <h3>What really happened</h3>
-        <p>{{ result().event.whatHappened }}</p>
+        @if (result().event.whatHappened; as whatHappened) {
+          <p><app-linked-text [text]="whatHappened" [entries]="content().codex" (open)="openCodex.emit($event)" /></p>
+        }
         @if (result().event.sources.length) {
           <ul class="sources">
             @for (source of result().event.sources; track source.citation) {
@@ -45,6 +49,7 @@ export class ResultPanel {
   readonly result = input.required<ChoiceResult>();
   readonly content = input.required<ContentBundle>();
   readonly continued = output<void>();
+  readonly openCodex = output<string>();
 
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
 

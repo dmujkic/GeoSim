@@ -23,6 +23,15 @@ How GeoSim events and encyclopedia entries are written, sourced and checked. The
   Sites that refuse automated reads (for example Britannica) are not used.
 - Give `accessed` dates. Quote sparingly and exactly.
 
+## Encyclopedia links
+
+- Names of people and terms that have an encyclopedia entry are linked automatically in the full event
+  view and in "What really happened": the first mention of each entry in each paragraph becomes a link.
+- An entry is found by its `title`, its title without a trailing "(…)", and its `aliases` (for example
+  `aliases: [Truman]` for "Harry S. Truman"). Give aliases for the short forms the texts use. A name or
+  alias may belong to one entry only; the validator rejects duplicates.
+- `codexLinks` on an event still lists the entries shown under "In the encyclopedia".
+
 ## Options
 
 - At least two options are `plausibility: real` (really proposed or debated at the time, ideally with

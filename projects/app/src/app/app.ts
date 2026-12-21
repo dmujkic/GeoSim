@@ -74,7 +74,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                   @case ('result') {
                     @if (game.lastResult(); as result) {
                       @if (game.content(); as content) {
-                        <app-result-panel [result]="result" [content]="content" (continued)="game.continue()" />
+                        <app-result-panel [result]="result" [content]="content" (continued)="game.continue()" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" />
                       }
                     }
                   }

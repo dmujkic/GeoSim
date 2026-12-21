@@ -239,6 +239,14 @@ describe('validateContent', () => {
     expect(validateContent(b)).toEqual([]);
   });
 
+  it('rejects a name or alias shared by two encyclopedia entries', () => {
+    const b = edit((b) => {
+      b.codex.push({ id: 'harry_truman', title: 'Harry S. Truman', kind: 'person', body: 'President.', aliases: ['Truman'] });
+      b.codex.push({ id: 'truman_doctrine', title: 'Truman Doctrine', kind: 'term', body: 'A policy.', aliases: ['Truman'] });
+    });
+    expect(errors(b)).toContain('Encyclopedia name "Truman" is used by both "harry_truman" and "truman_doctrine"');
+  });
+
   it('requires a map unit for every country once map units exist', () => {
     const b = edit((b) => {
       b.mapUnits = [{ gwcode: 2, country: 'USA' }];

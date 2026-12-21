@@ -4,10 +4,10 @@ import { occupationEvent, testContent } from '../../testing/test-content';
 import { ResultPanel } from './result-panel';
 
 describe('ResultPanel', () => {
-  async function setup() {
+  async function setup(event = occupationEvent) {
     const before = createWorld(testContent, 1);
     const fixture = TestBed.createComponent(ResultPanel);
-    fixture.componentRef.setInput('result', { event: occupationEvent, optionId: 'pastoralize', before, after: choose(before, occupationEvent, 'pastoralize') });
+    fixture.componentRef.setInput('result', { event, optionId: 'pastoralize', before, after: choose(before, occupationEvent, 'pastoralize') });
     fixture.componentRef.setInput('content', testContent);
     let continued = 0;
     fixture.componentInstance.continued.subscribe(() => continued++);
@@ -35,6 +35,14 @@ describe('ResultPanel', () => {
     expect(url.searchParams.get('title')).toBe('Content error: The future of occupied Germany');
     expect(url.searchParams.get('event')).toBe('occupation_policy');
     expect(url.searchParams.get('content-version')).toBe('test-1');
+  });
+
+  it('links names in what really happened to the encyclopedia', async () => {
+    const { el, fixture } = await setup({ ...occupationEvent, whatHappened: 'Harry Truman chose to rebuild.' });
+    const opened: string[] = [];
+    fixture.componentInstance.openCodex.subscribe((id) => opened.push(id));
+    (el.querySelector('.what-happened button.term') as HTMLButtonElement).click();
+    expect(opened).toEqual(['harry_truman']);
   });
 
   it('puts its heading first', async () => {

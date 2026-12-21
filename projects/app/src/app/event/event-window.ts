@@ -1,5 +1,6 @@
 import { afterNextRender, afterRenderEffect, Component, computed, effect, ElementRef, inject, Injector, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
 import type { CodexEntry, CountryInfo, EventDef, OptionDef } from '@geosim/engine';
+import { LinkedText } from '../shared/linked-text';
 import { reportErrorUrl } from '../shared/report-url';
 import { DialogService } from '../shell/dialog.service';
 
@@ -17,6 +18,7 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
 
 @Component({
   selector: 'app-event-window',
+  imports: [LinkedText],
   host: { '(document:keydown)': 'onKey($event)' },
   template: `
     <section
@@ -54,17 +56,17 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
       @if (expanded()) {
         @if (event().context; as context) {
           <h3>Why now?</h3>
-          <p>{{ context.whyNow }}</p>
+          <p><app-linked-text [text]="context.whyNow" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
           <h3>Key people</h3>
-          <p>{{ context.actors.join(' · ') }}</p>
-          @if (context.background) {
+          <p><app-linked-text [text]="context.actors.join(' · ')" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
+          @if (context.background; as background) {
             <h3>Background</h3>
-            <p>{{ context.background }}</p>
+            <p><app-linked-text [text]="background" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
           }
         }
         @if (event().historiansDebate; as debate) {
           <h3>Historians debate</h3>
-          <p>{{ debate }}</p>
+          <p><app-linked-text [text]="debate" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
         }
         <h3>Your options</h3>
       }
@@ -82,12 +84,12 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
               }
             </button>
             @if (expanded()) {
-              <p class="option-desc">{{ option.description }}</p>
-              @if (option.proposedBy) {
-                <p class="proposed">Proposed by {{ option.proposedBy }}</p>
+              <p class="option-desc"><app-linked-text [text]="option.description" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
+              @if (option.proposedBy; as proposedBy) {
+                <p class="proposed">Proposed by <app-linked-text [text]="proposedBy" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
               }
-              @if (option.plausibilityNote) {
-                <p class="note">{{ option.plausibilityNote }}</p>
+              @if (option.plausibilityNote; as note) {
+                <p class="note"><app-linked-text [text]="note" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
               }
             }
           </li>
