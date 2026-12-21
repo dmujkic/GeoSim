@@ -98,11 +98,20 @@ describe('validateContent', () => {
     expect(errors(b)).toContain('Phase 1 wars: duplicate war id "civil"');
   });
 
+  it('does not warn when only one of the events starting a war can fire', () => {
+    const b = edit((b) => {
+      const startWar = { id: 'berlin_war', sides: [['USA'], ['SUN']] as [string[], string[]] };
+      event(b, 'berlin_crisis').options[0]!.startWar = startWar;
+      event(b, 'berlin_crisis').options[1]!.startWar = structuredClone(startWar);
+    });
+    expect(validateContent(b).some((i) => i.message.includes('started by more than one'))).toBe(false);
+  });
+
   it('warns when more than one option starts the same war', () => {
     const b = edit((b) => {
       const startWar = { id: 'berlin_war', sides: [['USA'], ['SUN']] as [string[], string[]] };
       event(b, 'berlin_crisis').options[1]!.startWar = startWar;
-      event(b, 'neutrality_talks').options[1]!.startWar = structuredClone(startWar);
+      event(b, 'occupation_policy').options[1]!.startWar = structuredClone(startWar);
     });
     const issues = validateContent(b);
     expect(issues.filter((i) => i.level === 'error')).toEqual([]);
@@ -279,6 +288,17 @@ describe('validateContent', () => {
     });
     expect(errors(b)).toContain('Map unit 713: country "TWN" exists only from phase 2 (1947-01)');
     expect(errors(b).filter((m) => m.startsWith('Map unit 714'))).toEqual([]);
+  });
+
+  it('counts an event as reachable when a world continued from the phase before reaches it', () => {
+    const b = edit((b) => {
+      b.phases.push({ ...structuredClone(b.phases[0]!), id: 2, start: '1947-01', end: '1947-12' });
+      const echo = structuredClone(event(b, 'occupation_policy'));
+      Object.assign(echo, { id: 'after_convoy', phase: 2, type: 'echo', slot: undefined, window: { from: '1947-03', to: '1947-03' }, requires: { flag: 'berlin_convoy' } });
+      for (const o of echo.options) delete o.historical;
+      b.events.push(echo);
+    });
+    expect(validateContent(b).filter((i) => i.eventId === 'after_convoy')).toEqual([]);
   });
 
   it('requires a map unit for every country once map units exist', () => {

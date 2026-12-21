@@ -1,0 +1,76 @@
+events:
+  - id: iran_oil_crisis
+    type: anchor
+    window: { from: 1951-05, to: 1951-05 }
+    location: { country: IRN, point: [48.3, 30.35] }
+    decider: GBR
+    title: Iran nationalises its oil
+    summary: Iran's parliament has nationalised the Anglo-Iranian Oil Company, Britain's largest overseas asset. How should London respond?
+    context:
+      whyNow: >-
+        In March 1951 Iran's parliament nationalised the British-controlled Anglo-Iranian Oil Company and its
+        great refinery at Abadan, then the largest in the world. The move is enormously popular in Iran, and
+        the new prime minister, Mohammad Mosaddegh, regards the 1933 concession as immoral and illegal. In
+        Britain it is widely seen as theft.
+      actors: [Clement Attlee, Mohammad Mosaddegh, Mohammad Reza Pahlavi, Averell Harriman]
+      background: >-
+        The company was Britain's single largest overseas asset and a source of national pride; British
+        emissaries warned it earned about a hundred million pounds a year for Britain's balance of payments.
+        London feared that if Mosaddegh succeeded, nationalists everywhere could cancel British concessions with
+        impunity.
+    historiansDebate: >-
+      Whether a compromise was possible is debated. Some British officials still believed Persian oil was
+      rightly British; Iranians saw nationalisation as reclaiming national wealth to fight poverty. The Truman
+      administration opposed a coup and as late as 1952 considered helping Mosaddegh's government without
+      Britain.
+    whatHappened: >-
+      Britain first mobilised forces to seize Abadan, but Prime Minister Attlee chose instead to tighten an
+      economic boycott while British agents worked to undermine Mosaddegh's government. British warships
+      blockaded Abadan; in August 1951 the cabinet imposed sanctions and withdrew British staff. The United
+      States, Sweden, Belgium, the Netherlands, Pakistan and West Germany refused Iran their technicians, and
+      the Royal Navy's seizure of a tanker in 1952 scared off other buyers, shutting down Iran's oil exports.
+      An American envoy, Averell Harriman, failed to broker a compromise.
+    sources:
+      - citation: 'Wikipedia, "Abadan Crisis"'
+        url: https://en.wikipedia.org/wiki/Abadan_Crisis
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "1953 Iranian coup d''état"'
+        url: https://en.wikipedia.org/wiki/1953_Iranian_coup_d%27%C3%A9tat
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Mohammad Mosaddegh"'
+        url: https://en.wikipedia.org/wiki/Mohammad_Mosaddegh
+        accessed: 2026-12-21
+    codexLinks: [mohammad_mosaddegh, anglo_iranian_oil_company, clement_attlee]
+    review: { status: draft }
+    options:
+      - id: boycott
+        label: Boycott Iranian oil and squeeze Mosaddegh
+        description: Blockade Abadan, impose sanctions and keep other countries from buying or running Iran's oil.
+        proposedBy: Clement Attlee
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Iran's oil exports dry up. The economy suffers, but Mosaddegh's popularity holds, and the crisis drags
+          on.
+        effects: { IRN.economy: -8, IRN.stability: -5, GBR.economy: -2, relations.GBR:IRN: -30, world.tension: 1 }
+        setFlags: [iran_oil_boycott]
+      - id: seize_abadan
+        label: Seize the Abadan refinery by force
+        description: Land troops to take the refinery and protect British staff.
+        plausibility: real
+        plausibilityNote: Britain mobilised forces to seize the refinery before Attlee chose an embargo instead.
+        outcomeText: >-
+          British troops hold the refinery, but Iran rises in fury, the Tudeh gains ground, and Washington and
+          Moscow both condemn London.
+        effects: { IRN.stability: -12, GBR.stability: -3, GBR.alignmentStrength: -5, world.tension: 5, relations.GBR:IRN: -50 }
+        setFlags: [abadan_seized]
+      - id: negotiate
+        label: Accept nationalisation and negotiate
+        description: Recognise Iran's ownership and bargain over compensation and a share of the profits.
+        proposedBy: Averell Harriman, the American envoy
+        plausibility: real
+        plausibilityNote: The American envoy Averell Harriman tried to broker a compromise; in Britain nationalisation was widely seen as theft.
+        outcomeText: >-
+          Tough talks produce a deal. Britain loses its prize, but Iranian oil flows again under Iranian control.
+        effects: { IRN.economy: 5, IRN.stability: 5, GBR.economy: -3, GBR.stability: -2, world.decolonization: 3 }
+        setFlags: [iran_oil_deal]

@@ -1,0 +1,71 @@
+events:
+  - id: japan_peace_treaty
+    type: anchor
+    window: { from: 1951-09, to: 1951-09 }
+    location: { country: USA, point: [-122.42, 37.78] }
+    decider: USA
+    title: A peace treaty with Japan
+    summary: Six years after its surrender, Japan is still occupied. What kind of peace should end the occupation?
+    context:
+      whyNow: >-
+        The Korean War has made Japan the main supply base for UN forces and a key ally. John Foster Dulles has
+        negotiated a treaty that would end the occupation and restore Japan's sovereignty. A conference meets in
+        San Francisco in September 1951. Neither Chinese government nor either Korea has been invited.
+      actors: [John Foster Dulles, Dean Acheson, Shigeru Yoshida, Andrei Gromyko]
+      background: >-
+        From 1947–48 American policy had shifted from punishing Japan to rebuilding it. The Soviet Union sent a
+        delegation, led by Andrei Gromyko, to the conference. India stayed away, judging that provisions of the
+        treaty limited Japan's sovereignty, and later signed its own peace with Japan.
+    historiansDebate: >-
+      The treaty, with the security pact signed the same day, began the "San Francisco System" that still
+      shapes Japan's place in the world. It left disputes open, among them the status of Taiwan, which Japan
+      renounced without naming a recipient. The People's Republic of China considers the treaty illegitimate.
+    whatHappened: >-
+      Forty-nine nations signed the treaty on 8 September 1951; the Soviet Union, Poland and Czechoslovakia
+      refused. It ended the occupation, excused Japan from reparations for the war and came into force in April
+      1952. The same day Acheson and Prime Minister Yoshida signed a security treaty allowing American troops to
+      stay in Japan.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Korean War and Japan''s Recovery"'
+        url: https://history.state.gov/milestones/1945-1952/korean-war
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Occupation and Reconstruction of Japan, 1945–52"'
+        url: https://history.state.gov/milestones/1945-1952/japan-reconstruction
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Treaty of San Francisco"'
+        url: https://en.wikipedia.org/wiki/Treaty_of_San_Francisco
+        accessed: 2026-12-21
+    codexLinks: [john_foster_dulles, shigeru_yoshida, dean_acheson]
+    review: { status: draft }
+    options:
+      - id: generous_peace
+        label: A generous peace and an alliance
+        description: End the occupation without reparations and sign a security treaty keeping American bases in Japan.
+        proposedBy: John Foster Dulles
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Japan regains its sovereignty as an American ally, with American bases on its soil. Moscow and Beijing
+          denounce the treaty.
+        effects: { JPN.stability: 10, JPN.economy: 5, JPN.freedom: 10, JPN.alignmentStrength: 30, world.tension: 2 }
+        setFlags: [japan_treaty]
+        setCountry: { JPN: { government: democracy } }
+      - id: general_peace
+        label: Wait for a peace all the Allies can sign
+        description: Keep the occupation until a treaty including the Soviet Union and China is possible.
+        plausibility: real
+        plausibilityNote: India judged the treaty limited Japan's independence and stayed away. With the Korean War raging, agreement with Moscow and Beijing was out of reach.
+        outcomeText: >-
+          The occupation goes on. Japanese impatience grows, and so does support for neutrality.
+        effects: { JPN.stability: -3, JPN.alignmentStrength: -5 }
+        setFlags: [japan_occupation_continues]
+      - id: punitive_peace
+        label: A strict peace with reparations
+        description: Make Japan pay reparations and limit its industry before ending the occupation.
+        plausibility: speculative
+        plausibilityNote: American policy had turned from punishing Japan to rebuilding it since 1947–48.
+        outcomeText: >-
+          Japan signs, but resentfully. Its recovery slows, and nationalists and communists both gain.
+        effects: { JPN.stability: -5, JPN.economy: -5, JPN.alignmentStrength: 10 }
+        setFlags: [japan_treaty]
+        setCountry: { JPN: { government: democracy } }

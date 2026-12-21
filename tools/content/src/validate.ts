@@ -31,10 +31,14 @@ export function validateContent(b: ContentBundle): Issue[] {
   }
 
   const effectsOf = (o: OptionDef): Effect[] => [o, ...(o.later ?? [])];
-  const startedWars = b.events.flatMap((e) => e.options.flatMap(effectsOf)).flatMap((x) => (x.startWar ? [x.startWar.id] : []));
+  // Each start is tagged with what makes it exclusive: options of one event, or events of one slot, never both fire.
+  const warStarts = b.events.flatMap((e) =>
+    e.options.flatMap(effectsOf).flatMap((x) => (x.startWar ? [{ id: x.startWar.id, group: e.slot ? `slot:${e.slot}` : `event:${e.id}` }] : [])),
+  );
+  const startedWars = warStarts.map((w) => w.id);
   const warIds = new Set([...b.phases.flatMap((p) => p.historicalStart.wars.map((w) => w.id)), ...startedWars]);
   for (const id of new Set(startedWars)) {
-    if (startedWars.filter((x) => x === id).length > 1) {
+    if (new Set(warStarts.filter((w) => w.id === id).map((w) => w.group)).size > 1) {
       issues.push({ level: 'warning', message: `War id "${id}" is started by more than one option` });
     }
   }

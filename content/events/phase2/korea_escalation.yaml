@@ -1,0 +1,177 @@
+events:
+  - id: cross_38th_parallel
+    type: echo
+    window: { from: 1950-09, to: 1950-09 }
+    location: { country: PRK, point: [125.75, 39.03] }
+    decider: USA
+    requires: { flag: korea_intervention }
+    title: Across the 38th parallel?
+    summary: After the landing at Inchon, the North Korean army is collapsing. Should UN forces stop at the old border or go north to unite Korea?
+    context:
+      whyNow: >-
+        On 15 September 1950 UN forces landed at Inchon near Seoul, cutting the North Korean army's supply
+        lines, and broke out of the Pusan Perimeter three days later. Seoul has been retaken, and only a
+        fraction of the North's army has escaped across the parallel. On 30 September China's premier, Zhou
+        Enlai, warned that China was prepared to intervene if the Americans crossed it.
+      actors: [Harry S. Truman, Douglas MacArthur, Dean Acheson, Zhou Enlai]
+      background: >-
+        The UN Security Council's first resolution had called for the North to withdraw to the 38th parallel.
+        Going further would turn a war to save the South into a war to unite Korea under Syngman Rhee, up to
+        the Yalu river on China's border.
+    historiansDebate: >-
+      The crossing is widely seen as a turning point: MacArthur crossed in the mistaken belief that China would
+      not enter the war, which led to heavy Allied losses. Because the advance had UN authorization, how much of
+      the blame lies with the general and how much with the governments that approved it is debated.
+    whatHappened: >-
+      On 7 October, with UN authorization, UN forces followed South Korean troops north. They took Pyongyang and
+      advanced toward the Yalu river.
+    sources:
+      - citation: 'Wikipedia, "Korean War"'
+        url: https://en.wikipedia.org/wiki/Korean_War
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Battle of Inchon"'
+        url: https://en.wikipedia.org/wiki/Battle_of_Inchon
+        accessed: 2026-12-21
+    codexLinks: [douglas_macarthur, zhou_enlai, thirty_eighth_parallel]
+    review: { status: draft }
+    options:
+      - id: cross
+        label: Go north and unite Korea
+        description: Authorise UN forces to cross the parallel, destroy the North Korean army and unite the country.
+        proposedBy: Douglas MacArthur
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          UN troops take Pyongyang and race toward the Chinese border. Victory seems weeks away.
+        effects: { PRK.stability: -20, KOR.stability: 5, world.tension: 3 }
+        setFlags: [korea_crossed_38th]
+      - id: stop
+        label: Stop at the 38th parallel
+        description: Declare the invasion repelled, hold the old border and seek a settlement.
+        plausibility: real
+        plausibilityNote: China had warned it would intervene if American troops crossed the parallel.
+        outcomeText: >-
+          The front settles on the old border. North Korea survives, and China stays out.
+        effects: { world.tension: -2, KOR.stability: 3 }
+        setFlags: [korea_held_at_parallel]
+        later:
+          - { in: 10m, endWar: korean_war, setFlags: [korea_ceasefire_1951], effects: { world.tension: -2 } }
+  - id: china_enters_korea
+    type: echo
+    window: { from: 1950-10, to: 1950-10 }
+    location: { country: CHN, point: [124.4, 40.1] }
+    decider: CHN
+    requires: { flag: korea_crossed_38th }
+    title: China and the war in Korea
+    summary: American-led forces are advancing toward the Yalu, China's border. Mao Zedong must decide whether to send in Chinese troops.
+    context:
+      whyNow: >-
+        UN forces have crossed the 38th parallel and are driving north. China has warned it would intervene,
+        and has massed troops along the border. Mao has called the full Politburo to debate entering the war.
+      actors: [Mao Zedong, Zhou Enlai, Peng Dehuai, Joseph Stalin, Kim Il Sung]
+      background: >-
+        Zhou Enlai had secured a Soviet promise of air cover for Chinese forces, but Stalin then held it back.
+        The People's Republic was barely a year old, and its army had just won a long civil war.
+    historiansDebate: >-
+      Historians read the decision differently. Chinese leaders later spoke of defending China's security, and
+      the Politburo bet that morale could beat superior equipment; how far Stalin's promises, and then his
+      hesitation over air cover, shaped Mao's choice is still argued.
+    whatHappened: >-
+      On 13 October the Politburo decided to intervene even without Soviet air support, trusting that superior
+      morale could defeat a better-equipped enemy. On 19 October the Chinese People's Volunteer Army crossed the
+      Yalu in secret. Its offensives drove UN forces out of North Korea by December and retook Seoul in January
+      1951. Twelve days after the Chinese entered, Stalin allowed Soviet air forces to give cover.
+    sources:
+      - citation: 'Wikipedia, "Korean War"'
+        url: https://en.wikipedia.org/wiki/Korean_War
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Chinese intervention in the Korean War"'
+        url: https://en.wikipedia.org/wiki/Chinese_intervention_in_the_Korean_War
+        accessed: 2026-12-21
+    codexLinks: [mao_zedong, zhou_enlai, peng_dehuai]
+    review: { status: draft }
+    options:
+      - id: intervene
+        label: Send the "volunteers" across the Yalu
+        description: Enter the war with a large army, presented as volunteers, to save North Korea.
+        proposedBy: Mao Zedong
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Hundreds of thousands of Chinese troops cross the Yalu. UN forces are thrown back, and the war turns
+          into a long, bloody struggle.
+        effects: { CHN.stability: -3, CHN.military: 5, PRK.stability: 10, world.tension: 6, world.nuclearRisk: 3, relations.CHN:USA: -30 }
+        setFlags: [china_in_korea]
+        addCasualties: { korean_war: 300000 }
+      - id: hold_back
+        label: Hold the border and stay out
+        description: Defend China's frontier on the Yalu but let North Korea fall.
+        plausibility: real
+        plausibilityNote: Mao called the full Politburo to debate intervention, and the Soviet promise of air cover had been withdrawn.
+        outcomeText: >-
+          Korea is united under Syngman Rhee, and American troops stand on China's border. Beijing and
+          Washington glare at each other across the Yalu.
+        effects: { PRK.stability: -30, KOR.stability: 10, CHN.stability: 2, world.tension: 2, relations.CHN:USA: -10 }
+        setFlags: [korea_unified_south]
+        setCountry: { PRK: { alignment: west, alignmentStrength: 30, government: republic } }
+        later:
+          - { in: 3m, endWar: korean_war, effects: { world.tension: -2 } }
+  - id: macarthur_dismissal
+    type: echo
+    window: { from: 1951-04, to: 1951-04 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    requires: { flag: china_in_korea }
+    title: Truman and MacArthur
+    summary: General MacArthur publicly contradicts the President and wants to carry the war into China. Truman must decide what to do with him.
+    context:
+      whyNow: >-
+        After China's entry, the war has settled into bitter fighting near the 38th parallel. Truman wants to
+        limit the war and seek a ceasefire. MacArthur, a hero of the Second World War, has pressed for a
+        larger conflict, suggested bombing cities in China, and made public statements that contradict the
+        administration's policy.
+      actors: [Harry S. Truman, Douglas MacArthur, Matthew Ridgway]
+      background: >-
+        MacArthur commanded the UN forces in Korea while still governing occupied Japan. He had assured Truman
+        at Wake Island in October 1950 that the war would be short. For Truman the war was about saving South
+        Korea; for MacArthur it was a chance to free the North from communism.
+    historiansDebate: >-
+      The relief of MacArthur remains a controversial topic in civil–military relations and cast a long shadow
+      over them. Debate continues over whether a wider war could have won Korea or would have brought a larger
+      war with China, and perhaps the Soviet Union.
+    whatHappened: >-
+      On 11 April 1951 Truman relieved MacArthur of all his commands. The news upset many Americans, who saw
+      MacArthur as a hero; Truman held that the general had overstepped his authority and defied his orders.
+      The war remained limited to Korea.
+    sources:
+      - citation: 'Wikipedia, "Relief of Douglas MacArthur"'
+        url: https://en.wikipedia.org/wiki/Relief_of_Douglas_MacArthur
+        accessed: 2026-12-21
+      - citation: 'Harry S. Truman Library and Museum, "The Firing of MacArthur"'
+        url: https://www.trumanlibrary.gov/education/presidential-inquiries/firing-macarthur
+        accessed: 2026-12-21
+    codexLinks: [douglas_macarthur, harry_truman]
+    review: { status: draft }
+    options:
+      - id: relieve
+        label: Relieve MacArthur of his command
+        description: Dismiss the general and keep the war limited to Korea.
+        proposedBy: Harry S. Truman
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          MacArthur comes home to a hero's welcome and Truman's popularity falls, but the war stays inside Korea.
+        effects: { USA.stability: -3, world.tension: -2, world.nuclearRisk: -1 }
+        setFlags: [macarthur_relieved]
+      - id: widen
+        label: Let MacArthur take the war to China
+        description: Allow air attacks on bases and cities in China to force a decision.
+        proposedBy: Douglas MacArthur
+        plausibility: real
+        plausibilityNote: MacArthur suggested bombing cities in China; Truman feared a war in Asia that could draw in the Soviet Union.
+        outcomeText: >-
+          American bombers strike Manchuria. China pours in more troops, Moscow warns of retaliation, and the
+          world edges toward a wider war.
+        effects: { world.tension: 10, world.nuclearRisk: 8, CHN.stability: -5, USA.stability: -2, relations.CHN:USA: -20 }
+        setFlags: [korea_war_widened]
+        addCasualties: { korean_war: 200000 }

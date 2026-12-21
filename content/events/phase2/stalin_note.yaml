@@ -1,0 +1,71 @@
+events:
+  - id: stalin_note
+    type: anchor
+    window: { from: 1952-03, to: 1952-03 }
+    location: { country: DEU, point: [7.1, 50.73] }
+    decider: USA
+    title: The Stalin Note
+    summary: Stalin offers a reunited, neutral Germany. Is it a real chance for unity, or a trap to stop West German rearmament?
+    context:
+      whyNow: >-
+        On 10 March 1952 the Soviet Union sent Britain, France and the United States a note proposing a
+        reunified, neutral Germany, with guarantees of basic freedoms and free activity of democratic parties.
+        The West is negotiating to bring West Germany into Western defence, and Chancellor Konrad Adenauer has
+        tied his country's future to the West.
+      actors: [Konrad Adenauer, Joseph Stalin, Dean Acheson, Jakob Kaiser]
+      background: >-
+        Since 1949 Germany had been two states: a parliamentary democracy in the West and a communist state in
+        the East. West Germany insisted on free elections for all of Germany as the first step; the East
+        stressed a peace treaty. The East German ruling party feared losing power in free elections.
+    historiansDebate: >-
+      Whether a real chance for reunification was missed is one of the great debates of post-war German
+      history. Two West German ministers later blamed Adenauer for not exploring it. Documents from the Soviet
+      archives suggest Moscow intended to bind East Germany into the Eastern bloc and to blame the West for
+      Germany's division.
+    whatHappened: >-
+      The Western powers and Adenauer treated the offer as a move to stall West Germany's integration with the
+      West. They insisted that free elections, checked by the United Nations, must come first; the exchange of
+      notes went nowhere. Most West Germans, the Social Democratic opposition included, agreed that the demand for
+      free elections had to be maintained.
+    sources:
+      - citation: 'Wikipedia, "Stalin Note"'
+        url: https://en.wikipedia.org/wiki/Stalin_Note
+        accessed: 2026-12-21
+      - citation: 'German History in Documents and Images (German Historical Institute), "Soviet Draft of a German Peace Treaty – First Stalin Note (March 10, 1952)"'
+        url: https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/soviet-draft-of-a-german-peace-treaty-first-stalin-note-march-10-1952
+        accessed: 2026-12-21
+    codexLinks: [konrad_adenauer, joseph_stalin]
+    review: { status: draft }
+    options:
+      - id: free_elections_first
+        label: Insist on free elections first
+        description: Answer that no peace treaty can be discussed before free, UN-supervised elections across Germany.
+        proposedBy: Konrad Adenauer and the Western powers
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The notes go back and forth without result. West Germany's integration with the West goes ahead, and
+          the division hardens.
+        effects: { DEU.alignmentStrength: 5, world.tension: 1 }
+        setFlags: [stalin_note_rejected]
+      - id: explore
+        label: Test the offer in four-power talks
+        description: Open negotiations to find out whether Moscow would really accept free elections.
+        proposedBy: Jakob Kaiser
+        plausibility: real
+        plausibilityNote: Kaiser, Adenauer's minister for all-German affairs, took the Soviet offer very seriously.
+        outcomeText: >-
+          Talks begin. West German rearmament is put on hold while the powers argue over the terms of elections.
+        effects: { DEU.alignmentStrength: -5, world.tension: -3, relations.SUN:USA: 5 }
+        setFlags: [stalin_note_talks]
+      - id: accept_neutrality
+        label: Accept a neutral, united Germany
+        description: Agree to reunification on the Soviet terms of neutrality.
+        plausibility: speculative
+        plausibilityNote: Adenauer, his opposition and most West Germans judged the offer insincere.
+        outcomeText: >-
+          The occupying powers begin to withdraw from a Germany that belongs to no bloc. Western Europe's defence
+          plans have to start again.
+        effects: { DEU.alignmentStrength: -30, DDR.freedom: 20, world.tension: -5 }
+        setFlags: [germany_neutral_1952]
+        setCountry: { DEU: { alignment: nonaligned }, DDR: { alignment: nonaligned } }

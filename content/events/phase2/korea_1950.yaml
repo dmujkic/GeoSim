@@ -1,0 +1,137 @@
+events:
+  - id: korean_war
+    slot: korea_1950
+    type: anchor
+    window: { from: 1950-06, to: 1950-06 }
+    location: { country: KOR, point: [126.98, 37.57] }
+    decider: USA
+    requires: { flag: korea_separate_elections }
+    title: North Korea invades the South
+    summary: North Korean troops have crossed the 38th parallel. Seoul is in danger. Will the United States fight for South Korea?
+    context:
+      whyNow: >-
+        On 25 June 1950 North Korea's army crossed the 38th parallel in a general attack. American forces had
+        left the South in the late 1940s, and Washington had not made Korea a key part of its defence of East
+        Asia. The same day the UN Security Council, with the Soviet representative absent in protest at China's
+        UN seat going to the Nationalists, demanded that the North withdraw to the parallel.
+      actors: [Harry S. Truman, Dean Acheson, Douglas MacArthur, Kim Il Sung, Syngman Rhee]
+      background: >-
+        Both Korean governments claimed the whole peninsula, and border clashes had been frequent. Kim Il Sung
+        had Stalin's approval and had met Mao in May 1950. His army, with Soviet tanks, artillery and
+        aircraft and veterans of China's civil war, was far stronger than the South's, which the United States
+        had armed mostly with small arms.
+    historiansDebate: >-
+      How the decision to invade was made is still argued. Soviet documents show that Stalin approved Kim's
+      plan in 1950; historians read Kim's meeting with Mao in May 1950 differently, some arguing Mao agreed
+      despite fearing American intervention, others that he never seriously challenged Kim. The State
+      Department's historians add that Kim attacked assuming the United States did not consider South Korea a
+      vital interest.
+    whatHappened: >-
+      On 27 June Truman ordered American air and sea forces to help South Korea, and ground troops soon
+      followed under a UN command; 21 countries sent forces, with the United States providing about 90 per
+      cent. Seoul fell on 28 June, and by August the defenders held only the Pusan Perimeter. The war lasted
+      until the armistice of 27 July 1953.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Korean War and Japan''s Recovery"'
+        url: https://history.state.gov/milestones/1945-1952/korean-war
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Korean War"'
+        url: https://en.wikipedia.org/wiki/Korean_War
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "United Nations Security Council Resolution 82"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_82
+        accessed: 2026-12-21
+    codexLinks: [korean_war_term, kim_il_sung, syngman_rhee, harry_truman, un_security_council]
+    review: { status: draft }
+    options:
+      - id: intervene
+        label: Fight for South Korea under the UN flag
+        description: Send American air, sea and ground forces to repel the invasion, leading a UN-authorised command.
+        proposedBy: Dean Acheson
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          American troops arrive in time to hold a corner of the peninsula around Pusan. The Cold War has become
+          a shooting war in Asia.
+        effects: { USA.military: 3, KOR.stability: -10, KOR.alignmentStrength: 10, world.tension: 4, world.nuclearRisk: 2 }
+        setFlags: [korea_intervention]
+        startWar: { id: korean_war, sides: [[KOR, USA], [PRK]], casualties: 100000 }
+      - id: air_sea_only
+        label: Send air and naval support only
+        description: Help the South Korean army from the air and sea, but commit no American ground troops.
+        plausibility: real
+        plausibilityNote: Truman's first order, on 27 June, sent only air and sea forces. Without ground troops the South's army was close to defeat.
+        outcomeText: >-
+          American planes slow the advance, but the South Korean army cannot hold. By autumn most of the
+          peninsula is under the North.
+        effects: { KOR.stability: -20, PRK.stability: 5, USA.stability: -3, world.tension: 3 }
+        setFlags: [korea_limited_support]
+        startWar: { id: korean_war_limited, sides: [[KOR], [PRK]], casualties: 80000 }
+      - id: stay_out
+        label: Stay out of a Korean civil war
+        description: Condemn the attack at the UN but send no forces to a peninsula Washington had not counted as vital.
+        plausibility: real
+        plausibilityNote: The United States had withdrawn its troops and left Korea out of its defensive strategy for East Asia.
+        outcomeText: >-
+          North Korea overruns the South within weeks. Allies across Asia wonder whether American promises mean
+          anything.
+        effects: { KOR.stability: -25, PRK.stability: 10, USA.stability: -5, JPN.alignmentStrength: -5, world.tension: 2 }
+        setFlags: [korea_unified_north]
+        setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist } }
+  - id: korea_no_us_troops
+    slot: korea_1950
+    type: variant
+    window: { from: 1950-06, to: 1950-06 }
+    location: { country: KOR, point: [126.98, 37.57] }
+    decider: USA
+    requires: { all: [{ flag: korea_mutual_withdrawal }, { not: { flag: korea_separate_elections } }] }
+    title: War in a Korea without a UN-backed South
+    summary: In this world both armies left Korea in 1948 without separate elections. Now the North's army is moving south.
+    context:
+      whyNow: >-
+        Here, Washington accepted Moscow's 1947 proposal that both armies leave and let Koreans form their own
+        government. No UN-observed elections were held in the South, and rival Korean leaders fought for power.
+        The North's army, better organised and better armed, has crossed the 38th parallel.
+      actors: [Harry S. Truman, Kim Il Sung, Syngman Rhee]
+      background: >-
+        In real history the Soviet delegate proposed a mutual withdrawal in September 1947 and the United States
+        refused. American troops still left the South in the late 1940s, but only after a UN-recognised
+        government had been set up there.
+    historiansDebate: >-
+      This is a speculative variant. Whether Washington would have fought for a southern government that the UN
+      had not recognised is an open question; the UN's backing of the South gave the real intervention much of
+      its legitimacy.
+    whatHappened: >-
+      This did not happen. In real history the South held UN-observed elections in 1948, North Korea invaded
+      on 25 June 1950, and the United States intervened under a UN command.
+    sources:
+      - citation: 'Wikipedia, "Division of Korea"'
+        url: https://en.wikipedia.org/wiki/Division_of_Korea
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Korean War and Japan''s Recovery"'
+        url: https://history.state.gov/milestones/1945-1952/korean-war
+        accessed: 2026-12-21
+    codexLinks: [kim_il_sung, syngman_rhee]
+    review: { status: draft }
+    options:
+      - id: intervene_alone
+        label: Intervene without a UN mandate
+        description: Send American forces to save the anti-communist South, without the backing of a UN resolution.
+        plausibility: speculative
+        plausibilityNote: Without a UN-recognised southern government, few allies would have joined.
+        outcomeText: >-
+          American troops hold part of the South, but the war is seen abroad as an American intervention in a
+          civil war.
+        effects: { USA.stability: -3, KOR.stability: -10, world.tension: 6, world.nuclearRisk: 2 }
+        setFlags: [korea_intervention]
+        startWar: { id: korean_war, sides: [[KOR, USA], [PRK]], casualties: 100000 }
+      - id: let_it_go
+        label: Let Korea decide its own fate
+        description: Protest, but accept that Korea will be united under the North.
+        plausibility: speculative
+        plausibilityNote: Having agreed to withdraw, Washington had few means and little legal ground to intervene.
+        outcomeText: >-
+          Korea is united under Kim Il Sung. Japan becomes the front line of American power in Asia.
+        effects: { KOR.stability: -15, JPN.alignmentStrength: 5, world.tension: 2 }
+        setFlags: [korea_unified_north]
+        setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist } }

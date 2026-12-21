@@ -1,0 +1,74 @@
+events:
+  - id: nsc68
+    type: anchor
+    window: { from: 1950-04, to: 1950-04 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    title: NSC-68
+    summary: The State Department's planners say the Soviet threat demands a massive military build-up. Should Truman adopt their programme?
+    context:
+      whyNow: >-
+        After China's Communist victory and the first Soviet atomic test, Secretary of State Dean Acheson asked
+        the Policy Planning Staff, led by Paul Nitze, for a comprehensive review of national security
+        strategy. Their top-secret report, completed on 7 April 1950, warns of the Soviet Union's "hostile
+        design" and calls for a rapid build-up of the West's political, economic and military strength,
+        paid for with higher taxes and cuts elsewhere.
+      actors: [Harry S. Truman, Dean Acheson, Paul Nitze, Louis Johnson, George F. Kennan, Charles Bohlen]
+      background: >-
+        The report weighed and rejected a return to isolationism, a preventive war and reliance on
+        negotiations alone. It argued that talks with Moscow could only succeed once the free world was
+        strong enough to deter Soviet aggression. Defense Secretary Louis Johnson and the Soviet experts
+        George Kennan and Charles Bohlen opposed it: they thought the United States already had a substantial
+        military advantage, and Kennan believed containment could rely on political and economic means.
+    historiansDebate: >-
+      Historians debate whether NSC-68 described the Soviet Union accurately or inflated the threat. Kennan
+      argued then that Moscow was not bent on domination by force of arms. Its authors saw it as a
+      response to the Soviet bomb and China's revolution. The State Department's historians note that it was
+      the Korean War that settled the argument in the report's favour.
+    whatHappened: >-
+      The report was not adopted at once. Then North Korea invaded the South in June 1950, and critics in
+      Congress kept charging the administration with being soft on communism. NSC-68's recommendations became
+      policy, and the Truman administration almost tripled defense spending as a share of national output
+      between 1950 and 1953, from 5 to 14.2 per cent.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "NSC-68, 1950"'
+        url: https://history.state.gov/milestones/1945-1952/NSC68
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "NSC 68"'
+        url: https://en.wikipedia.org/wiki/NSC_68
+        accessed: 2026-12-21
+    codexLinks: [nsc68_term, dean_acheson, paul_nitze, george_kennan, harry_truman]
+    review: { status: draft }
+    options:
+      - id: build_up
+        label: Adopt the build-up
+        description: Approve NSC-68's call for a rapid, large increase in conventional and nuclear forces, paid for with taxes and cuts.
+        proposedBy: Paul Nitze and Dean Acheson
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Defense spending begins to climb steeply. The United States prepares to meet Soviet power anywhere,
+          and Moscow sees the build-up as proof of hostile intent.
+        effects: { USA.military: 5, USA.economy: -2, world.tension: 2, world.nuclearRisk: 2 }
+        setFlags: [nsc68_adopted]
+      - id: budget_ceiling
+        label: Keep the defense budget ceiling
+        description: Hold military spending near its current level and rely on the existing American advantage.
+        proposedBy: Louis Johnson
+        plausibility: real
+        plausibilityNote: Defense Secretary Johnson argued the United States already had a substantial military advantage.
+        outcomeText: >-
+          The budget holds. Allies in Europe and Asia worry that American guarantees are not backed by enough
+          force on the ground.
+        effects: { USA.economy: 2, USA.military: -2, world.tension: -1 }
+        setFlags: [nsc68_rejected]
+      - id: political_containment
+        label: Contain Moscow by political and economic means
+        description: Keep the emphasis on aid, alliances and diplomacy rather than a large military build-up.
+        proposedBy: George F. Kennan and Charles Bohlen
+        plausibility: real
+        plausibilityNote: Kennan disagreed that the Soviet Union sought domination by force of arms.
+        outcomeText: >-
+          Aid and diplomacy stay at the centre of American policy. Hawks in Congress accuse Truman of weakness.
+        effects: { USA.stability: -2, world.tension: -2 }
+        setFlags: [nsc68_rejected]
