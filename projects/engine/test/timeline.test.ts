@@ -35,6 +35,7 @@ describe('checkTimeline', () => {
   it.each([
     [[], 'A timeline needs at least one save'],
     [[phase2], 'Save "s2" continues a save that is missing from the timeline'],
+    [[{ ...phase1, previousSaveId: 'x' }], 'Save "s1" continues a save that is missing from the timeline'],
     [[phase1, { ...phase2, previousSaveId: 'other' }], 'Save "s2" does not continue save "s1"'],
     [[phase1, { ...phase2, phase: 3 }], 'Save "s2" does not continue save "s1"'],
     [[phase1, { ...phase2, startMode: 'historical' as const }], 'Save "s2" does not continue save "s1"'],

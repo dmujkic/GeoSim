@@ -23,7 +23,7 @@ export function checkTimeline(timeline: Timeline): void {
   timeline.forEach((save, i) => {
     const prev = timeline[i - 1];
     if (!prev) {
-      if (save.startMode !== 'historical') throw new SaveFormatError(`Save "${save.saveId}" continues a save that is missing from the timeline`);
+      if (save.startMode !== 'historical' || save.previousSaveId !== undefined) throw new SaveFormatError(`Save "${save.saveId}" continues a save that is missing from the timeline`);
       return;
     }
     if (save.startMode !== 'continue' || save.previousSaveId !== prev.saveId || save.phase !== prev.phase + 1) {
