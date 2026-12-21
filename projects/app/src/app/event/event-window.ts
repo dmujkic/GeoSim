@@ -1,4 +1,4 @@
-import { afterRenderEffect, Component, computed, effect, ElementRef, inject, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
+import { afterNextRender, afterRenderEffect, Component, computed, effect, ElementRef, inject, Injector, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
 import type { CodexEntry, CountryInfo, EventDef, OptionDef } from '@geosim/engine';
 import { reportErrorUrl } from '../shared/report-url';
 import { DialogService } from '../shell/dialog.service';
@@ -75,7 +75,7 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
             <button type="button" class="option" #optionBtn (click)="ask(option, i)">
               <span class="key">{{ i + 1 }}</span>
               <span class="label">{{ option.label }}</span>
-              @if (showHistorical() && option.historical) {
+              @if (revealed() && option.historical) {
                 <span class="historical">Historical</span>
               } @else if (option.plausibility === 'speculative') {
                 <span class="speculative">What if</span>
@@ -93,6 +93,9 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
           </li>
         }
       </ol>
+      @if (canPeek()) {
+        <button type="button" class="link-btn peek" (click)="peek()">Peek at what history chose</button>
+      }
 
       @if (expanded()) {
         @if (event().sources.length) {
@@ -144,6 +147,10 @@ export class EventWindow {
   protected readonly reportUrl = computed(() => reportErrorUrl(this.contentVersion(), this.event()));
   protected readonly expanded = linkedSignal<EventDef, boolean>({ source: this.event, computation: () => false });
   protected readonly pending = linkedSignal<EventDef, OptionDef | null>({ source: this.event, computation: () => null });
+  /** The player asked to see the historical option for this event only; resets with each new event. */
+  private readonly peeked = linkedSignal<EventDef, boolean>({ source: this.event, computation: () => false });
+  protected readonly revealed = computed(() => this.showHistorical() || this.peeked());
+  protected readonly canPeek = computed(() => !this.revealed() && this.event().options.some((o) => o.historical));
 
   private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
   private readonly toggleBtn = viewChild.required<ElementRef<HTMLElement>>('toggleBtn');
@@ -151,6 +158,7 @@ export class EventWindow {
   private readonly confirmBtn = viewChild<ElementRef<HTMLElement>>('confirmBtn');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly dialogs = inject(DialogService);
+  private readonly injector = inject(Injector);
   private pendingIndex = -1;
   private reportedExpanded = false;
 
@@ -185,6 +193,13 @@ export class EventWindow {
   private setExpanded(value: boolean): void {
     this.expanded.set(value);
     (value ? this.title() : this.toggleBtn()).nativeElement.focus();
+  }
+
+  protected peek(): void {
+    this.peeked.set(true);
+    // The peek button disappears, so move focus to the option that is now marked.
+    const index = this.event().options.findIndex((o) => o.historical);
+    afterNextRender(() => this.optionBtns()[index]?.nativeElement.focus(), { injector: this.injector });
   }
 
   protected ask(option: OptionDef, index: number): void {

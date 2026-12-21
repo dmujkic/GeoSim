@@ -32,6 +32,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); padding: 0.4em 1em; border-radius: 3px; }
 .secondary { background: transparent; border: 1px solid var(--ink-soft); padding: 0.4em 1em; border-radius: 3px; }
 .link-btn { background: none; border: none; color: var(--accent); padding: 0; text-decoration: underline; }
+.peek { display: block; margin: 0.25rem 0 0.75rem; font-size: 0.85rem; }
 .icon-btn { background: none; border: 1px solid var(--paper-edge); border-radius: 3px; width: 2em; height: 2em; }
 
 /* Layout */

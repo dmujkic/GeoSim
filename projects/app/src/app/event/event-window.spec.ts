@@ -86,6 +86,29 @@ describe('EventWindow', () => {
     expect(el.querySelector('.historical')?.textContent).toContain('Historical');
   });
 
+  it('lets the player peek at the historical option for this event only', async () => {
+    await setup(berlinEvent);
+    const peek = [...el.querySelectorAll('button')].find((b) => b.textContent?.includes('Peek at what history chose'));
+    expect(peek).toBeDefined();
+    peek!.click();
+    await fixture.whenStable();
+    const marked = el.querySelector('.option .historical');
+    expect(marked?.textContent).toContain('Historical');
+    expect(marked?.closest('button')?.textContent).toContain('Organize an airlift');
+    expect(document.activeElement).toBe(marked?.closest('button'));
+    expect([...el.querySelectorAll('button')].some((b) => b.textContent?.includes('Peek at what history chose'))).toBe(false);
+    expect(chosen).toEqual([]);
+
+    fixture.componentRef.setInput('event', occupationEvent);
+    await fixture.whenStable();
+    expect(el.querySelector('.historical')).toBeNull();
+  });
+
+  it('offers no peek when the historical option is already shown', async () => {
+    await setup(berlinEvent, true);
+    expect([...el.querySelectorAll('button')].some((b) => b.textContent?.includes('Peek at what history chose'))).toBe(false);
+  });
+
   it('marks draft events', async () => {
     await setup(berlinEvent);
     expect(el.querySelector('.badge-draft')).not.toBeNull();
