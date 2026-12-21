@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { useFixtureContent } from './fixture-content';
 
 /**
  * The credit line must be visible and not covered by any other element (it is fixed to the bottom,
@@ -15,6 +16,11 @@ async function expectCreditUncovered(page: Page): Promise<void> {
   );
   expect(onTop).toBe(true);
 }
+
+// The UI-mechanics tests below run on a fixed bundle (fixture-content.ts), not on the real content.
+test.beforeEach(async ({ page }, testInfo) => {
+  if (!testInfo.title.startsWith('real content:')) await useFixtureContent(page);
+});
 
 async function begin(page: Page): Promise<void> {
   await page.goto('/');
@@ -34,9 +40,7 @@ async function toStartScreen(page: Page): Promise<void> {
   await expect(page.getByRole('heading', { name: 'Your saves' })).toBeVisible();
 }
 
-// Seed-dependent: this walks the single draft seed event (Berlin Blockade, June 1948).
-// When plan 3 adds phase 1 events, update the expected first event, date and draft badge.
-test('plays the seed event from the start screen to the phase report', async ({ page }) => {
+test('plays the fixture event from the start screen to the phase report', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'GeoSim' })).toBeVisible();
   await expect(page.getByText('Borders: CShapes 2.0 (ETH Zürich), CC BY-NC-SA 4.0')).toBeVisible();
@@ -202,4 +206,25 @@ test.describe('on a phone', () => {
     expect(box.y + box.height).toBeLessThanOrEqual(creditsTop + 1);
     await expectCreditUncovered(page);
   });
+});
+
+test('real content: always taking the historical option follows history exactly', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('dialog', { name: 'Settings' }).getByLabel('Show which option history took, before I choose').check();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /^Begin in / }).click();
+
+  const report = page.getByText(/Divergence from history: \d+%/);
+  for (let decisions = 0; decisions < 60; decisions++) {
+    await expect(page.locator('app-event-window h2').or(report)).toBeVisible();
+    if (await report.isVisible()) break;
+    await page.locator('button.option', { has: page.locator('.historical') }).click();
+    await page.getByRole('button', { name: 'Confirm', exact: true }).click();
+    await expect(page.getByText('What really happened')).toBeVisible();
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  }
+  await expect(page.getByText('Divergence from history: 0%')).toBeVisible();
+  await expect(page.getByText('You followed history exactly.')).toBeVisible();
 });
