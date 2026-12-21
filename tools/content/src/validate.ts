@@ -114,7 +114,7 @@ export function validateContent(b: ContentBundle): Issue[] {
     }
 
     const real = e.options.filter((o) => o.plausibility === 'real').length;
-    if (e.options.length > 1 && real === 1) {
+    if (historical === 1 && e.options.length > 1 && real === 1) {
       issues.push({
         level: 'warning',
         eventId: e.id,

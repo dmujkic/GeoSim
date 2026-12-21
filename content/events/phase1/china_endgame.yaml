@@ -1,0 +1,144 @@
+events:
+  - id: china_white_paper
+    slot: china_endgame
+    type: anchor
+    window: { from: 1949-08, to: 1949-08 }
+    location: { country: CHN, point: [116.4, 39.9] }
+    decider: USA
+    title: Losing China
+    summary: The Communists are winning China's civil war. Should Washington keep trying to save Chiang Kai-shek, or explain why it cannot?
+    context:
+      whyNow: >-
+        Through 1948 and 1949 Mao Zedong's armies steadily defeated Chiang Kai-shek's Nationalists. Critics of
+        the Truman administration, above all Republicans and the "China Lobby", are asking "Who lost China?"
+        Secretary of State Dean Acheson has had his staff compile a defence of American policy from the State
+        Department's files.
+      actors: [Dean Acheson, Harry S. Truman, Chiang Kai-shek, Mao Zedong]
+      background: >-
+        The Communists had strong grassroots support, better organisation and morale, and large stocks of
+        Japanese weapons seized in Manchuria; years of corruption and mismanagement had eroded support for the
+        Nationalists. American military and financial aid continued, but not at the level Chiang wanted. As
+        early as 1947 his government was looking to Taiwan as a refuge.
+    historiansDebate: >-
+      Scholars generally agree that publishing the White Paper was a political failure: it ran against a
+      climate in which Americans were unwilling to hear that their power had limits. Whether more aid or a
+      different policy since 1945 could have saved Nationalist China is still argued; the State Department's
+      own historians point to the Communists' strengths and the Nationalists' corruption and loss of support.
+    whatHappened: >-
+      In August 1949 the State Department published the "China White Paper", over a thousand pages of
+      narrative and documents. Acheson's letter of transmittal argued that the result of the civil war was
+      beyond the control of the United States and that the Nationalist government had lost the confidence of
+      its own troops and people. Republicans attacked it, and it did not end the charge that Truman had "lost"
+      China. On 1 October 1949 Mao proclaimed the People's Republic of China; Chiang and his forces retreated
+      to Taiwan.
+    sources:
+      - citation: 'Wikipedia, "China White Paper"'
+        url: https://en.wikipedia.org/wiki/China_White_Paper
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "The Chinese Revolution of 1949"'
+        url: https://history.state.gov/milestones/1945-1952/chinese-rev
+        accessed: 2026-12-21
+    codexLinks: [dean_acheson, mao_zedong, chiang_kai_shek, kuomintang]
+    review: { status: draft }
+    options:
+      - id: white_paper
+        label: Publish the White Paper and let the Nationalists fall
+        description: Explain publicly that only the Chinese could decide their civil war, and stop pouring aid into a lost cause.
+        proposedBy: Dean Acheson
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The documents appear, and the "Who lost China?" campaign only grows louder. Weeks later Mao proclaims
+          the People's Republic, and Chiang flees to Taiwan.
+        effects: { USA.stability: -3, world.tension: 4 }
+        setFlags: [china_aid_ended]
+        later:
+          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 10, world.tension: 4 }, setCountry: { CHN: { alignment: east, alignmentStrength: 70, government: communist } } }
+      - id: massive_aid
+        label: Pour in aid to save Chiang
+        description: Ask Congress for large new military aid and advisers to hold southern China for the Nationalists.
+        proposedBy: Congressional Republicans and the "China Lobby"
+        plausibility: real
+        plausibilityNote: >-
+          Critics in Congress demanded more help for Chiang. The administration judged that no amount within
+          reasonable limits could reverse a defeat caused inside China.
+        outcomeText: >-
+          Aid arrives, but Nationalist armies keep collapsing. The money and arms are lost, and Mao still takes
+          power, now openly hostile to the United States.
+        effects: { USA.economy: -2, world.tension: 6, relations.SUN:USA: -5 }
+        setFlags: [china_last_aid]
+        later:
+          - { in: 3m, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 5 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }
+      - id: open_contacts
+        label: Prepare to deal with the Communists
+        description: Stop aiding Chiang and keep diplomats in place to test whether a working relationship with Mao is possible.
+        plausibility: real
+        plausibilityNote: >-
+          Some Truman officials doubted that Nationalist China mattered strategically. Domestic politics and
+          the Communists' public loyalty to Moscow made any opening very hard.
+        outcomeText: >-
+          American diplomats stay in China a little longer. Mao keeps his distance, but the door is not slammed
+          shut, and Truman's critics are furious.
+        effects: { USA.stability: -5, world.tension: 2 }
+        setFlags: [china_contacts]
+        later:
+          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 10, world.tension: 2 }, setCountry: { CHN: { alignment: east, alignmentStrength: 50, government: communist } } }
+  - id: china_endgame_committed
+    slot: china_endgame
+    type: variant
+    window: { from: 1949-08, to: 1949-08 }
+    location: { country: CHN, point: [116.4, 39.9] }
+    decider: USA
+    requires: { flag: china_full_backing }
+    title: Losing China, after going all in
+    summary: In this world Washington backed Chiang without conditions from 1945. The Nationalists are losing anyway. What now?
+    context:
+      whyNow: >-
+        Here, the United States gave Chiang Kai-shek the arms and money he asked for from the end of 1945,
+        instead of mediating. The civil war began early and has gone as badly for the Nationalists as in real
+        history, and the Communists are winning.
+      actors: [Harry S. Truman, Dean Acheson, Chiang Kai-shek, Mao Zedong]
+      background: >-
+        In real history the Communists' grassroots support, organisation and captured Japanese weapons, and the
+        Nationalists' corruption and loss of popular support, decided the war. This variant assumes those
+        factors weighed just as heavily, while American prestige is far more deeply committed.
+    historiansDebate: >-
+      Critics of Truman later argued that unconditional backing would have saved Nationalist China. Most
+      historians doubt it, given the Nationalists' internal weaknesses; this variant explores what Washington
+      would face if they were right to doubt it.
+    whatHappened: >-
+      This did not happen. In real history Washington mediated, then limited its aid; in August 1949 it
+      published the China White Paper, and on 1 October 1949 Mao proclaimed the People's Republic of China.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Chinese Revolution of 1949"'
+        url: https://history.state.gov/milestones/1945-1952/chinese-rev
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Marshall Mission"'
+        url: https://en.wikipedia.org/wiki/Marshall_Mission
+        accessed: 2026-12-21
+    codexLinks: [chiang_kai_shek, mao_zedong]
+    review: { status: draft }
+    options:
+      - id: send_troops
+        label: Send American troops to hold southern China
+        description: Commit combat forces to save the Nationalist government on the mainland.
+        plausibility: speculative
+        plausibilityNote: This goes far beyond anything the Truman administration was prepared to do; in real history even its aid fell short of what Chiang wanted.
+        outcomeText: >-
+          American divisions land in southern China. The Communists halt at the front line, and the United
+          States finds itself in a war with no end in sight.
+        effects: { USA.stability: -10, USA.economy: -5, world.tension: 15, world.nuclearRisk: 5, relations.SUN:USA: -15 }
+        setFlags: [us_troops_china]
+        addCasualties: { chinese_civil_war_us_backed: 100000 }
+      - id: cut_losses
+        label: Cut losses and evacuate Chiang to Taiwan
+        description: End aid on the mainland and help the Nationalist government withdraw to Taiwan.
+        plausibility: speculative
+        plausibilityNote: In real history Chiang's government made this move on its own; here Washington owns the defeat.
+        outcomeText: >-
+          The Nationalists escape to Taiwan. At home Truman is blamed for losing China after spending billions
+          to save it.
+        effects: { USA.stability: -8, world.tension: 5 }
+        setFlags: [china_aid_ended]
+        later:
+          - { in: 2m, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 4 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }

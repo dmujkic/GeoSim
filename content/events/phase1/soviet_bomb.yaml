@@ -1,0 +1,82 @@
+events:
+  - id: soviet_bomb
+    type: anchor
+    window: { from: 1949-09, to: 1949-09 }
+    location: { country: SUN, point: [77.8, 50.4] }
+    decider: USA
+    title: The Soviet bomb
+    summary: American aircraft have detected fallout from a Soviet atomic test. The monopoly is over years earlier than expected. What should the United States do?
+    context:
+      whyNow: >-
+        On 29 August 1949 the Soviet Union tested its first atomic bomb at Semipalatinsk in Kazakhstan.
+        American intelligence had not expected a Soviet bomb before 1953. American aircraft sampling the air
+        near the Soviet Union detected the fallout, and on 23 September Truman announced that "an atomic
+        explosion occurred in the U.S.S.R." Scientists and officials are now divided over whether to build a far
+        more powerful weapon, the hydrogen bomb or "Super".
+      actors: [Harry S. Truman, Dean Acheson, Louis Johnson, David Lilienthal, J. Robert Oppenheimer, Edward Teller]
+      background: >-
+        The Soviet bomb was roughly based on the American "Fat Man" design. Edward Teller and other physicists
+        had explored a thermonuclear bomb since the war. The Atomic Energy Commission's General Advisory
+        Committee, chaired by Robert Oppenheimer, was asked for its view.
+    historiansDebate: >-
+      The decision is still debated. Supporters such as Teller, Ernest Lawrence and Luis Alvarez saw the
+      hydrogen bomb as the best way to counter the Soviet threat and regain the advantage. Opponents such as
+      Oppenheimer, James Conant and Lilienthal saw it as a weapon of mass genocide that would threaten the
+      future of humanity; the advisory committee wrote that its members all hoped its development "can be
+      avoided". Whether American restraint could have slowed the arms race remains an open question.
+    whatHappened: >-
+      On 30 October 1949 the General Advisory Committee advised against an all-out effort to build the Super.
+      In a special committee of the National Security Council, Lilienthal urged one more attempt at an
+      international agreement, while Secretary of State Acheson and Defense Secretary Johnson backed the bomb.
+      At the end of January 1950 Truman decided to go ahead with the hydrogen bomb, accelerating the arms race.
+    sources:
+      - citation: 'Atomic Heritage Foundation, "Hydrogen Bomb - 1950"'
+        url: https://ahf.nuclearmuseum.org/ahf/history/hydrogen-bomb-1950/
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "RDS-1"'
+        url: https://en.wikipedia.org/wiki/RDS-1
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "NSC-68, 1950"'
+        url: https://history.state.gov/milestones/1945-1952/NSC68
+        accessed: 2026-12-21
+    codexLinks: [hydrogen_bomb, robert_oppenheimer, harry_truman, dean_acheson]
+    review: { status: draft }
+    options:
+      - id: build_super
+        label: Build the hydrogen bomb
+        description: Order the Atomic Energy Commission to develop the "Super" to keep ahead of the Soviet Union.
+        proposedBy: Edward Teller, Dean Acheson and Louis Johnson
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The race for the Super begins, and the arms race between the two superpowers speeds up.
+        effects: { world.nuclearRisk: 10, world.tension: 6, relations.SUN:USA: -5 }
+        setFlags: [soviet_bomb, hbomb_program]
+        setCountry: { SUN: { nuclear: true } }
+      - id: no_crash_program
+        label: Do not launch a crash programme
+        description: Follow the scientists' advisory committee, expand the existing atomic arsenal, and hold off on the Super.
+        proposedBy: J. Robert Oppenheimer and the General Advisory Committee
+        plausibility: real
+        plausibilityNote: >-
+          The General Advisory Committee recommended against an all-out effort. Critics warned that the
+          Soviets might build the weapon anyway.
+        outcomeText: >-
+          The United States builds more atomic bombs but not the Super. Hawks in Congress accuse Truman of
+          weakness.
+        effects: { world.nuclearRisk: 5, world.tension: 3, USA.stability: -3 }
+        setFlags: [soviet_bomb, hbomb_deferred]
+        setCountry: { SUN: { nuclear: true } }
+      - id: negotiate
+        label: Try once more for an international agreement
+        description: Delay the Super and make one last approach to Moscow on controlling atomic weapons.
+        proposedBy: David Lilienthal
+        plausibility: real
+        plausibilityNote: >-
+          Lilienthal urged this in the National Security Council's special committee. Acheson and Johnson
+          disagreed, and the Baruch Plan talks had already failed.
+        outcomeText: >-
+          The Soviets agree to talk but refuse inspection. Time passes, and pressure to build the Super grows.
+        effects: { world.nuclearRisk: 4, world.tension: -2, relations.SUN:USA: 5 }
+        setFlags: [soviet_bomb, atomic_talks_1949]
+        setCountry: { SUN: { nuclear: true } }

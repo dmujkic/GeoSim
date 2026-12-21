@@ -259,4 +259,17 @@ describe('validateContent', () => {
     expect(validateContent(one)).toContainEqual({ level: 'warning', eventId: 'berlin_crisis', message: msg });
     expect(validateContent(base).some((i) => i.message === msg)).toBe(false);
   });
+
+  it('does not warn about badges when no option is historical', () => {
+    const msg = 'Only one option is plausibility "real", so the "What if" badges reveal the historical option';
+    const b = edit((b) => {
+      const e = event(b, 'berlin_crisis');
+      e.type = 'echo';
+      for (const o of e.options) {
+        o.plausibility = o.historical ? 'real' : 'speculative';
+        o.historical = false;
+      }
+    });
+    expect(validateContent(b).some((i) => i.message === msg)).toBe(false);
+  });
 });

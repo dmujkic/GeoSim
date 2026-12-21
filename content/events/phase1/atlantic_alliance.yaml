@@ -1,0 +1,139 @@
+events:
+  - id: nato_founding
+    slot: atlantic_alliance
+    type: anchor
+    window: { from: 1949-04, to: 1949-04 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    title: An Atlantic alliance
+    summary: Western Europe wants an American promise to defend it. Should the United States sign its first peacetime alliance outside the Americas?
+    context:
+      whyNow: >-
+        The Greek civil war, the Prague coup, the Italian election and the Berlin blockade have left Western
+        Europe fearful. Britain, France, Belgium, the Netherlands and Luxembourg signed the Brussels Treaty for
+        mutual defence in March 1948. In 1948 the Senate passed Senator Arthur Vandenberg's resolution
+        backing a security pact outside the UN Security Council, where the Soviet Union held a veto. Months of
+        negotiation have produced a treaty text.
+      actors: [Harry S. Truman, Dean Acheson, Arthur Vandenberg]
+      background: >-
+        The Europeans wanted a promise that the United States would intervene automatically if they were
+        attacked, but under the Constitution only Congress can declare war. They also needed large-scale
+        military aid. The Brussels powers wanted a small alliance; American negotiators wanted to add other
+        North Atlantic countries whose territory bridged the ocean.
+    historiansDebate: >-
+      Was NATO an answer to a Soviet military threat or to a political one? American intelligence analysts in
+      1947 judged open Soviet aggression unlikely and worried more that communist parties would undermine weak
+      Western governments from within. Historians also stress that the Europeans themselves, through the
+      Brussels Treaty, pressed for an American commitment.
+    whatHappened: >-
+      Twelve countries signed the North Atlantic Treaty in Washington on 4 April 1949: the United States,
+      Canada, Belgium, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway, Portugal and the
+      United Kingdom. Article 5 made an armed attack on one an attack on all, with each member taking "such
+      action as it deems necessary, including the use of armed force". In October Congress approved some $1.4
+      billion in military aid for Western Europe.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "North Atlantic Treaty Organization (NATO), 1949"'
+        url: https://history.state.gov/milestones/1945-1952/nato
+        accessed: 2026-12-21
+      - citation: 'Yale Law School, The Avalon Project, "North Atlantic Treaty; April 4, 1949"'
+        url: https://avalon.law.yale.edu/20th_century/nato.asp
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "North Atlantic Treaty"'
+        url: https://en.wikipedia.org/wiki/North_Atlantic_Treaty
+        accessed: 2026-12-21
+      - citation: 'GlobalSecurity.org, "Italian Elections - 1948" (on American intelligence estimates of 1947)'
+        url: https://www.globalsecurity.org/intell/ops/italy-48.htm
+        accessed: 2026-12-21
+    codexLinks: [nato, dean_acheson, harry_truman]
+    review: { status: draft }
+    options:
+      - id: sign_treaty
+        label: Sign a North Atlantic Treaty
+        description: Join twelve nations in a pledge that an attack on one is an attack on all, and follow it with military aid.
+        proposedBy: Dean Acheson and Senator Vandenberg
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The treaty is signed in Washington. Western Europe feels safer; Moscow calls it an aggressive bloc.
+        effects: { world.tension: 5, FRA.stability: 5, ITA.alignmentStrength: 10, NLD.alignmentStrength: 10, DEU.alignmentStrength: 10, relations.SUN:USA: -5 }
+        setFlags: [nato_founded]
+      - id: brussels_only
+        label: Back a smaller pact with the Brussels powers
+        description: Join Britain, France and the Benelux countries in a tighter alliance, leaving out the wider North Atlantic.
+        proposedBy: The Brussels Treaty powers
+        plausibility: real
+        plausibilityNote: >-
+          The Brussels signatories preferred to keep the alliance small. American planners wanted Canada,
+          Iceland, Denmark, Norway and Portugal for bases bridging the Atlantic.
+        outcomeText: >-
+          A compact Western European alliance takes shape with American backing, but Scandinavia and the
+          Atlantic islands stay outside.
+        effects: { world.tension: 4, FRA.stability: 4, NLD.alignmentStrength: 8, relations.SUN:USA: -4 }
+        setFlags: [western_union_pact]
+      - id: aid_no_treaty
+        label: Send military aid, but sign no alliance
+        description: Help Western Europe rearm with grants and equipment, without a binding promise to go to war.
+        plausibility: real
+        plausibilityNote: >-
+          Congress was historically isolationist and jealous of its power to declare war, and the Europeans
+          themselves pressed hard for aid. A treaty was not the only conceivable answer.
+        outcomeText: >-
+          Weapons and money cross the Atlantic, but without a treaty Europeans wonder whether America would
+          really fight for them.
+        effects: { world.tension: 2, FRA.stability: -2, ITA.alignmentStrength: 3 }
+        setFlags: [aid_without_alliance]
+  - id: nato_after_berlin
+    slot: atlantic_alliance
+    type: variant
+    window: { from: 1949-04, to: 1949-04 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    requires: { flag: berlin_withdrawal }
+    title: An alliance after Berlin
+    summary: In this world the Western powers gave up West Berlin. Western Europe doubts American promises. What now?
+    context:
+      whyNow: >-
+        Here, the Western powers negotiated their way out of Berlin in 1948 instead of mounting an airlift.
+        The Brussels Treaty powers still want an American guarantee, but governments across Western Europe now
+        wonder whether one would be kept.
+      actors: [Harry S. Truman, Dean Acheson, Arthur Vandenberg]
+      background: >-
+        In real history, the blockade and the airlift were among the events that convinced Western Europeans
+        and the U.S. Senate that a binding alliance was needed. West Berliners had rallied in their hundreds of
+        thousands against any Western withdrawal.
+    historiansDebate: >-
+      Historians generally see the Berlin crisis as having pushed the North Atlantic Treaty forward. Whether a
+      Western retreat would have made Europeans more eager for an American guarantee or more inclined to seek
+      their own accommodation with Moscow is a matter of speculation.
+    whatHappened: >-
+      This did not happen. In real history the airlift held West Berlin, and the North Atlantic Treaty was
+      signed on 4 April 1949.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "North Atlantic Treaty Organization (NATO), 1949"'
+        url: https://history.state.gov/milestones/1945-1952/nato
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "The Berlin Airlift, 1948–1949"'
+        url: https://history.state.gov/milestones/1945-1952/berlin-airlift
+        accessed: 2026-12-21
+    codexLinks: [nato, berlin_airlift]
+    review: { status: draft }
+    options:
+      - id: binding_treaty
+        label: Offer a binding treaty and troops in Europe
+        description: Restore confidence with a firm treaty and American forces stationed in Western Europe.
+        plausibility: speculative
+        plausibilityNote: In real history the United States bolstered its troop commitments to Europe only after the Korean War began in 1950.
+        outcomeText: >-
+          The treaty and the troops reassure Western Europe, but Moscow, emboldened by Berlin, tests the new
+          alliance.
+        effects: { world.tension: 8, FRA.stability: 5, DEU.alignmentStrength: 10, relations.SUN:USA: -8 }
+        setFlags: [nato_founded]
+      - id: hesitate
+        label: Wait and see
+        description: Offer aid but delay any treaty until Europe's mood is clearer.
+        plausibility: speculative
+        plausibilityNote: An isolationist current in Congress would have welcomed a pause.
+        outcomeText: >-
+          Without a guarantee, some European governments start sounding out Moscow on their own.
+        effects: { world.tension: -2, FRA.stability: -6, ITA.alignmentStrength: -8, DEU.alignmentStrength: -10 }
+        setFlags: [aid_without_alliance]

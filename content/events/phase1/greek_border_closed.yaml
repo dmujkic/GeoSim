@@ -1,0 +1,64 @@
+events:
+  - id: greek_border_closed
+    type: echo
+    window: { from: 1949-07, to: 1949-07 }
+    location: { country: YUG, point: [21.4, 41.1] }
+    decider: YUG
+    requires: { flag: tito_split }
+    title: Tito and the Greek guerrillas
+    summary: Expelled from the Soviet bloc, Yugoslavia still shelters the Greek communist guerrillas. Should Tito close the border?
+    context:
+      whyNow: >-
+        Yugoslavia had been the main supporter of the Greek communist Democratic Army, giving it supplies and
+        sanctuary against Stalin's wishes. Since the break with Moscow in 1948, Yugoslavia is isolated, its
+        economy hurt by the loss of trade with the Eastern Bloc, and it needs Western help. Most Greek
+        communists, led by Nikos Zachariadis, have chosen to follow the Soviet Union.
+      actors: [Josip Broz Tito, Nikos Zachariadis]
+      background: >-
+        The Greek civil war had raged since 1946. With British and then American support, the royal
+        government's forces were gaining ground, and the guerrillas depended on bases across the northern
+        borders.
+    historiansDebate: >-
+      American aid under the Truman Doctrine is usually credited with helping the Greek government win. The
+      closure of the Yugoslav border, after most Greek communists under Nikos Zachariadis chose to follow the
+      Soviet Union, took away the guerrillas' main sanctuary. How much each factor mattered is weighed
+      differently by different accounts.
+    whatHappened: >-
+      After a year of growing acrimony, Tito closed the Yugoslav border to the Democratic Army in July 1949 and
+      disbanded its camps inside Yugoslavia. Government forces defeated the guerrillas later that year, and
+      the Greek civil war ended in October 1949. Yugoslavia went on to receive American economic and military
+      aid.
+    sources:
+      - citation: 'Wikipedia, "Greek Civil War"'
+        url: https://en.wikipedia.org/wiki/Greek_Civil_War
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "The Truman Doctrine, 1947"'
+        url: https://history.state.gov/milestones/1945-1952/truman-doctrine
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Tito–Stalin split"'
+        url: https://en.wikipedia.org/wiki/Tito%E2%80%93Stalin_split
+        accessed: 2026-12-21
+    codexLinks: [josip_broz_tito, cominform]
+    review: { status: draft }
+    options:
+      - id: close_border
+        label: Close the border to the guerrillas
+        description: Shut the frontier and disband the Democratic Army's camps in Yugoslavia.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Cut off from their bases, the guerrillas are beaten by autumn. Washington takes note of Tito's
+          independence.
+        effects: { GRC.stability: 10, GRC.alignmentStrength: 5, YUG.economy: 3, relations.SUN:YUG: -10, world.tension: -2 }
+        setFlags: [greek_border_closed]
+      - id: keep_support
+        label: Keep supporting the Greek communists
+        description: Keep the border open and the camps running, as a revolutionary duty and a lever in the Balkans.
+        plausibility: real
+        plausibilityNote: >-
+          Yugoslavia had backed the Greek rebels for years, partly hoping for gains in Macedonia. But most Greek
+          communists had chosen Moscow's side against Tito.
+        outcomeText: >-
+          The guerrillas hold out in the mountains longer. Western aid to Yugoslavia is slow to come.
+        effects: { GRC.stability: -6, YUG.economy: -3, world.tension: 2 }
+        setFlags: [yugoslavia_aids_greek_rebels]

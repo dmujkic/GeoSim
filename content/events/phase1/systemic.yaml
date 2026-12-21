@@ -1,0 +1,137 @@
+events:
+  - id: war_scare
+    type: systemic
+    window: { from: 1946-06, to: 1949-12 }
+    decider: USA
+    requires: { var: world.tension, gte: 70 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    title: War scare
+    summary: Tension with the Soviet Union has reached a point where generals and newspapers talk openly of war.
+    context:
+      whyNow: >-
+        Crisis has followed crisis, and in this world tension between the superpowers has climbed far above
+        what it was in real history. Intelligence reports are read in the worst light, and both sides are
+        mobilising.
+      actors: [Harry S. Truman]
+    historiansDebate: >-
+      In real history, American intelligence analysts in 1947 judged that the Soviet Union was unlikely to
+      resort to open military aggression and preferred political, economic and psychological methods. A war
+      scare tests whether leaders keep that judgement under pressure.
+    whatHappened: >-
+      Real history did not reach this level of tension in 1945–1949; the crises of these years ended without
+      war between the great powers.
+    sources:
+      - citation: 'GlobalSecurity.org, "Italian Elections - 1948" (on American intelligence estimates of 1947)'
+        url: https://www.globalsecurity.org/intell/ops/italy-48.htm
+        accessed: 2026-12-21
+    review: { status: draft }
+    options:
+      - id: mobilize
+        label: Mobilise and show strength
+        description: Call up reserves, move bombers forward and warn Moscow publicly.
+        plausibility: speculative
+        outcomeText: The show of force deters Moscow for now, but each side reads the other's moves as preparation for war.
+        effects: { world.tension: 5, world.nuclearRisk: 6, USA.economy: -3, USA.military: 5 }
+        setFlags: [war_scare_mobilized]
+      - id: back_channel
+        label: Open a back channel to Moscow
+        description: Send a trusted envoy to talk privately and look for ways to step back.
+        plausibility: speculative
+        outcomeText: Quiet talks lower the temperature. Critics at home accuse the administration of appeasement.
+        effects: { world.tension: -10, world.nuclearRisk: -3, USA.stability: -3, relations.SUN:USA: 10 }
+        setFlags: [war_scare_talks]
+  - id: sterling_crisis
+    type: systemic
+    window: { from: 1946-06, to: 1949-12 }
+    decider: GBR
+    requires: { var: GBR.economy, lte: 35 }
+    location: { country: GBR, point: [-0.13, 51.5] }
+    title: Sterling crisis
+    summary: Britain's dollar reserves are draining away. The government must act to save the pound.
+    context:
+      whyNow: >-
+        Britain's treasury had been exhausted by the war, and it ran a structural trade deficit with the United
+        States. In this world its economy has weakened further, and holders of sterling are rushing to
+        exchange it for dollars.
+      actors: [Clement Attlee, Stafford Cripps]
+      background: >-
+        In real history, in September 1949, Britain devalued the pound
+        from $4.03 to $2.80, a move coordinated with other European countries, after Chancellor Stafford Cripps
+        had long resisted it.
+    historiansDebate: >-
+      Economic historians see the fundamental cause of Britain's sterling troubles as its structural trade
+      deficit with the United States, with speculation adding pressure in the short run.
+    whatHappened: >-
+      In real history the decisive crisis came in September 1949, when Britain devalued the pound by 30.5 per
+      cent, and more than 19 countries whose currencies were pegged to sterling devalued too.
+    sources:
+      - citation: 'Wikipedia, "1949 sterling devaluation"'
+        url: https://en.wikipedia.org/wiki/1949_sterling_devaluation
+        accessed: 2026-12-21
+    review: { status: draft }
+    options:
+      - id: devalue
+        label: Devalue the pound
+        description: Cut sterling's value against the dollar to make British exports cheaper.
+        plausibility: real
+        plausibilityNote: This is what Britain did in September 1949.
+        outcomeText: Exports pick up slowly, but prices rise at home and Britain's prestige takes a blow.
+        effects: { GBR.economy: 5, GBR.stability: -3 }
+        setFlags: [sterling_devalued]
+      - id: austerity
+        label: Defend the pound with austerity
+        description: Keep the exchange rate, cut imports and spending, and ask Washington for more help.
+        plausibility: real
+        plausibilityNote: Chancellor Cripps resisted devaluation for a long time before giving way in 1949.
+        outcomeText: Rationing tightens and the reserves steady for a while, but the pressure does not go away.
+        effects: { GBR.economy: 2, GBR.stability: -5, GBR.military: -3 }
+        setFlags: [sterling_defended]
+  - id: french_cabinet_crisis
+    type: systemic
+    window: { from: 1946-06, to: 1949-12 }
+    decider: FRA
+    requires: { var: FRA.stability, lte: 35 }
+    location: { country: FRA, point: [2.35, 48.86] }
+    title: France without a government
+    summary: Another French coalition has collapsed, and strikes and unrest are spreading.
+    context:
+      whyNow: >-
+        The Fourth Republic's constitution tried to prevent the unstable governments of the prewar years, but
+        coalitions keep falling. In this world France is even less stable than it was in real history, and the
+        parties cannot agree on who should govern.
+      actors: [Vincent Auriol, Paul Ramadier]
+      background: >-
+        In real history the Fourth Republic had 21 governments in twelve years. In May 1947 the Communists were
+        excluded from government in both France and Italy, a turning point in the start of the Cold War in
+        Western Europe.
+    historiansDebate: >-
+      Historians note that the Fourth Republic's frequent changes of government left it unable to make
+      effective decisions, above all on decolonisation.
+    whatHappened: >-
+      In real history France went through frequent changes of government in these years, but without the
+      collapse this event imagines.
+    sources:
+      - citation: 'Wikipedia, "French Fourth Republic"'
+        url: https://en.wikipedia.org/wiki/French_Fourth_Republic
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "May 1947 crises"'
+        url: https://en.wikipedia.org/wiki/May_1947_crises
+        accessed: 2026-12-21
+    review: { status: draft }
+    options:
+      - id: centrist_coalition
+        label: Patch together a centrist coalition
+        description: Form another government of the centre parties, excluding the Communists and the Gaullists.
+        plausibility: real
+        plausibilityNote: This was the usual way out of French cabinet crises in these years.
+        outcomeText: A new cabinet takes office. It is weak, but it keeps France in the Western camp.
+        effects: { FRA.stability: 5, FRA.alignmentStrength: 3 }
+        setFlags: [france_centre_coalition]
+      - id: communists_back
+        label: Bring the Communists back into government
+        description: Form a broad coalition including the Communist Party to end the strikes.
+        plausibility: speculative
+        plausibilityNote: The Communists had been excluded from government in May 1947, at the start of the Cold War in Western Europe.
+        outcomeText: Strikes ease, but Washington warns that aid may suffer, and the coalition is divided over every vote.
+        effects: { FRA.stability: 6, FRA.alignmentStrength: -15, world.tension: 3 }
+        setFlags: [france_communists_return]

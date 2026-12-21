@@ -1,0 +1,77 @@
+events:
+  - id: elysee_accords
+    type: echo
+    window: { from: 1949-03, to: 1949-03 }
+    location: { country: VNM, point: [105.85, 21.03] }
+    decider: FRA
+    requires: { flag: indochina_war }
+    title: The Bảo Đại solution
+    summary: The war against the Viet Minh drags on. France is offering the former emperor Bảo Đại a Vietnamese state inside the French Union.
+    context:
+      whyNow: >-
+        Two years of war have not defeated Hồ Chí Minh's Viet Minh, who hold much of the countryside. To win
+        Vietnamese nationalists away from the communists, and to win American support, Paris has negotiated
+        with Bảo Đại, the last Nguyễn emperor, who abdicated in 1945. An agreement is ready to be signed at the
+        Élysée Palace.
+      actors: [Bảo Đại, Vincent Auriol, Hồ Chí Minh]
+      background: >-
+        France had promised Vietnam autonomy but offered only limited independence, keeping control of defence
+        and foreign policy. Hồ Chí Minh, a communist but also Vietnam's most popular nationalist, had
+        repeatedly asked the United States for support in the 1940s without success.
+    historiansDebate: >-
+      The accords were meant as much for Washington as for the Vietnamese: they aimed to win American support
+      for France's war, and they did move the United States from neutrality to backing Bảo Đại. Accounts agree
+      that Bảo Đại was never as popular as Hồ Chí Minh; how far France's limited offer doomed the "Bảo Đại
+      solution" is debated.
+    whatHappened: >-
+      Bảo Đại signed the Élysée Accords on 8 March 1949. They created the State of Vietnam inside the French
+      Union, with its own finances, an army and limited diplomacy, while France kept most of foreign policy.
+      The French parliament ratified them in January 1950. The United States moved from neutrality to
+      supporting Bảo Đại, but the State of Vietnam never won the following Hồ Chí Minh enjoyed, and the war
+      went on.
+    sources:
+      - citation: 'Wikipedia, "Élysée Accords"'
+        url: https://en.wikipedia.org/wiki/%C3%89lys%C3%A9e_Accords
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Dien Bien Phu and the Fall of French Indochina, 1954"'
+        url: https://history.state.gov/milestones/1953-1960/dien-bien-phu
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "State of Vietnam"'
+        url: https://en.wikipedia.org/wiki/State_of_Vietnam
+        accessed: 2026-12-21
+    codexLinks: [bao_dai, ho_chi_minh, french_union, viet_minh]
+    review: { status: draft }
+    options:
+      - id: bao_dai
+        label: Sign the accords with Bảo Đại
+        description: Create a State of Vietnam under the former emperor, with limited independence inside the French Union.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Bảo Đại returns as head of state. Washington begins to see the war as a fight against communism, but
+          few Vietnamese rally to him.
+        effects: { VNM.alignmentStrength: 5, FRA.alignmentStrength: 5, world.decolonization: 2 }
+        setFlags: [elysee_accords]
+      - id: talk_to_ho
+        label: Reopen talks with Hồ Chí Minh
+        description: Seek a ceasefire and negotiate directly with the Viet Minh government France has been fighting.
+        plausibility: real
+        plausibilityNote: >-
+          France had negotiated with Hồ Chí Minh in 1946. By 1949 French leaders portrayed the war as a fight
+          against communism, which made talks politically hard.
+        outcomeText: >-
+          Secret contacts lead to a fragile ceasefire. The French right is outraged, and Washington is uneasy.
+        effects: { VNM.stability: 5, FRA.stability: -5, world.decolonization: 4, world.tension: -2 }
+        setFlags: [indochina_talks_1949]
+        endWar: first_indochina_war
+      - id: full_independence
+        label: Grant the State of Vietnam full independence
+        description: Give Bảo Đại's government real control over its foreign policy and army, not a limited autonomy.
+        plausibility: speculative
+        plausibilityNote: >-
+          The accords as signed fell short of complete independence, and the French government was not prepared
+          to go further in 1949.
+        outcomeText: >-
+          A more credible non-communist government emerges, though the war with the Viet Minh continues.
+        effects: { VNM.stability: 5, VNM.freedom: 5, FRA.stability: -3, world.decolonization: 6 }
+        setFlags: [elysee_accords, vietnam_state_independent]
