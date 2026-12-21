@@ -10,6 +10,8 @@ Game content as YAML. The format is defined in `tools/content/src/schema.ts`, an
 | `phases/*.yaml` | A phase: dates and its historical starting world |
 | `events/phase<N>/*.yaml` | Events of phase N; one file per slot (an anchor and its variants) |
 | `codex/*.yaml` | Encyclopedia entries, one per file |
+| `map-units.yaml` | Which game country each map unit belongs to, by date |
+| `GUIDELINES.md` | Style, sourcing, sensitive topics and the fact-check procedure |
 
 ## Commands
 

@@ -13,10 +13,12 @@ import { reportErrorUrl } from '../shared/report-url';
 
     <h3>About our research</h3>
     <p>
-      Every event is researched and drafted by an AI model from cited sources: scholarly histories, reputable encyclopedias and
-      archives such as the Wilson Center Digital Archive. A separate AI fact-check then sees only the draft and its sources, opens
-      each source and confirms each claim. Unsupported claims are corrected or removed, and claims historians disagree about move
-      to the "Historians debate" section. Only events that pass this check reach this site.
+      Every event is researched and drafted by an AI model from cited sources: official histories such as the U.S. State
+      Department's Office of the Historian, UN and archive documents, scholarly sources and reputable encyclopedias. A separate
+      AI fact-check pass then opens each source again and checks each claim. Unsupported claims are corrected or removed, and claims
+      historians disagree about move to the "Historians debate" section. Only events that pass this check reach this site.
+      For the current events the check was a separate pass by the same AI session that drafted them, not an independent reviewer;
+      an independent re-check is planned.
     </p>
     <p>
       Every event lists its sources. Alternatives marked "What if" are speculative; the others were really debated at the time.

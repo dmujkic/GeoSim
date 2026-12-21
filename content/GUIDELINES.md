@@ -1,0 +1,58 @@
+# Content guidelines
+
+How GeoSim events and encyclopedia entries are written, sourced and checked. The format is in
+`tools/content/src/schema.ts`; the design is in `docs/superpowers/specs/2026-12-20-geosim-design.md` (§5–6).
+
+## Voice
+
+- Plain English for a general reader. Short sentences; explain terms once or link an encyclopedia entry.
+- `summary` and `context.whyNow` are in the present tense, as if the decision is happening now.
+  `whatHappened` and `historiansDebate` are in the past tense.
+- The decider is whoever really faced the decision. Options are written as that decider's choices.
+- Neutral wording for contested events. Name both perspectives where communities remember an event
+  differently (for example Israel's War of Independence and the Palestinian Nakba).
+
+## Sources
+
+- Every factual claim must be supported by a cited source. Claims that cannot be supported are cut.
+  Where historians disagree, say so in `historiansDebate` instead of picking a side.
+- Anchors need at least two independent sources; variants and echoes at least one. Prefer official or
+  scholarly sources (Office of the Historian and FRUS, UN, Avalon Project, archives, academic
+  encyclopedias) alongside Wikipedia; Wikipedia is never the only source of an anchor.
+- Every source should be openable online, so the fact-check can read it. Books may be cited in addition.
+  Sites that refuse automated reads (for example Britannica) are not used.
+- Give `accessed` dates. Quote sparingly and exactly.
+
+## Options
+
+- At least two options are `plausibility: real` (really proposed or debated at the time, ideally with
+  `proposedBy`), or the alternatives are all labelled `speculative`, so "What if" badges never give away
+  the historical option. The validator warns otherwise.
+- `plausibilityNote` explains who argued for an option, or why it is speculative.
+- `outcomeText` of a non-historical option describes a plausible consequence; it must not contradict the
+  sources. Variant and systemic events say in `whatHappened` that they did not happen.
+
+## Sensitive topics (spec §6.6)
+
+- Partitions, massacres, colonial wars and purges are described seriously and factually.
+- Atrocities are never options that win points. Options that use force carry costs in the effects.
+- Include the perspective of affected populations, not only of leaders.
+- Speculative alternatives are always labelled `speculative`.
+
+## Effects
+
+Values are game-design judgements, not measurements. Rough scale for one decision: ±1–3 small, ±5–8
+notable, ±10–15 major, larger only for regime changes. `world.tension` on the historical path of phase 1
+ends near 60; systemic events (war scare, sterling crisis, French cabinet crisis) are tuned to fire only
+when the world leaves history. Wars referenced by `endWar` or `addCasualties` must exist on every path that
+can reach the effect; `npm test` plays many mixed paths to catch this.
+
+## Fact-check and release (spec §6.4)
+
+1. Draft with `review: { status: draft }`. Drafts show a DRAFT badge in development builds only.
+2. Fact-check: re-open every source, check every claim, fix or cut what is unsupported, record the result
+   (for phase 1: `docs/research/phase1-fact-check.md`).
+3. Mark passing entries `review: { status: ai-verified, checkedAt, notes }`. Only `ai-verified` events
+   reach production builds.
+4. `npm run content:check` and `npm run content:check:production` must pass with no errors.
+5. Bump `manifest.yaml`'s version for every release.

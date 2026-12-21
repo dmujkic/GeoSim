@@ -4,11 +4,11 @@ A learning-first geopolitics simulator covering 1945–1991. At each major crisi
 
 **Play:** https://dmujkic.github.io/GeoSim/ (once the repository is public; see "Hosting").
 
-**Status:** v1 is in development. Phase 1 (1945–1949) is playable with draft content in development builds; the public site shows only events that passed the AI fact-check.
+**Status:** v1 is in development. Phase 1 (1945–1949) has 30 researched events (content 0.2.0), all marked `ai-verified`.
 
 ## How the content is made
 
-Events are researched and drafted by AI from cited sources, then checked by a separate AI fact-check that opens each source. Only `ai-verified` events reach the public site. Players can report errors from any event (a GitHub issue form).
+Events are researched and drafted by AI from cited sources, then checked in a separate fact-check pass that re-opens each source and checks each claim. Only `ai-verified` events reach the public site. For phase 1 that pass was done by the same AI session that drafted the content, not by an independent agent; the log is in `docs/research/phase1-fact-check.md` and the rules are in `content/GUIDELINES.md`. Players can report errors from any event (a GitHub issue form).
 
 ## Development
 
