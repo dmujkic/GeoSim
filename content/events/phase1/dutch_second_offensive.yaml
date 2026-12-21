@@ -18,7 +18,7 @@ events:
         The Republic, cut off behind the ceasefire line, was short of food, arms and medicine. The Netherlands
         depended on American Marshall Plan aid for its own recovery.
     historiansDebate: >-
-      Historians generally judge both Dutch offensives counterproductive: the violence spurred guerrilla
+      One scholarly encyclopedia judges both Dutch offensives counterproductive: the violence spurred guerrilla
       warfare, and by the second action the Netherlands found its interests overtaken by American Cold War
       concerns, which now favoured the anticommunist Republic.
     whatHappened: >-
@@ -38,7 +38,7 @@ events:
         url: https://en.wikipedia.org/wiki/Indonesian_National_Revolution
         accessed: 2026-12-21
     codexLinks: [sukarno, un_security_council]
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources in a separate pass of the drafting session (no independent agent); see docs/research/phase1-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources by the drafting session, then re-checked independently by a separate agent that saw only the content and its sources; fixes re-checked. See docs/research/phase1-fact-check.md." }
     options:
       - id: strike
         label: Launch a second offensive and take Yogyakarta
@@ -59,8 +59,7 @@ events:
         description: Hold the army back and negotiate with the Republic through the UN's Committee of Good Offices.
         plausibility: real
         plausibilityNote: >-
-          The UN had been pressing for negotiations all year, and the United States was growing impatient with
-          the Dutch.
+          The UN had urged negotiations between April and June 1948, and the Republic's crushing of the communist uprising in September won it sympathy in Washington.
         outcomeText: >-
           Talks resume slowly. The Republic survives behind its lines, and a federal settlement takes shape.
         effects: { IDN.stability: 3, NLD.economy: -2, world.decolonization: 4 }

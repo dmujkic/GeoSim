@@ -18,13 +18,12 @@ events:
       resort to open military aggression and preferred political, economic and psychological methods. A war
       scare tests whether leaders keep that judgement under pressure.
     whatHappened: >-
-      Real history did not reach this level of tension in 1945–1949; the crises of these years ended without
-      war between the great powers.
+      Real history did not reach this level of tension in 1945–1949; the Soviet Union and the United States did not go to war in these years.
     sources:
       - citation: 'GlobalSecurity.org, "Italian Elections - 1948" (on American intelligence estimates of 1947)'
         url: https://www.globalsecurity.org/intell/ops/italy-48.htm
         accessed: 2026-12-21
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources in a separate pass of the drafting session (no independent agent); see docs/research/phase1-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources by the drafting session, then re-checked independently by a separate agent that saw only the content and its sources; fixes re-checked. See docs/research/phase1-fact-check.md." }
     options:
       - id: mobilize
         label: Mobilise and show strength
@@ -50,14 +49,13 @@ events:
     summary: Britain's dollar reserves are draining away. The government must act to save the pound.
     context:
       whyNow: >-
-        Britain's treasury had been exhausted by the war, and it ran a structural trade deficit with the United
+        Britain ran a structural trade deficit with the United
         States. In this world its economy has weakened further, and holders of sterling are rushing to
         exchange it for dollars.
       actors: [Clement Attlee, Stafford Cripps]
       background: >-
         In real history, in September 1949, Britain devalued the pound
-        from $4.03 to $2.80, a move coordinated with other European countries, after Chancellor Stafford Cripps
-        had long resisted it.
+        from $4.03 to $2.80, a move coordinated with other European countries, after Chancellor Stafford Cripps had opposed it.
     historiansDebate: >-
       Economic historians see the fundamental cause of Britain's sterling troubles as its structural trade
       deficit with the United States, with speculation adding pressure in the short run.
@@ -68,7 +66,7 @@ events:
       - citation: 'Wikipedia, "1949 sterling devaluation"'
         url: https://en.wikipedia.org/wiki/1949_sterling_devaluation
         accessed: 2026-12-21
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources in a separate pass of the drafting session (no independent agent); see docs/research/phase1-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources by the drafting session, then re-checked independently by a separate agent that saw only the content and its sources; fixes re-checked. See docs/research/phase1-fact-check.md." }
     options:
       - id: devalue
         label: Devalue the pound
@@ -82,7 +80,7 @@ events:
         label: Defend the pound with austerity
         description: Keep the exchange rate, cut imports and spending, and ask Washington for more help.
         plausibility: real
-        plausibilityNote: Chancellor Cripps resisted devaluation for a long time before giving way in 1949.
+        plausibilityNote: Chancellor Cripps opposed devaluation; it was decided in his absence in 1949.
         outcomeText: Rationing tightens and the reserves steady for a while, but the pressure does not go away.
         effects: { GBR.economy: 2, GBR.stability: -5, GBR.military: -3 }
         setFlags: [sterling_defended]
@@ -102,8 +100,8 @@ events:
       actors: [Vincent Auriol, Paul Ramadier]
       background: >-
         In real history the Fourth Republic had 21 governments in twelve years. In May 1947 the Communists were
-        excluded from government in both France and Italy, a turning point in the start of the Cold War in
-        Western Europe.
+        excluded from government in both France and Italy, which contributed to the start of the Cold War in Western
+        Europe.
     historiansDebate: >-
       Historians note that the Fourth Republic's frequent changes of government left it unable to make
       effective decisions, above all on decolonisation.
@@ -117,13 +115,13 @@ events:
       - citation: 'Wikipedia, "May 1947 crises"'
         url: https://en.wikipedia.org/wiki/May_1947_crises
         accessed: 2026-12-21
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources in a separate pass of the drafting session (no independent agent); see docs/research/phase1-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources by the drafting session, then re-checked independently by a separate agent that saw only the content and its sources; fixes re-checked. See docs/research/phase1-fact-check.md." }
     options:
       - id: centrist_coalition
         label: Patch together a centrist coalition
         description: Form another government of the centre parties, excluding the Communists and the Gaullists.
         plausibility: real
-        plausibilityNote: This was the usual way out of French cabinet crises in these years.
+        plausibilityNote: The Fourth Republic had frequent changes of government.
         outcomeText: A new cabinet takes office. It is weak, but it keeps France in the Western camp.
         effects: { FRA.stability: 5, FRA.alignmentStrength: 3 }
         setFlags: [france_centre_coalition]

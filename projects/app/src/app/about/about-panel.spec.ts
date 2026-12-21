@@ -9,8 +9,7 @@ describe('AboutPanel', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect([...el.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['About GeoSim', 'About our research', 'Map data', 'Found a mistake?']);
     expect(el.textContent).toContain('separate AI fact-check pass');
-    expect(el.textContent).toContain('not an independent reviewer');
-    expect(el.textContent).toContain('checked by a separate AI agent');
+    expect(el.textContent).toContain('separate AI agents that see only the drafts');
     expect(el.textContent).toContain('content version 0.1.0');
     expect(el.textContent).toContain('Schvitz, Guy, Seraina Rüegger, Luc Girardin, Lars-Erik Cederman, Nils Weidmann, and Kristian Skrede Gleditsch. 2022.');
     expect(el.textContent).toContain('Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)');

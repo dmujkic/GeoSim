@@ -23,12 +23,12 @@ events:
       hydrogen bomb as the best way to counter the Soviet threat and regain the advantage. Opponents such as
       Oppenheimer, James Conant and Lilienthal saw it as a weapon of mass genocide that would threaten the
       future of humanity; the advisory committee wrote that its members all hoped its development "can be
-      avoided". Whether American restraint could have slowed the arms race remains an open question.
+      avoided". 
     whatHappened: >-
       On 30 October 1949 the General Advisory Committee advised against an all-out effort to build the Super.
       In a special committee of the National Security Council, Lilienthal urged one more attempt at an
       international agreement, while Secretary of State Acheson and Defense Secretary Johnson backed the bomb.
-      At the end of January 1950 Truman decided to go ahead with the hydrogen bomb, accelerating the arms race.
+      In January 1950 Truman decided to go ahead with the hydrogen bomb, accelerating the arms race.
     sources:
       - citation: 'Atomic Heritage Foundation, "Hydrogen Bomb - 1950"'
         url: https://ahf.nuclearmuseum.org/ahf/history/hydrogen-bomb-1950/
@@ -40,7 +40,7 @@ events:
         url: https://history.state.gov/milestones/1945-1952/NSC68
         accessed: 2026-12-21
     codexLinks: [hydrogen_bomb, robert_oppenheimer, harry_truman, dean_acheson]
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources in a separate pass of the drafting session (no independent agent); see docs/research/phase1-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources by the drafting session, then re-checked independently by a separate agent that saw only the content and its sources; fixes re-checked. See docs/research/phase1-fact-check.md." }
     options:
       - id: build_super
         label: Build the hydrogen bomb
@@ -59,8 +59,7 @@ events:
         proposedBy: J. Robert Oppenheimer and the General Advisory Committee
         plausibility: real
         plausibilityNote: >-
-          The General Advisory Committee recommended against an all-out effort. Critics warned that the
-          Soviets might build the weapon anyway.
+          The General Advisory Committee recommended against an all-out effort. 
         outcomeText: >-
           The United States builds more atomic bombs but not the Super. Hawks in Congress accuse Truman of
           weakness.
@@ -73,8 +72,7 @@ events:
         proposedBy: David Lilienthal
         plausibility: real
         plausibilityNote: >-
-          Lilienthal urged this in the National Security Council's special committee. Acheson and Johnson
-          disagreed, and the Baruch Plan talks had already failed.
+          Lilienthal urged this in the National Security Council's special committee. Acheson and Johnson disagreed.
         outcomeText: >-
           The Soviets agree to talk but refuse inspection. Time passes, and pressure to build the Super grows.
         effects: { world.nuclearRisk: 4, world.tension: -1, relations.SUN:USA: 5 }

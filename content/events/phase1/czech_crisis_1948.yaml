@@ -6,7 +6,7 @@ events:
     location: { country: CSK, point: [14.42, 50.09] }
     decider: CSK
     title: Crisis in Prague
-    summary: Twelve non-communist ministers have resigned, expecting President Beneš to force new elections. Communist leader Klement Gottwald must decide how to answer.
+    summary: Twelve non-communist ministers have resigned, believing Gottwald would give way. Communist leader Klement Gottwald must decide how to answer.
     context:
       whyNow: >-
         The Communists won 38 per cent of the vote in 1946, the best result of any European communist party in
@@ -42,7 +42,7 @@ events:
         url: https://english.radio.cz/1948-communist-takeover-seals-countrys-fate-four-decades-8168066
         accessed: 2026-12-21
     codexLinks: [klement_gottwald, edvard_benes, jan_masaryk]
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources in a separate pass of the drafting session (no independent agent); see docs/research/phase1-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources by the drafting session, then re-checked independently by a separate agent that saw only the content and its sources; fixes re-checked. See docs/research/phase1-fact-check.md." }
     options:
       - id: seize_power
         label: Refuse to yield and take power through the streets
@@ -61,8 +61,7 @@ events:
         description: Let Beneš form a caretaker government and campaign for the elections due in May.
         plausibility: real
         plausibilityNote: >-
-          This was the outcome the resigning ministers expected. The Communists, losing popularity, would
-          probably have lost the election.
+          The historian Grenville saw early elections as one of only two non-violent ways out. The Communists, losing popularity, were expected to lose badly in May.
         outcomeText: >-
           The Communists lose ground in a free election and go into opposition. Moscow is furious, but
           Czechoslovakia stays a democracy between East and West.
@@ -93,20 +92,16 @@ events:
     summary: In this world Czechoslovakia joined the Marshall Plan. Non-communist ministers have resigned, and Gottwald must decide how far to go.
     context:
       whyNow: >-
-        Here, Moscow allowed Czechoslovakia to join the Marshall Plan in 1947, as its government had wanted.
+        Here, Moscow allowed Czechoslovakia to join the Marshall Plan in 1947.
         American aid is about to flow, and the Communists, already losing popularity, face elections in May
         1948. When the Communist interior minister refused to stop packing the police with party members,
-        twelve non-communist ministers resigned, expecting new elections.
+        twelve non-communist ministers resigned, believing Gottwald would give way.
       actors: [Klement Gottwald, Edvard Beneš, Jan Masaryk]
       background: >-
-        In real history Czechoslovakia was eager to accept Marshall aid, and Stalin summoned Foreign Minister
-        Masaryk to Moscow to stop it. This variant asks what the February crisis might have looked like had he
+        In real history Czechoslovakia agreed to attend the Marshall Plan conference, and Stalin summoned Foreign Minister Masaryk to Moscow and berated him for considering joining. This variant asks what the February crisis might have looked like had he
         let it go ahead.
     historiansDebate: >-
-      Historians who see the 1948 coup as driven by the Communists' falling popularity and by Stalin's
-      hardening line would expect an even stronger push to seize power in this world; others argue that
-      Western aid and influence could have strengthened the democratic parties enough to make a takeover too
-      risky.
+      No one knows what would have happened. In real history the Communists were expected to lose the May 1948 elections, and Stalin's line had hardened.
     whatHappened: >-
       This crisis did not happen in this form. In real history Moscow kept Czechoslovakia out of the Marshall
       Plan, and in February 1948 the Communists took power after Beneš accepted a Communist-dominated
@@ -119,7 +114,7 @@ events:
         url: https://en.wikipedia.org/wiki/Marshall_Plan
         accessed: 2026-12-21
     codexLinks: [klement_gottwald, edvard_benes, marshall_plan_term]
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources in a separate pass of the drafting session (no independent agent); see docs/research/phase1-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources by the drafting session, then re-checked independently by a separate agent that saw only the content and its sources; fixes re-checked. See docs/research/phase1-fact-check.md." }
     options:
       - id: seize_power
         label: Take power through the streets anyway
@@ -136,7 +131,7 @@ events:
         label: Accept elections and share in the recovery
         description: Let Beneš form a caretaker government and fight the May election on the record of recovery.
         plausibility: speculative
-        plausibilityNote: This follows what the resigning ministers expected to happen.
+        plausibilityNote: The historian Grenville saw early elections as one of only two non-violent ways out.
         outcomeText: >-
           The Communists lose seats but stay a major party. Czechoslovakia becomes a bridge between East and
           West, much as Beneš had hoped.

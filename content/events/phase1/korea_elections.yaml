@@ -21,9 +21,7 @@ events:
         and in April an uprising broke out on Jeju island. Southern leaders Kim Koo and Kim Kyu-sik went to a
         north–south conference in Pyongyang and boycotted the elections.
     historiansDebate: >-
-      Historians disagree over who bears most responsibility for Korea's division: the Soviet refusal to let
-      the UN commission work in the north, the American decision to proceed in the south alone, or Korean
-      leaders such as Syngman Rhee, who pressed Washington to abandon negotiations and create a separate
+      Several actors shaped the division: the Soviet Union refused to let the UN commission work in the north, the United States went ahead in the south alone, and Syngman Rhee pressed Washington to abandon negotiations and create a separate
       southern state.
     whatHappened: >-
       UN-observed elections were held in the south on 10 May 1948, the first time Koreans voted for a national
@@ -41,12 +39,12 @@ events:
         url: https://history.state.gov/milestones/1945-1952/korean-war
         accessed: 2026-12-21
     codexLinks: [syngman_rhee, kim_il_sung, thirty_eighth_parallel]
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources in a separate pass of the drafting session (no independent agent); see docs/research/phase1-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources by the drafting session, then re-checked independently by a separate agent that saw only the content and its sources; fixes re-checked. See docs/research/phase1-fact-check.md." }
     options:
       - id: separate_elections
         label: Hold UN-observed elections in the south
         description: Go ahead with elections in the American zone under UN observation and build a government there.
-        proposedBy: Syngman Rhee and the U.S. occupation command
+        proposedBy: Syngman Rhee, and the UN with American backing
         historical: true
         plausibility: real
         outcomeText: >-
@@ -63,16 +61,15 @@ events:
         proposedBy: Soviet delegate Terentii Shtykov
         plausibility: real
         plausibilityNote: >-
-          Moscow proposed this in September 1947 and Washington refused, fearing that the better-organised
-          communist north would dominate the whole country.
+          Moscow proposed this in September 1947 and Washington refused.
         outcomeText: >-
           The armies leave. Left and right compete for power across the peninsula, and the north's disciplined
           forces gain the upper hand.
         effects: { KOR.stability: -10, KOR.alignmentStrength: -20, PRK.military: 5, world.tension: -2 }
         setFlags: [korea_mutual_withdrawal]
       - id: unity_talks
-        label: Postpone the vote and back north–south talks
-        description: Delay elections and support the conference of Korean leaders calling for one government.
+        label: Back the north–south conference
+        description: Support the conference of Korean leaders calling for one government and the withdrawal of foreign troops.
         proposedBy: Kim Koo and Kim Kyu-sik
         plausibility: real
         plausibilityNote: >-

@@ -9,7 +9,7 @@ events:
     context:
       whyNow: >-
         At Potsdam in 1945 the Allies agreed to disarm and demilitarize Germany under four zones of occupation,
-        dismantle industry that could serve war, and take reparations, each power mainly from its own zone. A
+        and dismantle industry that could serve war; Truman and Byrnes wanted each power to take reparations from its own zone. A
         year later Germans are short of food and the occupying powers are at odds over Germany's future.
         Secretary of State James Byrnes is due to speak in Stuttgart on 6 September 1946.
       actors: [James F. Byrnes, Lucius D. Clay, Harry S. Truman]
@@ -40,7 +40,7 @@ events:
         url: https://en.wikipedia.org/wiki/Morgenthau_Plan
         accessed: 2026-12-21
     codexLinks: [james_byrnes, lucius_clay, morgenthau_plan, potsdam_conference, occupation_zones]
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources in a separate pass of the drafting session (no independent agent); see docs/research/phase1-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources by the drafting session, then re-checked independently by a separate agent that saw only the content and its sources; fixes re-checked. See docs/research/phase1-fact-check.md." }
     options:
       - id: rebuild
         label: Rebuild the German economy
@@ -71,8 +71,7 @@ events:
         description: Offer Moscow one disarmed, neutral Germany under four-power guarantees.
         plausibility: real
         plausibilityNote: >-
-          A united Germany was still the stated aim of all four powers in 1946. Agreeing on its terms with
-          Moscow had already proved impossible at the foreign ministers' meetings.
+          Potsdam had postponed any national German government indefinitely, and agreeing with Moscow on Germany's future was proving impossible.
         outcomeText: >-
           Talks drag on for months. Germany's economy waits while the powers argue over reparations and
           borders.

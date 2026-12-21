@@ -41,7 +41,7 @@ events:
         url: https://en.wikipedia.org/wiki/Indonesian_National_Revolution
         accessed: 2026-12-21
     codexLinks: [sukarno, linggadjati_agreement, un_security_council]
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources in a separate pass of the drafting session (no independent agent); see docs/research/phase1-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources by the drafting session, then re-checked independently by a separate agent that saw only the content and its sources; fixes re-checked. See docs/research/phase1-fact-check.md." }
     options:
       - id: offensive
         label: Launch a "police action"
@@ -72,7 +72,7 @@ events:
         description: Accept the Republic as an independent state and negotiate the terms of a Dutch withdrawal.
         plausibility: speculative
         plausibilityNote: >-
-          Almost no Dutch party supported giving up the colony in 1947; the economic interests at stake were
+          Apart from the Communist Party, the Dutch parliament backed military action; the economic interests at stake were
           seen as vital to the Netherlands' recovery.
         outcomeText: >-
           The Dutch government falls, but a new one honours the decision. Indonesia becomes independent two

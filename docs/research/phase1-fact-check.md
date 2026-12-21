@@ -5,11 +5,11 @@
 ## How the check was done
 
 Plan 3 was carried out inline, without subagents (a token-usage experiment the user asked for). So the
-check was not done by a separate agent that saw only the draft; it was a separate, later pass in the same
-session that drafted the content. That is weaker than the spec's step 2 (§6.4), and the About page says so.
-An independent re-check by a fresh agent is recommended before a wide release (see `docs/superpowers/follow-ups.md`).
+first check was not done by a separate agent that saw only the draft; it was a separate, later pass in the
+same session that drafted the content. That is weaker than the spec's step 2 (§6.4), so after plan 4 phase 1
+was re-checked independently, the same way as phase 2: see "Independent re-check" below.
 
-The pass, for every event and encyclopedia entry:
+The first pass, for every event and encyclopedia entry:
 
 1. Every cited URL was downloaded again and turned into plain text.
 2. A script listed every checkable token in the entry (dates, numbers, quotations, multi-word names) and
@@ -51,3 +51,36 @@ China White Paper article).
 
 All 30 events and 55 encyclopedia entries passed and are marked `ai-verified` with `checkedAt: 2026-12-21`.
 The source texts used for the check were kept only for the session; the URLs are in the content files.
+
+## Independent re-check (content 0.3.1)
+
+Six separate fact-check agents received only the phase 1 files, `content/GUIDELINES.md` and the cited URLs,
+none of the drafting reasoning: four for the events (1945–46, 1947, 1948, 1949 with the systemic events) and
+two for the encyclopedia entries. Each opened every source (all loaded) and marked every claim supported,
+unsupported or contradicted. Every flagged claim was rewritten, cut, or given an added source; two further
+agents then re-checked every rewritten line.
+
+| Group | Claims checked (approx.) | Flagged | Contradicted |
+|---|---|---|---|
+| Events 1945–46 (6) | 140 | 18 | 1: Marshall himself left China in 1946; only the mission ended in January 1947 |
+| Events 1947 (6) | 170 | 17 | 1: Hari Singh had chosen to stay independent; the text said he "had not decided" |
+| Events 1948 (8) | 185 | 17 | 0 |
+| Events 1949 and systemic (10) | 180 | 23 | 1: Cripps did not "give way" on devaluation; it was decided in his absence |
+| Encyclopedia A–J (28) | 120 | 3 | 0 |
+| Encyclopedia J–Z (27) | 130 | 4 + 3 wording notes | 1: the western occupation of Germany did not end in 1949 but in 1955 |
+
+Re-check of fixes: 58 of 62 rewritten event claims and 11 of 12 encyclopedia rewrites were supported at
+once. The rest (one attribution of the Vandenberg Resolution's passage to Congress, a word the source
+did not use for the Kuomintang's united fronts, and three sentences whose grammar the edits broke) were
+corrected to the checkers' own source wording.
+
+As in phase 2, most problems were attributions the sources do not make ("historians debate…",
+"most historians…", "proposed by…"), motives or reactions no source states, and details from a page the
+event does not cite. The sensitive events were reworded to stay within their sources: Palestine's
+historians' debate now uses what its sources say is disputed (how to read the two sides' responses to the
+plan) and names both the Israeli and the Palestinian name for the war, with the Wikipedia "Nakba" article
+added as a source; Kashmir's states each side's position and what scholars cite, without an invented
+debate.
+
+All 30 events stay `ai-verified`; their review notes now record the independent re-check.
+

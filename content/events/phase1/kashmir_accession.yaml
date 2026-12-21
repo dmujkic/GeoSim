@@ -10,7 +10,7 @@ events:
     context:
       whyNow: >-
         When British rule ended, the princely states were left to join India or Pakistan, or to stay
-        independent. Maharaja Hari Singh, a Hindu ruler of a mostly Muslim state, had not decided. Facing an
+        independent. Maharaja Hari Singh, a Hindu ruler of a mostly Muslim state, had chosen to stay independent. Facing an
         uprising among his Muslim subjects in Poonch, he lost control of parts of the west. On 22 October 1947
         tribal militias from Pakistan's frontier crossed into the state and moved on the capital, Srinagar. The
         Maharaja asked India for help; India offered it only if he signed an Instrument of Accession.
@@ -22,8 +22,7 @@ events:
     historiansDebate: >-
       The legitimacy of the accession remains disputed. Pakistan's governor-general Jinnah called it
       fraudulent, signed while a standstill agreement with Pakistan was in force; India points to the tribal
-      invasion as the immediate cause and to the signed Instrument. Historians also debate how far Pakistan's
-      government directed the invasion, and why the promised vote of the people was never held.
+      invasion as the immediate cause and to the signed Instrument. Pakistan denied involvement in the invasion, while scholars cite considerable evidence of its complicity. The promised plebiscite was never held, because India and Pakistan could not agree on the steps to demilitarise the state.
     whatHappened: >-
       Hari Singh signed the Instrument of Accession on 26 October 1947. The next day Mountbatten, now India's
       governor-general, accepted it, writing that the state's accession should be settled by a reference to
@@ -45,7 +44,7 @@ events:
         url: https://peacekeeping.un.org/en/mission/unmogip
         accessed: 2026-12-21
     codexLinks: [jawaharlal_nehru, lord_mountbatten, muhammad_ali_jinnah, princely_states]
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources in a separate pass of the drafting session (no independent agent); see docs/research/phase1-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim against the re-opened sources by the drafting session, then re-checked independently by a separate agent that saw only the content and its sources; fixes re-checked. See docs/research/phase1-fact-check.md." }
     options:
       - id: accept_accession
         label: Accept the accession and fly in troops
@@ -77,7 +76,7 @@ events:
         label: Refuse the accession and stay out
         description: Tell the Maharaja that India will not take sides in a princely state's quarrel.
         plausibility: speculative
-        plausibilityNote: Nehru was determined to keep Kashmir in India; no Indian government of 1947 is likely to have stood aside.
+        plausibilityNote: Nehru wanted an accession backed by popular support, and accepted it once the invasion came. Refusing the Maharaja's appeal is speculative.
         outcomeText: >-
           The Maharaja's government collapses. Kashmir passes to Pakistan amid fighting, and Indian opinion is
           furious with its leaders.
