@@ -1,0 +1,73 @@
+events:
+  - id: guatemala_coup
+    type: anchor
+    window: { from: 1954-06, to: 1954-06 }
+    location: { country: GTM, point: [-90.51, 14.63] }
+    decider: USA
+    title: Guatemala's land reform
+    summary: Guatemala's elected president is giving land to landless peasants, and Washington fears communism in its backyard. Should the CIA's invasion go ahead?
+    context:
+      whyNow: >-
+        In August 1953 Eisenhower authorized the CIA to carry out Operation PBSuccess against the government of
+        Jacobo Árbenz. The CIA has armed, funded and trained a force of about 480 men under Carlos Castillo
+        Armas, waiting on the border. The government of Guatemala has formally legalised its communist party,
+        the Guatemalan Party of Labour.
+      actors: [Dwight D. Eisenhower, John Foster Dulles, Allen Dulles, Jacobo Árbenz, Carlos Castillo Armas]
+      background: >-
+        The Guatemalan Revolution began in 1944, when a popular uprising toppled the dictator Jorge Ubico.
+        Juan José Arévalo, elected in the country's first democratic election, introduced a minimum wage and
+        near-universal suffrage. Árbenz, his successor from 1951, transferred uncultivated land from large estates to
+        landless peasants. The United Fruit Company, whose profitable business was affected, lobbied hard in
+        Washington, and the Dulles brothers had significant links to it.
+    historiansDebate: >-
+      The United States drew exaggerated conclusions about communist influence in
+      Árbenz's government; after the coup the CIA searched the government's files for evidence of Soviet
+      influence and found none. Historians and authors have long debated the relative importance of United
+      Fruit and of fears of communist influence in the decision.
+    whatHappened: >-
+      Castillo Armas's force invaded on 18 June 1954, backed by psychological warfare, bombing of Guatemala City
+      and a naval blockade. It fared poorly in battle, but fear of an American invasion led the army to refuse
+      to fight. Árbenz resigned on 27 June, and Castillo Armas became president, the first of a series of
+      U.S.-backed military rulers. The coup was criticised internationally and deepened anti-American feeling in
+      Latin America.
+    sources:
+      - citation: 'Wikipedia, "1954 Guatemalan coup d''état"'
+        url: https://en.wikipedia.org/wiki/1954_Guatemalan_coup_d%27%C3%A9tat
+        accessed: 2026-12-21
+      - citation: 'Foreign Relations of the United States, 1952–1954, Guatemala, Preface'
+        url: https://history.state.gov/historicaldocuments/frus1952-54Guat/preface
+        accessed: 2026-12-21
+    codexLinks: [jacobo_arbenz, cia, john_foster_dulles, dwight_eisenhower]
+    review: { status: draft }
+    options:
+      - id: pbsuccess
+        label: Go ahead with PBSuccess
+        description: Launch the CIA-backed invasion and pressure campaign to force Árbenz out.
+        proposedBy: The Dulles brothers and the CIA
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Árbenz resigns and a military regime takes over. The land reform is undone, and Latin Americans
+          remember who brought it down.
+        effects: { GTM.freedom: -25, GTM.stability: -5, GTM.alignmentStrength: 30, world.tension: 1 }
+        setFlags: [guatemala_coup]
+        setCountry: { GTM: { alignment: west, government: military dictatorship } }
+      - id: diplomacy
+        label: Isolate Árbenz diplomatically
+        description: Keep up criticism and an arms embargo through the Organization of American States, but no invasion.
+        plausibility: real
+        plausibilityNote: Washington did work to criticise and isolate Guatemala internationally before the invasion.
+        outcomeText: >-
+          Guatemala is isolated but its government survives. The land reform goes on, under heavy pressure from
+          Washington.
+        effects: { GTM.stability: -3, GTM.economy: -3 }
+        setFlags: [guatemala_isolated]
+      - id: accept
+        label: Accept the reforms
+        description: Treat Guatemala's land reform as a domestic matter and negotiate over United Fruit's land.
+        plausibility: speculative
+        plausibilityNote: The Eisenhower administration saw the Guatemalan revolution as communist and feared its example in Latin America.
+        outcomeText: >-
+          The reform continues. Guatemala becomes a test of democratic reform in Central America.
+        effects: { GTM.stability: 5, GTM.freedom: 5, GTM.economy: 3 }
+        setFlags: [guatemala_reform_accepted]

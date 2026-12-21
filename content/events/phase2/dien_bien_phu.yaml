@@ -1,0 +1,76 @@
+events:
+  - id: dien_bien_phu
+    type: anchor
+    window: { from: 1954-04, to: 1954-04 }
+    location: { country: VNM, point: [103.0, 21.39] }
+    decider: USA
+    requires: { flag: indochina_war }
+    title: Dien Bien Phu
+    summary: The Viet Minh have surrounded a French fortress in northern Vietnam. France asks the United States to save it from the air.
+    context:
+      whyNow: >-
+        On 13 March 1954 General Võ Nguyên Giáp's Viet Minh opened their assault on the French garrison at Dien
+        Bien Phu, which had not expected their heavy artillery. The French Chief of Staff, General Paul Ély, has
+        come to Washington. Admiral Arthur Radford, Chairman of the Joint Chiefs, has proposed bombing the
+        besiegers with B-29s and carrier aircraft: Operation Vulture.
+      actors: [Dwight D. Eisenhower, John Foster Dulles, Arthur Radford, Matthew Ridgway, Võ Nguyên Giáp]
+      background: >-
+        By 1954 the United States was already helping to finance France's war. Washington needed French help to
+        build NATO and rearm West Germany, and feared that if one country of Southeast Asia fell to communism the
+        rest would follow. General Matthew Ridgway warned that air power alone could not save the garrison, that
+        only several divisions of ground troops could, and that China would probably intervene.
+    historiansDebate: >-
+      How close the United States came to war is still discussed. Plans for Vulture included using up to three
+      small atomic bombs, an option Radford backed, and the French chief of staff left Washington believing the
+      Americans would intervene. In the end the administration could not obtain "united action" from key allies
+      such as Britain.
+    whatHappened: >-
+      Eisenhower made intervention depend on British support. When Britain refused, the plan was cancelled. The
+      garrison fell on 7 May 1954, and the next day the Geneva Conference turned to Indochina.
+    sources:
+      - citation: 'Wikipedia, "Operation Vulture"'
+        url: https://en.wikipedia.org/wiki/Operation_Vulture
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Dien Bien Phu and the Fall of French Indochina, 1954"'
+        url: https://history.state.gov/milestones/1953-1960/dien-bien-phu
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "1954 Geneva Conference"'
+        url: https://en.wikipedia.org/wiki/1954_Geneva_Conference
+        accessed: 2026-12-21
+    codexLinks: [dwight_eisenhower, john_foster_dulles, viet_minh]
+    review: { status: draft }
+    options:
+      - id: no_strike
+        label: No strike without allies
+        description: Refuse to bomb unless Britain and other allies join in "united action".
+        proposedBy: Dwight D. Eisenhower
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          London says no, and the bombers stay on the ground. Dien Bien Phu falls, and France prepares to
+          negotiate.
+        effects: { FRA.stability: -5, VNM.stability: 5, world.tension: -1 }
+        setFlags: [dien_bien_phu_fallen]
+        addCasualties: { first_indochina_war: 20000 }
+      - id: vulture
+        label: Launch Operation Vulture
+        description: Send American bombers to strike the Viet Minh positions around the fortress.
+        proposedBy: Arthur Radford
+        plausibility: real
+        plausibilityNote: Radford was its leading advocate; Ridgway warned air power alone could not save the garrison and that China would probably intervene.
+        outcomeText: >-
+          American bombs fall around Dien Bien Phu. The siege goes on, Beijing sends more help to the Viet Minh,
+          and the United States is now a party to the war.
+        effects: { world.tension: 6, world.nuclearRisk: 3, USA.stability: -3, relations.CHN:USA: -10 }
+        setFlags: [vulture_launched]
+        addCasualties: { first_indochina_war: 30000 }
+      - id: ground_troops
+        label: Send American ground troops
+        description: Commit divisions to Indochina to save the French position.
+        plausibility: speculative
+        plausibilityNote: Ridgway said only several divisions could save the garrison, and he opposed intervening.
+        outcomeText: >-
+          American divisions land in Vietnam. The war becomes an American war, years before its time.
+        effects: { world.tension: 8, USA.stability: -8, USA.economy: -3, relations.CHN:USA: -15 }
+        setFlags: [us_troops_indochina]
+        addCasualties: { first_indochina_war: 50000 }

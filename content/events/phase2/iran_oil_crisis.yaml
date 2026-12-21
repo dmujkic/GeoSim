@@ -15,11 +15,12 @@ events:
       actors: [Clement Attlee, Mohammad Mosaddegh, Mohammad Reza Pahlavi, Averell Harriman]
       background: >-
         The company was Britain's single largest overseas asset and a source of national pride; British
-        emissaries warned it earned about a hundred million pounds a year for Britain's balance of payments.
+        emissaries warned that losing it would cost Britain about a hundred million pounds a year in its balance
+        of payments.
         London feared that if Mosaddegh succeeded, nationalists everywhere could cancel British concessions with
         impunity.
     historiansDebate: >-
-      Whether a compromise was possible is debated. Some British officials still believed Persian oil was
+      The two sides saw the dispute in opposite terms. Some British officials still believed Persian oil was
       rightly British; Iranians saw nationalisation as reclaiming national wealth to fight poverty. The Truman
       administration opposed a coup and as late as 1952 considered helping Mosaddegh's government without
       Britain.
@@ -29,7 +30,8 @@ events:
       blockaded Abadan; in August 1951 the cabinet imposed sanctions and withdrew British staff. The United
       States, Sweden, Belgium, the Netherlands, Pakistan and West Germany refused Iran their technicians, and
       the Royal Navy's seizure of a tanker in 1952 scared off other buyers, shutting down Iran's oil exports.
-      An American envoy, Averell Harriman, failed to broker a compromise.
+      The American envoy Averell Harriman went to Tehran in July 1951 to broker a compromise, but the dispute
+      continued.
     sources:
       - citation: 'Wikipedia, "Abadan Crisis"'
         url: https://en.wikipedia.org/wiki/Abadan_Crisis
@@ -67,9 +69,9 @@ events:
       - id: negotiate
         label: Accept nationalisation and negotiate
         description: Recognise Iran's ownership and bargain over compensation and a share of the profits.
-        proposedBy: Averell Harriman, the American envoy
+        proposedBy: Mohammad Mosaddegh, with the United States urging a compromise
         plausibility: real
-        plausibilityNote: The American envoy Averell Harriman tried to broker a compromise; in Britain nationalisation was widely seen as theft.
+        plausibilityNote: Mosaddegh proposed splitting the profits 50/50, which the company rejected against American advice; Harriman went to Tehran in July 1951 to negotiate a compromise. In Britain nationalisation was widely seen as theft.
         outcomeText: >-
           Tough talks produce a deal. Britain loses its prize, but Iranian oil flows again under Iranian control.
         effects: { IRN.economy: 5, IRN.stability: 5, GBR.economy: -3, GBR.stability: -2, world.decolonization: 3 }

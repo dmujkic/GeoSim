@@ -1,0 +1,71 @@
+events:
+  - id: edc_vote
+    type: anchor
+    window: { from: 1954-08, to: 1954-08 }
+    location: { country: FRA, point: [2.32, 48.86] }
+    decider: FRA
+    title: A European army?
+    summary: The treaty for a European Defence Community, with West German soldiers in a European army, comes before the French National Assembly.
+    context:
+      whyNow: >-
+        After the Korean War began, the Western powers were more willing to drop the permanent demilitarisation
+        of West Germany and to accept a West German contribution to defence within a European framework. The
+        treaty creating a European Defence Community, with a shared budget, common arms and institutions, was
+        signed in May 1952 by France, West Germany, Italy and the Benelux countries. Four of the six have
+        ratified it. Now it is France's turn.
+      actors: [Pierre Mendès France, Konrad Adenauer, John Foster Dulles]
+      background: >-
+        The European army would have been an autonomous European pillar within NATO. In France, Gaullists feared
+        for the nation's sovereignty, there were constitutional concerns, and many feared West German
+        rearmament.
+    historiansDebate: >-
+      Whether Europe lost a chance at real defence integration is still discussed; interest in the treaty
+      revived after 2022. NATO and the European Union later took on some of the functions planned for the EDC,
+      but none with the supranational military control it would have had.
+    whatHappened: >-
+      On 30 August 1954 the National Assembly voted 319 to 264, with 31 abstentions, to postpone ratification
+      indefinitely. The treaty never came into force. Instead, the London and Paris Conferences that autumn
+      provided for West Germany to join NATO and a Western European Union.
+    sources:
+      - citation: 'Wikipedia, "European Defence Community"'
+        url: https://en.wikipedia.org/wiki/European_Defence_Community
+        accessed: 2026-12-21
+      - citation: 'German History in Documents and Images (German Historical Institute), "Soviet Draft of a German Peace Treaty – First Stalin Note (March 10, 1952)"'
+        url: https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/soviet-draft-of-a-german-peace-treaty-first-stalin-note-march-10-1952
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "The Warsaw Treaty Organization, 1955"'
+        url: https://history.state.gov/milestones/1953-1960/warsaw-treaty
+        accessed: 2026-12-21
+    codexLinks: [pierre_mendes_france, konrad_adenauer, nato]
+    review: { status: draft }
+    options:
+      - id: postpone
+        label: Shelve the treaty
+        description: Vote to postpone ratification indefinitely, ending the European army.
+        proposedBy: Gaullist opponents of the treaty
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The European army is dead. Within weeks the allies find another way: West Germany will join NATO with
+          its own army.
+        effects: { FRA.stability: 2, DEU.alignmentStrength: 5, world.tension: 1 }
+        setFlags: [edc_rejected]
+      - id: ratify
+        label: Ratify the European Defence Community
+        description: Approve the treaty and build a European army with West German units under common command.
+        plausibility: real
+        plausibilityNote: Four of the six signatories had already ratified it; opposition in France came from Gaullist fears for sovereignty and fears of German rearmament.
+        outcomeText: >-
+          A European army begins to take shape, with West German soldiers in European uniform. Europe's
+          integration takes a giant step, and Moscow protests loudly.
+        effects: { FRA.stability: -3, DEU.alignmentStrength: 10, FRA.alignmentStrength: 5, world.tension: 2 }
+        setFlags: [edc_ratified]
+      - id: neither
+        label: Refuse any West German rearmament
+        description: Reject the treaty and oppose any German army, inside or outside a European framework.
+        plausibility: speculative
+        plausibilityNote: France's allies, above all the United States, were determined to have a West German defence contribution.
+        outcomeText: >-
+          France stands alone against its allies, and Washington begins to rethink its commitments in Europe.
+        effects: { FRA.stability: -2, FRA.alignmentStrength: -10, relations.FRA:USA: -15, world.tension: -1 }
+        setFlags: [edc_rejected, france_blocks_german_army]

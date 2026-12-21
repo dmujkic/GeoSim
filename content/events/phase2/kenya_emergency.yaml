@@ -1,0 +1,77 @@
+events:
+  - id: kenya_emergency
+    type: anchor
+    window: { from: 1952-10, to: 1952-10 }
+    location: { point: [36.82, -1.29] }
+    decider: GBR
+    title: Emergency in Kenya
+    summary: Violence is spreading in central Kenya, where the Mau Mau movement is fighting British rule. The new governor wants emergency powers.
+    context:
+      whyNow: >-
+        Evelyn Baring arrived in Kenya as governor on 30 September 1952. Attacks by the movement the British
+        called Mau Mau, which named itself the Kenya Land and Freedom Army, have been growing. The killing of
+        the loyalist chief Waruhiu gave Baring the final impetus to ask the Colonial Office for permission to
+        declare a state of emergency.
+      actors: [Evelyn Baring, Jomo Kenyatta, Winston Churchill]
+      background: >-
+        Land was the Kikuyu people's main grievance: the colonial government had taken about seven million
+        acres of fertile land in the Central and Rift Valley regions to create the "White Highlands" for
+        European settlers. The movement drew mainly on Kikuyu, Meru and Embu fighters. Jomo Kenyatta, the best
+        known Kenyan nationalist, publicly distanced himself from Mau Mau in August 1952.
+    historiansDebate: >-
+      Historians such as Caroline Elkins argue that Baring treated Mau Mau as an illegitimate movement and did
+      not accept its economic and social causes. The conflict was also a civil war among Africans, between
+      rebels and "loyalists" who sided with the government; Kenyatta himself later described it as a civil
+      war rather than a rebellion. How the colonial forces treated detainees became the subject of a British
+      apology decades later.
+    whatHappened: >-
+      A state of emergency was declared in October 1952 and Kenyatta was arrested, although the official report
+      that cast him as the uprising's organiser had no credible evidence. The war lasted until the capture of
+      Dedan Kimathi in 1956 ended the main British campaign. It cost Britain £55 million and at least 11,000
+      lives among Mau Mau and other forces, with some estimates far higher. In 2013 the British government
+      recognised that Kenyans had been tortured and ill-treated by the colonial administration, expressed
+      sincere regret and paid £19.9 million to 5,228 surviving victims.
+    sources:
+      - citation: 'Wikipedia, "Mau Mau rebellion"'
+        url: https://en.wikipedia.org/wiki/Mau_Mau_rebellion
+        accessed: 2026-12-21
+      - citation: 'BBC News, "UK to compensate Kenya''s Mau Mau torture victims" (6 June 2013)'
+        url: https://www.bbc.co.uk/news/uk-22790037
+        accessed: 2026-12-21
+    codexLinks: [jomo_kenyatta, mau_mau]
+    review: { status: draft }
+    options:
+      - id: emergency
+        label: Declare a state of emergency
+        description: Give the governor emergency powers, arrest the nationalist leaders and send in troops.
+        proposedBy: Evelyn Baring
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Kenyatta and other leaders are arrested and troops arrive. The rising grows into a long, brutal war,
+          fought among Kenyans as well as against the British.
+        effects: { GBR.stability: -2, GBR.economy: -2, world.decolonization: -2, world.tension: 1 }
+        setFlags: [kenya_emergency]
+        startWar: { id: mau_mau_war, sides: [[GBR], [GBR]], casualties: 2000 }
+        later:
+          - { in: 3y, addCasualties: { mau_mau_war: 9000 } }
+      - id: policing
+        label: Keep to ordinary policing
+        description: Treat the attacks as crimes for the police and courts, without emergency powers.
+        plausibility: real
+        plausibilityNote: Until the killing of Chief Waruhiu, the colonial government had not asked for a state of emergency.
+        outcomeText: >-
+          The police cannot contain the violence. Settlers demand action, and the pressure for emergency rule
+          only grows.
+        effects: { GBR.stability: -1, world.decolonization: 1 }
+        setFlags: [kenya_policing]
+      - id: land_reform
+        label: Address the land question and talk to Kenyatta
+        description: Open negotiations with Kenyan nationalist leaders and promise land reform for the Kikuyu.
+        plausibility: speculative
+        plausibilityNote: Baring saw Mau Mau as illegitimate, and the white settlers would have fiercely opposed giving up land.
+        outcomeText: >-
+          Settlers protest loudly and some violence continues, but moderate nationalists gain ground and the
+          road to independence begins earlier.
+        effects: { GBR.stability: -3, world.decolonization: 5 }
+        setFlags: [kenya_reform]

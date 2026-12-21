@@ -1,0 +1,129 @@
+events:
+  - id: iran_coup
+    slot: iran_1953
+    type: anchor
+    window: { from: 1953-08, to: 1953-08 }
+    location: { country: IRN, point: [51.39, 35.69] }
+    decider: USA
+    requires: { flag: iran_oil_boycott }
+    title: A coup against Mosaddegh?
+    summary: Britain wants Iran's prime minister overthrown and has asked the new Eisenhower administration for help. Should the CIA do it?
+    context:
+      whyNow: >-
+        Two years after nationalisation, the oil dispute is unresolved and Iran's exports have collapsed under
+        the British boycott. Winston Churchill's government, judging Mosaddegh unwilling to compromise and
+        fearing the growing influence of the communist Tudeh party, decided in early 1953 to ask the Eisenhower
+        administration to overthrow him. The CIA and Britain's MI6 have spent months planning an operation with
+        royalist officers around General Fazlollah Zahedi.
+      actors: [Dwight D. Eisenhower, Winston Churchill, Mohammad Mosaddegh, Mohammad Reza Pahlavi, Fazlollah Zahedi, Kermit Roosevelt Jr.]
+      background: >-
+        The Truman administration had opposed a coup, fearing the precedent CIA involvement would set, and had
+        considered helping Mosaddegh's government as late as 1952. In the week before the coup,
+        Mosaddegh consolidated power through a controversial referendum to dissolve parliament.
+    historiansDebate: >-
+      In 2013 the U.S. government released documents acknowledging that the coup was conceived and carried out
+      under CIA direction. The coup is widely believed to have contributed to the 1979 revolution: memories of
+      1953 intensified its anti-American character, though how far it shaped Iran's later history is debated.
+    whatHappened: >-
+      The coup unfolded from 15 to 19 August 1953. A first attempt failed and the Shah fled to Italy, but on
+      19 August demonstrators and army units backed by the CIA, including hired gangs, took control of Tehran.
+      Between 200 and 300 people were killed. Zahedi formed a government, the Shah returned and ruled more
+      firmly with American support, and Mosaddegh was tried and convicted. In 1954 an international consortium
+      took over Iran's oil, with Iran receiving a larger share of the profits than before.
+    sources:
+      - citation: 'Wikipedia, "1953 Iranian coup d''état"'
+        url: https://en.wikipedia.org/wiki/1953_Iranian_coup_d%27%C3%A9tat
+        accessed: 2026-12-21
+      - citation: 'Foreign Relations of the United States, 1952–1954, Iran, 1951–1954 (retrospective volume), Preface'
+        url: https://history.state.gov/historicaldocuments/frus1951-54Iran/preface
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Abadan Crisis"'
+        url: https://en.wikipedia.org/wiki/Abadan_Crisis
+        accessed: 2026-12-21
+    codexLinks: [mohammad_mosaddegh, dwight_eisenhower, cia, anglo_iranian_oil_company]
+    review: { status: draft }
+    options:
+      - id: coup
+        label: Overthrow Mosaddegh
+        description: Join Britain in a covert operation to remove the prime minister and restore the Shah's authority.
+        proposedBy: Winston Churchill's government and the CIA
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          After a failed first attempt, crowds and troops paid and organised by the CIA bring down Mosaddegh. The
+          Shah returns, Iranian oil flows again, and many Iranians never forgive the United States.
+        effects: { IRN.freedom: -15, IRN.stability: 5, IRN.economy: 5, IRN.alignmentStrength: 30, world.tension: 1 }
+        setFlags: [iran_coup_1953]
+        setCountry: { IRN: { alignment: west, government: monarchy } }
+      - id: back_mosaddegh
+        label: Help Mosaddegh's government instead
+        description: Press Britain to settle the oil dispute and give Iran aid to keep the Tudeh out.
+        plausibility: real
+        plausibilityNote: The Truman administration had considered helping Mosaddegh's government, without Britain, as late as 1952.
+        outcomeText: >-
+          London is furious, but an oil settlement follows under American pressure. Iran stays a constitutional
+          government, wary of both superpowers.
+        effects: { IRN.freedom: 5, IRN.economy: 5, IRN.stability: 5, relations.GBR:USA: -10 }
+        setFlags: [iran_mosaddegh_supported]
+      - id: stay_out
+        label: Stay out of Britain's quarrel
+        description: Refuse to join a coup and leave the oil dispute to London and Tehran.
+        plausibility: real
+        plausibilityNote: This was the Truman administration's line, which feared the precedent of CIA involvement in a coup.
+        outcomeText: >-
+          The boycott drags on and Iran's economy sinks. The Tudeh grows, and Washington watches nervously.
+        effects: { IRN.economy: -5, IRN.stability: -5 }
+        setFlags: [iran_no_coup]
+  - id: iran_soviet_north
+    slot: iran_1953
+    type: variant
+    window: { from: 1953-08, to: 1953-08 }
+    location: { country: IRN, point: [51.39, 35.69] }
+    decider: USA
+    requires: { all: [{ flag: iran_oil_boycott }, { flag: iran_soviet_sphere }] }
+    title: A coup in a divided Iran?
+    summary: In this world Washington accepted a Soviet sphere in northern Iran in 1946. Now Britain wants Mosaddegh overthrown.
+    context:
+      whyNow: >-
+        Here, the United States did not press the Soviet Union to leave northern Iran in 1946, and Moscow's
+        influence in the north has remained. The oil dispute with Britain is unresolved, and London asks
+        Washington to help overthrow the prime minister.
+      actors: [Dwight D. Eisenhower, Mohammad Mosaddegh, Winston Churchill]
+      background: >-
+        In real history Soviet troops left Iran in 1946 under American and UN pressure, and the coup of August
+        1953 was planned by the CIA and Britain's MI6.
+    historiansDebate: >-
+      This is a speculative variant. A coup in Tehran with Soviet influence entrenched in the north would have
+      risked a direct clash, or a split of the country.
+    whatHappened: >-
+      This did not happen. In real history Soviet troops left in 1946, and the CIA-backed coup of 19 August
+      1953 overthrew Mosaddegh.
+    sources:
+      - citation: 'Wikipedia, "1953 Iranian coup d''état"'
+        url: https://en.wikipedia.org/wiki/1953_Iranian_coup_d%27%C3%A9tat
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Iran crisis of 1946"'
+        url: https://en.wikipedia.org/wiki/Iran_crisis_of_1946
+        accessed: 2026-12-21
+    codexLinks: [mohammad_mosaddegh]
+    review: { status: draft }
+    options:
+      - id: coup_anyway
+        label: Overthrow Mosaddegh anyway
+        description: Back the coup in Tehran despite the Soviet presence in the north.
+        plausibility: speculative
+        plausibilityNote: The risk of a clash with Soviet-backed forces in the north would have been far greater than in real history.
+        outcomeText: >-
+          The Shah returns to Tehran, but the north refuses his rule. Iran is split, and the superpowers face
+          each other across it.
+        effects: { IRN.stability: -15, IRN.freedom: -10, world.tension: 6 }
+        setFlags: [iran_coup_1953, iran_divided]
+      - id: hold_back
+        label: Hold back and seek a deal
+        description: Refuse a coup that could split Iran, and press for an oil settlement.
+        plausibility: speculative
+        plausibilityNote: With Soviet influence on the border, Washington had more reason for caution.
+        outcomeText: >-
+          Iran stays whole but weak, balancing between Moscow and the West.
+        effects: { IRN.economy: 3, relations.GBR:USA: -5 }
+        setFlags: [iran_no_coup]

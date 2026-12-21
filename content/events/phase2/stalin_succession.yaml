@@ -1,0 +1,69 @@
+events:
+  - id: stalin_succession
+    type: anchor
+    window: { from: 1953-03, to: 1953-03 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    title: Stalin is dead
+    summary: Joseph Stalin has died after a stroke. His heirs must decide who rules the Soviet Union, and how.
+    context:
+      whyNow: >-
+        Stalin died at his dacha at Kuntsevo on 5 March 1953, aged 74. Four men of his inner circle organise his
+        funeral: Georgy Malenkov, chairman of the Presidium; Lavrentiy Beria, head of the security police;
+        Nikita Khrushchev, head of the Moscow party; and Vyacheslav Molotov. At the funeral at least 109 people
+        die in a crowd crush.
+      actors: [Georgy Malenkov, Lavrentiy Beria, Nikita Khrushchev, Vyacheslav Molotov]
+      background: >-
+        Under Stalin the Gulag held millions of prisoners. Beria had run the security apparatus for years and
+        had organised the deportation of whole peoples during the war. His rivals feared he meant to take power
+        for himself.
+    historiansDebate: >-
+      Historians debate how far Beria, despite his record of terror, was a genuine reformer, and whether his
+      rivals turned on him out of principle or fear for their own lives. Other leaders suspected he might trade
+      German reunification for an end to the Cold War.
+    whatHappened: >-
+      Malenkov, Beria and Molotov led the country together at first. Beria had an amnesty promulgated that freed
+      about 1.2 million of the Gulag's 2.75 million inmates, mostly petty offenders. In June 1953, after the East
+      German uprising, Khrushchev persuaded the other leaders to move against Beria; he was arrested at a
+      Presidium meeting on 26 June and executed in December. Collective leadership continued, and Khrushchev
+      gradually rose to the top.
+    sources:
+      - citation: 'Wikipedia, "Death and state funeral of Joseph Stalin"'
+        url: https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Joseph_Stalin
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Lavrentiy Beria"'
+        url: https://en.wikipedia.org/wiki/Lavrentiy_Beria
+        accessed: 2026-12-21
+    codexLinks: [joseph_stalin, lavrentiy_beria, nikita_khrushchev, georgy_malenkov, vyacheslav_molotov]
+    review: { status: draft }
+    options:
+      - id: collective
+        label: Rule together and ease the terror
+        description: Share power in a collective leadership and begin releasing prisoners and relaxing controls.
+        proposedBy: Malenkov, Beria and Khrushchev
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          An amnesty empties much of the camp system and the tone in Moscow softens. Behind the scenes, the
+          struggle for power has only begun.
+        effects: { SUN.freedom: 5, SUN.stability: -3, world.tension: -3, relations.SUN:USA: 5 }
+        setFlags: [soviet_thaw]
+      - id: beria_rule
+        label: Beria takes power
+        description: Let the security chief, who controls the police, make himself Stalin's successor.
+        proposedBy: Lavrentiy Beria
+        plausibility: real
+        plausibilityNote: Beria's rivals feared exactly this; Anastas Mikoyan said of him, "He's off to take power."
+        outcomeText: >-
+          The security chief rules. He talks of reform abroad, but at home the police state tightens again.
+        effects: { SUN.freedom: -2, SUN.stability: 3, world.tension: 2 }
+        setFlags: [beria_rule]
+      - id: stalinist_line
+        label: Carry on as Stalin did
+        description: Keep the camps, the purges and the hard line abroad unchanged.
+        plausibility: speculative
+        plausibilityNote: All of Stalin's main heirs moved quickly to ease at least part of his system.
+        outcomeText: >-
+          Nothing changes. Fear stays in every office, and the Cold War stays frozen.
+        effects: { SUN.freedom: -3, world.tension: 3 }
+        setFlags: [stalinist_continuity]

@@ -1,0 +1,73 @@
+events:
+  - id: east_german_uprising
+    type: anchor
+    window: { from: 1953-06, to: 1953-06 }
+    location: { country: DDR, point: [13.4, 52.52] }
+    decider: SUN
+    title: Uprising in East Germany
+    summary: Workers in East Berlin have struck against higher work norms, and protests are spreading across East Germany. Moscow must decide how to respond.
+    context:
+      whyNow: >-
+        On 16 June 1953 workers in East Berlin rose in protest against demands for higher productivity. Within
+        days nearly a million East Germans joined protests and riots in hundreds of towns. Soviet troops are
+        stationed throughout the country.
+      actors: [Walter Ulbricht, Lavrentiy Beria, Georgy Malenkov, Dwight D. Eisenhower]
+      background: >-
+        After West Germany signed the treaties binding it to the West in May 1952, Moscow and Walter
+        Ulbricht's regime pressed "Constructing Socialism": forced collectivization of farms, a campaign against
+        private trade and a push for heavy industry. Food ran short, and East Germans fled west in great numbers
+        through West Berlin. After Stalin's death Moscow pushed Ulbricht into a softer "New Course", which many
+        saw as a retreat, while workers' conditions stayed harsh.
+    historiansDebate: >-
+      Historians see the uprising as a turning point for the new Soviet leadership. Other leaders suspected that
+      Beria might trade German reunification for an end to the Cold War, and Khrushchev used the crisis to move
+      against him. Some ask whether the United States, which fed East Germans but did not intervene, could
+      have done more.
+    whatHappened: >-
+      Soviet occupation forces declared martial law and used massive military force to crush the rising and
+      keep the East German regime in power. The United States answered with a food programme: from July it
+      handed out over 5 million parcels of food in West Berlin to more than a million East Germans. Days after
+      the uprising, Beria was arrested in Moscow.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The East German Uprising, 1953"'
+        url: https://history.state.gov/milestones/1953-1960/east-german-uprising
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "East German uprising of 1953"'
+        url: https://en.wikipedia.org/wiki/East_German_uprising_of_1953
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Lavrentiy Beria"'
+        url: https://en.wikipedia.org/wiki/Lavrentiy_Beria
+        accessed: 2026-12-21
+    codexLinks: [walter_ulbricht, lavrentiy_beria]
+    review: { status: draft }
+    options:
+      - id: tanks
+        label: Declare martial law and send in the tanks
+        description: Use Soviet troops to crush the protests and keep Ulbricht's regime in power.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Soviet tanks clear the streets. The regime survives, but East Germans keep fleeing west, and the world
+          has seen workers rise against a workers' state.
+        effects: { DDR.stability: 5, DDR.freedom: -5, world.tension: 2 }
+        setFlags: [east_german_rising_crushed]
+      - id: concessions
+        label: Give way on work norms and push the New Course
+        description: Order the East German government to withdraw the higher norms and offer more concessions, without using troops.
+        plausibility: real
+        plausibilityNote: Moscow had already pushed Ulbricht into the "New Course" that spring; going further meant risking the regime's authority.
+        outcomeText: >-
+          The strikes ease as concessions pile up, but the regime looks weak and the demands keep growing.
+        effects: { DDR.stability: -5, DDR.freedom: 5, world.tension: -1 }
+        setFlags: [east_german_concessions]
+      - id: german_deal
+        label: Let Ulbricht fall and seek a deal on Germany
+        description: Abandon the East German regime and offer the West talks on a united, neutral Germany.
+        proposedBy: Suspected of Beria by his rivals
+        plausibility: real
+        plausibilityNote: Other Soviet leaders suspected Beria would trade German reunification for an end to the Cold War.
+        outcomeText: >-
+          Ulbricht is dropped and Moscow proposes talks. Bonn and Washington are wary, but Germany is suddenly
+          back on the table.
+        effects: { DDR.stability: -10, DDR.freedom: 10, DDR.alignmentStrength: -20, world.tension: -4 }
+        setFlags: [soviet_german_offer_1953]

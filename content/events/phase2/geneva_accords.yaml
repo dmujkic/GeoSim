@@ -1,0 +1,80 @@
+events:
+  - id: geneva_accords
+    type: anchor
+    window: { from: 1954-07, to: 1954-07 }
+    location: { country: VNM, point: [105.85, 21.03] }
+    decider: FRA
+    requires: { all: [{ flag: indochina_war }, { not: { flag: vulture_launched } }, { not: { flag: us_troops_indochina } }] }
+    title: Peace at Geneva?
+    summary: After Dien Bien Phu, France's new prime minister has promised peace in Indochina within 30 days or his resignation.
+    context:
+      whyNow: >-
+        The day after the fall of Dien Bien Phu, the Geneva Conference turned to Indochina. On 18 June the
+        Laniel government fell, and Pierre Mendès France, a long-time opponent of the war, became prime minister,
+        pledging to resign if he failed to reach a ceasefire within 30 days. He has met China's Zhou Enlai in
+        secret and is negotiating directly with the Viet Minh delegation.
+      actors: [Pierre Mendès France, Zhou Enlai, Phạm Văn Đồng, Bảo Đại, Ngô Đình Diệm]
+      background: >-
+        France had recognised the State of Vietnam as fully independent on 4 June 1954, and Bảo Đại had made Ngô
+        Đình Diệm prime minister. The State of Vietnam had been promised that France would not accept partition.
+        China, isolated and fearing American intervention, came to Geneva to prevent it and break the American
+        embargo.
+    historiansDebate: >-
+      The accords ended France's war but not Vietnam's. Their final declaration called the 17th parallel only a
+      provisional border and was not legally binding. The United States did not sign it and set up its own
+      government in South Vietnam instead, and the line meant to be provisional hardened into a border.
+    whatHappened: >-
+      By 21 July 1954 three ceasefire agreements ended the fighting in Vietnam, Laos and Cambodia. Vietnam
+      was partitioned at the 17th parallel: the Democratic Republic's forces regrouped to the north and the
+      State of Vietnam's to the south. A Final Declaration, which was not legally binding, called for
+      international supervision, banned foreign troops and bases, and called the 17th parallel a provisional
+      border. France's new government had dropped its earlier assurance to the State of Vietnam that it would
+      not accept partition.
+    sources:
+      - citation: 'Wikipedia, "1954 Geneva Conference"'
+        url: https://en.wikipedia.org/wiki/1954_Geneva_Conference
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Dien Bien Phu and the Fall of French Indochina, 1954"'
+        url: https://history.state.gov/milestones/1953-1960/dien-bien-phu
+        accessed: 2026-12-21
+    codexLinks: [pierre_mendes_france, zhou_enlai, ho_chi_minh, bao_dai, ngo_dinh_diem]
+    review: { status: draft }
+    options:
+      - id: partition
+        label: Accept a partition at the 17th parallel
+        description: End the war with a ceasefire, regrouping the Viet Minh in the north and the State of Vietnam in the south.
+        proposedBy: Pierre Mendès France
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The guns stop. Hundreds of thousands move north or south across the new line, and France prepares to
+          leave Indochina.
+        effects: { FRA.stability: 5, VNM.stability: 10, RVN.stability: 5, world.decolonization: 6, world.tension: -3 }
+        setFlags: [vietnam_partitioned]
+        endWar: first_indochina_war
+        setCountry:
+          VNM: { alignment: east, alignmentStrength: 60, government: communist }
+          RVN: { alignment: west, alignmentStrength: 50, government: authoritarian }
+      - id: fight_on
+        label: Fight on
+        description: Reject the terms, reinforce the army and keep fighting for Indochina.
+        proposedBy: Supporters of the war in the French parliament
+        plausibility: real
+        plausibilityNote: The Laniel government had fallen over the war, and Mendès France had staked his office on a ceasefire.
+        outcomeText: >-
+          More conscripts sail for Vietnam. The war drags on, and the French public turns against it.
+        effects: { FRA.stability: -8, FRA.economy: -3, VNM.stability: -5, world.tension: 2 }
+        setFlags: [indochina_war_continues]
+        addCasualties: { first_indochina_war: 30000 }
+      - id: united_vietnam
+        label: Agree to a united Vietnam after elections
+        description: Accept a ceasefire with nationwide elections soon, and no partition line.
+        proposedBy: The Viet Minh delegation under Phạm Văn Đồng
+        plausibility: real
+        plausibilityNote: Phạm Văn Đồng's proposals included elections for a unified government. The State of Vietnam opposed any deal that left the north to the Viet Minh.
+        outcomeText: >-
+          The ceasefire holds and elections are set. Hồ Chí Minh's movement is the clear favourite to win them.
+        effects: { FRA.stability: 3, VNM.stability: 10, world.decolonization: 8, world.tension: -2 }
+        setFlags: [vietnam_unity_agreed]
+        endWar: first_indochina_war
+        setCountry: { VNM: { alignment: east, alignmentStrength: 50, government: communist } }

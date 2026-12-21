@@ -51,10 +51,11 @@ events:
         setFlags: [japan_treaty]
         setCountry: { JPN: { government: democracy } }
       - id: general_peace
-        label: Wait for a peace all the Allies can sign
-        description: Keep the occupation until a treaty including the Soviet Union and China is possible.
+        label: Meet the Soviet objections
+        description: Invite China, add guarantees against Japanese militarism and keep Japan out of military alliances, in the hope of a peace all the Allies can sign.
+        proposedBy: Andrei Gromyko, for the Soviet Union
         plausibility: real
-        plausibilityNote: India judged the treaty limited Japan's independence and stayed away. With the Korean War raging, agreement with Moscow and Beijing was out of reach.
+        plausibilityNote: Gromyko set out these objections at the conference, and India stayed away judging that the treaty limited Japan's sovereignty.
         outcomeText: >-
           The occupation goes on. Japanese impatience grows, and so does support for neutrality.
         effects: { JPN.stability: -3, JPN.alignmentStrength: -5 }

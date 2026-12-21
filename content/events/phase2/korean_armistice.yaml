@@ -1,0 +1,72 @@
+events:
+  - id: korean_armistice
+    type: anchor
+    window: { from: 1953-07, to: 1953-07 }
+    location: { country: KOR, point: [126.68, 37.96] }
+    decider: USA
+    requires: { flag: china_in_korea }
+    title: An armistice in Korea
+    summary: After two years of talks, an armistice is ready. South Korea's president refuses to accept a divided Korea. Should the United States sign?
+    context:
+      whyNow: >-
+        The front has been stuck near the 38th parallel since 1951 while negotiators argued. The hardest issue
+        was prisoners of war: many Chinese and North Korean prisoners refused to go home, which the Communists
+        would not accept. A neutral commission chaired by India's General Thimayya is to settle each prisoner's
+        wishes. Syngman Rhee refuses to accept a Korea he failed to unite by force.
+      actors: [Dwight D. Eisenhower, Syngman Rhee, Kim Il Sung, Peng Dehuai, Mark W. Clark]
+      background: >-
+        The Communists accused the UN side of coercing
+        prisoners into refusing repatriation, pointing to violence in the prison camps.
+    historiansDebate: >-
+      How the deadlock was broken is disputed. Kenneth Nichols wrote that Eisenhower ended the war by
+      discreetly threatening to use atomic weapons; the record also shows the ceasefire followed the UN's
+      acceptance of India's framework for the prisoners. No final peace settlement has ever been reached.
+    whatHappened: >-
+      The armistice was signed on 27 July 1953 by General Mark Clark and General William Harrison for the UN
+      Command, by Kim Il Sung and General Nam Il for North Korea and by Peng Dehuai for the Chinese forces. It
+      set up a demilitarized zone near the 38th parallel and settled the return of prisoners. South Korea never
+      signed. At Geneva in 1954 China proposed a peace treaty, but the United States did not take it up.
+    sources:
+      - citation: 'Wikipedia, "Korean Armistice Agreement"'
+        url: https://en.wikipedia.org/wiki/Korean_Armistice_Agreement
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Korean War and Japan''s Recovery"'
+        url: https://history.state.gov/milestones/1945-1952/korean-war
+        accessed: 2026-12-21
+    codexLinks: [dwight_eisenhower, syngman_rhee, peng_dehuai, korean_war_term]
+    review: { status: draft }
+    options:
+      - id: sign
+        label: Sign the armistice
+        description: Accept a ceasefire on the current line, with a neutral commission for the prisoners, even without South Korea's signature.
+        proposedBy: Dwight D. Eisenhower
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The guns fall silent along a demilitarized zone. Korea stays divided, without a peace treaty.
+        effects: { world.tension: -4, KOR.stability: 3, PRK.stability: 3, relations.CHN:USA: 5 }
+        setFlags: [korean_armistice]
+        endWar: korean_war
+      - id: back_rhee
+        label: Back Rhee and fight on to unify Korea
+        description: Refuse the armistice and resume the offensive north.
+        proposedBy: Syngman Rhee
+        plausibility: real
+        plausibilityNote: Rhee refused to accept having failed to unify Korea by force, and South Korea never signed the armistice.
+        outcomeText: >-
+          The offensive grinds forward at great cost. China reinforces, casualties mount, and the American public
+          turns against the war.
+        effects: { world.tension: 5, USA.stability: -5, KOR.stability: -5 }
+        setFlags: [korea_war_continues]
+        addCasualties: { korean_war: 150000 }
+      - id: atomic_ultimatum
+        label: Openly threaten atomic attack
+        description: Tell Beijing publicly that without an armistice the United States will use atomic weapons.
+        plausibility: speculative
+        plausibilityNote: Nichols claimed Eisenhower threatened this discreetly; an open threat goes further than any record shows.
+        outcomeText: >-
+          Beijing signs within weeks, but the world has watched an atomic ultimatum, and Moscow and Beijing
+          draw their own conclusions.
+        effects: { world.tension: 2, world.nuclearRisk: 8, relations.CHN:USA: -10 }
+        setFlags: [korean_armistice, atomic_ultimatum_1953]
+        endWar: korean_war
