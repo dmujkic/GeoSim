@@ -1,10 +1,11 @@
 import { Component, computed, input, output } from '@angular/core';
 import { formatYearMonth } from '../shared/format';
 
-export type MenuItem = 'start' | 'codex' | 'settings';
+export type MenuItem = 'start' | 'countries' | 'codex' | 'settings';
 
 const MENU: { id: MenuItem; label: string }[] = [
   { id: 'start', label: 'Start screen' },
+  { id: 'countries', label: 'Countries' },
   { id: 'codex', label: 'Encyclopedia' },
   { id: 'settings', label: 'Settings' },
 ];

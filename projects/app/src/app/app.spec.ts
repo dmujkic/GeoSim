@@ -240,4 +240,35 @@ describe('App', () => {
     expect(el.querySelector('.top-bar .phase')?.textContent).toContain('The hot edges');
     expect(el.querySelector('app-event-window h2')?.textContent).toBe('Aid for Europe');
   });
+
+  it('reaches the country panel from the country list, with the keyboard route', async () => {
+    stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const { fixture, el } = await render();
+    byText(el, 'Begin in September 1945').click();
+    await fixture.whenStable();
+    const menuBtn = byText(el.querySelector('.top-bar nav')!, 'Countries');
+    menuBtn.focus();
+    menuBtn.click();
+    await fixture.whenStable();
+    byText(el.querySelector('[role="dialog"]')!, 'Germany').click();
+    await fixture.whenStable();
+    expect(el.querySelector('[role="dialog"] h2')?.textContent).toBe('Germany');
+    expect(el.querySelector('[role="dialog"]')?.textContent).toContain('Bloc');
+    byText(el.querySelector('[role="dialog"]')!, 'All countries').click();
+    await fixture.whenStable();
+    expect(el.querySelector('[role="dialog"] h2')?.textContent).toBe('Countries');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(menuBtn);
+  });
+
+  it('opens the country panel when a map unit is clicked', async () => {
+    stubFetch({ 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) });
+    const { fixture, el } = await render();
+    byText(el, 'Begin in September 1945').click();
+    await fixture.whenStable();
+    el.querySelector('path.unit')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await fixture.whenStable();
+    expect(el.querySelector('[role="dialog"] h2')?.textContent).toBe('Germany');
+  });
 });

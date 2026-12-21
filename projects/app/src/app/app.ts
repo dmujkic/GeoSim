@@ -60,6 +60,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                   [mapUnits]="game.content()?.mapUnits ?? []"
                   [countries]="game.content()?.countries ?? []"
                   [marker]="marker()"
+                  (countrySelected)="dialogs.open({ kind: 'country', countryId: $event })"
                 />
               </div>
               <aside class="side">

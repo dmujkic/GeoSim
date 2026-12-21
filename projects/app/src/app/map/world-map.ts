@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterNextRender, computed, input, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, input, output, signal, viewChild } from '@angular/core';
 import type { Alignment, CountryInfo, MapUnit, WorldState } from '@geosim/engine';
 import { geoEqualEarth, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
@@ -13,6 +13,7 @@ interface Shape {
   d: string;
   label: string;
   bloc: Alignment | 'none';
+  country?: string;
 }
 
 @Component({
@@ -34,10 +35,11 @@ interface Shape {
           <path class="sphere" [attr.d]="spherePath"></path>
           @for (shape of shapes(); track shape.key) {
             <path
-              [attr.class]="'unit bloc-' + shape.bloc"
+              [attr.class]="'unit bloc-' + shape.bloc + (shape.country ? ' has-country' : '')"
               [attr.d]="shape.d"
               (mouseenter)="hovered.set(shape.label)"
               (mouseleave)="hovered.set(null)"
+              (click)="select(shape)"
             >
               <title>{{ shape.label }}</title>
             </path>
@@ -63,6 +65,7 @@ export class WorldMap {
   readonly mapUnits = input<MapUnit[]>([]);
   readonly countries = input<CountryInfo[]>([]);
   readonly marker = input<[number, number] | null>(null);
+  readonly countrySelected = output<string>();
 
   private readonly svg = viewChild.required<ElementRef<SVGSVGElement>>('svg');
   private readonly projection = geoEqualEarth().fitSize([WIDTH, HEIGHT], { type: 'Sphere' });
@@ -82,6 +85,7 @@ export class WorldMap {
         key: `${unit.properties.gwcode}-${unit.properties.from}`,
         d: this.path(unit) ?? '',
         label: unitLabel(unit.properties.name, countryName),
+        country,
         bloc: (country ? world.countries[country]?.alignment : undefined) ?? 'none',
       };
     });
@@ -91,6 +95,10 @@ export class WorldMap {
     const marker = this.marker();
     return marker ? this.projection(marker) : null;
   });
+
+  protected select(shape: Shape): void {
+    if (shape.country) this.countrySelected.emit(shape.country);
+  }
 
   constructor() {
     afterNextRender(() => {

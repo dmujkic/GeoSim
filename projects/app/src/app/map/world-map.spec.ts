@@ -32,13 +32,24 @@ describe('WorldMap', () => {
   it('draws the units that exist on the world date, coloured by bloc', async () => {
     const { el } = await render();
     const paths = [...el.querySelectorAll('path.unit')];
-    expect(paths.map((p) => p.getAttribute('class'))).toEqual(['unit bloc-west', 'unit bloc-east', 'unit bloc-none']);
+    expect(paths.map((p) => p.getAttribute('class'))).toEqual(['unit bloc-west has-country', 'unit bloc-east has-country', 'unit bloc-none']);
     expect(paths.every((p) => (p.getAttribute('d') ?? '').startsWith('M'))).toBe(true);
     expect(paths.map((p) => p.querySelector('title')?.textContent)).toEqual([
       'United States of America',
       'Russia (Soviet Union)',
       'Elsewhere',
     ]);
+  });
+
+  it('reports clicks on units that belong to a game country', async () => {
+    const { fixture, el } = await render();
+    const picked: string[] = [];
+    fixture.componentInstance.countrySelected.subscribe((id) => picked.push(id));
+    const paths = [...el.querySelectorAll('path.unit')];
+    expect(paths.map((p) => p.classList.contains('has-country'))).toEqual([true, true, false]);
+    paths[1]!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    paths[2]!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(picked).toEqual(['SUN']);
   });
 
   it('marks the current crisis', async () => {
