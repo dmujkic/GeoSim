@@ -10,44 +10,70 @@ events:
     summary: The Soviet Union has cut all road, rail and canal access to West Berlin.
     context:
       whyNow: >-
-        On 20 June 1948 the Western powers introduced the Deutsche Mark in their zones. Stalin saw
-        this as a step toward a separate West German state, and on 24 June Soviet forces blocked
-        all land and water routes into the western sectors of Berlin, which lay deep inside the
-        Soviet zone.
+        Berlin lay far inside the Soviet zone, divided into sectors, with about two and a half million people
+        in the four sectors. In early 1948 the Western powers secretly began planning a West German state; when
+        the Soviets found out, they left the Allied Control Council. In June the Americans and British
+        introduced the new Deutsche Mark in their zones and West Berlin without informing the Soviets. On
+        24 June 1948 Soviet forces blocked all rail, road and canal links to the western sectors.
       actors: [Harry S. Truman, Joseph Stalin, Lucius D. Clay, Ernst Reuter]
+      background: >-
+        The Red Army around Berlin dwarfed the Western garrisons. The only access the Western powers had in
+        writing was three air corridors. General Clay told Washington that staying in Berlin was essential to
+        American prestige in Germany and in Europe: "Whether for good or bad, it has become a symbol of the
+        American intent."
+    historiansDebate: >-
+      Historians debate how great the risk of war really was and what Stalin wanted: to stop a West German
+      state, or to force the Western powers out of Berlin. Clay put the chance that a convoy would lead to
+      conventional war at about 25 per cent; Truman thought that too high. The United States also sent B-29
+      bombers capable of carrying nuclear weapons to Britain, and historians differ over how much that
+      signal mattered.
     whatHappened: >-
-      The United States and Britain chose an airlift. Over about eleven months they flew some
-      2.3 million tons of supplies into the city. Stalin lifted the blockade on 12 May 1949.
-      General Lucius Clay had proposed forcing an armed convoy through, but Truman rejected it as
-      too risky.
+      Rejecting both force and withdrawal, the United States and Britain began an airlift on 26 and 28 June.
+      Nobody expected it to last, but it grew until, at its height, a plane landed at Tempelhof every 45 seconds. The Soviets offered to
+      lift the blockade if the Deutsche Mark was withdrawn from West Berlin; the Western powers refused. In
+      September 1948, 300,000 West Berliners rallied against Soviet pressure. With the airlift succeeding and
+      a Western counter-blockade hurting the Soviet zone, Stalin lifted the blockade on 12 May 1949. The airlift
+      continued until 30 September 1949, delivering about 2.3 million tons in all.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "The Berlin Airlift, 1948–1949"'
         url: https://history.state.gov/milestones/1945-1952/berlin-airlift
-      - citation: 'Daniel F. Harrington, "Berlin on the Brink: The Blockade, the Airlift, and the Early Cold War" (University Press of Kentucky, 2012)'
+        accessed: 2026-12-21
+      - citation: '"Berlin Blockade", Dictionary of American History, via Encyclopedia.com'
+        url: https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/berlin-blockade
+        accessed: 2026-12-21
+      - citation: 'PBS American Experience, "Lucius Clay"'
+        url: https://www.pbs.org/wgbh/americanexperience/features/airlift-lucius-clay/
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Berlin Blockade"'
+        url: https://en.wikipedia.org/wiki/Berlin_Blockade
+        accessed: 2026-12-21
+    codexLinks: [berlin_airlift, lucius_clay, ernst_reuter, harry_truman, joseph_stalin]
     review: { status: draft }
     options:
       - id: airlift
         label: Organize an airlift
-        description: Supply the two million people of West Berlin entirely by air.
+        description: Supply the two million people of West Berlin entirely by air, through the agreed air corridors.
         historical: true
         plausibility: real
         outcomeText: Cargo planes begin landing in West Berlin around the clock.
-        effects: { world.tension: 5 }
+        effects: { world.tension: 5, DEU.alignmentStrength: 15, DEU.stability: 5 }
         setFlags: [berlin_airlift]
       - id: convoy
         label: Force an armed convoy through
         description: Send an armed column down the autobahn and dare the Soviets to stop it.
         proposedBy: Lucius D. Clay
         plausibility: real
-        plausibilityNote: General Clay proposed this; Truman and his advisers judged it too likely to start a war.
+        plausibilityNote: General Clay argued for this; he put the chance of war at about 25 per cent, which Truman judged too high.
         outcomeText: Soviet troops block the road. Neither side fires, but tension soars.
-        effects: { world.tension: 15 }
+        effects: { world.tension: 15, world.nuclearRisk: 5, DEU.alignmentStrength: 10 }
         setFlags: [berlin_convoy]
       - id: withdraw
         label: Negotiate a withdrawal from Berlin
         description: Accept that Berlin cannot be held and negotiate an exit.
         plausibility: real
-        plausibilityNote: Some officials in Washington doubted that Berlin could be held.
+        plausibilityNote: >-
+          Abandoning Berlin was the third course Washington considered and rejected. West Berliners feared it
+          enough to rally in their hundreds of thousands against it.
         outcomeText: The Western powers leave Berlin, and allies across Europe question American resolve.
-        effects: { world.tension: -5, USA.stability: -5 }
+        effects: { world.tension: -5, USA.stability: -5, DEU.alignmentStrength: -15, DEU.stability: -5 }
         setFlags: [berlin_withdrawal]

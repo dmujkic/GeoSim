@@ -1,0 +1,81 @@
+events:
+  - id: italy_election
+    type: anchor
+    window: { from: 1948-04, to: 1948-04 }
+    location: { country: ITA, point: [12.5, 41.9] }
+    decider: USA
+    title: Italy's election
+    summary: Italy votes on 18 April 1948, and a communist-led Popular Front could win. Should Washington intervene?
+    context:
+      whyNow: >-
+        Italy's first parliamentary election under the new republic pits Alcide De Gasperi's Christian
+        Democrats against the Popular Democratic Front of Communists and Socialists. After the communist
+        takeover in Prague in February, Washington fears Italy could follow Eastern Europe. The National
+        Security Act of 1947, signed months earlier, has made covert operations possible, and the National
+        Security Council's very first papers concern Italy.
+      actors: [Harry S. Truman, Alcide De Gasperi, Palmiro Togliatti, Roscoe Hillenkoetter]
+      background: >-
+        Italy had the strongest communist party in Western Europe. The Communists had been expelled from the
+        government coalition in May 1947. An NSC paper of March 1948 judged that the moderate government's
+        strength came from the Church's support and from popular identification with American aid, without
+        which the Italian economy would collapse.
+    historiansDebate: >-
+      How much the American intervention decided the result is debated; the Christian Democrats also had the
+      Church's support and promised continued American aid. Communist leader Togliatti called the election
+      unfree because of foreign intervention. The CIA claimed the Soviet Union funded the Popular Front
+      heavily, which the Italian Communists disputed.
+    whatHappened: >-
+      The United States heavily funded the Christian Democrats and other centrist parties, ran an anti-communist
+      propaganda campaign with letters, radio broadcasts and publications, and made clear that Marshall Plan aid
+      could end if the left won. A CIA officer later recalled delivering "bags of money" to selected
+      politicians. The Christian Democrats won comfortably and governed without the left, beginning a long era
+      of centrist rule.
+    sources:
+      - citation: 'Wikipedia, "1948 Italian general election"'
+        url: https://en.wikipedia.org/wiki/1948_Italian_general_election
+        accessed: 2026-12-21
+      - citation: 'Foreign Relations of the United States, 1948, Vol. III, Document 475 (NSC 1/3, "Position of the United States With Respect to Italy")'
+        url: https://history.state.gov/historicaldocuments/frus1948v03/d475
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "CIA activities in Italy"'
+        url: https://en.wikipedia.org/wiki/CIA_activities_in_Italy
+        accessed: 2026-12-21
+      - citation: 'GlobalSecurity.org, "Italian Elections - 1948" (after Rosella Dossi, CERC Working Paper, 2001)'
+        url: https://www.globalsecurity.org/intell/ops/italy-48.htm
+        accessed: 2026-12-21
+    codexLinks: [alcide_de_gasperi, cia, harry_truman]
+    review: { status: draft }
+    options:
+      - id: covert_and_open
+        label: Fund the centre secretly and warn that aid will end
+        description: Channel secret money to the Christian Democrats, run a propaganda campaign, and say openly that aid depends on the result.
+        proposedBy: The National Security Council (NSC 1/3)
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Money, letters and broadcasts flood Italy. The Christian Democrats win comfortably, and the left cries
+          foul.
+        effects: { ITA.stability: 8, ITA.alignmentStrength: 20, ITA.freedom: -2, world.tension: 3 }
+        setFlags: [italy_us_intervention]
+      - id: open_only
+        label: Back the centre openly, but no secret money
+        description: Keep stressing American aid and friendship in public, but leave the voting and the funding to Italians.
+        plausibility: real
+        plausibilityNote: >-
+          Covert action was new and untested. The director of the CIA, Roscoe Hillenkoetter, was personally
+          unenthusiastic about the mission, fearing it would distract from the agency's other work.
+        outcomeText: >-
+          The race is closer than anyone in Washington likes, but the Christian Democrats edge ahead on the
+          promise of aid.
+        effects: { ITA.stability: 4, ITA.alignmentStrength: 10, ITA.freedom: 2 }
+        setFlags: [italy_open_support]
+      - id: hands_off
+        label: Stay out and accept the result
+        description: Make no threats and no payments, and let Italians decide for themselves.
+        plausibility: speculative
+        plausibilityNote: After the Prague coup, almost no one in Washington was prepared to risk a communist share of power in Italy.
+        outcomeText: >-
+          The Popular Front comes close. The Christian Democrats form a fragile government, and Italy's
+          politics stay on a knife-edge.
+        effects: { ITA.stability: -8, ITA.alignmentStrength: -10, ITA.freedom: 3, world.tension: -1 }
+        setFlags: [italy_hands_off]

@@ -1,0 +1,84 @@
+events:
+  - id: korea_elections
+    type: anchor
+    window: { from: 1948-05, to: 1948-05 }
+    location: { country: KOR, point: [126.98, 37.57] }
+    decider: USA
+    title: Elections in southern Korea
+    summary: Talks with Moscow on a united Korea have failed. Should the south hold UN-observed elections on its own?
+    context:
+      whyNow: >-
+        Korea was divided at the 38th parallel in 1945, the Soviets occupying the north and the Americans the
+        south. A Soviet–American Joint Commission failed to agree on a unified government, and in September
+        1947 the United States took the question to the United Nations. The UN called for free elections and
+        the withdrawal of foreign troops and set up a commission for Korea, but the Soviet Union boycotted the
+        vote and would not let it work in the north. Elections in the south alone are set for 10 May 1948.
+      actors: [Syngman Rhee, Kim Il Sung, Kim Koo, Kim Kyu-sik, John R. Hodge]
+      background: >-
+        Korea had been a Japanese colony from 1910 to 1945. In September 1947 the Soviet delegate proposed that
+        both armies withdraw and let Koreans form their own government; the United States refused. Many
+        Koreans saw separate elections as a step to permanent division: general strikes began in February 1948,
+        and in April an uprising broke out on Jeju island. Southern leaders Kim Koo and Kim Kyu-sik went to a
+        north–south conference in Pyongyang and boycotted the elections.
+    historiansDebate: >-
+      Historians disagree over who bears most responsibility for Korea's division: the Soviet refusal to let
+      the UN commission work in the north, the American decision to proceed in the south alone, or Korean
+      leaders such as Syngman Rhee, who pressed Washington to abandon negotiations and create a separate
+      southern state.
+    whatHappened: >-
+      UN-observed elections were held in the south on 10 May 1948, the first time Koreans voted for a national
+      legislature. Syngman Rhee became president, and the Republic of Korea was proclaimed on 15 August 1948;
+      a separate communist state under Kim Il Sung followed in the north. The repression of the Jeju uprising
+      killed 25,000 to 30,000 people by May 1949.
+    sources:
+      - citation: 'Wikipedia, "Division of Korea"'
+        url: https://en.wikipedia.org/wiki/Division_of_Korea
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "1948 South Korean Constitutional Assembly election"'
+        url: https://en.wikipedia.org/wiki/1948_South_Korean_Constitutional_Assembly_election
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Korean War and Japan''s Recovery"'
+        url: https://history.state.gov/milestones/1945-1952/korean-war
+        accessed: 2026-12-21
+    codexLinks: [syngman_rhee, kim_il_sung, thirty_eighth_parallel]
+    review: { status: draft }
+    options:
+      - id: separate_elections
+        label: Hold UN-observed elections in the south
+        description: Go ahead with elections in the American zone under UN observation and build a government there.
+        proposedBy: Syngman Rhee and the U.S. occupation command
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The south votes and forms a government under Syngman Rhee. The north follows with its own state, and
+          the 38th parallel becomes a border.
+        effects: { KOR.stability: 5, KOR.freedom: 10, KOR.alignmentStrength: 30, PRK.alignmentStrength: 30, world.tension: 5 }
+        setFlags: [korea_separate_elections]
+        setCountry:
+          KOR: { government: republic }
+          PRK: { government: communist }
+      - id: mutual_withdrawal
+        label: Accept the Soviet offer of a mutual withdrawal
+        description: Agree that both armies leave and let the Koreans form their own government.
+        proposedBy: Soviet delegate Terentii Shtykov
+        plausibility: real
+        plausibilityNote: >-
+          Moscow proposed this in September 1947 and Washington refused, fearing that the better-organised
+          communist north would dominate the whole country.
+        outcomeText: >-
+          The armies leave. Left and right compete for power across the peninsula, and the north's disciplined
+          forces gain the upper hand.
+        effects: { KOR.stability: -10, KOR.alignmentStrength: -20, PRK.military: 5, world.tension: -3 }
+        setFlags: [korea_mutual_withdrawal]
+      - id: unity_talks
+        label: Postpone the vote and back north–south talks
+        description: Delay elections and support the conference of Korean leaders calling for one government.
+        proposedBy: Kim Koo and Kim Kyu-sik
+        plausibility: real
+        plausibilityNote: >-
+          Southern nationalists Kim Koo and Kim Kyu-sik took part in the Pyongyang conference; Rhee and the
+          American commander, General Hodge, denounced it.
+        outcomeText: >-
+          Talks drag on while both zones harden. The occupation continues, and so does unrest in the south.
+        effects: { KOR.stability: -5, world.tension: -2 }
+        setFlags: [korea_joint_talks]

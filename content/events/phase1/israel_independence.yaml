@@ -1,0 +1,73 @@
+events:
+  - id: israel_independence
+    type: anchor
+    window: { from: 1948-05, to: 1948-05 }
+    location: { country: ISR, point: [34.78, 32.08] }
+    decider: ISR
+    requires: { not: { flag: palestine_trusteeship } }
+    title: Declare a state, or accept a truce?
+    summary: The British mandate ends at midnight on 14 May. The Jewish leadership must choose between declaring independence and an American proposal for a truce.
+    context:
+      whyNow: >-
+        Since the UN partition vote, a civil war has raged in Palestine between Arab irregulars and Jewish
+        forces. Arab states have threatened to invade once the British leave. The U.S. State Department, fearing
+        an all-out war and a growing Soviet role in the Arab world, favoured a trusteeship and has proposed a
+        truce. On 12 May 1948 the People's Administration, the Jewish community's provisional leadership, meets
+        to decide.
+      actors: [David Ben-Gurion, Moshe Shertok, Harry S. Truman]
+      background: >-
+        The partition plan gave the Jewish state about 56 per cent of mandate Palestine; Palestinian Arabs, a
+        majority of the population, rejected it as unfair. Truman had publicly supported a Jewish state in
+        October 1946, while his State Department advised against intervening on behalf of the Jews.
+    historiansDebate: >-
+      The same day carries opposite meanings: Israelis celebrate it as Independence Day, while Palestinians
+      mark the following day as Nakba Day, remembering the mass displacement the war brought. Even the
+      founders disagreed over borders: an early draft tied them to the UN plan, but Ben-Gurion argued against
+      fixing them, since the Arab side had rejected the resolution and war was coming.
+    whatHappened: >-
+      The People's Administration voted six to four to declare independence rather than accept the truce. On
+      14 May 1948 David Ben-Gurion proclaimed the State of Israel; the declaration did not define its borders.
+      Truman recognised the new state the same day. Arab armies from Egypt, Syria, Iraq and Lebanon, joined
+      by forces from Transjordan, invaded. Israeli forces gained the offensive, and armistice agreements in
+      1949 left Israel with more territory than the partition plan had given it, while Egypt and Jordan held
+      Gaza and the West Bank.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Arab-Israeli War of 1948"'
+        url: https://history.state.gov/milestones/1945-1952/arab-israeli-war
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "Creation of Israel, 1948"'
+        url: https://history.state.gov/milestones/1945-1952/creation-israel
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Israeli Declaration of Independence"'
+        url: https://en.wikipedia.org/wiki/Israeli_Declaration_of_Independence
+        accessed: 2026-12-21
+    codexLinks: [david_ben_gurion, nakba, un_partition_plan]
+    review: { status: draft }
+    options:
+      - id: declare
+        label: Declare independence on 14 May
+        description: Proclaim the State of Israel as the mandate ends, and prepare to fight the Arab armies.
+        proposedBy: David Ben-Gurion
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Israel is proclaimed and recognised by Washington within hours. Arab armies invade the next day, and
+          hundreds of thousands of Palestinian Arabs flee or are driven from their homes in the war that follows.
+        effects: { ISR.stability: 10, ISR.military: 20, ISR.freedom: 20, EGY.stability: -5, world.tension: 6, world.decolonization: 4 }
+        setFlags: [israel_founded]
+        setCountry: { ISR: { government: democracy, alignment: nonaligned, alignmentStrength: 20 } }
+        startWar: { id: arab_israeli_war_1948, sides: [[ISR], [EGY]], casualties: 10000 }
+        later:
+          - { in: 9m, endWar: arab_israeli_war_1948, setFlags: [israel_armistice], effects: { world.tension: -3 } }
+      - id: truce
+        label: Accept the American truce and postpone a state
+        description: Agree to a ceasefire and delay any declaration while the UN and Washington seek a settlement.
+        plausibility: real
+        plausibilityNote: >-
+          The People's Administration weighed the American truce proposal against independence; four of the ten
+          members present voted against declaring independence.
+        outcomeText: >-
+          The British leave without a successor state. Fighting slows but does not stop, and the question of
+          Palestine returns to the UN.
+        effects: { ISR.stability: -10, world.tension: 2 }
+        setFlags: [israel_delayed]

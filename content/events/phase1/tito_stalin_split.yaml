@@ -1,0 +1,81 @@
+events:
+  - id: tito_stalin_split
+    type: anchor
+    window: { from: 1948-06, to: 1948-06 }
+    location: { country: YUG, point: [20.46, 44.8] }
+    decider: YUG
+    title: Stalin turns on Tito
+    summary: Moscow has summoned Yugoslavia's communists to answer charges before the Cominform. Tito must decide whether to submit.
+    context:
+      whyNow: >-
+        Yugoslavia's communists had won power by their own partisan war and pursued their own goals in the
+        Balkans: they planned to absorb Albania, signed a treaty with Bulgaria without consulting Moscow, and
+        supported the communist rebels in Greece against Stalin's wishes. In March 1948 the Soviets withdrew
+        their military advisers. Stalin's letters accused the Yugoslav leaders of errors, and on 19 June they
+        were formally invited to a Cominform meeting in Bucharest.
+      actors: [Josip Broz Tito, Joseph Stalin, Milovan Đilas, Enver Hoxha]
+      background: >-
+        When the Cominform was founded in September 1947, the Soviets had held Yugoslavia up as a model for the
+        Eastern Bloc. Tito's ambitions for regional leadership, including plans for Yugoslav troops near the
+        Albanian–Greek border, alarmed Moscow.
+    historiansDebate: >-
+      Both sides presented the conflict as an ideological dispute, partly to avoid the impression of a power
+      struggle inside the Eastern Bloc. Historians see it as just as much a geopolitical struggle over the
+      Balkans, involving Albania, Bulgaria and the Greek insurgency.
+    whatHappened: >-
+      The Yugoslav party refused to attend. On 28 June 1948 the Cominform published a resolution condemning it,
+      and Yugoslavia was cast out of the Soviet bloc. Purges of suspected Stalin supporters followed, and a
+      prison camp on Goli Otok held those convicted. Yugoslavia's economy, dependent on the Eastern Bloc,
+      suffered, and thousands of border incidents fed fears of a Soviet invasion. Deprived of Eastern aid,
+      Yugoslavia turned to the United States for economic and military help. Across the bloc, show trials of
+      alleged "Titoists" followed.
+    sources:
+      - citation: 'Wikipedia, "Tito–Stalin split"'
+        url: https://en.wikipedia.org/wiki/Tito%E2%80%93Stalin_split
+        accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, "The Truman Doctrine, 1947"'
+        url: https://history.state.gov/milestones/1945-1952/truman-doctrine
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Greek Civil War"'
+        url: https://en.wikipedia.org/wiki/Greek_Civil_War
+        accessed: 2026-12-21
+    codexLinks: [josip_broz_tito, cominform, joseph_stalin]
+    review: { status: draft }
+    options:
+      - id: defy
+        label: Refuse to go to Bucharest and defy Moscow
+        description: Reject the charges, keep control of the party and the country, and accept expulsion from the bloc.
+        proposedBy: Josip Broz Tito
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The Cominform expels Yugoslavia. Tito purges Stalin's supporters and holds on, and the communist world
+          has split for the first time.
+        effects: { YUG.alignmentStrength: -60, YUG.economy: -5, YUG.stability: -5, world.tension: 2, relations.SUN:YUG: -80 }
+        setFlags: [tito_split]
+        setCountry: { YUG: { alignment: nonaligned } }
+      - id: submit
+        label: Go to Bucharest and submit
+        description: Attend the Cominform meeting, accept criticism and bring Yugoslav policy into line with Moscow.
+        plausibility: real
+        plausibilityNote: >-
+          Stalin's third letter warned that failing to answer before the Cominform would amount to a tacit
+          admission of guilt.
+        outcomeText: >-
+          Tito keeps his post but loses his freedom of action. Soviet advisers return, and the plans for Albania
+          and Greece are dropped.
+        effects: { YUG.alignmentStrength: 10, YUG.freedom: -3, relations.SUN:YUG: 5 }
+        setFlags: [yugoslavia_submits]
+      - id: balkan_bloc
+        label: Defy Moscow and rally the Balkans behind Belgrade
+        description: Reject the charges and press ahead with union with Albania and closer ties with Bulgaria, in open rivalry with Moscow.
+        plausibility: speculative
+        plausibilityNote: >-
+          Tito had sought regional dominance over Albania, Bulgaria and Greece. Once the split became public, Albania and Bulgaria sided
+          with Moscow at once.
+        outcomeText: >-
+          Albania and Bulgaria refuse to follow, and Soviet pressure on Yugoslavia's borders grows. Belgrade is
+          more isolated than ever.
+        effects: { YUG.alignmentStrength: -60, YUG.stability: -10, YUG.economy: -5, world.tension: 5, relations.SUN:YUG: -90 }
+        setFlags: [tito_split, balkan_rivalry]
+        setCountry: { YUG: { alignment: nonaligned } }

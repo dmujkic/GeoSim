@@ -1,0 +1,66 @@
+events:
+  - id: dutch_second_offensive
+    type: echo
+    window: { from: 1948-12, to: 1948-12 }
+    location: { country: IDN, point: [110.37, -7.8] }
+    decider: NLD
+    requires: { flag: dutch_police_action }
+    title: A second offensive in Indonesia?
+    summary: Talks under the Renville ceasefire have stalled. Dutch commanders propose to strike the Republic's capital, Yogyakarta.
+    context:
+      whyNow: >-
+        After the first Dutch offensive of 1947, the Renville agreement fixed a ceasefire line, but talks on
+        the Republic's future broke down. Between April and June 1948 the UN again urged the Netherlands to
+        negotiate. In September 1948 the Republic's government crushed a communist uprising in Central Java,
+        which won it sympathy in Washington.
+      actors: [Sukarno, Mohammad Hatta, Simon Spoor, Sudirman]
+      background: >-
+        The Republic, cut off behind the ceasefire line, was short of food, arms and medicine. The Netherlands
+        depended on American Marshall Plan aid for its own recovery.
+    historiansDebate: >-
+      Historians generally judge both Dutch offensives counterproductive: the violence spurred guerrilla
+      warfare, and by the second action the Netherlands found its interests overtaken by American Cold War
+      concerns, which now favoured the anticommunist Republic.
+    whatHappened: >-
+      On 19 December 1948 the Dutch launched Operation Kraai and captured Yogyakarta, along with President
+      Sukarno and Prime Minister Hatta. Guerrilla war followed under General Sudirman. The UN Security Council
+      demanded the release of the Republican leaders, and the United States threatened to halt its aid to the
+      Netherlands. Negotiations led to the Round Table Conference, and the Netherlands recognised Indonesian
+      sovereignty in December 1949.
+    sources:
+      - citation: '"Dutch-Indonesian Wars", Encyclopedia of Modern Asia, via Encyclopedia.com'
+        url: https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/dutch-indonesian-wars
+        accessed: 2026-12-21
+      - citation: 'Wikipedia, "Operation Kraai"'
+        url: https://en.wikipedia.org/wiki/Operation_Kraai
+        accessed: 2026-12-21
+    codexLinks: [sukarno, un_security_council]
+    review: { status: draft }
+    options:
+      - id: strike
+        label: Launch a second offensive and take Yogyakarta
+        description: Seize the Republic's capital and its leaders in a surprise attack.
+        proposedBy: The Dutch military command under General Spoor
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Yogyakarta falls and Sukarno is captured, but guerrilla war spreads, the UN condemns the attack, and
+          Washington threatens to cut off aid.
+        effects: { IDN.stability: -8, NLD.stability: -5, NLD.alignmentStrength: -5, world.decolonization: 3, world.tension: 2, relations.NLD:USA: -15 }
+        setFlags: [dutch_second_offensive]
+        addCasualties: { indonesian_revolution: 20000 }
+        later:
+          - { in: 12m, endWar: indonesian_revolution, setFlags: [indonesia_independent], effects: { IDN.stability: 8, world.decolonization: 8 }, setCountry: { IDN: { government: republic, alignment: nonaligned, alignmentStrength: 30 } } }
+      - id: negotiate
+        label: Return to the table under UN auspices
+        description: Hold the army back and negotiate with the Republic through the UN's Committee of Good Offices.
+        plausibility: real
+        plausibilityNote: >-
+          The UN had been pressing for negotiations all year, and the United States was growing impatient with
+          the Dutch.
+        outcomeText: >-
+          Talks resume slowly. The Republic survives behind its lines, and a federal settlement takes shape.
+        effects: { IDN.stability: 3, NLD.economy: -2, world.decolonization: 4 }
+        setFlags: [dutch_negotiate_1948]
+        later:
+          - { in: 12m, endWar: indonesian_revolution, setFlags: [indonesia_independent], effects: { IDN.stability: 8, world.decolonization: 6 }, setCountry: { IDN: { government: republic, alignment: nonaligned, alignmentStrength: 30 } } }
