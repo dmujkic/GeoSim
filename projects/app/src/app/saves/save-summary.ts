@@ -9,6 +9,8 @@ export interface SaveSummary {
   finished: boolean;
   /** Why the save cannot be resumed as it is, or null. */
   problem: string | null;
+  /** How many saves continue this one (deleting it would break them). */
+  continuedBy: number;
 }
 
 /** The save and the earlier-phase saves it continues, oldest first. */
@@ -28,13 +30,14 @@ export function timelineOf(saves: SaveGame[], saveId: string): Timeline {
 
 export function summarizeSaves(content: ContentBundle, saves: SaveGame[]): SaveSummary[] {
   return saves.map((save) => {
+    const continuedBy = saves.filter((s) => s.previousSaveId === save.saveId).length;
     const phaseName = content.phases.find((p) => p.id === save.phase)?.name ?? `Phase ${save.phase}`;
     try {
       const loaded = loadTimeline(content, timelineOf(saves, save.saveId));
-      if (loaded.error) return { save, phaseName, date: loaded.world.date, finished: false, problem: 'This save no longer matches the game content' };
-      return { save, phaseName, date: loaded.world.date, finished: loaded.finished, problem: null };
+      if (loaded.error) return { save, phaseName, date: loaded.world.date, finished: false, problem: 'This save no longer matches the game content', continuedBy };
+      return { save, phaseName, date: loaded.world.date, finished: loaded.finished, problem: null, continuedBy };
     } catch (e) {
-      return { save, phaseName, date: '', finished: false, problem: (e as Error).message };
+      return { save, phaseName, date: '', finished: false, problem: (e as Error).message, continuedBy };
     }
   });
 }

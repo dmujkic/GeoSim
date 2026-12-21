@@ -39,6 +39,11 @@ describe('summarizeSaves', () => {
     expect(summaries[0]).toMatchObject({ phaseName: 'The hot edges', date: '1947-01', finished: false, problem: null });
   });
 
+  it('counts the saves that continue each save', () => {
+    const summaries = summarizeSaves(testContent, [continued2, finished1]);
+    expect(summaries.map((s) => s.continuedBy)).toEqual([0, 1]);
+  });
+
   it('flags saves that no longer fit the content', () => {
     const broken = { ...base, choices: [{ eventId: 'occupation_policy', optionId: 'gone' }] };
     expect(summarizeSaves(testContent, [broken])[0]).toMatchObject({ finished: false, problem: 'This save no longer matches the game content' });

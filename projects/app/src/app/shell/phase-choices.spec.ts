@@ -9,6 +9,7 @@ const summary = (saveId: string, phase: number, finished: boolean, problem: stri
   date: '',
   finished,
   problem,
+  continuedBy: 0,
 });
 
 describe('phaseChoices', () => {
