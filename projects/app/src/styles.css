@@ -158,7 +158,7 @@ input[type='radio']:focus-visible, input[type='checkbox']:focus-visible { outlin
 /* Narrow screens (spec §7.4): the tile and the result become a sheet sliding up from the bottom;
    full screen stays full screen. The sheet stops above the credit line. */
 @media (max-width: 700px) {
-  .side { position: fixed; left: 0; right: 0; bottom: 2.4rem; z-index: 5; max-height: 60vh; overflow: auto; }
+  .side { position: fixed; left: 0; right: 0; bottom: 3.2rem; z-index: 5; max-height: 60vh; overflow: auto; }
   .side .event-window:not(.expanded), .side .result-panel { border-radius: 10px 10px 0 0; box-shadow: 0 -4px 16px rgba(43, 42, 38, 0.2); animation: sheet-in 0.25s ease-out; }
   .desk { padding-bottom: 62vh; }
   .top-bar .menu { width: 100%; overflow-x: auto; }

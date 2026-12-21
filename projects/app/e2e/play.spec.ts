@@ -28,7 +28,7 @@ async function decide(page: Page, option: RegExp): Promise<void> {
   await expect(page.getByText('What really happened')).toBeVisible();
 }
 
-/** Going to the start screen waits for the autosave: the save list refreshes only after a write. */
+/** Goes to the start screen. The save list showing proves only that some save exists; callers wait for the specific save state they need. */
 async function toStartScreen(page: Page): Promise<void> {
   await page.getByRole('navigation', { name: 'Game menu' }).getByRole('button', { name: 'Start screen' }).click();
   await expect(page.getByRole('heading', { name: 'Your saves' })).toBeVisible();
@@ -80,6 +80,7 @@ test('a save survives a page reload', async ({ page }) => {
 
   await decide(page, /Organize an airlift/);
   await toStartScreen(page);
+  await expect(page.getByRole('button', { name: 'View the report of Phase 1: The postwar settlement' })).toBeVisible();
   await page.reload();
   await page.getByRole('button', { name: 'View the report of Phase 1: The postwar settlement' }).click();
   await expect(page.getByText('You followed history exactly.')).toBeVisible();
@@ -159,7 +160,8 @@ test.describe('on a phone', () => {
     const side = page.locator('.side');
     expect(await side.evaluate((e) => getComputedStyle(e).position)).toBe('fixed');
     const box = await side.boundingBox();
-    expect(box!.y + box!.height).toBeLessThanOrEqual(812 - 30);
+    const credits = await page.locator('.credits').boundingBox();
+    expect(box!.y + box!.height).toBeLessThanOrEqual(credits!.y + 1);
     await expectCreditUncovered(page);
     await page.getByRole('button', { name: 'Read the full context ⤢', exact: true }).click();
     await expect(page.locator('section.event-window.expanded')).toBeVisible();
