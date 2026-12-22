@@ -81,4 +81,15 @@ describe('delayed effects', () => {
     expect(after.flagSources.a?.setAt).toBe('1948-08');
     expect(after.pending.map((p) => p.due)).toEqual(['1950-06']);
   });
+
+  it('only moves the clock when nothing is due, leaving the input world as it was', () => {
+    const w = scheduleLater(makeWorld({ date: '1948-06' }), [{ in: '2y', setFlags: ['far'] }], src);
+    const before = JSON.parse(JSON.stringify(w)) as typeof w;
+    const after = applyDue(w, '1948-12');
+    expect(after.date).toBe('1948-12');
+    expect(after.pending).toEqual(w.pending);
+    expect(w).toEqual(before);
+    expect(applyDue(w, '1948-01')).toBe(w);
+    expect(scheduleLater(w, [], src)).toBe(w);
+  });
 });

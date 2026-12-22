@@ -66,6 +66,7 @@ export function applyEffect(world: WorldState, effect: Effect, source: EffectSou
 }
 
 export function scheduleLater(world: WorldState, later: LaterEffect[], source: EffectSource): WorldState {
+  if (later.length === 0) return world;
   const w = clone(world);
   for (const item of later) {
     const { in: delay, ...effect } = item;
@@ -77,6 +78,9 @@ export function scheduleLater(world: WorldState, later: LaterEffect[], source: E
 /** Apply every pending effect due on or before `upTo`, in date order, then move the clock to `upTo`. */
 export function applyDue(world: WorldState, upTo: YearMonth): WorldState {
   const due = world.pending.filter((p) => compareYM(p.due, upTo) <= 0).sort((a, b) => compareYM(a.due, b.due));
+  // Nothing due (the common case, called once a month by the scheduler): only the clock moves. Worlds are
+  // never changed in place (every change starts from a clone), so the new world can share the rest.
+  if (due.length === 0) return compareYM(upTo, world.date) > 0 ? { ...world, date: upTo } : world;
   let w = clone(world);
   w.pending = w.pending.filter((p) => compareYM(p.due, upTo) > 0);
   for (const p of due) {

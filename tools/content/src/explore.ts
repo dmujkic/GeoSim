@@ -137,7 +137,10 @@ function offHistoryChoices(steps: Step[], historyIds: Set<string>): { eventId: s
  * played from history and from every end world of the phases before it (followed by history). So a choice
  * two or more phases back is carried forward too.
  */
-function previousPhaseEnds(content: ContentBundle, phaseId: number, memo = new Map<number, { world: WorldState; choice?: string }[]>()): { world: WorldState; choice?: string }[] {
+/** End worlds per phase, kept for each bundle so validating phase N does not replay phases 1..N-1 again. */
+const endsByContent = new WeakMap<ContentBundle, Map<number, { world: WorldState; choice?: string }[]>>();
+
+function previousPhaseEnds(content: ContentBundle, phaseId: number, memo = endsByContent.get(content) ?? endsByContent.set(content, new Map()).get(content)!): { world: WorldState; choice?: string }[] {
   const previous = content.phases.find((p) => p.id === phaseId - 1);
   if (!previous) return [];
   const cached = memo.get(previous.id);
