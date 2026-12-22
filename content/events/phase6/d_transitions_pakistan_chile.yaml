@@ -24,12 +24,13 @@ events:
       political scientist Hasan Askari Rizvi argues that a takeover would have been hard to justify with
       elections already announced, and that Beg could not be sure of his senior generals' support. Observers close
       to the army said Benazir Bhutto was given the office of prime minister but not political power: she
-      accepted conditions, among them the army's Afghan policy.
+      reportedly accepted conditions, among them the army's Afghan policy.
     whatHappened: >-
-      Within hours Beg restored the constitution and handed power to Ghulam Ishaq Khan as acting president. A
-      council of the three service chiefs was formed, and the acting president announced that the elections would
-      be held on the date already set. Backed by court rulings, the elections of 16 November 1988 went ahead
-      without interference from the army. Bhutto's Pakistan Peoples Party won 94 seats, the most of any party,
+      Within hours Beg restored the constitution and handed power to Ghulam Ishaq Khan as acting president. An
+      emergency council of the three service chiefs, federal ministers and the provincial chief ministers was
+      formed, and the acting president announced that the elections would be held on the date already set.
+      Backed by court rulings, the elections of 16 November 1988 went ahead without interference from the army.
+      Bhutto's Pakistan Peoples Party won 92–94 seats by different counts, the most of any party,
       and she took the oath as prime minister on 2 December 1988. Ishaq Khan was later elected president; he
       dismissed her government in August 1990.
     sources:
@@ -38,9 +39,6 @@ events:
         accessed: 2026-12-22
       - citation: 'Khushi M. Khan, "Zur politischen Lage in Pakistan nach Zia", Aus Politik und Zeitgeschichte 9/1989 (Bundeszentrale für politische Bildung), 24 February 1989'
         url: https://www.bpb.de/shop/zeitschriften/apuz/archiv/534766/zur-politischen-lage-in-pakistan-nach-zia/
-        accessed: 2026-12-22
-      - citation: 'Library of Congress Country Studies, "Pakistan: The Zia Regime" (data as of April 1994)'
-        url: https://countrystudies.us/pakistan/22.htm
         accessed: 2026-12-22
       - citation: 'Library of Congress Country Studies, "Pakistan: Zia ul-Haq" (data as of April 1994)'
         url: https://countrystudies.us/pakistan/64.htm
@@ -53,6 +51,12 @@ events:
         accessed: 2026-12-22
       - citation: 'Wikipedia, "Mirza Aslam Beg"'
         url: https://en.wikipedia.org/wiki/Mirza_Aslam_Beg
+        accessed: 2026-12-22
+      - citation: 'Muhammad Ali Shaikh, Stephen John and Ann Samson, "Pale Dawn of Democracy: Post Ziaul Haq political developments and 1988 Elections in Pakistan", Global Political Review IV(III), Summer 2019, pp. 49–55, DOI 10.31703/gpr.2019(IV-III).06'
+        url: https://humapub.com/admin/alljournals/gpr/papers/vRw1fjclB2.pdf
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Zulfikar Ali Bhutto"'
+        url: https://en.wikipedia.org/wiki/Zulfikar_Ali_Bhutto
         accessed: 2026-12-22
     review: { status: draft }
     options:
@@ -67,7 +71,7 @@ events:
           over power to Ghulam Ishaq Khan" within three hours of Zia's death.
         outcomeText: >-
           The generals step back. In November Pakistanis vote with their parties on the ballot, and Benazir Bhutto,
-          whose father Zia had sent to the gallows, becomes the first woman to lead a Muslim-majority country. The
+          whose father was overthrown by Zia and hanged in 1979, becomes the first woman to lead a Muslim-majority country. The
           army keeps a firm hand on defence and on Afghanistan.
         effects: { PAK.stability: 2, relations.PAK:USA: 2 }
         setFlags: [pakistan_elections_1988]
@@ -76,14 +80,16 @@ events:
       - id: martial_law
         label: Declare martial law
         description: Let the army take power again, as it did in 1977, and put off the elections.
+        proposedBy: A minority in the army high command (by General K. M. Arif's account)
         plausibility: real
         plausibilityNote: >-
-          Rizvi discusses a military takeover as the army's alternative and explains why it was not taken: it
-          "would have been difficult to justify" with elections announced. At the time observers asked whether
-          the army would allow the elections at all.
+          Shaikh, John and Samson, citing General K. M. Arif, write that the army high command debated its options
+          and "One suggestion was to impose martial law in the country"; the majority favoured the constitutional
+          path. No proposer is named. Rizvi explains why a takeover was not chosen: it "would have been difficult
+          to justify" with elections announced.
         outcomeText: >-
           A new chief martial law administrator speaks on television. The parties call protests, Washington
-          voices its disappointment, and Pakistan's fourth period of military rule begins.
+          voices its disappointment, and a new period of military rule begins in Pakistan.
         effects: { PAK.freedom: -6, PAK.stability: -4, relations.PAK:USA: -5 }
         setFlags: [pakistan_martial_law_1988]
 
@@ -141,17 +147,18 @@ events:
       whyNow: >-
         Under the 1980 constitution, a Yes on 5 October 1988 would have made Pinochet president for another eight
         years; a No means elections in about a year and a half. Some 97 percent of registered voters have turned
-        out. Early returns show the No ahead, and then the government stops reporting results. The American
+        out. Independent counts show the No ahead, but the government's first official figures put the Yes in
+        front, and then it stops reporting results. The American
         ambassador, Harry Barnes, warned Washington on 30 September of an "imminent possibility of government
         staged coup", and on 3 October the State Department said publicly that it was concerned about plans to
         cancel the vote or nullify its result. Arriving at La Moneda palace, the air force commander, General
         Fernando Matthei, tells reporters that the No appears to have won. At one in the morning Pinochet meets the
         junta.
-      actors: [Augusto Pinochet, Fernando Matthei, José Toribio Merino, Rodolfo Stange, Harry Barnes]
+      actors: [Augusto Pinochet, Fernando Matthei, José Toribio Merino, Rodolfo Stange, Humberto Gordon, Harry Barnes]
       background: >-
         The junta has ruled since the coup of September 1973. Chile's later truth commissions found that at least
         3,200 people were killed or disappeared under military rule, and some 28,000 were arrested, most of them
-        imprisoned and many tortured. Yet the regime keeps a large following: about 43 percent of voters back
+        imprisoned and many tortured. Yet the regime keeps a large following: about 44 percent of voters back
         Pinochet's Yes.
     historiansDebate: >-
       American intelligence reports describe a plan to delay the results, provoke clashes and call in the army,
@@ -161,9 +168,10 @@ events:
       violence to annul the vote.
     whatHappened: >-
       Pinochet asked the junta for extraordinary powers, and a document was prepared for signature. Matthei
-      refused, saying Pinochet had had his chance as the official candidate and lost; Admiral Merino and General
-      Stange took the same line and insisted that the result be respected. Pinochet
-      accepted defeat. The No won about 55 percent. In July 1989 voters approved 54 constitutional amendments,
+      refused, saying Pinochet had had his chance as the official candidate and lost. General Stange and, in
+      other accounts, Admiral Merino took the same line and insisted that the result be respected; the DIA report
+      also names the army's representative, General Humberto Gordon. Pinochet accepted defeat. The No won about
+      56 percent. In July 1989 voters approved 54 constitutional amendments,
       and in December 1989 the Christian Democrat Patricio Aylwin was elected president with 55 percent. He took
       office on 11 March 1990, the formal end of military rule.
     sources:
@@ -176,13 +184,16 @@ events:
       - citation: 'Wikipedia, "Human rights violations in Pinochet''s Chile"'
         url: https://en.wikipedia.org/wiki/Human_rights_violations_in_Pinochet%27s_Chile
         accessed: 2026-12-22
+      - citation: 'Wikipedia, "Augusto Pinochet"'
+        url: https://en.wikipedia.org/wiki/Augusto_Pinochet
+        accessed: 2026-12-22
     codexLinks: [augusto_pinochet]
     review: { status: draft }
     options:
       - id: respect_result
         label: Respect the result
         description: Refuse Pinochet's request and accept the No, opening the way to elections.
-        proposedBy: General Fernando Matthei, with Admiral Merino and General Stange
+        proposedBy: General Fernando Matthei, with General Stange and the other junta members
         historical: true
         plausibility: real
         plausibilityNote: >-

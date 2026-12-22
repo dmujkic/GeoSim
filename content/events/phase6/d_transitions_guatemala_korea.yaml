@@ -20,7 +20,7 @@ events:
       actors: [Óscar Humberto Mejía Víctores, Efraín Ríos Montt]
       background: >-
         From 1960 to 1986 the presidency was held by an army officer, with one short exception. The civil war
-        that began in the 1960s peaked between 1978 and 1984. The truth commission set up by the 1996 peace
+        that began in the 1960s had its worst phase between 1978 and 1984. The truth commission set up by the 1996 peace
         accords later counted some 200,000 people killed or disappeared in the whole conflict, 83 percent of
         them Maya. It found that 91 percent of the state's recorded violations took place from 1978 to 1983,
         blamed most abuses on the state and concluded that genocide had occurred against Maya communities.
@@ -51,6 +51,12 @@ events:
       - citation: 'Wikipedia, "1985 Guatemalan general election"'
         url: https://en.wikipedia.org/wiki/1985_Guatemalan_general_election
         accessed: 2026-12-22
+      - citation: 'Envío team, "The Coup In Guatemala: First Impressions", Envío (Universidad Centroamericana), No. 27, September 1983'
+        url: https://www.revistaenvio.org/articulo/3533
+        accessed: 2026-12-22
+      - citation: 'The Christian Science Monitor, "Guatemalan coup, ironically, may bring elections sooner", 9 August 1983'
+        url: https://www.csmonitor.com/1983/0809/080952.html
+        accessed: 2026-12-22
     review: { status: draft }
     options:
       - id: promise_elections
@@ -70,14 +76,32 @@ events:
         setFlags: [guatemala_return_to_constitution]
         later:
           - { in: 29m, setCountry: { GTM: { government: civilian government } }, effects: { GTM.freedom: 8 } }
+      - id: early_elections
+        label: Bring the elections forward
+        description: Scrap Ríos Montt's slow calendar and rush the votes for an assembly and a president, so that the army can leave the palace sooner.
+        proposedBy: General Óscar Humberto Mejía Víctores, briefly, and officers impatient with the old calendar
+        plausibility: real
+        plausibilityNote: >-
+          Envío reported that "at first Mejia Victores said the dates would stay put, but the next day he said they
+          would be moved up"; the new electoral tribunal answered that legal and administrative obstacles made
+          this impossible. Days after the coup the Christian Science Monitor reported that all three army factions
+          held that the old timetable "was too protracted".
+        outcomeText: >-
+          The general announces earlier dates. The electoral tribunal protests that the rolls and the laws cannot be
+          ready in time, and the parties scramble to campaign. A civilian president takes office sooner, but after a
+          hurried vote, with the army as strong as before and the war still going on.
+        effects: { GTM.stability: -1, relations.GTM:USA: 3 }
+        setFlags: [guatemala_elections_brought_forward]
+        later:
+          - { in: 20m, setCountry: { GTM: { government: civilian government } }, effects: { GTM.freedom: 6 } }
       - id: army_rules_on
         label: Keep the army in the palace
         description: Rule on as a military government and put the war against the guerrillas first; elections can wait.
-        proposedBy: The army's hard-line officers
-        plausibility: real
+        plausibility: speculative
         plausibilityNote: >-
-          Elgueta's case study describes a hard-line army faction "intent on purely military solutions", and an
-          army that had to decide whether rule without elections, with presidents changed by coups, could last.
+          Speculative. Analysts describe a hard-line army faction by the mid-1980s and an army that judged rule
+          without elections unsustainable, but no source records an officer arguing in 1983 to drop the election
+          calendar.
         outcomeText: >-
           The generals stay in charge and the war goes on. Washington keeps its distance, and Guatemala's
           neighbours count one more military government in a region that is turning to elections.
@@ -112,6 +136,9 @@ events:
       - citation: 'Wikipedia, "1985 Guatemalan general election"'
         url: https://en.wikipedia.org/wiki/1985_Guatemalan_general_election
         accessed: 2026-12-22
+      - citation: 'Wikipedia, "Óscar Humberto Mejía Víctores"'
+        url: https://en.wikipedia.org/wiki/%C3%93scar_Humberto_Mej%C3%ADa_V%C3%ADctores
+        accessed: 2026-12-22
     review: { status: draft }
     options:
       - id: rule_on
@@ -140,12 +167,12 @@ events:
         close ally Roh Tae-woo as the next president, to be chosen under the existing indirect system. On 18 June some 1.5
         million people are in the streets. On 19 June the American ambassador, James Lilley, brings Chun a
         strongly worded letter from Ronald Reagan urging him to keep his promise to step down and warning that the
-        alliance would suffer if elections were cancelled.
+        alliance would come under severe strain if the political process broke down.
       actors: [Chun Doo-hwan, Roh Tae-woo, Ronald Reagan, James Lilley]
       background: >-
         Protests return every spring to mark the Kwangju (Gwangju) uprising of May 1980, when soldiers killed
-        protesters. The government counted 165 dead; the victims' families add 76 missing, and scholars'
-        estimates run from 600 to 2,300 killed. The Olympics, due in Seoul in 1988, put the country under the
+        protesters. Official counts put the dead at about 165, with 76 more still missing and presumed dead;
+        scholars' estimates of the dead run from about 600 to 2,300. The Olympics, due in Seoul in 1988, put the country under the
         world's eyes.
     historiansDebate: >-
       Why Chun backed down is not fully known. An American diplomat in Seoul pointed to Lilley's message and the
@@ -233,6 +260,9 @@ events:
         accessed: 2026-12-22
       - citation: 'Association for Diplomatic Studies and Training, "Avoiding Martial Law in South Korea, 1987"'
         url: https://adst.org/2013/06/avoiding-martial-law-in-south-korea-1987/
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "June Democratic Struggle"'
+        url: https://en.wikipedia.org/wiki/June_Democratic_Struggle
         accessed: 2026-12-22
     review: { status: draft }
     options:

@@ -18,20 +18,21 @@ events:
     context:
       whyNow: >-
         Washington has long offered a "zero option": no medium-range nuclear missiles in Europe on either side.
-        Moscow has answered that British and French missiles must be counted too. The world oil price, on which
-        Soviet export earnings depend, fell from about $27 a barrel to below $10 in 1986; one Russian economist
-        later put the loss at about $20 billion a year.
+        Moscow has answered that British and French missiles must be counted too. The world oil price fell from
+        about $27 a barrel to below $10 in 1986, a serious loss of revenue for the Soviet Union, a major oil
+        producer; the Russian economist Yegor Gaidar later put the loss at about $20 billion a year.
       actors: [Viktor Grishin, the Soviet Politburo, the Soviet General Staff]
       background: >-
         Western estimates put Soviet economic growth in the first half of the 1980s at under 2 per cent a year,
-        and some Soviet economists later put it far lower.
+        and the Soviet economist Grigorii Khanin put the growth of national income at well under 1 per cent.
     historiansDebate: >-
-      This is a speculative variant. As early as 1980 the dissident physicist Andrei Sakharov argued that rising
-      arms spending was stalling Soviet growth. In the missile talks, Soviet negotiators said in 1983 that any
+      This is a speculative variant. In a 1980 letter to Brezhnev, the dissident physicist Andrei Sakharov argued
+      that rising arms spending was stalling Soviet growth. In the missile talks, Soviet negotiators said in 1983 that any
       plan must include British and French forces, which the American proposal left out.
     whatHappened: >-
       This did not happen. In real history Mikhail Gorbachev led the Soviet Union from 1985. The Soviet
-      delegation had walked out of the missile talks in Geneva in November 1983 and returned in March 1985. On 8
+      delegation had walked out of the missile talks in Geneva in November 1983 and returned to new combined talks
+      on nuclear and space arms in Geneva on 12 March 1985. On 8
       December 1987 Reagan and Gorbachev signed the INF Treaty, and by the end of May 1991 the two sides had
       destroyed 2,692 missiles under it.
     sources:
@@ -46,6 +47,9 @@ events:
         accessed: 2026-12-22
       - citation: 'Wikipedia, "Era of Stagnation"'
         url: https://en.wikipedia.org/wiki/Era_of_Stagnation
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Viktor Grishin"'
+        url: https://en.wikipedia.org/wiki/Viktor_Grishin
         accessed: 2026-12-22
     codexLinks: [inf_treaty, strategic_defense_initiative]
     review: { status: draft }
@@ -76,7 +80,7 @@ events:
         label: Answer with a build-up
         description: Walk away from the table and match the American missiles and the space defence plans with new weapons of your own.
         plausibility: speculative
-        plausibilityNote: Speculative; Soviet military leaders pressed for answers to the American programmes, but no such break was decided.
+        plausibilityNote: Speculative; Moscow had walked out of the talks once before, in November 1983, when the first American missiles arrived in Europe.
         outcomeText: >-
           The talks collapse and the factories turn out more missiles. The arms race speeds up just as the money
           runs out.
@@ -109,7 +113,8 @@ events:
           keeps arming the Afghan resistance.
     context:
       whyNow: >-
-        The war has cost tens of thousands of Soviet and Afghan lives. Talks in Geneva, which the United Nations
+        The war has cost tens of thousands of Soviet lives and far more Afghan ones: estimates of the Afghan dead
+        over the whole war run from one to three million, and millions more have fled the country. Talks in Geneva, which the United Nations
         began in 1982, have produced a draft settlement between the governments of Afghanistan and Pakistan,
         with the Soviet Union and the United States as guarantors. It would need a date for the Soviet troops to
         leave.
@@ -131,13 +136,16 @@ events:
       - citation: 'Wikipedia, "Geneva Accords (1988)"'
         url: https://en.wikipedia.org/wiki/Geneva_Accords_(1988)
         accessed: 2026-12-22
+      - citation: 'Wikipedia, "Soviet–Afghan War"'
+        url: https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War
+        accessed: 2026-12-22
     review: { status: draft }
     options:
       - id: fight_on
         label: Fight on
         description: Keep the troops in Afghanistan and refuse any date for leaving.
         plausibility: speculative
-        plausibilityNote: Speculative; leaving without victory was what Soviet leaders feared most.
+        plausibilityNote: Speculative; Soviet leaders feared that any withdrawal would be seen abroad as a humiliating retreat.
         outcomeText: >-
           The draft stays unsigned. The war goes on, and so do the funerals and the bills.
         effects: { world.tension: 1, SUN.stability: -3, SUN.economy: -2, AFG.stability: -3 }
@@ -158,7 +166,7 @@ events:
         label: Send more troops
         description: Reinforce the army in Afghanistan and strike harder at the resistance's bases and supply routes.
         plausibility: speculative
-        plausibilityNote: Speculative; Kabul's communist leaders wanted bigger offensives, but no large reinforcement was decided.
+        plausibilityNote: Speculative; Kabul's communist leaders pressed Soviet officials to expand military operations against the rebels.
         outcomeText: >-
           More divisions go south. The fighting grows bloodier for soldiers and villagers alike, more Afghans flee
           to Pakistan, and Washington and Islamabad send the resistance more weapons.
@@ -189,8 +197,8 @@ events:
         text: Soviet soldiers are still fighting in Afghanistan, and Moscow has little money or patience to spare.
     context:
       whyNow: >-
-        The communist governments of Eastern Europe owe billions to Western banks, and their economies are
-        failing. In this world no reformer sits in the Kremlin, but the party leaders in Poland and Hungary say
+        The communist governments of Eastern Europe are in economic trouble: East Germany's economy is collapsing
+        and Poland's has been crippled by strikes. In this world no reformer sits in the Kremlin, but the party leaders in Poland and Hungary say
         they cannot rule much longer without some deal with their people.
       actors: [the Soviet Politburo, the Polish communist party, the Hungarian communist party, Solidarity]
     historiansDebate: >-
@@ -211,7 +219,7 @@ events:
         label: Tighten the grip
         description: Back the hardliners in every capital, ban the strikes and put Soviet garrisons on alert.
         plausibility: speculative
-        plausibilityNote: Speculative; Moscow had used or threatened force in Eastern Europe in 1953, 1956, 1968 and 1981.
+        plausibilityNote: Speculative; Soviet tanks crushed protests in 1953, 1956 and 1968, and Poland's martial law in 1981 was Soviet-inspired.
         outcomeText: >-
           The strikes end under martial law and arrests. The bloc stays communist, but it is poorer and more
           bitter, and Western governments add new sanctions.
@@ -273,12 +281,14 @@ events:
         who comes next.
       actors: [Viktor Grishin, the Soviet Politburo, the Soviet army, the Baltic popular fronts]
     historiansDebate: >-
-      This is a speculative variant. Accounts of the Baltic independence movements name glasnost, which made the
-      non-Russian republics harder for Moscow to control, as one cause among several, alongside the war in
-      Afghanistan and the Chernobyl disaster. Whether the Union would have held without it cannot be known.
+      This is a speculative variant. The Office of the Historian writes that Gorbachev's move to multi-party
+      elections began a democratization that 'eventually destabilized Communist control'; accounts of the Baltic
+      movements also point to the war in Afghanistan and the Chernobyl disaster. Whether the Union would have
+      held without these reforms cannot be known.
     whatHappened: >-
       This did not happen. In real history Grishin lost his posts in 1985–86 and died in May 1992. On 17 March
-      1991, 77.85 per cent of voters approved a renewed Union in a referendum that six republics boycotted; a
+      1991, 77.85 per cent of valid votes approved a renewed Union in a referendum that the authorities of
+      six republics boycotted; a
       hardliners' coup in August 1991 failed, the Soviet Union recognised the independence of Estonia, Latvia
       and Lithuania in September, and the Soviet flag was lowered over the Kremlin on 25 December 1991.
     sources:
