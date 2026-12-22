@@ -24,9 +24,12 @@ const event = (b: ContentBundle, id: string): EventDef => {
 };
 const errors = (b: ContentBundle) => validateContent(b).filter((i) => i.level === 'error').map((i) => i.message);
 
+/** The fixture's last choices have no later event to change; that warning is tested on its own below. */
+const consequential = (issues: ReturnType<typeof validateContent>) => issues.filter((i) => !i.message.includes('changes no later event'));
+
 describe('validateContent', () => {
   it('accepts valid content', () => {
-    expect(validateContent(base)).toEqual([]);
+    expect(consequential(validateContent(base))).toEqual([]);
   });
 
   it('rejects duplicate ids', () => {
@@ -87,7 +90,7 @@ describe('validateContent', () => {
       convoy.startWar = { id: 'berlin_war', sides: [['USA'], ['SUN']] };
       convoy.later = [{ in: '3m', endWar: 'berlin_war' }];
     });
-    expect(validateContent(b)).toEqual([]);
+    expect(consequential(validateContent(b))).toEqual([]);
   });
 
   it('rejects duplicate war ids in a phase start', () => {
@@ -163,7 +166,7 @@ describe('validateContent', () => {
     const b = edit((b) => {
       event(b, 'berlin_crisis').requires = { all: [{ flag: 'germany_divided' }, { var: 'DEU.alignment', eq: 'nonaligned' }] };
     });
-    expect(validateContent(b)).toEqual([]);
+    expect(consequential(validateContent(b))).toEqual([]);
   });
 
   it('requires at least one phase', () => {
@@ -250,6 +253,15 @@ describe('validateContent', () => {
       event(b, 'berlin_crisis').inYourWorld = [{ if: { all: [{ flag: 'germany_divided' }, { not: { flag: 'germany_divided' } }] }, text: 'Never.' }];
     });
     expect(validateContent(quiet)).toContainEqual(expect.objectContaining({ level: 'warning', eventId: 'berlin_crisis', message: '"In your world" note 1 never applies on any explored path' }));
+  });
+
+  it('warns when choosing an alternative changes no later event', () => {
+    const messages = validateContent(edit(() => {})).map((i) => i.message);
+    expect(messages).toContain('Choosing "convoy" changes no later event: no flag it sets or clears differently from history is read elsewhere');
+    const read = edit((b) => {
+      event(b, 'neutrality_talks').inYourWorld = [{ if: { flag: 'berlin_convoy' }, text: 'The convoy is remembered.' }];
+    });
+    expect(validateContent(read).map((i) => i.message)).not.toContain('Choosing "convoy" changes no later event: no flag it sets or clears differently from history is read elsewhere');
   });
 
   it('requires later events to handle a fact that a choice undid', () => {
@@ -353,7 +365,7 @@ describe('validateContent', () => {
         { gwcode: 260, country: 'DEU', name: 'Western occupation zones' },
       ];
     });
-    expect(validateContent(b)).toEqual([]);
+    expect(consequential(validateContent(b))).toEqual([]);
   });
 
   it('rejects a name or alias shared by two encyclopedia entries', () => {

@@ -14,7 +14,7 @@ describe('runCli', () => {
   it('checks valid content without writing a file', async () => {
     const opts = await setup();
     expect(await runCli(['check'], opts)).toBe(0);
-    expect(opts.lines.at(-1)).toBe('0 error(s), 0 warning(s)');
+    expect(opts.lines.at(-1)).toMatch(/^0 error\(s\), \d+ warning\(s\)$/);
     await expect(access(opts.outFile)).rejects.toThrow();
   });
 
