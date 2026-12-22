@@ -125,11 +125,15 @@ events:
         text: >-
           Hungary once sent East Germany's refugees back at East Berlin's request. Bonn has not forgotten, and the
           new Germany will look east with some suspicion.
-      - if: { flag: inf_package_kept }
+      - if: { any: [{ flag: inf_package_kept }, { flag: late_arms_link_kept_1987 }] }
         text: >-
           Moscow never untied its package in 1987, and no treaty has removed the intermediate-range
           missiles. They still stand in Europe, and Soviet generals weigh what a united Germany in NATO
           would mean for them.
+      - if: { flag: late_arms_zero_1987 }
+        text: >-
+          Gorbachev came to power late, at the end of 1986, but the missile treaty he agreed to in 1987 has given
+          Moscow and Washington some trust to build on.
     context:
       whyNow: >-
         The two German states and the four wartime Allies have been negotiating since March in the

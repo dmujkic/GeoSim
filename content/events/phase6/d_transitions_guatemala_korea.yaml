@@ -57,7 +57,7 @@ events:
       - citation: 'The Christian Science Monitor, "Guatemalan coup, ironically, may bring elections sooner", 9 August 1983'
         url: https://www.csmonitor.com/1983/0809/080952.html
         accessed: 2026-12-22
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: promise_elections
         label: Promise a return to constitutional rule
@@ -84,7 +84,7 @@ events:
         plausibilityNote: >-
           Envío reported that "at first Mejia Victores said the dates would stay put, but the next day he said they
           would be moved up"; the new electoral tribunal answered that legal and administrative obstacles made
-          this impossible. Days after the coup the Christian Science Monitor reported that all three army factions
+          this impossible. The day after the coup the Christian Science Monitor reported that all three army factions
           held that the old timetable "was too protracted".
         outcomeText: >-
           The general announces earlier dates. The electoral tribunal protests that the rolls and the laws cannot be
@@ -103,7 +103,8 @@ events:
           without elections unsustainable, but no source records an officer arguing in 1983 to drop the election
           calendar.
         outcomeText: >-
-          The generals stay in charge and the war goes on. Washington keeps its distance, and Guatemala's
+          The generals stay in charge and the war goes on, and so do the killings and the flight of Maya villagers
+          to Mexico. Washington keeps its distance, and Guatemala's
           neighbours count one more military government in a region that is turning to elections.
         effects: { GTM.freedom: -3, GTM.stability: -3, relations.GTM:USA: -6 }
         setFlags: [guatemala_army_rule_kept]
@@ -120,8 +121,9 @@ events:
       and the war in the highlands goes on.
     context:
       whyNow: >-
-        In this world the army chose in 1983 to keep governing itself. The guerrillas have been pushed onto the
-        defensive but not defeated, and the army's officers argue over whether military rule can last.
+        In this world the army chose in 1983 to keep governing itself. The war in the highlands has not ended,
+        Maya villagers still flee across the border to Mexico, and the army's officers argue over whether
+        military rule can last.
       actors: [Óscar Humberto Mejía Víctores]
     historiansDebate: >-
       This is a speculative echo. Analysts of the real transition argue that the army handed the presidency to a
@@ -139,7 +141,7 @@ events:
       - citation: 'Wikipedia, "Óscar Humberto Mejía Víctores"'
         url: https://en.wikipedia.org/wiki/%C3%93scar_Humberto_Mej%C3%ADa_V%C3%ADctores
         accessed: 2026-12-22
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: rule_on
         label: Rule on
@@ -155,7 +157,7 @@ events:
     window: { from: 1987-06, to: 1987-06 }
     location: { country: KOR, point: [126.98, 37.57] }
     decider: KOR
-    requires: { all: [{ flag: korea_separate_elections }, { var: KOR.government, eq: military rule }] }
+    requires: { all: [{ flag: korea_separate_elections }, { not: { flag: korea_unified_north } }, { var: KOR.government, eq: military rule }] }
     title: Seoul's hot June
     summary: >-
       Hundreds of thousands march through South Korea's cities for the right to elect their president. President
@@ -171,7 +173,8 @@ events:
       actors: [Chun Doo-hwan, Roh Tae-woo, Ronald Reagan, James Lilley]
       background: >-
         Protests return every spring to mark the Kwangju (Gwangju) uprising of May 1980, when soldiers killed
-        protesters. Official counts put the dead at about 165, with 76 more still missing and presumed dead;
+        protesters. The government counted 165 dead; an association of victims' families counts at least 165 dead and 76 more still
+        missing and presumed dead;
         scholars' estimates of the dead run from about 600 to 2,300. The Olympics, due in Seoul in 1988, put the country under the
         world's eyes.
     historiansDebate: >-
@@ -199,7 +202,7 @@ events:
         url: https://en.wikipedia.org/wiki/Gwangju_Uprising
         accessed: 2026-12-22
     codexLinks: [ronald_reagan]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: direct_elections
         label: Give way and allow direct elections
@@ -264,7 +267,7 @@ events:
       - citation: 'Wikipedia, "June Democratic Struggle"'
         url: https://en.wikipedia.org/wiki/June_Democratic_Struggle
         accessed: 2026-12-22
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: games_under_guard
         label: Hold the Games under guard

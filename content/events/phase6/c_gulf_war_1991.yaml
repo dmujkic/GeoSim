@@ -26,10 +26,14 @@ events:
         text: >-
           Supporters of more time for sanctions point to South Africa, where Reagan signed sweeping
           sanctions into law in 1986 rather than veto them.
-      - if: { flag: grishin_leader }
+      - if: { all: [{ flag: grishin_leader }, { not: { any: [{ flag: old_guard_missile_deal }, { flag: bloc_round_tables_1990 }, { flag: bloc_released_1990 }] } }] }
         text: >-
           The old guard still rules in Moscow, and the Cold War has not thawed. The Kremlin let Resolution 678 pass
           without voting for it, and it keeps its distance from the American-led coalition.
+      - if: { all: [{ flag: grishin_leader }, { any: [{ flag: old_guard_missile_deal }, { flag: bloc_round_tables_1990 }, { flag: bloc_released_1990 }] }] }
+        text: >-
+          The old guard still rules in Moscow. Relations with Washington have warmed, but the Kremlin let
+          Resolution 678 pass without voting for it, and it keeps its distance from the coalition.
     context:
       whyNow: >-
         On 2 August 1990 about 100,000 Iraqi troops overran Kuwait in a few hours, and Iraq later declared it

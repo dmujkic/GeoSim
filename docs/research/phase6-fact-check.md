@@ -42,4 +42,27 @@ of Justice's 1986 judgment), Romania, Kuwait under occupation and the Gulf War's
 
 ## Status
 
-All 36 phase 6 events are `ai-verified`.
+All 36 phase 6 events of plan 8 were `ai-verified`.
+
+## Thin worlds (content 0.10.0)
+
+Thirteen events were added so that two kinds of world read true to the end of the game, drafted and checked the
+same way (a separate agent per file set, fixes applied, every fix re-checked, then a final review on the strongest
+model):
+
+- **A Soviet Union without Gorbachev** (`d_old_guard_1987_91.yaml`): five variants, all options speculative — arms
+  talks under Grishin (1987), Afghanistan (1988; the war can now end in that world), Eastern Europe (1990), the
+  Union (1991), and arms talks for a reformer who arrived only at the end of 1986. The first check flagged 9 claims
+  (none contradicted; mostly notes saying more than their sources, such as Eastern Europe's debts); the re-check
+  corrected the Soviet toll in Afghanistan (about 14,500 by the official count). The INF talks' resumption date
+  follows the FAS chronology (12 March 1985), which Wikipedia's 1986 contradicts.
+- **Four transitions of the 1980s** (`d_transitions_*.yaml`): Guatemala (1983), South Korea (1987), Pakistan
+  (1988) and Chile (1988), each with an echo for the world where the generals stayed. The first check flagged 18
+  claims, among them two wrong percentages in Chile's plebiscite (44 and 56) and a misattributed Kwangju toll.
+  Guatemala's first alternative was not a documented proposal; it is now speculative, and a second real one was
+  found (Envío and the Christian Science Monitor report Mejía Víctores briefly announcing earlier elections).
+  Pakistan's martial-law option rests on General K. M. Arif's account ("One suggestion was to impose martial law
+  in the country"), and Chile's on the declassified DIA report of the junta meeting (Matthei, Stange and Gordon
+  refusing Pinochet).
+
+All 49 phase 6 events are `ai-verified`.

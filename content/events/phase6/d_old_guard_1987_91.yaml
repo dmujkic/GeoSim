@@ -52,7 +52,7 @@ events:
         url: https://en.wikipedia.org/wiki/Viktor_Grishin
         accessed: 2026-12-22
     codexLinks: [inf_treaty, strategic_defense_initiative]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: stand_firm
         label: Keep the old terms
@@ -78,14 +78,70 @@ events:
           - { in: 8m, effects: { world.tension: -2, world.nuclearRisk: -1, SUN.economy: 1 } }
       - id: build_up
         label: Answer with a build-up
-        description: Walk away from the table and match the American missiles and the space defence plans with new weapons of your own.
+        description: Walk away from the table and match the American missiles and space-defence plans with new weapons of your own.
         plausibility: speculative
         plausibilityNote: Speculative; Moscow had walked out of the talks once before, in November 1983, when the first American missiles arrived in Europe.
         outcomeText: >-
           The talks collapse and the factories turn out more missiles. The arms race speeds up just as the money
           runs out.
-        effects: { world.tension: 4, world.nuclearRisk: 3, SUN.economy: -5, SUN.military: 2, relations.SUN:USA: -8 }
+        effects: { world.tension: 4, world.nuclearRisk: 3, SUN.economy: -5, SUN.military: 2, SUN.stability: -2, relations.SUN:USA: -8 }
         setFlags: [old_guard_arms_buildup]
+
+  - id: late_succession_arms_1987
+    slot: late_succession_arms_1987
+    type: variant
+    window: { from: 1987-10, to: 1987-10 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { all: [{ flag: soviet_late_succession }, { flag: gorbachev_leader }, { not: { flag: reykjavik_summit } }] }
+    title: A late start on the missiles
+    summary: >-
+      In this world Mikhail Gorbachev took over in Moscow only at the end of 1986, and there was no summit at
+      Reykjavík. Ten months on, the new leader must decide what to offer in the stalled talks on the missiles in
+      Europe.
+    context:
+      whyNow: >-
+        In this world the new leadership has spent its first months replacing Grishin's men. The talks in Geneva
+        have gone nowhere: Washington offers to scrap all medium-range missiles in Europe on both sides, and Moscow
+        has so far tied any deal to limits on American space defence.
+      actors: [Mikhail Gorbachev, the Soviet Politburo, the Soviet General Staff]
+    historiansDebate: >-
+      This is a speculative variant. In real history, at Reykjavík in October 1986 Moscow linked an agreement on
+      intermediate-range missiles to limits on the Strategic Defense Initiative, and in February 1987 Gorbachev
+      dropped that link.
+    whatHappened: >-
+      This did not happen. In real history Gorbachev was already General Secretary in March 1985. He met Reagan at
+      Reykjavík on 11–12 October 1986, de-linked the missile talks from space defence on 28 February 1987, and on
+      8 December 1987 he and Reagan signed the INF Treaty, which entered into force on 1 June 1988.
+    sources:
+      - citation: 'Federation of American Scientists, "Intermediate-Range Nuclear Forces [INF] Chronology"'
+        url: https://nuke.fas.org/control/inf/inf-chron.htm
+        accessed: 2026-12-22
+    codexLinks: [mikhail_gorbachev, inf_treaty, strategic_defense_initiative]
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
+    options:
+      - id: zero_option
+        label: Accept the zero option
+        description: Drop the link to space defence and agree to scrap all medium-range missiles in Europe, with inspections.
+        plausibility: speculative
+        plausibilityNote: Speculative; it resembles the separate deal Moscow accepted in real history in 1987, here offered a year later by a newer leader.
+        outcomeText: >-
+          The offer breaks the deadlock. Negotiators work through the winter on the details, and a treaty that
+          abolishes a whole class of nuclear missiles is ready to sign by the summer.
+        effects: { world.tension: -2, relations.SUN:USA: 5 }
+        setFlags: [late_arms_zero_1987]
+        later:
+          - { in: 8m, setFlags: [inf_treaty], effects: { world.tension: -4, world.nuclearRisk: -3, relations.SUN:USA: 8 } }
+      - id: keep_link
+        label: Keep the link to space defence
+        description: Insist that any deal on the missiles in Europe comes with limits on American missile defence.
+        plausibility: speculative
+        plausibilityNote: Speculative; in real history Moscow held this position at Reykjavík in 1986 and dropped it a few months later.
+        outcomeText: >-
+          The talks grind on. Washington will not give up its missile defence, the missiles stay in Europe, and the
+          new leader's critics say he is no different from the old guard.
+        effects: { world.tension: 1, relations.SUN:USA: -3 }
+        setFlags: [late_arms_link_kept_1987]
 
   - id: old_guard_afghanistan_1988
     slot: old_guard_afghanistan_1988
@@ -113,8 +169,8 @@ events:
           keeps arming the Afghan resistance.
     context:
       whyNow: >-
-        The war has cost tens of thousands of Soviet lives and far more Afghan ones: estimates of the Afghan dead
-        over the whole war run from one to three million, and millions more have fled the country. Talks in Geneva, which the United Nations
+        The war has cost thousands of Soviet lives and far more Afghan ones, and millions of Afghans have fled
+        the country. Talks in Geneva, which the United Nations
         began in 1982, have produced a draft settlement between the governments of Afghanistan and Pakistan,
         with the Soviet Union and the United States as guarantors. It would need a date for the Soviet troops to
         leave.
@@ -124,7 +180,8 @@ events:
     historiansDebate: >-
       This is a speculative variant. The UN-sponsored talks ran for years before Moscow agreed to a timetable;
       in real history the Soviet discussions about leaving that the documents show began under the new
-      leadership that took power in 1985.
+      leadership that took power in 1985. For the real war of 1979–89, the official count of Soviet dead is
+      about 14,500, and later estimates of the Afghan dead run from one to three million.
     whatHappened: >-
       This did not happen. In real history the Geneva Accords were signed on 14 April 1988 by Afghanistan and
       Pakistan, with the Soviet Union and the United States as guarantors, and Soviet troops left between 15 May
@@ -139,7 +196,7 @@ events:
       - citation: 'Wikipedia, "Soviet–Afghan War"'
         url: https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War
         accessed: 2026-12-22
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: fight_on
         label: Fight on
@@ -193,14 +250,14 @@ events:
         text: >-
           Last year Moscow let its allies try cautious economic reforms. Prices have been freed, wages have not
           kept up, and the workers blame the party.
-      - if: { flag: old_guard_afghan_war_on }
+      - if: { any: [{ flag: old_guard_afghan_war_on }, { flag: old_guard_afghan_escalation }] }
         text: Soviet soldiers are still fighting in Afghanistan, and Moscow has little money or patience to spare.
     context:
       whyNow: >-
         The communist governments of Eastern Europe are in economic trouble: East Germany's economy is collapsing
         and Poland's has been crippled by strikes. In this world no reformer sits in the Kremlin, but the party leaders in Poland and Hungary say
         they cannot rule much longer without some deal with their people.
-      actors: [the Soviet Politburo, the Polish communist party, the Hungarian communist party, Solidarity]
+      actors: [the Soviet Politburo, the Polish communist party, the Hungarian communist party, the Polish opposition]
     historiansDebate: >-
       This is a speculative variant. In real history the round table talks in Poland in 1989 led to elections in
       which Solidarity won a crushing victory, and the Office of the Historian links East Germans' flight to the
@@ -213,7 +270,7 @@ events:
       - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
         url: https://history.state.gov/milestones/1989-1992/fall-of-communism
         accessed: 2026-12-22
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: tighten
         label: Tighten the grip
@@ -223,7 +280,7 @@ events:
         outcomeText: >-
           The strikes end under martial law and arrests. The bloc stays communist, but it is poorer and more
           bitter, and Western governments add new sanctions.
-        effects: { world.tension: 1, SUN.economy: -3, POL.stability: -5, POL.freedom: -5, HUN.freedom: -3, CSK.freedom: -2, DDR.freedom: -2, relations.SUN:USA: -5 }
+        effects: { world.tension: 1, SUN.economy: -3, SUN.stability: -2, POL.stability: -5, POL.freedom: -5, HUN.freedom: -3, CSK.freedom: -2, DDR.freedom: -2, relations.SUN:USA: -5 }
         setFlags: [bloc_tightened_1990]
       - id: round_tables
         label: Let them talk to the opposition
@@ -245,6 +302,14 @@ events:
           to negotiate their own exits. In Moscow the marshals call it a betrayal.
         effects: { world.tension: -5, POL.freedom: 20, HUN.freedom: 20, CSK.freedom: 15, DDR.freedom: 10, SUN.stability: -5, relations.SUN:USA: 10 }
         setFlags: [bloc_released_1990]
+        later:
+          - in: 10m
+            setCountry:
+              POL: { government: Solidarity-led coalition, alignment: nonaligned, alignmentStrength: 20 }
+              HUN: { government: democracy, alignment: nonaligned, alignmentStrength: 20 }
+              CSK: { government: democracy, alignment: nonaligned, alignmentStrength: 20 }
+              DDR: { government: democracy, alignment: nonaligned, alignmentStrength: 20 }
+            effects: { world.tension: -2, POL.freedom: 5, HUN.freedom: 5, CSK.freedom: 10, DDR.freedom: 10, POL.stability: 2, HUN.stability: 2, CSK.stability: 2, DDR.stability: -2 }
 
   - id: old_guard_union_1991
     slot: old_guard_union_1991
@@ -304,7 +369,7 @@ events:
       - citation: 'Wikipedia, "Singing Revolution"'
         url: https://en.wikipedia.org/wiki/Singing_Revolution
         accessed: 2026-12-22
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: iron_hand
         label: A hard man and a state of emergency

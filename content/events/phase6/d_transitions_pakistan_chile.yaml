@@ -58,7 +58,7 @@ events:
       - citation: 'Wikipedia, "Zulfikar Ali Bhutto"'
         url: https://en.wikipedia.org/wiki/Zulfikar_Ali_Bhutto
         accessed: 2026-12-22
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: constitution_and_elections
         label: Hand power to the constitution
@@ -98,7 +98,7 @@ events:
     window: { from: 1990-10, to: 1990-10 }
     location: { country: PAK, point: [73.05, 33.6] }
     decider: PAK
-    requires: { flag: pakistan_martial_law_1988 }
+    requires: { all: [{ flag: pakistan_martial_law_1988 }, { not: { flag: soviet_afghan_war } }] }
     title: The generals and the bomb
     summary: >-
       In this world Pakistan's army took power again after Zia's death. Now Washington says it can no longer
@@ -122,7 +122,7 @@ events:
       - citation: 'Geo News, "Elections 1988: From Zia''s demise to Benazir''s rise", 29 January 2024'
         url: https://www.geo.tv/latest/529006-elections-1988-from-zias-demise-to-benazirs-rise
         accessed: 2026-12-22
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: generals_go_it_alone
         label: Go it alone
@@ -131,7 +131,7 @@ events:
         outcomeText: >-
           With no elected government to plead its case in Washington, the junta finds few defenders in Congress.
           Aid and spare parts dry up, and the economy feels it.
-        effects: { PAK.economy: -3, PAK.stability: -2, relations.PAK:USA: -8 }
+        effects: { PAK.economy: -2, PAK.stability: -1, relations.PAK:USA: -4 }
 
   - id: chile_1988
     type: anchor
@@ -169,8 +169,8 @@ events:
     whatHappened: >-
       Pinochet asked the junta for extraordinary powers, and a document was prepared for signature. Matthei
       refused, saying Pinochet had had his chance as the official candidate and lost. General Stange and, in
-      other accounts, Admiral Merino took the same line and insisted that the result be respected; the DIA report
-      also names the army's representative, General Humberto Gordon. Pinochet accepted defeat. The No won about
+      other accounts, Admiral Merino took the same line and insisted that the result be respected; the DIA report says that Pinochet was also turned down by the fourth junta member, General Humberto
+      Gordon. Pinochet accepted defeat. The No won about
       56 percent. In July 1989 voters approved 54 constitutional amendments,
       and in December 1989 the Christian Democrat Patricio Aylwin was elected president with 55 percent. He took
       office on 11 March 1990, the formal end of military rule.
@@ -188,7 +188,7 @@ events:
         url: https://en.wikipedia.org/wiki/Augusto_Pinochet
         accessed: 2026-12-22
     codexLinks: [augusto_pinochet]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: respect_result
         label: Respect the result
@@ -219,7 +219,7 @@ events:
           Soldiers fill the streets of Santiago, and the count is never finished. Washington, which had warned
           against exactly this, cuts its ties to the junta, and the opposition that had won at the ballot box goes
           back to protest and strikes.
-        effects: { CHL.stability: -8, CHL.freedom: -8, CHL.economy: -3, relations.CHL:USA: -20, world.tension: 1 }
+        effects: { CHL.stability: -8, CHL.freedom: -8, CHL.economy: -3, relations.CHL:USA: -15, world.tension: 1 }
         setFlags: [chile_plebiscite_annulled]
 
   - id: chile_pinochet_stays
@@ -251,7 +251,7 @@ events:
         url: https://en.wikipedia.org/wiki/1988_Chilean_national_plebiscite
         accessed: 2026-12-22
     codexLinks: [augusto_pinochet]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: rule_by_decree
         label: Rule on by decree

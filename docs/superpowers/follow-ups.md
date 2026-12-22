@@ -148,11 +148,11 @@ Every event was checked independently and every fix re-checked; see `docs/resear
 report says the game ends there. Open:
 
 - The Soviet–Afghan war is a flag, not a war object (wars need a country on each side), and has no recurring cost
-  while it lasts; its costs sit in the events around it. In a world without Gorbachev (`grishin_leader` without the
-  later succession) it runs to the end of 1991.
-- A world without Gorbachev is thin after 1986: no Polish, German or Soviet events for 1990–91, only notes.
-- At the end of 1991 several governments keep their 1980 labels although they changed in history (Chile, South
-  Korea, Pakistan, Guatemala): no events cover those transitions.
+  while it lasts; its costs sit in the events around it. In a world without Gorbachev it can now end in 1988–89.
+- ~~A world without Gorbachev is thin after 1986.~~ Content 0.10.0 adds five variants for 1987–91 (arms talks, Afghanistan, Eastern Europe, the Union, and a late reformer's arms talks). Its last event's choices (September 1991) change nothing later, as the game ends.
+- ~~Chile, South Korea, Pakistan and Guatemala keep their 1980 labels.~~ Content 0.10.0 adds their transitions
+  (1983–88) with echoes for the worlds where the generals stayed. Still open: phase 6's `transition` sets South
+  Korea to "military rule" in every world, including one where the North unified Korea in phase 2.
 - Ukraine, Kazakhstan, Armenia and Azerbaijan stay inside the Soviet unit on the map even after dissolution: CShapes
   starts them on 26 December 1991, which the month rule counts as 1992.
 - Yugoslavia keeps its communist government label in 1991; Macedonia stays part of it in every world.
