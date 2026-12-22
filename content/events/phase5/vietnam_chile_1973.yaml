@@ -1,0 +1,120 @@
+events:
+  - id: paris_peace_accords
+    type: anchor
+    window: { from: 1973-01, to: 1973-01 }
+    location: { country: FRA, point: [2.35, 48.86] }
+    decider: USA
+    requires: { flag: vietnam_war_american }
+    title: Peace with honour?
+    summary: After the Christmas bombing, Hanoi is back at the table and an agreement is ready. South Vietnam's president still has misgivings. Should Nixon sign?
+    context:
+      whyNow: >-
+        In October 1972 Kissinger and Le Duc Tho reached a settlement, but South Vietnam's president
+        rejected a peace that left North Vietnamese forces in the South. To break the deadlock Nixon ordered
+        massive B-52 attacks on the North in December, the "Christmas Bombing", while pressing Saigon hard.
+        Negotiations resumed on 8 January 1973.
+      actors: [Richard Nixon, Henry Kissinger, Le Duc Tho]
+      background: >-
+        Nixon threatened to cut off American support if Saigon refused, and promised in letters that the United
+        States would "react very strongly and rapidly to any violation of the agreement".
+    historiansDebate: >-
+      Neither Vietnamese side abided by the settlement. Nixon's promises of renewed American support were not
+      kept, because of congressional reluctance to re-enter the war, economic constraints and the Watergate
+      scandal.
+    whatHappened: >-
+      The United States and North Vietnam initialled the agreement on 23 January 1973, Thieu reluctantly
+      accepted it, and it was signed on 27 January. The United States withdrew from the war and its prisoners
+      of war came home, but the fighting between North and South went on.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Ending the Vietnam War, 1969–1973"'
+        url: https://history.state.gov/milestones/1969-1976/ending-vietnam
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Paris Peace Accords"'
+        url: https://en.wikipedia.org/wiki/Paris_Peace_Accords
+        accessed: 2026-12-22
+    codexLinks: [richard_nixon, henry_kissinger]
+    review: { status: draft }
+    options:
+      - id: sign
+        label: Sign, with promises to Saigon
+        description: Sign the agreement and withdraw, promising Saigon American support if Hanoi violates it.
+        proposedBy: Richard Nixon and Henry Kissinger
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The last American troops leave and the prisoners come home. In Vietnam the war goes on without them.
+        effects: { USA.stability: 5, world.tension: -4, relations.CHN:USA: 3, relations.SUN:USA: 3 }
+        endWar: vietnam_war
+        startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 10000 }
+        setFlags: [paris_accords]
+      - id: fight_on
+        label: Keep bombing for better terms
+        description: Refuse to sign until Hanoi withdraws its forces from the South.
+        plausibility: speculative
+        plausibilityNote: Saigon's main objection was that the agreement left North Vietnamese forces in the South; Hanoi would not accept their withdrawal.
+        outcomeText: >-
+          The bombers fly on, and Congress begins to cut the money. Within months Washington signs much the same
+          agreement, with less to show for the delay.
+        effects: { USA.stability: -6, world.tension: 3 }
+        addCasualties: { vietnam_war: 10000 }
+        setFlags: [paris_delayed]
+        later:
+          - { in: 6m, endWar: vietnam_war, startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 10000 }, setFlags: [paris_accords] }
+
+  - id: chile_coup_1973
+    type: anchor
+    window: { from: 1973-09, to: 1973-09 }
+    location: { country: CHL, point: [-70.65, -33.45] }
+    decider: USA
+    title: The coup in Chile
+    summary: Chile's military has overthrown President Allende, who died in the presidential palace. General Pinochet heads a junta. How should Washington respond?
+    context:
+      whyNow: >-
+        On 11 September 1973 the military attacked the presidential palace. Allende refused to resign and died
+        during the final events of the coup, now widely regarded as a suicide. On 13 September General Augusto
+        Pinochet was named president; he dissolved Congress and outlawed many leftist parties, ending 46 years of
+        democratic rule.
+      actors: [Richard Nixon, Henry Kissinger, Augusto Pinochet]
+      background: >-
+        Allende's government had nationalised the copper mines with little compensation. Rising wages, falling
+        copper prices and dwindling foreign aid led to strikes and protests from 1971 to 1973; in August 1973 the
+        Chamber of Deputies charged the government with breaching the constitution.
+    historiansDebate: >-
+      Debate continues on whether the United States directly supported the coup. A Senate committee in 1975
+      found that the United States had carried out covert actions in Chile in the 1960s and 1970s, but little
+      evidence linking it to covert support of Pinochet's coup.
+    whatHappened: >-
+      The United States government was initially pleased by the coup, but concerns mounted about the new
+      regime's reported violations of human rights. In June 1975 Pinochet announced there would be no future
+      elections.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Allende Years and the Pinochet Coup, 1969–1973"'
+        url: https://history.state.gov/milestones/1969-1976/allende
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1973 Chilean coup d''état"'
+        url: https://en.wikipedia.org/wiki/1973_Chilean_coup_d%27%C3%A9tat
+        accessed: 2026-12-22
+    codexLinks: [salvador_allende, augusto_pinochet, richard_nixon]
+    review: { status: draft }
+    options:
+      - id: back_junta
+        label: Work with the junta
+        description: Recognise Pinochet's government and restore aid.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Washington welcomes Chile back to the fold. Reports of human-rights violations soon begin to cloud the
+          relationship.
+        effects: { CHL.freedom: -30, CHL.stability: 5, relations.CHL:USA: 30 }
+        setFlags: [chile_junta_backed]
+        setCountry: { CHL: { government: military junta, alignment: west, alignmentStrength: 60 } }
+      - id: distance
+        label: Keep the junta at arm's length
+        description: Withhold aid until it restores civil liberties and sets a date for elections.
+        plausibility: speculative
+        outcomeText: >-
+          Pinochet turns to other lenders and ignores the pressure, but some prisoners are released, and
+          Washington is not tied to his repression.
+        effects: { CHL.freedom: -20, relations.CHL:USA: -5 }
+        setFlags: [chile_junta_distanced]
+        setCountry: { CHL: { government: military junta, alignment: west, alignmentStrength: 40 } }

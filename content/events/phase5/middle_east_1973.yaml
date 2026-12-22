@@ -1,0 +1,176 @@
+events:
+  - id: yom_kippur_airlift
+    type: anchor
+    window: { from: 1973-10, to: 1973-10 }
+    location: { country: ISR, point: [33.5, 30.5] }
+    decider: USA
+    requires: { all: [{ flag: israel_founded }, { flag: territories_occupied_1967 }] }
+    title: War in October
+    summary: Egypt and Syria have attacked Israel's forces in the Sinai and the Golan Heights. Moscow is resupplying the Arabs, and Israel asks for American weapons.
+    context:
+      whyNow: >-
+        On 6 October 1973 Egypt and Syria attacked. Kissinger, now Secretary of State and National Security
+        Adviser, first expected a quick Israeli victory and feared that an Arab rout could draw in the Soviets;
+        he proposed that both superpowers call for a ceasefire on the old lines, but Egypt refused. The Soviets
+        began resupplying Egypt and Syria, and after a failed counter-attack on 9 October Israel asked the United
+        States to do the same.
+      actors: [Richard Nixon, Henry Kissinger, Golda Meir, Anwar Sadat, Leonid Brezhnev]
+      background: >-
+        Since 1969 every American peace effort had stalled. Sadat expelled Soviet advisers in 1972 and signalled
+        through a back channel that Egypt would make peace if Israel withdrew from all the territories taken in
+        1967. Nixon and Kissinger, backed by much of American intelligence, believed Egypt and Syria would not
+        attack.
+    historiansDebate: >-
+      The war made the Nixon administration realise that Arab frustration over the occupied territories could
+      have major strategic consequences for the United States, and paved the way for Kissinger's "shuttle
+      diplomacy" and the Egyptian–Israeli peace treaty of 1979.
+    whatHappened: >-
+      Not wanting Israel defeated, Nixon agreed, and American planes carrying weapons began arriving on
+      14 October. The fighting turned; Israeli forces crossed the Suez Canal on 16 October, and the Security
+      Council called for a ceasefire on 22 October. The airlift led Arab oil producers to embargo shipments to
+      the United States.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The 1973 Arab-Israeli War"'
+        url: https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "Oil Embargo, 1973–1974"'
+        url: https://history.state.gov/milestones/1969-1976/oil-embargo
+        accessed: 2026-12-22
+    codexLinks: [richard_nixon, henry_kissinger, anwar_sadat, golda_meir]
+    review: { status: draft }
+    options:
+      - id: airlift
+        label: Airlift weapons to Israel
+        description: Resupply the Israeli army by air, as Moscow is resupplying the Arabs.
+        proposedBy: Richard Nixon
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          American transports land in Israel day and night, and the battle turns. Arab oil ministers meet to
+          decide their answer.
+        effects: { world.tension: 5, relations.EGY:USA: -10, ISR.military: 5 }
+        setFlags: [yom_kippur_airlift, yom_kippur_war]
+      - id: ceasefire_first
+        label: Press for a ceasefire on the old lines
+        description: Hold back the weapons and work with Moscow for an immediate ceasefire.
+        proposedBy: Henry Kissinger, at the start of the war
+        plausibility: real
+        plausibilityNote: At the start of the war Kissinger proposed that the superpowers call for an end to the fighting and a return to the ceasefire lines; Egypt rejected it.
+        outcomeText: >-
+          Egypt refuses to stop while it is winning, and Israel's losses mount. When the ceasefire comes, Arab
+          armies hold ground across the canal, and Israel feels abandoned.
+        effects: { world.tension: 2, relations.EGY:USA: 5, ISR.stability: -10, relations.ISR:USA: -20 }
+        setFlags: [yom_kippur_war, yom_kippur_no_airlift]
+
+  - id: october_alert
+    type: echo
+    window: { from: 1973-10, to: 1973-10 }
+    priority: -1
+    location: { country: EGY, point: [32.3, 30.0] }
+    decider: USA
+    requires: { flag: yom_kippur_airlift }
+    title: Brezhnev's warning
+    summary: Israel keeps advancing despite the ceasefire. Brezhnev proposes sending Soviet and American troops to Egypt, and threatens to act alone.
+    context:
+      whyNow: >-
+        After the ceasefire of 22 October, Israeli forces kept advancing. On 24 October Brezhnev sent Nixon a
+        hotline message proposing that the two powers send troops to Egypt to "implement" the ceasefire, and
+        warning that otherwise the Soviet Union might consider "taking appropriate steps unilaterally".
+      actors: [Richard Nixon, Henry Kissinger, Leonid Brezhnev]
+      background: >-
+        Kissinger had told the Israelis in Tel Aviv that the United States would not object if they kept
+        advancing while he flew home; back in Washington he agreed to a second ceasefire resolution, which Israel
+        still did not observe.
+    historiansDebate: >-
+      The war did not scuttle détente, but it brought the United States closer to nuclear confrontation with
+      the Soviet Union than at any time since the Cuban Missile Crisis.
+    whatHappened: >-
+      The United States put its nuclear forces on worldwide alert on 25 October. The crisis eased the same day,
+      when the Security Council called for a ceasefire, a return to the positions of 22 October and UN
+      peacekeepers; Israel accepted.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The 1973 Arab-Israeli War"'
+        url: https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973
+        accessed: 2026-12-22
+    codexLinks: [leonid_brezhnev, richard_nixon, henry_kissinger]
+    review: { status: draft }
+    options:
+      - id: nuclear_alert
+        label: Put the nuclear forces on alert
+        description: Answer the threat with a worldwide alert, and press Israel to stop.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          For a day the world is close to the brink. Then Moscow steps back, Israel halts, and UN peacekeepers
+          arrive.
+        effects: { world.nuclearRisk: 4, world.tension: 2 }
+        setFlags: [october_alert]
+      - id: joint_force
+        label: Accept a joint force
+        description: Agree to send American and Soviet troops together to enforce the ceasefire.
+        proposedBy: Leonid Brezhnev
+        plausibility: real
+        plausibilityNote: Brezhnev proposed on 24 October that the two powers send troops to Egypt to implement the ceasefire.
+        outcomeText: >-
+          American and Soviet soldiers land side by side in Egypt. The fighting stops, but Moscow is back in the
+          Middle East, and Israel and Washington's critics are furious.
+        effects: { world.tension: -3, relations.SUN:USA: 5, relations.EGY:SUN: 15, relations.ISR:USA: -15 }
+        setFlags: [joint_force_egypt]
+
+  - id: oil_embargo
+    type: anchor
+    window: { from: 1973-11, to: 1973-11 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    requires: { flag: yom_kippur_war }
+    title: The oil embargo
+    summary: Arab oil producers have cut off oil to the United States and cut production. Prices are soaring. How should Washington respond?
+    context:
+      whyNow: >-
+        Arab members of OPEC have embargoed oil to the United States, and to other countries that supported
+        Israel such as the Netherlands, and cut production. The price of oil has doubled and will quadruple. The
+        embargo's organisers link its end to an American effort for peace between Israel and its neighbours.
+      actors: [Richard Nixon, Henry Kissinger]
+      background: >-
+        The United States had grown increasingly dependent on foreign oil. Allies in Europe and Japan, who had
+        stockpiled oil, needed American help to secure supplies but sought to distance themselves from American
+        Middle East policy.
+    historiansDebate: >-
+      The embargo exposed the difficulty of balancing support for Israel with close ties to the Arab oil
+      monarchies. Its full impact, high inflation and stagnation, also came from the weakening of the big oil
+      companies, the loss of spare production capacity and the floating of the dollar.
+    whatHappened: >-
+      On 7 November the administration announced Project Independence for energy self-sufficiency and promoted a
+      consumers' union among its allies, with partial success. Kissinger negotiated with the oil producers and
+      with Egypt, Syria and Israel at the same time; after the first Egyptian–Israeli disengagement agreement of
+      January 1974, the embargo was lifted in March 1974.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Oil Embargo, 1973–1974"'
+        url: https://history.state.gov/milestones/1969-1976/oil-embargo
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "Shuttle Diplomacy and the Arab-Israeli Dispute, 1974–1975"'
+        url: https://history.state.gov/milestones/1969-1976/shuttle-diplomacy
+        accessed: 2026-12-22
+    codexLinks: [henry_kissinger, richard_nixon]
+    review: { status: draft }
+    options:
+      - id: shuttle_diplomacy
+        label: Negotiate peace and oil together
+        description: Work for Israeli pullbacks in the Sinai and the Golan while negotiating an end to the embargo.
+        proposedBy: Henry Kissinger
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Kissinger shuttles between capitals. A first disengagement is signed, and the oil flows again, at four
+          times the old price.
+        effects: { USA.economy: -6, world.tension: -3, relations.EGY:USA: 15 }
+        setFlags: [shuttle_diplomacy]
+      - id: consumers_front
+        label: Unite the consumers against the cartel
+        description: Build a common front of oil-consuming countries to control prices and share supplies, without linking it to Israel.
+        plausibility: real
+        plausibilityNote: The administration promoted a consumers' union and a consumers' cartel to control oil pricing, with only partial success.
+        outcomeText: >-
+          The allies hesitate, each seeking its own deal. The embargo lasts longer, and the recession bites deeper.
+        effects: { USA.economy: -10, GBR.economy: -4, FRA.economy: -4, JPN.economy: -6, world.tension: 1 }
+        setFlags: [consumers_front]
