@@ -41,7 +41,7 @@ events:
         url: https://history.state.gov/historicaldocuments/frus1969-76v10/d212
         accessed: 2026-12-22
     codexLinks: [gerald_ford, henry_kissinger]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md." }
     options:
       - id: evacuate
         label: Ask for aid, prepare to evacuate
@@ -119,7 +119,7 @@ events:
         url: https://en.wikipedia.org/wiki/Helsinki_Final_Act
         accessed: 2026-12-22
     codexLinks: [leonid_brezhnev, gerald_ford]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md." }
     options:
       - id: sign
         label: Sign the Final Act

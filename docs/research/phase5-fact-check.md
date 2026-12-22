@@ -1,0 +1,53 @@
+# Phase 5 fact-check log
+
+**Date:** 2026-12-22 · **Content version:** 0.7.0 · **Scope:** 23 phase 5 events (1973–1979): 19 anchors, Brezhnev's warning of October 1973 and 3 systemic events, plus 13 new encyclopedia entries.
+
+## How the check was done
+
+As for phase 4. The main session drafted each event from its cited sources. Separate agents then checked the
+drafts, seeing only the files, `content/GUIDELINES.md` and the sources. Every flagged claim was rewritten, cut
+or given an added source, and another agent re-checked every fix. Where the drafting sources showed only the
+historical option as really considered, research agents searched the Foreign Relations of the United States
+(FRUS) volumes and other sources for alternatives that a named person or body actually proposed or seriously
+considered, with exact quotations.
+
+## Results
+
+| Batch | Items | Flagged by the first check | Contradicted | Re-check |
+|---|---|---|---|---|
+| A, 1973–74 | 6 events, 3 entries | 14 | 0 | supported, except Chile's new alternative, which credited NSC staff with a State Department draft cable; corrected |
+| B, 1975–78 | 5 events, 4 entries | 13 | 1 (Albania and Andorra) | supported, except Saigon's no-aid option, which wrongly promised a negotiated exit (Kissinger said it would make evacuating Vietnamese impossible); corrected |
+| C, 1978–79 | 9 events, 3 systemic, 3 entries | 13 (among them a Soviet invasion credited to Brezhnev, whom the source calls indecisive) | 0 | supported after minor rewording |
+
+Real alternatives found in FRUS and other sources include:
+- South Vietnam's president telling Haig that he could be a hero if he rejected the Paris agreement.
+- The State Department's draft cable on a brief delay in recognising Chile's junta.
+- Sisco's "return to constitutional arrangements" package for Cyprus.
+- Kissinger's proposed superpower call for a ceasefire on the 1967 lines.
+- Brezhnev's proposal of a joint force in Egypt.
+- An NSC staff options paper on sending back the B-52s in April 1975, and Kissinger's no-military-aid option.
+- Senators' letters asking Ford to delay the Helsinki summit.
+- The neutrality option of the 1975 Angola study, and Sisco's opposition to covert action.
+- Reagan and Thurmond against the Panama treaties.
+- Brzezinski's carrier task force for the Horn of Africa.
+- The Geneva Conference route.
+- Sullivan's "Thinking the Unthinkable" telegram and Brzezinski's rejection of it.
+- The State Department's advice against admitting the Shah.
+- Brzezinski's call to cut ties with Kabul in 1978.
+- Vance's 1977 case for moving cautiously on China.
+- Carter's attempt to dissuade Deng.
+- Brzezinski's November 1978 alternative on SALT II.
+- Kosygin's refusal to send troops to Afghanistan.
+- Vance's call for an OAS peace force in Nicaragua.
+
+No sourced Soviet alternative to signing the Helsinki Final Act was found, so the United States is that event's decider.
+
+The sensitive events state each side and the sources' figures:
+- **Chile:** the 1975 Senate finding, and the 2023 declassified documents.
+- **Cyprus:** Ankara's stated aim, about 150,000 people displaced from the north and 60,000 Turkish Cypriots moved north, and the scholars who call it ethnic cleansing.
+- **Iran:** the historian Abbas Milani's view is attributed to him.
+- **The China–Vietnam war:** the two accounts of Carter's position.
+
+## Status
+
+All 23 phase 5 events are `ai-verified`.

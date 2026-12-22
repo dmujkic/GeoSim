@@ -4,7 +4,7 @@ A learning-first geopolitics simulator covering 1945–1991. At each major crisi
 
 **Play:** https://dmujkic.github.io/GeoSim/ (once the repository is public; see "Hosting").
 
-**Status:** in development. Phase 1 (1945–1949) has 30 researched events, phase 2 (1950–1955) 28, phase 3 (1956–1962) 36 and phase 4 (1963–1972) 22 (content 0.6.0); events marked `ai-verified` reach the public site.
+**Status:** in development. Phase 1 (1945–1949) has 30 researched events, phase 2 (1950–1955) 28, phase 3 (1956–1962) 36, phase 4 (1963–1972) 22 and phase 5 (1973–1979) 23 (content 0.7.0); events marked `ai-verified` reach the public site.
 
 ## How the content is made
 

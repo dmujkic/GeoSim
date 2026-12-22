@@ -101,6 +101,17 @@ Plan 5 (`docs/superpowers/plans/2026-12-21-plan-5-phase3-content.md`) added phas
 
 Plan 6 (`docs/superpowers/plans/2026-12-22-plan-6-phase4-content.md`) added phase 4 "Upheaval" (1963–1972): 22 events, 9 encyclopedia entries, Chile and Bangladesh as countries (Bangladesh drawn only once independent in the player's world), a 1963–1972 map, and real alternatives from FRUS for most decisions; see `docs/research/phase4-fact-check.md`. Open:
 
-- The Vietnam War is still running at the end of 1972 on the historical path, as in real history. Phase 5 must open with it (the Paris Peace Accords of 1973 and the fall of Saigon in 1975), and handle worlds where it ended earlier or never began.
+- ~~The Vietnam War is still running at the end of 1972.~~ Phase 5 opens with the Paris Peace Accords and the fall of Saigon.
 - Several phase 4 events are skipped rather than replaced in worlds from earlier phases (no Vietnam events after a united communist Vietnam, no Prague Spring without a Warsaw Pact, no Six-Day War without Israel). Variants for those worlds would make them richer.
 - Indonesia 1965–66 and Biafra are not in the game; both are sensitive and would need careful sourcing.
+
+## After plan 7
+
+Plan 7 (`docs/superpowers/plans/2026-12-22-plan-7-phase5-content.md`) added phase 5 "Détente and its cracks" (1973–1979): 23 events, 13 encyclopedia entries, Afghanistan and Angola as countries (Angola drawn only once independent in the player's world), a 1973–1979 map, and real alternatives from FRUS for every decision but one; see `docs/research/phase5-fact-check.md`. Open:
+
+- Phase 5 ends, as history did, with Soviet troops entering Afghanistan in December 1979; the American response (sanctions, the Olympic boycott, SALT II withdrawn, aid to the insurgents) belongs at the start of phase 6. The hostage crisis is also still running.
+- The map draws a unified Vietnam from April 1975 in every world, because CShapes has one unit for it from then on; in the rare world where the South survives, the map cannot show it.
+- Afghanistan is a monarchy at the start of 1973 and stays so on the map's labels until the 1978 revolution event; Daoud's coup of July 1973 has no event.
+- The two systemic events for nuclear risk and a weakened Soviet bloc are not reached by any single deviation from history in this phase; only worlds far from history reach them.
+- The Helsinki Final Act has no sourced Soviet alternative, so its decider is the United States.
+
