@@ -195,8 +195,10 @@ export function validateContent(b: ContentBundle): Issue[] {
   const lo = (u: { from?: string }) => u.from ?? '0000-01';
   const hi = (u: { to?: string }) => u.to ?? '9999-12';
   units.forEach((u, i) => {
-    if (!countryIds.has(u.country)) error(`Map unit ${u.gwcode}: unknown country "${u.country}"`);
-    const startPhase = b.phases.find((p) => p.id === (firstPhase.get(u.country) ?? 1));
+    if (u.country === undefined) {
+      if (!u.ifFlag) error(`Map unit ${u.gwcode}: an entry without a country needs "ifFlag" (units the game does not model are left out)`);
+    } else if (!countryIds.has(u.country)) error(`Map unit ${u.gwcode}: unknown country "${u.country}"`);
+    const startPhase = u.country === undefined ? undefined : b.phases.find((p) => p.id === (firstPhase.get(u.country!) ?? 1));
     if (startPhase && startPhase.id > 1 && compareYM(lo(u), startPhase.start) < 0) {
       error(`Map unit ${u.gwcode}: country "${u.country}" exists only from phase ${startPhase.id} (${startPhase.start})`);
     }

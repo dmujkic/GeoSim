@@ -20,9 +20,12 @@ describe('the real content', () => {
       const entries = (bundle!.mapUnits ?? []).filter(
         (u) => compareYM(u.from ?? '0000-01', phase.end) <= 0 && compareYM(phase.start, u.to ?? '9999-12') <= 0,
       );
-      const missing = entries.filter(
-        (u) => !known.some((k) => k.gwcode === u.gwcode && compareYM(k.from, u.to ?? '9999-12') <= 0 && compareYM(u.from ?? '0000-01', k.to) <= 0),
-      );
+      // An entry with `shapeAt` draws the unit of that month; one without a country (drawn as "Other") may draw nothing.
+      const missing = entries.filter((u) => {
+        if (u.country === undefined) return false;
+        const [lo, hi] = u.shapeAt ? [u.shapeAt, u.shapeAt] : [u.from ?? '0000-01', u.to ?? '9999-12'];
+        return !known.some((k) => k.gwcode === u.gwcode && compareYM(k.from, hi) <= 0 && compareYM(lo, k.to) <= 0);
+      });
       expect(missing.map((u) => `${u.gwcode} in ${file}`)).toEqual([]);
     }
   });

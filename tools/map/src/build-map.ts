@@ -4,11 +4,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { FeatureCollection, MultiPolygon } from 'geojson';
 import mapshaper from 'mapshaper';
-import { selectUnits, type CShapesProperties } from './cshapes';
+import { parse } from 'yaml';
+import { compareYM, type MapUnit } from '@geosim/engine';
+import { selectUnits, type CShapesProperties, type ShapeAt } from './cshapes';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const RAW_FILE = join(root, '.cache', 'cshapes', 'CShapes-2.0.geojson');
 const PHASES_DIR = join(root, 'content', 'phases');
+const MAP_UNITS_FILE = join(root, 'content', 'map-units.yaml');
 const OUT_DIR = join(root, 'projects', 'app', 'public', 'map');
 
 /** Reads `start:` and `end:` from each phase file; the content tools validate the full format. */
@@ -25,12 +28,20 @@ async function phaseRanges(): Promise<{ file: string; from: string; to: string }
   );
 }
 
+/** The earlier borders the content's map units draw during `from`..`to` (`shapeAt`); the content tools validate the file. */
+async function shapesFor(from: string, to: string): Promise<ShapeAt[]> {
+  const { units } = parse(await readFile(MAP_UNITS_FILE, 'utf8')) as { units: MapUnit[] };
+  return units
+    .filter((u) => u.shapeAt && compareYM(u.from ?? '0000-01', to) <= 0 && compareYM(from, u.to ?? '9999-12') <= 0)
+    .map((u) => ({ gwcode: u.gwcode, month: u.shapeAt! }));
+}
+
 const raw = JSON.parse(await readFile(RAW_FILE, 'utf8')) as FeatureCollection<MultiPolygon, CShapesProperties>;
 await mkdir(OUT_DIR, { recursive: true });
 
 // One file per phase, named after its years (the app's mapUrlFor uses the same name).
 for (const { from, to } of await phaseRanges()) {
-  const units = selectUnits(raw.features, from, to);
+  const units = selectUnits(raw.features, from, to, await shapesFor(from, to));
   const outFile = join(OUT_DIR, `borders-${from.slice(0, 4)}-${to.slice(0, 4)}.topo.json`);
   const dir = await mkdtemp(join(tmpdir(), 'geosim-map-'));
   try {

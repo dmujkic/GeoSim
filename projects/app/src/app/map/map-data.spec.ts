@@ -43,6 +43,11 @@ describe('countryForUnit', () => {
     expect(countryForUnit(615, '1962-08', units, ['algeria_independent'])).toBe('DZA');
     expect(countryForUnit(615, '1950-01', units, ['algeria_independent'])).toBe('FRA');
   });
+  it('leaves a unit outside the game where a flagged entry has no country', () => {
+    const units: MapUnit[] = [{ gwcode: 366, from: '1991-10', ifFlag: 'baltic_independent' }, { gwcode: 366, country: 'SUN', from: '1991-10' }];
+    expect(countryForUnit(366, '1991-11', units)).toBe('SUN');
+    expect(countryForUnit(366, '1991-11', units, ['baltic_independent'])).toBeUndefined();
+  });
 });
 
 describe('unitName', () => {

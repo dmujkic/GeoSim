@@ -49,4 +49,18 @@ describe('selectUnits', () => {
     ]);
     expect(units[0]?.geometry).toBe(geometry);
   });
+
+  it('also keeps units live at a month a content map unit draws them with', () => {
+    const units = selectUnits(
+      [
+        feature(props('South', 817, [1954, 5, 1], [1975, 4, 30])),
+        feature(props('North', 816, [1954, 5, 1], [1975, 4, 30])),
+        feature(props('Other', 818, [1954, 5, 1], [1975, 4, 30])),
+      ],
+      '1980-01',
+      '1991-12',
+      [{ gwcode: 817, month: '1975-03' }, { gwcode: 816, month: '1975-03' }],
+    );
+    expect(units.map((u) => u.properties.name)).toEqual(['North', 'South']);
+  });
 });

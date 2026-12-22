@@ -403,6 +403,15 @@ describe('validateContent', () => {
     expect(errors(units({ country: 'DEU', ifFlag: 'no_such_flag' }, fallback))).toContain('Map unit 999: unknown flag "no_such_flag"');
   });
 
+  it('lets an entry with ifFlag leave out the country (the unit is drawn outside the game), but not one without', () => {
+    const units = (...entries: object[]) =>
+      edit((b) => {
+        b.mapUnits = [...(b.mapUnits ?? []).filter((u) => u.gwcode !== 999), ...entries.map((e) => ({ gwcode: 999, ...e }) as never)];
+      });
+    expect(errors(units({ ifFlag: 'germany_neutral' }, { country: 'DEU' })).filter((e) => e.startsWith('Map unit 999'))).toEqual([]);
+    expect(errors(units({}))).toContain('Map unit 999: an entry without a country needs "ifFlag" (units the game does not model are left out)');
+  });
+
   it('accepts non-overlapping map unit periods', () => {
     const b = edit((b) => {
       b.mapUnits = [

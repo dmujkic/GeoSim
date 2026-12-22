@@ -39,15 +39,27 @@ export function toUnit(p: CShapesProperties): UnitProperties | null {
   return compareYM(from, to) <= 0 ? { gwcode: p.gwcode, name: p.cntry_name, from, to } : null;
 }
 
+/** A unit drawn with the borders of an earlier month (a content map unit's `shapeAt`). */
+export interface ShapeAt {
+  gwcode: number;
+  month: YearMonth;
+}
+
+/**
+ * The units overlapping `from`..`to`, plus those live at each `shapes` month, so that a state that outlives the
+ * date the map data ends it in the player's world can still be drawn.
+ */
 export function selectUnits<G extends Geometry>(
   features: Feature<G, CShapesProperties>[],
   from: YearMonth,
   to: YearMonth,
+  shapes: ShapeAt[] = [],
 ): Feature<G, UnitProperties>[] {
   const out: Feature<G, UnitProperties>[] = [];
   for (const f of features) {
     const unit = toUnit(f.properties);
-    if (unit && compareYM(unit.from, to) <= 0 && compareYM(from, unit.to) <= 0) {
+    const live = (a: YearMonth, b: YearMonth) => unit !== null && compareYM(unit.from, b) <= 0 && compareYM(a, unit.to) <= 0;
+    if (unit && (live(from, to) || shapes.some((s) => s.gwcode === unit.gwcode && live(s.month, s.month)))) {
       out.push({ type: 'Feature', geometry: f.geometry, properties: unit });
     }
   }

@@ -231,7 +231,8 @@ export interface CodexEntry {
 /** Links a CShapes map unit (Gleditsch–Ward code) to a game country, optionally for part of the time. */
 export interface MapUnit {
   gwcode: number;
-  country: string;
+  /** Left out on an entry with `ifFlag` that draws the unit as outside the game (e.g. a state that became independent). */
+  country?: string;
   from?: YearMonth;
   to?: YearMonth;
   /** Name shown on the map instead of the map data's own name, e.g. "Soviet occupation zone". */

@@ -1,7 +1,8 @@
 # Which game country each CShapes map unit belongs to, by Gleditsch–Ward code (gwcode).
 # Colonies map to the country that ruled them, until CShapes starts the unit of the independent state.
 # `from`/`to` limit an entry to part of the time; `name` replaces the map data's name on the map.
-# Units of countries the game does not model are left out and drawn as "Other".
+# Units of countries the game does not model are left out and drawn as "Other". An entry with `ifFlag` and no
+# `country` draws its unit as "Other" in worlds with that flag (e.g. a state that has broken away).
 units:
   # United States and its territories
   - { gwcode: 2, country: USA }    # United States of America
@@ -11,7 +12,30 @@ units:
   - { gwcode: 840, country: USA, to: 1946-07 }  # Philippines, independent on 4 July 1946
 
   # Soviet Union
-  - { gwcode: 365, country: SUN }  # Russia (Soviet Union)
+  - { gwcode: 365, country: SUN }  # Russia (Soviet Union); after the breakup the game's Soviet Union goes on as Russia
+  # Republics the map data starts as states in 1991: their own units once the Baltic states are independent or the
+  # Union is dissolved in the player's world (September and December 1991 in history), Soviet otherwise. Ukraine,
+  # Armenia, Azerbaijan and Kazakhstan start only in 1992 in the map data and stay in unit 365 until then.
+  - { gwcode: 366, from: 1991-10, ifFlag: baltic_independent }  # Estonia
+  - { gwcode: 366, country: SUN, from: 1991-10 }
+  - { gwcode: 367, from: 1991-10, ifFlag: baltic_independent }  # Latvia
+  - { gwcode: 367, country: SUN, from: 1991-10 }
+  - { gwcode: 368, from: 1991-10, ifFlag: baltic_independent }  # Lithuania
+  - { gwcode: 368, country: SUN, from: 1991-10 }
+  - { gwcode: 359, from: 1991-09, ifFlag: soviet_union_dissolved }  # Moldova
+  - { gwcode: 359, country: SUN, from: 1991-09 }
+  - { gwcode: 370, from: 1991-09, ifFlag: soviet_union_dissolved }  # Belarus
+  - { gwcode: 370, country: SUN, from: 1991-09 }
+  - { gwcode: 372, from: 1991-10, ifFlag: soviet_union_dissolved }  # Georgia
+  - { gwcode: 372, country: SUN, from: 1991-10 }
+  - { gwcode: 701, from: 1991-11, ifFlag: soviet_union_dissolved }  # Turkmenistan
+  - { gwcode: 701, country: SUN, from: 1991-11 }
+  - { gwcode: 702, from: 1991-10, ifFlag: soviet_union_dissolved }  # Tajikistan
+  - { gwcode: 702, country: SUN, from: 1991-10 }
+  - { gwcode: 703, from: 1991-09, ifFlag: soviet_union_dissolved }  # Kyrgyzstan
+  - { gwcode: 703, country: SUN, from: 1991-09 }
+  - { gwcode: 704, from: 1991-09, ifFlag: soviet_union_dissolved }  # Uzbekistan
+  - { gwcode: 704, country: SUN, from: 1991-09 }
 
   # United Kingdom and its colonies, mandates and protectorates
   - { gwcode: 200, country: GBR }  # United Kingdom
@@ -19,7 +43,7 @@ units:
   - { gwcode: 51, country: GBR, to: 1962-07 }   # Jamaica
   - { gwcode: 52, country: GBR, to: 1962-07 }   # Trinidad and Tobago
   - { gwcode: 53, country: GBR, to: 1966-10 }   # Barbados
-  - { gwcode: 80, country: GBR }   # British Honduras (Belize)
+  - { gwcode: 80, country: GBR, to: 1981-09 }   # British Honduras (Belize), independent on 21 September 1981
   - { gwcode: 110, country: GBR, to: 1966-04 }  # British Guiana
   - { gwcode: 338, country: GBR, to: 1964-08 }  # Malta
   - { gwcode: 352, country: GBR, to: 1960-07 }  # Cyprus
@@ -57,7 +81,7 @@ units:
   - { gwcode: 824, country: GBR, to: 1963-08 }  # Sarawak
   - { gwcode: 827, country: GBR, to: 1946-03 }  # Straits Settlements
   - { gwcode: 830, country: GBR, to: 1962-12 }  # Singapore
-  - { gwcode: 835, country: GBR }  # Brunei
+  - { gwcode: 835, country: GBR, to: 1983-12 }  # Brunei, fully independent on 1 January 1984
   - { gwcode: 940, country: GBR, to: 1978-06 }  # Solomon Islands
   - { gwcode: 950, country: GBR, to: 1970-09 }  # Fiji
 
@@ -101,9 +125,15 @@ units:
 
   # Germany: the four zones are drawn as two units; display names until the two states existed
   - { gwcode: 260, country: DEU, to: 1949-04, name: Western occupation zones }
-  - { gwcode: 260, country: DEU, from: 1949-05 }  # German Federal Republic (founded 23 May 1949)
+  - { gwcode: 260, country: DEU, from: 1949-05, to: 1990-10 }  # German Federal Republic (founded 23 May 1949)
   - { gwcode: 265, country: DDR, to: 1949-09, name: Soviet occupation zone }
-  - { gwcode: 265, country: DDR, from: 1949-10 }  # German Democratic Republic (founded 7 October 1949)
+  - { gwcode: 265, country: DDR, from: 1949-10, to: 1990-10 }  # German Democratic Republic (founded 7 October 1949)
+  # Unification: the map data draws united Germany as unit 260 from 3 October 1990 and ends unit 265. Where
+  # Germany stays divided in the player's world, both states keep their borders of October 1990.
+  - { gwcode: 260, country: DEU, from: 1990-11, ifFlag: germany_unified }  # united Germany
+  - { gwcode: 260, country: DEU, from: 1990-11, shapeAt: 1990-10 }  # West Germany, still divided in this world
+  - { gwcode: 265, from: 1990-11, ifFlag: germany_unified }  # nothing to draw: East Germany is part of unit 260
+  - { gwcode: 265, country: DDR, from: 1990-11, shapeAt: 1990-10 }  # East Germany, still divided in this world
 
   # Korea: the two occupation zones, from 1948 two states
   - { gwcode: 732, country: KOR, to: 1948-07, name: American occupation zone of Korea }
@@ -116,6 +146,7 @@ units:
   - { gwcode: 290, country: POL }  # Poland
   - { gwcode: 315, country: CSK }  # Czechoslovakia
   - { gwcode: 345, country: YUG }  # Yugoslavia
+  - { gwcode: 343, country: YUG, from: 1991-12 }  # Macedonia, which the map data starts in November 1991; it was recognised only in 1993
   - { gwcode: 350, country: GRC }  # Greece
   - { gwcode: 640, country: TUR }  # Turkey
   - { gwcode: 630, country: IRN }  # Iran
@@ -129,7 +160,7 @@ units:
   - { gwcode: 816, country: VNM, from: 1975-04, ifFlag: south_vietnam_holding, shapeAt: 1975-03 }  # North Vietnam alone, while the South holds out in this world
   - { gwcode: 816, country: VNM, from: 1954-05 }  # Democratic Republic of Vietnam (north); all Vietnam from April 1975
   - { gwcode: 817, country: RVN, from: 1975-04, ifFlag: south_vietnam_holding, shapeAt: 1975-03 }  # South Vietnam, holding out in this world
-  - { gwcode: 817, country: RVN, from: 1954-05 }  # State of Vietnam / South Vietnam
+  - { gwcode: 817, country: RVN, from: 1954-05, to: 1975-04 }  # State of Vietnam / South Vietnam, until April 1975 in history
 
   # New in phase 2
   - { gwcode: 713, country: TWN, from: 1950-01 }  # Taiwan
@@ -148,3 +179,6 @@ units:
   # Countries new in phase 5
   - { gwcode: 700, country: AFG, from: 1973-01 }  # Afghanistan
   - { gwcode: 540, country: AGO, from: 1975-11, ifFlag: angola_independent }  # Angola, once independent (November 1975 in history)
+  # Countries new in phase 6
+  - { gwcode: 645, country: IRQ, from: 1980-01 }  # Iraq
+  - { gwcode: 160, country: ARG, from: 1980-01 }  # Argentina

@@ -371,3 +371,7 @@ flags:
   - { id: japan_strict_peace, description: Japan signed a strict peace with reparations and limits on its industry }
   - { id: israel_green_lit_1967, description: Washington stopped urging restraint and let Israel strike first in 1967 }
   - { id: angola_stayed_out, description: Washington stayed out of Angola's civil war in 1975 }
+  # Phase 6
+  - { id: germany_unified, description: East and West Germany were united, fact: true, mentions: ["unified Germany", "reunified Germany"] }
+  - { id: baltic_independent, description: "Estonia, Latvia and Lithuania regained their independence", fact: true, mentions: ["independent Baltic states"] }
+  - { id: soviet_union_dissolved, description: The Soviet Union was dissolved, fact: true, mentions: ["former Soviet Union", "Commonwealth of Independent States"] }

@@ -126,7 +126,7 @@ export const codexEntrySchema = z.strictObject({
 
 export const mapUnitsFileSchema = z.strictObject({
   units: z.array(
-    z.strictObject({ gwcode: z.number().int().positive(), country: code, from: ym.optional(), to: ym.optional(), name: text.optional(), ifFlag: id.optional(), shapeAt: ym.optional() }),
+    z.strictObject({ gwcode: z.number().int().positive(), country: code.optional(), from: ym.optional(), to: ym.optional(), name: text.optional(), ifFlag: id.optional(), shapeAt: ym.optional() }),
   ),
 });
 
