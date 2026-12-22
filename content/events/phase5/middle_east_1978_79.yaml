@@ -52,14 +52,13 @@ events:
           - { in: 7m, setFlags: [egypt_israel_peace], setCountry: { EGY: { alignment: west, alignmentStrength: 45 } } }
       - id: geneva
         label: Return to Geneva
-        description: Revive the Geneva Conference with the Soviet Union for a comprehensive settlement with all the Arab states.
+        description: Revive the Geneva Conference and seek a comprehensive settlement.
         proposedBy: Jimmy Carter and Cyrus Vance, in 1977
         plausibility: real
         plausibilityNote: From the start of his administration Carter and Vance pursued negotiations to reconvene the Geneva Conference; Sadat's trip to Jerusalem bypassed it.
         outcomeText: >-
-          Moscow is pleased to be back at the table, but the Arab states cannot agree among themselves, and Sadat
-          will not wait. The talks drag on without result.
-        effects: { world.tension: -1, relations.SUN:USA: 4, relations.EGY:USA: -5 }
+          The delegations gather again, but the Arab states cannot agree among themselves, and Sadat will not wait. The talks drag on without result.
+        effects: { world.tension: -1, relations.SUN:USA: 2, relations.EGY:USA: -5 }
         setFlags: [geneva_revived]
 
   - id: iran_revolution
@@ -79,7 +78,7 @@ events:
       actors: [Jimmy Carter, Zbigniew Brzezinski, Cyrus Vance, William Sullivan, Ruhollah Khomeini]
       background: >-
         The Shah's regime was widely seen as corrupt, repressive and overly reliant on foreign powers, above all
-        the United States and Britain. Ayatollah Khomeini, the opposition's leader for many years, directed the
+        the United States and Britain. Ayatollah Khomeini, the opposition's leader for many years, supported the
         protests from exile.
     historiansDebate: >-
       Some American officials, especially Sullivan, came to believe Khomeini intended to create a democracy;
@@ -100,20 +99,20 @@ events:
     review: { status: draft }
     options:
       - id: no_crackdown
-        label: No crackdown; back a civilian government
-        description: Rule out a military crackdown and support a civilian transition, even if the Shah has to leave.
+        label: Rule out a crackdown
+        description: Rule out a military crackdown and let events in Tehran take their course.
         proposedBy: Cyrus Vance
         historical: true
         plausibility: real
         outcomeText: >-
-          The Shah leaves "on vacation". Two weeks later Khomeini lands in Tehran to a sea of people, and the army
+          The Shah leaves the country. Two weeks later Khomeini lands in Tehran to a sea of people, and the army
           declares itself neutral. The monarchy is gone.
         effects: { world.tension: 3, IRN.stability: -20, IRN.freedom: -5, relations.IRN:USA: -40 }
         setFlags: [iran_revolution]
         setCountry: { IRN: { government: Islamic republic, alignment: nonaligned, alignmentStrength: 50 } }
       - id: back_the_shah
         label: Stand by the Shah
-        description: Reject any talk of abandoning him, and back him whatever it takes to restore order.
+        description: Reject Sullivan's call to consider withdrawing support, and keep backing the Shah.
         proposedBy: Zbigniew Brzezinski
         plausibility: real
         plausibilityNote: Brzezinski rejected Sullivan's call to consider withdrawing support for the Shah outright.
@@ -149,7 +148,7 @@ events:
       whyNow: >-
         The Carter administration has tried to keep a working relationship with Iran's new government in the hope
         that the situation would stabilise. The exiled Shah has lymphoma and seeks medical treatment in New York.
-      actors: [Jimmy Carter, Cyrus Vance, Henry Kissinger, David Rockefeller]
+      actors: [Jimmy Carter, Henry Kissinger, David Rockefeller]
       background: >-
         Former Secretary of State Henry Kissinger and David Rockefeller, chairman of the Council on Foreign
         Relations, are pressing the administration to admit him.
@@ -166,7 +165,7 @@ events:
       - citation: 'Wikipedia, "Iranian revolution"'
         url: https://en.wikipedia.org/wiki/Iranian_revolution
         accessed: 2026-12-22
-    codexLinks: [jimmy_carter, cyrus_vance, henry_kissinger]
+    codexLinks: [jimmy_carter, henry_kissinger]
     review: { status: draft }
     options:
       - id: admit
@@ -182,7 +181,7 @@ events:
         setFlags: [shah_admitted, hostage_crisis]
       - id: keep_out
         label: Keep him out
-        description: Refuse entry and suggest treatment in Mexico or elsewhere.
+        description: Refuse entry and suggest treatment elsewhere.
         proposedBy: the State Department
         plausibility: real
         plausibilityNote: The State Department discouraged admitting the Shah, understanding the political delicacy.

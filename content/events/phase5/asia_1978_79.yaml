@@ -69,7 +69,7 @@ events:
         In the spring of 1978 Carter decided to proceed with normalisation, and the head of the American liaison
         office in Beijing, Leonard Woodcock, negotiated the terms. Officials debated how to normalise relations
         with China without damaging relations with the Soviet Union, but agreed that the chance might be fleeting.
-      actors: [Jimmy Carter, Deng Xiaoping, Leonard Woodcock, Cyrus Vance, Zbigniew Brzezinski]
+      actors: [Jimmy Carter, Deng Xiaoping, Leonard Woodcock, Cyrus Vance]
       background: >-
         Since Nixon's visit the two countries had had liaison offices in each other's capitals, while Taiwan kept
         its embassy in Washington. Under Ford, conservative opposition made any move that looked like abandoning an
@@ -80,7 +80,7 @@ events:
     whatHappened: >-
       On 15 December 1978 the two countries announced that they would establish diplomatic relations on
       1 January 1979. The United States recognised the People's Republic as the sole legal government of China,
-      withdrew recognition from Taiwan and gave notice to end the 1954 defence treaty, keeping unofficial ties. In
+      withdrew recognition from Taiwan and declared its intention to end the 1954 defence treaty, keeping unofficial ties. In
       April 1979 Congress passed the Taiwan Relations Act, providing for defensive arms for Taiwan.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "China Policy"'
@@ -88,6 +88,9 @@ events:
         accessed: 2026-12-22
       - citation: 'Wikipedia, "Joint Communiqué on the Establishment of Diplomatic Relations"'
         url: https://en.wikipedia.org/wiki/Joint_Communiqu%C3%A9_on_the_Establishment_of_Diplomatic_Relations
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1977–1980, Volume XIII, China, Document 26'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v13/d26
         accessed: 2026-12-22
     codexLinks: [jimmy_carter, deng_xiaoping]
     review: { status: draft }
@@ -104,12 +107,14 @@ events:
         effects: { relations.CHN:USA: 25, relations.TWN:USA: -15, relations.SUN:USA: -3, TWN.stability: -5 }
         setFlags: [us_china_relations]
       - id: wait
-        label: Wait
-        description: Keep the liaison offices and Taiwan's embassy, and avoid upsetting Moscow during the arms talks.
-        plausibility: speculative
+        label: Move cautiously
+        description: Set no deadline, and do not normalise at a cost to Taiwan's security.
+        proposedBy: Cyrus Vance, in 1977
+        plausibility: real
+        plausibilityNote: In April 1977 Vance argued that the United States should not jeopardise the security of the people of Taiwan to establish relations with Beijing, nor place itself under artificial deadlines.
         outcomeText: >-
-          Beijing's patience wears thin, and the moment passes. Taiwan is reassured; Moscow notices that the
-          Chinese card has not been played.
+          The talks continue without urgency. Beijing's patience wears thin, and the moment passes; Taiwan is
+          reassured.
         effects: { relations.CHN:USA: -5, relations.SUN:USA: 2 }
         setFlags: [china_normalization_delayed]
 
@@ -129,7 +134,9 @@ events:
       background: >-
         Vietnam was allied with the Soviet Union, China's rival in the communist world.
     historiansDebate: >-
-      Vietnam occupied Cambodia until 1989, so China failed in one of its stated aims. The attack did force Vietnam
+      Carter's position is disputed: the State Department's historians say he tried to dissuade Deng, while
+      according to Brzezinski Carter reserved judgement, which Chinese diplomats took as tacit approval. Vietnam
+      occupied Cambodia until 1989, so China failed in one of its stated aims. The attack did force Vietnam
       to pull troops back from Cambodia to defend Hanoi, and showed that the Soviet Union could not protect its
       Vietnamese ally.
     whatHappened: >-
@@ -162,8 +169,8 @@ events:
           - { in: 1m, endWar: sino_vietnamese_war }
       - id: hold_back
         label: Hold back
-        description: Answer Vietnam's invasion of Cambodia with diplomatic pressure and aid to the Khmer Rouge, not war.
-        proposedBy: Jimmy Carter's advice to Deng
+        description: Answer Vietnam's invasion of Cambodia with diplomatic pressure, not war.
+        proposedBy: Jimmy Carter, who urged restraint
         plausibility: real
         plausibilityNote: Carter unsuccessfully tried to dissuade Deng from attacking Vietnam.
         outcomeText: >-
@@ -198,6 +205,9 @@ events:
       - citation: 'Office of the Historian, U.S. Department of State, "Buried in the Sands of the Ogaden: The Horn of Africa and SALT II, 1977–1979"'
         url: https://history.state.gov/milestones/1977-1980/horn-of-africa
         accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume XXXIII, SALT II, 1972–1980, Document 224'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v33/d224
+        accessed: 2026-12-22
     codexLinks: [jimmy_carter, leonid_brezhnev]
     review: { status: draft }
     options:
@@ -209,13 +219,14 @@ events:
         plausibility: real
         outcomeText: >-
           Carter and Brezhnev embrace in Vienna. In Washington, the Senate debate begins, and critics count the
-          Soviet brigades in Africa.
+          Soviet and Cuban interventions in Africa.
         effects: { world.nuclearRisk: -3, world.tension: -2, relations.SUN:USA: 5 }
         setFlags: [salt_ii_signed]
       - id: no_treaty
-        label: Hold off
-        description: Delay signing until Moscow restrains its interventions in the Third World.
-        plausibility: speculative
+        label: Hold off, and make the case
+        description: Refuse further concessions and argue publicly that Moscow's terms would jeopardise national security, postponing the treaty.
+        plausibility: real
+        plausibilityNote: In November 1978 Brzezinski set out two basic options for Carter, to get an agreement quickly or to make publicly the case that he would not make concessions that jeopardised national security.
         outcomeText: >-
           The treaty waits. Hardliners in both capitals are pleased, and the arms race runs on without limits.
         effects: { world.nuclearRisk: 2, world.tension: 2, relations.SUN:USA: -5 }
@@ -235,7 +246,7 @@ events:
         requests for Soviet troops; Premier Alexei Kosygin declined, and Moscow sent military aid but not troops. In
         October forces loyal to Hafizullah Amin killed Taraki, infuriating Moscow, which began massing units on the
         border. By winter the Afghan army could not protect the government.
-      actors: [Leonid Brezhnev, Alexei Kosygin, Hafizullah Amin, Babrak Karmal]
+      actors: [Leonid Brezhnev, Alexei Kosygin, Yuri Andropov, Andrei Gromyko, Hafizullah Amin, Babrak Karmal]
       background: >-
         In December 1978 Taraki and Amin signed a friendship treaty in Moscow that allowed direct Soviet military
         aid if the insurgency threatened the regime. By mid-1979 Moscow was looking to replace them, and sent combat
@@ -260,9 +271,10 @@ events:
       - id: invade
         label: Send in the army
         description: Take control of Kabul, remove Amin and install Babrak Karmal.
-        proposedBy: Leonid Brezhnev
+        proposedBy: Yuri Andropov, Andrei Gromyko and the Defence Minister
         historical: true
         plausibility: real
+        plausibilityNote: The three decision-makers in Moscow who pressed hardest for an invasion were Andropov, Gromyko and the Defence Minister; Brezhnev was indecisive.
         outcomeText: >-
           Soviet paratroopers seize Kabul in days, and Amin dies in his palace. Then the mountains rise against
           them, and the world condemns Moscow.

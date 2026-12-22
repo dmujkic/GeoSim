@@ -72,12 +72,12 @@ events:
 
       - id: no_military_aid
         label: Humanitarian aid only
-        description: Ask Congress for no military aid, give only humanitarian aid, and negotiate the departure of those who want to leave.
+        description: Ask Congress for no military aid and concentrate on economic and humanitarian aid, following the mood in Congress.
         plausibility: real
-        plausibilityNote: On 8–9 April 1975 Kissinger set out asking for no military aid, following the mood in Congress, as one of the options before Ford, though he argued against it.
+        plausibilityNote: At the National Security Council meeting of 9 April 1975 Kissinger set out asking for no military aid, following the mood in Congress, as one of the options before Ford, though he argued it would trigger an immediate collapse.
         outcomeText: >-
-          Washington says it has done enough. Saigon's army loses heart even faster, and the end comes in weeks, but
-          the evacuation is negotiated rather than improvised.
+          Washington says it has done enough. Saigon's army loses heart even faster, the end comes in weeks, and the
+          Americans and Vietnamese still in Saigon are left to get out as best they can.
         effects: { USA.stability: -2, world.tension: -2, VNM.stability: 10, relations.RVN:USA: -20 }
         endWar: vietnam_final_war
         setFlags: [vietnam_unified, saigon_aid_refused]
