@@ -61,7 +61,13 @@ export function createWorld(content: ContentBundle, phaseId: number, previous?: 
     for (const war of start.wars) {
       if (isNew(war.sides.flat()) && !world.wars.some((w) => w.id === war.id)) world.wars.push(clone(war));
     }
-    return phase.transition ? applyEffect(world, phase.transition, { eventId: `phase${phase.id}`, optionId: 'transition' }) : world;
+    if (!phase.transition) return world;
+    const { conditional = [], ...base } = phase.transition;
+    const source = { eventId: `phase${phase.id}`, optionId: 'transition' };
+    const applies = conditional.filter((part) => evaluate(part.if, world));
+    let w = applyEffect(world, base, source);
+    for (const { if: _if, ...part } of applies) w = applyEffect(w, part, source);
+    return w;
   }
   const init = clone(phase.historicalStart);
   return {

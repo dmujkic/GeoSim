@@ -194,7 +194,13 @@ export interface PhaseDef {
    * Real changes between the previous phase and this one that the previous phase has no events for.
    * Applied only when a world continues from the previous phase; `historicalStart` already includes them.
    */
-  transition?: Effect;
+  transition?: Transition;
+}
+
+/** A phase transition: effects for every continued world, plus parts that apply only where their condition holds. */
+export interface Transition extends Effect {
+  /** Each part applies where its `if` holds, judged on the world before the transition (e.g. a change history had but a player's world may not). */
+  conditional?: (Effect & { if: Condition })[];
 }
 
 export interface FlagDef {

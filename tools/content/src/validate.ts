@@ -115,7 +115,15 @@ export function validateContent(b: ContentBundle): Issue[] {
       if (warSeen.has(w.id)) error(`${where} wars: duplicate war id "${w.id}"`);
       warSeen.add(w.id);
     }
-    if (phase.transition) checkEffect(phase.transition, `${where} transition`, '');
+    if (phase.transition) {
+      const { conditional = [], ...base } = phase.transition;
+      checkEffect(base, `${where} transition`, '');
+      conditional.forEach((part, i) => {
+        checkCondition(part.if, `${where} transition, conditional part ${i + 1}`, '');
+        const { if: _if, ...effect } = part;
+        checkEffect(effect, `${where} transition, conditional part ${i + 1}`, '');
+      });
+    }
     currentPhase = undefined;
   }
   for (const c of b.countries) {

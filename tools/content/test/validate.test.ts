@@ -508,7 +508,11 @@ describe('validateContent', () => {
       b.phases.push({ ...structuredClone(b.phases[0]!), id: 2, start: '1947-01', end: '1947-12' });
       b.phases[1]!.historicalStart.relations = { 'SUN:USA': 20 };
       b.phases[1]!.historicalStart.countries.TWN = { ...b.phases[0]!.historicalStart.countries.USA! };
-      b.phases[1]!.transition = { effects: { 'XYZ.economy': 1 }, setFlags: ['nope'] };
+      b.phases[1]!.transition = {
+        effects: { 'XYZ.economy': 1 },
+        setFlags: ['nope'],
+        conditional: [{ if: { flag: 'nope_either' }, setCountry: { QQQ: { government: 'democracy' } } }],
+      };
     });
     expect(errors(b)).toEqual(
       expect.arrayContaining([
@@ -516,6 +520,8 @@ describe('validateContent', () => {
         'Country "GTM" starts in phase 3, which does not exist',
         'Phase 2 transition: unknown country "XYZ"',
         'Phase 2 transition: unknown flag "nope"',
+        'Phase 2 transition, conditional part 1: unknown flag "nope_either"',
+        'Phase 2 transition, conditional part 1: unknown country "QQQ"',
       ]),
     );
   });

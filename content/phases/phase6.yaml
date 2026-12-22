@@ -16,9 +16,13 @@ start: 1980-01
 end: 1991-12
 # Changes by 1980 that phase 5 has no events for, applied when a world continues from phase 5.
 transition:
-  effects: { CHN.stability: 25, CHN.economy: 5, PAK.freedom: -20, KOR.freedom: -10, HUN.stability: 25 }
-  setCountry:
-    KOR: { government: military rule }
+  effects: { CHN.stability: 25, CHN.economy: 5, PAK.freedom: -20, HUN.stability: 25 }
+  # Chun Doo-hwan's coup was South Korea's; a Korea united under the communist North (phase 2) has no such coup.
+  conditional:
+    - if: { not: { flag: korea_unified_north } }
+      effects: { KOR.freedom: -10 }
+      setCountry:
+        KOR: { government: military rule }
 historicalStart:
   world: { tension: 73, nuclearRisk: 26, decolonization: 76 }
   flags: [algeria_independent, algeria_self_determination, algerian_war, angola_covert_aid, angola_independent, aswan_offer_withdrawn, bandung_nonalignment, bangladesh_independent, baruch_plan, bay_of_pigs, berlin_airlift, berlin_talks_1959, berlin_wall, biafra_relief_coordinator, border_ceasefire_1969, brezhnev_leader, british_withdrawal_palestine, camp_david_accords, canal_nationalised, castro_cuba, checkpoint_backchannel, chile_covert_action, chile_junta_backed, china_aid_ended, china_attacked_vietnam, china_bomb, china_in_korea, china_mediation, cuba_embargo, cuba_quarantine, cubans_in_angola, cultural_revolution, cyprus_divided, czech_coup, daoud_republic, diem_overthrown, dien_bien_phu_fallen, dutch_police_action, dutch_second_offensive, east_german_rising_crushed, ecsc_founded, edc_rejected, egypt_israel_peace, eisenhower_doctrine, elysee_accords, evian_accords, france_out_of_nato_command, germany_divided, germany_rebuilding, ghana_independent, great_leap, greek_border_closed, guatemala_coup, hbomb_program, helsinki_final_act, hostage_crisis, hungary_crushed, india_partitioned, indochina_war, indonesia_army_aided, indonesia_independent, indopak_1965_ceasefire, iran_coup_1953, iran_crisis_un, iran_oil_boycott, iran_revolution, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, japan_treaty, kashmir_ceasefire, kashmir_war, kenya_emergency, kenya_emergency_ended, korea_crossed_38th, korea_intervention, korea_occupation_zones, korea_separate_elections, korean_armistice, lebanon_marines, lumumba_removed, macarthur_relieved, marshall_plan, marshall_soviet_boycott, missile_crisis_resolved, nato_founded, nixon_china, npt_signed, nsc68_adopted, occupation_zones, october_alert, ogaden_restraint, ostpolitik_treaties, panama_treaties, paris_accords, peng_purged, polish_october, prague_invaded, prc_proclaimed, salt_i, salt_ii_signed, sandinistas_in_power, saur_revolution, secret_speech, shah_admitted, shuttle_diplomacy, sino_soviet_split, six_day_war, soviet_afghan_war, soviet_bomb, soviet_thaw, space_race, stalin_note_rejected, suez_invasion, suez_withdrawal, taiwan_1958_resupplied, taiwan_treaty, territories_occupied_1967, test_ban_treaty, tet_de_escalation, tito_split, tonkin_resolution, truman_doctrine, u2_no_apology, us_china_relations, us_tilt_1971, vietnam_partitioned, vietnam_unified, vietnam_war_american, vietnamization, warsaw_pact, west_germany_in_nato, yom_kippur_airlift, yom_kippur_war]

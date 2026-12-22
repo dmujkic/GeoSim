@@ -75,6 +75,10 @@ Later events must read true in the world the player made, not only in history.
 - **Outcome branches.** An option's `branches` change its result in a world that differs from history: the
   first branch whose `if` holds (judged before the option's effects) adds its effects and replaces the
   outcome text. No branch of a historical option may apply on the historical path.
+- **Phase transitions.** A phase's `transition` adds the real changes between two phases that no event covers, to
+  every world continuing from the phase before. A change history had but a player's world may lack goes under
+  `conditional`, with an `if` judged on the world before the transition (for example South Korea's military rule
+  after Chun's 1979 coup, not in a Korea the North unified).
 - Thresholds are game design. Check how often they bite across random playthroughs before settling on them:
   a closure or branch that never happens is dead content.
 - `unavailableNote` and branch texts describe the player's world; like other outcome text they need no

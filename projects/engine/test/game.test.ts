@@ -80,6 +80,37 @@ describe('createWorld', () => {
     expect(createWorld(content, 2).countries.DEU!.military).toBe(start2.countries.DEU!.military);
   });
 
+  it('applies conditional parts of a transition only where their condition holds before it', () => {
+    const phase1 = fixtureContent.phases[0]!;
+    const content: ContentBundle = {
+      ...fixtureContent,
+      phases: [
+        phase1,
+        {
+          ...phase1, id: 2, name: 'Phase 2', start: '1947-01', end: '1947-12', historicalStart: clone(phase1.historicalStart),
+          transition: {
+            effects: { 'DEU.military': 5 },
+            conditional: [
+              { if: { not: { flag: 'germany_neutral' } }, setCountry: { DEU: { government: 'democracy' } } },
+              // Judged on the world before the transition, so a flag the base sets does not count.
+              { if: { flag: 'transition_flag' }, effects: { 'DEU.economy': 50 } },
+            ],
+            setFlags: ['transition_flag'],
+          },
+        },
+      ],
+    };
+    const prev = { ...createWorld(content, 1), date: '1946-12' };
+    const w = createWorld(content, 2, prev);
+    expect(w.countries.DEU!.military).toBe(prev.countries.DEU!.military + 5);
+    expect(w.countries.DEU!.government).toBe('democracy');
+    expect(w.countries.DEU!.economy).toBe(prev.countries.DEU!.economy);
+    const neutral = { ...prev, flags: [...prev.flags, 'germany_neutral'].sort() };
+    const n = createWorld(content, 2, neutral);
+    expect(n.countries.DEU!.government).toBe(prev.countries.DEU!.government);
+    expect(n.countries.DEU!.military).toBe(prev.countries.DEU!.military + 5);
+  });
+
   it('normalizes relation keys from the historical start', () => {
     const phase = fixtureContent.phases[0]!;
     const content: ContentBundle = {
