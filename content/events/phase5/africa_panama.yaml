@@ -24,8 +24,8 @@ events:
       think Angola mattered.
     whatHappened: >-
       The United States supplied aid and training to the FNLA and UNITA. Angola became independent on
-      11 November 1975. South African forces entered the south in October in support of UNITA, and Cuba sent
-      troops to stop them. Congress rejected Ford's request for more money, South Africa withdrew in spring 1976,
+      11 November 1975. South African forces entered the south in October in support of UNITA, an intervention the
+      United States had encouraged, and Cuba sent troops to stop them. Congress rejected Ford's request for more money, South Africa withdrew in spring 1976,
       and the MPLA remained the government; UNITA fought on until Savimbi's death in 2002.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "The Angola Crisis 1974–75"'
@@ -34,12 +34,18 @@ events:
       - citation: 'Wikipedia, "Angolan War of Independence"'
         url: https://en.wikipedia.org/wiki/Angolan_War_of_Independence
         accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume XXVIII, Southern Africa, Document 113'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v28/d113
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume XXVIII, Southern Africa, Document 115'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v28/d115
+        accessed: 2026-12-22
     codexLinks: [gerald_ford, henry_kissinger, fidel_castro]
     review: { status: draft }
     options:
       - id: covert_aid
         label: Arm the FNLA and UNITA
-        description: Send secret aid and training to the MPLA's rivals.
+        description: Send aid and training to the MPLA's rivals.
         historical: true
         plausibility: real
         outcomeText: >-
@@ -50,8 +56,10 @@ events:
         setCountry: { AGO: { government: MPLA one-party state, alignment: east, alignmentStrength: 60 } }
       - id: stay_out
         label: Stay out
-        description: Leave Angola's civil war to the Angolans and press Moscow to do the same.
-        plausibility: speculative
+        description: Stay out and let events take their course, pressing Moscow to do the same.
+        proposedBy: Under Secretary Joseph Sisco and State Department Africa officials
+        plausibility: real
+        plausibilityNote: Neutrality was the first option in the June 1975 interagency study presented to Ford; on 14 July Sisco argued that American interests in Angola did not warrant covert action.
         outcomeText: >-
           The MPLA takes Luanda and wins recognition across Africa. With no superpower rival to fight, the war in
           the south stays smaller, and Washington avoids the apartheid connection.

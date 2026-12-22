@@ -1,0 +1,118 @@
+events:
+  - id: nuclear_brink_1970s
+    type: systemic
+    window: { from: 1973-06, to: 1979-12 }
+    decider: USA
+    requires: { var: world.nuclearRisk, gte: 48 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    title: The nuclear alert
+    summary: In this world the risk of nuclear war has climbed far beyond its level in real history. Both sides' forces are on alert.
+    context:
+      whyNow: >-
+        Crisis after crisis has pushed the superpowers toward nuclear war. Missiles stand ready on both sides,
+        and any alert could end in catastrophe.
+      actors: [Leonid Brezhnev]
+    historiansDebate: >-
+      In real history the closest call of these years came in October 1973, when the United States put its nuclear
+      forces on worldwide alert during the Arab–Israeli war; the crisis eased the same day.
+    whatHappened: >-
+      Real history did not reach this point in these years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The 1973 Arab-Israeli War"'
+        url: https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: talks
+        label: Call for emergency talks
+        description: Propose an urgent summit on limiting nuclear forces.
+        plausibility: speculative
+        outcomeText: The leaders meet, and the alerts are lifted. Nothing is solved, but no one fires.
+        effects: { world.nuclearRisk: -10, world.tension: -6, relations.SUN:USA: 8 }
+        setFlags: [nuclear_talks_1970s]
+      - id: build_up
+        label: Build more missiles
+        description: Answer strength with strength.
+        plausibility: speculative
+        outcomeText: The arsenals grow, and the danger with them.
+        effects: { world.nuclearRisk: 4, world.tension: 3, USA.economy: -4 }
+        setFlags: [missile_build_up_1970s]
+  - id: malaise_crisis
+    type: systemic
+    window: { from: 1973-06, to: 1979-12 }
+    decider: USA
+    requires: { var: USA.stability, lte: 50 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    title: America in crisis
+    summary: In this world inflation, scandal and setbacks abroad have shaken America far more than in real history.
+    context:
+      whyNow: >-
+        Rising prices, lost wars and distrust of Washington have left the country angrier and more divided than in
+        real history.
+      actors: [Gerald Ford, Jimmy Carter]
+    historiansDebate: >-
+      In real history the oil embargo of 1973–74 brought high inflation and stagnation to oil importers, and the
+      Watergate scandal weakened and distracted Nixon.
+    whatHappened: >-
+      Real history did not reach this point in these years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Oil Embargo, 1973–1974"'
+        url: https://history.state.gov/milestones/1969-1976/oil-embargo
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "Ending the Vietnam War, 1969–1973"'
+        url: https://history.state.gov/milestones/1969-1976/ending-vietnam
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: austerity
+        label: Fight inflation first
+        description: Cut spending and squeeze inflation out, whatever the cost in jobs.
+        plausibility: speculative
+        outcomeText: Prices steady after a hard recession. The anger fades slowly.
+        effects: { USA.stability: 4, USA.economy: -3 }
+        setFlags: [us_austerity_1970s]
+      - id: retrench
+        label: Pull back from commitments abroad
+        description: Cut overseas commitments and focus on problems at home.
+        plausibility: speculative
+        outcomeText: The mood at home lifts a little, and America's allies worry.
+        effects: { USA.stability: 6, world.tension: -2, relations.GBR:USA: -3, relations.DEU:USA: -3 }
+        setFlags: [us_retrenchment_1970s]
+  - id: bloc_crisis_1970s
+    type: systemic
+    window: { from: 1973-06, to: 1979-12 }
+    decider: SUN
+    requires: { var: SUN.stability, lte: 52 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    title: Cracks in the Soviet bloc
+    summary: In this world the Soviet leadership has been badly weakened. Allies and dissidents test their freedom.
+    context:
+      whyNow: >-
+        Setbacks have weakened the Kremlin far more than in real history, and its allies in Eastern Europe sense
+        it.
+      actors: [Leonid Brezhnev]
+    historiansDebate: >-
+      In real history dissidents in the Soviet Union and Eastern Europe used the human rights commitments of the
+      Helsinki Final Act of 1975 to speak more openly, setting up groups to monitor violations.
+    whatHappened: >-
+      Real history did not reach this point in these years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Helsinki Final Act, 1975"'
+        url: https://history.state.gov/milestones/1969-1976/helsinki
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: tighten
+        label: Tighten control
+        description: Arrest the dissidents and hold the allies close.
+        plausibility: speculative
+        outcomeText: Order returns, enforced.
+        effects: { SUN.stability: 8, SUN.freedom: -6, world.tension: 2 }
+        setFlags: [bloc_tightened_1970s]
+      - id: loosen
+        label: Loosen the reins
+        description: Give the allies more room.
+        plausibility: speculative
+        outcomeText: The pressure eases, and the hardliners grumble.
+        effects: { SUN.stability: 4, SUN.economy: -2, POL.freedom: 5, CSK.freedom: 5 }
+        setFlags: [bloc_loosened_1970s]

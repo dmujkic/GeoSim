@@ -17,16 +17,15 @@ events:
       background: >-
         Nixon had won Saigon's acceptance of the Paris accords with letters promising American military support if
         Hanoi violated them; both sides understood this to mean the return of the B-52s. Congress was reluctant to
-        re-enter the war, the economy was strained, and the Watergate scandal had weakened Nixon before his
-        resignation.
+        re-enter the war, the economy was strained, and the Watergate scandal had weakened and distracted Nixon.
     historiansDebate: >-
       Nixon's commitments to Saigon were not upheld, because of congressional reluctance, economic constraints and
       Watergate. In Saigon, Ambassador Graham Martin and others still believed in a negotiated solution and wanted
-      the evacuation kept quiet to avoid panic, which put him at odds with the Pentagon.
+      the evacuation kept quiet and orderly to prevent chaos, which put him at odds with the Pentagon.
     whatHappened: >-
-      Operation Frequent Wind, the largest helicopter evacuation in history, took about 7,000 people out of Saigon
-      on 29–30 April, almost all the remaining Americans and thousands of South Vietnamese associated with the
-      government. On 30 April North Vietnamese tanks rolled through the gate of the Presidential Palace. Vietnam was
+      Operation Frequent Wind on 29–30 April evacuated almost all the remaining Americans and tens of thousands of
+      South Vietnamese associated with the government; about 7,000 people were lifted out of Saigon in the largest
+      helicopter evacuation in history. On 30 April North Vietnamese tanks rolled through the gate of the Presidential Palace. Vietnam was
       unified under one regime for the first time since 1954.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "Ending the Vietnam War, 1969–1973"'
@@ -34,6 +33,12 @@ events:
         accessed: 2026-12-22
       - citation: 'Wikipedia, "Fall of Saigon"'
         url: https://en.wikipedia.org/wiki/Fall_of_Saigon
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume X, Vietnam, January 1973–July 1975, Document 210'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v10/d210
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume X, Vietnam, January 1973–July 1975, Document 212'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v10/d212
         accessed: 2026-12-22
     codexLinks: [gerald_ford, henry_kissinger]
     review: { status: draft }
@@ -45,7 +50,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Congress will not pay for a lost war. Helicopters lift the last Americans off the embassy roof, and
+          Congress will not move. Helicopters lift the last Americans off the embassy roof, and
           North Vietnamese tanks roll into the palace grounds. The war is over.
         effects: { USA.stability: -4, world.tension: -2, VNM.stability: 10, relations.USA:VNM: -10 }
         endWar: vietnam_final_war
@@ -53,9 +58,10 @@ events:
         setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } }
       - id: bombers_back
         label: Send back the B-52s
-        description: Keep Nixon's promise and return American bombers to the war.
-        plausibility: speculative
-        plausibilityNote: Nixon's letters promised Saigon a strong American reaction, understood as the recommitment of B-52s; by 1975 Congress was unwilling to re-enter the war.
+        description: Keep Nixon's promise, return American bombers to the war and mine North Vietnam's ports.
+        proposedBy: an NSC staff options paper, 7 April 1975
+        plausibility: real
+        plausibilityNote: An NSC staff memo of 7 April 1975 listed reinvolving US forces, with B-52s and the mining of North Vietnam's ports, among its options, warning of a negative reaction in Congress.
         outcomeText: >-
           The bombers slow the offensive for a few weeks while Congress and the White House fight over the war
           powers. Without money, Saigon's army cannot hold, and the end comes in the autumn.
@@ -64,13 +70,26 @@ events:
         later:
           - { in: 6m, endWar: vietnam_final_war, setFlags: [vietnam_unified], setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } } }
 
+      - id: no_military_aid
+        label: Humanitarian aid only
+        description: Ask Congress for no military aid, give only humanitarian aid, and negotiate the departure of those who want to leave.
+        plausibility: real
+        plausibilityNote: On 8–9 April 1975 Kissinger set out asking for no military aid, following the mood in Congress, as one of the options before Ford, though he argued against it.
+        outcomeText: >-
+          Washington says it has done enough. Saigon's army loses heart even faster, and the end comes in weeks, but
+          the evacuation is negotiated rather than improvised.
+        effects: { USA.stability: -2, world.tension: -2, VNM.stability: 10, relations.RVN:USA: -20 }
+        endWar: vietnam_final_war
+        setFlags: [vietnam_unified, saigon_aid_refused]
+        setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } }
+
   - id: helsinki_final_act
     type: anchor
     window: { from: 1975-07, to: 1975-07 }
     location: { country: SUN, point: [24.94, 60.17] }
-    decider: SUN
+    decider: USA
     title: The Helsinki bargain
-    summary: After two years of talks, 35 nations are ready to sign the Final Act of the European security conference. Moscow gains recognition of its borders, but must accept human rights commitments.
+    summary: After two years of talks, 35 nations are ready to sign the Final Act of the European security conference. Moscow gains recognition of its borders, and accepts human rights commitments. Should President Ford go to Helsinki and sign?
     context:
       whyNow: >-
         Talks that began in Helsinki in 1972 and continued in Geneva from 1973 have produced a Final Act, to be
@@ -87,7 +106,8 @@ events:
       effect acknowledged Soviet domination of Eastern Europe and the annexation of Estonia, Latvia and Lithuania.
       Its third basket proved important to dissidents in Eastern Europe and the Soviet Union.
     whatHappened: >-
-      Every European country except Albania signed, with the United States and Canada. Activists set up Helsinki
+      Nearly every European state signed (Albania did not), with the United States and Canada. Ford said American
+      policy on the Baltic states would not change. Activists set up Helsinki
       monitoring groups in the Soviet Union and across Europe to track violations, and follow-up meetings in
       Belgrade (1977–78) introduced a review process. The Helsinki process later contributed to the end of Soviet
       dominance in Eastern Europe.
@@ -103,8 +123,8 @@ events:
     options:
       - id: sign
         label: Sign the Final Act
-        description: Accept the human rights basket as the price of recognised borders.
-        proposedBy: Leonid Brezhnev
+        description: Go to Helsinki and sign, trading recognition of borders for commitments on human rights.
+        proposedBy: Gerald Ford
         historical: true
         plausibility: real
         outcomeText: >-
@@ -112,12 +132,16 @@ events:
           broken Helsinki promise, and the West listens.
         effects: { world.tension: -5, relations.SUN:USA: 5, SUN.freedom: 2 }
         setFlags: [helsinki_final_act]
-      - id: refuse_basket_three
-        label: Refuse the human rights basket
-        description: Insist on recognition of borders without commitments on human rights and the free movement of people.
-        plausibility: speculative
+      - id: delay_summit
+        label: Delay the summit
+        description: Put off the final summit until every open question has been settled.
+        proposedBy: several US senators
+        plausibility: real
+        plausibilityNote: Several senators wrote to Ford asking that the final summit be delayed until all matters had been settled.
         outcomeText: >-
-          The conference stalls. Détente loses its showpiece, and Western critics who called it a one-way street
-          feel vindicated.
-        effects: { world.tension: 2, relations.SUN:USA: -5 }
+          The summit is postponed, and Moscow protests. Months of extra bargaining bring small gains, and the
+          document is finally signed in a colder atmosphere.
+        effects: { world.tension: 1, relations.SUN:USA: -4 }
         setFlags: [helsinki_failed]
+        later:
+          - { in: 9m, setFlags: [helsinki_final_act], effects: { world.tension: -3, SUN.freedom: 2 } }
