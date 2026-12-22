@@ -41,7 +41,7 @@ events:
         url: https://en.wikipedia.org/wiki/Falklands_War
         accessed: 2026-12-22
     codexLinks: [ronald_reagan, margaret_thatcher]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: fight
         label: Refuse the terms
@@ -133,7 +133,7 @@ events:
         url: https://en.wikipedia.org/wiki/Sabra_and_Shatila_massacre
         accessed: 2026-12-22
     codexLinks: [menachem_begin, ronald_reagan]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: return
         label: Send the Marines back

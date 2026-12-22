@@ -35,7 +35,7 @@ events:
       - citation: 'Wikipedia, "Chernobyl disaster"'
         url: https://en.wikipedia.org/wiki/Chernobyl_disaster
         accessed: 2026-12-22
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: brief_statement
         label: A short, calming statement

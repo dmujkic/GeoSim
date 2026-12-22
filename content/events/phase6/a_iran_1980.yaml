@@ -48,7 +48,7 @@ events:
         url: https://en.wikipedia.org/wiki/Algiers_Accords_(1981)
         accessed: 2026-12-22
     codexLinks: [jimmy_carter, zbigniew_brzezinski, cyrus_vance, ruhollah_khomeini, ronald_reagan]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: rescue
         label: Send in the rescue team
@@ -132,7 +132,7 @@ events:
         url: https://en.wikipedia.org/wiki/Iraqi_invasion_of_Iran
         accessed: 2026-12-22
     codexLinks: [jimmy_carter, zbigniew_brzezinski, saddam_hussein]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: shield_saudis
         label: Neutral, but shield the Saudis

@@ -109,7 +109,7 @@ Plan 6 (`docs/superpowers/plans/2026-12-22-plan-6-phase4-content.md`) added phas
 
 Plan 7 (`docs/superpowers/plans/2026-12-22-plan-7-phase5-content.md`) added phase 5 "Détente and its cracks" (1973–1979): 24 events, 10 encyclopedia entries, Afghanistan and Angola as countries (Angola drawn only once independent in the player's world), a 1973–1979 map, and real alternatives from FRUS and other sources for every decision but one; see `docs/research/phase5-fact-check.md`. Open:
 
-- Phase 5 ends, as history did, with Soviet troops entering Afghanistan in December 1979. No war is started for it (the insurgents are not a country in the game); phase 6 must model the war and the American response (sanctions, the Olympic boycott, SALT II withdrawn, aid to the insurgents). The hostage crisis is also still running.
+- ~~Phase 6 must model the Afghan war, the American response and the hostage crisis.~~ Done in plan 8 (see below).
 - The map draws a unified Vietnam from April 1975 in every world, because CShapes has one unit for it from then on. In the one path where the South survives past April 1975 (bombers rushed in after phase 4's "bombing only"), the map shows it united a few months early.
 - ~~Daoud's coup of July 1973 has no event.~~ It is an anchor since content 0.8.0.
 - Phase 5 alternatives feed few later phase 5 events (the airlift decides the embargo; a carrier in the Horn colours SALT II). Phase 6 should read more of them (Camp David or Geneva, the Shah kept out, Kabul cut off, China normalisation delayed).
@@ -137,3 +137,25 @@ now takes about three minutes. Open:
   them all; if play-testing finds that heavy, cap or merge them.
 - `content:check:production` warns about notes and branches that read flags only draft events set; with no
   drafts left this is quiet again, but new drafts will bring such warnings back until they are verified.
+
+## After plan 8
+
+Plan 8 (`docs/superpowers/plans/2026-12-22-plan-8-phase6-content.md`) added phase 6 "Endgame" (1980–1991), the last
+phase: 36 events (29 anchors, 4 variants and echoes, 3 systemic), 19 encyclopedia entries, Iraq and Argentina as
+countries, and a 1980–1991 map on which Germany's unification and the Soviet breakup appear only where they happen
+(map entries without a country, by `ifFlag`). The map build now keeps units drawn with earlier borders (`shapeAt`).
+Every event was checked independently and every fix re-checked; see `docs/research/phase6-fact-check.md`. The last
+report says the game ends there. Open:
+
+- The Soviet–Afghan war is a flag, not a war object (wars need a country on each side), and has no recurring cost
+  while it lasts; its costs sit in the events around it. In a world without Gorbachev (`grishin_leader` without the
+  later succession) it runs to the end of 1991.
+- A world without Gorbachev is thin after 1986: no Polish, German or Soviet events for 1990–91, only notes.
+- At the end of 1991 several governments keep their 1980 labels although they changed in history (Chile, South
+  Korea, Pakistan, Guatemala): no events cover those transitions.
+- Ukraine, Kazakhstan, Armenia and Azerbaijan stay inside the Soviet unit on the map even after dissolution: CShapes
+  starts them on 26 December 1991, which the month rule counts as 1992.
+- Yugoslavia keeps its communist government label in 1991; Macedonia stays part of it in every world.
+- The systemic US slump (`western_slump_1980s`, USA stability ≤ 36) is reached by only one single deviation (the
+  Gulf "sanctions only" option); tuning US stability effects later can make it unreachable.
+- Running four drafting or checking agents at once hit the 5-hour usage limit once; two at a time was enough.

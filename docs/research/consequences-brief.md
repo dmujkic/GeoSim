@@ -38,5 +38,5 @@ Read first: content/GUIDELINES.md (especially "Consequences"), and a few existin
 Done (content 0.8.0, merged to main): consequences for every phase 1–5 alternative except `nicaragua_1979:oas_force`
 (no later event until phase 6); Kenya's real alternative; Indonesia 1965, Biafra 1969, Daoud 1973 and five
 variants/echoes fact-checked and `ai-verified`; final review fixed; explorer plays off-history events' options.
-Left for phase 6: model the Afghan war and the hostage crisis, and read the phase 5 choices (see
-`docs/superpowers/follow-ups.md`).
+Phase 6 (plan 8, content 0.9.0) models the Afghan war and the hostage crisis and reads the phase 5 choices; the
+Nicaragua OAS force is now read by the 1984 Contras event.

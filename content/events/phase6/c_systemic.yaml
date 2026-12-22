@@ -23,7 +23,7 @@ events:
       - citation: 'National Security Archive, "The 1983 War Scare Declassified and For Real", Briefing Book (2021)'
         url: https://nsarchive.gwu.edu/briefing-book/aa83/2021-02-17/able-archer-war-scare-potentially-disastrous
         accessed: 2026-12-22
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: hotline_talks
         label: Open emergency talks
@@ -62,7 +62,7 @@ events:
       - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
         url: https://history.state.gov/milestones/1989-1992/fall-of-communism
         accessed: 2026-12-22
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: crack_down
         label: Restore order
@@ -108,7 +108,7 @@ events:
         url: https://history.state.gov/milestones/1989-1992/foreword
         accessed: 2026-12-22
     codexLinks: [george_hw_bush]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: cut_back
         label: Bring the troops home

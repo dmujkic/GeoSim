@@ -49,7 +49,7 @@ events:
         url: https://en.wikipedia.org/wiki/Mikhail_Gorbachev
         accessed: 2026-12-22
     codexLinks: [leonid_brezhnev, mikhail_gorbachev, boris_yeltsin]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: gorbachev
         label: Choose Gorbachev
@@ -109,7 +109,7 @@ events:
         url: https://en.wikipedia.org/wiki/Viktor_Grishin
         accessed: 2026-12-22
     codexLinks: [mikhail_gorbachev]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: hold_course
         label: Hold the course

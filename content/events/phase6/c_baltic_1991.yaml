@@ -53,7 +53,7 @@ events:
         url: https://en.wikipedia.org/wiki/1991_Soviet_coup_attempt
         accessed: 2026-12-22
     codexLinks: [mikhail_gorbachev, boris_yeltsin, george_hw_bush, nicolae_ceausescu]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: halt
         label: Halt the operation

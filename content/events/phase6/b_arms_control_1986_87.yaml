@@ -46,7 +46,7 @@ events:
         url: https://en.wikipedia.org/wiki/Reykjav%C3%ADk_Summit
         accessed: 2026-12-22
     codexLinks: [ronald_reagan, mikhail_gorbachev, strategic_defense_initiative, inf_treaty]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: keep_sdi
         label: Keep SDI free
@@ -127,7 +127,7 @@ events:
         url: https://history.state.gov/milestones/1981-1988/u.s.-soviet-relations
         accessed: 2026-12-22
     codexLinks: [ronald_reagan, mikhail_gorbachev, inf_treaty, contras]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: untie
         label: Offer a separate missile treaty
