@@ -18,6 +18,7 @@ considered, with exact quotations.
 | A, 1973–74 | 6 events, 3 entries | 14 | 0 | supported, except Chile's new alternative, which credited NSC staff with a State Department draft cable; corrected |
 | B, 1975–78 | 5 events, 4 entries | 13 | 1 (Albania and Andorra) | supported, except Saigon's no-aid option, which wrongly promised a negotiated exit (Kissinger said it would make evacuating Vietnamese impossible); corrected |
 | C, 1978–79 | 9 events, 3 systemic, 3 entries | 13 (among them a Soviet invasion credited to Brezhnev, whom the source calls indecisive) | 0 | supported after minor rewording |
+| Final review | 1 new echo | 1 (a date not in its source) | 0 | corrected |
 
 Real alternatives found in FRUS and other sources include:
 - South Vietnam's president telling Haig that he could be a hero if he rejected the Paris agreement.
@@ -54,6 +55,6 @@ The final review (on the strongest model) found texts that earlier choices could
 Angola and Ethiopia after Castro's fall, Deng's American visit, Nixon's promises after Saigon's rejection of
 Paris, an oil embargo without an airlift, SALT II as a second treaty after SALT I was refused, Greece's junta
 missing from the starting world, and a South Vietnam that lived on unchanged where America sent no troops. All
-were fixed; the one new echo reuses wording already in its checked source.
+were fixed. The new echo was checked separately against its source, and one unsupported date was corrected.
 
 All 24 phase 5 events are `ai-verified`.
