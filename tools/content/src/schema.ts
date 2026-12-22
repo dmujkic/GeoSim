@@ -73,6 +73,7 @@ export const eventSchema = z.strictObject({
   title: text,
   summary: text,
   context: z.strictObject({ whyNow: text, actors: z.array(text).min(1), background: text.optional() }).optional(),
+  inYourWorld: z.array(z.strictObject({ if: conditionSchema, text })).min(1).optional(),
   historiansDebate: text.optional(),
   whatHappened: text.optional(),
   sources: z.array(sourceSchema),

@@ -142,6 +142,12 @@ export interface ReviewInfo {
   notes?: string;
 }
 
+/** A line of context shown only in worlds where `if` holds, telling the player how an earlier choice shaped this moment. */
+export interface WorldNote {
+  if: Condition;
+  text: string;
+}
+
 export interface EventDef {
   id: string;
   phase: number;
@@ -155,6 +161,8 @@ export interface EventDef {
   title: string;
   summary: string;
   context?: EventContext;
+  /** Lines shown with the summary in the worlds where their condition holds (all that hold are shown). */
+  inYourWorld?: WorldNote[];
   historiansDebate?: string;
   whatHappened?: string;
   sources: Source[];

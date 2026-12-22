@@ -1,4 +1,4 @@
-import { createWorld, endPhase, findNextEvent, choose, historicalOption, eligibleAt, specificity, optionAvailable, outcomeBranch, evaluate, type Condition, type ContentBundle, type EventDef, type WorldState } from '@geosim/engine';
+import { createWorld, endPhase, findNextEvent, choose, historicalOption, eligibleAt, specificity, optionAvailable, outcomeBranch, evaluate, worldNotes, type Condition, type ContentBundle, type EventDef, type WorldState } from '@geosim/engine';
 
 export interface Exploration {
   baselineFired: Set<string>;
@@ -9,6 +9,8 @@ export interface Exploration {
   premiseGaps: { eventId: string; message: string }[];
   /** Outcome branches no explored path (history, one deviation, or one deviation then that option) applies. */
   unseenBranches: { eventId: string; message: string }[];
+  /** "In your world" notes no explored path shows. */
+  unseenNotes: { eventId: string; message: string }[];
 }
 
 /** What a path is checked against: the fact flags present when each event fired in history. */
@@ -16,11 +18,13 @@ interface PremiseCheck {
   mentions: Map<string, string[] | undefined>;
   historyFacts: Map<string, Set<string>>;
   found: Map<string, { eventId: string; message: string }>;
+  /** Notes (`eventId:index`) shown on some checked path. */
+  notesSeen: Set<string>;
 }
 
 /** The text a player reads as describing their own world (not the notes about real history). */
 function worldText(event: EventDef, world: WorldState): string {
-  const parts = [event.title, event.summary, event.context?.whyNow ?? '', event.context?.background ?? '', ...(event.context?.actors ?? [])];
+  const parts = [event.title, event.summary, event.context?.whyNow ?? '', event.context?.background ?? '', ...(event.context?.actors ?? []), ...worldNotes(world, event)];
   // An outcome branch's text is only shown in the worlds where it applies.
   for (const o of event.options) {
     parts.push(o.label, o.description, o.outcomeText, o.proposedBy ?? '', o.plausibilityNote ?? '');
@@ -92,7 +96,10 @@ function runPath(
     const next = findNextEvent(w, content);
     if (!next) break;
     checkAmbiguity(next.world, content, ambiguities);
-    if (premises) checkPremises(next.event, next.world, premises.check, premises.cause);
+    if (premises) {
+      checkPremises(next.event, next.world, premises.check, premises.cause);
+      (next.event.inYourWorld ?? []).forEach((n, i) => evaluate(n.if, next.world) && premises.check.notesSeen.add(`${next.event.id}:${i}`));
+    }
     facts.set(next.event.id, new Set(next.world.flags.filter((f) => factIds.has(f))));
     const historicalId = historicalOption(next.event).id;
     // A deviation names its event when it can (each event fires at most once in a phase), because an
@@ -154,10 +161,10 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   try {
     const run = runPath(content, phaseId, ambiguities);
     baseline = run.steps;
-    check = { mentions: new Map(content.flags.filter((f) => f.fact).map((f) => [f.id, f.mentions])), historyFacts: run.facts, found: new Map() };
+    check = { mentions: new Map(content.flags.filter((f) => f.fact).map((f) => [f.id, f.mentions])), historyFacts: run.facts, found: new Map(), notesSeen: new Set() };
   } catch (e) {
     errors.push(`Historical baseline failed: ${(e as Error).message}`);
-    return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [], unseenBranches: [] };
+    return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [], unseenBranches: [], unseenNotes: [] };
   }
   // History must play as written: a branch of a historical option may not fire on the historical path.
   let hw = createWorld(content, phaseId);
@@ -170,6 +177,9 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
     }
     const branch = outcomeBranch(next.world, option);
     if (branch !== undefined) errors.push(`Historical path: branch ${branch + 1} of "${next.event.id}:${option.id}" applies, so history would not play as written`);
+    (next.event.inYourWorld ?? []).forEach((n, i) => {
+      if (evaluate(n.if, next.world)) errors.push(`Historical path: note ${i + 1} of "${next.event.id}" ("In your world") applies, but notes are for worlds that differ from history`);
+    });
     hw = choose(next.world, next.event, option.id);
   }
   for (const s of baseline) {
@@ -236,5 +246,8 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
     }
   });
 
-  return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [...check.found.values()], unseenBranches };
+  const unseenNotes = content.events
+    .filter((e) => e.phase === phaseId)
+    .flatMap((e) => (e.inYourWorld ?? []).flatMap((_, i) => (check.notesSeen.has(`${e.id}:${i}`) ? [] : [{ eventId: e.id, message: `"In your world" note ${i + 1} never applies on any explored path` }])));
+  return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [...check.found.values()], unseenBranches, unseenNotes };
 }

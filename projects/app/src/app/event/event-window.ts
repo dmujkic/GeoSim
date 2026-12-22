@@ -1,5 +1,5 @@
 import { afterNextRender, afterRenderEffect, Component, computed, effect, ElementRef, inject, Injector, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
-import { optionAvailable, type CodexEntry, type CountryInfo, type EventDef, type OptionDef, type WorldState } from '@geosim/engine';
+import { optionAvailable, worldNotes, type CodexEntry, type CountryInfo, type EventDef, type OptionDef, type WorldState } from '@geosim/engine';
 import { LinkedText } from '../shared/linked-text';
 import { reportErrorUrl } from '../shared/report-url';
 import { DialogService } from '../shell/dialog.service';
@@ -44,6 +44,9 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
       </header>
 
       <p class="summary">{{ event().summary }}</p>
+      @for (note of notes(); track $index) {
+        <p class="world-note"><span class="tag">In your world</span> <app-linked-text [text]="note" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
+      }
       @if (codexLinks().length) {
         <p class="codex-links">
           In the encyclopedia:
@@ -208,6 +211,12 @@ export class EventWindow {
     const index = this.event().options.findIndex((o) => o.historical);
     afterNextRender(() => this.optionBtns()[index]?.nativeElement.focus(), { injector: this.injector });
   }
+
+  /** The event's "In your world" lines that apply in the world as the decision is made. */
+  protected readonly notes = computed(() => {
+    const world = this.world();
+    return world === null ? [] : worldNotes(world, this.event());
+  });
 
   protected isOpen(option: OptionDef): boolean {
     const world = this.world();

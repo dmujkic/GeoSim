@@ -1,6 +1,7 @@
 import { parsePath, isNumericPath, compareYM, relationKey, codexLinkNames, type ContentBundle, type Condition, type Effect, type OptionDef } from '@geosim/engine';
 import type { Issue } from './issues';
 import { explorePhase } from './explore';
+import { choicesWithoutConsequence } from './impact';
 
 export function validateContent(b: ContentBundle): Issue[] {
   const issues: Issue[] = [];
@@ -174,6 +175,7 @@ export function validateContent(b: ContentBundle): Issue[] {
         (br.later ?? []).forEach((l) => checkEffect(l, `Option "${o.id}" branch ${i + 1} later`, e.id));
       });
     }
+    (e.inYourWorld ?? []).forEach((n, i) => checkCondition(n.if, `"In your world" note ${i + 1}`, e.id));
     if (!e.options.some((o) => !o.requires)) error('Every option has "requires": at least one must always be available', e.id);
     for (const f of e.regardless ?? []) {
       if (!factIds.has(f)) error(`"regardless" names "${f}", which is not a fact flag`, e.id);
@@ -185,6 +187,10 @@ export function validateContent(b: ContentBundle): Issue[] {
   }
 
   currentPhase = undefined;
+  for (const { event, option } of choicesWithoutConsequence(b)) {
+    issues.push({ level: 'warning', eventId: event.id, message: `Choosing "${option.id}" changes no later event: no flag it sets or clears differently from history is read elsewhere` });
+  }
+
   const units = b.mapUnits ?? [];
   const lo = (u: { from?: string }) => u.from ?? '0000-01';
   const hi = (u: { to?: string }) => u.to ?? '9999-12';
@@ -217,6 +223,7 @@ export function validateContent(b: ContentBundle): Issue[] {
     result.ambiguities.forEach((m) => error(m));
     result.premiseGaps.forEach((g) => error(g.message, g.eventId));
     result.unseenBranches.forEach((g) => issues.push({ level: 'warning', ...g }));
+    result.unseenNotes.forEach((g) => issues.push({ level: 'warning', ...g }));
     for (const e of b.events.filter((x) => x.phase === phase.id)) {
       if (e.type === 'anchor' && !result.baselineFired.has(e.id)) {
         error(`Anchor "${e.id}" is never reached by the historical baseline`, e.id);

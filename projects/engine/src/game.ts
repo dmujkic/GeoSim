@@ -95,6 +95,11 @@ export function outcomeBranch(world: WorldState, option: OptionDef): number | un
   return i === -1 ? undefined : i;
 }
 
+/** The notes of an event that apply in this world, in order. */
+export function worldNotes(world: WorldState, event: EventDef): string[] {
+  return (event.inYourWorld ?? []).filter((n) => evaluate(n.if, world)).map((n) => n.text);
+}
+
 /** The outcome text the player sees, given the branch that applied. */
 export function outcomeText(option: OptionDef, branch?: number): string {
   return (branch === undefined ? undefined : option.branches?.[branch]?.outcomeText) ?? option.outcomeText;

@@ -62,6 +62,17 @@ describe('EventWindow', () => {
     expect(el.querySelector('.confirm')).toBeNull();
   });
 
+  it('shows the "In your world" notes that apply in the world', async () => {
+    const event = { ...occupationEvent, inYourWorld: [{ if: { flag: 'shown' }, text: 'Your earlier choice matters here.' }, { if: { flag: 'hidden' }, text: 'Not this one.' }] };
+    await setup(event);
+    expect(el.querySelector('.world-note')).toBeNull();
+    fixture.componentRef.setInput('world', { ...createWorld(testContent, 1), flags: ['shown'] });
+    await fixture.whenStable();
+    const notes = [...el.querySelectorAll('.world-note')];
+    expect(notes.map((n) => n.querySelector('.tag')?.textContent)).toEqual(['In your world']);
+    expect(notes.map((n) => n.querySelector('app-linked-text')?.textContent?.trim())).toEqual(['Your earlier choice matters here.']);
+  });
+
   it('links to its encyclopedia entries', async () => {
     await setup();
     const links = [...el.querySelectorAll('.codex-links button')];

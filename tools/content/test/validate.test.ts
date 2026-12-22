@@ -234,6 +234,24 @@ describe('validateContent', () => {
     expect(errors(b)).toContain('Phase 1: Historical path: branch 1 of "occupation_policy:rebuild" applies, so history would not play as written');
   });
 
+  it('checks "In your world" notes: known flags, never on the historical path, warned when unseen', () => {
+    const unknown = edit((b) => {
+      event(b, 'berlin_crisis').inYourWorld = [{ if: { flag: 'no_such_flag' }, text: 'Unknown.' }];
+    });
+    expect(errors(unknown)).toContain('"In your world" note 1: unknown flag "no_such_flag"');
+    const b = edit((b) => {
+      event(b, 'berlin_crisis').inYourWorld = [
+        { if: { var: 'world.tension', gte: 0 }, text: 'Always, even in history.' },
+        { if: { all: [{ flag: 'germany_divided' }, { not: { flag: 'germany_divided' } }] }, text: 'Never.' },
+      ];
+    });
+    expect(errors(b)).toContain('Phase 1: Historical path: note 1 of "berlin_crisis" ("In your world") applies, but notes are for worlds that differ from history');
+    const quiet = edit((b) => {
+      event(b, 'berlin_crisis').inYourWorld = [{ if: { all: [{ flag: 'germany_divided' }, { not: { flag: 'germany_divided' } }] }, text: 'Never.' }];
+    });
+    expect(validateContent(quiet)).toContainEqual(expect.objectContaining({ level: 'warning', eventId: 'berlin_crisis', message: '"In your world" note 1 never applies on any explored path' }));
+  });
+
   it('requires later events to handle a fact that a choice undid', () => {
     const withLateEcho = (regardless?: string[]) =>
       edit((b) => {

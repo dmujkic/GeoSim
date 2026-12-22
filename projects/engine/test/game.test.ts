@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createWorld, choose, historicalOption, endPhase, replay, optionAvailable, outcomeText } from '../src/game';
+import { createWorld, choose, historicalOption, endPhase, replay, optionAvailable, outcomeText, worldNotes } from '../src/game';
 import type { EventDef } from '../src/types';
 import { getEvent } from '../src/content';
 import { clone } from '../src/state';
@@ -110,6 +110,22 @@ describe('choose', () => {
     expect(() => choose(createWorld(fixtureContent, 1), getEvent(fixtureContent, 'berlin_crisis'), 'nuke')).toThrow(
       'Event "berlin_crisis" has no option "nuke"',
     );
+  });
+});
+
+describe('"In your world" notes', () => {
+  it('shows the notes whose condition holds, in order', () => {
+    const event: EventDef = {
+      ...getEvent(fixtureContent, 'berlin_crisis'),
+      inYourWorld: [
+        { if: { flag: 'a' }, text: 'A happened.' },
+        { if: { flag: 'b' }, text: 'B happened.' },
+        { if: { var: 'world.tension', gte: 0 }, text: 'Always.' },
+      ],
+    };
+    const world = { ...createWorld(fixtureContent, 1), flags: ['b'] };
+    expect(worldNotes(world, event)).toEqual(['B happened.', 'Always.']);
+    expect(worldNotes(world, getEvent(fixtureContent, 'berlin_crisis'))).toEqual([]);
   });
 });
 
