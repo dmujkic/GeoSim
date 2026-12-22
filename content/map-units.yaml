@@ -139,5 +139,7 @@ units:
   - { gwcode: 490, country: COD, from: 1960-06, name: Congo }  # the Congo, independent from 30 June 1960 (the Belgian Congo is drawn as outside the game)
   # Countries new in phase 4
   - { gwcode: 155, country: CHL, from: 1963-01 }  # Chile
-  - { gwcode: 771, country: BGD, from: 1971-12, ifFlag: bangladesh_independent }  # Bangladesh, once independent (December 1971 in history)
-  - { gwcode: 771, country: PAK, from: 1971-12 }  # East Pakistan, where it stays part of Pakistan
+  - { gwcode: 771, country: BGD, from: 1972-01, ifFlag: bangladesh_independent }  # Bangladesh, once independent (December 1971 in history)
+  - { gwcode: 771, country: PAK, from: 1972-01 }  # East Pakistan, where it stays part of Pakistan
+  - { gwcode: 851, country: IDN, from: 1963-05 }  # West Irian, administered by Indonesia from May 1963
+  - { gwcode: 552, country: GBR, from: 1964-02, to: 1965-10 }  # Southern Rhodesia, a British colony until its declaration of 1965

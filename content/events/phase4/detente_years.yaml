@@ -76,7 +76,7 @@ events:
       actors: [Richard Nixon, Henry Kissinger, Yahya Khan, Indira Gandhi]
       background: >-
         India signed a treaty with the Soviet Union in August 1971, and China was friendly to Pakistan. Pakistan
-        was a valuable partner: its government had helped the United States open the way to China.
+        was a valuable diplomatic partner of the United States.
     historiansDebate: >-
       Estimates of civilian deaths vary widely, from about 125,000 (independent researchers) to 3 million
       (Bangladeshi and other sources); an estimated 10 million
@@ -120,7 +120,7 @@ events:
         plausibilityNote: In April 1971 the consulate's dissent cable said "Our government has failed to denounce atrocities" and asked that American policy be redirected; it did not address the later war.
         outcomeText: >-
           India wins quickly and Bangladesh is born. Pakistan feels abandoned, but India's government thanks
-          Washington, and the secret channel to China survives.
+          Washington.
         effects: { relations.IND:USA: 10, relations.PAK:USA: -15, PAK.stability: -15, IND.stability: 5 }
         setFlags: [bangladesh_independent, us_neutral_1971]
         setCountry: { BGD: { government: parliamentary republic, alignment: nonaligned, alignmentStrength: 30 } }
@@ -135,16 +135,17 @@ events:
     summary: Through a secret channel, Beijing has signalled interest in high-level talks. Should Nixon send Kissinger in secret?
     context:
       whyNow: >-
-        The war in Vietnam led American officials to look for better relations with communist governments in
-        Asia, to isolate Hanoi and gain leverage over the Soviet Union; Sino-Soviet tension made Beijing
-        interested too. Nixon has eased old travel and trade restrictions and opened a secret channel to
+        American officials are looking for better relations with communist governments in Asia, to gain leverage
+        over the Soviet Union, and Beijing has its own reasons to talk. Nixon has eased old travel and trade
+        restrictions and opened a secret channel to
         Beijing's leaders. In April 1971 China invited the American table tennis team.
       actors: [Richard Nixon, Henry Kissinger, Zhou Enlai, Mao Zedong]
       background: >-
         Since 1949 the United States had recognised the Republic of China on Taiwan and had no official
         relations with the People's Republic. Ambassadorial talks begun in 1955 had reopened in 1969.
     historiansDebate: >-
-      In real history the secret channel ran through Pakistan's president, Yahya Khan; Nixon chose it partly to get around the State Department, which he feared might oppose
+      In real history the war in Vietnam led American officials to seek better relations, and Sino-Soviet
+      tension contributed to Beijing's interest. The secret channel ran through Pakistan's president, Yahya Khan; Nixon chose it partly to get around the State Department, which he feared might oppose
       or publicise his initiative.
     whatHappened: >-
       Kissinger flew to Beijing in great secrecy in July 1971. In October the UN seated the People's Republic in

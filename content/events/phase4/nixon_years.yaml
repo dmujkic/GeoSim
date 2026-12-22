@@ -6,19 +6,18 @@ events:
     decider: USA
     requires: { flag: vietnam_war_american }
     title: Nixon's war
-    summary: Nixon expected to end the war within a year. Pressure on Hanoi and talks in Paris have brought no settlement. What next?
+    summary: Nixon expected to end the war within a year. Pressure on Hanoi and negotiation have brought no settlement. What next?
     context:
       whyNow: >-
         Nixon took office in January 1969 determined to end the war honourably. He increased military pressure,
         ordered the secret bombing of North Vietnamese base camps in Cambodia, and began withdrawing troops in
         June while building up South Vietnam's army. Kissinger's private talks with Le Duc Tho have made no
         progress. Planners have studied coercing Hanoi with "short, sharp blows" from the air and sea.
-      actors: [Richard Nixon, Henry Kissinger, Nguyễn Văn Thiệu]
+      actors: [Richard Nixon, Henry Kissinger]
       background: >-
-        The public peace talks in Paris had become propaganda theatre for both sides; any real negotiation would
-        have to happen in private.
+        Any real negotiation with Hanoi would have to happen in private.
     historiansDebate: >-
-      Whether the South Vietnamese could build the combat capability, logistics and leadership to face the
+      In real history the public peace talks in Paris had become propaganda theatre for both sides. Whether the South Vietnamese could build the combat capability, logistics and leadership to face the
       North on their own remained a constant question for the rest of the administration.
     whatHappened: >-
       On 11 October 1969 Nixon met the Joint Chiefs; the planning had satisfied neither the White House nor the
@@ -112,7 +111,7 @@ events:
         plausibilityNote: In October 1969 the Soviet Union contemplated a massive nuclear strike on China.
         outcomeText: >-
           The strike wipes out China's bomb, and with it any trust in Moscow's word. The world recoils, and
-          Beijing vows a war without end.
+          Beijing vows revenge.
         effects: { world.tension: 15, world.nuclearRisk: 20, relations.CHN:SUN: -50, relations.SUN:USA: -15, CHN.stability: -10 }
         setFlags: [soviet_strike_on_china]
         setCountry: { CHN: { nuclear: false } }

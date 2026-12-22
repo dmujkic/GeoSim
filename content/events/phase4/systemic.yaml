@@ -11,7 +11,7 @@ events:
       whyNow: >-
         Crisis after crisis has pushed the superpowers toward nuclear war. Missiles stand ready on both sides,
         and any alert could end in catastrophe.
-      actors: [Leonid Brezhnev]
+      actors: [Nikita Khrushchev, Leonid Brezhnev]
     historiansDebate: >-
       In real history the superpowers moved in these years toward arms control: the Limited Test Ban Treaty of
       1963, the Non-Proliferation Treaty of 1968 and the SALT agreements of 1972.
@@ -44,11 +44,11 @@ events:
     requires: { var: USA.stability, lte: 55 }
     location: { country: USA, point: [-77.04, 38.9] }
     title: America divided
-    summary: In this world the turmoil at home has gone far beyond real history. Cities burn, and the war divides the country.
+    summary: In this world the turmoil at home has gone far beyond real history. Cities burn, and the country is divided.
     context:
       whyNow: >-
         Setbacks abroad and unrest at home have shaken American confidence far more than in real history.
-      actors: [Lyndon B. Johnson]
+      actors: [Lyndon B. Johnson, Richard Nixon]
     historiansDebate: >-
       In real history protests against the war grew during the Nixon years, and in May 1970 four students were
       killed at Kent State University.
@@ -86,7 +86,7 @@ events:
       whyNow: >-
         Setbacks have weakened the Kremlin far more than in real history, and its allies in Eastern Europe sense
         it.
-      actors: [Leonid Brezhnev]
+      actors: [Nikita Khrushchev, Leonid Brezhnev]
     historiansDebate: >-
       In real history Moscow justified its invasion of Czechoslovakia in 1968 by the right to intervene wherever
       a communist government was threatened, the Brezhnev Doctrine.

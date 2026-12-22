@@ -252,7 +252,7 @@ flags:
   - { id: bangladesh_independent, description: Bangladesh became independent from Pakistan, fact: true, mentions: ["Bangladesh"] }
   - { id: test_ban_treaty, description: The superpowers signed the Limited Test Ban Treaty }
   - { id: test_ban_stalled, description: Test ban talks stalled over inspections }
-  - { id: diem_overthrown, description: Generals overthrew Diệm with American acquiescence, fact: true, mentions: ["Diệm's fall", "since Diệm's fall", "post-Diệm"] }
+  - { id: diem_overthrown, description: Generals overthrew Diệm with American acquiescence, fact: true, mentions: ["Diệm's fall", "since Diệm's fall", "post-Diệm", "Thiệu", "Nguyễn Văn Thiệu"] }
   - { id: diem_kept, description: Washington kept supporting Diệm }
   - { id: tonkin_resolution, description: Congress passed the Gulf of Tonkin Resolution, fact: true, mentions: ["Tonkin Resolution"] }
   - { id: tonkin_investigated, description: Johnson waited for the second Tonkin attack to be confirmed }
@@ -287,7 +287,7 @@ flags:
   - { id: chile_result_accepted, description: The United States accepted Allende's election }
   - { id: us_tilt_1971, description: The United States leaned toward Pakistan in 1971 }
   - { id: us_neutral_1971, description: The United States condemned Pakistan's repression and stayed out of the 1971 war }
-  - { id: nixon_china, description: Nixon opened relations with the People's Republic of China, fact: true, mentions: ["Nixon's visit to China", "opening to China"] }
+  - { id: nixon_china, description: Nixon opened relations with the People's Republic of China, fact: true, mentions: ["Nixon's visit to China", "opening to China", "way to China", "channel to China"] }
   - { id: china_slow_talks, description: The United States kept to slow ambassadorial talks with China }
   - { id: salt_i, description: The superpowers signed the SALT I agreements, fact: true, mentions: ["SALT I", "SALT agreements"] }
   - { id: salt_delayed, description: SALT I was delayed by American demands }
@@ -297,3 +297,4 @@ flags:
   - { id: us_retrenchment, description: The United States pulled back from commitments abroad }
   - { id: bloc_tightened_1960s, description: Moscow tightened its control of its allies }
   - { id: bloc_loosened_1960s, description: Moscow loosened its hold on its allies }
+  - { id: brezhnev_leader, description: Brezhnev leads the Soviet Union after Khrushchev's fall in 1964, fact: true, mentions: ["Brezhnev"] }

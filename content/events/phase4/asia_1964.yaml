@@ -9,14 +9,13 @@ events:
     summary: American intelligence expects the People's Republic to test its first atomic bomb soon. Should the United States try to stop it?
     context:
       whyNow: >-
-        China's nuclear programme, begun in 1955, has continued without Soviet help since relations between the
-        two communist powers cooled. A test site has been built at Lop Nur in Xinjiang, and a first test looks
-        imminent.
+        China's nuclear programme, begun in 1955, has built a test site at Lop Nur in Xinjiang, and a first test
+        looks imminent.
       actors: [Lyndon B. Johnson, Mao Zedong, Zhou Enlai]
       background: >-
-        In the 1950s the Soviet Union had agreed to share defence technology with China, but Sino-Soviet
-        relations cooled in 1958–59 and Soviet help ended.
+        In the 1950s the Soviet Union had promised to share defence technology with China.
     historiansDebate: >-
+      In real history Sino-Soviet relations cooled in 1958–59 and the programme went on without Soviet help.
       The test influenced the People's Republic's eventual recognition at the UN seven years later, and led
       Taiwan to pursue secret nuclear weapons of its own until 1988.
     whatHappened: >-
@@ -61,7 +60,7 @@ events:
     window: { from: 1965-09, to: 1965-09 }
     location: { country: IND, point: [74.8, 34.08] }
     decider: USA
-    requires: { flag: india_partitioned }
+    requires: { all: [{ flag: india_partitioned }, { not: { flag: kashmir_to_pakistan } }] }
     title: War over Kashmir again
     summary: Pakistan's army has tried to take Kashmir by force, and India has struck back. Both sides have received American military supplies. What should Washington do?
     context:
