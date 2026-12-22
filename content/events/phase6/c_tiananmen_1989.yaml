@@ -1,0 +1,69 @@
+events:
+  - id: tiananmen_1989
+    type: anchor
+    window: { from: 1989-05, to: 1989-05 }
+    location: { country: CHN, point: [116.39, 39.9] }
+    decider: CHN
+    title: Tiananmen Square
+    summary: >-
+      Students have filled Tiananmen Square for a month, and many are on hunger strike. China's leaders meet at
+      Deng Xiaoping's home to decide whether to keep talking or to declare martial law.
+    context:
+      whyNow: >-
+        On 15 April students gathered in Tiananmen Square to mark the death of the reformer Hu Yaobang. The
+        protests grew into a broad movement against corruption and inflation and for political reform, and on 26
+        April an editorial in the People's Daily called the demonstrators counter-revolutionary. The party leader
+        Zhao Ziyang has met the protesters and argued for dialogue. On 17 May the Politburo Standing Committee
+        meets at Deng's home.
+      actors: [Deng Xiaoping, Zhao Ziyang, Li Peng, Yao Yilin, Qiao Shi, Hu Qili]
+      background: >-
+        Zhao wants a softer course, including withdrawing the 26 April editorial. Li Peng and Yao Yilin want
+        martial law. Deng has warned that backing down now could let the situation spiral out of control.
+    historiansDebate: >-
+      The number of dead is still disputed. The Chinese government said more than 200 people were killed,
+      including 36 university students, and over 3,000 injured; Western estimates run from hundreds to thousands.
+      Among other figures, the Tiananmen Mothers counted 202 dead and Amnesty International estimated up to 1,000.
+      Zhao's own account of the 17 May meeting is the main source for how its members voted.
+    whatHappened: >-
+      According to Zhao's later account, he and Hu Qili opposed martial law, Li Peng and Yao Yilin supported it,
+      and Qiao Shi stayed noncommittal; Deng decided for martial law. Early on 19 May Zhao went to the square and
+      told the hunger strikers, "Students, we came too late." It was his last public appearance. Martial law was
+      declared on 20 May, but crowds halted the troops. On 3 and 4 June the army cleared the square, with most of
+      the killing along Chang'an Avenue. Zhao was removed from his posts, and Jiang Zemin replaced him as party
+      leader. President Bush condemned the crackdown, suspended military sales and halted high-level exchanges,
+      and Western countries imposed arms embargoes.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Tiananmen Square, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/tiananmen-square
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1989 Tiananmen Square protests and massacre"'
+        url: https://en.wikipedia.org/wiki/1989_Tiananmen_Square_protests_and_massacre
+        accessed: 2026-12-22
+    codexLinks: [deng_xiaoping]
+    review: { status: draft }
+    options:
+      - id: martial_law
+        label: Declare martial law
+        description: Bring the army into Beijing and end the protests.
+        proposedBy: Li Peng and Yao Yilin
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Martial law is declared on 20 May, but for two weeks crowds stop the troops in the suburbs. On the night
+          of 3 June the army fights its way into the centre. Estimates of the dead run from about two hundred to
+          more than a thousand. Zhao is purged, and the West imposes sanctions.
+        effects: { CHN.freedom: -10, CHN.stability: -3, CHN.economy: -3, relations.CHN:USA: -15, world.tension: 1 }
+        setFlags: [tiananmen_crackdown]
+      - id: dialogue
+        label: Keep talking to the students
+        description: Withdraw the 26 April editorial and open a real dialogue with the protesters.
+        proposedBy: Zhao Ziyang, supported by Hu Qili
+        plausibility: real
+        plausibilityNote: >-
+          Zhao favoured continued dialogue and concessions, including retracting the 26 April editorial; at the 17
+          May meeting he and Hu Qili opposed martial law.
+        outcomeText: >-
+          The editorial is withdrawn, and the hunger strikers slowly leave the square. Talks begin, but the party
+          elders are furious, and Zhao's victory leaves the leadership split down the middle.
+        effects: { CHN.freedom: 8, CHN.stability: -6, relations.CHN:USA: 3 }
+        setFlags: [tiananmen_dialogue]

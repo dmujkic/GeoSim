@@ -1,0 +1,70 @@
+events:
+  - id: philippines_1986
+    type: anchor
+    window: { from: 1986-02, to: 1986-02 }
+    location: { point: [121.06, 14.6] }
+    decider: USA
+    title: Marcos's last days
+    summary: Crowds fill the streets of Manila after a stolen election, and two of Marcos's top men have defected. Marcos asks Washington to let him share power. What should Reagan tell him?
+    context:
+      whyNow: >-
+        Ferdinand Marcos called a snap election, held on 7 February 1986, after American pressure. The official
+        count gave him victory; an accredited citizens' watchdog counted Corazon Aquino ahead. Reagan has said the
+        vote was marred by "widespread fraud and violence perpetrated largely by the ruling party". On 22 February
+        Defence Minister Juan Ponce Enrile and General Fidel Ramos resigned from the government, and by 24 February
+        more than a million unarmed civilians fill the EDSA avenue in Manila around them. In a call to Senator
+        Paul Laxalt, Marcos offers to stay on in some role in a coalition with Aquino.
+      actors: [Ronald Reagan, Ferdinand Marcos, Corazon Aquino, Paul Laxalt]
+      background: >-
+        Marcos had ruled under martial law since 1972, dissolving Congress, closing critical newspapers and
+        arresting opponents. The opposition leader Benigno Aquino was shot dead in 1983 as he stepped off a plane
+        at Manila airport; his widow Corazon became the opposition's candidate.
+    historiansDebate: >-
+      Reagan at first spoke of fraud "on both sides"; his administration's statements hardened in the two weeks
+      that followed, as the evidence and the crowds grew. The peaceful outcome came to be
+      remembered in the Philippines as "People Power".
+    whatHappened: >-
+      Laxalt, after consulting Reagan, told Marcos "I think you should cut and cut cleanly". Reagan thought staying
+      on in a power-sharing role would be "undignified" and said Marcos would be welcome in the United States.
+      Aquino was sworn in on 25 February 1986. That night the Marcos family flew by American helicopter to Clark
+      Air Base and on to Hawaii.
+    sources:
+      - citation: 'Ronald Reagan Presidential Library, "Statement on the Presidential Election in the Philippines", 15 February 1986 (via the American Presidency Project)'
+        url: https://www.presidency.ucsb.edu/documents/statement-the-presidential-election-the-philippines-0
+        accessed: 2026-12-22
+      - citation: 'Ronald Reagan Presidential Library, "Statement by Principal Deputy Press Secretary Speakes on the Internal Situation in the Philippines", 22 February 1986'
+        url: https://www.reaganlibrary.gov/research/speeches/22286b
+        accessed: 2026-12-22
+      - citation: 'UPI, "Marcos: I''m so very, very disappointed", 25 February 1986'
+        url: https://www.upi.com/Archives/1986/02/25/Marcos-Im-so-very-very-disappointed/1623509691600/
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "People Power Revolution"'
+        url: https://en.wikipedia.org/wiki/People_Power_Revolution
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: tell_him_to_go
+        label: Tell him to go
+        description: Tell Marcos plainly that his time is up, and offer him and his family safety in the United States.
+        proposedBy: Senator Paul Laxalt, with Reagan's approval
+        historical: true
+        plausibility: real
+        plausibilityNote: Laxalt consulted Reagan before calling Marcos back and advising him to resign.
+        outcomeText: >-
+          "Cut and cut cleanly," Laxalt tells him. Within hours Aquino takes the oath, and an American helicopter
+          lifts the Marcos family out of the palace grounds. No shots are fired.
+        effects: { USA.stability: 2, world.tension: -1 }
+        setFlags: [marcos_left_1986]
+      - id: power_sharing
+        label: Back a power-sharing deal
+        description: Press Aquino to accept a coalition in which Marcos keeps a role.
+        proposedBy: Ferdinand Marcos, through Senator Laxalt
+        plausibility: real
+        plausibilityNote: >-
+          Marcos told Laxalt he was willing to stay on "in some role in a coalition government with Corazon Aquino".
+        outcomeText: >-
+          Aquino's camp refuses to share power with the man they say stole the election, and the crowds stay in the
+          streets. Marcos holds on for weeks before he too has to leave, and Filipinos remember whose side Washington
+          was on.
+        effects: { USA.stability: -2, world.tension: 1 }
+        setFlags: [marcos_power_sharing]

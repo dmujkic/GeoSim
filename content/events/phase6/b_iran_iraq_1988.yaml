@@ -1,0 +1,84 @@
+events:
+  - id: iran_iraq_ceasefire_1988
+    type: anchor
+    window: { from: 1988-07, to: 1988-07 }
+    location: { country: IRN, point: [51.39, 35.69] }
+    decider: IRN
+    requires: { flag: iran_revolution }
+    title: The poisoned chalice
+    summary: After nearly eight years of war with Iraq, Iran's army is being driven back, and its leaders press Khomeini to make peace. Will he accept the UN's call for a ceasefire?
+    context:
+      whyNow: >-
+        On 20 July 1987 the UN Security Council unanimously adopted Resolution 598, demanding an immediate
+        ceasefire, the return of prisoners and withdrawal to the international border. Iraq accepted within two
+        days; Iran refused. Since then the American navy has escorted Kuwaiti tankers under the American flag and
+        clashed with Iranian forces in the Gulf. In mid-1988 Iraqi counter-offensives have driven Iran back, Iraqi
+        missiles fall on Iranian cities, and on 3 July the American cruiser Vincennes shot down an Iran Air airliner
+        over the Gulf, killing all 290 people aboard; the United States said its crew had mistaken it for a
+        fighter. Iran's political and military leaders press Khomeini to accept the resolution.
+      actors: [Ruhollah Khomeini, Akbar Hashemi Rafsanjani, Saddam Hussein]
+      background: >-
+        Iraq invaded Iran in September 1980. The war has included deliberate attacks on civilians, among them
+        Iraqi chemical attacks: on 16 March 1988 Iraqi forces gassed the Kurdish town of Halabja, killing between
+        3,200 and 5,000 people. Khomeini had vowed to fight "to the last drop of my blood".
+    historiansDebate: >-
+      Historians point to years of military and economic losses, falling morale and the lack of international
+      action against Iraqi attacks on Iranian civilians. The war is usually put at around 500,000 dead, and it
+      ended with no change of borders and no reparations for either side.
+    whatHappened: >-
+      Iran accepted Resolution 598 in a letter to the UN Secretary-General on 17–18 July 1988, and the decision
+      was announced at once. Khomeini said that taking it was "more deadly than taking poison". The ceasefire took
+      effect on 20 August 1988, watched by UN observers who stayed on the border until 1991.
+    sources:
+      - citation: 'Jim Muir, "Iran bows to pragmatism in opting to make peace", The Christian Science Monitor, 22 July 1988'
+        url: https://proof.csmonitor.com/1988/0722/onico.html
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "United Nations Security Council Resolution 598"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_598
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Iran–Iraq War"'
+        url: https://en.wikipedia.org/wiki/Iran%E2%80%93Iraq_War
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Operation Earnest Will"'
+        url: https://en.wikipedia.org/wiki/Operation_Earnest_Will
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Iran Air Flight 655"'
+        url: https://en.wikipedia.org/wiki/Iran_Air_Flight_655
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Halabja massacre"'
+        url: https://en.wikipedia.org/wiki/Halabja_massacre
+        accessed: 2026-12-22
+    codexLinks: [ruhollah_khomeini]
+    review: { status: draft }
+    options:
+      - id: accept_598
+        label: Accept the ceasefire
+        description: Accept Resolution 598 and end the war on the old border.
+        proposedBy: Iran's political and military leaders, Rafsanjani foremost among them
+        historical: true
+        plausibility: real
+        plausibilityNote: >-
+          Khomeini agreed "on the insistence of the country's political and military leaders", among whom the
+          Monitor named Rafsanjani as likely foremost.
+        outcomeText: >-
+          Khomeini tells the nation he has drunk from a poisoned chalice. A month later the guns fall silent along
+          the border, where they were in 1980.
+        effects: { world.tension: -3, IRN.stability: 3, IRQ.stability: 3, relations.IRN:IRQ: 10 }
+        endWar: iran_iraq_war
+        setFlags: [iran_iraq_ceasefire]
+      - id: fight_on
+        label: Fight on
+        description: Reject the resolution and keep fighting until Saddam Hussein falls.
+        proposedBy: Khomeini's own earlier vow
+        plausibility: real
+        plausibilityNote: >-
+          Iran had rejected Resolution 598 for a year, and Khomeini had vowed to fight "to the last drop of my blood
+          and to my last breath".
+        outcomeText: >-
+          Young volunteers go to the front again, and Iraqi missiles keep falling on Tehran. A year later, with
+          nothing gained, exhaustion forces the ceasefire Iran refused.
+        effects: { world.tension: 2, IRN.stability: -8, IRN.economy: -5, IRQ.economy: -3 }
+        addCasualties: { iran_iraq_war: 50000 }
+        setFlags: [iran_fought_on_1988]
+        later:
+          - { in: 12m, endWar: iran_iraq_war, setFlags: [iran_iraq_ceasefire], effects: { world.tension: -2, IRN.stability: 2 } }

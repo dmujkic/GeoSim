@@ -1,0 +1,124 @@
+events:
+  - id: gorbachev_succession
+    type: anchor
+    window: { from: 1985-03, to: 1985-03 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    title: A new General Secretary
+    summary: Konstantin Chernenko has died after barely a year in office. The Politburo must choose his successor, and fast.
+    context:
+      whyNow: >-
+        Chernenko died on 10 March 1985 after barely a year in office; his predecessor Yuri Andropov had died in
+        February 1984. The Politburo meets in special session less than 24 hours later. Mikhail Gorbachev, aged
+        54, the party's secretary for agriculture, has already been named to head the
+        funeral commission. Observers have also seen the Moscow party chief, Viktor Grishin, as a possible
+        contender.
+      actors: [Mikhail Gorbachev, Viktor Grishin, Andrei Gromyko, Grigory Romanov]
+      background: >-
+        In 1984 many in the Central Committee thought Gorbachev too young and inexperienced, and Chernenko was
+        chosen instead. Gorbachev was associated with Andropov's campaign for discipline. Three senior members
+        who might have opposed him are abroad and cannot reach Moscow in time.
+    historiansDebate: >-
+      An American analyst at the time called the choice a "generational succession" and credited Gorbachev's rise
+      to his skill at consensus politics. Grishin later blamed younger party leaders, who he said backed Gorbachev
+      for fear of losing their posts; historians weigh how much the absence of Gorbachev's potential opponents
+      mattered.
+    whatHappened: >-
+      Foreign Minister Andrei Gromyko proposed Gorbachev, praising his "human and business-like qualities", and no
+      one dissented; the Central Committee elected him on 11 March 1985. Gorbachev forced his rival Grigory
+      Romanov out of the Politburo on 1 July 1985. In December Boris Yeltsin replaced Grishin as Moscow party chief,
+      and Grishin left the Politburo in February 1986. Gorbachev's policies of glasnost ("openness") and
+      perestroika ("restructuring") followed.
+    sources:
+      - citation: 'National Security Archive, "Minutes of CC CPSU Politburo Session on Gorbachev''s Election", 11 March 1985'
+        url: https://nsarchive.gwu.edu/document/28321-document-1-minutes-cc-cpsu-politburo-session-gorbachevs-election-march-11-1985
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1981–1988, Volume V, Soviet Union, March 1985–October 1986, Document 3 (Lenczowski to McFarlane, 12 March 1985)'
+        url: https://history.state.gov/historicaldocuments/frus1981-88v05/d3
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Viktor Grishin"'
+        url: https://en.wikipedia.org/wiki/Viktor_Grishin
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Grigory Romanov"'
+        url: https://en.wikipedia.org/wiki/Grigory_Romanov
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Mikhail Gorbachev"'
+        url: https://en.wikipedia.org/wiki/Mikhail_Gorbachev
+        accessed: 2026-12-22
+    codexLinks: [leonid_brezhnev]
+    review: { status: draft }
+    options:
+      - id: gorbachev
+        label: Choose Gorbachev
+        description: Hand the party to its youngest leader and the new generation.
+        proposedBy: Andrei Gromyko
+        historical: true
+        plausibility: real
+        plausibilityNote: Gromyko proposed Gorbachev at the Politburo session of 11 March 1985.
+        outcomeText: >-
+          The vote is unanimous. After two short-lived leaders, the Kremlin has a young one, and he talks of
+          change.
+        effects: { world.tension: -2, SUN.stability: 3 }
+        setFlags: [gorbachev_leader]
+        clearFlags: [brezhnev_leader]
+      - id: grishin
+        label: Choose Grishin
+        description: Keep the party in the hands of the old guard, with Moscow's party chief as leader.
+        proposedBy: the Politburo's old guard
+        plausibility: real
+        plausibilityNote: >-
+          Commentators in Chernenko's last months regarded Grishin, the Moscow party chief, as a possible
+          successor and an alternative to Gorbachev; in the event he did not put himself forward.
+        outcomeText: >-
+          The old men close ranks. Grishin promises continuity, and the stagnating economy is left as it is.
+        effects: { world.tension: 1, SUN.stability: 1, SUN.economy: -2 }
+        setFlags: [grishin_leader]
+        clearFlags: [brezhnev_leader]
+
+  - id: soviet_old_guard
+    type: echo
+    window: { from: 1986-06, to: 1986-06 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { flag: grishin_leader }
+    title: The old guard's Kremlin
+    summary: In this world the Politburo chose Viktor Grishin in 1985. A year on, the economy is stagnating, the war in Afghanistan goes on, and younger officials grumble.
+    context:
+      whyNow: >-
+        In this world the old guard kept power after Chernenko's death. Grishin has promised continuity, and
+        younger party leaders who hoped for change are waiting.
+      actors: [Viktor Grishin]
+    historiansDebate: >-
+      In real history the choice in 1985 was seen as a generational succession: Gorbachev belonged to a new
+      generation of party leaders, and Grishin left the Politburo less than a year later.
+    whatHappened: >-
+      This did not happen. In real history Mikhail Gorbachev became General Secretary in March 1985, and Grishin
+      lost his post as Moscow party chief in December 1985.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1981–1988, Volume V, Soviet Union, March 1985–October 1986, Document 3 (Lenczowski to McFarlane, 12 March 1985)'
+        url: https://history.state.gov/historicaldocuments/frus1981-88v05/d3
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Viktor Grishin"'
+        url: https://en.wikipedia.org/wiki/Viktor_Grishin
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: hold_course
+        label: Hold the course
+        description: Keep the system as it is, the arms race and the war included.
+        plausibility: speculative
+        outcomeText: >-
+          Nothing changes, and that is the problem. Oil money and loans paper over the cracks, for now.
+        effects: { SUN.economy: -4, SUN.stability: -2, world.tension: 2 }
+        setFlags: [soviet_stagnation]
+      - id: younger_men
+        label: Make way for the younger men
+        description: Bring the reformers of the next generation into the leadership and hand over to them.
+        plausibility: speculative
+        outcomeText: >-
+          Grishin steps aside within months, and the Politburo turns to the younger generation after all, a year and a
+          half later than in real history.
+        effects: { SUN.stability: 2 }
+        setFlags: [soviet_late_succession]
+        later:
+          - { in: 6m, setFlags: [gorbachev_leader], clearFlags: [grishin_leader], effects: { world.tension: -2, SUN.stability: 2 } }

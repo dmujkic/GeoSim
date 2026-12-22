@@ -1,0 +1,73 @@
+events:
+  - id: south_africa_sanctions_1986
+    type: anchor
+    window: { from: 1986-09, to: 1986-09 }
+    location: { point: [28.19, -25.75] }
+    decider: USA
+    title: Sanctions on South Africa
+    summary: Congress has passed sweeping sanctions against apartheid South Africa, with leading Republicans behind them. Should he sign the bill or veto it?
+    inYourWorld:
+      - if: { flag: marcos_power_sharing }
+        text: >-
+          In February Washington tried to keep Ferdinand Marcos in power in the Philippines until the end. Critics in
+          Congress say the administration is doing the same for Pretoria.
+    context:
+      whyNow: >-
+        The Comprehensive Anti-Apartheid Act bans new American investment in South Africa, imports of its coal,
+        uranium, iron, steel and farm products, and flights by South African Airways to the United States. It sets
+        conditions for lifting the sanctions, among them the release of Nelson Mandela. Senator Richard Lugar, the
+        Republican chairman of the Foreign Relations Committee, brought the bill back in July 1986.
+      actors: [Ronald Reagan, Richard Lugar, Nelson Mandela]
+      background: >-
+        Reagan condemns apartheid but rejects broad sanctions, preferring what he calls "constructive engagement"
+        with Pretoria. In September 1985, facing an earlier bill, he issued an executive order with narrower
+        measures aimed at the apparatus of apartheid: limits on loans to the South African government and on
+        computer and nuclear exports.
+    historiansDebate: >-
+      Reagan argued that punitive sanctions "hurt the very people they are intended to help". Supporters saw the
+      act as necessary to express American condemnation of apartheid. A 1989 government audit found the
+      administration had enforced the sanctions only partially.
+    whatHappened: >-
+      Reagan vetoed the bill on 26 September 1986, calling it "economic warfare". The House overrode the veto by
+      313 to 83 on 29 September, and the Senate by 78 to 21 on 2 October, with 31 Republicans joining all 47
+      Democrats; Lugar led the effort.
+      After South Africa released Mandela and repealed apartheid laws, President Bush lifted most of the sanctions
+      in 1991.
+    sources:
+      - citation: 'Ronald Reagan Presidential Library, "Remarks ... on Signing the Executive Order Prohibiting Trade and Certain Other Transactions Involving South Africa", 9 September 1985'
+        url: https://www.reaganlibrary.gov/research/speeches/90985a
+        accessed: 2026-12-22
+      - citation: 'Ronald Reagan Presidential Library, "Statement on the Comprehensive Anti-Apartheid Act of 1986", 2 October 1986'
+        url: https://www.reaganlibrary.gov/research/speeches/100286d
+        accessed: 2026-12-22
+      - citation: 'Indiana University Libraries, "Richard G. Lugar: South Africa: Against Apartheid"'
+        url: https://collections.libraries.indiana.edu/lugar/exhibits/show/foreignrelationscommittee/southafrica
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Comprehensive Anti-Apartheid Act"'
+        url: https://en.wikipedia.org/wiki/Comprehensive_Anti-Apartheid_Act
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: veto
+        label: Veto the bill
+        description: Send the bill back to Congress and argue that sanctions would hurt black South Africans most.
+        proposedBy: Ronald Reagan, backed by Donald Regan and Pat Buchanan
+        historical: true
+        plausibility: real
+        plausibilityNote: Reagan had said in 1985 that he would have to veto such a bill; Regan and Buchanan backed his hard line.
+        outcomeText: >-
+          Congress overrides the veto within a week, Republicans included. The sanctions become law anyway, and the
+          President takes the defeat.
+        effects: { USA.stability: -2 }
+        setFlags: [anti_apartheid_act, sanctions_veto_overridden]
+      - id: sign
+        label: Sign it
+        description: Accept the sanctions Congress has passed and join the pressure on Pretoria.
+        proposedBy: Senator Richard Lugar
+        plausibility: real
+        plausibilityNote: Lugar, a Republican, reintroduced the bill in July 1986 and led the campaign for it in Congress.
+        outcomeText: >-
+          Reagan signs with a statement of regret about sanctions. Pretoria finds that Washington speaks with one
+          voice, and the anti-apartheid movement claims a victory.
+        effects: { USA.stability: 1 }
+        setFlags: [anti_apartheid_act, sanctions_signed]

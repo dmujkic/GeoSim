@@ -1,0 +1,93 @@
+events:
+  - id: gulf_war_1991
+    type: anchor
+    window: { from: 1991-01, to: 1991-01 }
+    location: { point: [47.98, 29.37] }
+    decider: USA
+    requires: { flag: iran_iraq_ceasefire }
+    title: The Kuwait deadline
+    summary: >-
+      Iraq has occupied Kuwait for five months, and the UN deadline for its withdrawal runs out on 15 January.
+      Bush must decide whether to go to war or give sanctions more time.
+    inYourWorld:
+      - if: { flag: us_retrenchment_1980s }
+        text: >-
+          America cut back its commitments abroad when times were hard at home. Allies in the Gulf wonder how long
+          it will stay.
+      - if: { flag: us_stays_course_1980s }
+        text: >-
+          America kept its commitments abroad through hard times at home. Its allies trust it, but its voters are
+          tired.
+    context:
+      whyNow: >-
+        On 2 August 1990 about 100,000 Iraqi troops overran Kuwait in a few hours, and Iraq later declared it
+        its "nineteenth province". The UN Security Council demanded withdrawal, imposed economic sanctions and
+        declared the annexation void. American forces deployed to protect Saudi Arabia, and a coalition gathered
+        around them. On 29 November Resolution 678 authorised member states to use "all necessary means" if Iraq
+        had not left Kuwait by 15 January 1991.
+      actors: [George H. W. Bush, Saddam Hussein, Richard Gephardt, Thomas Foley]
+      background: >-
+        After its war with Iran, Iraq owed about $37 billion to its Gulf creditors, and Saddam Hussein demanded
+        that Kuwait forgive its share; Kuwait refused. By the end of October the Bush administration had decided
+        to push Iraq out by force if necessary. On 12 January Congress debates whether to authorise war or to
+        keep relying on sanctions.
+    historiansDebate: >-
+      Congress was more divided than over any decision to commit American forces since the War of 1812, and it
+      was the first time since the Gulf of Tonkin resolution of 1964 that it approved military action in advance.
+      Estimates of Iraqi military deaths range from about 20,000 to 50,000. Iraqi civilians were killed as well,
+      and one estimate of all Iraqi deaths from the war and its aftermath, the uprisings included, runs from
+      142,500 to 206,000.
+    whatHappened: >-
+      On 12 January the House rejected the Gephardt–Hamilton amendment for continued sanctions and authorised
+      force by 250 votes to 183; the Senate followed, 52 to 47. The coalition, the broadest since the Second World
+      War, began bombing on 17 January. The land campaign began on 24 February, and four days later Kuwait was
+      liberated and Iraq's army in retreat. Coalition losses were 292 dead. Shiite rebels in the south and Kurds
+      in the north rose against Saddam Hussein, but his Revolutionary Guards crushed them, and he stayed in power
+      under UN sanctions and weapons inspections.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Gulf War, 1991"'
+        url: https://history.state.gov/milestones/1989-1992/gulf-war
+        accessed: 2026-12-22
+      - citation: 'History, Art & Archives, U.S. House of Representatives, "House passage of the 1991 resolution authorizing the use of force against Iraq"'
+        url: https://history.house.gov/Historical-Highlights/1951-2000/House-passage-of-the-1991-resolution-authorizing-the-use-of-force-against-Iraq/
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Gulf War"'
+        url: https://en.wikipedia.org/wiki/Gulf_War
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Authorization for Use of Military Force Against Iraq Resolution of 1991"'
+        url: https://en.wikipedia.org/wiki/Authorization_for_Use_of_Military_Force_Against_Iraq_Resolution_of_1991
+        accessed: 2026-12-22
+    codexLinks: [un_security_council]
+    review: { status: draft }
+    options:
+      - id: force
+        label: Go to war
+        description: When the deadline passes, launch the coalition's air campaign and then a ground offensive to free Kuwait.
+        proposedBy: George H. W. Bush
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Two days after the deadline the bombing begins. Five weeks later the ground war lasts only four days:
+          Kuwait is free, and Iraq's army is broken. Saddam Hussein survives and crushes the uprisings that follow.
+        effects: { world.tension: 3, USA.economy: -2, relations.IRQ:USA: -20 }
+        startWar: { id: gulf_war, sides: [[USA, GBR, FRA], [IRQ]] }
+        setFlags: [gulf_war_fought]
+        later:
+          - in: 1m
+            endWar: gulf_war
+            addCasualties: { gulf_war: 30000 }
+            setFlags: [kuwait_liberated]
+            effects: { IRQ.military: -25, IRQ.stability: -15, IRQ.economy: -10, USA.stability: 5, world.tension: -3 }
+      - id: sanctions
+        label: Give sanctions more time
+        description: Keep the troops in place and the embargo tight, and wait for sanctions to force Iraq out.
+        proposedBy: Richard Gephardt and Lee Hamilton in the House, backed by Speaker Thomas Foley
+        plausibility: real
+        plausibilityNote: >-
+          The Gephardt–Hamilton amendment would have continued economic sanctions instead of authorising force;
+          Speaker Foley spoke for it from the floor of the House before it was rejected.
+        outcomeText: >-
+          The deadline passes and nothing happens. Iraq digs in deeper in Kuwait, the coalition's Arab members grow
+          restless, and hundreds of thousands of soldiers sit in the desert through the spring heat.
+        effects: { world.tension: 2, USA.stability: -3, IRQ.economy: -8, relations.IRQ:USA: -5 }
+        setFlags: [kuwait_occupied]

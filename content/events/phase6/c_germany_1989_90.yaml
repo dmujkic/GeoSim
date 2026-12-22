@@ -1,0 +1,190 @@
+events:
+  - id: berlin_wall_1989
+    type: anchor
+    window: { from: 1989-11, to: 1989-11 }
+    location: { country: DDR, point: [13.38, 52.52] }
+    decider: DDR
+    requires: { all: [{ flag: gorbachev_leader }, { flag: berlin_wall }, { flag: germany_divided }] }
+    title: The Wall
+    summary: >-
+      East Germans are fleeing by the thousand through Czechoslovakia, and hundreds of thousands are marching at
+      home. Egon Krenz's Politburo must decide whether to let its people go.
+    inYourWorld:
+      - if: { flag: hungary_returns_refugees }
+        text: >-
+          Hungary sent the summer's refugees back to East Germany. The road through Austria is shut, and the
+          flight now runs through Prague.
+      - if: { flag: hungary_waits_1989 }
+        text: >-
+          Hungary kept the summer's refugees in camps and never opened its border to them. The flight now runs
+          through Prague.
+      - if: { flag: tiananmen_dialogue }
+        text: >-
+          China's leaders talked with their students in the spring rather than send in the army. East Berlin's
+          hardliners have no "Chinese solution" to point to.
+      - if: { flag: solidarity_kept_banned }
+        text: >-
+          Poland's party never brought Solidarity back, and its rulers are clinging on through strikes. East
+          Berlin's hardliners take heart from Warsaw.
+    context:
+      whyNow: >-
+        On 18 October Erich Honecker stepped down and named Egon Krenz his successor, but the protests went on.
+        On 1 November Krenz reopened the border with Czechoslovakia, and on 4 November a huge crowd gathered on
+        Alexanderplatz in East Berlin. A draft travel law published on 6 November was denounced as "complete
+        trash" by West Berlin's mayor, and on 7 November the government resigned. Refugees crowd the West German
+        embassy in Prague, and the Czechoslovaks threaten to seal their border.
+      actors: [Egon Krenz, Günter Schabowski, Helmut Kohl]
+      background: >-
+        The flight through neighbouring countries leaves the leadership two choices: close those routes, or let
+        off steam by letting people leave directly for West Germany. On 1 November Krenz told Gorbachev that
+        border troops had orders not to use their weapons at the border.
+    historiansDebate: >-
+      The Wall's opening was partly an accident: the regulation was meant to take effect the next day, and the
+      spokesman's answer was an assumption. Documents from Moscow, Washington, London and Paris show that the
+      leaders of the great powers greeted it with more anxiety than joy. Thatcher had told Gorbachev in September
+      that Britain and Western Europe were "not interested in the unification of Germany".
+    whatHappened: >-
+      On 9 November the Politburo decided that East Germans could leave through any crossing into West Germany,
+      including Berlin, from the next day. At an evening press conference Günter Schabowski, asked when the rules
+      took effect, answered: "As far as I know, it takes effect immediately, without delay." Crowds gathered at
+      the checkpoints, and late that night the commander at Bornholmer Straße, Harald Jäger, let them through.
+      No one in authority would order the guards to use lethal force. Moscow did not intervene. Krenz resigned in
+      December, and before the end of November Chancellor Kohl had unveiled a plan for reunification.
+    sources:
+      - citation: 'National Security Archive, "Fall of Berlin Wall Caused Anxiety More than Joy at Highest Levels", Electronic Briefing Book No. 293, eds. Svetlana Savranskaya and Thomas Blanton (2009)'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB293/index.htm
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Fall of the Berlin Wall"'
+        url: https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: open_crossings
+        label: Let people leave directly
+        description: Allow East Germans to leave through every crossing into West Germany, Berlin included.
+        proposedBy: Egon Krenz's Politburo
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          A fumbled answer at a press conference sends thousands to the checkpoints that night. The guards give
+          way, and Berliners dance on the Wall. Within weeks communist rule is crumbling in Prague as well.
+        effects: { world.tension: -6, DDR.stability: -15, DDR.freedom: 20, DDR.alignmentStrength: -20, SUN.stability: -3, relations.DDR:DEU: 15, relations.SUN:USA: 5 }
+        setFlags: [berlin_wall_open]
+        branches:
+          - if: { any: [{ flag: hungary_returns_refugees }, { flag: hungary_waits_1989 }] }
+            outcomeText: >-
+              A fumbled answer at a press conference sends thousands to the checkpoints that night. The guards give
+              way, and Berliners dance on the Wall. With Hungary's border still shut, the Wall itself has become
+              the way out.
+            effects: { DDR.stability: -3 }
+        later:
+          - in: 1m
+            effects: { CSK.freedom: 50, CSK.stability: -5, CSK.alignmentStrength: -40 }
+            setCountry: { CSK: { government: democracy } }
+          - in: 4m
+            effects: { DDR.freedom: 40, DDR.alignmentStrength: -30 }
+            setCountry: { DDR: { government: democracy } }
+      - id: seal_borders
+        label: Close the escape routes
+        description: Seal the borders with Czechoslovakia and the other neighbours, and keep the Wall shut.
+        plausibility: real
+        plausibilityNote: >-
+          The flight through neighbouring countries pressed East Germany's leaders either to close those routes or
+          to let people emigrate directly; the Czechoslovaks were also threatening to seal their border.
+        outcomeText: >-
+          The country is shut tight. The flight stops, but the marches grow larger every week, and the guards at
+          the Wall wonder what they will do when the crowds come to them.
+        effects: { DDR.stability: -15, DDR.freedom: -5, world.tension: 3, SUN.stability: -2, relations.DDR:DEU: -10 }
+        setFlags: [gdr_borders_sealed]
+
+  - id: german_unification
+    type: anchor
+    window: { from: 1990-07, to: 1990-07 }
+    location: { country: SUN, point: [41.28, 43.56] }
+    decider: SUN
+    requires: { all: [{ flag: gorbachev_leader }, { flag: berlin_wall_open }, { flag: germany_divided }, { flag: nato_founded }, { flag: west_germany_in_nato }] }
+    title: A united Germany in NATO?
+    summary: >-
+      East Germans have voted for parties that want unification, and Chancellor Kohl is coming to the Caucasus to settle the last
+      question: may a united Germany stay in NATO? Gorbachev must give an answer.
+    inYourWorld:
+      - if: { flag: nuclear_talks_1980s }
+        text: >-
+          The emergency talks that pulled the superpowers back from the nuclear brink in the 1980s left a habit of
+          consultation between Moscow and Washington.
+      - if: { flag: nuclear_alert_1980s }
+        text: >-
+          Washington answered the nuclear crisis of the 1980s by raising its forces' readiness. Soviet generals
+          have not forgotten, and they dread NATO's reach in a united Germany.
+      - if: { flag: hungary_returns_refugees }
+        text: >-
+          Hungary once sent East Germany's refugees back at East Berlin's request. Bonn has not forgotten, and the
+          new Germany will look east with some suspicion.
+    context:
+      whyNow: >-
+        The two German states and the four wartime Allies have been negotiating since March in the
+        "Two-plus-Four" talks, and on 18 March an alliance for unification came first in East Germany's first free
+        election.
+        In May the Soviet Politburo's brief called a united Germany in NATO "politically and psychologically
+        unacceptable", and Gorbachev floated dual membership in both alliances or a non-aligned Germany. At the
+        Washington summit on 31 May he went further than his brief, agreeing that the Germans had the "right to
+        choose their alliance", and his own delegation objected.
+      actors: [Mikhail Gorbachev, Helmut Kohl, George H. W. Bush, James Baker]
+      background: >-
+        Gorbachev is under heavy pressure from his own Central Committee over the loss of Eastern Europe. He also
+        needs money: "We are not asking for a gift. We are asking for a loan," he told Baker. Washington could not
+        deliver the credits, and Kohl is expected to provide large West German aid.
+    historiansDebate: >-
+      Historians disagree over what the West promised. In February 1990 Baker reportedly told Gorbachev that NATO
+      would not expand "not one inch eastward"; what he meant is disputed. The National Security Archive argues
+      that the turning point on Germany in NATO came not at the Washington summit but in the West German–Soviet
+      talks of that summer, with large economic contributions from Bonn.
+    whatHappened: >-
+      That summer Kohl and Gorbachev settled the matter in talks in Moscow and at Arkhyz in the Caucasus. The Two-plus-Four Treaty, signed
+      in Moscow on 12 September, capped Germany's armed forces at 370,000, required all Soviet forces to leave by
+      the end of 1994 and barred foreign forces and nuclear weapons from the former East Germany; Germany
+      confirmed its border with Poland. The four Allies gave up their rights in Germany, and unification took
+      effect on 3 October 1990. The last Soviet troops left in August 1994.
+    sources:
+      - citation: 'National Security Archive, "The Washington/Camp David Summit 1990: From the Secret Soviet, American and German Files", Briefing Book (2020), eds. Svetlana Savranskaya and Thomas Blanton'
+        url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2020-06-02/washington-camp-david-summit-30-years-ago
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Treaty on the Final Settlement with Respect to Germany"'
+        url: https://en.wikipedia.org/wiki/Treaty_on_the_Final_Settlement_with_Respect_to_Germany
+        accessed: 2026-12-22
+    codexLinks: [nato]
+    review: { status: draft }
+    options:
+      - id: accept_nato
+        label: Let Germany choose NATO
+        description: Accept a united Germany in NATO, in return for limits on its army, time to withdraw Soviet troops and West German money.
+        proposedBy: Mikhail Gorbachev, at the Washington summit
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          In a mountain lodge in the Caucasus, Gorbachev and Kohl shake hands on it. Soviet troops will go home over
+          four years, West German money will help them, and on 3 October Germany is one country again.
+        effects: { world.tension: -5, world.nuclearRisk: -2, SUN.stability: -4, relations.DEU:SUN: 15, relations.SUN:USA: 5 }
+        later:
+          - in: 3m
+            setFlags: [germany_unified]
+            clearFlags: [germany_divided]
+            effects: { DEU.economy: -3, DEU.stability: 3, DDR.stability: 30, DDR.economy: 25, DDR.freedom: 10 }
+            setCountry: { DDR: { government: part of united Germany, alignment: west, alignmentStrength: 80 } }
+      - id: neutral_germany
+        label: Insist on a neutral Germany
+        description: Accept unification only if Germany leaves NATO's military structure or belongs to both alliances.
+        proposedBy: the Soviet Politburo's brief of May 1990
+        plausibility: real
+        plausibilityNote: >-
+          The brief called a united Germany in NATO unacceptable, and Gorbachev floated dual membership or a
+          non-aligned status to Baker on 18 May; his delegation objected when he went further at the summit.
+        outcomeText: >-
+          Bonn and Washington refuse, and the Two-plus-Four talks stall. East Germans keep moving west, the West
+          German credits never come, and the two German states drift toward union without the great powers'
+          blessing.
+        effects: { world.tension: 2, SUN.economy: -3, relations.DEU:SUN: -10, relations.SUN:USA: -5 }
+        setFlags: [germany_neutrality_demanded]

@@ -1,0 +1,157 @@
+events:
+  - id: able_archer_1983
+    type: anchor
+    window: { from: 1983-11, to: 1983-11 }
+    priority: 1
+    location: { country: DEU, point: [7.6, 49.44] }
+    decider: USA
+    requires: { all: [{ flag: nato_founded }, { flag: germany_divided }] }
+    title: Able Archer
+    summary: NATO is rehearsing nuclear release in an exercise called Able Archer. Intercepts show Soviet fighter-bombers in East Germany being armed and put on alert. The American air force commander in Europe asks whether to raise the alert of real forces.
+    context:
+      whyNow: >-
+        Able Archer 83 began on 3 November, the nuclear climax of NATO's larger autumn exercises, with new
+        features such as fresh nuclear release procedures and a radio-silent airlift of troops to Europe. On the
+        morning of 5 November Lieutenant General Leonard Perroots, intelligence chief of US Air Forces in Europe,
+        read a National Security Agency report that the fighter-bomber divisions of the Soviet forces in East
+        Germany had been placed on heightened alert, with aircraft loaded and held at 30 minutes' readiness to
+        strike. He took it to the commander, General Billy Minter.
+      actors: [Leonard Perroots, Billy Minter, Ronald Reagan, Yuri Andropov]
+      background: >-
+        Soviet leaders feared that the West might strike without warning, and Yuri Andropov launched Operation
+        RYaN, an intelligence effort to detect preparations for a surprise nuclear attack. The planned deployment
+        of Pershing II missiles, which could reach Moscow from West Germany in six minutes, deepened the fear. On 1
+        September a Soviet interceptor shot down Korean Air Lines Flight 007, which had strayed into Soviet
+        airspace, killing all 269 people aboard. In the heated aftermath American naval aircraft flew inside Soviet
+        airspace, and Andropov ordered that any aircraft discovered there be shot down.
+    historiansDebate: >-
+      Policymakers and historians long disagreed on how dangerous the war scare was. A 1990 review by the
+      President's Foreign Intelligence Advisory Board, declassified in 2015, concluded that the United States
+      "may have inadvertently placed our relations with the Soviet Union on a hair trigger", and called
+      Perroots's decision "fortuitous, if ill-informed": he had acted out of instinct, without guidance on Soviet
+      fears.
+    whatHappened: >-
+      Perroots told Minter that there was insufficient evidence to justify raising the real alert posture, and
+      the exercise ended without incident. Later intelligence showed that the alert had involved all units of the
+      Soviet 4th Air Army and "included preparations for immediate use of nuclear weapons". Perroots wrote in
+      1989 that had he known this then, he was uncertain what advice he would have given. Reagan, told of the
+      evidence in 1984, called the events "really scary".
+    sources:
+      - citation: 'National Security Archive, Electronic Briefing Book No. 533, "The 1983 War Scare Declassified and For Real" (2015)'
+        url: https://nsarchive2.gwu.edu/nukevault/ebb533-The-Able-Archer-War-Scare-Declassified-PFIAB-Report-Released/
+        accessed: 2026-12-22
+      - citation: 'Lt. Gen. Leonard H. Perroots, letter, "End of Tour Report Addendum", January 1989 (printed in Foreign Relations of the United States, 1981–1988, Volume IV, appendix; National Security Archive)'
+        url: https://nsarchive.gwu.edu/sites/default/files/documents/20485367/us-air-force-lt-gen-leonard-h-perroots-letter-end-of-tour-report-addendum-january-1989.pdf
+        accessed: 2026-12-22
+      - citation: 'National Security Archive, Electronic Briefing Book No. 426, "The 1983 War Scare: The Last Paroxysm of the Cold War, Part I" (2013)'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB426/
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Korean Air Lines Flight 007"'
+        url: https://en.wikipedia.org/wiki/Korean_Air_Lines_Flight_007
+        accessed: 2026-12-22
+    codexLinks: [nato]
+    review: { status: draft }
+    options:
+      - id: watch
+        label: Watch, and do not raise the alert
+        description: Keep watching the Soviet forces closely, but do not answer their alert by generating real forces.
+        proposedBy: Lieutenant General Leonard Perroots
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The exercise runs its course and ends. The Soviet aircraft stand down, and only years later does anyone
+          in Washington realise how close the two sides came.
+        effects: { world.nuclearRisk: 3, world.tension: 1, relations.SUN:USA: -3 }
+      - id: raise_alert
+        label: Raise the alert of real forces
+        description: Answer the Soviet alert by putting real American aircraft in Europe on a higher state of readiness.
+        proposedBy: the question put by General Billy Minter, commander of US Air Forces in Europe
+        plausibility: real
+        plausibilityNote: >-
+          When Perroots briefed him, Minter asked whether they should increase the real force generation; Perroots
+          advised against it (Perroots's 1989 addendum).
+        outcomeText: >-
+          American aircraft are armed and readied for real. Soviet commanders see exactly what they feared, and the
+          alert spreads across the Soviet bloc before both sides step back. The world never learns the details, but
+          the two militaries have looked into the abyss.
+        effects: { world.nuclearRisk: 10, world.tension: 6, relations.SUN:USA: -10 }
+        setFlags: [able_archer_escalated]
+
+  - id: euromissiles_1983
+    type: anchor
+    window: { from: 1983-11, to: 1983-11 }
+    location: { country: DEU, point: [7.1, 50.73] }
+    decider: DEU
+    requires: { all: [{ flag: nato_founded }, { flag: germany_divided }, { flag: west_germany_in_nato }] }
+    title: The missile vote
+    summary: Four years of talks in Geneva have failed, and NATO's deadline has come. The Bundestag must vote on stationing American Pershing II and cruise missiles in West Germany.
+    inYourWorld:
+      - if: { flag: able_archer_escalated }
+        text: >-
+          Only weeks ago real alerts on both sides answered NATO's Able Archer exercise. Rumours of how close it
+          came are reaching Bonn, and opponents of the missiles say they prove the danger.
+    context:
+      whyNow: >-
+        In December 1979 NATO decided on two tracks: negotiations to remove the Soviet SS-20 missiles aimed at
+        Western Europe, and, if they failed within four years, American intermediate-range missiles in West
+        Germany and other countries, including the fast and long-range Pershing II. Talks opened in Geneva in
+        November 1981. In July 1982 the two negotiators, Paul Nitze and Yuli Kvitsinsky, agreed on a formula in
+        private, but both governments rejected it, and by autumn 1983 there is no breakthrough. On 22 October an
+        estimated 1.3 million people demonstrated against the missiles across West Germany.
+      actors: [Helmut Kohl, Helmut Schmidt, Yuri Andropov]
+      background: >-
+        Chancellor Helmut Schmidt had raised the danger of the SS-20s in 1977 and wanted rearmament only as far
+        as needed for a safe balance, paired with arms control. Much of his own party, the SPD, came to oppose
+        the deployment. The Greens, the party of the peace movement, entered the Bundestag in March 1983.
+    historiansDebate: >-
+      In the debate Kohl said the vote decided how peace and freedom could be secured in Germany and Western
+      Europe; the Greens accused him of breaking his promise to make peace with ever fewer weapons, and an FDP
+      member dismissed the peace movement as an irrational current. The missiles left Europe under the INF
+      Treaty of December 1987, in which both superpowers agreed to destroy all their nuclear intermediate-range
+      weapons with ranges between 500 and 5,500 kilometres.
+    whatHappened: >-
+      On 22 November 1983 the Bundestag approved the deployment, by 296 votes to 226 with one abstention, after
+      the SPD and the Greens moved to reject it. The next day the Soviet Union broke off the Geneva talks. From
+      1983 to 1987 the American missiles were stationed in Belgium, West Germany, Britain and Italy, and the
+      Soviet Union deployed new short-range missiles in East Germany and Czechoslovakia.
+    sources:
+      - citation: 'Bundeszentrale für politische Bildung, "22. November 1983: Bundestag bestätigt Entscheidung zum NATO-Doppelbeschluss"'
+        url: https://www.bpb.de/kurz-knapp/hintergrund-aktuell/280816/22-november-1983-bundestag-bestaetigt-entscheidung-zum-nato-doppelbeschluss/
+        accessed: 2026-12-22
+      - citation: 'Deutscher Bundestag, Textarchiv, "Kalenderblatt: NATO-Doppelbeschluss" (2023)'
+        url: https://www.bundestag.de/dokumente/textarchiv/2023/kw46-kalenderblatt-nato-doppelbeschluss-978072
+        accessed: 2026-12-22
+    codexLinks: [nato]
+    review: { status: draft }
+    options:
+      - id: deploy
+        label: Station the missiles
+        description: Keep NATO's word and approve the deployment, now that the talks have failed.
+        proposedBy: Chancellor Helmut Kohl and the CDU/CSU–FDP coalition
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The Bundestag votes yes, and the first Pershing IIs are stationed. Moscow walks out of the Geneva talks
+          the next day, and the arms race enters its coldest winter.
+        effects: { world.nuclearRisk: 3, world.tension: 3, relations.DEU:SUN: -10, relations.SUN:USA: -5, DEU.stability: -3, relations.DEU:USA: 3 }
+        setFlags: [euromissiles_deployed]
+        branches:
+          - if: { flag: able_archer_escalated }
+            outcomeText: >-
+              The Bundestag votes yes, weeks after the real alerts of the autumn. The first Pershing IIs arrive,
+              Moscow walks out of the Geneva talks, and the Soviet military reads the missiles as one more sign of
+              a coming attack.
+            effects: { world.nuclearRisk: 2, DEU.stability: -2 }
+      - id: delay
+        label: Reject the deployment, keep talking
+        description: Refuse the missiles for now and give the Geneva negotiations more time.
+        proposedBy: the opposition SPD and the Greens
+        plausibility: real
+        plausibilityNote: >-
+          The SPD and the Greens tabled motions in the Bundestag to reject the stationing of new missiles in
+          Germany (Drucksachen 10/621 and 10/617).
+        outcomeText: >-
+          The Bundestag says no, and the peace movement celebrates. Washington and London accuse Bonn of breaking
+          NATO's word, Moscow praises German good sense, and the SS-20s stay where they are.
+        effects: { world.nuclearRisk: -1, world.tension: -2, relations.DEU:USA: -12, relations.DEU:SUN: 5, DEU.stability: -2 }
+        setFlags: [euromissiles_rejected]

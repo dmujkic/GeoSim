@@ -1,0 +1,136 @@
+events:
+  - id: poland_round_table
+    slot: poland_1989
+    type: anchor
+    window: { from: 1989-01, to: 1989-01 }
+    location: { country: POL, point: [21.01, 52.23] }
+    decider: POL
+    requires: { all: [{ flag: gorbachev_leader }, { flag: solidarity_legal }, { flag: martial_law_poland }] }
+    title: The Round Table
+    summary: >-
+      Poland's economy is failing and strikes have shaken it again. Jaruzelski wants talks with the banned
+      Solidarity union; much of his own party does not.
+    context:
+      whyNow: >-
+        Protests and strikes have run since May 1988 amid a worsening economy. In September the Interior
+        Minister, Czesław Kiszczak, met Lech Wałęsa in secret, and they agreed to hold "Round Table" talks. Now
+        the party's Central Committee must decide whether to discuss making Solidarity legal again, the last
+        condition for the talks. In Moscow, Gorbachev's reforms have encouraged reformers across Eastern Europe.
+      actors: [Wojciech Jaruzelski, Czesław Kiszczak, Lech Wałęsa]
+      background: >-
+        Gorbachev has given up Moscow's claim to back communist regimes in its allies with military force. In Warsaw, Jaruzelski and several of his closest aides have threatened to resign unless the party
+        agrees to talk about Solidarity.
+    historiansDebate: >-
+      The American embassy in Warsaw saw Jaruzelski's election as president as an unwritten part of the Round
+      Table deal, and Washington came to back him. Some Polish opponents of the talks later called them a
+      Soviet-influenced arrangement that served the communists more than the nation.
+    whatHappened: >-
+      After a session that ran until 3 a.m., the Central Committee voted in January 1989 to invite Solidarity
+      back, with conditions. The Round Table talks between the government, Solidarity and the Catholic Church
+      opened on 6 February. The agreement of April made independent unions legal, created a freely elected
+      Senate and opened 35 per cent of the seats in the Sejm to free competition. In the elections of 4 June
+      Solidarity won a landslide, taking 160 of the 161 Sejm seats it could contest in the first round and 92 of
+      the 100 Senate seats. Jaruzelski was elected president by one vote, Wałęsa refused a "grand coalition", and
+      on 24 August Tadeusz Mazowiecki became Eastern Europe's first non-communist prime minister.
+    sources:
+      - citation: 'National Security Archive, "Solidarity''s Coming Victory: Big or Too Big?", Electronic Briefing Book No. 42, ed. Gregory F. Domber (2001)'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB42/
+        accessed: 2026-12-22
+      - citation: 'Time, "Poland: Never Say Never", 30 January 1989'
+        url: https://time.com/archive/6701711/poland-never-say-never/
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Polish Round Table Agreement"'
+        url: https://en.wikipedia.org/wiki/Polish_Round_Table_Agreement
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: talks
+        label: Open the door to Solidarity
+        description: Agree to discuss making Solidarity legal again and sit down at the Round Table.
+        proposedBy: Wojciech Jaruzelski, with Czesław Kiszczak
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The talks open in February. By April Solidarity is legal again and partly free elections are set for
+          June. Solidarity wins nearly every seat it is allowed to contest, and by the end of August a Solidarity
+          journalist, Tadeusz Mazowiecki, heads the government.
+        effects: { POL.freedom: 10, POL.stability: 3, relations.POL:USA: 5, world.tension: -1 }
+        setFlags: [poland_round_table]
+        later:
+          - in: 7m
+            setFlags: [poland_solidarity_government]
+            effects: { POL.freedom: 30, POL.alignmentStrength: -40, SUN.stability: -2, relations.POL:USA: 10 }
+            setCountry: { POL: { government: Solidarity-led coalition } }
+      - id: keep_ban
+        label: Keep Solidarity banned
+        description: Refuse to bring an outlawed union back into the factories, and offer talks without it.
+        proposedBy: hardliners in the Central Committee, such as Edward Sawicki of the official unions
+        plausibility: real
+        plausibilityNote: >-
+          Time reports that Sawicki warned that legalising the opposition in workplaces would be like
+          "introducing a Trojan horse"; Jaruzelski had to threaten resignation to overcome the resistance.
+        outcomeText: >-
+          The talks die before they begin. Strikes return in the spring, prices keep climbing, and Poland's rulers
+          govern a country that has stopped listening to them.
+        effects: { POL.stability: -10, POL.economy: -3, POL.freedom: -3, relations.POL:USA: -5, world.tension: 1 }
+        setFlags: [solidarity_kept_banned]
+
+  - id: poland_1989_variant
+    slot: poland_1989
+    type: variant
+    window: { from: 1989-01, to: 1989-01 }
+    location: { country: POL, point: [21.01, 52.23] }
+    decider: POL
+    requires: { all: [{ flag: gorbachev_leader }, { not: { flag: martial_law_poland } }] }
+    title: Poland's choice
+    summary: >-
+      In this world Poland never went through martial law. Its economy is failing all the same, and with Moscow
+      no longer threatening its allies, the party must decide how far to open up.
+    inYourWorld:
+      - if: { flag: poland_national_accord }
+        text: >-
+          In 1981 Jaruzelski held back the troops and kept talking with Solidarity and the Church. The union has
+          survived, legal and battered, through years of strikes and shortages.
+      - if: { flag: gdansk_crushed_1980 }
+        text: >-
+          The strikes of 1980 were crushed by force, and no free union was ever allowed. The anger has gone
+          underground, but it has not gone away.
+    context:
+      whyNow: >-
+        Prices are climbing, shelves are empty, and strikes break out again and again. In Moscow, Gorbachev's
+        reforms have encouraged reformers across Eastern Europe.
+      actors: [the Polish United Workers' Party]
+    historiansDebate: >-
+      This is a speculative variant. In real history martial law was imposed in December 1981, and the party
+      only opened talks with the banned opposition in 1989.
+    whatHappened: >-
+      This did not happen. In real history the Round Table talks opened on 6 February 1989, partly free elections
+      followed in June, and on 24 August Tadeusz Mazowiecki became Eastern Europe's first non-communist prime
+      minister.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: free_elections
+        label: Hold free elections
+        description: Let the opposition compete for power at the ballot box.
+        plausibility: speculative
+        outcomeText: >-
+          The campaign is short and joyful, and the party is routed. By the summer Poland has a government the
+          communists do not control.
+        effects: { POL.freedom: 35, POL.stability: 3, POL.alignmentStrength: -40, SUN.stability: -2, relations.POL:USA: 12 }
+        setFlags: [poland_free_elections_1989]
+        setCountry: { POL: { government: democracy } }
+      - id: reform_from_above
+        label: Reform the economy, keep power
+        description: Free prices and invite Western investment, but keep the party's hold on government.
+        plausibility: speculative
+        outcomeText: >-
+          The shops fill slowly as prices soar. The party keeps its grip, and the street keeps its anger.
+        effects: { POL.economy: 3, POL.stability: -5, POL.freedom: 3 }
+        setFlags: [poland_reform_from_above]

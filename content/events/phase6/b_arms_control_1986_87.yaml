@@ -1,0 +1,148 @@
+events:
+  - id: reykjavik_1986
+    type: anchor
+    window: { from: 1986-10, to: 1986-10 }
+    location: { point: [-21.94, 64.15] }
+    decider: USA
+    requires: { flag: gorbachev_leader }
+    title: Reykjavík
+    summary: In a house in Iceland's capital, Reagan and Gorbachev are talking about getting rid of nuclear weapons altogether. One condition stands in the way. Will Reagan confine his missile defence to the laboratory?
+    inYourWorld:
+      - if: { flag: chernobyl_full_disclosure }
+        text: >-
+          After Chernobyl Moscow told its people and the world the whole story, and Western governments noticed. The
+          American delegation arrives more willing than usual to believe what the Soviets say.
+    context:
+      whyNow: >-
+        In September Gorbachev proposed a quick one-on-one meeting, "let us say in Iceland or in London". On 11–12
+        October 1986 he brings a package: cuts of 50 percent in strategic weapons, no intermediate-range missiles
+        in Europe, and ten years in which neither side may withdraw from the ABM Treaty. The Americans propose
+        eliminating all ballistic missiles within ten years, keeping the right to deploy defences afterward.
+        Gorbachev goes further, to all nuclear weapons within a decade, but insists that research on Reagan's
+        Strategic Defense Initiative be "confined to laboratories".
+      actors: [Ronald Reagan, Mikhail Gorbachev, George Shultz, Paul Nitze, Sergei Akhromeyev]
+      background: >-
+        Reagan sees the Strategic Defense Initiative, "Star Wars", as insurance against a madman with nuclear
+        missiles, and has offered to share it. Gorbachev sees it as a path to a first strike and calls the offer to
+        share ridiculous.
+    historiansDebate: >-
+      Reagan held that SDI research was allowed under any reasonable reading of the ABM Treaty and that he could
+      not break his promise to Americans to find out whether it worked. Jack Matlock, later ambassador in Moscow,
+      argued that the restriction would have had little effect on early research. Participants and observers often
+      describe the summit as the breakthrough that led to the INF Treaty.
+    whatHappened: >-
+      Reagan refused. He asked whether Gorbachev would "turn down a historic opportunity because of a single word";
+      Gorbachev called it a matter of principle, and the summit ended without agreement. Gorbachev nonetheless
+      called Reykjavík a breakthrough, and both sides had learned how far the other would go: Gorbachev agreed to
+      on-site inspections, a long-standing American demand.
+    sources:
+      - citation: 'National Security Archive, "The Reykjavik File", Electronic Briefing Book No. 203'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB203/index.htm
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "U.S.-Soviet Relations, 1981–1991"'
+        url: https://history.state.gov/milestones/1981-1988/u.s.-soviet-relations
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Reykjavík Summit"'
+        url: https://en.wikipedia.org/wiki/Reykjav%C3%ADk_Summit
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: keep_sdi
+        label: Keep SDI free
+        description: Refuse to confine missile defence research to the laboratory, even at the price of the deal.
+        proposedBy: Ronald Reagan
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The leaders walk out into the dark, grim-faced. No treaty is signed, but each now knows how far the other
+          will go.
+        effects: { world.tension: -2, relations.SUN:USA: 5 }
+        setFlags: [reykjavik_summit]
+      - id: accept_lab_limit
+        label: Accept the laboratory limit
+        description: Agree to ten years of SDI research in the laboratory only, in return for deep cuts toward abolition.
+        proposedBy: Mikhail Gorbachev
+        plausibility: real
+        plausibilityNote: Gorbachev put the condition on the table at Reykjavík, tied to eliminating all nuclear weapons within a decade.
+        outcomeText: >-
+          The two leaders agree in principle to deep cuts and to keep missile defence in the laboratory. Allies are
+          stunned, hawks in Washington protest, and negotiators begin years of work to turn the words into treaties.
+          The missiles in Europe go first.
+        effects: { world.tension: -6, world.nuclearRisk: -5, relations.SUN:USA: 15, USA.stability: -3 }
+        setFlags: [reykjavik_summit, sdi_confined]
+        later:
+          - { in: 14m, setFlags: [inf_treaty], effects: { world.tension: -3, world.nuclearRisk: -3 } }
+
+  - id: inf_untie_1987
+    type: anchor
+    window: { from: 1987-02, to: 1987-02 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { all: [{ flag: gorbachev_leader }, { flag: reykjavik_summit }, { not: { flag: sdi_confined } }] }
+    title: Untying the package
+    summary: Since Reykjavík, Moscow has insisted that missiles in Europe, strategic arms and space defence be settled together. The Politburo must decide whether to offer a separate deal on the European missiles.
+    inYourWorld:
+      - if: { flag: contras_cut_off }
+        text: >-
+          Reagan let the money for Nicaragua's Contras run out in 1984, and his White House has no secret network to
+          hide. Moscow sees a President whose word Congress still trusts.
+      - if: { flag: afghan_war_prolonged }
+        text: >-
+          The Politburo decided in November to fight on in Afghanistan with no date for leaving. Washington reads
+          that as proof that nothing in Moscow has really changed.
+      - if: { flag: chernobyl_full_disclosure }
+        text: >-
+          Moscow's frankness after Chernobyl has won it a hearing in Western Europe, where the missiles stand.
+    context:
+      whyNow: >-
+        At Reykjavík the two sides came close to deep cuts, but Moscow tied an agreement on intermediate-range
+        missiles in Europe to strategic weapons and to limits on missile defence, and Reagan would not accept the
+        limits. Marshal Sergei Akhromeyev has stressed Soviet willingness to proceed
+        on a "package" basis. On 26 February 1987 the Politburo considers untying it.
+      actors: [Mikhail Gorbachev, Sergei Akhromeyev, Yegor Ligachev, Sergei Sokolov]
+    historiansDebate: >-
+      The treaty was the first to abolish a whole class of nuclear missiles. Defence Minister Sokolov later criticised the treaty as a concession, and many in the Soviet military
+      opposed including shorter-range missiles. In the United States Nixon, Kissinger and Scowcroft attacked it for
+      leaving Soviet conventional forces superior.
+    whatHappened: >-
+      The Politburo untied the package; all members present spoke in favour, Ligachev and Sokolov included. Moscow
+      went on to accept the elimination of shorter-range missiles as well, including its new SS-23s, and proposed
+      inspections "any time and place". Reagan and Gorbachev signed the Intermediate-Range Nuclear Forces (INF)
+      Treaty in Washington on 8 December 1987. It banned all American and Soviet ground-launched missiles with
+      ranges between 500 and 5,500 km; by June 1991 the two sides had destroyed 2,692 of them, under remarkably
+      extensive and intrusive inspection and monitoring arrangements.
+    sources:
+      - citation: 'National Security Archive, briefing book on the INF Treaty, 1987–2019 (2 August 2019)'
+        url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2019-08-02/inf-treaty-1987-2019
+        accessed: 2026-12-22
+      - citation: 'Arms Control Association, "The Intermediate-Range Nuclear Forces (INF) Treaty at a Glance"'
+        url: https://www.armscontrol.org/factsheets/intermediate-range-nuclear-forces-inf-treaty-glance
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "U.S.-Soviet Relations, 1981–1991"'
+        url: https://history.state.gov/milestones/1981-1988/u.s.-soviet-relations
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: untie
+        label: Offer a separate missile treaty
+        description: Drop the link to space defence and negotiate the European missiles on their own.
+        proposedBy: Mikhail Gorbachev, with the Politburo's support
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Moscow's offer breaks the deadlock. By December Reagan and Gorbachev are signing a treaty that abolishes a
+          whole class of nuclear missiles, and the Cold War begins to thaw.
+        effects: { world.tension: -2, relations.SUN:USA: 5 }
+        later:
+          - { in: 10m, setFlags: [inf_treaty], effects: { world.tension: -5, world.nuclearRisk: -4, relations.SUN:USA: 10 } }
+      - id: keep_package
+        label: Keep the package
+        description: Insist that missiles in Europe, strategic weapons and space defence be settled together.
+        proposedBy: Marshal Sergei Akhromeyev
+        plausibility: real
+        plausibilityNote: In February 1987 Akhromeyev stressed Soviet willingness to proceed on a "package" basis.
+        outcomeText: >-
+          The talks in Geneva grind on. Washington will not give up its missile defence, Moscow will not give up its
+          package, and the missiles stay in Europe.
+        effects: { world.tension: 1, relations.SUN:USA: -3 }
+        setFlags: [inf_package_kept]

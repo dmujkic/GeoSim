@@ -1,0 +1,88 @@
+events:
+  - id: contras_1984
+    type: anchor
+    window: { from: 1984-06, to: 1984-06 }
+    location: { point: [-86.25, 12.13] }
+    decider: USA
+    requires: { flag: sandinistas_in_power }
+    title: Keeping the Contras alive
+    summary: Congress is cutting off money for the rebels fighting Nicaragua's Sandinista government. Should Reagan's men find the money elsewhere?
+    inYourWorld:
+      - if: { flag: oas_force_proposed }
+        text: >-
+          In 1979 Washington proposed an inter-American peace force for Nicaragua. The plan died, but the
+          Sandinistas have never forgotten that it was meant to stop them.
+    context:
+      whyNow: >-
+        Since 1981 Reagan has backed a clandestine guerrilla force, the Contras, against the Sandinista government,
+        which Washington accuses of arming the rebels in El Salvador. Congress is divided and wary of where the
+        Contras are heading. At a meeting of Reagan's National Security Planning Group on 25 June 1984, the CIA
+        director says the fighters need about $3 million to get through the next three months. The question is
+        whether to ask other countries for the money.
+      actors: [Ronald Reagan, George Shultz, Caspar Weinberger, William Casey, Robert McFarlane]
+      background: >-
+        The Contras were mostly former members of Somoza's National Guard who had gathered in Honduras. They
+        launched their first major attack in March 1982. The Sandinistas answered with a military buildup
+        supported by Soviet and Cuban advisers and weapons. Since 1983 Mexico, Venezuela, Colombia and Panama
+        have sought a regional settlement in the Contadora talks.
+    historiansDebate: >-
+      The Tower Commission found that White House staff had armed the Contras with "extralegal funds" from arms
+      sales to Iran and from foreign donors. The independent counsel's investigation that followed traced how the
+      National Security Council staff ran the Contras' supply after Congress cut off aid, and how far senior
+      officials knew of it.
+    whatHappened: >-
+      In October 1984 Congress barred funds for "supporting, directly or indirectly, military or paramilitary
+      operations in Nicaragua", after learning that Nicaragua's harbours had been mined. Reagan reportedly told
+      his staff to keep the Contras alive "body and soul". Saudi Arabia, which had agreed by May 1984 to give $1
+      million a month, doubled its contribution in February 1985, and Oliver North of the National Security
+      Council staff coordinated the Contras' arms purchases. In 1985 and 1986 the United States sold
+      missiles to Iran, and part of the proceeds went to the Contras. A supply plane was shot down over Nicaragua
+      on 5 October 1986, and on 3 November a Lebanese magazine revealed a secret American mission to Tehran: the start of the Iran–Contra
+      scandal. Congress had meanwhile voted $100 million for the Contras in 1986. After the Central American
+      peace accord of 1987, aid turned to humanitarian purposes, and the Contras disbanded after Nicaragua's
+      elections of 1990.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Central America, 1981–1993"'
+        url: https://history.state.gov/milestones/1981-1988/central-america
+        accessed: 2026-12-22
+      - citation: 'National Security Archive, "NSC, National Security Planning Group Minutes, Subject: Central America", 25 June 1984'
+        url: https://nsarchive.gwu.edu/document/22302-01-nsc-national-security-planning-group-minutes
+        accessed: 2026-12-22
+      - citation: 'Lawrence E. Walsh, "Final Report of the Independent Counsel for Iran/Contra Matters", Part I (1993), via the Federation of American Scientists'
+        url: https://irp.fas.org/offdocs/walsh/part_i.htm
+        accessed: 2026-12-22
+    codexLinks: [cia]
+    review: { status: draft }
+    options:
+      - id: other_funds
+        label: Find the money elsewhere
+        description: Let other governments and private donors fund the Contras, with the National Security Council staff helping.
+        proposedBy: Caspar Weinberger and William Casey
+        historical: true
+        plausibility: real
+        plausibilityNote: >-
+          At the meeting Weinberger argued that the United States "should facilitate third country support", and
+          Casey said the CIA's finding "encourages third country participation and support". Reagan said "we must
+          obtain the funds to help these freedom fighters."
+        outcomeText: >-
+          Congress cuts off the money in the autumn, but the Contras keep fighting, paid by Saudi Arabia and private
+          donors and supplied by a secret network run by the National Security Council staff. Its secrets will not stay buried.
+        effects: { world.tension: 2, USA.stability: -1 }
+        setFlags: [contras_covert_funding]
+        later:
+          - { in: 29m, setFlags: [iran_contra_scandal], effects: { USA.stability: -6, relations.IRN:USA: -3 } }
+      - id: abide
+        label: Stay within what Congress allows
+        description: Seek no money from other countries, and put the weight on the Contadora talks.
+        proposedBy: Robert McFarlane, with George Shultz urging a legal opinion first
+        plausibility: real
+        plausibilityNote: >-
+          Shultz reported James Baker's warning that getting money from third countries would be "an impeachable
+          offense" and called a legal opinion "the prudent thing to do"; McFarlane proposed that no one have
+          authority to seek third-party support for now. Reagan said "we do want to keep getting a good Contadora
+          treaty as the focus of our process."
+        outcomeText: >-
+          The money runs out, and the Contras shrink to raids from their camps in Honduras. The Sandinistas tighten
+          their hold, and Washington's hopes turn to the regional talks.
+        effects: { world.tension: -1, USA.stability: 1 }
+        setFlags: [contras_cut_off]

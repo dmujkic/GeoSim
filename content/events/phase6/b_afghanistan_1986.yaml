@@ -1,0 +1,79 @@
+events:
+  - id: afghan_withdrawal_decision
+    type: anchor
+    window: { from: 1986-11, to: 1986-11 }
+    location: { country: AFG, point: [69.17, 34.53] }
+    decider: SUN
+    requires: { all: [{ flag: soviet_afghan_war }, { flag: gorbachev_leader }] }
+    title: Leaving Afghanistan
+    summary: Seven years after the invasion, Marshal Sergei Akhromeyev tells the Politburo that the war is being lost. Should Moscow set a date to leave?
+    context:
+      whyNow: >-
+        In October 1985 the Politburo decided in principle to withdraw, and Gorbachev told the Afghan leader Babrak
+        Karmal that the Soviet Union would go on helping, but "with arms only, not troops". On 13 November 1986 the
+        Politburo discusses how and when. Marshal Sergei Akhromeyev reports that "80% of the country is in the hands
+        of the counter-revolution". Foreign Minister Eduard Shevardnadze warns that without a public timetable the
+        negotiations in Geneva will collapse. The KGB chief, Viktor Chebrikov, says nothing will be solved by
+        military means, and the leaders want the Afghan leader, Najibullah, to broaden his regime's support.
+      actors: [Mikhail Gorbachev, Sergei Akhromeyev, Eduard Shevardnadze, Viktor Chebrikov, Najibullah]
+      background: >-
+        The war has cost tens of thousands of Soviet and Afghan lives, and millions of Afghans have fled abroad.
+        Kabul's communist leaders want Soviet troops to fight harder, not to leave.
+    historiansDebate: >-
+      Soviet leaders feared that any withdrawal would be seen abroad as a humiliating retreat, and they wanted a
+      stable, friendly Afghanistan first; the documents show no actual timetable until autumn 1987. Estimates of the
+      war's toll vary widely: Soviet military deaths are put at 14,453 to 26,000, and between one and three million
+      Afghans were killed.
+    whatHappened: >-
+      Gorbachev told the Politburo the goal was to "pull our forces out in one or at most two years". Shevardnadze
+      gave George Shultz the timetable in September 1987, and Gorbachev announced the withdrawal publicly on 8
+      February 1988. Under the Geneva Accords of 14 April 1988, signed by Afghanistan and Pakistan with the
+      Soviet Union and the United States as guarantors, Soviet troops left between 15 May 1988 and 15 February
+      1989. Najibullah's government survived, with Soviet aid, until the spring of 1992.
+    sources:
+      - citation: 'National Security Archive, "Politburo Session, November 13, 1986" (translation)'
+        url: https://nsarchive.gwu.edu/media/28334/ocr
+        accessed: 2026-12-22
+      - citation: 'National Security Archive, "The Soviet Withdrawal from Afghanistan, 1989", Electronic Briefing Book No. 272'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB272/index.htm
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Soviet withdrawal from Afghanistan"'
+        url: https://en.wikipedia.org/wiki/Soviet_withdrawal_from_Afghanistan
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Soviet–Afghan War"'
+        url: https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: timetable
+        label: Set a two-year timetable
+        description: Pull out half the troops each year and press Kabul toward national reconciliation.
+        proposedBy: Mikhail Gorbachev and Eduard Shevardnadze
+        historical: true
+        plausibility: real
+        plausibilityNote: >-
+          Gorbachev said "we need to get completely out of there within two years"; Shevardnadze said "we need to
+          set the time-table for withdrawal".
+        outcomeText: >-
+          The decision is made in secret, and the war goes on for two more years while diplomats negotiate. Then the
+          columns roll north, and the last Soviet soldier leaves Afghanistan.
+        effects: { world.tension: -1, SUN.stability: 1 }
+        setFlags: [afghan_withdrawal_decided]
+        later:
+          - { in: 17m, setFlags: [geneva_accords_afghanistan], effects: { world.tension: -2, relations.SUN:USA: 3 } }
+          - { in: 27m, clearFlags: [soviet_afghan_war], setFlags: [soviet_withdrawal_afghanistan], effects: { world.tension: -3, SUN.stability: 2, relations.CHN:SUN: 5, relations.SUN:USA: 5, AFG.stability: -5 } }
+      - id: fight_on
+        label: Fight on, with no date
+        description: Keep the troops in Afghanistan without a public timetable, and give Kabul the bigger offensives it asks for.
+        proposedBy: the leaders of the Afghan communist party
+        plausibility: real
+        plausibilityNote: >-
+          The Afghan communist party pressed Moscow to expand military operations and slow the withdrawal; Soviet
+          leaders themselves feared that leaving would look like a humiliating retreat.
+        outcomeText: >-
+          More Soviet soldiers come home in coffins, and the Geneva talks stall. The war that was meant to end
+          becomes Gorbachev's war.
+        effects: { world.tension: 2, SUN.stability: -3, SUN.economy: -3, relations.SUN:USA: -5 }
+        setFlags: [afghan_war_prolonged]
+        later:
+          - { in: 12m, effects: { SUN.stability: -3, SUN.economy: -2 } }

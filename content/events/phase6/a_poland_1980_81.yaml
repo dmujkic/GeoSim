@@ -1,0 +1,143 @@
+events:
+  - id: gdansk_strikes_1980
+    type: anchor
+    window: { from: 1980-08, to: 1980-08 }
+    location: { country: POL, point: [18.65, 54.37] }
+    decider: POL
+    title: The Gdańsk strikes
+    summary: Shipyard workers in Gdańsk and Szczecin are on strike and demand unions free of party control. Poland's leaders meet to decide whether to sign or to crush them.
+    context:
+      whyNow: >-
+        Strikes began at the Lenin Shipyard in Gdańsk on 14 August and in Szczecin on 18 August. For the first
+        time the strike committees demand the right to form unions independent of government control. A task
+        force at the Interior Ministry has drawn up a plan, codenamed Lato-80, to storm the shipyard with commandos from
+        helicopters and make mass arrests. On 29 August the party's Politburo meets to decide.
+      actors: [Edward Gierek, Stanisław Kania, Lech Wałęsa, Mieczysław Jagielski, Leonid Brezhnev]
+      background: >-
+        Edward Gierek, the party's First Secretary, gave way to worker protests in 1976. On 24 August he fired
+        several senior members of the government and party to calm the strikers, without effect. He had
+        considered asking for Soviet military help to crush the strikes, but Moscow did not answer his overtures.
+        On 25 August the Soviet Politburo set up a commission on Poland, chaired by Mikhail Suslov.
+    historiansDebate: >-
+      No one on the Politburo welcomed the agreement. Gierek said that "under threat of a general strike, we must
+      choose the lesser evil and then find a way to get out of it", and a crisis staff set up in August tried to
+      keep the accords vague so that the union's gains could be eroded. Historians see the agreement as a
+      retreat the regime meant to reverse, but it created the first independent trade union in the Soviet bloc.
+    whatHappened: >-
+      The Politburo decided to sign. On 31 August Deputy Prime Minister Mieczysław Jagielski and the strike
+      leader Lech Wałęsa signed the Gdańsk agreement, which guaranteed Polish workers the right to form
+      independent trade unions and to strike. Solidarity was born. In Moscow the Suslov commission asked on 28
+      August to bring Soviet tank and rifle divisions to full readiness. Gierek was replaced by Stanisław Kania
+      in September. Carter told allied leaders he hoped for an accommodation "without violence".
+    sources:
+      - citation: 'Mark Kramer, ed., "Soviet Deliberations During the Polish Crisis, 1980–1981", Cold War International History Project Special Working Paper No. 1 (Woodrow Wilson International Center for Scholars, 1999), especially the annotations to Document 1'
+        url: https://wilsoncenter.org/sites/default/files/media/documents/publication/ACF56F.PDF
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1977–1980, Volume XX, Eastern Europe, Document 38: Editorial Note'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v20/d38
+        accessed: 2026-12-22
+    codexLinks: [leonid_brezhnev, jimmy_carter]
+    review: { status: draft }
+    options:
+      - id: sign
+        label: Sign the agreement
+        description: Accept a free, self-governing trade union and the right to strike, and play for time.
+        proposedBy: Stanisław Kania
+        historical: true
+        plausibility: real
+        plausibilityNote: >-
+          Kania told the Politburo it was a "fantasy" to expect that a large-scale crackdown could be carried out
+          so soon; heeding him, the Politburo decided to sign.
+        outcomeText: >-
+          Wałęsa signs for the strikers, the shipyard gates open, and Solidarity is born. In Moscow the generals
+          ready their divisions, and the Kremlin presses Warsaw to take back what it has given.
+        effects: { POL.freedom: 15, POL.stability: -5, world.tension: 1, relations.POL:SUN: -5 }
+        setFlags: [solidarity_legal]
+      - id: crackdown
+        label: Storm the shipyard
+        description: Break off talks, declare martial law and send the security forces into the shipyards.
+        proposedBy: Władysław Kruczek, backed by General Bogusław Stachura
+        plausibility: real
+        plausibilityNote: >-
+          A few Politburo members, especially Kruczek, wanted to stop negotiating and impose martial law at once,
+          relying on Stachura's claim that the security forces could quickly crush the strike in Gdańsk.
+        outcomeText: >-
+          Commandos land in the shipyard at dawn, and thousands are arrested. Strikes spread along the coast before
+          they are crushed, with deaths on both sides of the gates. Order returns, enforced, and the West
+          protests.
+        effects: { POL.freedom: -10, POL.stability: -15, POL.economy: -3, world.tension: 4, relations.POL:USA: -15 }
+        setFlags: [gdansk_crushed_1980]
+
+  - id: martial_law_1981
+    type: anchor
+    window: { from: 1981-12, to: 1981-12 }
+    location: { country: POL, point: [21.01, 52.23] }
+    decider: POL
+    requires: { flag: solidarity_legal }
+    title: Martial law in Poland
+    summary: Solidarity has millions of members, the economy is collapsing, and Moscow has pressed for more than a year for a crackdown. General Jaruzelski must choose.
+    context:
+      whyNow: >-
+        General Wojciech Jaruzelski, prime minister since February, replaced Kania as party leader in October.
+        Plans for martial law and mass arrests have been
+        ready for months. On 4 November Jaruzelski met Wałęsa and Archbishop Józef Glemp, the Primate of Poland,
+        and asked Solidarity and the Church to join the party in a "front of national accord" for economic
+        recovery. Solidarity accepted the three-way talks grudgingly and threatens a general strike if they
+        produce nothing.
+      actors: [Wojciech Jaruzelski, Lech Wałęsa, Józef Glemp, Leonid Brezhnev, Viktor Kulikov]
+      background: >-
+        Moscow linked its economic help to the measures Warsaw would take. At its meeting on 10 December the
+        Soviet Politburo agreed that there could be no introduction of Soviet troops into Poland.
+    historiansDebate: >-
+      Jaruzelski and his supporters argued that martial law saved Poland from a Soviet invasion. Documents from
+      Polish and Soviet archives show that he and his colleagues meant to reassert control over society, a goal
+      they shared with the Kremlin, and a page from the notebook of a Soviet general suggests Jaruzelski pleaded
+      with Moscow to be ready to send troops just before he acted. Jaruzelski dismissed a document suggesting
+      that he asked for Soviet intervention as a falsification.
+    whatHappened: >-
+      At 6 a.m. on 13 December 1981 Jaruzelski declared martial law on national television. Overnight, military
+      and police forces had rounded up thousands of Solidarity members, including Wałęsa, and a Military Council
+      of National Salvation took power. On 16 December nine miners were killed at the Wujek coal mine; about
+      91 people died in the crackdown overall, a figure historians still debate. The Reagan administration
+      imposed sanctions on Poland and the Soviet Union. Martial law was suspended at the end of 1982 and lifted
+      in July 1983.
+    sources:
+      - citation: 'National Security Archive, Electronic Briefing Book No. 211, "Solidarity and Martial Law in Poland: 25 Years Later" (2006)'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB211/
+        accessed: 2026-12-22
+      - citation: 'Mark Kramer, ed., "Soviet Deliberations During the Polish Crisis, 1980–1981", Cold War International History Project Special Working Paper No. 1 (Woodrow Wilson International Center for Scholars, 1999), Document 21: Transcript of the CPSU Politburo Session, 10 December 1981'
+        url: https://wilsoncenter.org/sites/default/files/media/documents/publication/ACF56F.PDF
+        accessed: 2026-12-22
+      - citation: 'Thomas A. Sancton, "He Dared to Hope", TIME, 4 January 1982'
+        url: https://content.time.com/time/subscriber/article/0,33009,953276-15,00.html
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Martial law in Poland"'
+        url: https://en.wikipedia.org/wiki/Martial_law_in_Poland
+        accessed: 2026-12-22
+    codexLinks: [leonid_brezhnev]
+    review: { status: draft }
+    options:
+      - id: martial_law
+        label: Declare martial law
+        description: Send the army and police into the streets overnight, intern Solidarity's leaders and suspend the union.
+        proposedBy: Wojciech Jaruzelski, under Soviet pressure
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The army takes over overnight. Thousands are interned, and miners who resist are shot. Solidarity goes underground, and the West answers with sanctions.
+        effects: { POL.freedom: -20, POL.stability: 5, POL.economy: -3, world.tension: 2, relations.POL:USA: -20, relations.SUN:USA: -5 }
+        setFlags: [martial_law_poland]
+      - id: national_accord
+        label: Keep talking
+        description: Hold back the troops and pursue the front of national accord with Solidarity and the Church.
+        proposedBy: Jaruzelski's own offer at the 4 November meeting with Wałęsa and Glemp
+        plausibility: real
+        plausibilityNote: >-
+          On 4 November 1981 Jaruzelski asked Solidarity and the Church to join the party in a front of national
+          accord, and Wałęsa left with an offer to negotiate on social issues.
+        outcomeText: >-
+          The talks go on through a hungry winter. Strikes come and go, Moscow cuts its deliveries and accuses
+          Warsaw of surrender, and hardliners in the party plot against Jaruzelski. But Solidarity survives in the
+          open.
+        effects: { POL.freedom: 5, POL.stability: -10, POL.economy: -5, world.tension: 3, relations.POL:SUN: -15, relations.SUN:USA: -3 }
+        setFlags: [poland_national_accord]

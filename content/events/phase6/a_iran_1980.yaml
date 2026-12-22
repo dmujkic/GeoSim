@@ -1,0 +1,150 @@
+events:
+  - id: hostage_rescue_1980
+    type: anchor
+    window: { from: 1980-04, to: 1980-04 }
+    location: { country: IRN, point: [51.39, 35.69] }
+    decider: USA
+    requires: { flag: hostage_crisis }
+    title: The rescue mission
+    summary: Americans have been held hostage in Tehran for five months, and talks have failed. Brzezinski says it is time to act. Should Carter send in a military rescue team?
+    context:
+      whyNow: >-
+        Since 4 November 1979 Iranian students have held the staff of the American embassy in Tehran. Diplomacy
+        has not freed them, and on 7 April Washington broke off diplomatic relations with Iran. Planning for a
+        rescue began two days after the embassy was seized. With Secretary of State Cyrus Vance away for a long
+        weekend, the National Security Council meets on 11 April, and Brzezinski urges action.
+      actors: [Jimmy Carter, Zbigniew Brzezinski, Cyrus Vance, Warren Christopher, Ruhollah Khomeini]
+      background: >-
+        Vance was the only one of Carter's advisers who opposed a rescue. He believed it would not work and
+        would only endanger the hostages' lives.
+    historiansDebate: >-
+      Vance's warning that a rescue would fail proved right, but he resigned in protest. After the raid, Iran
+      scattered the hostages across the country to prevent a second attempt. Khomeini credited God with foiling
+      the mission.
+    whatHappened: >-
+      The NSC decided on 11 April to attempt the rescue, and Vance resigned on 21 April. The mission was launched
+      on 24 April: of eight helicopters only five arrived in working order at the desert rendezvous, too few to go
+      on, and Carter approved the commanders' recommendation to abort. During the withdrawal a helicopter struck a
+      transport aircraft, and eight servicemen died. The crisis lasted 444 days. Under the Algiers Accords of 19
+      January 1981, brokered by Algeria, Washington lifted its freeze on Iranian assets, pledged not to intervene
+      in Iran's internal affairs and agreed to a claims tribunal. The 52 remaining hostages were freed on 20
+      January 1981, minutes after Ronald Reagan was sworn in.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1977–1980, Volume XXVIII, Department of State Organization and Management, Document 21: Editorial Note'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v28/d21
+        accessed: 2026-12-22
+      - citation: 'National Archives, "Iran Hostage Crisis"'
+        url: https://www.archives.gov/research/foreign-policy/iran-hostage-crisis
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Operation Eagle Claw"'
+        url: https://en.wikipedia.org/wiki/Operation_Eagle_Claw
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Algiers Accords (1981)"'
+        url: https://en.wikipedia.org/wiki/Algiers_Accords_(1981)
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, zbigniew_brzezinski, cyrus_vance, ruhollah_khomeini]
+    review: { status: draft }
+    options:
+      - id: rescue
+        label: Send in the rescue team
+        description: Approve a secret military mission to fly into Iran and free the hostages by force.
+        proposedBy: Zbigniew Brzezinski
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          In the Iranian desert, helicopters break down one after another, and the mission is called off. As the
+          force pulls out, a helicopter hits a transport plane, and eight servicemen die. Vance resigns. Iran
+          scatters the hostages, and they wait until January for the deal that sets them free.
+        effects: { USA.stability: -6, USA.military: -1, world.tension: 1, relations.IRN:USA: -5 }
+        later:
+          - { in: 9m, clearFlags: [hostage_crisis], setFlags: [hostages_freed], effects: { USA.stability: 3, relations.IRN:USA: 5 } }
+      - id: negotiate
+        label: Keep negotiating
+        description: Rule out force, keep up the pressure of sanctions and isolation, and work for a negotiated release.
+        proposedBy: Secretary of State Cyrus Vance
+        plausibility: real
+        plausibilityNote: >-
+          Vance, the only adviser to oppose the mission, argued against a military solution, believing a rescue
+          would not work and would only endanger the hostages.
+        outcomeText: >-
+          The hostages stay in the embassy, and the months drag on. Carter is mocked as helpless, but no one dies
+          in the desert, Vance stays at the State Department, and the slow bargaining through intermediaries
+          finally frees the hostages in January.
+        effects: { USA.stability: -4, world.tension: 1 }
+        setFlags: [hostage_talks_only]
+        later:
+          - { in: 9m, clearFlags: [hostage_crisis], setFlags: [hostages_freed], effects: { USA.stability: 3, relations.IRN:USA: 8 } }
+
+  - id: iran_iraq_war_1980
+    type: anchor
+    window: { from: 1980-09, to: 1980-09 }
+    location: { country: IRN, point: [48.18, 30.44] }
+    decider: USA
+    requires: { flag: iran_revolution }
+    title: Iraq invades Iran
+    summary: Saddam Hussein's army has crossed into Iran. Saudi Arabia, fearing Iranian air attacks, wants American help. Can Washington stay neutral and still protect the Gulf's oil?
+    inYourWorld:
+      - if: { flag: hostage_talks_only }
+        text: >-
+          Carter never sent a rescue mission to Iran in your world, and Cyrus Vance is still Secretary of State.
+          He presses hardest of all for strict neutrality.
+    context:
+      whyNow: >-
+        Border clashes became a daily occurrence by May 1980. On 17 September Iraq declared the 1975 Algiers
+        Agreement on the border null and void, and on 22 September it launched a full-scale invasion of Iran,
+        starting with air strikes on Iranian airfields. Washington's policy is neutrality. Saudi Arabia is asking
+        for American help with its air defence, and on 27 September the Special Coordination Committee debates
+        whether to send AWACS radar aircraft.
+      actors: [Jimmy Carter, Zbigniew Brzezinski, Harold Brown, Warren Christopher, Saddam Hussein]
+      background: >-
+        Saddam saw Iran's Shia Islamism as an existential threat to his Ba'ath Party, wanted to reverse the
+        Algiers Agreement and take control of the whole Shatt al-Arab waterway, and hoped to replace Egypt as the
+        leader of the Arab world. Iraq planned for a short war.
+    historiansDebate: >-
+      In the committee Brzezinski argued that neutrality "is not an end but a means", and Brown that it was
+      important, but not compared with the oil at stake. Christopher held that Washington could not stay neutral
+      while helping a party aligned with one side.
+    whatHappened: >-
+      Carter approved sending AWACS aircraft to Saudi Arabia at a National Security Council meeting on 29
+      September. Iraq seized more than 25,900 square kilometres of Iranian territory by early December, but
+      Iranians rallied around their country, and the short war Saddam planned became a long one.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1977–1980, Volume XVIII, Middle East Region; Arabian Peninsula, Document 220: Summary of Conclusions of a Special Coordination Committee Meeting, 27 September 1980'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v18/d220
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1977–1980, Volume XVIII, Middle East Region; Arabian Peninsula, Document 222: Summary of Conclusions of a Special Coordination Committee Meeting, 3 October 1980'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v18/d222
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Iraqi invasion of Iran"'
+        url: https://en.wikipedia.org/wiki/Iraqi_invasion_of_Iran
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, zbigniew_brzezinski]
+    review: { status: draft }
+    options:
+      - id: shield_saudis
+        label: Neutral, but shield the Saudis
+        description: Stay neutral between Iran and Iraq, but send AWACS radar planes to protect Saudi Arabia and its oil.
+        proposedBy: Zbigniew Brzezinski and Harold Brown
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          American radar planes fly over the Saudi oil fields, and Washington declares itself neutral in the war.
+          Iraqi columns push deep into Iran, and the Gulf settles in for a long war.
+        effects: { world.tension: 3, IRN.stability: -5, IRN.economy: -5, IRQ.economy: -5, relations.IRN:IRQ: -30, relations.IRN:USA: -3 }
+        startWar: { id: iran_iraq_war, sides: [[IRQ], [IRN]] }
+      - id: strict_neutrality
+        label: Strict neutrality
+        description: Send no military help to anyone in the region while the war lasts, to avoid any sign of taking sides.
+        proposedBy: Deputy Secretary of State Warren Christopher
+        plausibility: real
+        plausibilityNote: >-
+          Christopher told the committee that neutrality could not be squared with helping a party aligned with one
+          side, and that providing AWACS would not be in Saudi or American interests "in the present
+          circumstances".
+        outcomeText: >-
+          Washington keeps its distance from both sides. Riyadh is left to face the Iranian air force alone and
+          wonders what America's promises to the Gulf are worth, while Tehran notes that Washington did not rush to
+          Iraq's side.
+        effects: { world.tension: 3, IRN.stability: -5, IRN.economy: -5, IRQ.economy: -5, relations.IRN:IRQ: -30, relations.IRN:USA: 3 }
+        startWar: { id: iran_iraq_war, sides: [[IRQ], [IRN]] }
+        setFlags: [gulf_strict_neutrality]

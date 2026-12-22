@@ -1,0 +1,184 @@
+events:
+  - id: august_coup_1991
+    type: anchor
+    window: { from: 1991-08, to: 1991-08 }
+    location: { country: SUN, point: [37.58, 55.75] }
+    decider: SUN
+    requires: { flag: gorbachev_leader }
+    title: The August coup
+    summary: >-
+      Hardliners have shut Gorbachev in his Crimean dacha and declared a state of emergency. Yeltsin and a crowd
+      of thousands hold the Russian parliament. The plotters must decide whether to storm it.
+    inYourWorld:
+      - if: { flag: baltic_presidential_rule }
+        text: >-
+          Lithuania has been ruled directly from Moscow since January, when paratroopers took its parliament. The
+          plotters count on the army to do the same in Moscow.
+      - if: { flag: baltic_talks_1991 }
+        text: >-
+          Gorbachev opened talks with the Baltic governments in January instead of crushing them. The plotters say
+          he was giving the Union away piece by piece.
+      - if: { flag: soviet_crackdown_1980s }
+        text: >-
+          The Kremlin cracked down on its critics at home when its grip was slipping. The plotters expect the
+          country to accept firmness once more.
+      - if: { flag: soviet_power_shared_1980s }
+        text: >-
+          The Kremlin once brought critics and the republics' leaders into government to steady itself. The
+          plotters blame that bargain for the Union's unravelling.
+      - if: { flag: yugoslavia_full_offensive }
+        text: >-
+          In June Yugoslavia's army tried to crush Slovenia's secession with a full offensive. Some of the plotters
+          admire Belgrade's resolve.
+      - if: { flag: yugoslav_loose_federation_talks }
+        text: >-
+          Belgrade held its army back in June and opened talks on a loose federation. The plotters fear that the
+          New Union Treaty will take the Soviet Union down the same road.
+      - if: { flag: kuwait_occupied }
+        text: >-
+          Iraq still holds Kuwait, and the Western coalition is still waiting in the desert. Washington has its
+          hands full elsewhere.
+    context:
+      whyNow: >-
+        A New Union Treaty that would give the republics far more power is to be signed on 20 August. Believing
+        it would pave the way for the Soviet Union's breakup, the plotters cut Gorbachev's communications on 18
+        August and set up a State Committee on the State of Emergency. On 19 August Boris Yeltsin, who had evaded
+        arrest, climbed onto a tank outside the Russian parliament, the White House, and called for resistance. On
+        the afternoon of 20 August Kryuchkov, Yazov and Pugo decide to attack it.
+      actors: [Vladimir Kryuchkov, Dmitry Yazov, Boris Pugo, Gennady Yanayev, Boris Yeltsin, Mikhail Gorbachev]
+      background: >-
+        The assault, Operation Thunder, would use the KGB's Alpha and Vympel special forces, paratroopers,
+        riot police, tanks and helicopters. The commanders of Alpha and Vympel have warned that it would cause
+        bloodshed and are trying to have it cancelled. General Alexander Lebed has secretly told the defenders
+        that the attack will begin at 2 a.m.
+    historiansDebate: >-
+      Gorbachev said he refused the plotters' ultimatum outright; one of them, General Varennikov, gave a
+      different account. A Russian journalist judged that the deaths of three young men near the White House
+      horrified both sides so much that they brought everything to a halt.
+    whatHappened: >-
+      Around 1 a.m. on 21 August three men, Dmitry Komar, Vladimir Usov and Ilya Krichevsky, were killed in a
+      clash at a tunnel near the White House. Alpha and Vympel did not move, and that morning Yazov ordered the
+      troops out of Moscow. President Bush condemned the coup as "extra-constitutional". Gorbachev returned and
+      resigned as head of the Communist Party, whose activities Yeltsin banned. Ukraine and Belarus declared
+      independence within days, and on 6 September the new Soviet State Council recognised the independence of
+      Estonia, Latvia and Lithuania.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Collapse of the Soviet Union"'
+        url: https://history.state.gov/milestones/1989-1992/collapse-soviet-union
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1991 Soviet coup attempt"'
+        url: https://en.wikipedia.org/wiki/1991_Soviet_coup_attempt
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: call_off
+        label: Call off the assault
+        description: Hold the special forces back and avoid a massacre in the heart of Moscow.
+        proposedBy: Viktor Karpukhin and Boris Beskov, the commanders of Alpha and Vympel
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The night brings three deaths but no assault. In the morning the tanks roll out of Moscow, the coup
+          collapses, and Gorbachev comes home to a country that now belongs to Yeltsin.
+        effects: { SUN.freedom: 15, SUN.stability: -10, world.tension: -3, relations.SUN:USA: 5 }
+        setFlags: [august_coup_failed]
+        later:
+          - { in: 1m, setFlags: [baltic_independent] }
+        branches:
+          - if: { flag: baltic_presidential_rule }
+            outcomeText: >-
+              The night brings three deaths but no assault. In the morning the tanks roll out of Moscow, and the
+              coup collapses. In Vilnius the paratroopers' rule collapses with it, and Gorbachev comes home to a
+              country that now belongs to Yeltsin.
+            effects: { SUN.stability: -2 }
+      - id: storm
+        label: Storm the White House
+        description: Send Alpha, the paratroopers and the tanks against the parliament and arrest Yeltsin.
+        proposedBy: Vladimir Kryuchkov, Dmitry Yazov and Boris Pugo
+        plausibility: real
+        plausibilityNote: >-
+          On 20 August the three decided to attack the White House, and Operation Thunder was planned; the
+          special forces' commanders tried to have it cancelled.
+        outcomeText: >-
+          The assault goes in before dawn. Hundreds die on the barricades, Yeltsin is captured or killed, and the
+          committee holds Moscow. But Ukraine and the Baltic republics refuse to obey, strikes spread, and the
+          West cuts every tie.
+        effects: { SUN.stability: -15, SUN.freedom: -15, SUN.economy: -5, world.tension: 8, world.nuclearRisk: 4, relations.SUN:USA: -25, relations.DEU:SUN: -15 }
+        setFlags: [coup_white_house_stormed]
+        setCountry: { SUN: { government: emergency committee } }
+
+  - id: soviet_end_1991
+    type: anchor
+    window: { from: 1991-12, to: 1991-12 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { all: [{ flag: august_coup_failed }, { not: { flag: soviet_union_dissolved } }] }
+    title: The end of the Union
+    summary: >-
+      The leaders of Russia, Ukraine and Belarus have declared that the Soviet Union is ceasing to exist.
+      Gorbachev, its president, must decide whether to fight them or to go.
+    inYourWorld:
+      - if: { flag: us_retrenchment_1980s }
+        text: >-
+          America cut back its commitments abroad in hard times, and Washington has little money or attention to
+          spare for Moscow's crisis.
+      - if: { flag: us_stays_course_1980s }
+        text: >-
+          America kept its commitments abroad through hard times, and Washington is watching Moscow's crisis
+          closely.
+    context:
+      whyNow: >-
+        On 8 December, at a state dacha in the Belovezh Forest in Belarus, Boris Yeltsin of Russia, Leonid
+        Kravchuk of Ukraine and Stanislav Shushkevich of Belarus signed an agreement declaring that "the USSR, as
+        a subject of international law and a geopolitical reality, is ceasing its existence", and founding a
+        Commonwealth of Independent States in its place. Ukraine and Belarus ratified it on 10 December and
+        Russia on 12 December.
+      actors: [Mikhail Gorbachev, Boris Yeltsin, Leonid Kravchuk, Stanislav Shushkevich]
+      background: >-
+        Gorbachev answers that "the fate of the multinational state cannot be determined by the will of the
+        leaders of three republics", that the question should be decided only by constitutional means, and that
+        the statement ending Union law is "illegal and dangerous". Yeltsin says the Defence Minister, Yevgeny
+        Shaposhnikov, supports the three leaders.
+    historiansDebate: >-
+      Some Russian lawmakers disputed whether Russia's ratification was legal. Bush recognised the independence
+      of all twelve remaining republics; civil war delayed the recognition of Georgia until May 1992.
+    whatHappened: >-
+      On 21 December eleven of the twelve remaining republics, all but Georgia, signed the Alma-Ata Protocol,
+      confirming the Union's end. Gorbachev resigned as Soviet president on 25 December and handed the Kremlin to
+      Yeltsin, and the Soviet flag was lowered for the last time. The next day the upper house of the Soviet
+      parliament voted the Union out of existence.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Collapse of the Soviet Union"'
+        url: https://history.state.gov/milestones/1989-1992/collapse-soviet-union
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Belovezha Accords"'
+        url: https://en.wikipedia.org/wiki/Belovezha_Accords
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: resign
+        label: Accept it and resign
+        description: Recognise that the Union is gone, hand the Kremlin to Yeltsin and step down.
+        proposedBy: Boris Yeltsin, Leonid Kravchuk and Stanislav Shushkevich, by their agreement
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          On Christmas Day Gorbachev resigns on television. The red flag comes down over the Kremlin, the Russian
+          tricolour goes up, and fifteen countries stand where the Soviet Union stood.
+        effects: { world.tension: -8, SUN.stability: -8, SUN.economy: -5, SUN.freedom: 10, SUN.military: -15, relations.SUN:USA: 15 }
+        setFlags: [soviet_union_dissolved]
+        setCountry: { SUN: { government: Russian Federation, alignment: nonaligned, alignmentStrength: 20 } }
+      - id: constitutional_fight
+        label: Fight for the Union by law
+        description: Refuse to recognise the agreement and demand that the Union's own institutions decide its fate.
+        proposedBy: Mikhail Gorbachev
+        plausibility: real
+        plausibilityNote: >-
+          Gorbachev argued that the question should be decided only by constitutional means and called the
+          agreement's statement on Union law illegal and dangerous.
+        outcomeText: >-
+          Gorbachev appeals to the Union's parliament and to the republics, but the republics have already voted,
+          the army will not move, and his Kremlin governs little beyond its own walls. The Union lingers on paper
+          into the new year.
+        effects: { SUN.stability: -10, SUN.economy: -3, world.tension: 2 }
+        setFlags: [union_fight_1991]

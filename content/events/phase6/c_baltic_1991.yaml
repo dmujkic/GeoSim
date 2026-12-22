@@ -1,0 +1,90 @@
+events:
+  - id: vilnius_1991
+    type: anchor
+    window: { from: 1991-01, to: 1991-01 }
+    location: { country: SUN, point: [25.28, 54.69] }
+    decider: SUN
+    requires: { flag: gorbachev_leader }
+    title: Bloody Sunday in Vilnius
+    summary: >-
+      Soviet tanks have stormed the television tower in Vilnius, and fourteen people are dead. Tens of thousands
+      now guard Lithuania's parliament. Gorbachev must decide whether to finish what was started.
+    inYourWorld:
+      - if: { flag: soviet_troops_romania }
+        text: >-
+          Soviet troops went into Romania after Ceaușescu's fall, at Washington's hint. Lithuanians fear that
+          Moscow has rediscovered the habit of sending in the army.
+    context:
+      whyNow: >-
+        Lithuania declared its independence on 11 March 1990, and Moscow answered with an economic blockade. On 10
+        January 1991 Gorbachev demanded that Lithuania restore the Soviet constitution and threatened direct
+        presidential rule. Special units had already been flown in. On 11 January a "National Salvation
+        Committee" was announced as the only legitimate government, and before dawn on 13 January troops and tanks
+        attacked the television tower, firing into the crowd.
+      actors: [Mikhail Gorbachev, Vytautas Landsbergis, Boris Yeltsin, Dmitry Yazov, Boris Pugo]
+      background: >-
+        The salvation committees had first been proposed by Ivan Polozkov, the Russian republic's communist
+        leader, in November. On 13 January Boris Yeltsin flew to Tallinn, backed the Baltic states'
+        independence and condemned the violence in Vilnius. Washington, preparing for war in the Gulf, has said
+        little so far.
+    historiansDebate: >-
+      Gorbachev, Defence Minister Yazov and Interior Minister Pugo all said that no one in Moscow had ordered the
+      use of force. Gorbachev's role remains disputed: an inquiry by the Soviet group Shield concluded that he
+      "could not but know", and the head of Lithuania's Constitutional Court has called it hard to believe that
+      the events happened without his knowledge. In 2019 a Vilnius court convicted 67 defendants, most in their absence, among
+      them Yazov.
+    whatHappened: >-
+      The troops did not attack the parliament. Gorbachev said he had not authorised the assault. A contemporary account
+      judged that Yeltsin's stand in Tallinn had a clear effect on the decision to halt the attacks. President Bush called the
+      violence "deeply disturbing". In a referendum on 9 February more than 90 per cent of Lithuanian voters
+      backed full independence. The Baltic states' independence was recognised by the Soviet State Council on 6
+      September 1991, after the failed August coup.
+    sources:
+      - citation: 'Jeri Laber, "The Baltic Revolt", The New York Review of Books, 28 March 1991'
+        url: https://www.nybooks.com/articles/1991/03/28/the-baltic-revolt/
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "The Collapse of the Soviet Union"'
+        url: https://history.state.gov/milestones/1989-1992/collapse-soviet-union
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "January Events"'
+        url: https://en.wikipedia.org/wiki/January_Events
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: halt
+        label: Halt the operation
+        description: Stop short of the parliament, and deny that Moscow ever ordered the assault.
+        proposedBy: Boris Yeltsin, who condemned the violence from Tallinn
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The tanks stay away from the parliament. The salvation committee fades, Lithuanians vote overwhelmingly
+          for independence, and Gorbachev's standing with reformers at home and abroad never recovers.
+        effects: { SUN.stability: -4, world.tension: 1, relations.SUN:USA: -5 }
+        setFlags: [vilnius_crackdown]
+      - id: presidential_rule
+        label: Impose presidential rule
+        description: Take the parliament, dissolve Lithuania's government and rule the republic directly from Moscow.
+        proposedBy: the National Salvation Committee, and threatened in Gorbachev's own letter of 10 January
+        plausibility: real
+        plausibilityNote: >-
+          Gorbachev's letter of 10 January threatened direct presidential rule, and the salvation committee
+          claimed to take over the government "by popular demand".
+        outcomeText: >-
+          Paratroopers storm the parliament through the barricades, and many more people die. Moscow's rule is
+          restored at gunpoint, the West freezes its aid, and Riga and Tallinn brace for the same.
+        effects: { SUN.stability: -8, SUN.freedom: -5, SUN.economy: -3, world.tension: 5, relations.SUN:USA: -15, relations.DEU:SUN: -10 }
+        setFlags: [vilnius_crackdown, baltic_presidential_rule]
+      - id: negotiate
+        label: Negotiate a way out
+        description: Withdraw the special units and open talks with the Baltic governments on their future, as Yeltsin urges.
+        proposedBy: Boris Yeltsin
+        plausibility: real
+        plausibilityNote: >-
+          On 13 January Yeltsin, in Tallinn, backed Baltic independence and condemned the army's violence in
+          Vilnius.
+        outcomeText: >-
+          The paratroopers fly home, and Soviet negotiators sit down with Landsbergis. Hardliners in the army and
+          the KGB accuse Gorbachev of surrendering the Union piece by piece.
+        effects: { SUN.stability: -6, SUN.freedom: 5, world.tension: -2, relations.SUN:USA: 5 }
+        setFlags: [vilnius_crackdown, baltic_talks_1991]

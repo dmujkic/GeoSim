@@ -1,0 +1,131 @@
+events:
+  - id: nuclear_brink_1980s
+    type: systemic
+    window: { from: 1980-01, to: 1991-12 }
+    decider: USA
+    requires: { var: world.nuclearRisk, gte: 38 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    title: Hair trigger
+    summary: In this world the risk of nuclear war has climbed far beyond its level in real history. Both sides fear a surprise attack.
+    context:
+      whyNow: >-
+        Crisis after crisis has left each superpower convinced that the other might strike first. Exercises look
+        like preparations for war, and alerts follow one another.
+      actors: [the American and Soviet leaderships]
+    historiansDebate: >-
+      In real history the most dangerous moment of these years came in November 1983, when the NATO exercise
+      Able Archer 83 rehearsed nuclear release procedures and Soviet air units in Germany were put on heightened
+      readiness. A review in 1990 found that the United States "may have inadvertently placed our relations with
+      the Soviet Union on a hair trigger".
+    whatHappened: >-
+      Real history did not reach this point in these years.
+    sources:
+      - citation: 'National Security Archive, "The 1983 War Scare Declassified and For Real", Briefing Book (2021)'
+        url: https://nsarchive.gwu.edu/briefing-book/aa83/2021-02-17/able-archer-war-scare-potentially-disastrous
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: hotline_talks
+        label: Open emergency talks
+        description: Propose an urgent meeting to lower the alerts and agree rules against surprise.
+        plausibility: speculative
+        outcomeText: The leaders talk, the alerts are lifted, and both sides agree to warn each other of big exercises.
+        effects: { world.nuclearRisk: -10, world.tension: -6, relations.SUN:USA: 8 }
+        setFlags: [nuclear_talks_1980s]
+      - id: deterrence
+        label: Show strength
+        description: Raise the readiness of the forces and make clear that any attack would be answered.
+        plausibility: speculative
+        outcomeText: The forces stand ready, and each side watches the other's every move. The danger grows.
+        effects: { world.nuclearRisk: 4, world.tension: 4, USA.economy: -3 }
+        setFlags: [nuclear_alert_1980s]
+
+  - id: bloc_crackdown_1980s
+    type: systemic
+    window: { from: 1980-01, to: 1991-07 }
+    decider: SUN
+    requires: { var: SUN.stability, lte: 38 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    title: The Kremlin shaken
+    summary: In this world the Soviet state has been shaken far more than in real history. Generals and party chiefs demand order.
+    context:
+      whyNow: >-
+        Setbacks abroad and shortages at home have weakened the Soviet leadership more than in real history.
+        Hardliners say only firmness can hold the country together.
+      actors: [the Soviet Politburo]
+    historiansDebate: >-
+      In real history Moscow had used force to hold its allies in 1953, 1956 and 1968, but in 1989 it let the
+      revolutions in Eastern Europe run their course.
+    whatHappened: >-
+      Real history did not reach this point in these years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: crack_down
+        label: Restore order
+        description: Arrest the loudest critics, tighten censorship and put the army on the streets.
+        plausibility: speculative
+        outcomeText: Order returns, enforced. The shops stay empty, and the anger goes underground.
+        effects: { SUN.stability: 6, SUN.freedom: -8, SUN.economy: -2, world.tension: 3, relations.SUN:USA: -5 }
+        setFlags: [soviet_crackdown_1980s]
+      - id: concede
+        label: Share power
+        description: Bring critics and the republics' leaders into the government.
+        plausibility: speculative
+        outcomeText: The pressure eases, the hardliners grumble, and the republics ask for more.
+        effects: { SUN.stability: 4, SUN.freedom: 5, world.tension: -2 }
+        setFlags: [soviet_power_shared_1980s]
+
+  - id: western_slump_1980s
+    type: systemic
+    window: { from: 1980-01, to: 1991-12 }
+    decider: USA
+    requires: { var: USA.stability, lte: 39 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    title: America in a slump
+    summary: In this world America's economy and confidence have fallen far below their level in real history.
+    inYourWorld:
+      - if: { flag: kuwait_occupied }
+        text: >-
+          Iraq still holds Kuwait, oil prices are high, and the troops waiting in the Saudi desert cost money every
+          day.
+    context:
+      whyNow: >-
+        Inflation, unemployment and setbacks abroad have left Americans angrier and more anxious than in real
+        history.
+      actors: [the President and Congress]
+    historiansDebate: >-
+      In real history, when Bush took office in 1989, inflation was low and unemployment relatively modest, though
+      the national debt, Japanese competition and the stock market crash of October 1987 caused unease. By the
+      end of 1991 the United States was the only remaining superpower.
+    whatHappened: >-
+      Real history did not reach this point in these years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "1989–1992: The Presidency of George H.W. Bush"'
+        url: https://history.state.gov/milestones/1989-1992/foreword
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: cut_back
+        label: Bring the troops home
+        description: Cut commitments abroad and spend the money at home.
+        plausibility: speculative
+        outcomeText: The mood at home lifts a little. Allies in Europe and Asia start wondering who will protect them.
+        effects: { USA.stability: 6, USA.economy: 2, world.tension: -1, relations.GBR:USA: -3, relations.DEU:USA: -3, relations.JPN:USA: -3 }
+        setFlags: [us_retrenchment_1980s]
+      - id: stay_course
+        label: Stay the course
+        description: Keep the commitments and ride out the slump.
+        plausibility: speculative
+        outcomeText: The allies are reassured. At home the anger takes longer to fade.
+        effects: { USA.stability: 3, USA.economy: -2 }
+        setFlags: [us_stays_course_1980s]
+        branches:
+          - if: { flag: kuwait_occupied }
+            outcomeText: >-
+              The allies are reassured, and the troops stay in the Gulf while Iraq holds Kuwait. At home the anger
+              takes longer to fade.
+            effects: { USA.economy: -2 }

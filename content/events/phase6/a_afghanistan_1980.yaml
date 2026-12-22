@@ -1,0 +1,144 @@
+events:
+  - id: afghan_answer_1980
+    type: anchor
+    window: { from: 1980-01, to: 1980-01 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    requires: { flag: soviet_afghan_war }
+    title: The answer to Afghanistan
+    summary: Soviet troops have overrun Afghanistan. Carter wants Moscow's adventure to be painful and brief. Should he cut off the grain the Soviet Union has ordered from American farmers?
+    inYourWorld:
+      - if: { flag: salt_ii_held }
+        text: >-
+          Carter held off signing the strategic arms treaty in 1979, so there is no treaty in the Senate to
+          hold hostage. The pressure must come from trade, sport and aid to the insurgents.
+    context:
+      whyNow: >-
+        On Christmas Eve 1979 the Soviet Army moved into Afghanistan. The administration wants Moscow's
+        "adventure" there to be as painful and brief as possible. At an NSC meeting on 2 January it settled
+        export controls against the Soviet Union; the open question is grain. The Soviet Union has ordered 17
+        million tons of American grain.
+      actors: [Jimmy Carter, Walter Mondale, Zbigniew Brzezinski, Cyrus Vance, Harold Brown]
+      background: >-
+        Washington began sending non-lethal aid to the Afghan insurgents, the mujahideen, in mid-1979, after
+        Soviet combat troops arrived at Bagram air base. Any further help to the insurgents must pass through
+        Afghanistan's neighbours.
+    historiansDebate: >-
+      The measures did not make the Soviet intervention brief: Soviet troops stayed in Afghanistan for about
+      ten years. Mondale's warning that a grain embargo would hurt American farmers and the administration's
+      support in the grain states was part of the argument over how much the punishment cost the United States
+      itself.
+    whatHappened: >-
+      In a televised address on 4 January 1980 Carter announced that the 17 million tons of grain ordered by the
+      Soviet Union would not be delivered, curtailed Soviet fishing in American waters, stopped licences for
+      high technology, and promised military equipment, food and other aid to Pakistan. He had asked the Senate
+      to defer consideration of the SALT II treaty, which was never ratified. His administration called for a
+      boycott of the Moscow Olympics and stepped up aid to the Afghan insurgents, and in his State of the Union
+      address Carter pledged to protect the oil of the Persian Gulf against Soviet encroachment, the Carter
+      Doctrine.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Soviet Invasion of Afghanistan and the U.S. Response, 1978–1980"'
+        url: https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1977–1980, Volume I, Foundations of Foreign Policy, Document 136: Address by President Carter to the Nation, 4 January 1980'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v01/d136
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1977–1980, Volume VI, Soviet Union, Document 253: Memorandum From Vice President Mondale to President Carter, 3 January 1980'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v06/d253
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, zbigniew_brzezinski, cyrus_vance, leonid_brezhnev]
+    review: { status: draft }
+    # The historical option's main outcome names the SALT II treaty; its branch gives the text for a world where
+    # Carter never signed it (phase 5's salt_ii:no_treaty).
+    regardless: [salt_ii_signed]
+    options:
+      - id: embargo
+        label: Stop the grain, boycott the Games
+        description: >-
+          Withhold the 17 million tons of grain, cut Soviet fishing and high-technology trade, call for a boycott
+          of the Moscow Olympics, freeze arms control and step up aid to the insurgents.
+        proposedBy: Jimmy Carter
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Carter tells the nation that the grain will not be delivered and asks the Senate to set aside the SALT
+          II treaty, which is never ratified. Athletes stay home from Moscow, more weapons flow to the mujahideen,
+          and farmers in the grain states count the cost.
+        effects: { world.tension: 3, relations.SUN:USA: -12, USA.stability: -3, USA.economy: -2, SUN.economy: -2, relations.PAK:USA: 15 }
+        setFlags: [salt_ii_shelved, afghan_grain_embargo]
+        branches:
+          - if: { not: { flag: salt_ii_signed } }
+            outcomeText: >-
+              Carter tells the nation that the grain will not be delivered. Athletes stay home from Moscow, more
+              weapons flow to the mujahideen, and farmers in the grain states count the cost.
+            clearFlags: [salt_ii_shelved]
+      - id: spare_grain
+        label: Punish Moscow, but keep selling grain
+        description: >-
+          Take every other step, including the Olympic boycott and a freeze on arms control, but deliver the grain
+          already contracted and sell no more beyond it.
+        proposedBy: Vice President Walter Mondale
+        plausibility: real
+        plausibilityNote: >-
+          On 3 January 1980 Mondale urged Carter "not to reduce grain sales to the Soviet Union", proposing
+          instead to stop only sales beyond those already contracted. He listed 22 other steps as a significant
+          response on their own, and wanted to "really go after the Olympics".
+        outcomeText: >-
+          The grain ships keep sailing to Soviet ports, and the farm states stay calm. The rest of the package
+          bites, and the Olympic boycott becomes the symbol of America's anger. Critics say Moscow is being fed
+          while it fights.
+        effects: { world.tension: 2, relations.SUN:USA: -8, USA.stability: -1, relations.PAK:USA: 15 }
+        setFlags: [salt_ii_shelved, grain_sales_kept]
+        branches:
+          - if: { not: { flag: salt_ii_signed } }
+            clearFlags: [salt_ii_shelved]
+
+  - id: salt_ii_senate_1980
+    type: echo
+    window: { from: 1980-01, to: 1980-01 }
+    location: { country: USA, point: [-77.01, 38.89] }
+    decider: USA
+    requires: { all: [{ flag: salt_ii_signed }, { flag: soviet_aid_only }, { not: { flag: soviet_afghan_war } }] }
+    title: The arms treaty in the Senate
+    summary: In this world Moscow kept its army out of Afghanistan. The strategic arms treaty Carter signed with Brezhnev still waits for the Senate, where its critics are many.
+    context:
+      whyNow: >-
+        In this world the Soviet Army did not invade Afghanistan, and Carter must decide whether to push the
+        treaty to a vote in an election year. Opposition has grown among Republicans and conservative Democrats;
+        in December 1979 nineteen senators wrote to Carter that ratification "will not reverse trends in the
+        military balance adverse to the United States."
+      actors: [Jimmy Carter, Leonid Brezhnev]
+    historiansDebate: >-
+      In real history the treaty's prospects in the Senate were already in doubt before the invasion of
+      Afghanistan. Both Washington and Moscow later pledged to keep to its terms, and Reagan agreed to abide by it
+      until it expired at the end of 1985.
+    whatHappened: >-
+      Real history took a different path: after the Soviet Union invaded Afghanistan, Carter asked the Senate not
+      to consider SALT II, and it was never ratified.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Strategic Arms Limitations Talks/Treaty (SALT) I and II"'
+        url: https://history.state.gov/milestones/1969-1976/salt
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, leonid_brezhnev]
+    review: { status: draft }
+    options:
+      - id: push_vote
+        label: Push for a vote
+        description: Make the case for the treaty and ask the Senate to ratify it this year.
+        plausibility: speculative
+        plausibilityNote: In real history the invasion of Afghanistan ended the debate before a vote, so how the Senate would have voted is unknown.
+        outcomeText: >-
+          After a bruising debate, and with reservations attached, the Senate ratifies the treaty by a narrow
+          margin. The arms race has rules again, and Carter's critics make it an election issue.
+        effects: { world.nuclearRisk: -3, world.tension: -2, relations.SUN:USA: 6, USA.stability: -2 }
+        setFlags: [salt_ii_ratified]
+      - id: let_it_wait
+        label: Let the treaty wait
+        description: Keep the treaty on the Senate calendar without a vote until after the election.
+        plausibility: speculative
+        plausibilityNote: In real history Carter asked the Senate to defer the treaty, but only after the invasion of Afghanistan.
+        outcomeText: >-
+          The treaty sits on the calendar. Both sides keep to its limits for now, and Moscow wonders whether any
+          American president can deliver a treaty.
+        effects: { world.tension: 1, relations.SUN:USA: -2 }
+        setFlags: [salt_ii_shelved]

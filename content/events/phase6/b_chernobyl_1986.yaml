@@ -1,0 +1,71 @@
+events:
+  - id: chernobyl_1986
+    type: anchor
+    window: { from: 1986-04, to: 1986-04 }
+    location: { country: SUN, point: [30.1, 51.39] }
+    decider: SUN
+    title: Chernobyl
+    summary: A reactor has exploded at the Chernobyl nuclear power plant in Soviet Ukraine, and radiation alarms are ringing in Sweden. What should Moscow tell its people and the world?
+    context:
+      whyNow: >-
+        Reactor No. 4 at Chernobyl exploded at 01:23 on 26 April 1986. The neighbouring town of Pripyat was
+        evacuated the next day. On the morning of 28 April radiation alarms went off at Sweden's Forsmark plant,
+        more than 1,000 km away, and Sweden asked Moscow what had happened. The Politburo meets in extraordinary
+        session the same day. Speaker after speaker agrees that a statement must be made; the question is how
+        much it should say.
+      actors: [Andrei Gromyko, Alexander Yakovlev, Viktor Chebrikov]
+    historiansDebate: >-
+      Chernobyl became a test of openness. The leadership's first statements were brief, and Moscow at first denied
+      an accident to Sweden; Swedish experts worked out the nature and scale of the release within two days.
+      Estimates of the eventual death toll differ widely: UN figures speak of up to 4,000 deaths in Ukraine,
+      Belarus and Russia, and WHO estimates of about 16,000 across Europe.
+    whatHappened: >-
+      At 21:02 on 28 April a twenty-second item on the evening television news announced that there had been an
+      accident at the Chernobyl plant, without details. The May Day celebrations in Kiev went ahead, shortened. The
+      evacuation zone was widened from 10 to 30 km, and about 135,000 people were eventually moved for good.
+      Twenty-eight of the workers taken to hospital with acute radiation sickness died within three months.
+    sources:
+      - citation: 'National Security Archive, "Extraordinary Session of the CC CPSU Politburo", 28 April 1986 (working copy, translation)'
+        url: https://nsarchive.gwu.edu/media/19491/ocr
+        accessed: 2026-12-22
+      - citation: 'National Security Archive, "Top Secret Chernobyl: The Nuclear Disaster through the Eyes of the Soviet Politburo, KGB, and U.S. Intelligence"'
+        url: https://nsarchive.gwu.edu/node/3378
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Chernobyl disaster"'
+        url: https://en.wikipedia.org/wiki/Chernobyl_disaster
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: brief_statement
+        label: A short, calming statement
+        description: Announce the accident briefly, avoid alarm, and give friendly governments a fuller account in private.
+        proposedBy: Andrei Gromyko
+        historical: true
+        plausibility: real
+        plausibilityNote: >-
+          Gromyko said the statement should be written so "that it does not cause excessive anxiety or panic", and
+          that "our friends" might be given special information.
+        outcomeText: >-
+          Twenty seconds on the evening news admit an accident and say little else. The cloud speaks for itself, and
+          the world learns more from Swedish scientists than from Moscow.
+        effects: { SUN.stability: -4, SUN.economy: -3, relations.SUN:USA: -2, relations.DEU:SUN: -3 }
+        setFlags: [chernobyl_disaster]
+        branches:
+          - if: { flag: grishin_leader }
+            outcomeText: >-
+              Twenty seconds on the evening news admit an accident and say little else. The old guard's instinct is
+              to keep quiet, and the world learns more from Swedish scientists than from Moscow.
+            effects: { SUN.stability: -1, relations.SUN:USA: -2 }
+      - id: full_account
+        label: Tell the whole story, quickly
+        description: Give the Soviet public and the world a full account of the accident, the radiation and the evacuation.
+        proposedBy: Alexander Yakovlev
+        plausibility: real
+        plausibilityNote: >-
+          At the session Yakovlev said "the sooner we make an announcement the better", and the General Secretary
+          said the Soviet public should be informed first.
+        outcomeText: >-
+          Soviet television shows the burning reactor and the empty streets of Pripyat. People are frightened, but
+          they hear it from Moscow first, and foreign experts are invited to help.
+        effects: { SUN.stability: -5, SUN.economy: -3, SUN.freedom: 4, relations.SUN:USA: 3, relations.DEU:SUN: 2 }
+        setFlags: [chernobyl_disaster, chernobyl_full_disclosure]

@@ -1,0 +1,58 @@
+events:
+  - id: bloc_holds_1989
+    slot: bloc_1989
+    type: variant
+    window: { from: 1989-06, to: 1989-06 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { not: { flag: gorbachev_leader } }
+    title: The bloc under strain
+    summary: >-
+      In this world no reformer took over the Kremlin in the 1980s. Eastern Europe's economies are failing and
+      its people are restless, and Moscow's old guard must decide how to hold its empire together.
+    inYourWorld:
+      - if: { flag: tiananmen_crackdown }
+        text: >-
+          China's army has just cleared Tiananmen Square by force. Hardliners in Moscow and East Berlin say it
+          proves that firmness works.
+    context:
+      whyNow: >-
+        Debts, shortages and falling living standards have worn down the communist governments of Eastern Europe.
+        Without a reformer in Moscow, no one in the bloc has been encouraged to try something new, but no one has
+        found a way out of the decline either.
+      actors: [the Soviet Politburo]
+    historiansDebate: >-
+      This is a speculative variant. In real history the reforms of the new Soviet leadership encouraged reform
+      movements across Eastern Europe, and Moscow dropped the Brezhnev Doctrine, under which it had backed
+      communist regimes with military force. Soviet forces had crushed earlier uprisings in 1953, 1956 and 1968,
+      so the peaceful collapse of 1989 was not inevitable.
+    whatHappened: >-
+      This did not happen. In real history Poland held partly free elections in June 1989, Hungary opened its
+      border to Austria, the Berlin Wall fell on 9 November, and by the summer of 1990 every former communist
+      regime in Eastern Europe had been replaced by an elected government.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: hold_by_force
+        label: Hold the line
+        description: Make clear that Moscow will defend every communist government in the bloc, by force if needed.
+        plausibility: speculative
+        plausibilityNote: Speculative; Moscow had used force to keep its allies in line in 1953, 1956 and 1968.
+        outcomeText: >-
+          The warning is heard. Strikes are broken and dissidents arrested from Gdańsk to Prague. The bloc holds,
+          poorer and angrier, and the West cuts the credits it was offering.
+        effects: { SUN.stability: 3, SUN.economy: -4, POL.freedom: -8, HUN.freedom: -5, CSK.freedom: -3, DDR.freedom: -3, world.tension: 4, relations.SUN:USA: -8 }
+        setFlags: [bloc_held_by_force_1989]
+      - id: slow_reform
+        label: Allow cautious economic reform
+        description: Let the allies experiment with markets and Western loans, but permit no political opening.
+        plausibility: speculative
+        plausibilityNote: Speculative; a slower path than the one real history took.
+        outcomeText: >-
+          Budapest and Warsaw get room to experiment with their economies, and the party keeps its monopoly. The
+          pressure eases a little, for now.
+        effects: { SUN.economy: -2, POL.stability: 3, HUN.stability: 3, POL.freedom: 3, HUN.freedom: 5, world.tension: -1 }
+        setFlags: [bloc_slow_reform_1989]

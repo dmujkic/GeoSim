@@ -1,0 +1,95 @@
+events:
+  - id: yugoslavia_1991
+    type: anchor
+    window: { from: 1991-06, to: 1991-06 }
+    location: { country: YUG, point: [14.51, 46.06] }
+    decider: YUG
+    regardless: [tito_split]
+    title: Slovenia and Croatia break away
+    summary: >-
+      Slovenia and Croatia have declared independence, and Slovene forces are taking over the border posts.
+      Yugoslavia's army leadership must decide how to answer.
+    inYourWorld:
+      - if: { flag: bloc_held_by_force_1989 }
+        text: >-
+          In 1989 Moscow held its Eastern European allies by the threat of force. Yugoslavia's generals see that
+          the old order can still be defended.
+      - if: { flag: bloc_slow_reform_1989 }
+        text: >-
+          Moscow let its allies experiment with markets in 1989 but kept the parties in power. Yugoslavia's
+          republics want more than that.
+    context:
+      whyNow: >-
+        Slovenia voted overwhelmingly for independence in December 1990, and Croatia in May 1991. Both declared
+        it on 25 June 1991, Slovenia a day earlier than planned, catching Belgrade off guard. On 26 June Slovene
+        forces took control of the border posts and the airport at Brnik, and army units moved toward Slovenia's
+        border with Italy.
+      actors: [Veljko Kadijević, Blagoje Adžić, Ante Marković, Slobodan Milošević, Milan Kučan, Franjo Tuđman]
+      background: >-
+        In the autumn of 1990 Slovenia, Croatia and Macedonia proposed turning Yugoslavia into a loose federation
+        of six republics; Slobodan Milošević rejected every such proposal, arguing that Serbs too had a right to
+        self-determination. Croatia's Serb minority has declared that it wants to join Serbia, and armed militias
+        are clashing there. Washington has long made Yugoslav unity a priority, but its own intelligence analysts
+        concluded in October 1990 that "there is little the United States and its European allies can do to
+        preserve Yugoslav unity."
+    historiansDebate: >-
+      Who ordered the army into Slovenia is disputed: the federal Prime Minister, Ante Marković, is reported to
+      have said his government was not informed. The Chief of Staff, Blagoje Adžić, wanted a large operation; the
+      Defence Minister, Veljko Kadijević, favoured a cautious show of force and prevailed. Slovenes and Croats had
+      voted for independence in referendums; Milošević argued that the Serbs, too, had a right to
+      self-determination, and Croatia's Serbs declared that they wanted to join Serbia.
+    whatHappened: >-
+      Fighting broke out on 26 and 27 June. After ten days, the Brioni Accord of 7 July ended it: Slovenia and Croatia
+      postponed their independence for three months, and the army left Slovenia by October. The fighting killed
+      44 soldiers of the Yugoslav army, 19 Slovene defenders and a number of civilians, among them foreign truck
+      drivers and journalists. In Croatia the army, claiming to separate the two sides, soon appeared to favour
+      the Croatian Serbs, and the war there killed tens of thousands and displaced hundreds of thousands.
+      Slovenia and Croatia were recognised internationally in January 1992, and war in Bosnia followed.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Breakup of Yugoslavia, 1990–1992"'
+        url: https://history.state.gov/milestones/1989-1992/breakup-yugoslavia
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Ten-Day War"'
+        url: https://en.wikipedia.org/wiki/Ten-Day_War
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Breakup of Yugoslavia"'
+        url: https://en.wikipedia.org/wiki/Breakup_of_Yugoslavia
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: show_of_force
+        label: A limited show of force
+        description: Send army units to retake Slovenia's border posts, hoping a display of strength will make Ljubljana back down.
+        proposedBy: Defence Minister Veljko Kadijević
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The show of force turns into a ten-day war that the army loses. Slovenia slips away, and the fighting
+          moves to Croatia, where it grows far bloodier.
+        effects: { YUG.stability: -20, YUG.economy: -5, YUG.military: -5, world.tension: 2 }
+        setFlags: [yugoslav_wars]
+      - id: full_offensive
+        label: Crush the secession
+        description: Launch a large-scale operation to retake Slovenia by force.
+        proposedBy: Chief of Staff Blagoje Adžić
+        plausibility: real
+        plausibilityNote: Adžić wanted a large-scale operation; Kadijević's cautious approach prevailed.
+        outcomeText: >-
+          Tanks and aircraft pound Slovenia's towns. The army takes the border posts at a far higher cost in lives,
+          Europe imposes sanctions, and the war spreads to Croatia all the same.
+        effects: { YUG.stability: -25, YUG.economy: -8, YUG.military: -8, world.tension: 4, relations.DEU:YUG: -15, relations.USA:YUG: -10 }
+        setFlags: [yugoslav_wars, yugoslavia_full_offensive]
+      - id: loose_federation
+        label: Talk about a loose federation
+        description: Hold the army back and reopen talks on turning Yugoslavia into a loose union of sovereign republics.
+        proposedBy: Slovenia, Croatia and Macedonia, in the autumn of 1990
+        plausibility: real
+        plausibilityNote: >-
+          The three republics proposed a loose federation of six republics in 1990; Milošević rejected all such
+          proposals.
+        outcomeText: >-
+          The army stays in its barracks, and the republics' leaders meet again. Slovenia drifts away peacefully,
+          but in Croatia's Serb-held districts the militias are not waiting for diplomats, and Milošević gives
+          nothing away.
+        effects: { YUG.stability: -10, world.tension: -1, relations.DEU:YUG: 5 }
+        setFlags: [yugoslav_loose_federation_talks]

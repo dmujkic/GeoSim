@@ -1,0 +1,106 @@
+events:
+  - id: hungary_border_1989
+    slot: bloc_1989
+    type: anchor
+    window: { from: 1989-08, to: 1989-08 }
+    location: { country: HUN, point: [16.6, 47.68] }
+    decider: HUN
+    requires: { all: [{ flag: gorbachev_leader }, { flag: germany_divided }] }
+    title: Hungary's open border
+    summary: >-
+      Thousands of East Germans are camped in Hungary, hoping to reach Austria. East Berlin wants them sent
+      back. Miklós Németh's government must decide what to do with them.
+    inYourWorld:
+      - if: { flag: solidarity_kept_banned }
+        text: >-
+          In Poland the party refused to bring Solidarity back, and the country is sinking into strikes. Budapest's
+          reformers are on their own in the bloc.
+      - if: { flag: poland_free_elections_1989 }
+        text: >-
+          Poland held free elections this year, and the communists were routed. Hungary's reformers are no longer
+          alone.
+      - if: { flag: poland_reform_from_above }
+        text: >-
+          Poland's party freed prices and courted Western money this year, but kept its grip on power. Budapest
+          is watching to see whether that can last.
+      - if: { flag: tiananmen_dialogue }
+        text: >-
+          In the spring China's leaders talked with their protesting students instead of sending in the army.
+          Hardliners across the bloc have lost an example to point to.
+    context:
+      whyNow: >-
+        In May Hungary began dismantling the surveillance system on its border with Austria, and on 27 June its
+        Foreign Minister, Gyula Horn, and Austria's Alois Mock cut the fence before the cameras. East Germans have
+        poured into Hungary hoping to cross. On 19 August a border gate near Sopron was opened for three hours
+        during a "Pan-European Picnic", and more than 600 East Germans ran through it. East Berlin demands that
+        Budapest help send its citizens back.
+      actors: [Miklós Németh, Gyula Horn, Erich Honecker, Helmut Kohl]
+      background: >-
+        Hungary's government long treated the refugees as a matter for Bonn and East Berlin to settle between
+        them, but no German–German agreement has come. In March 1989 Hungary joined the Geneva Refugee
+        Convention, which bars sending political refugees back. Németh told Gorbachev of the border plans in
+        March; Moscow has stayed silent since the picnic.
+    historiansDebate: >-
+      Hungary did not ask Moscow's permission, only hinting that it might be forced to act. Németh, who bore the
+      responsibility, later called the opening a collective achievement of all Hungarians. Honecker later said
+      that Otto von Habsburg had driven "the nail into my coffin".
+    whatHappened: >-
+      On 22 August a small circle of ministers decided to let the East Germans leave. On 25 August, at a secret
+      meeting at Schloss Gymnich near Bonn, Németh and Horn told Chancellor Kohl and Foreign Minister Genscher.
+      Hungary refused East Berlin's demand and opened its border to the East Germans on the night of 10–11
+      September. By early November about 50,000 East Germans had left for the West through Hungary. Moscow did
+      not stop it.
+    sources:
+      - citation: 'Andreas Oplatka, "Der erste Riss im Eisernen Vorhang", Aus Politik und Zeitgeschichte (Bundeszentrale für politische Bildung)'
+        url: https://www.bpb.de/apuz/31980/der-erste-riss-im-eisernen-vorhang?p=all
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Pan-European Picnic"'
+        url: https://en.wikipedia.org/wiki/Pan-European_Picnic
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: let_them_go
+        label: Let them go west
+        description: Refuse East Berlin's demand and open the border to Austria for the East Germans.
+        proposedBy: Miklós Németh and Gyula Horn
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          On the night of 10 September the barriers lift, and cars from East Germany stream into Austria. By early
+          November about 50,000 have left through Hungary. No call comes from Moscow.
+        effects: { HUN.freedom: 8, HUN.alignmentStrength: -15, DDR.stability: -10, relations.DEU:HUN: 10, relations.DDR:HUN: -15 }
+        setFlags: [hungary_border_open]
+        later:
+          - in: 8m
+            effects: { HUN.freedom: 40, HUN.alignmentStrength: -30, HUN.stability: 10 }
+            setCountry: { HUN: { government: democracy } }
+      - id: send_back
+        label: Send them back
+        description: Meet East Berlin's demand and return the East Germans to their own country.
+        proposedBy: the East German leadership
+        plausibility: real
+        plausibilityNote: >-
+          The SED leadership demanded that Budapest help send the East Germans back; Hungary refused, pointing to
+          the refugee convention it had just joined.
+        outcomeText: >-
+          Buses take the first families to the East German border. Bonn freezes its credits, the West turns cold,
+          and Hungary's reformers lose the goodwill they spent a year earning. The ones still hoping to cross
+          crowd into West German embassies across the bloc.
+        effects: { HUN.stability: -5, HUN.freedom: -3, HUN.economy: -3, relations.DEU:HUN: -15, relations.DDR:HUN: 5, relations.HUN:USA: -5 }
+        setFlags: [hungary_returns_refugees]
+      - id: wait
+        label: Leave it to the two Germanys
+        description: Keep the East Germans in camps and wait for Bonn and East Berlin to reach a deal.
+        proposedBy: the Hungarian government, earlier in the summer
+        plausibility: real
+        plausibilityNote: >-
+          Budapest first held that the refugee crisis was a matter for the two German states, before concluding
+          that no German–German agreement would come.
+        outcomeText: >-
+          The camps fill, and East Germans keep slipping across the green border at night. Bonn and East Berlin
+          trade accusations, and the problem only grows.
+        effects: { HUN.stability: -3, DDR.stability: -4, relations.DEU:HUN: -3 }
+        setFlags: [hungary_waits_1989]
