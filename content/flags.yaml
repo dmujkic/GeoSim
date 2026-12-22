@@ -98,7 +98,7 @@ flags:
   - { id: korea_crossed_38th, description: UN forces crossed the 38th parallel to unite Korea }
   - { id: korea_held_at_parallel, description: UN forces stopped at the 38th parallel }
   - { id: korea_ceasefire_1951, description: The Korean War ended in a ceasefire on the 38th parallel }
-  - { id: china_in_korea, description: China entered the Korean War, fact: true, mentions: ["Chinese troops", "Chinese forces", "Chinese People's Volunteers", "Chinese intervention"] }
+  - { id: china_in_korea, description: China entered the Korean War, fact: true, mentions: ["Chinese troops in Korea", "Chinese forces in Korea", "Chinese People's Volunteers", "Chinese intervention in Korea"] }
   - { id: korea_unified_south, description: Korea was united under the South after China stayed out }
   - { id: macarthur_relieved, description: Truman relieved MacArthur of his command }
   - { id: korea_war_widened, description: The United States carried the Korean War into China }
@@ -277,3 +277,23 @@ flags:
   - { id: cultural_revolution, description: Mao launched the Cultural Revolution, fact: true, mentions: ["Cultural Revolution", "Red Guards"] }
   - { id: china_rectification, description: Mao pursued a rectification inside the party instead of the Cultural Revolution }
   - { id: indopak_1965_us_mediation, description: The United States brokered talks between India and Pakistan in 1965 }
+  - { id: vietnamization, description: Nixon withdrew troops from Vietnam while building up the South's army }
+  - { id: vietnam_escalation_1969, description: Nixon struck hard at North Vietnam in 1969 }
+  - { id: border_ceasefire_1969, description: Moscow and Beijing agreed a ceasefire on their border in 1969 }
+  - { id: soviet_strike_on_china, description: The Soviet Union struck China's nuclear sites }
+  - { id: ostpolitik_treaties, description: West Germany recognised Europe's postwar borders in treaties with Moscow and Warsaw }
+  - { id: hallstein_kept, description: West Germany kept to the Hallstein line }
+  - { id: chile_covert_action, description: The United States acted covertly against Allende in 1970 }
+  - { id: chile_result_accepted, description: The United States accepted Allende's election }
+  - { id: us_tilt_1971, description: The United States leaned toward Pakistan in 1971 }
+  - { id: us_neutral_1971, description: The United States condemned Pakistan's repression and stayed out of the 1971 war }
+  - { id: nixon_china, description: Nixon opened relations with the People's Republic of China, fact: true, mentions: ["Nixon's visit to China", "opening to China"] }
+  - { id: china_slow_talks, description: The United States kept to slow ambassadorial talks with China }
+  - { id: salt_i, description: The superpowers signed the SALT I agreements, fact: true, mentions: ["SALT I", "SALT agreements"] }
+  - { id: salt_delayed, description: SALT I was delayed by American demands }
+  - { id: nuclear_talks_1960s, description: The superpowers held emergency nuclear talks }
+  - { id: missile_build_up_1960s, description: The United States answered a nuclear scare by building more missiles }
+  - { id: us_crackdown_1960s, description: The United States cracked down on domestic protests }
+  - { id: us_retrenchment, description: The United States pulled back from commitments abroad }
+  - { id: bloc_tightened_1960s, description: Moscow tightened its control of its allies }
+  - { id: bloc_loosened_1960s, description: Moscow loosened its hold on its allies }

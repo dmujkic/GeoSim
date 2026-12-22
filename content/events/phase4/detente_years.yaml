@@ -1,0 +1,231 @@
+events:
+  - id: chile_1970
+    type: anchor
+    window: { from: 1970-09, to: 1970-09 }
+    location: { country: CHL, point: [-70.65, -33.45] }
+    decider: USA
+    title: Allende's election
+    summary: The Marxist Salvador Allende has won the most votes in Chile's presidential election. Congress must choose between him and the runner-up. Should Washington try to stop him?
+    context:
+      whyNow: >-
+        In the September 1970 election Allende, candidate of the leftist Popular Unity coalition, won over a
+        third of the vote, one percentage point ahead of the former president Jorge Alessandri. Chile's Congress
+        will choose between them on 24 October. The United States had used covert funds in the campaign to
+        prevent Allende's election.
+      actors: [Richard Nixon, Henry Kissinger, Salvador Allende]
+      background: >-
+        Relations had worsened in the 1960s over American concern about the Chilean left and the nationalisation
+        of copper mines owned by American companies. Washington had funded Eduardo Frei's victory over Allende
+        in 1964.
+    historiansDebate: >-
+      Neither the Nixon administration, nor the Chilean government, nor American companies with business in
+      Chile wanted an Allende presidency. The debate in the 40 Committee, which reviewed covert actions, over
+      whether and how to act was vigorous.
+    whatHappened: >-
+      Parts of the Chilean military were willing to stage a coup; General René Schneider believed any military
+      interference was unconstitutional. On 22 October 1970 a kidnapping attempt against Schneider went wrong
+      and he was shot; he died days later. On 24 October Congress elected Allende by a large margin, and
+      Washington moved to severely limit credits and aid to Chile.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Allende Years and the Pinochet Coup, 1969–1973"'
+        url: https://history.state.gov/milestones/1969-1976/allende
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1970 Chilean presidential election"'
+        url: https://en.wikipedia.org/wiki/1970_Chilean_presidential_election
+        accessed: 2026-12-22
+    codexLinks: [salvador_allende, richard_nixon, henry_kissinger, cia]
+    review: { status: draft }
+    options:
+      - id: covert_action
+        label: Act covertly to keep Allende out
+        description: Use covert action and economic pressure to try to prevent Allende from taking office.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The plotting fails, and a general dies. Allende takes office, and Washington turns to squeezing Chile's
+          economy.
+        effects: { CHL.stability: -10, relations.CHL:USA: -20, world.tension: 1 }
+        setFlags: [chile_covert_action]
+        setCountry: { CHL: { government: socialist democracy, alignment: nonaligned, alignmentStrength: 30 } }
+      - id: accept_result
+        label: Accept the result
+        description: Let Chile's Congress decide, and deal with an Allende government coolly but correctly.
+        plausibility: real
+        plausibilityNote: The 40 Committee debated vigorously whether to engage in covert action at all.
+        outcomeText: >-
+          Allende takes office. Relations are cool, but there is no plot to blame on Washington.
+        effects: { relations.CHL:USA: -5 }
+        setFlags: [chile_result_accepted]
+        setCountry: { CHL: { government: socialist democracy, alignment: nonaligned, alignmentStrength: 30 } }
+
+  - id: bangladesh_1971
+    type: anchor
+    window: { from: 1971-12, to: 1971-12 }
+    location: { country: BGD, point: [90.41, 23.81] }
+    decider: USA
+    requires: { flag: india_partitioned }
+    title: War over East Pakistan
+    summary: Pakistan's army has crushed protests in East Pakistan, refugees have fled to India, and India and Pakistan are at war. What should Washington do?
+    context:
+      whyNow: >-
+        In the 1970 elections East Pakistanis voted overwhelmingly for a party seeking autonomy, but the army and
+        the government blocked it from power and jailed its leader. The army brutally suppressed the protests
+        that followed, causing a mass flight of refugees into India. Guerrillas backed by India fought the
+        Pakistani army, and after Pakistani air attacks on India, open war began on 3 December 1971.
+      actors: [Richard Nixon, Henry Kissinger, Yahya Khan, Indira Gandhi]
+      background: >-
+        India signed a treaty with the Soviet Union in August 1971, and China was friendly to Pakistan. Pakistan
+        was a valuable partner: its government had helped the United States open the way to China.
+    historiansDebate: >-
+      American prestige was damaged in both countries: in Pakistan for failing to prevent the loss of the East,
+      and in India for supporting the brutality of the Pakistani government's actions in what became
+      Bangladesh.
+    whatHappened: >-
+      Washington acted ambiguously. The carrier Enterprise moved toward the Bay of Bengal, signalling that the
+      United States might help Pakistan, but there was no intervention. Defeated, Pakistan accepted an
+      independent Bangladesh in place of East Pakistan, and India emerged as the strongest power in South Asia.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The South Asia Crisis and the Founding of Bangladesh, 1971"'
+        url: https://history.state.gov/milestones/1969-1976/south-asia
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Bangladesh Liberation War"'
+        url: https://en.wikipedia.org/wiki/Bangladesh_Liberation_War
+        accessed: 2026-12-22
+    codexLinks: [richard_nixon, henry_kissinger, indira_gandhi]
+    review: { status: draft }
+    options:
+      - id: tilt_to_pakistan
+        label: Lean toward Pakistan, without intervening
+        description: Send a carrier group toward the Bay of Bengal as a signal, but stop short of intervening.
+        proposedBy: Richard Nixon and Henry Kissinger
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The carrier sails, and the war ends anyway in two weeks. Bangladesh is born, and both India and
+          Pakistan resent Washington.
+        effects: { relations.IND:USA: -15, relations.PAK:USA: -5, relations.IND:SUN: 10, world.tension: 2, PAK.stability: -15, IND.stability: 5 }
+        setFlags: [bangladesh_independent, us_tilt_1971]
+        setCountry: { BGD: { government: parliamentary republic, alignment: nonaligned, alignmentStrength: 30 } }
+      - id: condemn_repression
+        label: Condemn the repression and stay out
+        description: Publicly condemn the Pakistani army's actions in the East and keep out of the war.
+        plausibility: speculative
+        plausibilityNote: The crackdown was well publicised and widely condemned, which limited how far Washington would help Pakistan.
+        outcomeText: >-
+          India wins quickly and Bangladesh is born. Pakistan feels abandoned, but India's government thanks
+          Washington, and the secret channel to China survives.
+        effects: { relations.IND:USA: 10, relations.PAK:USA: -15, PAK.stability: -15, IND.stability: 5 }
+        setFlags: [bangladesh_independent, us_neutral_1971]
+        setCountry: { BGD: { government: parliamentary republic, alignment: nonaligned, alignmentStrength: 30 } }
+
+  - id: nixon_china
+    type: anchor
+    window: { from: 1971-06, to: 1971-06 }
+    location: { country: CHN, point: [116.4, 39.9] }
+    decider: USA
+    requires: { flag: prc_proclaimed }
+    title: An opening to Beijing
+    summary: Through a secret channel, Beijing has invited an American envoy. Should Nixon send Kissinger in secret?
+    context:
+      whyNow: >-
+        The war in Vietnam led American officials to look for better relations with communist governments in
+        Asia, to isolate Hanoi and gain leverage over the Soviet Union; Sino-Soviet tension made Beijing
+        interested too. Nixon has eased old travel and trade restrictions and opened a secret channel to
+        Beijing's leaders. In April 1971 China invited the American table tennis team.
+      actors: [Richard Nixon, Henry Kissinger, Zhou Enlai, Mao Zedong]
+      background: >-
+        Since 1949 the United States had recognised the Republic of China on Taiwan and had no official
+        relations with the People's Republic. Ambassadorial talks begun in 1955 had reopened in 1969.
+    historiansDebate: >-
+      In real history the secret channel ran through Pakistan's president, Yahya Khan; Nixon chose it partly to get around the State Department, which he feared might oppose
+      or publicise his initiative.
+    whatHappened: >-
+      Kissinger flew to Beijing in great secrecy in July 1971. In October the UN seated the People's Republic in
+      place of Taiwan. Nixon visited China from 21 to 28 February 1972, met Mao and Zhou, and the two
+      governments issued the Shanghai Communiqué, in which the United States acknowledged that Chinese on both
+      sides of the Taiwan Strait maintained that there was but one China.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Rapprochement with China, 1972"'
+        url: https://history.state.gov/milestones/1969-1976/rapprochement-china
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1972 visit by Richard Nixon to China"'
+        url: https://en.wikipedia.org/wiki/1972_visit_by_Richard_Nixon_to_China
+        accessed: 2026-12-22
+    codexLinks: [richard_nixon, henry_kissinger, zhou_enlai, mao_zedong]
+    review: { status: draft }
+    options:
+      - id: secret_trip
+        label: Send Kissinger in secret
+        description: Use the secret channel and send Kissinger to Beijing, to prepare a presidential visit.
+        proposedBy: Richard Nixon
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The world is stunned when Nixon announces he will go to China. Moscow suddenly needs better relations
+          with Washington too.
+        effects: { relations.CHN:USA: 40, relations.SUN:USA: 5, world.tension: -4, relations.TWN:USA: -20 }
+        setFlags: [nixon_china]
+      - id: ambassadorial_talks
+        label: Keep to the ambassadorial talks
+        description: Pursue better relations slowly through the regular diplomatic channel, with the State Department.
+        plausibility: real
+        plausibilityNote: The ambassadorial talks, begun in 1955, had reopened in 1969.
+        outcomeText: >-
+          The talks inch forward, leaked and argued over at every step. The great opening waits for another day.
+        effects: { relations.CHN:USA: 10, world.tension: -1 }
+        setFlags: [china_slow_talks]
+
+  - id: salt_i
+    type: anchor
+    window: { from: 1972-05, to: 1972-05 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: USA
+    title: Limiting the missiles
+    summary: After two and a half years of talks, Nixon and Brezhnev can sign the first agreements limiting nuclear missiles. Is it a good deal?
+    context:
+      whyNow: >-
+        The Soviet Union has built up its intercontinental missiles to reach parity with the United States and
+        begun an anti-ballistic missile defence around Moscow. Formal talks began in Helsinki in November 1969;
+        the sides haggled over missile defences, verification and American concern about Soviet submarine-
+        launched missiles.
+      actors: [Richard Nixon, Leonid Brezhnev, Henry Kissinger]
+      background: >-
+        In 1967 Johnson had called for strategic arms talks, and Defense Secretary McNamara argued that each side
+        reacting to the other's escalation was "an insane road to follow".
+    historiansDebate: >-
+      SALT I is considered the crowning achievement of the Nixon–Kissinger strategy of détente. It did not stop
+      either side from adding multiple warheads to its missiles.
+    whatHappened: >-
+      Nixon and Brezhnev signed the ABM Treaty and an interim agreement on 26 May 1972 in Moscow: for the first
+      time the two powers agreed to limit the number of nuclear missiles in their arsenals.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Strategic Arms Limitations Talks/Treaty (SALT) I and II"'
+        url: https://history.state.gov/milestones/1969-1976/salt
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "Détente and Arms Control, 1969–1979"'
+        url: https://history.state.gov/milestones/1969-1976/detente
+        accessed: 2026-12-22
+    codexLinks: [richard_nixon, leonid_brezhnev, henry_kissinger]
+    review: { status: draft }
+    options:
+      - id: sign
+        label: Sign the agreements
+        description: Limit missile defences to two sites each and freeze the number of missile launchers.
+        proposedBy: Richard Nixon and Henry Kissinger
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The treaties are signed in Moscow. The arms race goes on, but within limits, and détente has its
+          monument.
+        effects: { world.nuclearRisk: -6, world.tension: -6, relations.SUN:USA: 15 }
+        setFlags: [salt_i]
+      - id: hold_out
+        label: Hold out for limits on submarine missiles
+        description: Refuse to sign until the Soviets accept tighter limits on their submarine-launched missiles.
+        plausibility: real
+        plausibilityNote: American concern that the Soviets kept building submarine-launched missiles was one of the issues haggled over for two and a half years.
+        outcomeText: >-
+          The talks drag on into another year. Moscow keeps building, and the summit ends with smiles but no
+          signature.
+        effects: { world.nuclearRisk: 2, relations.SUN:USA: -5 }
+        setFlags: [salt_delayed]

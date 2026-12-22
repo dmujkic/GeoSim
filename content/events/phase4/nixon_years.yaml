@@ -1,0 +1,175 @@
+events:
+  - id: vietnamization
+    type: anchor
+    window: { from: 1969-10, to: 1969-10 }
+    location: { country: RVN, point: [106.7, 10.78] }
+    decider: USA
+    requires: { flag: vietnam_war_american }
+    title: Nixon's war
+    summary: Nixon expected to end the war within a year. Pressure on Hanoi and talks in Paris have brought no settlement. What next?
+    context:
+      whyNow: >-
+        Nixon took office in January 1969 determined to end the war honourably. He increased military pressure,
+        ordered the secret bombing of North Vietnamese base camps in Cambodia, and began withdrawing troops in
+        June while building up South Vietnam's army. Kissinger's private talks with Le Duc Tho have made no
+        progress. Planners have studied coercing Hanoi with "short, sharp blows" from the air and sea.
+      actors: [Richard Nixon, Henry Kissinger, Nguyễn Văn Thiệu]
+      background: >-
+        The public peace talks in Paris had become propaganda theatre for both sides; any real negotiation would
+        have to happen in private.
+    historiansDebate: >-
+      Whether the South Vietnamese could build the combat capability, logistics and leadership to face the
+      North on their own remained a constant question for the rest of the administration.
+    whatHappened: >-
+      On 11 October 1969 Nixon met the Joint Chiefs; the planning had satisfied neither the White House nor the
+      Chiefs. With casualties declining and the anti-war movement still powerful, Nixon turned away from the
+      escalation option and on 3 November gave his "silent majority" speech, rallying Americans to patience. He
+      kept to his dual strategy of Vietnamization and negotiation.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Ending the Vietnam War, 1969–1973"'
+        url: https://history.state.gov/milestones/1969-1976/ending-vietnam
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "U.S. Involvement in the Vietnam War: The Tet Offensive, 1968"'
+        url: https://history.state.gov/milestones/1961-1968/tet
+        accessed: 2026-12-22
+    codexLinks: [richard_nixon, henry_kissinger]
+    review: { status: draft }
+    options:
+      - id: vietnamize
+        label: Withdraw slowly and build up the South
+        description: Keep withdrawing American troops while training and arming South Vietnam's forces, and negotiate in private.
+        proposedBy: Richard Nixon
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The troops come home in steady increments, and South Vietnam's army grows. The war goes on, at a lower
+          American cost, with no end yet in sight.
+        effects: { USA.stability: 2, world.tension: -2 }
+        setFlags: [vietnamization]
+      - id: sharp_blows
+        label: Strike hard to force a settlement
+        description: Hit North Vietnam with "short, sharp blows" from the air and sea to coerce it into negotiating.
+        plausibility: real
+        plausibilityNote: In the autumn of 1969 Nixon and Kissinger had an extensive plan drawn up for coercing Hanoi with "short, sharp blows" by air and naval forces.
+        outcomeText: >-
+          The bombers return to the North. Hanoi does not bend, the campuses erupt, and Moscow and Beijing send
+          more aid.
+        effects: { world.tension: 5, USA.stability: -6, relations.SUN:USA: -5, relations.CHN:USA: -5 }
+        addCasualties: { vietnam_war: 20000 }
+        setFlags: [vietnam_escalation_1969]
+
+  - id: border_clash_1969
+    type: anchor
+    window: { from: 1969-09, to: 1969-09 }
+    location: { country: CHN, point: [133.86, 46.49] }
+    decider: SUN
+    requires: { all: [{ flag: prc_proclaimed }, { flag: sino_soviet_split }] }
+    title: War on the Ussuri?
+    summary: Chinese and Soviet troops have fought on the Ussuri River and in Xinjiang. The world's two largest communist states are close to war.
+    context:
+      whyNow: >-
+        In March 1969 Chinese troops attacked Soviet border guards on Zhenbao (Damansky) Island, with dozens of
+        casualties on both sides, and in August there were further clashes in Xinjiang. Soviet leaders fear that
+        despite their better weapons, their army would struggle against China's numbers and its people's-war
+        doctrine.
+      actors: [Leonid Brezhnev, Alexei Kosygin, Zhou Enlai]
+      background: >-
+        China had reopened the question of the border in 1964, and both sides had built up their forces.
+    historiansDebate: >-
+      Relations had worsened further after the Soviet invasion of Czechoslovakia in 1968. Historians have
+      suggested that Mao provoked the clash to further the radical spirit of the Cultural
+      Revolution or to raise China's standing towards the two superpowers.
+    whatHappened: >-
+      Kosygin met Zhou Enlai in Beijing on 11 September 1969, and a ceasefire restored the old positions. In
+      October the Soviet Union contemplated a massive nuclear strike on China, and Beijing's government and
+      military leaders were evacuated. To counter the Soviet threat, China sought rapprochement with the United
+      States.
+    sources:
+      - citation: 'Wikipedia, "Sino-Soviet border conflict"'
+        url: https://en.wikipedia.org/wiki/Sino-Soviet_border_conflict
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "Rapprochement with China, 1972"'
+        url: https://history.state.gov/milestones/1969-1976/rapprochement-china
+        accessed: 2026-12-22
+    codexLinks: [leonid_brezhnev, zhou_enlai]
+    review: { status: draft }
+    options:
+      - id: talks
+        label: Meet Zhou and agree a ceasefire
+        description: Send Premier Kosygin to Beijing to restore the old positions on the border.
+        proposedBy: Alexei Kosygin
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The guns fall silent, but the troops stay. Beijing, frightened, starts looking for a friend in
+          Washington.
+        effects: { world.tension: -2, relations.CHN:SUN: 5 }
+        setFlags: [border_ceasefire_1969]
+      - id: nuclear_strike
+        label: Strike China's nuclear sites
+        description: Destroy China's nuclear capability before it can threaten the Soviet Union.
+        plausibility: real
+        plausibilityNote: In October 1969 the Soviet Union contemplated a massive nuclear strike on China.
+        outcomeText: >-
+          The strike wipes out China's bomb, and with it any trust in Moscow's word. The world recoils, and
+          Beijing vows a war without end.
+        effects: { world.tension: 15, world.nuclearRisk: 20, relations.CHN:SUN: -50, relations.SUN:USA: -15, CHN.stability: -10 }
+        setFlags: [soviet_strike_on_china]
+        setCountry: { CHN: { nuclear: false } }
+
+  - id: ostpolitik
+    type: anchor
+    window: { from: 1970-08, to: 1970-08 }
+    location: { country: DEU, point: [7.1, 50.73] }
+    decider: DEU
+    requires: { all: [{ flag: germany_divided }, { flag: west_germany_in_nato }] }
+    title: Brandt's Ostpolitik
+    summary: Chancellor Willy Brandt wants to recognise Europe's postwar borders and ease relations with the East. Should Bonn sign with Moscow?
+    context:
+      whyNow: >-
+        Brandt, chancellor since 1969, has met his East German counterpart Willi Stoph at Erfurt. His policy of
+        "change through rapprochement", proposed by Egon Bahr in 1963, breaks with the Christian Democrats, who
+        refused contact with East Germany.
+      actors: [Willy Brandt, Egon Bahr, Leonid Brezhnev]
+      background: >-
+        Under the Hallstein Doctrine, West Germany broke off relations with any country that recognised East
+        Germany. By the late 1960s it was widely seen as unworkable, and American policymakers, notably Henry
+        Kissinger, urged Bonn to be more flexible.
+    historiansDebate: >-
+      Brandt won the Nobel Peace Prize in 1971 for his efforts. Ostpolitik did not loosen West Germany's ties
+      with Western Europe, the United States or NATO.
+    whatHappened: >-
+      In 1970 Brandt signed the Treaty of Moscow, renouncing the use of force and recognising Europe's existing
+      borders, and later that year the Treaty of Warsaw.
+    sources:
+      - citation: 'Wikipedia, "Ostpolitik"'
+        url: https://en.wikipedia.org/wiki/Ostpolitik
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "Détente and Arms Control, 1969–1979"'
+        url: https://history.state.gov/milestones/1969-1976/detente
+        accessed: 2026-12-22
+    codexLinks: [willy_brandt]
+    review: { status: draft }
+    options:
+      - id: sign_treaties
+        label: Sign with Moscow and Warsaw
+        description: Renounce force and recognise Europe's existing borders, opening the way to normal relations with the East.
+        proposedBy: Willy Brandt
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Brandt kneels in Warsaw, and the borders of 1945 are accepted at last. Europe's division becomes a
+          peace, not just a truce.
+        effects: { world.tension: -5, relations.DEU:SUN: 15, DEU.stability: 2, relations.SUN:USA: 3 }
+        setFlags: [ostpolitik_treaties]
+      - id: hallstein
+        label: Keep the Hallstein line
+        description: Refuse to recognise East Germany or the postwar borders, as the Christian Democrats had.
+        proposedBy: The Christian Democratic opposition
+        plausibility: real
+        plausibilityNote: From 1949 to 1969 Christian Democratic governments had refused any contact with East Germany under the Hallstein Doctrine.
+        outcomeText: >-
+          Bonn holds to its claims. The East stays closed, and Washington's détente goes on without West
+          Germany.
+        effects: { world.tension: 1, relations.DEU:USA: -3 }
+        setFlags: [hallstein_kept]

@@ -1,0 +1,114 @@
+events:
+  - id: nuclear_brink_1960s
+    type: systemic
+    window: { from: 1963-06, to: 1972-12 }
+    decider: USA
+    requires: { var: world.nuclearRisk, gte: 48 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    title: The nuclear alert
+    summary: In this world the risk of nuclear war has climbed far beyond its level in real history. Both sides' forces are on alert.
+    context:
+      whyNow: >-
+        Crisis after crisis has pushed the superpowers toward nuclear war. Missiles stand ready on both sides,
+        and any alert could end in catastrophe.
+      actors: [Leonid Brezhnev]
+    historiansDebate: >-
+      In real history the superpowers moved in these years toward arms control: the Limited Test Ban Treaty of
+      1963, the Non-Proliferation Treaty of 1968 and the SALT agreements of 1972.
+    whatHappened: >-
+      Real history did not reach this point in these years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Limited Test Ban Treaty, 1963"'
+        url: https://history.state.gov/milestones/1961-1968/limited-ban
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: talks
+        label: Call for emergency talks
+        description: Propose an urgent summit on limiting nuclear forces.
+        plausibility: speculative
+        outcomeText: The leaders meet, and the alerts are lifted. Nothing is solved, but no one fires.
+        effects: { world.nuclearRisk: -10, world.tension: -6, relations.SUN:USA: 8 }
+        setFlags: [nuclear_talks_1960s]
+      - id: build_up
+        label: Build more missiles
+        description: Answer strength with strength.
+        plausibility: speculative
+        outcomeText: The arsenals grow, and the danger with them.
+        effects: { world.nuclearRisk: 4, world.tension: 3, USA.economy: -4 }
+        setFlags: [missile_build_up_1960s]
+  - id: home_front_crisis
+    type: systemic
+    window: { from: 1965-01, to: 1972-12 }
+    decider: USA
+    requires: { var: USA.stability, lte: 55 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    title: America divided
+    summary: In this world the turmoil at home has gone far beyond real history. Cities burn, and the war divides the country.
+    context:
+      whyNow: >-
+        Setbacks abroad and unrest at home have shaken American confidence far more than in real history.
+      actors: [Lyndon B. Johnson]
+    historiansDebate: >-
+      In real history protests against the war intensified after the Tet Offensive of 1968, and in May 1970
+      four students were killed at Kent State University.
+    whatHappened: >-
+      Real history did not reach this point in these years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Ending the Vietnam War, 1969–1973"'
+        url: https://history.state.gov/milestones/1969-1976/ending-vietnam
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: law_and_order
+        label: Law and order
+        description: Crack down on the protests.
+        plausibility: speculative
+        outcomeText: The streets go quiet, and the anger goes underground.
+        effects: { USA.stability: 5, USA.freedom: -8 }
+        setFlags: [us_crackdown_1960s]
+      - id: retrench
+        label: Pull back from commitments abroad
+        description: Cut overseas commitments to heal the country.
+        plausibility: speculative
+        outcomeText: The protests ebb, and America's allies worry.
+        effects: { USA.stability: 6, world.tension: -2, relations.GBR:USA: -3 }
+        setFlags: [us_retrenchment]
+  - id: bloc_crisis_1960s
+    type: systemic
+    window: { from: 1963-06, to: 1972-12 }
+    decider: SUN
+    requires: { var: SUN.stability, lte: 52 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    title: Cracks in the Soviet bloc
+    summary: In this world the Soviet leadership has been badly weakened. Allies test their freedom.
+    context:
+      whyNow: >-
+        Setbacks have weakened the Kremlin far more than in real history, and its allies in Eastern Europe sense
+        it.
+      actors: [Leonid Brezhnev]
+    historiansDebate: >-
+      In real history Moscow justified its invasion of Czechoslovakia in 1968 by the right to intervene wherever
+      a communist government was threatened, the Brezhnev Doctrine.
+    whatHappened: >-
+      Real history did not reach this point in these years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Soviet Invasion of Czechoslovakia, 1968"'
+        url: https://history.state.gov/milestones/1961-1968/soviet-invasion-czechoslavkia
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: tighten
+        label: Tighten control
+        description: Purge the doubters and hold the allies close.
+        plausibility: speculative
+        outcomeText: Order returns, enforced.
+        effects: { SUN.stability: 8, SUN.freedom: -6, world.tension: 2 }
+        setFlags: [bloc_tightened_1960s]
+      - id: loosen
+        label: Loosen the reins
+        description: Give the allies more room.
+        plausibility: speculative
+        outcomeText: The pressure eases, and the hardliners grumble.
+        effects: { SUN.stability: 4, SUN.economy: -2, POL.freedom: 5, CSK.freedom: 5 }
+        setFlags: [bloc_loosened_1960s]

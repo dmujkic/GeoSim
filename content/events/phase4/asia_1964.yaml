@@ -77,8 +77,8 @@ events:
       The war engaged the United States and the Soviet Union in ways that shaped later superpower involvement in
       South Asia; it did not resolve the dispute over Kashmir.
     whatHappened: >-
-      Early in September 1965 Johnson approved suspending military aid to both sides, partly to protect the aid
-      bill in Congress. The UN Security Council called for a ceasefire on 20 September, and the United States
+      Early in September 1965 the United States halted military aid to both sides, and on 7 September Johnson
+      cleared a public statement saying so, partly to protect the aid bill in Congress. The UN Security Council called for a ceasefire on 20 September, and the United States
       and Britain supported it by cutting off arms supplies to both sides, which hurt the weaker Pakistan more. India
       accepted the ceasefire on 21 September and Pakistan on 22 September. At Tashkent in January 1966, with
       the Soviet Union mediating, both withdrew their armies.
@@ -119,8 +119,8 @@ events:
         effects: { relations.PAK:USA: 10, relations.IND:USA: -20, relations.IND:SUN: 15, world.tension: 3 }
         setFlags: [indopak_1965_us_backs_pakistan]
       - id: broker_kashmir
-        label: Broker a settlement, Kashmir included
-        description: Engage fully and offer to back negotiations on all the disputes between India and Pakistan, including Kashmir.
+        label: Back negotiations on all disputes, Kashmir included
+        description: Offer full support to negotiations on all the disputes between India and Pakistan, including Kashmir.
         proposedBy: Secretary of State Dean Rusk
         plausibility: real
         plausibilityNote: On 9 September 1965 Rusk wrote that both countries might stop fighting "if we were prepared to give full support to efforts towards a negotiation of their outstanding disputes, including Kashmir".

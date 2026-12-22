@@ -60,10 +60,10 @@ events:
     decider: CHN
     requires: { flag: prc_proclaimed }
     title: A Cultural Revolution
-    summary: Mao says bourgeois elements have infiltrated the party and the state. Should he launch a revolution against his own party?
+    summary: Mao says bourgeois elements have infiltrated the government and society. Should he launch a revolution against his own party?
     context:
       whyNow: >-
-        Moderates such as Liu Shaoqi and Deng Xiaoping run much of the day-to-day work of government. Mao now says that bourgeois elements have infiltrated the government and society to restore
+        Moderates such as Liu Shaoqi and Deng Xiaoping hold senior party posts. Mao now says that bourgeois elements have infiltrated the government and society to restore
         capitalism.
       actors: [Mao Zedong, Liu Shaoqi, Deng Xiaoping]
       background: >-
@@ -71,8 +71,8 @@ events:
         society and government.
     historiansDebate: >-
       The Cultural Revolution was marked by violence and chaos across Chinese society. Estimates of the death
-      toll vary, from hundreds of thousands to between 1 and 2 million, including massacres in Guangxi, Beijing,
-      Inner Mongolia, Guangdong, Yunnan and Hunan.
+      toll vary, usually from hundreds of thousands to millions (the lead of the cited article gives 1 to 2
+      million), including massacres in Guangxi, Beijing, Inner Mongolia, Guangdong, Yunnan and Hunan.
     whatHappened: >-
       In May 1966, with the help of the Cultural Revolution Group, Mao launched the revolution. He called on
       young people to "bombard the headquarters"; Red Guards formed across China and set out to destroy the
@@ -83,6 +83,9 @@ events:
         accessed: 2026-12-22
       - citation: 'Wikipedia, "Great Leap Forward"'
         url: https://en.wikipedia.org/wiki/Great_Leap_Forward
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Peng Zhen"'
+        url: https://en.wikipedia.org/wiki/Peng_Zhen
         accessed: 2026-12-22
     codexLinks: [mao_zedong]
     review: { status: draft }
@@ -99,9 +102,11 @@ events:
         effects: { CHN.stability: -20, CHN.economy: -8, CHN.freedom: -10, relations.CHN:SUN: -10 }
         setFlags: [cultural_revolution]
       - id: party_rectification
-        label: A rectification inside the party
-        description: Pursue Mao's concerns through the party's own channels, without mass mobilisation.
-        plausibility: speculative
+        label: Keep it an academic and party matter
+        description: Uphold the "February Outline", which treated the criticism of the historian Wu Han as an academic discussion, and keep the matter inside the party's own channels.
+        proposedBy: Peng Zhen's Five-Person Group, approved by the Politburo Standing Committee under Liu Shaoqi
+        plausibility: real
+        plausibilityNote: The Politburo Standing Committee approved the outline in February 1966; Mao attacked it, and the notification of 16 May 1966 revoked it.
         outcomeText: >-
           Meetings, self-criticisms and a few dismissals follow. China stays poor and rigid, but spared the chaos.
         effects: { CHN.stability: 2, CHN.economy: 3 }

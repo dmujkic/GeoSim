@@ -134,9 +134,9 @@ events:
       The bombing was hampered by restraints the Cold War imposed on the United States and by the aid North
       Vietnam received from its communist allies; it is generally described as a strategic failure.
     whatHappened: >-
-      Johnson ordered Operation Rolling Thunder, which began in early 1965 (sources give 13 February or 2 March)
-      and lasted into 1967 or 1968, and authorised
-      the first of many deployments of ground combat troops to fight the Viet Cong in the countryside.
+      Johnson ordered Operation Rolling Thunder, a bombing campaign that began in early 1965 (sources give
+      13 February or 2 March) and ran until 1967 or 1968 (sources differ). He also authorised the first of many
+      deployments of ground combat troops to fight the Viet Cong in the countryside.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "U.S. Involvement in the Vietnam War: the Gulf of Tonkin and Escalation, 1964"'
         url: https://history.state.gov/milestones/1961-1968/gulf-of-tonkin
@@ -174,11 +174,11 @@ events:
               anyway, but America goes in divided from the first day.
             effects: { USA.stability: -4 }
       - id: bombing_only
-        label: Bomb, but send no ground troops
-        description: Pressure Hanoi from the air and leave the ground war to the South Vietnamese army.
-        proposedBy: Ambassador Maxwell Taylor argued against combat troops
+        label: Bomb, but keep American troops out of the jungle war
+        description: Pressure Hanoi from the air and leave the fighting in the countryside to the South Vietnamese army.
+        proposedBy: Ambassador Maxwell Taylor, who opposed American troops in a counter-guerrilla role
         plausibility: real
-        plausibilityNote: In February 1965 Taylor cabled that the American soldier "is not suitable guerrilla fighter for Asian forests and jungles", while the bombing programme went ahead.
+        plausibilityNote: On 22 February 1965 Taylor cabled that the American soldier "is not suitable guerrilla fighter for Asian forests and jungles", though he accepted a Marine battalion to protect the Da Nang base.
         outcomeText: >-
           The bombing goes on for months. The South Vietnamese army keeps losing, and the pressure for troops
           only grows.
@@ -187,9 +187,8 @@ events:
       - id: negotiate
         label: Seek a negotiated settlement
         description: Hold back from escalation and work for a political settlement.
-        proposedBy: Under Secretary of State George Ball
-        plausibility: real
-        plausibilityNote: In October 1964 Ball listed working for a political settlement among the options; in February 1965 McGeorge Bundy weighed negotiation and judged that it offered no serious promise.
+        plausibility: speculative
+        plausibilityNote: In October 1964 George Ball's memorandum listed a political settlement among four options; in February 1965 McGeorge Bundy weighed negotiation and judged that it offered no serious promise.
         outcomeText: >-
           Hanoi sees no reason to compromise while it is winning. Saigon's generals panic, and the South drifts
           toward collapse.
