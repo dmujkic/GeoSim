@@ -58,6 +58,10 @@ const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as
         <p class="banner">This browser is not keeping saves. Export your timeline to keep this world.</p>
       }
 
+      @if (lastPhase()) {
+        <p class="game-end banner">This was the last phase: the game ends here. Replay it, or start again from any phase to try another path.</p>
+      }
+
       <div class="report-actions">
         @if (nextPhaseName(); as next) {
           <button type="button" class="primary" (click)="continueNext.emit()">Continue to {{ next }} with my world</button>
@@ -72,6 +76,8 @@ const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as
 export class PhaseReportView {
   readonly report = input.required<PhaseReport>();
   readonly nextPhaseName = input<string | null>(null);
+  /** The game ends after this phase (no later phase exists, not merely none with playable events yet). */
+  readonly lastPhase = input(false);
   readonly persistent = input(true);
   readonly continueNext = output<void>();
   readonly replay = output<void>();

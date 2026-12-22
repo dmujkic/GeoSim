@@ -86,7 +86,10 @@ events:
     decider: SUN
     requires: { flag: grishin_leader }
     title: The old guard's Kremlin
-    summary: In this world the Politburo chose Viktor Grishin in 1985. A year on, the economy is stagnating, the war in Afghanistan goes on, and younger officials grumble.
+    summary: In this world the Politburo chose Viktor Grishin in 1985. A year on, the economy is stagnating, the arms race grinds on, and younger officials grumble.
+    inYourWorld:
+      - if: { flag: soviet_afghan_war }
+        text: The war in Afghanistan goes on, and Grishin has promised no change there either.
     context:
       whyNow: >-
         In this world the old guard kept power after Chernenko's death. Grishin has promised continuity, and
@@ -110,7 +113,7 @@ events:
     options:
       - id: hold_course
         label: Hold the course
-        description: Keep the system as it is, the arms race and the war included.
+        description: Keep the system as it is, the arms race included.
         plausibility: speculative
         outcomeText: >-
           Nothing changes, and that is the problem. Oil money and loans paper over the cracks, for now.

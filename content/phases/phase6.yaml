@@ -6,7 +6,8 @@
 # file, and applies `transition`: the real changes by 1980 that phase 5 has no events for (China after Mao's
 # death and the arrest of the Gang of Four in 1976 and Deng's turn to reform in December 1978; martial law in
 # Pakistan after Zia's coup of July 1977; military rule in South Korea after Chun Doo-hwan's coup of December
-# 1979). Vietnam's population stays split between the two old states, so a
+# 1979), plus a correction: Hungary's stability, left at 0 by earlier phases, is raised for the
+# relatively settled Hungary of Kádár's later years. Vietnam's population stays split between the two old states, so a
 # South that holds out in the player's world keeps its people. The hostage crisis is running and Soviet troops
 # are in Afghanistan at this start. Values are game-design judgements, as in earlier phases.
 id: 6
@@ -15,7 +16,7 @@ start: 1980-01
 end: 1991-12
 # Changes by 1980 that phase 5 has no events for, applied when a world continues from phase 5.
 transition:
-  effects: { CHN.stability: 25, CHN.economy: 5, PAK.freedom: -20, KOR.freedom: -10 }
+  effects: { CHN.stability: 25, CHN.economy: 5, PAK.freedom: -20, KOR.freedom: -10, HUN.stability: 25 }
   setCountry:
     KOR: { government: military rule }
 historicalStart:
@@ -51,7 +52,7 @@ historicalStart:
     TWN: { stability: 30, economy: 15, military: 30, freedom: 10, alignment: west, alignmentStrength: 75, government: one-party nationalist, population: 17.8, nuclear: false }
     GTM: { stability: 35, economy: 15, military: 10, freedom: 20, alignment: west, alignmentStrength: 50, government: military dictatorship, population: 7, nuclear: false }
     RVN: { stability: 10, economy: 10, military: 10, freedom: 15, alignment: east, alignmentStrength: 80, government: occupied by North Vietnam, population: 25, nuclear: false }
-    HUN: { stability: 0, economy: 20, military: 15, freedom: 0, alignment: east, alignmentStrength: 90, government: communist, population: 10.7, nuclear: false }
+    HUN: { stability: 25, economy: 20, military: 15, freedom: 0, alignment: east, alignmentStrength: 90, government: communist, population: 10.7, nuclear: false }
     CUB: { stability: 40, economy: 15, military: 10, freedom: 15, alignment: east, alignmentStrength: 50, government: revolutionary government, population: 9.7, nuclear: false }
     GHA: { stability: 50, economy: 15, military: 5, freedom: 35, alignment: nonaligned, alignmentStrength: 20, government: parliamentary democracy, population: 10.8, nuclear: false }
     COD: { stability: 30, economy: 15, military: 5, freedom: 0, alignment: west, alignmentStrength: 40, government: military rule, population: 27, nuclear: false }

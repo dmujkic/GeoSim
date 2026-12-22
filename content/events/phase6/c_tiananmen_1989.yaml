@@ -61,7 +61,7 @@ events:
           Martial law is declared on 20 May, but for two weeks crowds stop the troops in the suburbs. On the night
           of 3 June the army fights its way into the centre. Estimates of the dead run from about two hundred to
           more than a thousand. Zhao is purged, and the West imposes sanctions.
-        effects: { CHN.freedom: -10, CHN.stability: -3, CHN.economy: -3, relations.CHN:USA: -15, world.tension: 1 }
+        effects: { CHN.freedom: -10, CHN.stability: -6, CHN.economy: -3, relations.CHN:USA: -15, world.tension: 1 }
         setFlags: [tiananmen_crackdown]
       - id: dialogue
         label: Keep talking to the students

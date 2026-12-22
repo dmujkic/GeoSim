@@ -26,6 +26,10 @@ events:
         text: >-
           Supporters of more time for sanctions point to South Africa, where Reagan signed sweeping
           sanctions into law in 1986 rather than veto them.
+      - if: { flag: grishin_leader }
+        text: >-
+          The old guard still rules in Moscow, and the Cold War has not thawed. The Kremlin let Resolution 678 pass
+          without voting for it, and it keeps its distance from the American-led coalition.
     context:
       whyNow: >-
         On 2 August 1990 about 100,000 Iraqi troops overran Kuwait in a few hours, and Iraq later declared it
@@ -98,5 +102,5 @@ events:
         outcomeText: >-
           The deadline passes and nothing happens. Iraq digs in deeper in Kuwait, the coalition's Arab members grow
           restless, and hundreds of thousands of soldiers sit in the desert through the spring heat.
-        effects: { world.tension: 2, USA.stability: -4, IRQ.economy: -8, relations.IRQ:USA: -5 }
+        effects: { world.tension: 2, USA.stability: -6, IRQ.economy: -8, relations.IRQ:USA: -5 }
         setFlags: [kuwait_occupied]

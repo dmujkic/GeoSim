@@ -85,6 +85,7 @@ events:
           - in: 1m
             effects: { CSK.freedom: 50, CSK.stability: -5, CSK.alignmentStrength: -40 }
             setCountry: { CSK: { government: democracy } }
+          - { in: 20m, setCountry: { CSK: { alignment: west, alignmentStrength: 25 } } }
           - in: 4m
             effects: { DDR.freedom: 40, DDR.alignmentStrength: -30 }
             setCountry: { DDR: { government: democracy } }

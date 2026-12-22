@@ -1,18 +1,22 @@
 events:
   - id: afghan_withdrawal_decision
     type: anchor
-    window: { from: 1986-11, to: 1986-11 }
+    window: { from: 1986-11, to: 1987-12 }
     location: { country: AFG, point: [69.17, 34.53] }
     decider: SUN
     requires: { all: [{ flag: soviet_afghan_war }, { flag: gorbachev_leader }] }
     title: Leaving Afghanistan
-    summary: Seven years after the invasion, Marshal Sergei Akhromeyev tells the Politburo that the war is being lost. Should Moscow set a date to leave?
+    summary: Years after the invasion, Marshal Sergei Akhromeyev tells the Politburo that the war is being lost. Should Moscow set a date to leave?
+    inYourWorld:
+      - if: { flag: soviet_late_succession }
+        text: >-
+          Grishin's time in power held the question back. Only now, with Gorbachev in charge, does the Politburo
+          take up the war again.
     context:
       whyNow: >-
-        In October 1985 the Politburo decided in principle to withdraw, and Gorbachev told the Afghan leader Babrak
-        Karmal that the Soviet Union would go on helping, but "with arms only, not troops". On 13 November 1986 the
-        Politburo discusses how and when. Marshal Sergei Akhromeyev reports that "80% of the country is in the hands
-        of the counter-revolution". Foreign Minister Eduard Shevardnadze warns that without a public timetable the
+        The Politburo has decided in principle to withdraw, and Moscow has told Kabul that the Soviet Union will go
+        on helping, but "with arms only, not troops". Now the Politburo discusses how and when. Marshal Sergei Akhromeyev
+        reports that "80% of the country is in the hands of the counter-revolution". Foreign Minister Eduard Shevardnadze warns that without a public timetable the
         negotiations in Geneva will collapse. The KGB chief, Viktor Chebrikov, says nothing will be solved by
         military means, and the leaders want the Afghan leader, Najibullah, to broaden his regime's support.
       actors: [Mikhail Gorbachev, Sergei Akhromeyev, Eduard Shevardnadze, Viktor Chebrikov, Najibullah]

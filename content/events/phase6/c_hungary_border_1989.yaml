@@ -78,6 +78,7 @@ events:
           - in: 8m
             effects: { HUN.freedom: 40, HUN.alignmentStrength: -30, HUN.stability: 10 }
             setCountry: { HUN: { government: democracy } }
+          - { in: 23m, setCountry: { HUN: { alignment: west, alignmentStrength: 25 } } }
       - id: send_back
         label: Send them back
         description: Meet East Berlin's demand and return the East Germans to their own country.

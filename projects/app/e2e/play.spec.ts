@@ -328,3 +328,26 @@ test('real content: phase 4 started from history continues into phase 5 on histo
   await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
   await followHistoryToReport(page);
 });
+
+test('real content: phase 6 started from history follows history exactly to the end of the game', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.goto('/');
+  await showHistoricalOption(page);
+  await page.getByRole('button', { name: 'Start from history in January 1980' }).click();
+  await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
+  await followHistoryToReport(page);
+  await expect(page.getByText('This was the last phase: the game ends here.')).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Continue to / })).toHaveCount(0);
+});
+
+test('real content: phase 5 started from history continues into phase 6 on history', async ({ page }) => {
+  test.setTimeout(300_000);
+  await page.goto('/');
+  await showHistoricalOption(page);
+  await page.getByRole('button', { name: 'Start from history in January 1973' }).click();
+  await followHistoryToReport(page);
+  await page.getByRole('button', { name: /^Continue to .* with my world$/ }).click();
+  await expect(page.locator('.top-bar .phase')).toContainText('Endgame');
+  await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
+  await followHistoryToReport(page);
+});

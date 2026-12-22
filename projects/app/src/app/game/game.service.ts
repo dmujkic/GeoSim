@@ -105,6 +105,13 @@ export class GameService {
     return next && this.playableEventCount(next.id) > 0 ? next : null;
   });
 
+  /** Whether the current phase is the last one the content defines (the game ends after it). */
+  readonly isLastPhase = computed<boolean>(() => {
+    const content = this.content();
+    const world = this.world();
+    return !!content && !!world && !content.phases.some((p) => p.id > world.phase);
+  });
+
   /** This phase's decisions, oldest first (a continued world's log also holds earlier phases). */
   readonly choices = computed<Choice[]>(() => {
     const world = this.world();

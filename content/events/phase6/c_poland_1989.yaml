@@ -65,6 +65,7 @@ events:
             setFlags: [poland_solidarity_government]
             effects: { POL.freedom: 30, POL.alignmentStrength: -40, SUN.stability: -2, relations.POL:USA: 10 }
             setCountry: { POL: { government: Solidarity-led coalition } }
+          - { in: 30m, setCountry: { POL: { alignment: west, alignmentStrength: 25 } } }
       - id: keep_ban
         label: Keep Solidarity banned
         description: Refuse to bring an outlawed union back into the factories, and offer talks without it.
@@ -88,8 +89,8 @@ events:
     requires: { all: [{ flag: gorbachev_leader }, { not: { flag: martial_law_poland } }] }
     title: Poland's choice
     summary: >-
-      In this world Poland never went through martial law. Its economy is failing all the same, and with Moscow
-      no longer threatening its allies, the party must decide how far to open up.
+      In this world Jaruzelski never imposed martial law in 1981. Poland's economy is failing all the same, and
+      with Moscow no longer threatening its allies, the party must decide how far to open up.
     inYourWorld:
       - if: { flag: poland_national_accord }
         text: >-
@@ -128,6 +129,8 @@ events:
         effects: { POL.freedom: 35, POL.stability: 3, POL.alignmentStrength: -40, SUN.stability: -2, relations.POL:USA: 12 }
         setFlags: [poland_free_elections_1989]
         setCountry: { POL: { government: democracy } }
+        later:
+          - { in: 30m, setCountry: { POL: { alignment: west, alignmentStrength: 25 } } }
       - id: reform_from_above
         label: Reform the economy, keep power
         description: Free prices and invite Western investment, but keep the party's hold on government.

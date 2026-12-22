@@ -69,6 +69,7 @@ events:
           Khomeini tells the nation he has drunk from a poisoned chalice. A month later the guns fall silent along
           the border, where they were in 1980.
         effects: { world.tension: -3, IRN.stability: 3, IRQ.stability: 3, relations.IRN:IRQ: 10 }
+        addCasualties: { iran_iraq_war: 400000 }
         endWar: iran_iraq_war
         setFlags: [iran_iraq_ceasefire]
       - id: fight_on
@@ -84,7 +85,7 @@ events:
           Young volunteers go to the front again, and Iraqi missiles keep falling on Tehran. A year later, with
           nothing gained, exhaustion forces the ceasefire Iran refused.
         effects: { world.tension: 2, IRN.stability: -8, IRN.economy: -5, IRQ.economy: -3 }
-        addCasualties: { iran_iraq_war: 50000 }
+        addCasualties: { iran_iraq_war: 450000 }
         setFlags: [iran_fought_on_1988]
         later:
           - { in: 12m, endWar: iran_iraq_war, setFlags: [iran_iraq_ceasefire], effects: { world.tension: -2, IRN.stability: 2 } }

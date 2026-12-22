@@ -83,6 +83,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                       <app-phase-report
                         [report]="report"
                         [nextPhaseName]="game.nextPhase()?.name ?? null"
+                        [lastPhase]="game.isLastPhase()"
                         [persistent]="saves.persistent()"
                         (continueNext)="continueNext()"
                         (replay)="replay()"

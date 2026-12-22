@@ -230,6 +230,7 @@ describe('GameService', () => {
     await game.choose('pastoralize');
     game.continue();
     expect(game.nextPhase()?.id).toBe(2);
+    expect(game.isLastPhase()).toBe(false);
     const first = game.save()!;
 
     await game.startPhase(2, 'continue');
@@ -245,6 +246,7 @@ describe('GameService', () => {
     game.continue();
     expect(game.status()).toBe('phase-end');
     expect(game.nextPhase()).toBeNull();
+    expect(game.isLastPhase()).toBe(true);
     expect(game.report()?.indicators).toEqual(compareIndicators(indicators(game.world()!), indicators(runBaseline(testContent, 2))));
     expect(game.report()?.divergence).toBeGreaterThan(0);
   });

@@ -144,7 +144,7 @@ events:
           American radar planes fly over the Saudi oil fields, and Washington declares itself neutral in the war.
           Iraqi columns push deep into Iran, and the Gulf settles in for a long war.
         effects: { world.tension: 2, IRN.stability: -5, IRN.economy: -5, IRQ.economy: -5, relations.IRN:IRQ: -30, relations.IRN:USA: -3 }
-        startWar: { id: iran_iraq_war, sides: [[IRQ], [IRN]] }
+        startWar: { id: iran_iraq_war, sides: [[IRQ], [IRN]], casualties: 100000 }
       - id: strict_neutrality
         label: Strict neutrality
         description: Turn down the AWACS planes and any large, visible American presence in Saudi Arabia, so that Washington cannot be seen to take sides.
@@ -159,5 +159,5 @@ events:
           wonders what America's promises to the Gulf are worth, while Tehran notes that Washington did not rush to
           Iraq's side.
         effects: { world.tension: 2, IRN.stability: -5, IRN.economy: -5, IRQ.economy: -5, relations.IRN:IRQ: -30, relations.IRN:USA: 3 }
-        startWar: { id: iran_iraq_war, sides: [[IRQ], [IRN]] }
+        startWar: { id: iran_iraq_war, sides: [[IRQ], [IRN]], casualties: 100000 }
         setFlags: [gulf_strict_neutrality]

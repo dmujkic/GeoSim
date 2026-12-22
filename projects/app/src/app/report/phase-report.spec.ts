@@ -22,10 +22,11 @@ const report: PhaseReport = {
 };
 
 describe('PhaseReportView', () => {
-  async function setup(input: Partial<{ report: PhaseReport; nextPhaseName: string | null; persistent: boolean }> = {}) {
+  async function setup(input: Partial<{ report: PhaseReport; nextPhaseName: string | null; persistent: boolean; lastPhase: boolean }> = {}) {
     const fixture = TestBed.createComponent(PhaseReportView);
     fixture.componentRef.setInput('report', input.report ?? report);
     fixture.componentRef.setInput('nextPhaseName', input.nextPhaseName ?? null);
+    fixture.componentRef.setInput('lastPhase', input.lastPhase ?? false);
     fixture.componentRef.setInput('persistent', input.persistent ?? true);
     const events: string[] = [];
     fixture.componentInstance.continueNext.subscribe(() => events.push('continue'));
@@ -79,6 +80,12 @@ describe('PhaseReportView', () => {
     const { el, button } = await setup();
     expect(el.textContent).not.toContain('Continue to');
     expect(button('Replay this phase')?.classList.contains('primary')).toBe(true);
+    expect(el.textContent).not.toContain('the game ends here');
+  });
+
+  it('says the game ends only after the last phase', async () => {
+    const { el } = await setup({ lastPhase: true });
+    expect(el.textContent).toContain('This was the last phase: the game ends here.');
   });
 
   it('reminds the player to export when saves do not survive the page', async () => {
