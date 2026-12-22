@@ -1,0 +1,247 @@
+events:
+  - id: guatemala_1983
+    type: anchor
+    window: { from: 1983-08, to: 1983-08 }
+    location: { country: GTM, point: [-90.51, 14.63] }
+    decider: GTM
+    requires: { var: GTM.government, eq: military dictatorship }
+    title: Guatemala's new strongman
+    summary: >-
+      General Mejía Víctores has just overthrown General Ríos Montt. The new military government must say what it
+      stands for. Does the army promise to hand power back to elected civilians, or keep ruling while it fights the
+      guerrillas?
+    context:
+      whyNow: >-
+        On 8 August 1983 the defence minister, General Óscar Humberto Mejía Víctores, deposes Efraín Ríos Montt.
+        The coup's leaders accuse Ríos Montt's government of harbouring "religious fanatics" and of corruption.
+        Ríos Montt had announced elections, but the Inter-American Commission on Human Rights finds "malaise and
+        lack of confidence" in his electoral programmes. The war against the guerrillas goes on in the
+        countryside, and peasants keep fleeing to Mexico.
+      actors: [Óscar Humberto Mejía Víctores, Efraín Ríos Montt]
+      background: >-
+        From 1960 to 1986 the presidency was held by an army officer, with one short exception. The civil war
+        that began in the 1960s peaked between 1978 and 1984. The truth commission set up by the 1996 peace
+        accords later counted some 200,000 people killed or disappeared in the whole conflict, 83 percent of
+        them Maya. It found that 91 percent of the state's recorded violations took place from 1978 to 1983,
+        blamed most abuses on the state and concluded that genocide had occurred against Maya communities.
+    historiansDebate: >-
+      Analysts describe two factions in the army by the mid-1980s: a hard line, intent on purely military
+      solutions, and "institutionalist" officers who accepted a role for politics. The army in power seems to
+      have concluded that rule by rotating generals without elections could not last, and that a civilian
+      president would protect its central place better. Jennifer Schirmer called the result a
+      "counterinsurgent constitutionalist state". Others stress international pressure, including from other
+      Latin American governments.
+    whatHappened: >-
+      Mejía Víctores offered a programme for a return to democratic and constitutional government and promised
+      elections, while saying he would continue the struggle against the guerrillas. A Constituent Assembly
+      was elected on 1 July 1984 and finished a new constitution on 30 May 1985. The Christian Democrat Vinicio
+      Cerezo won the runoff of 8 December 1985 with about 68 percent and took office on 14 January 1986. Repression did not end with the promise: Guatemala's Human
+      Rights Commission reported 713 extrajudicial killings and 506 disappearances from January to September
+      1984, and death squad killings continued after the return to elections.
+    sources:
+      - citation: 'Inter-American Commission on Human Rights, "Report on the Situation of Human Rights in the Republic of Guatemala" (1983), Chapter IX, "The Coup d''Etat of August 8, 1983", OEA/Ser.L/V/II.61, Doc. 47 rev.1'
+        url: https://cidh.oas.org/countryrep/Guatemala83eng/chap.9.htm
+        accessed: 2026-12-22
+      - citation: 'Sebastian Elgueta, "Elite Bargains and Political Deals Project: Guatemala Case Study", UK Stabilisation Unit, February 2018'
+        url: https://assets.publishing.service.gov.uk/media/5c1910a640f0b60baf5f5465/Guatemala_case_study.pdf
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Óscar Humberto Mejía Víctores"'
+        url: https://en.wikipedia.org/wiki/%C3%93scar_Humberto_Mej%C3%ADa_V%C3%ADctores
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1985 Guatemalan general election"'
+        url: https://en.wikipedia.org/wiki/1985_Guatemalan_general_election
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: promise_elections
+        label: Promise a return to constitutional rule
+        description: Announce a timetable for an elected assembly, a new constitution and a civilian president, while the army keeps fighting the guerrillas.
+        proposedBy: General Óscar Humberto Mejía Víctores
+        historical: true
+        plausibility: real
+        plausibilityNote: >-
+          The Inter-American Commission on Human Rights records that Mejía Víctores "promised to call elections"
+          and offered a programme for a return to constitutional government.
+        outcomeText: >-
+          The general publishes a political calendar. An elected assembly writes a new constitution, and in
+          January 1986 a civilian, Vinicio Cerezo, takes the presidential sash. The army keeps its power behind
+          him, and the killings slow but do not stop.
+        effects: { GTM.stability: 1, relations.GTM:USA: 3 }
+        setFlags: [guatemala_return_to_constitution]
+        later:
+          - { in: 29m, setCountry: { GTM: { government: civilian government } }, effects: { GTM.freedom: 8 } }
+      - id: army_rules_on
+        label: Keep the army in the palace
+        description: Rule on as a military government and put the war against the guerrillas first; elections can wait.
+        proposedBy: The army's hard-line officers
+        plausibility: real
+        plausibilityNote: >-
+          Elgueta's case study describes a hard-line army faction "intent on purely military solutions", and an
+          army that had to decide whether rule without elections, with presidents changed by coups, could last.
+        outcomeText: >-
+          The generals stay in charge and the war goes on. Washington keeps its distance, and Guatemala's
+          neighbours count one more military government in a region that is turning to elections.
+        effects: { GTM.freedom: -3, GTM.stability: -3, relations.GTM:USA: -6 }
+        setFlags: [guatemala_army_rule_kept]
+
+  - id: guatemala_generals_stay
+    type: echo
+    window: { from: 1986-01, to: 1986-01 }
+    location: { country: GTM, point: [-90.51, 14.63] }
+    decider: GTM
+    requires: { flag: guatemala_army_rule_kept }
+    title: No civilian in the palace
+    summary: >-
+      In this world Guatemala's army never set an election calendar in 1983. Two years on, a general still rules,
+      and the war in the highlands goes on.
+    context:
+      whyNow: >-
+        In this world the army chose in 1983 to keep governing itself. The guerrillas have been pushed onto the
+        defensive but not defeated, and the army's officers argue over whether military rule can last.
+      actors: [Óscar Humberto Mejía Víctores]
+    historiansDebate: >-
+      This is a speculative echo. Analysts of the real transition argue that the army handed the presidency to a
+      civilian because it judged rule without elections unsustainable, not because it gave up its power.
+    whatHappened: >-
+      This did not happen. In real history the civilian Vinicio Cerezo took office on 14 January 1986, after the
+      elections of 1985, and 1986 is often called the year democracy returned to Guatemala.
+    sources:
+      - citation: 'Sebastian Elgueta, "Elite Bargains and Political Deals Project: Guatemala Case Study", UK Stabilisation Unit, February 2018'
+        url: https://assets.publishing.service.gov.uk/media/5c1910a640f0b60baf5f5465/Guatemala_case_study.pdf
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1985 Guatemalan general election"'
+        url: https://en.wikipedia.org/wiki/1985_Guatemalan_general_election
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: rule_on
+        label: Rule on
+        description: The generals keep the presidency and the war goes on.
+        plausibility: speculative
+        outcomeText: >-
+          A general still signs the decrees in Guatemala City. Aid from Washington stays small, and the country's
+          neighbours, most of them now led by elected presidents, keep the military government at arm's length.
+        effects: { GTM.stability: -2, GTM.economy: -1, relations.GTM:USA: -3 }
+
+  - id: korea_1987
+    type: anchor
+    window: { from: 1987-06, to: 1987-06 }
+    location: { country: KOR, point: [126.98, 37.57] }
+    decider: KOR
+    requires: { all: [{ flag: korea_separate_elections }, { var: KOR.government, eq: military rule }] }
+    title: Seoul's hot June
+    summary: >-
+      Hundreds of thousands march through South Korea's cities for the right to elect their president. President
+      Chun Doo-hwan, a general, must choose: send in the army, or give way?
+    context:
+      whyNow: >-
+        In April Chun suspended the debate on a new constitution until after the 1988 Seoul Olympics. In January
+        a student, Park Jong-chul, died under police interrogation. On 10 June the ruling party named Chun's
+        close ally Roh Tae-woo as the next president, to be chosen under the existing indirect system. On 18 June some 1.5
+        million people are in the streets. On 19 June the American ambassador, James Lilley, brings Chun a
+        strongly worded letter from Ronald Reagan urging him to keep his promise to step down and warning that the
+        alliance would suffer if elections were cancelled.
+      actors: [Chun Doo-hwan, Roh Tae-woo, Ronald Reagan, James Lilley]
+      background: >-
+        Protests return every spring to mark the Kwangju (Gwangju) uprising of May 1980, when soldiers killed
+        protesters. The government counted 165 dead; the victims' families add 76 missing, and scholars'
+        estimates run from 600 to 2,300 killed. The Olympics, due in Seoul in 1988, put the country under the
+        world's eyes.
+    historiansDebate: >-
+      Why Chun backed down is not fully known. An American diplomat in Seoul pointed to Lilley's message and the
+      advice of Korea's top generals; others stress the fear of another Kwangju and the coming Olympics. Some
+      Koreans saw Roh's declaration as a plan agreed with Chun to divide the opposition, which then split its
+      vote between two candidates.
+    whatHappened: >-
+      Chun ordered the army to mobilise on 19 June but rescinded the order within hours. On 29 June Roh issued a
+      declaration promising a constitutional amendment for direct presidential elections and the release of
+      political prisoners, Kim Dae-jung among them; Chun approved it two days later. In the direct election of
+      December 1987 Roh won with 36.6 percent, as the opposition split between Kim Young-sam (28 percent) and
+      Kim Dae-jung (27 percent).
+    sources:
+      - citation: 'Association for Diplomatic Studies and Training, "Avoiding Martial Law in South Korea, 1987" (oral history of Thomas Dunlop, political counselor in Seoul)'
+        url: https://adst.org/2013/06/avoiding-martial-law-in-south-korea-1987/
+        accessed: 2026-12-22
+      - citation: 'Lee Chang-sup, "Revisiting June 29 in 1987", The Korea Times, 2012'
+        url: https://www.koreatimes.co.kr/amp/opinion/20120628/revisiting-june-29-in-1987
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "June Democratic Struggle"'
+        url: https://en.wikipedia.org/wiki/June_Democratic_Struggle
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Gwangju Uprising"'
+        url: https://en.wikipedia.org/wiki/Gwangju_Uprising
+        accessed: 2026-12-22
+    codexLinks: [ronald_reagan]
+    review: { status: draft }
+    options:
+      - id: direct_elections
+        label: Give way and allow direct elections
+        description: Let Roh announce a new constitution with a direct presidential vote and freedom for political prisoners.
+        proposedBy: Roh Tae-woo, with Chun's approval
+        historical: true
+        plausibility: real
+        plausibilityNote: >-
+          Roh issued the declaration of 29 June, promising to amend the constitution and to release political
+          prisoners; Chun approved it two days later.
+        outcomeText: >-
+          The crowds that filled the streets cheer in them instead. South Koreans write a new constitution, and in
+          December they choose their president by direct vote. A divided
+          opposition hands the victory to Roh.
+        effects: { KOR.stability: 3, relations.KOR:USA: 3 }
+        setFlags: [korea_june_declaration]
+        later:
+          - { in: 8m, setCountry: { KOR: { government: democracy } }, effects: { KOR.freedom: 15 } }
+      - id: martial_law
+        label: Declare martial law
+        description: Send the army into the cities, ban the protests and keep the indirect election.
+        proposedBy: President Chun Doo-hwan
+        plausibility: real
+        plausibilityNote: >-
+          An American diplomat later learned that Chun had decided to broadcast a martial law declaration at
+          midnight on 19 June; Chun ordered the army mobilised that day before rescinding the order.
+        outcomeText: >-
+          Troops and tanks take over the city centres. The protests go underground, students are arrested by the
+          thousand, and Washington protests in public. The question hanging over everything is whether the
+          Olympics can still go ahead.
+        effects: { KOR.stability: -8, KOR.freedom: -6, KOR.economy: -2, relations.KOR:USA: -10, world.tension: 1 }
+        setFlags: [korea_martial_law_1987]
+
+  - id: korea_olympics_martial_law
+    type: echo
+    window: { from: 1988-09, to: 1988-09 }
+    location: { country: KOR, point: [126.98, 37.57] }
+    decider: KOR
+    requires: { flag: korea_martial_law_1987 }
+    title: Olympics under guard
+    summary: >-
+      In this world Chun put South Korea under martial law in June 1987. Now the Olympic Games open in a Seoul
+      patrolled by soldiers.
+    context:
+      whyNow: >-
+        The Seoul Games were meant to show the world a modern South Korea. In this world they open under military
+        rule, with protest leaders in prison and foreign reporters looking for the story behind the ceremonies.
+      actors: [Chun Doo-hwan, Roh Tae-woo]
+    historiansDebate: >-
+      This is a speculative echo. In real history the crisis of June 1987 threatened the Games; the regime hoped
+      the Olympics would strengthen it, and the fear of violence before them helped push it to compromise.
+    whatHappened: >-
+      This did not happen. In real history the Seoul Olympics were held from 17 September to 2 October 1988,
+      after the direct presidential election of December 1987.
+    sources:
+      - citation: 'Wikipedia, "1988 Summer Olympics"'
+        url: https://en.wikipedia.org/wiki/1988_Summer_Olympics
+        accessed: 2026-12-22
+      - citation: 'Association for Diplomatic Studies and Training, "Avoiding Martial Law in South Korea, 1987"'
+        url: https://adst.org/2013/06/avoiding-martial-law-in-south-korea-1987/
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: games_under_guard
+        label: Hold the Games under guard
+        description: Go ahead with the Olympics behind a ring of soldiers.
+        plausibility: speculative
+        outcomeText: >-
+          The Games go on, but the pictures the world remembers are of riot police outside the stadiums. Some
+          sponsors and visitors stay away, and the generals' hope that the Olympics would bring them respect
+          fades.
+        effects: { KOR.economy: -2, KOR.stability: -2, relations.KOR:USA: -3 }

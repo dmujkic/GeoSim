@@ -1,0 +1,252 @@
+events:
+  - id: pakistan_1988
+    type: anchor
+    window: { from: 1988-08, to: 1988-08 }
+    location: { country: PAK, point: [73.05, 33.6] }
+    decider: PAK
+    requires: { all: [{ flag: india_partitioned }, { var: PAK.government, eq: military rule }] }
+    title: After Zia
+    summary: >-
+      General Zia ul-Haq is dead in a plane crash, and Pakistan has no prime minister and no parliament. The new
+      army chief must decide within hours who rules the country.
+    context:
+      whyNow: >-
+        On 17 August 1988 Zia's plane crashed near Bahawalpur. Zia had dismissed his prime minister and dissolved
+        the national and provincial assemblies, and he had promised elections for 16 November.
+        His vice chief, General Mirza Aslam Beg, now heads the army. Under the constitution the next in line is
+        the chairman of the Senate, Ghulam Ishaq Khan.
+      actors: [Mirza Aslam Beg, Ghulam Ishaq Khan, Benazir Bhutto]
+      background: >-
+        Zia seized power in 1977 and kept Pakistan under martial law until 1985. That year he held elections in
+        which political parties were not allowed to take part, and restored an amended 1973 constitution.
+    historiansDebate: >-
+      Beg's own account is that he did not consult his corps commanders, only the navy and air force chiefs. The
+      political scientist Hasan Askari Rizvi argues that a takeover would have been hard to justify with
+      elections already announced, and that Beg could not be sure of his senior generals' support. Observers close
+      to the army said Benazir Bhutto was given the office of prime minister but not political power: she
+      accepted conditions, among them the army's Afghan policy.
+    whatHappened: >-
+      Within hours Beg restored the constitution and handed power to Ghulam Ishaq Khan as acting president. A
+      council of the three service chiefs was formed, and the acting president announced that the elections would
+      be held on the date already set. Backed by court rulings, the elections of 16 November 1988 went ahead
+      without interference from the army. Bhutto's Pakistan Peoples Party won 94 seats, the most of any party,
+      and she took the oath as prime minister on 2 December 1988. Ishaq Khan was later elected president; he
+      dismissed her government in August 1990.
+    sources:
+      - citation: 'Hasan Askari Rizvi, "Pakistan: Civil-military Relations in a Praetorian State", ANU Press, section "The Political Forces and Military Rule"'
+        url: https://press.anu.edu.au/downloads/press/p33231/mobile/ch06s06.html
+        accessed: 2026-12-22
+      - citation: 'Khushi M. Khan, "Zur politischen Lage in Pakistan nach Zia", Aus Politik und Zeitgeschichte 9/1989 (Bundeszentrale für politische Bildung), 24 February 1989'
+        url: https://www.bpb.de/shop/zeitschriften/apuz/archiv/534766/zur-politischen-lage-in-pakistan-nach-zia/
+        accessed: 2026-12-22
+      - citation: 'Library of Congress Country Studies, "Pakistan: The Zia Regime" (data as of April 1994)'
+        url: https://countrystudies.us/pakistan/22.htm
+        accessed: 2026-12-22
+      - citation: 'Library of Congress Country Studies, "Pakistan: Zia ul-Haq" (data as of April 1994)'
+        url: https://countrystudies.us/pakistan/64.htm
+        accessed: 2026-12-22
+      - citation: 'The Express Tribune, "Elec-tion-ary: Gen Zia''s death and 1988 elections", 28 April 2013'
+        url: https://tribune.com.pk/story/541544/elec-tion-ary-gen-zias-death-and-1988-elections
+        accessed: 2026-12-22
+      - citation: 'Geo News, "Elections 1988: From Zia''s demise to Benazir''s rise", 29 January 2024'
+        url: https://www.geo.tv/latest/529006-elections-1988-from-zias-demise-to-benazirs-rise
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Mirza Aslam Beg"'
+        url: https://en.wikipedia.org/wiki/Mirza_Aslam_Beg
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: constitution_and_elections
+        label: Hand power to the constitution
+        description: Let the Senate chairman become acting president and hold the elections on the date Zia set.
+        proposedBy: General Mirza Aslam Beg, with the navy and air force chiefs
+        historical: true
+        plausibility: real
+        plausibilityNote: >-
+          Beg, after a short discussion with the navy and air force chiefs, "restored the Constitution and handed
+          over power to Ghulam Ishaq Khan" within three hours of Zia's death.
+        outcomeText: >-
+          The generals step back. In November Pakistanis vote with their parties on the ballot, and Benazir Bhutto,
+          whose father Zia had sent to the gallows, becomes the first woman to lead a Muslim-majority country. The
+          army keeps a firm hand on defence and on Afghanistan.
+        effects: { PAK.stability: 2, relations.PAK:USA: 2 }
+        setFlags: [pakistan_elections_1988]
+        later:
+          - { in: 4m, setCountry: { PAK: { government: civilian government } }, effects: { PAK.freedom: 10 } }
+      - id: martial_law
+        label: Declare martial law
+        description: Let the army take power again, as it did in 1977, and put off the elections.
+        plausibility: real
+        plausibilityNote: >-
+          Rizvi discusses a military takeover as the army's alternative and explains why it was not taken: it
+          "would have been difficult to justify" with elections announced. At the time observers asked whether
+          the army would allow the elections at all.
+        outcomeText: >-
+          A new chief martial law administrator speaks on television. The parties call protests, Washington
+          voices its disappointment, and Pakistan's fourth period of military rule begins.
+        effects: { PAK.freedom: -6, PAK.stability: -4, relations.PAK:USA: -5 }
+        setFlags: [pakistan_martial_law_1988]
+
+  - id: pakistan_aid_cut_1990
+    type: echo
+    window: { from: 1990-10, to: 1990-10 }
+    location: { country: PAK, point: [73.05, 33.6] }
+    decider: PAK
+    requires: { flag: pakistan_martial_law_1988 }
+    title: The generals and the bomb
+    summary: >-
+      In this world Pakistan's army took power again after Zia's death. Now Washington says it can no longer
+      certify that Pakistan has no nuclear explosive device, and American aid stops.
+    context:
+      whyNow: >-
+        Under the Pressler Amendment, American aid to Pakistan needs a yearly certification from the president
+        that Pakistan does not possess a nuclear explosive device. From October 1990 that certification can no
+        longer be made, and deliveries of 28 F-16 fighters are frozen.
+      actors: [Mirza Aslam Beg]
+    historiansDebate: >-
+      This is a speculative echo. In real history the cut-off came as well, and Senator Larry Pressler defended
+      it as the law Congress had passed to keep Pakistan from going nuclear.
+    whatHappened: >-
+      This did not happen in this form. In real history Pakistan had returned to elected government in 1988; the
+      president could not make the certification from 1 October 1990, and the aid stopped.
+    sources:
+      - citation: 'Congressional Record, Volume 141, No. 107, 28 June 1995, S9227–S9231 (Senator Larry Pressler, "Pakistan and the F-16''s")'
+        url: https://www.govinfo.gov/content/pkg/CREC-1995-06-28/html/CREC-1995-06-28-pt1-PgS9227.htm
+        accessed: 2026-12-22
+      - citation: 'Geo News, "Elections 1988: From Zia''s demise to Benazir''s rise", 29 January 2024'
+        url: https://www.geo.tv/latest/529006-elections-1988-from-zias-demise-to-benazirs-rise
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: generals_go_it_alone
+        label: Go it alone
+        description: The ruling generals refuse to give up the nuclear programme and look for friends elsewhere.
+        plausibility: speculative
+        outcomeText: >-
+          With no elected government to plead its case in Washington, the junta finds few defenders in Congress.
+          Aid and spare parts dry up, and the economy feels it.
+        effects: { PAK.economy: -3, PAK.stability: -2, relations.PAK:USA: -8 }
+
+  - id: chile_1988
+    type: anchor
+    window: { from: 1988-10, to: 1988-10 }
+    location: { country: CHL, point: [-70.65, -33.45] }
+    decider: CHL
+    requires: { var: CHL.government, eq: military junta }
+    title: Plebiscite night
+    summary: >-
+      Chileans have voted on whether Pinochet stays for eight more years, and the No is winning. In the small hours
+      Pinochet calls the junta to his office and asks for extraordinary powers. The other commanders must decide.
+    context:
+      whyNow: >-
+        Under the 1980 constitution, a Yes on 5 October 1988 would have made Pinochet president for another eight
+        years; a No means elections in about a year and a half. Some 97 percent of registered voters have turned
+        out. Early returns show the No ahead, and then the government stops reporting results. The American
+        ambassador, Harry Barnes, warned Washington on 30 September of an "imminent possibility of government
+        staged coup", and on 3 October the State Department said publicly that it was concerned about plans to
+        cancel the vote or nullify its result. Arriving at La Moneda palace, the air force commander, General
+        Fernando Matthei, tells reporters that the No appears to have won. At one in the morning Pinochet meets the
+        junta.
+      actors: [Augusto Pinochet, Fernando Matthei, José Toribio Merino, Rodolfo Stange, Harry Barnes]
+      background: >-
+        The junta has ruled since the coup of September 1973. Chile's later truth commissions found that at least
+        3,200 people were killed or disappeared under military rule, and some 28,000 were arrested, most of them
+        imprisoned and many tortured. Yet the regime keeps a large following: about 43 percent of voters back
+        Pinochet's Yes.
+    historiansDebate: >-
+      American intelligence reports describe a plan to delay the results, provoke clashes and call in the army,
+      which failed when the national police refused to lift their cordon around demonstrators. The intelligence
+      agency that reported the junta meeting noted itself that several versions of that night reached the press.
+      The National Security Archive, which published the documents, concluded that Pinochet intended to use
+      violence to annul the vote.
+    whatHappened: >-
+      Pinochet asked the junta for extraordinary powers, and a document was prepared for signature. Matthei
+      refused, saying Pinochet had had his chance as the official candidate and lost; Admiral Merino and General
+      Stange took the same line and insisted that the result be respected. Pinochet
+      accepted defeat. The No won about 55 percent. In July 1989 voters approved 54 constitutional amendments,
+      and in December 1989 the Christian Democrat Patricio Aylwin was elected president with 55 percent. He took
+      office on 11 March 1990, the formal end of military rule.
+    sources:
+      - citation: 'National Security Archive, Electronic Briefing Book No. 413, "Oscars: Declassified Documents Tell History behind Best Foreign Film Nomination, ''NO''", ed. Peter Kornbluh, 22 February 2013 (includes DIA, "Chilean Junta Meeting, the Night of the Plebiscite")'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB413/
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1988 Chilean national plebiscite"'
+        url: https://en.wikipedia.org/wiki/1988_Chilean_national_plebiscite
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Human rights violations in Pinochet''s Chile"'
+        url: https://en.wikipedia.org/wiki/Human_rights_violations_in_Pinochet%27s_Chile
+        accessed: 2026-12-22
+    codexLinks: [augusto_pinochet]
+    review: { status: draft }
+    options:
+      - id: respect_result
+        label: Respect the result
+        description: Refuse Pinochet's request and accept the No, opening the way to elections.
+        proposedBy: General Fernando Matthei, with Admiral Merino and General Stange
+        historical: true
+        plausibility: real
+        plausibilityNote: >-
+          According to the Defense Intelligence Agency's report of the meeting, Matthei told Pinochet he "would
+          under no circumstances agree to such a thing"; the other members turned him down too.
+        outcomeText: >-
+          Pinochet gives in before dawn. Chileans celebrate in the streets, and seventeen months later Patricio
+          Aylwin is sworn in as an elected president. Pinochet keeps command of the army, and the constitution he
+          wrote still limits what the new democracy can do.
+        effects: { CHL.stability: 2, relations.CHL:USA: 5 }
+        setFlags: [chile_plebiscite_respected]
+        later:
+          - { in: 17m, setCountry: { CHL: { government: democracy } }, effects: { CHL.freedom: 15 } }
+      - id: extraordinary_powers
+        label: Give Pinochet extraordinary powers
+        description: Sign the decree Pinochet has prepared and let the armed forces take control of the capital.
+        proposedBy: General Augusto Pinochet
+        plausibility: real
+        plausibilityNote: >-
+          The DIA reported that Pinochet wanted extraordinary powers, had a document prepared for the junta's
+          signatures and spoke of using them to have the armed forces seize the capital.
+        outcomeText: >-
+          Soldiers fill the streets of Santiago, and the count is never finished. Washington, which had warned
+          against exactly this, cuts its ties to the junta, and the opposition that had won at the ballot box goes
+          back to protest and strikes.
+        effects: { CHL.stability: -8, CHL.freedom: -8, CHL.economy: -3, relations.CHL:USA: -20, world.tension: 1 }
+        setFlags: [chile_plebiscite_annulled]
+
+  - id: chile_pinochet_stays
+    type: echo
+    window: { from: 1990-03, to: 1990-03 }
+    location: { country: CHL, point: [-70.65, -33.45] }
+    decider: CHL
+    requires: { flag: chile_plebiscite_annulled }
+    title: Pinochet's second decade
+    summary: >-
+      In this world the junta set aside the plebiscite of 1988. When Chile should have been swearing in an elected
+      president, Pinochet still rules.
+    context:
+      whyNow: >-
+        In this world the No vote of October 1988 was never recognised. The parties that campaigned for it are back
+        in opposition, and Chile's friends abroad are asking how long military rule can last.
+      actors: [Augusto Pinochet]
+    historiansDebate: >-
+      This is a speculative echo. Declassified American documents show that Washington warned the regime before
+      the vote against any step to cancel or nullify it.
+    whatHappened: >-
+      This did not happen. In real history the junta accepted the result, and Patricio Aylwin took office as an
+      elected president on 11 March 1990.
+    sources:
+      - citation: 'National Security Archive, Electronic Briefing Book No. 413, ed. Peter Kornbluh, 22 February 2013'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB413/
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1988 Chilean national plebiscite"'
+        url: https://en.wikipedia.org/wiki/1988_Chilean_national_plebiscite
+        accessed: 2026-12-22
+    codexLinks: [augusto_pinochet]
+    review: { status: draft }
+    options:
+      - id: rule_by_decree
+        label: Rule on by decree
+        description: The general keeps power under his emergency decrees.
+        plausibility: speculative
+        outcomeText: >-
+          Pinochet rules on, but each year it costs more: strikes at home, cold shoulders abroad, and investors who
+          wait to see who will follow him.
+        effects: { CHL.stability: -3, CHL.economy: -2, relations.CHL:USA: -5 }

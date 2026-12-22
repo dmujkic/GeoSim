@@ -1,0 +1,328 @@
+events:
+  - id: old_guard_arms_talks_1987
+    slot: old_guard_arms_1987
+    type: variant
+    window: { from: 1987-10, to: 1987-10 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { flag: grishin_leader }
+    title: Missiles without a reformer
+    summary: >-
+      In this world Viktor Grishin's Politburo still rules in Moscow. The nuclear arms talks in Geneva have gone
+      nowhere, and the old guard must decide whether to bargain, to stall or to build.
+    inYourWorld:
+      - if: { flag: soviet_stagnation }
+        text: >-
+          Grishin's Kremlin chose in 1986 to change nothing at home. With oil earnings down and growth near zero,
+          every new missile is paid for with shortages in the shops.
+    context:
+      whyNow: >-
+        Washington has long offered a "zero option": no medium-range nuclear missiles in Europe on either side.
+        Moscow has answered that British and French missiles must be counted too. The world oil price, on which
+        Soviet export earnings depend, fell from about $27 a barrel to below $10 in 1986; one Russian economist
+        later put the loss at about $20 billion a year.
+      actors: [Viktor Grishin, the Soviet Politburo, the Soviet General Staff]
+      background: >-
+        Western estimates put Soviet economic growth in the first half of the 1980s at under 2 per cent a year,
+        and some Soviet economists later put it far lower.
+    historiansDebate: >-
+      This is a speculative variant. As early as 1980 the dissident physicist Andrei Sakharov argued that rising
+      arms spending was stalling Soviet growth. In the missile talks, Soviet negotiators said in 1983 that any
+      plan must include British and French forces, which the American proposal left out.
+    whatHappened: >-
+      This did not happen. In real history Mikhail Gorbachev led the Soviet Union from 1985. The Soviet
+      delegation had walked out of the missile talks in Geneva in November 1983 and returned in March 1985. On 8
+      December 1987 Reagan and Gorbachev signed the INF Treaty, and by the end of May 1991 the two sides had
+      destroyed 2,692 missiles under it.
+    sources:
+      - citation: 'Federation of American Scientists, "Intermediate-Range Nuclear Forces [INF] Chronology"'
+        url: https://nuke.fas.org/control/inf/inf-chron.htm
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Intermediate-Range Nuclear Forces Treaty"'
+        url: https://en.wikipedia.org/wiki/Intermediate-Range_Nuclear_Forces_Treaty
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1980s oil glut"'
+        url: https://en.wikipedia.org/wiki/1980s_oil_glut
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Era of Stagnation"'
+        url: https://en.wikipedia.org/wiki/Era_of_Stagnation
+        accessed: 2026-12-22
+    codexLinks: [inf_treaty, strategic_defense_initiative]
+    review: { status: draft }
+    options:
+      - id: stand_firm
+        label: Keep the old terms
+        description: Stay at the table, but insist that British and French missiles are counted and that the space defence is dropped.
+        plausibility: speculative
+        plausibilityNote: Speculative; in 1983 Soviet negotiators insisted that British and French forces be included.
+        outcomeText: >-
+          The talks drag on and nothing is signed. Both sides keep their missiles aimed at Europe, and the
+          generals keep their budgets.
+        effects: { world.tension: 1, SUN.economy: -2, relations.SUN:USA: -2 }
+        setFlags: [old_guard_arms_stalemate]
+      - id: accept_zero
+        label: Accept the zero option
+        description: Agree to scrap all medium-range missiles in Europe on both sides, with inspections, and leave the other questions for later.
+        plausibility: speculative
+        plausibilityNote: Speculative; it is the deal the new Soviet leadership accepted in real history, here taken by the old guard to save money.
+        outcomeText: >-
+          The old men surprise everyone. A missile treaty is signed, inspectors cross the Iron Curtain, and some of
+          the money goes back to the shops. The marshals grumble that they gave away more than they got.
+        effects: { world.tension: -4, world.nuclearRisk: -3, relations.SUN:USA: 8, SUN.stability: -1 }
+        setFlags: [old_guard_missile_deal]
+        later:
+          - { in: 8m, effects: { world.tension: -2, world.nuclearRisk: -1, SUN.economy: 1 } }
+      - id: build_up
+        label: Answer with a build-up
+        description: Walk away from the table and match the American missiles and the space defence plans with new weapons of your own.
+        plausibility: speculative
+        plausibilityNote: Speculative; Soviet military leaders pressed for answers to the American programmes, but no such break was decided.
+        outcomeText: >-
+          The talks collapse and the factories turn out more missiles. The arms race speeds up just as the money
+          runs out.
+        effects: { world.tension: 4, world.nuclearRisk: 3, SUN.economy: -5, SUN.military: 2, relations.SUN:USA: -8 }
+        setFlags: [old_guard_arms_buildup]
+
+  - id: old_guard_afghanistan_1988
+    slot: old_guard_afghanistan_1988
+    type: variant
+    window: { from: 1988-04, to: 1988-04 }
+    location: { country: AFG, point: [69.17, 34.53] }
+    decider: SUN
+    requires: { all: [{ flag: grishin_leader }, { flag: soviet_afghan_war }] }
+    title: The war that will not end
+    summary: >-
+      Soviet troops are still fighting in Afghanistan, and Grishin's Politburo has no plan to win. The UN's
+      mediators in Geneva have a draft settlement ready. Should Moscow sign and leave?
+    inYourWorld:
+      - if: { flag: old_guard_arms_stalemate }
+        text: >-
+          The missile talks are stuck on Moscow's old terms, and Washington sees no reason to make Afghanistan any
+          easier for the Kremlin.
+      - if: { flag: old_guard_missile_deal }
+        text: >-
+          The missile treaty has thawed relations with Washington, and the Americans hint that a settlement in
+          Afghanistan would be the next step.
+      - if: { flag: old_guard_arms_buildup }
+        text: >-
+          After the walk-out from the missile talks, Washington sees the war as one more front of the arms race and
+          keeps arming the Afghan resistance.
+    context:
+      whyNow: >-
+        The war has cost tens of thousands of Soviet and Afghan lives. Talks in Geneva, which the United Nations
+        began in 1982, have produced a draft settlement between the governments of Afghanistan and Pakistan,
+        with the Soviet Union and the United States as guarantors. It would need a date for the Soviet troops to
+        leave.
+      actors: [Viktor Grishin, the Soviet Politburo, the communist government in Kabul, the Afghan resistance, the government of Pakistan]
+      background: >-
+        The draft also covers the voluntary return of the Afghan refugees who have fled to Pakistan.
+    historiansDebate: >-
+      This is a speculative variant. The UN-sponsored talks ran for years before Moscow agreed to a timetable;
+      in real history the Soviet discussions about leaving that the documents show began under the new
+      leadership that took power in 1985.
+    whatHappened: >-
+      This did not happen. In real history the Geneva Accords were signed on 14 April 1988 by Afghanistan and
+      Pakistan, with the Soviet Union and the United States as guarantors, and Soviet troops left between 15 May
+      1988 and 15 February 1989, under Gorbachev's leadership.
+    sources:
+      - citation: 'National Security Archive, "The Soviet Withdrawal from Afghanistan, 1989", Electronic Briefing Book No. 272'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB272/index.htm
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Geneva Accords (1988)"'
+        url: https://en.wikipedia.org/wiki/Geneva_Accords_(1988)
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: fight_on
+        label: Fight on
+        description: Keep the troops in Afghanistan and refuse any date for leaving.
+        plausibility: speculative
+        plausibilityNote: Speculative; leaving without victory was what Soviet leaders feared most.
+        outcomeText: >-
+          The draft stays unsigned. The war goes on, and so do the funerals and the bills.
+        effects: { world.tension: 1, SUN.stability: -3, SUN.economy: -2, AFG.stability: -3 }
+        setFlags: [old_guard_afghan_war_on]
+      - id: sign_and_leave
+        label: Sign at Geneva and leave
+        description: Accept the UN settlement, set a nine-month timetable and keep arming Kabul from across the border.
+        plausibility: speculative
+        plausibilityNote: Speculative; the settlement the new Soviet leadership signed in real history, here signed by the old guard.
+        outcomeText: >-
+          The accords are signed, and within a year the last Soviet columns cross the Amu Darya home. Kabul's
+          government is left to fight alone, with Soviet weapons.
+        effects: { world.tension: -2, SUN.stability: 1, relations.SUN:USA: 3 }
+        setFlags: [old_guard_afghan_exit]
+        later:
+          - { in: 10m, clearFlags: [soviet_afghan_war], setFlags: [soviet_withdrawal_afghanistan], effects: { world.tension: -3, SUN.stability: 2, relations.CHN:SUN: 5, relations.SUN:USA: 5, AFG.stability: -5 } }
+      - id: escalate
+        label: Send more troops
+        description: Reinforce the army in Afghanistan and strike harder at the resistance's bases and supply routes.
+        plausibility: speculative
+        plausibilityNote: Speculative; Kabul's communist leaders wanted bigger offensives, but no large reinforcement was decided.
+        outcomeText: >-
+          More divisions go south. The fighting grows bloodier for soldiers and villagers alike, more Afghans flee
+          to Pakistan, and Washington and Islamabad send the resistance more weapons.
+        effects: { world.tension: 4, SUN.stability: -4, SUN.economy: -4, AFG.stability: -6, PAK.stability: -3, relations.SUN:USA: -8 }
+        setFlags: [old_guard_afghan_escalation]
+
+  - id: old_guard_bloc_1990
+    slot: old_guard_bloc_1990
+    type: variant
+    window: { from: 1990-04, to: 1990-04 }
+    location: { country: POL, point: [21.01, 52.23] }
+    decider: SUN
+    requires: { all: [{ flag: grishin_leader }, { any: [{ flag: bloc_held_by_force_1989 }, { flag: bloc_slow_reform_1989 }] }] }
+    title: The bloc a year on
+    summary: >-
+      A year after Moscow decided how to hold Eastern Europe together, prices are rising, debts are unpaid and
+      workers are striking again. Warsaw and Budapest ask Moscow what they may do.
+    inYourWorld:
+      - if: { flag: bloc_held_by_force_1989 }
+        text: >-
+          Last year Moscow warned that it would defend every communist government by force. The strikes were
+          broken, but the West cut its credits and the shops are emptier than ever.
+      - if: { flag: bloc_slow_reform_1989 }
+        text: >-
+          Last year Moscow let its allies try cautious economic reforms. Prices have been freed, wages have not
+          kept up, and the workers blame the party.
+      - if: { flag: old_guard_afghan_war_on }
+        text: Soviet soldiers are still fighting in Afghanistan, and Moscow has little money or patience to spare.
+    context:
+      whyNow: >-
+        The communist governments of Eastern Europe owe billions to Western banks, and their economies are
+        failing. In this world no reformer sits in the Kremlin, but the party leaders in Poland and Hungary say
+        they cannot rule much longer without some deal with their people.
+      actors: [the Soviet Politburo, the Polish communist party, the Hungarian communist party, Solidarity]
+    historiansDebate: >-
+      This is a speculative variant. In real history the round table talks in Poland in 1989 led to elections in
+      which Solidarity won a crushing victory, and the Office of the Historian links East Germans' flight to the
+      West to their country's economic collapse.
+    whatHappened: >-
+      This did not happen. In real history the Polish government and Solidarity signed a round table accord on 4
+      April 1989, Solidarity won the elections of June 1989, Hungary adopted a multi-party constitution, the
+      Berlin Wall was opened on 9 November 1989 and Czechoslovakia had a non-communist government by December.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: tighten
+        label: Tighten the grip
+        description: Back the hardliners in every capital, ban the strikes and put Soviet garrisons on alert.
+        plausibility: speculative
+        plausibilityNote: Speculative; Moscow had used or threatened force in Eastern Europe in 1953, 1956, 1968 and 1981.
+        outcomeText: >-
+          The strikes end under martial law and arrests. The bloc stays communist, but it is poorer and more
+          bitter, and Western governments add new sanctions.
+        effects: { world.tension: 1, SUN.economy: -3, POL.stability: -5, POL.freedom: -5, HUN.freedom: -3, CSK.freedom: -2, DDR.freedom: -2, relations.SUN:USA: -5 }
+        setFlags: [bloc_tightened_1990]
+      - id: round_tables
+        label: Let them talk to the opposition
+        description: Allow Warsaw and Budapest to negotiate with their opponents, legalise opposition groups and hold partly free elections.
+        plausibility: speculative
+        plausibilityNote: Speculative; it is what Poland and Hungary did in real history in 1989, here allowed a year later by an old-guard Kremlin.
+        outcomeText: >-
+          Round tables open in Warsaw and Budapest. The parties keep the key ministries, for now, but opposition
+          deputies take their seats and the censors fall silent.
+        effects: { world.tension: -3, POL.freedom: 10, HUN.freedom: 10, POL.stability: 3, HUN.stability: 2, SUN.stability: -2, relations.SUN:USA: 5 }
+        setFlags: [bloc_round_tables_1990]
+      - id: let_go
+        label: Let the allies choose
+        description: Tell the allies that Soviet troops will not defend them against their own people, and that they must find their own way.
+        plausibility: speculative
+        plausibilityNote: Speculative; in real history Moscow stood aside in 1989, but under a reforming leadership.
+        outcomeText: >-
+          The news spreads quickly. Free elections are promised from Warsaw to Prague, and communist leaders start
+          to negotiate their own exits. In Moscow the marshals call it a betrayal.
+        effects: { world.tension: -5, POL.freedom: 20, HUN.freedom: 20, CSK.freedom: 15, DDR.freedom: 10, SUN.stability: -5, relations.SUN:USA: 10 }
+        setFlags: [bloc_released_1990]
+
+  - id: old_guard_union_1991
+    slot: old_guard_union_1991
+    type: variant
+    window: { from: 1991-09, to: 1991-09 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { flag: grishin_leader }
+    title: The old guard's last crisis
+    summary: >-
+      Viktor Grishin, now 77, is too ill to rule. Miners strike, the shops are empty, and in the Baltic
+      republics crowds demand independence. The Politburo must choose a successor and a course for the Union.
+    inYourWorld:
+      - if: { flag: old_guard_arms_buildup }
+        text: Four years of a renewed arms race have drained the budget, and the army wants still more.
+      - if: { flag: old_guard_missile_deal }
+        text: The missile treaty of 1987 still holds, and Western governments want the Union to stay stable.
+      - if: { flag: old_guard_afghan_war_on }
+        text: The war in Afghanistan is in its twelfth year, and veterans march with the strikers.
+      - if: { flag: old_guard_afghan_exit }
+        text: The army came home from Afghanistan in 1989, and its veterans ask what the war was for.
+      - if: { flag: old_guard_afghan_escalation }
+        text: The bigger war in Afghanistan has cost thousands more Soviet lives, and the army is exhausted.
+      - if: { flag: bloc_tightened_1990 }
+        text: Eastern Europe is still held down by force, and its garrisons tie up much of the army.
+      - if: { flag: bloc_round_tables_1990 }
+        text: Opposition deputies now sit in the parliaments of Warsaw and Budapest. The Baltic crowds ask why not here.
+      - if: { flag: bloc_released_1990 }
+        text: Eastern Europe has gone its own way. Baltic leaders say that if Warsaw may leave, so may they.
+    context:
+      whyNow: >-
+        Growth has stopped, oil earnings have fallen, and the Union's republics are restless. The old guard has
+        kept the party's monopoly, but younger officials, the army and the republics' leaders all want a say in
+        who comes next.
+      actors: [Viktor Grishin, the Soviet Politburo, the Soviet army, the Baltic popular fronts]
+    historiansDebate: >-
+      This is a speculative variant. Accounts of the Baltic independence movements name glasnost, which made the
+      non-Russian republics harder for Moscow to control, as one cause among several, alongside the war in
+      Afghanistan and the Chernobyl disaster. Whether the Union would have held without it cannot be known.
+    whatHappened: >-
+      This did not happen. In real history Grishin lost his posts in 1985–86 and died in May 1992. On 17 March
+      1991, 77.85 per cent of voters approved a renewed Union in a referendum that six republics boycotted; a
+      hardliners' coup in August 1991 failed, the Soviet Union recognised the independence of Estonia, Latvia
+      and Lithuania in September, and the Soviet flag was lowered over the Kremlin on 25 December 1991.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Collapse of the Soviet Union"'
+        url: https://history.state.gov/milestones/1989-1992/collapse-soviet-union
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1991 Soviet Union referendum"'
+        url: https://en.wikipedia.org/wiki/1991_Soviet_Union_referendum
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Viktor Grishin"'
+        url: https://en.wikipedia.org/wiki/Viktor_Grishin
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Singing Revolution"'
+        url: https://en.wikipedia.org/wiki/Singing_Revolution
+        accessed: 2026-12-22
+    review: { status: draft }
+    options:
+      - id: iron_hand
+        label: A hard man and a state of emergency
+        description: Choose a hardliner, send troops into the Baltic capitals and ban strikes across the Union.
+        plausibility: speculative
+        plausibilityNote: Speculative; in real history Soviet troops used force in Lithuania and Latvia in January 1991, and hardliners tried a coup in August.
+        outcomeText: >-
+          Tanks stand in Vilnius, Riga and Tallinn, and the strike leaders are arrested. The Union holds together
+          by force, poorer, angrier and isolated, and the Cold War goes on.
+        effects: { world.tension: 2, SUN.stability: -4, SUN.freedom: -8, SUN.economy: -3, relations.SUN:USA: -10 }
+        setFlags: [union_held_by_force_1991]
+      - id: new_treaty
+        label: A younger leader and a new union treaty
+        description: Hand over to a younger man who offers the republics far more power in a looser, renewed Union.
+        plausibility: speculative
+        plausibilityNote: Speculative; it resembles the New Union Treaty prepared in real history in 1991.
+        outcomeText: >-
+          A younger General Secretary opens talks with the republics' leaders. The Baltic delegates come to the
+          table but promise nothing, and the Union enters the 1990s as a looser, uncertain federation.
+        effects: { world.tension: -3, SUN.stability: 2, SUN.freedom: 8, relations.SUN:USA: 5 }
+        setFlags: [union_treaty_1991]
+      - id: baltic_exit
+        label: Let the Baltic republics go
+        description: Choose a younger leader who agrees to let Estonia, Latvia and Lithuania leave, and holds the rest of the Union together.
+        plausibility: speculative
+        plausibilityNote: Speculative; in real history the Soviet Union recognised the three Baltic states only after the failed August coup.
+        outcomeText: >-
+          After half a century, Estonia, Latvia and Lithuania are independent again. The other republics watch
+          closely, and the new leadership promises them a new union treaty.
+        effects: { world.tension: -3, SUN.stability: -3, SUN.freedom: 5, relations.SUN:USA: 8 }
+        setFlags: [baltic_independent, union_treaty_1991]
