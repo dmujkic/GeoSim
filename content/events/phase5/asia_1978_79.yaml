@@ -1,0 +1,281 @@
+events:
+  - id: afghan_revolution_1978
+    type: anchor
+    window: { from: 1978-05, to: 1978-05 }
+    location: { country: AFG, point: [69.17, 34.53] }
+    decider: USA
+    title: Revolution in Kabul
+    summary: Communist soldiers have killed President Daoud and his family, and Nur Muhammad Taraki rules in Kabul. Should Washington recognise the new regime?
+    context:
+      whyNow: >-
+        On 28 April 1978 soldiers of the Khalq faction of the People's Democratic Party of Afghanistan stormed the
+        presidential palace and killed Mohammed Daoud and his family. Taraki became prime minister, with Babrak
+        Karmal of the rival Parcham faction as his deputy.
+      actors: [Jimmy Carter, Zbigniew Brzezinski, Nur Muhammad Taraki]
+      background: >-
+        Daoud had overthrown King Zahir in 1973 with the help of pro-Soviet officers and the party, then tried to
+        steer Afghanistan away from Soviet influence and improve relations with the United States. Moscow had
+        trained the Afghan army since 1955.
+    historiansDebate: >-
+      Washington met the revolution with alarm, knowing Taraki would undo Daoud's attempt to turn away from Moscow.
+    whatHappened: >-
+      Carter sided with the State Department, and the United States recognised the new government. Ambassador
+      Adolph Dubs pursued good relations until he was kidnapped and killed in February 1979. The regime's drive to
+      bring revolution to the tribal areas met armed revolt across the country.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Soviet Invasion of Afghanistan and the U.S. Response, 1978–1980"'
+        url: https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Soviet–Afghan War"'
+        url: https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, zbigniew_brzezinski]
+    review: { status: draft }
+    options:
+      - id: recognise
+        label: Recognise Taraki
+        description: Keep an embassy in Kabul, hoping American ties will limit Soviet influence.
+        proposedBy: the State Department
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          An American ambassador presents his credentials in Kabul. Within months the countryside is in revolt
+          against the regime's reforms.
+        effects: { relations.AFG:USA: -10 }
+        setFlags: [saur_revolution]
+        setCountry: { AFG: { government: communist (PDPA), alignment: east, alignmentStrength: 60 } }
+      - id: cut_ties
+        label: Cut ties
+        description: Refuse to deal with a communist regime installed by a coup.
+        proposedBy: Zbigniew Brzezinski
+        plausibility: real
+        plausibilityNote: Brzezinski advocated cutting ties; Carter supported the State Department's advice to recognise.
+        outcomeText: >-
+          The embassy closes. Kabul leans entirely on Moscow, and the United States loses its window on the country.
+        effects: { relations.AFG:USA: -30, relations.SUN:USA: -2 }
+        setFlags: [saur_revolution, afghan_ties_cut]
+        setCountry: { AFG: { government: communist (PDPA), alignment: east, alignmentStrength: 75 } }
+
+  - id: china_normalization
+    type: anchor
+    window: { from: 1978-12, to: 1978-12 }
+    location: { country: CHN, point: [116.39, 39.91] }
+    decider: USA
+    requires: { flag: nixon_china }
+    title: Recognising Beijing
+    summary: Secret talks in Beijing are ready to conclude. Full relations with the People's Republic mean ending recognition of Taiwan and its defence treaty.
+    context:
+      whyNow: >-
+        In the spring of 1978 Carter decided to proceed with normalisation, and the head of the American liaison
+        office in Beijing, Leonard Woodcock, negotiated the terms. Officials debated how to normalise relations
+        with China without damaging relations with the Soviet Union, but agreed that the chance might be fleeting.
+      actors: [Jimmy Carter, Deng Xiaoping, Leonard Woodcock, Cyrus Vance, Zbigniew Brzezinski]
+      background: >-
+        Since Nixon's visit the two countries had had liaison offices in each other's capitals, while Taiwan kept
+        its embassy in Washington. Under Ford, conservative opposition made any move that looked like abandoning an
+        anti-communist ally politically dangerous.
+    historiansDebate: >-
+      Normalisation gave both sides the diplomatic channels to manage their disputes, over Taiwan, old financial
+      claims and the American approach to Moscow.
+    whatHappened: >-
+      On 15 December 1978 the two countries announced that they would establish diplomatic relations on
+      1 January 1979. The United States recognised the People's Republic as the sole legal government of China,
+      withdrew recognition from Taiwan and gave notice to end the 1954 defence treaty, keeping unofficial ties. In
+      April 1979 Congress passed the Taiwan Relations Act, providing for defensive arms for Taiwan.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "China Policy"'
+        url: https://history.state.gov/milestones/1977-1980/china-policy
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Joint Communiqué on the Establishment of Diplomatic Relations"'
+        url: https://en.wikipedia.org/wiki/Joint_Communiqu%C3%A9_on_the_Establishment_of_Diplomatic_Relations
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, deng_xiaoping]
+    review: { status: draft }
+    options:
+      - id: normalise
+        label: Establish full relations
+        description: Recognise Beijing, break with Taipei and keep unofficial ties with Taiwan.
+        proposedBy: Jimmy Carter
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Deng Xiaoping tours America in a ten-gallon hat. Taipei is bitter, and Congress writes its own guarantees
+          for Taiwan into law.
+        effects: { relations.CHN:USA: 25, relations.TWN:USA: -15, relations.SUN:USA: -3, TWN.stability: -5 }
+        setFlags: [us_china_relations]
+      - id: wait
+        label: Wait
+        description: Keep the liaison offices and Taiwan's embassy, and avoid upsetting Moscow during the arms talks.
+        plausibility: speculative
+        outcomeText: >-
+          Beijing's patience wears thin, and the moment passes. Taiwan is reassured; Moscow notices that the
+          Chinese card has not been played.
+        effects: { relations.CHN:USA: -5, relations.SUN:USA: 2 }
+        setFlags: [china_normalization_delayed]
+
+  - id: sino_vietnamese_war
+    type: anchor
+    window: { from: 1979-02, to: 1979-02 }
+    location: { country: VNM, point: [106.0, 22.4] }
+    decider: CHN
+    requires: { flag: vietnam_unified }
+    title: A lesson for Vietnam
+    summary: Vietnam has invaded Cambodia and overthrown the Khmer Rouge, China's ally. Deng Xiaoping wants to punish Hanoi. President Carter has urged him not to.
+    context:
+      whyNow: >-
+        In 1978 Vietnam invaded and occupied Cambodia, ending the rule of the Khmer Rouge. During his visit to the
+        United States in January 1979, Deng Xiaoping told Carter that China intended to attack Vietnam in response.
+      actors: [Deng Xiaoping, Jimmy Carter]
+      background: >-
+        Vietnam was allied with the Soviet Union, China's rival in the communist world.
+    historiansDebate: >-
+      Vietnam occupied Cambodia until 1989, so China failed in one of its stated aims. The attack did force Vietnam
+      to pull troops back from Cambodia to defend Hanoi, and showed that the Soviet Union could not protect its
+      Vietnamese ally.
+    whatHappened: >-
+      In February 1979 Chinese forces launched a surprise invasion of northern Vietnam and captured several border
+      cities. On 6 March China declared its punitive mission accomplished and withdrew. Relations were not fully
+      restored until 1991.
+    sources:
+      - citation: 'Wikipedia, "Sino-Vietnamese War"'
+        url: https://en.wikipedia.org/wiki/Sino-Vietnamese_War
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "China Policy"'
+        url: https://history.state.gov/milestones/1977-1980/china-policy
+        accessed: 2026-12-22
+    codexLinks: [deng_xiaoping, jimmy_carter]
+    review: { status: draft }
+    options:
+      - id: attack
+        label: Teach Vietnam a lesson
+        description: Strike across the border, then withdraw.
+        proposedBy: Deng Xiaoping
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Chinese columns take the border towns at heavy cost, then withdraw, declaring victory. Hanoi keeps
+          Cambodia, but Moscow did nothing to help it.
+        effects: { CHN.military: -2, VNM.stability: -5, relations.CHN:SUN: -5, world.tension: 2 }
+        startWar: { id: sino_vietnamese_war, sides: [[CHN], [VNM]], casualties: 20000 }
+        setFlags: [china_attacked_vietnam]
+        later:
+          - { in: 1m, endWar: sino_vietnamese_war }
+      - id: hold_back
+        label: Hold back
+        description: Answer Vietnam's invasion of Cambodia with diplomatic pressure and aid to the Khmer Rouge, not war.
+        proposedBy: Jimmy Carter's advice to Deng
+        plausibility: real
+        plausibilityNote: Carter unsuccessfully tried to dissuade Deng from attacking Vietnam.
+        outcomeText: >-
+          China rallies the region against Vietnam's occupation of Cambodia. Hanoi tightens its grip on Phnom Penh,
+          and Moscow's position in Indochina grows stronger.
+        effects: { relations.CHN:USA: 3, relations.CHN:SUN: -2 }
+        setFlags: [china_restraint_1979]
+
+  - id: salt_ii
+    type: anchor
+    window: { from: 1979-06, to: 1979-06 }
+    location: { country: SUN, point: [16.37, 48.21] }
+    decider: USA
+    title: SALT II
+    summary: After seven years of talks, a second strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
+    context:
+      whyNow: >-
+        Talks on a second strategic arms agreement have produced a treaty. Soviet intervention in Africa has made
+        détente more controversial, and Brzezinski and Carter have suggested publicly that it threatens the
+        treaty's chances in Congress.
+      actors: [Jimmy Carter, Leonid Brezhnev, Cyrus Vance, Zbigniew Brzezinski]
+    historiansDebate: >-
+      Vance feared that Brzezinski's rhetoric was itself linking the treaty to Soviet behaviour in Africa in the
+      minds of Congress.
+    whatHappened: >-
+      Carter and Brezhnev signed SALT II in Vienna on 18 June 1979. After the Soviet invasion of Afghanistan Carter
+      withdrew it from the Senate, and neither side ratified it; it expired at the end of 1985.
+    sources:
+      - citation: 'Wikipedia, "Strategic Arms Limitation Talks"'
+        url: https://en.wikipedia.org/wiki/Strategic_Arms_Limitation_Talks
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "Buried in the Sands of the Ogaden: The Horn of Africa and SALT II, 1977–1979"'
+        url: https://history.state.gov/milestones/1977-1980/horn-of-africa
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, leonid_brezhnev]
+    review: { status: draft }
+    options:
+      - id: sign
+        label: Sign in Vienna
+        description: Sign the treaty and send it to the Senate.
+        proposedBy: Jimmy Carter
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Carter and Brezhnev embrace in Vienna. In Washington, the Senate debate begins, and critics count the
+          Soviet brigades in Africa.
+        effects: { world.nuclearRisk: -3, world.tension: -2, relations.SUN:USA: 5 }
+        setFlags: [salt_ii_signed]
+      - id: no_treaty
+        label: Hold off
+        description: Delay signing until Moscow restrains its interventions in the Third World.
+        plausibility: speculative
+        outcomeText: >-
+          The treaty waits. Hardliners in both capitals are pleased, and the arms race runs on without limits.
+        effects: { world.nuclearRisk: 2, world.tension: 2, relations.SUN:USA: -5 }
+        setFlags: [salt_ii_held]
+
+  - id: soviet_invasion_afghanistan
+    type: anchor
+    window: { from: 1979-12, to: 1979-12 }
+    location: { country: AFG, point: [69.17, 34.53] }
+    decider: SUN
+    requires: { flag: saur_revolution }
+    title: The decision on Afghanistan
+    summary: Islamic rebels are nearing Kabul, the Afghan army is mutinying, and Amin, who murdered Taraki, rules alone. Should the Soviet Army go in?
+    context:
+      whyNow: >-
+        The communist regime's reforms provoked armed revolt across the country. In 1979 Kabul sent more than 20
+        requests for Soviet troops; Premier Alexei Kosygin declined, and Moscow sent military aid but not troops. In
+        October forces loyal to Hafizullah Amin killed Taraki, infuriating Moscow, which began massing units on the
+        border. By winter the Afghan army could not protect the government.
+      actors: [Leonid Brezhnev, Alexei Kosygin, Hafizullah Amin, Babrak Karmal]
+      background: >-
+        In December 1978 Taraki and Amin signed a friendship treaty in Moscow that allowed direct Soviet military
+        aid if the insurgency threatened the regime. By mid-1979 Moscow was looking to replace them, and sent combat
+        troops to Bagram air base; the Carter administration began supplying non-lethal aid to the mujahideen.
+    historiansDebate: >-
+      In Moscow, views split between those who wanted to keep Afghanistan socialist and those who feared the unrest
+      would escalate. It was the only time the Soviet Union invaded a country outside the Eastern Bloc, and many see
+      it as the culmination of growing Soviet domination since 1973.
+    whatHappened: >-
+      On Christmas Eve 1979 the invasion began. Soviet troops killed Amin and installed Babrak Karmal. The war that
+      followed lasted ten years and cost millions of lives.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Soviet Invasion of Afghanistan and the U.S. Response, 1978–1980"'
+        url: https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Soviet–Afghan War"'
+        url: https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War
+        accessed: 2026-12-22
+    codexLinks: [leonid_brezhnev]
+    review: { status: draft }
+    options:
+      - id: invade
+        label: Send in the army
+        description: Take control of Kabul, remove Amin and install Babrak Karmal.
+        proposedBy: Leonid Brezhnev
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Soviet paratroopers seize Kabul in days, and Amin dies in his palace. Then the mountains rise against
+          them, and the world condemns Moscow.
+        effects: { world.tension: 8, world.nuclearRisk: 2, relations.SUN:USA: -20, relations.CHN:SUN: -5, SUN.economy: -3, AFG.stability: -20 }
+        setFlags: [soviet_afghan_war]
+        setCountry: { AFG: { government: Soviet-installed communist regime, alignment: east, alignmentStrength: 90 } }
+      - id: aid_only
+        label: Aid, but no troops
+        description: Keep sending weapons and advisers, and let the Afghan communists fight their own war.
+        proposedBy: Alexei Kosygin
+        plausibility: real
+        plausibilityNote: In 1979 Kosygin declined Kabul's requests for troops, and Moscow compromised on military aid without troops.
+        outcomeText: >-
+          The Afghan army fights on with Soviet weapons. The regime totters, but détente survives another year.
+        effects: { world.tension: 1, AFG.stability: -15 }
+        setFlags: [soviet_aid_only]

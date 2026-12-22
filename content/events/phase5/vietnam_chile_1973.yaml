@@ -6,7 +6,7 @@ events:
     decider: RVN
     requires: { flag: vietnam_war_american }
     title: Peace without victory
-    summary: After the Christmas bombing, Washington and Hanoi have an agreement. It leaves North Vietnamese troops in the South. Nixon will sign with or without Saigon. Will South Vietnam's president accept it?
+    summary: After the Christmas bombing, Washington and Hanoi have an agreement. It leaves North Vietnamese troops in the South. Nixon will initial it with or without Saigon. Will South Vietnam's president accept it?
     context:
       whyNow: >-
         In October 1972 Kissinger and Le Duc Tho reached a settlement, but South Vietnam's president rejected a
@@ -120,14 +120,14 @@ events:
         setFlags: [chile_junta_backed]
         setCountry: { CHL: { government: military junta, alignment: west, alignmentStrength: 60 } }
       - id: distance
-        label: Wait, and keep a low profile
-        description: Delay recognition for a while, and avoid any public identification with the junta's military operations.
-        proposedBy: NSC staff and Deputy Defense Secretary William Clements
+        label: Wait a few days, keep a low profile
+        description: Hold recognition for a few days and avoid open military help to the junta while fighting continues.
+        proposedBy: State Department draft cable (17 September) and Deputy Defense Secretary William Clements (20 September)
         plausibility: real
-        plausibilityNote: An NSC staff memo of 17 September urged avoiding any public identification with military operations in Chile; at a meeting on 20 September Clements argued for waiting before recognition.
+        plausibilityNote: A State draft cable of 17 September, relayed in an NSC staff memo, proposed a "very brief" delay in recognition and avoiding public identification with military operations in Chile. At a meeting on 20 September Clements, like State's Kubisch, first favoured waiting until after Kissinger's confirmation vote; recognition was set for 24 September.
         outcomeText: >-
-          Washington recognises the junta later and quietly. Pinochet ignores the hint, but the United States is
-          less closely tied to his repression.
-        effects: { CHL.freedom: -20, relations.CHL:USA: -5 }
+          Washington recognises the junta a little later, in low-key language, and keeps its military help out of
+          sight. Little changes in Santiago, but the United States is less visibly tied to the repression.
+        effects: { CHL.freedom: -28, relations.CHL:USA: 15 }
         setFlags: [chile_junta_distanced]
         setCountry: { CHL: { government: military junta, alignment: west, alignmentStrength: 40 } }

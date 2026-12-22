@@ -1,0 +1,59 @@
+events:
+  - id: nicaragua_1979
+    type: anchor
+    window: { from: 1979-06, to: 1979-06 }
+    location: { country: USA, point: [-86.25, 12.13] }
+    decider: USA
+    title: Somoza's fall
+    summary: Sandinista guerrillas and the moderate opposition have formed a provisional government. Somoza, long an American ally, is losing his war. How should Washington shape what comes next?
+    context:
+      whyNow: >-
+        The murder of the opposition publisher Pedro Joaquín Chamorro in January 1978 set off civil war in Nicaragua.
+        American-led mediation failed when Somoza rejected a supervised plebiscite in January 1979, and Carter ended
+        military aid to the National Guard. On 16 June the Sandinistas and moderates formed a provisional government
+        in Costa Rica.
+      actors: [Jimmy Carter, Cyrus Vance, Anastasio Somoza, Lawrence Pezzullo]
+      background: >-
+        Somoza controlled Nicaragua's politics, army and much of its economy. His circle embezzled most of the relief
+        after the 1972 Managua earthquake. The Sandinista National Liberation Front had ties to Cuba and Marxist
+        leaders, and Carter avoided encouraging it.
+    historiansDebate: >-
+      Carter's policy, stressing human rights and non-intervention in Latin America, became a tortured balancing act
+      once the Cold War entered the picture.
+    whatHappened: >-
+      Ambassador Lawrence Pezzullo told Somoza on 12 July that his departure would minimise bloodshed, and Somoza left
+      for the United States on 17 July. The plan for a managed transition collapsed, the National Guard evaporated,
+      and the Sandinistas entered Managua on 19 July. Carter received members of the new junta in September and
+      asked Congress for aid.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Central America, 1977–1980"'
+        url: https://history.state.gov/milestones/1977-1980/central-america-carter
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Nicaraguan Revolution"'
+        url: https://en.wikipedia.org/wiki/Nicaraguan_Revolution
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, cyrus_vance]
+    review: { status: draft }
+    options:
+      - id: ease_out
+        label: Ease Somoza out
+        description: Persuade Somoza to resign so a successor can arrange a ceasefire and hand power over gradually.
+        proposedBy: Ambassador Lawrence Pezzullo
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Somoza flies to Miami. His successor clings on for a day, the National Guard melts away, and the
+          Sandinistas ride into Managua in triumph.
+        effects: { world.tension: 2, USA.stability: -1 }
+        setFlags: [sandinistas_in_power]
+      - id: oas_force
+        label: Propose an OAS peace force
+        description: Call for a transition government, a ceasefire and an inter-American peacekeeping force.
+        proposedBy: Cyrus Vance
+        plausibility: real
+        plausibilityNote: On 21 June 1979 Vance called for a broadly based transition government, a ceasefire, humanitarian aid and an OAS peacekeeping force.
+        outcomeText: >-
+          The Latin American governments will not send troops against a popular revolution. The plan dies, and the
+          Sandinistas win anyway, now wary of Washington's intentions.
+        effects: { world.tension: 3, USA.stability: -2 }
+        setFlags: [sandinistas_in_power, oas_force_proposed]

@@ -1,0 +1,193 @@
+events:
+  - id: camp_david
+    type: anchor
+    window: { from: 1978-08, to: 1978-08 }
+    location: { country: USA, point: [-77.46, 39.65] }
+    decider: USA
+    requires: { all: [{ flag: israel_founded }, { flag: territories_occupied_1967 }] }
+    title: Camp David
+    summary: Sadat went to Jerusalem, but direct talks between Egypt and Israel are deadlocked over the West Bank and Gaza. Should Carter stake his presidency on a summit?
+    context:
+      whyNow: >-
+        Carter and Vance spent 1977 trying to reconvene the Geneva Conference of 1973. In November 1977 Sadat
+        announced he was willing to go to Jerusalem, and direct talks between Egypt and Israel followed, without
+        result. Egypt insists on Israeli withdrawal to the borders of June 1967; Israel rejects withdrawal from the
+        West Bank and Gaza and offers a form of Palestinian autonomy. By 30 July 1978 Sadat wanted to cut off direct
+        contact.
+      actors: [Jimmy Carter, Anwar Sadat, Menachem Begin, Cyrus Vance]
+      background: >-
+        In May 1977 Israel's Labor Party lost an election for the first time. The new Prime Minister, Menachem
+        Begin of the Likud, seemed intractable on exchanging land for peace. Rivalries among Arab leaders also
+        blocked progress toward Geneva.
+    historiansDebate: >-
+      The Egyptian–Israeli treaty was the high-water mark of the peace process under Carter. The talks on
+      Palestinian autonomy that followed achieved little: Palestinian representatives refused to take part, and
+      the gap between Egypt and Israel on self-government, settlements and Jerusalem proved unbridgeable.
+    whatHappened: >-
+      Carter called a summit at Camp David, held from 5 to 17 September 1978. It produced two frameworks, for an
+      Egyptian–Israeli peace and for Palestinian self-government in Gaza and the West Bank. After months of
+      deadlock Carter went to Israel in March 1979, and the Egyptian–Israeli Peace Treaty was signed on 26 March.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Camp David Accords and the Arab-Israeli Peace Process"'
+        url: https://history.state.gov/milestones/1977-1980/camp-david
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Camp David Accords"'
+        url: https://en.wikipedia.org/wiki/Camp_David_Accords
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, anwar_sadat, menachem_begin, cyrus_vance]
+    review: { status: draft }
+    options:
+      - id: summit
+        label: Call a summit at Camp David
+        description: Bring Sadat and Begin together and mediate in person until they agree.
+        proposedBy: Jimmy Carter
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Thirteen days in the Maryland hills produce two frameworks. Six months later Egypt and Israel sign the
+          first peace treaty between Israel and an Arab state.
+        effects: { world.tension: -3, relations.EGY:USA: 15, EGY.stability: -3 }
+        setFlags: [camp_david_accords]
+        later:
+          - { in: 7m, setFlags: [egypt_israel_peace], setCountry: { EGY: { alignment: west, alignmentStrength: 45 } } }
+      - id: geneva
+        label: Return to Geneva
+        description: Revive the Geneva Conference with the Soviet Union for a comprehensive settlement with all the Arab states.
+        proposedBy: Jimmy Carter and Cyrus Vance, in 1977
+        plausibility: real
+        plausibilityNote: From the start of his administration Carter and Vance pursued negotiations to reconvene the Geneva Conference; Sadat's trip to Jerusalem bypassed it.
+        outcomeText: >-
+          Moscow is pleased to be back at the table, but the Arab states cannot agree among themselves, and Sadat
+          will not wait. The talks drag on without result.
+        effects: { world.tension: -1, relations.SUN:USA: 4, relations.EGY:USA: -5 }
+        setFlags: [geneva_revived]
+
+  - id: iran_revolution
+    type: anchor
+    window: { from: 1978-12, to: 1978-12 }
+    location: { country: IRN, point: [51.39, 35.69] }
+    decider: USA
+    requires: { not: { flag: iran_divided } }
+    title: The Shah's last winter
+    summary: A broad uprising has paralysed Iran. The American ambassador says the Shah cannot survive. Carter's advisers are split on what to do.
+    context:
+      whyNow: >-
+        By the end of 1978 the revolution against the Shah had become a broad uprising that paralysed the country.
+        As early as November, Ambassador William Sullivan cabled that the Shah would not survive and that the United
+        States should consider withdrawing its support, persuade him to abdicate and help form a coalition of
+        pro-Western officers, professionals and moderate clergy, with Khomeini as a spiritual leader.
+      actors: [Jimmy Carter, Zbigniew Brzezinski, Cyrus Vance, William Sullivan, Ruhollah Khomeini]
+      background: >-
+        The Shah's regime was widely seen as corrupt, repressive and overly reliant on foreign powers, above all
+        the United States and Britain. Ayatollah Khomeini, the opposition's leader for many years, directed the
+        protests from exile.
+    historiansDebate: >-
+      Some American officials, especially Sullivan, came to believe Khomeini intended to create a democracy;
+      according to the historian Abbas Milani, this led the United States to facilitate his rise to power. Others
+      saw the revolution as unusual, since it came without defeat in war, financial crisis or peasant revolt.
+    whatHappened: >-
+      The Shah appointed the opposition figure Shapour Bakhtiar prime minister and left Iran on 16 January 1979.
+      Khomeini returned on 1 February, greeted by millions, and by 11 February the monarchy had fallen. After a
+      referendum in March 1979 Iran became an Islamic republic, and Khomeini its supreme leader in December.
+    sources:
+      - citation: 'Wikipedia, "Iranian revolution"'
+        url: https://en.wikipedia.org/wiki/Iranian_revolution
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Iran hostage crisis"'
+        url: https://en.wikipedia.org/wiki/Iran_hostage_crisis
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, zbigniew_brzezinski, cyrus_vance, ruhollah_khomeini]
+    review: { status: draft }
+    options:
+      - id: no_crackdown
+        label: No crackdown; back a civilian government
+        description: Rule out a military crackdown and support a civilian transition, even if the Shah has to leave.
+        proposedBy: Cyrus Vance
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The Shah leaves "on vacation". Two weeks later Khomeini lands in Tehran to a sea of people, and the army
+          declares itself neutral. The monarchy is gone.
+        effects: { world.tension: 3, IRN.stability: -20, IRN.freedom: -5, relations.IRN:USA: -40 }
+        setFlags: [iran_revolution]
+        setCountry: { IRN: { government: Islamic republic, alignment: nonaligned, alignmentStrength: 50 } }
+      - id: back_the_shah
+        label: Stand by the Shah
+        description: Reject any talk of abandoning him, and back him whatever it takes to restore order.
+        proposedBy: Zbigniew Brzezinski
+        plausibility: real
+        plausibilityNote: Brzezinski rejected Sullivan's call to consider withdrawing support for the Shah outright.
+        outcomeText: >-
+          Troops fire on the crowds, and the strikes go on. The army begins to crack. When the Shah finally falls,
+          the revolutionaries remember whose side America was on.
+        effects: { world.tension: 4, IRN.stability: -25, IRN.freedom: -10, relations.IRN:USA: -20 }
+        setFlags: [shah_backed_1978]
+        later:
+          - { in: 8m, setFlags: [iran_revolution], effects: { relations.IRN:USA: -40 }, setCountry: { IRN: { government: Islamic republic, alignment: nonaligned, alignmentStrength: 60 } } }
+      - id: coalition
+        label: Ease the Shah out, build a coalition
+        description: Persuade the Shah to abdicate and help assemble a coalition of officers, professionals and moderate clergy around Khomeini.
+        proposedBy: Ambassador William Sullivan
+        plausibility: real
+        plausibilityNote: Sullivan's November 1978 telegram, "Thinking the Unthinkable", proposed this.
+        outcomeText: >-
+          Washington opens talks with Khomeini's camp. The coalition looks promising for a few months, but the
+          clerics hold the streets, and the moderates are pushed aside.
+        effects: { world.tension: 2, IRN.stability: -15, relations.IRN:USA: -20 }
+        setFlags: [iran_revolution, iran_coalition_tried]
+        setCountry: { IRN: { government: Islamic republic, alignment: nonaligned, alignmentStrength: 40 } }
+
+  - id: shah_admitted
+    type: anchor
+    window: { from: 1979-10, to: 1979-10 }
+    location: { country: USA, point: [-73.96, 40.76] }
+    decider: USA
+    requires: { flag: iran_revolution }
+    title: The Shah asks for asylum
+    summary: The exiled Shah has cancer and wants treatment in New York. The State Department warns against letting him in. Influential friends are pressing Carter to agree.
+    context:
+      whyNow: >-
+        The Carter administration has tried to keep a working relationship with Iran's new government in the hope
+        that the situation would stabilise. The exiled Shah has lymphoma and seeks medical treatment in New York.
+      actors: [Jimmy Carter, Cyrus Vance, Henry Kissinger, David Rockefeller]
+      background: >-
+        Former Secretary of State Henry Kissinger and David Rockefeller, chairman of the Council on Foreign
+        Relations, are pressing the administration to admit him.
+    historiansDebate: >-
+      The Shah's admission intensified the revolutionaries' anti-Americanism and spread rumours of another
+      American-backed coup to restore him.
+    whatHappened: >-
+      The Shah entered a New York hospital on 22 October 1979. On 4 November Iranian students stormed the American
+      embassy in Tehran and took its staff hostage. The crisis lasted 444 days, until 20 January 1981.
+    sources:
+      - citation: 'Wikipedia, "Iran hostage crisis"'
+        url: https://en.wikipedia.org/wiki/Iran_hostage_crisis
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Iranian revolution"'
+        url: https://en.wikipedia.org/wiki/Iranian_revolution
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, cyrus_vance, henry_kissinger]
+    review: { status: draft }
+    options:
+      - id: admit
+        label: Let him in for treatment
+        description: Admit the Shah on humanitarian grounds.
+        proposedBy: Henry Kissinger and David Rockefeller
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Two weeks after the Shah arrives in New York, students climb the embassy walls in Tehran. Americans are
+          blindfolded and paraded before the cameras, and the crisis swallows Carter's presidency.
+        effects: { USA.stability: -8, world.tension: 4, relations.IRN:USA: -30 }
+        setFlags: [shah_admitted, hostage_crisis]
+      - id: keep_out
+        label: Keep him out
+        description: Refuse entry and suggest treatment in Mexico or elsewhere.
+        proposedBy: the State Department
+        plausibility: real
+        plausibilityNote: The State Department discouraged admitting the Shah, understanding the political delicacy.
+        outcomeText: >-
+          The Shah is treated elsewhere. Carter is attacked at home for abandoning an old ally, but the embassy in
+          Tehran stays open, and relations with the revolution remain cold rather than hostile.
+        effects: { USA.stability: -2, relations.IRN:USA: 5 }
+        setFlags: [shah_kept_out]
