@@ -15,7 +15,7 @@ units:
 
   # United Kingdom and its colonies, mandates and protectorates
   - { gwcode: 200, country: GBR }  # United Kingdom
-  - { gwcode: 31, country: GBR }   # Bahamas
+  - { gwcode: 31, country: GBR, to: 1973-06 }   # Bahamas
   - { gwcode: 51, country: GBR, to: 1962-07 }   # Jamaica
   - { gwcode: 52, country: GBR, to: 1962-07 }   # Trinidad and Tobago
   - { gwcode: 53, country: GBR, to: 1966-10 }   # Barbados
@@ -53,12 +53,12 @@ units:
   - { gwcode: 820, country: GBR, to: 1957-07 }  # Malayan Union / Federation of Malaya
   - { gwcode: 821, country: GBR, to: 1946-03 }  # Federated Malay States
   - { gwcode: 822, country: GBR, to: 1946-03 }  # Unfederated Malay States
-  - { gwcode: 823, country: GBR }  # North Borneo
-  - { gwcode: 824, country: GBR }  # Sarawak
+  - { gwcode: 823, country: GBR, to: 1963-09 }  # North Borneo
+  - { gwcode: 824, country: GBR, to: 1963-09 }  # Sarawak
   - { gwcode: 827, country: GBR, to: 1946-03 }  # Straits Settlements
   - { gwcode: 830, country: GBR, to: 1962-12 }  # Singapore
   - { gwcode: 835, country: GBR }  # Brunei
-  - { gwcode: 940, country: GBR }  # Solomon Islands
+  - { gwcode: 940, country: GBR, to: 1978-06 }  # Solomon Islands
   - { gwcode: 950, country: GBR, to: 1970-09 }  # Fiji
 
   # France and its colonies, protectorates and mandates
@@ -81,9 +81,9 @@ units:
   - { gwcode: 482, country: FRA, to: 1960-07 }  # Ubangi-Shari (Central African Republic)
   - { gwcode: 483, country: FRA, to: 1960-07 }  # Chad
   - { gwcode: 484, country: FRA, to: 1960-07 }  # Middle Congo
-  - { gwcode: 522, country: FRA }  # French Somaliland (Djibouti)
+  - { gwcode: 522, country: FRA, to: 1977-05 }  # French Somaliland (Djibouti)
   - { gwcode: 580, country: FRA, to: 1960-05 }  # Madagascar
-  - { gwcode: 581, country: FRA }  # Comoros
+  - { gwcode: 581, country: FRA, to: 1975-06 }  # Comoros
   - { gwcode: 585, country: FRA }  # Réunion
   - { gwcode: 600, country: FRA, to: 1956-02 }  # Morocco (French protectorate)
   - { gwcode: 615, country: DZA, from: 1956-01, ifFlag: algeria_independent }  # Algeria, once independent (July 1962 in history)
@@ -97,7 +97,7 @@ units:
   # Netherlands and Surinam
   - { gwcode: 210, country: NLD }  # Netherlands
   - { gwcode: 851, country: NLD, from: 1950-01, to: 1962-07 }  # West New Guinea, kept by the Netherlands in 1949, transferred in 1962
-  - { gwcode: 115, country: NLD }  # Surinam
+  - { gwcode: 115, country: NLD, to: 1975-10 }  # Surinam
 
   # Germany: the four zones are drawn as two units; display names until the two states existed
   - { gwcode: 260, country: DEU, to: 1949-04, name: Western occupation zones }
@@ -141,5 +141,8 @@ units:
   - { gwcode: 155, country: CHL, from: 1963-01 }  # Chile
   - { gwcode: 771, country: BGD, from: 1972-01, ifFlag: bangladesh_independent }  # Bangladesh, once independent (December 1971 in history)
   - { gwcode: 771, country: PAK, from: 1972-01 }  # East Pakistan, where it stays part of Pakistan
-  - { gwcode: 851, country: IDN, from: 1963-05 }  # West Irian, administered by Indonesia from May 1963
+  - { gwcode: 851, country: IDN, from: 1963-05, to: 1969-09 }  # West Irian, administered by Indonesia from May 1963
   - { gwcode: 552, country: GBR, from: 1964-02, to: 1965-10 }  # Southern Rhodesia, a British colony until its declaration of 1965
+  # Countries new in phase 5
+  - { gwcode: 700, country: AFG, from: 1973-01 }  # Afghanistan
+  - { gwcode: 540, country: AGO, from: 1975-11, ifFlag: angola_independent }  # Angola, once independent (November 1975 in history)
