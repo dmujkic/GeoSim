@@ -58,3 +58,11 @@ missing from the starting world, and a South Vietnam that lived on unchanged whe
 were fixed. The new echo was checked separately against its source, and one unsupported date was corrected.
 
 All 24 phase 5 events are `ai-verified`.
+
+## Consequences pass (content 0.8.0)
+
+One new anchor, `daoud_coup` (Daoud's coup in Afghanistan, July 1973), checked by an independent agent that saw
+only the drafts, the guidelines and the sources. Two claims were flagged and fixed, and the fixes re-checked as
+supported: the coup's date (the FRUS note gives 16 July, Washington time, so the text now says "In July 1973")
+and an unsupported claim that Washington told Kabul it would keep diplomatic relations (now: it kept routine
+working contacts, as FRUS document 6 recommends). All 25 phase 5 events are `ai-verified`.

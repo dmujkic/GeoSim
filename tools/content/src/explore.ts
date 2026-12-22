@@ -124,6 +124,15 @@ function runPath(
 }
 
 /**
+ * Events with no counterpart in history (systemic events, echoes, variants) fire only on paths that already
+ * left it, and a plain path always takes their first option. For each such event on `steps`, the other
+ * options, so a path can choose them too (played with `then`).
+ */
+function offHistoryChoices(steps: Step[], historyIds: Set<string>): { eventId: string; optionId: string }[] {
+  return steps.flatMap((s) => (historyIds.has(s.eventId) ? [] : s.optionIds.filter((o) => o !== s.historicalId).map((optionId) => ({ eventId: s.eventId, optionId }))));
+}
+
+/**
  * End worlds of the phase before `phaseId`: its historical path and every single-choice deviation from it,
  * played from history and from every end world of the phases before it (followed by history). So a choice
  * two or more phases back is carried forward too.
@@ -135,15 +144,25 @@ function previousPhaseEnds(content: ContentBundle, phaseId: number, memo = new M
   if (cached) return cached;
   const ignore = new Set<string>();
   const base = runPath(content, previous.id, ignore);
+  const historyIds = new Set(base.steps.map((s) => s.eventId));
   const ends: { world: WorldState; choice?: string }[] = [{ world: base.world }];
+  // A path's end, and the ends of the same path with another option at each event history does not reach.
+  const addEnds = (choice: string, deviation?: { step: number; optionId: string }, start?: WorldState) => {
+    const run = runPath(content, previous.id, ignore, deviation, start && createWorld(content, previous.id, start));
+    ends.push({ world: run.world, choice });
+    for (const then of offHistoryChoices(run.steps, historyIds)) {
+      const alt = runPath(content, previous.id, ignore, deviation, start && createWorld(content, previous.id, start), undefined, { ...then, branchesSeen: new Set() });
+      ends.push({ world: alt.world, choice: `${choice}, then ${then.eventId}:${then.optionId}` });
+    }
+  };
   base.steps.forEach((step, i) => {
     for (const optionId of step.optionIds) {
-      if (optionId !== step.historicalId) ends.push({ world: runPath(content, previous.id, ignore, { step: i, optionId }).world, choice: `${step.eventId}:${optionId}` });
+      if (optionId !== step.historicalId) addEnds(`${step.eventId}:${optionId}`, { step: i, optionId });
     }
   });
   for (const earlier of previousPhaseEnds(content, previous.id, memo)) {
     if (earlier.choice === undefined) continue; // history continued is the historical path above
-    ends.push({ world: runPath(content, previous.id, ignore, undefined, createWorld(content, previous.id, earlier.world)).world, choice: earlier.choice });
+    addEnds(earlier.choice, undefined, earlier.world);
   }
   const result = ends.map((e) => ({ ...e, world: endPhase(e.world, content) }));
   memo.set(previous.id, result);
@@ -190,11 +209,21 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   baseline.forEach((step, i) => {
     for (const optionId of step.optionIds) {
       if (optionId === step.historicalId) continue;
+      const cause = `${step.eventId}:${optionId}`;
       try {
-        const cause = `${step.eventId}:${optionId}`;
-        for (const s of runPath(content, phaseId, ambiguities, { step: i, optionId }, undefined, { check, cause }).steps) anyFired.add(s.eventId);
+        const run = runPath(content, phaseId, ambiguities, { step: i, optionId }, undefined, { check, cause });
+        for (const s of run.steps) anyFired.add(s.eventId);
+        // Events this path reaches but history does not: choose each of their other options as well.
+        for (const then of offHistoryChoices(run.steps, baselineFired)) {
+          const thenCause = `${cause}, then ${then.eventId}:${then.optionId}`;
+          try {
+            for (const s of runPath(content, phaseId, ambiguities, { step: i, optionId }, undefined, { check, cause: thenCause }, { ...then, branchesSeen: new Set() }).steps) anyFired.add(s.eventId);
+          } catch (e) {
+            errors.push(`Path with ${thenCause} failed: ${(e as Error).message}`);
+          }
+        }
       } catch (e) {
-        errors.push(`Path with ${step.eventId}:${optionId} failed: ${(e as Error).message}`);
+        errors.push(`Path with ${cause} failed: ${(e as Error).message}`);
       }
     }
   });
@@ -240,7 +269,16 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   ends.forEach((end, i) => {
     try {
       const cause = end.choice ? `${end.choice} (an earlier phase)` : `history in phase ${phaseId - 1}`;
-      for (const s of runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end.world), { check, cause }).steps) anyFired.add(s.eventId);
+      const run = runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end.world), { check, cause });
+      for (const s of run.steps) anyFired.add(s.eventId);
+      for (const then of offHistoryChoices(run.steps, baselineFired)) {
+        const thenCause = `${cause}, then ${then.eventId}:${then.optionId}`;
+        try {
+          for (const s of runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end.world), { check, cause: thenCause }, { ...then, branchesSeen: new Set() }).steps) anyFired.add(s.eventId);
+        } catch (e) {
+          errors.push(`Path with ${thenCause} failed: ${(e as Error).message}`);
+        }
+      }
     } catch (e) {
       errors.push(`Continuing from phase ${phaseId - 1} (world ${i + 1}) failed: ${(e as Error).message}`);
     }

@@ -131,9 +131,3 @@ events:
         outcomeText: The pressure eases, and the hardliners grumble.
         effects: { SUN.stability: 4, SUN.economy: -2, POL.freedom: 5, CSK.freedom: 5 }
         setFlags: [bloc_loosened_1970s]
-        branches:
-          - if: { flag: prague_spring_tolerated }
-            outcomeText: >-
-              Prague has kept its spring, and now Warsaw and Budapest ask for the same room. The pressure eases, and
-              the hardliners grumble louder.
-            effects: { POL.freedom: 2, SUN.stability: -1 }

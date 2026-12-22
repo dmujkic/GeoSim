@@ -209,7 +209,7 @@ events:
         url: https://history.state.gov/departmenthistory/travels/president/kennedy-john-f
         accessed: 2026-12-22
     codexLinks: [nikita_khrushchev, john_f_kennedy]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase3-fact-check.md." }
     options:
       - id: berlin_pressure
         label: Turn up the pressure on Berlin
@@ -229,12 +229,6 @@ events:
           for now.
         effects: { SUN.economy: -4, SUN.military: 3, world.nuclearRisk: 3 }
         setFlags: [soviet_missile_drive_1961]
-        branches:
-          - if: { flag: soviet_reform_course }
-            outcomeText: >-
-              The factories run day and night, and the money comes out of the consumer goods the reforms promised.
-              Shortages spread, and grumbling with them.
-            effects: { SUN.stability: -2 }
       - id: talks_on_turkey
         label: Demand talks on the missiles in Turkey
         description: Take the loss of Cuba quietly, and press Washington to pull its missiles back from the Soviet border.
@@ -244,10 +238,3 @@ events:
           lost Cuba and got nothing back.
         effects: { world.tension: -3, relations.SUN:USA: 5, SUN.stability: -3 }
         setFlags: [turkey_missile_talks_1961]
-        branches:
-          - if: { flag: missile_build_up }
-            outcomeText: >-
-              Washington, flushed with its victory in Cuba and building more missiles of its own, refuses to discuss
-              its missiles at all. Hardliners in
-              Moscow say Khrushchev has lost Cuba and been snubbed besides.
-            effects: { relations.SUN:USA: -5, world.tension: 2, SUN.stability: -2 }

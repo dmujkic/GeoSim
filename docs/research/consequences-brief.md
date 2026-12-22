@@ -33,12 +33,10 @@ Read first: content/GUIDELINES.md (especially "Consequences"), and a few existin
 - `npm test -w @geosim/content-tools` passes.
 - Report (final message): per alternative, one line: `event:option → where the consequence shows (event, note/branch/requires/new event)`; then any new events (ids, files) and any alternative you could not give a consequence, with why.
 
-## Status (handover)
-Branch feat/consequences-2, work up to commit d54b6c3 (pushed to origin, not merged).
-Done: notes engine feature + impact warning; phase 1 and phase 3 alternatives all have consequences; variants for skipped worlds; Indonesia 1965, Biafra 1969, Daoud 1973 drafts; Vietnam map shapeAt; phase 5 systemic reachable.
-Left:
-1. Round 2: same brief for phase 2 (edit phase 2+3 files) and phase 4 (edit phase 4+5 files) — 71 "changes no later event" warnings remain across phases 2, 4, 5.
-2. Round 3: phase 5 (edit phase 5 only); Kenya alternative research (phase3/echoes.yaml).
-3. Fact-check all `review: draft` events (Indonesia, Biafra, Daoud, the five variants/echoes) and mark ai-verified; re-check fixes.
-4. Final opus review, docs (follow-ups, fact-check log, README counts, content version 0.8.0), full chain, merge, deploy.
-5. Phase 6 must model the Afghan war and the hostage crisis.
+## Status
+
+Done (content 0.8.0, merged to main): consequences for every phase 1–5 alternative except `nicaragua_1979:oas_force`
+(no later event until phase 6); Kenya's real alternative; Indonesia 1965, Biafra 1969, Daoud 1973 and five
+variants/echoes fact-checked and `ai-verified`; final review fixed; explorer plays off-history events' options.
+Left for phase 6: model the Afghan war and the hostage crisis, and read the phase 5 choices (see
+`docs/superpowers/follow-ups.md`).

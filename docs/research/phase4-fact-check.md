@@ -36,3 +36,25 @@ II), and Bangladesh (civilian death estimates from about 125,000 to 3 million, 1
 ## Status
 
 All 22 phase 4 events are `ai-verified`.
+
+## Consequences pass (content 0.8.0)
+
+Five new events, drafted from their cited sources and checked by an independent agent that saw only the
+drafts, `content/GUIDELINES.md` and the sources; every fix was re-checked by another agent.
+
+| Event | First check | Fixes (all re-checked as supported) |
+|---|---|---|
+| `indonesia_1965` (Washington and the Indonesian army, November 1965) | 3 flagged | Sukarno's coalition reworded to the source; Bundy's "non-attributable" quoted as FRUS gives it; a sentence on the victims (alleged sympathisers, Gerwani women, trade unionists, ethnic Chinese) and the killings' absence from most Indonesian textbooks, so the event is not told only through American decision-makers |
+| `biafra_1969` (relief for Biafra, February 1969) | 2 flagged | the unsourced "as high as 3 million" cut, so the famine deaths are the source's 500,000 to 2 million; Ferguson's failed talks were about a river route only. The map location no longer names Britain |
+| `prague_spring_without_pact` (variant) | 0 | — |
+| `yemen_without_israel` (variant) | 1 flagged | "Saudi Arabia's protector" now says that in 1963 Washington had offered Saudi Arabia American air protection |
+| `southeast_asia_communist_vietnam` (echo) | 0 | — |
+
+The sensitive events give the sources' ranges: Indonesia's dead (the army's 78,500 and the PKI's two million at
+the time; 500,000 to 1 million in most scholarship, 2 to 3 million at the high end) and both views of the
+Western role (Robinson, Cribb); Biafra's starvation deaths and both views of the genocide charge. The final
+review found that helping the army during the killings earned more than the alternative at no extra cost;
+the historical option now gains less in relations (+8) and costs more freedom (−12), and phase 5's historical
+start was re-derived.
+
+All 27 phase 4 events are `ai-verified`.

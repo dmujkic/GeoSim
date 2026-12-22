@@ -235,7 +235,7 @@ events:
         url: https://history.state.gov/milestones/1961-1968/gulf-of-tonkin
         accessed: 2026-12-22
     codexLinks: [lyndon_b_johnson]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase4-fact-check.md." }
     options:
       - id: troops_to_thailand
         label: Station American troops in Thailand
@@ -254,12 +254,6 @@ events:
           critics call it too little.
         effects: { world.tension: 1, USA.economy: -1 }
         setFlags: [se_asia_aid_only]
-        branches:
-          - if: { flag: us_retrenchment }
-            outcomeText: >-
-              Money, weapons and advisers flow to the region's governments. With America already pulling back
-              from its commitments abroad, few Americans object, but the hawks call it too little.
-            effects: { USA.stability: 1 }
       - id: neutral_region
         label: Seek a neutral Southeast Asia
         description: Offer talks with Hanoi and its backers on keeping the region's other states neutral.
@@ -268,9 +262,3 @@ events:
           The talks open slowly. Hawks at home call it appeasement, but the region stays quiet for now.
         effects: { world.tension: -3, USA.stability: -2 }
         setFlags: [se_asia_neutral_talks]
-        branches:
-          - if: { flag: us_crackdown_1960s }
-            outcomeText: >-
-              The talks open slowly. With the country already divided by the crackdown on protests at home, the
-              charge of appeasement stings, but the region stays quiet for now.
-            effects: { USA.stability: -1 }

@@ -110,7 +110,7 @@ events:
         url: https://en.wikipedia.org/wiki/North_Yemen_Civil_War
         accessed: 2026-12-22
     codexLinks: [lyndon_b_johnson, gamal_abdel_nasser]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase4-fact-check.md." }
     options:
       - id: back_saudis
         label: Stand by Saudi Arabia
@@ -130,12 +130,6 @@ events:
           down.
         effects: { world.tension: -2, relations.EGY:USA: 3, EGY.economy: 2 }
         setFlags: [yemen_deal_pressed]
-        branches:
-          - if: { any: [{ flag: aswan_funded }, { flag: nasser_courted }] }
-            outcomeText: >-
-              Years of American aid give Washington a hearing in Cairo, and Nasser listens. Cairo and Riyadh begin
-              to discuss a withdrawal, and Yemen's war winds down.
-            effects: { EGY.stability: 2 }
       - id: stay_out
         label: Stay out
         description: Leave Yemen's war to the Arabs, and keep American aircraft at home.
@@ -145,10 +139,3 @@ events:
           protection is worth.
         effects: { EGY.economy: -3, relations.EGY:SUN: 5 }
         setFlags: [yemen_left_alone]
-        branches:
-          - if: { flag: aswan_conditions }
-            outcomeText: >-
-              The war grinds on, and Egypt cannot pay for it. Nasser turned down Washington's terms for the dam
-              years ago, and now Cairo leans ever harder on Moscow. The Saudis wonder what American protection is
-              worth.
-            effects: { EGY.stability: -3 }

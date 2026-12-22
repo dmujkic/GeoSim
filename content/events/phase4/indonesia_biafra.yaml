@@ -68,7 +68,7 @@ events:
         url: https://en.wikipedia.org/wiki/30_September_Movement
         accessed: 2026-12-22
     codexLinks: [sukarno, lyndon_b_johnson, cia]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase4-fact-check.md." }
     options:
       - id: covert_help
         label: Help the army quietly
@@ -79,7 +79,7 @@ events:
         outcomeText: >-
           The help arrives in secret. The army crushes the PKI amid mass killings, and the generals who take power
           count Washington as a friend.
-        effects: { relations.IDN:USA: 12, relations.CHN:IDN: -10, IDN.freedom: -10, IDN.stability: -6 }
+        effects: { relations.IDN:USA: 8, relations.CHN:IDN: -10, IDN.freedom: -12, IDN.stability: -6 }
         setFlags: [indonesia_army_aided]
         setCountry: { IDN: { government: military rule, alignment: west, alignmentStrength: 45 } }
       - id: drop_aid
@@ -153,7 +153,7 @@ events:
         url: https://en.wikipedia.org/wiki/Nigerian_Civil_War
         accessed: 2026-12-22
     codexLinks: [richard_nixon, henry_kissinger]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase4-fact-check.md." }
     options:
       - id: relief_coordinator
         label: Push relief, but stay out of the politics

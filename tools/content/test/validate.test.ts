@@ -255,6 +255,21 @@ describe('validateContent', () => {
     expect(validateContent(quiet)).toContainEqual(expect.objectContaining({ level: 'warning', eventId: 'berlin_crisis', message: '"In your world" note 1 never applies on any explored path' }));
   });
 
+  it('plays every option of events that fire only off history, so their notes are seen', () => {
+    const b = edit((b) => {
+      b.flags.push({ id: 'talks_refused', description: 'Talks on a neutral Germany were refused' });
+      const refuse = event(b, 'neutrality_talks').options.find((o) => o.id === 'refuse')!;
+      refuse.setFlags = ['talks_refused'];
+      const later = structuredClone(event(b, 'berlin_crisis'));
+      Object.assign(later, { id: 'after_talks', slot: undefined, priority: undefined, requires: undefined, window: { from: '1946-10', to: '1946-12' } });
+      later.inYourWorld = [{ if: { flag: 'talks_refused' }, text: 'Moscow remembers the refusal.' }];
+      b.events.push(later);
+    });
+    const issues = validateContent(b);
+    expect(issues.filter((i) => i.level === 'error')).toEqual([]);
+    expect(issues).not.toContainEqual(expect.objectContaining({ eventId: 'after_talks', message: '"In your world" note 1 never applies on any explored path' }));
+  });
+
   it('warns when choosing an alternative changes no later event', () => {
     const messages = validateContent(edit(() => {})).map((i) => i.message);
     expect(messages).toContain('Choosing "convoy" changes no later event: no flag it sets or clears differently from history is read elsewhere');

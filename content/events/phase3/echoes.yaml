@@ -69,7 +69,7 @@ events:
         url: https://api.parliament.uk/historic-hansard/lords/1960/mar/28/kenya
         accessed: 2026-12-22
     codexLinks: [jomo_kenyatta, mau_mau]
-    review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. The real alternative from Hansard (December 2026) was checked separately. See docs/research/phase3-fact-check.md." }
     options:
       - id: end_emergency
         label: Accept majority rule
@@ -199,13 +199,6 @@ events:
         setFlags: [korea_fought_on]
         later:
           - { in: 24m, endWar: korean_war, setFlags: [korean_armistice_late], effects: { world.tension: -3 } }
-        branches:
-          - if: { flag: defence_cuts_1950s }
-            outcomeText: >-
-              More years of trench warfare follow, paid for from a defence budget Washington cut to end the
-              recession. Americans grow weary of a war without end, until exhaustion forces both sides to stop
-              where they stand.
-            effects: { USA.stability: -2 }
 
   - id: algeria_war_drags
     type: echo
@@ -308,9 +301,3 @@ events:
           settled.
         effects: { DZA.stability: -5, world.decolonization: -2 }
         setFlags: [algeria_autonomy]
-        branches:
-          - if: { flag: independence_timetables }
-            outcomeText: >-
-              The moderates accept, for now. With Britain's colonies given dates for independence, the radicals
-              call autonomy a trap and begin to plan an armed struggle, and the question is put off, not settled.
-            effects: { DZA.stability: -3, FRA.stability: -1 }

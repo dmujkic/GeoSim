@@ -34,3 +34,10 @@ the source ("turning point", "apology" for a statement of regret, "rearm" for "r
 All 27 phase 2 events are `ai-verified`. The batch C check was interrupted once by an account usage
 limit and resumed after the reset. One of its findings turned a "speculative" option into a real one:
 Molotov did propose a European collective-security treaty in 1954.
+
+## Consequences pass (content 0.8.0)
+
+One new variant, `warsaw_pact_neutral_germany` (the Warsaw Pact in a world where Germany is neutral), was
+checked by an independent agent that saw only the drafts, `content/GUIDELINES.md` and the sources: every
+claim was supported. It is `ai-verified`. The "In your world" notes and outcome branches added in this pass
+describe the player's world and make no claims about real history; the final review read them for that.

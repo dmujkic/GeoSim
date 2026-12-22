@@ -90,7 +90,7 @@ Later events now follow the player's world: fact flags with mention words and a 
 
 Plan 5 (`docs/superpowers/plans/2026-12-21-plan-5-phase3-content.md`) added phase 3 "Thaw and brinkmanship" (1956–1962): 32 events (variants for worlds without Israel or without the Warsaw Pact), 11 encyclopedia entries, Hungary, Cuba, Ghana, the Congo and Algeria as countries, a 1956–1962 map, and a starting world derived from phase 2's historical end through a transition. Every event was checked independently and every fix re-checked; see `docs/research/phase3-fact-check.md`. The explorer now carries choices from all earlier phases forward. Open:
 
-- ~~Eleven phase 3 events offered only one real option.~~ Research in FRUS and other sources found real alternatives for ten (Wilson and Humphrey on Suez, Senator Russell on treaties, the NLM's federal constitution for Ghana, Mansfield's UN route for Lebanon, Peng's supporters at Lushan, Norstad's line on Berlin, Suslov's limited aid to China, Bonsal on Cuba, Bowles and the Pentagon on the Bay of Pigs, Clay's bulldozers in Berlin). Kenya's January 1960 conference still lacks a sourced alternative.
+- ~~Eleven phase 3 events offered only one real option.~~ Research in FRUS and other sources found real alternatives for ten (Wilson and Humphrey on Suez, Senator Russell on treaties, the NLM's federal constitution for Ghana, Mansfield's UN route for Lebanon, Peng's supporters at Lushan, Norstad's line on Berlin, Suslov's limited aid to China, Bonsal on Cuba, Bowles and the Pentagon on the Bay of Pigs, Clay's bulldozers in Berlin). ~~Kenya's January 1960 conference still lacks a sourced alternative.~~ Done in the consequences pass: the United Party's objection and Lord Salisbury's restricted franchise, from Hansard.
 - The Checkpoint standoff's month is not in its source; its window spans September to December 1961.
 - The final review of plan 5 found phase 3 texts that phase 2 choices made false (Beria or a Stalinist line in power, Taiwan's offshore islands given up, Suez never invaded), an Algerian war that never ended on some paths, the Mau Mau war still running on the historical path, colonies drawn as France or Britain after independence, and gaps in the explorer. All were fixed; a "Khrushchev leads" fact now makes the premise check enforce the Soviet texts.
 - ~~Wars from phase 2 deviations left running.~~ Phase 3 echoes now settle the Indochina and Korean wars in those worlds, and offer talks in a world that kept Algeria French. Only an explicit "fight on" in Algeria (1961) carries a war into phase 4, which plan 6 must pick up.
@@ -103,7 +103,7 @@ Plan 6 (`docs/superpowers/plans/2026-12-22-plan-6-phase4-content.md`) added phas
 
 - ~~The Vietnam War is still running at the end of 1972.~~ Phase 5 opens with the Paris Peace Accords and the fall of Saigon.
 - Several phase 4 events are skipped rather than replaced in worlds from earlier phases (no Vietnam events after a united communist Vietnam, no Prague Spring without a Warsaw Pact, no Six-Day War without Israel). Variants for those worlds would make them richer.
-- Indonesia 1965–66 and Biafra are not in the game; both are sensitive and would need careful sourcing.
+- ~~Indonesia 1965–66 and Biafra are not in the game.~~ Both are anchors since content 0.8.0, sourced from FRUS and checked independently.
 
 ## After plan 7
 
@@ -111,8 +111,29 @@ Plan 7 (`docs/superpowers/plans/2026-12-22-plan-7-phase5-content.md`) added phas
 
 - Phase 5 ends, as history did, with Soviet troops entering Afghanistan in December 1979. No war is started for it (the insurgents are not a country in the game); phase 6 must model the war and the American response (sanctions, the Olympic boycott, SALT II withdrawn, aid to the insurgents). The hostage crisis is also still running.
 - The map draws a unified Vietnam from April 1975 in every world, because CShapes has one unit for it from then on. In the one path where the South survives past April 1975 (bombers rushed in after phase 4's "bombing only"), the map shows it united a few months early.
-- Afghanistan is a monarchy at the start of 1973 and stays so on the map's labels until the 1978 revolution event; Daoud's coup of July 1973 has no event.
+- ~~Daoud's coup of July 1973 has no event.~~ It is an anchor since content 0.8.0.
 - Phase 5 alternatives feed few later phase 5 events (the airlift decides the embargo; a carrier in the Horn colours SALT II). Phase 6 should read more of them (Camp David or Geneva, the Shah kept out, Kabul cut off, China normalisation delayed).
 - The two systemic events for nuclear risk and a weakened Soviet bloc are not reached by any single deviation from history in this phase; only worlds far from history reach them.
 - The Helsinki Final Act has no sourced Soviet alternative, so its decider is the United States.
 
+
+## After the consequences pass (content 0.8.0)
+
+Every non-historical choice in phases 1–5 now changes something later ("In your world" notes, outcome branches,
+closed options, variants and echoes), and `content:check` warns when one does not. The explorer also plays
+every option of events that fire only off history (systemic events, echoes, variants) on each deviation path
+and in the worlds carried into the next phase, so notes about their choices are checked too; `content:check`
+now takes about three minutes. Open:
+
+- `content:check` keeps five warnings, each deliberate: `nicaragua_1979:oas_force` (June 1979) has no later
+  Latin American event to change, and the 1970s bloc crisis (`bloc_crisis_1970s`) is reached by no single
+  deviation, so its own note and the two Helsinki notes about its choices are never seen by the explorer.
+  Phase 6 should read `oas_force_proposed` (relations with the Sandinistas) and the phase 5 choices listed
+  under "After plan 7".
+- Branches that need two independent deviations were removed as dead content; the explorer still sees only
+  one deviation per phase (plus off-history events' options). Multi-deviation worlds are covered only by the
+  random playthroughs in `real-content.test.ts`.
+- Some events can show several notes at once (Soviet Afghanistan up to four, the Congo two). The engine shows
+  them all; if play-testing finds that heavy, cap or merge them.
+- `content:check:production` warns about notes and branches that read flags only draft events set; with no
+  drafts left this is quiet again, but new drafts will bring such warnings back until they are verified.

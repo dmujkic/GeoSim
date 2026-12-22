@@ -58,3 +58,20 @@ was a ban on American exports, not a total trade embargo; the event now says so.
 Four new echoes settle the Indochina and Korean wars in worlds where phase 2 left them running, and
 Algeria's future in worlds that kept it French or negotiated from 1954. An independent agent checked their
 statements about real history (14 of 14 supported).
+
+## Consequences pass (content 0.8.0)
+
+- **New echo `soviet_answer_without_cuba`** (Moscow's answer after a successful Bay of Pigs). The independent
+  check found two claims without a source: the Vienna summit and the April 1961 date of the invasion. Two
+  Office of the Historian pages were added ("Travels of the President: John F. Kennedy" and "The Bay of Pigs
+  Invasion and its Aftermath"), and the re-check found both supported. The re-check also noted that the summit
+  (3–4 June 1961) falls inside the event's month, so "is about to meet" became "meets … this month".
+- **Kenya, January 1960.** The last phase 3 decision without a sourced alternative now has one. In the House
+  of Lords debate of 28 March 1960 on the conference report (Hansard, HL Deb vol 222), Lord Hastings said the
+  all-European United Party of Group Captain Briggs "thought that the proposals were a disaster", and Lord
+  Salisbury argued for starting "with a more restricted electorate of educated and responsible people" and
+  broadening it gradually. The option is now "Go slower, with a restricted franchise" (`plausibility: real`).
+  A separate agent re-checked both quotes as exact and fair; on its advice the description says "the
+  all-European United Party" and "moving quickly towards majority rule".
+
+All phase 3 events are `ai-verified`.
