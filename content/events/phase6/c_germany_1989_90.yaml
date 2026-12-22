@@ -40,7 +40,7 @@ events:
         border troops had orders not to use their weapons at the border.
     historiansDebate: >-
       The Wall's opening was partly an accident: the regulation was meant to take effect the next day, and the
-      spokesman's answer was an assumption. Documents from Moscow, Washington, London and Paris show that the
+      spokesman's answer was an assumption. Soviet, American and European documents show that the
       leaders of the great powers greeted it with more anxiety than joy. Thatcher had told Gorbachev in September
       that Britain and Western Europe were "not interested in the unification of Germany".
     whatHappened: >-
@@ -148,13 +148,16 @@ events:
       in Moscow on 12 September, capped Germany's armed forces at 370,000, required all Soviet forces to leave by
       the end of 1994 and barred foreign forces and nuclear weapons from the former East Germany; Germany
       confirmed its border with Poland. The four Allies gave up their rights in Germany, and unification took
-      effect on 3 October 1990. The last Soviet troops left in August 1994.
+      effect on 3 October 1990. The last Russian (formerly Soviet) troops left at the end of August 1994.
     sources:
       - citation: 'National Security Archive, "The Washington/Camp David Summit 1990: From the Secret Soviet, American and German Files", Briefing Book (2020), eds. Svetlana Savranskaya and Thomas Blanton'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2020-06-02/washington-camp-david-summit-30-years-ago
         accessed: 2026-12-22
       - citation: 'Wikipedia, "Treaty on the Final Settlement with Respect to Germany"'
         url: https://en.wikipedia.org/wiki/Treaty_on_the_Final_Settlement_with_Respect_to_Germany
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Arkhyz"'
+        url: https://en.wikipedia.org/wiki/Arkhyz
         accessed: 2026-12-22
     codexLinks: [nato, mikhail_gorbachev, helmut_kohl, george_hw_bush]
     review: { status: draft }
@@ -166,7 +169,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          In a mountain lodge in the Caucasus, Gorbachev and Kohl shake hands on it. Soviet troops will go home over
+          At Arkhyz, in the Caucasus mountains, Gorbachev and Kohl shake hands on it. Soviet troops will go home over
           four years, West German money will help them, and on 3 October Germany is one country again.
         effects: { world.tension: -5, world.nuclearRisk: -2, SUN.stability: -4, relations.DEU:SUN: 15, relations.SUN:USA: 5 }
         later:

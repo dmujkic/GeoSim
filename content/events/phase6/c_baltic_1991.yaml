@@ -49,13 +49,16 @@ events:
       - citation: 'Wikipedia, "January Events"'
         url: https://en.wikipedia.org/wiki/January_Events
         accessed: 2026-12-22
+      - citation: 'Wikipedia, "1991 Soviet coup attempt"'
+        url: https://en.wikipedia.org/wiki/1991_Soviet_coup_attempt
+        accessed: 2026-12-22
     codexLinks: [mikhail_gorbachev, boris_yeltsin, george_hw_bush, nicolae_ceausescu]
     review: { status: draft }
     options:
       - id: halt
         label: Halt the operation
         description: Stop short of the parliament, and deny that Moscow ever ordered the assault.
-        proposedBy: Boris Yeltsin, who condemned the violence from Tallinn
+        proposedBy: Mikhail Gorbachev, who said he had not authorised the assault
         historical: true
         plausibility: real
         outcomeText: >-
@@ -78,8 +81,8 @@ events:
         setFlags: [vilnius_crackdown, baltic_presidential_rule]
       - id: negotiate
         label: Negotiate a way out
-        description: Withdraw the special units and open talks with the Baltic governments on their future, as Yeltsin urges.
-        proposedBy: Boris Yeltsin
+        description: Withdraw the special units and open talks with the Baltic governments on their future, whose independence Yeltsin has backed.
+        proposedBy: Boris Yeltsin, who backed Baltic independence in Tallinn
         plausibility: real
         plausibilityNote: >-
           On 13 January Yeltsin, in Tallinn, backed Baltic independence and condemned the army's violence in

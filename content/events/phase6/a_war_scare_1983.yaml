@@ -14,8 +14,8 @@ events:
         features such as fresh nuclear release procedures and a radio-silent airlift of troops to Europe. On the
         morning of 5 November Lieutenant General Leonard Perroots, intelligence chief of US Air Forces in Europe,
         read a National Security Agency report that the fighter-bomber divisions of the Soviet forces in East
-        Germany had been placed on heightened alert, with aircraft loaded and held at 30 minutes' readiness to
-        strike. He took it to the commander, General Billy Minter.
+        Germany had been placed on heightened alert, with one squadron in each regiment ordered to arm its
+        aircraft and stand at 30 minutes' readiness. He took it to the commander, General Billy Minter.
       actors: [Leonard Perroots, Billy Minter, Ronald Reagan, Yuri Andropov]
       background: >-
         Soviet leaders feared that the West might strike without warning, and Yuri Andropov launched Operation
@@ -29,7 +29,8 @@ events:
       President's Foreign Intelligence Advisory Board, declassified in 2015, concluded that the United States
       "may have inadvertently placed our relations with the Soviet Union on a hair trigger", and called
       Perroots's decision "fortuitous, if ill-informed": he had acted out of instinct, without guidance on Soviet
-      fears.
+      fears. Sceptics, relying on Politburo minutes that never mention Able Archer, have argued that the
+      "purported crisis" of 1983 "did not exist at all".
     whatHappened: >-
       Perroots told Minter that there was insufficient evidence to justify raising the real alert posture, and
       the exercise ended without incident. Later intelligence showed that the alert had involved all units of the
@@ -84,7 +85,7 @@ events:
     decider: DEU
     requires: { all: [{ flag: nato_founded }, { flag: germany_divided }, { flag: west_germany_in_nato }] }
     title: The missile vote
-    summary: Four years of talks in Geneva have failed, and NATO's deadline has come. The Bundestag must vote on stationing American Pershing II and cruise missiles in West Germany.
+    summary: Two years of talks in Geneva have failed, and the four-year deadline NATO set in 1979 has come. The Bundestag must vote on stationing American Pershing II and cruise missiles in West Germany.
     inYourWorld:
       - if: { flag: able_archer_escalated }
         text: >-
@@ -100,8 +101,8 @@ events:
         estimated 1.3 million people demonstrated against the missiles across West Germany.
       actors: [Helmut Kohl, Helmut Schmidt, Yuri Andropov]
       background: >-
-        Chancellor Helmut Schmidt had raised the danger of the SS-20s in 1977 and wanted rearmament only as far
-        as needed for a safe balance, paired with arms control. Much of his own party, the SPD, came to oppose
+        In a 1977 speech in London, Chancellor Helmut Schmidt warned that Soviet medium-range missiles, left out
+        of arms control, threatened the balance in Europe. He wanted rearmament only as far as needed for a safe balance, paired with arms control. Much of his own party, the SPD, came to oppose
         the deployment. The Greens, the party of the peace movement, entered the Bundestag in March 1983.
     historiansDebate: >-
       In the debate Kohl said the vote decided how peace and freedom could be secured in Germany and Western
@@ -110,7 +111,7 @@ events:
       Treaty of December 1987, in which both superpowers agreed to destroy all their nuclear intermediate-range
       weapons with ranges between 500 and 5,500 kilometres.
     whatHappened: >-
-      On 22 November 1983 the Bundestag approved the deployment, by 296 votes to 226 with one abstention, after
+      On 22 November 1983 the Bundestag approved the deployment, by 286 votes to 225 with one abstention, after
       the SPD and the Greens moved to reject it. The next day the Soviet Union broke off the Geneva talks. From
       1983 to 1987 the American missiles were stationed in Belgium, West Germany, Britain and Italy, and the
       Soviet Union deployed new short-range missiles in East Germany and Czechoslovakia.
@@ -120,6 +121,12 @@ events:
         accessed: 2026-12-22
       - citation: 'Deutscher Bundestag, Textarchiv, "Kalenderblatt: NATO-Doppelbeschluss" (2023)'
         url: https://www.bundestag.de/dokumente/textarchiv/2023/kw46-kalenderblatt-nato-doppelbeschluss-978072
+        accessed: 2026-12-22
+      - citation: 'Deutscher Bundestag, Plenarprotokoll 10/36, Stenographischer Bericht der 36. Sitzung, 22. November 1983 (namentliche Abstimmung über Drucksache 10/620)'
+        url: https://dserver.bundestag.de/btp/10/10036.pdf
+        accessed: 2026-12-22
+      - citation: 'Arms Control Association, "The Intermediate-Range Nuclear Forces (INF) Treaty at a Glance"'
+        url: https://www.armscontrol.org/factsheets/intermediate-range-nuclear-forces-inf-treaty-glance
         accessed: 2026-12-22
     codexLinks: [nato, helmut_kohl, inf_treaty]
     review: { status: draft }

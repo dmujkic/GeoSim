@@ -21,8 +21,8 @@ events:
     historiansDebate: >-
       An American analyst at the time called the choice a "generational succession" and credited Gorbachev's rise
       to his skill at consensus politics. Grishin later blamed younger party leaders, who he said backed Gorbachev
-      for fear of losing their posts; historians weigh how much the absence of Gorbachev's potential opponents
-      mattered.
+      for fear of losing their posts; the absence of three potential opponents, abroad that day, is one reason
+      no one dissented.
     whatHappened: >-
       Foreign Minister Andrei Gromyko proposed Gorbachev, praising his "human and business-like qualities", and no
       one dissented; the Central Committee elected him on 11 March 1985. Gorbachev forced his rival Grigory
@@ -64,11 +64,10 @@ events:
       - id: grishin
         label: Choose Grishin
         description: Keep the party in the hands of the old guard, with Moscow's party chief as leader.
-        proposedBy: the Politburo's old guard
-        plausibility: real
+        plausibility: speculative
         plausibilityNote: >-
-          Commentators in Chernenko's last months regarded Grishin, the Moscow party chief, as a possible
-          successor and an alternative to Gorbachev; in the event he did not put himself forward.
+          Commentators in Chernenko's last months saw Grishin as a possible successor, but no one put his name
+          forward; he backed Gorbachev at the session.
         outcomeText: >-
           The old men close ranks. Grishin promises continuity, and the stagnating economy is left as it is.
         effects: { world.tension: 1, SUN.stability: 1, SUN.economy: -2 }
