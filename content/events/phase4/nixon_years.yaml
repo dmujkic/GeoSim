@@ -33,7 +33,7 @@ events:
         url: https://history.state.gov/milestones/1961-1968/tet
         accessed: 2026-12-22
     codexLinks: [richard_nixon, henry_kissinger]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase4-fact-check.md." }
     options:
       - id: vietnamize
         label: Withdraw slowly and build up the South
@@ -92,7 +92,7 @@ events:
         url: https://history.state.gov/milestones/1969-1976/rapprochement-china
         accessed: 2026-12-22
     codexLinks: [leonid_brezhnev, zhou_enlai]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase4-fact-check.md." }
     options:
       - id: talks
         label: Meet Zhou and agree a ceasefire
@@ -130,14 +130,14 @@ events:
         Brandt, chancellor since 1969, has met his East German counterpart Willi Stoph at Erfurt. His policy of
         "change through rapprochement", proposed by Egon Bahr in 1963, breaks with the Christian Democrats, who
         refused contact with East Germany.
-      actors: [Willy Brandt, Egon Bahr, Leonid Brezhnev]
+      actors: [Willy Brandt, Egon Bahr, Willi Stoph]
       background: >-
         Under the Hallstein Doctrine, West Germany broke off relations with any country that recognised East
-        Germany. By the late 1960s it was widely seen as unworkable, and American policymakers, notably Henry
+        Germany. By the 1960s it was clear the policy could not last forever, and American policymakers, notably Henry
         Kissinger, urged Bonn to be more flexible.
     historiansDebate: >-
-      Brandt won the Nobel Peace Prize in 1971 for his efforts. Ostpolitik did not loosen West Germany's ties
-      with Western Europe, the United States or NATO.
+      Brandt won the Nobel Peace Prize in 1971 for his efforts. He stressed that Ostpolitik did not neglect West
+      Germany's close ties with Western Europe, the United States or NATO.
     whatHappened: >-
       In 1970 Brandt signed the Treaty of Moscow, renouncing the use of force and recognising Europe's existing
       borders, and later that year the Treaty of Warsaw.
@@ -149,7 +149,7 @@ events:
         url: https://history.state.gov/milestones/1969-1976/detente
         accessed: 2026-12-22
     codexLinks: [willy_brandt]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase4-fact-check.md." }
     options:
       - id: sign_treaties
         label: Sign with Moscow and Warsaw
@@ -164,10 +164,10 @@ events:
         setFlags: [ostpolitik_treaties]
       - id: hallstein
         label: Keep the Hallstein line
-        description: Refuse to recognise East Germany or the postwar borders, as the Christian Democrats had.
-        proposedBy: The Christian Democratic opposition
+        description: Refuse contact with East Germany and keep the Hallstein Doctrine, as earlier governments had.
+        proposedBy: The Christian Democratic-led governments of 1949–69
         plausibility: real
-        plausibilityNote: From 1949 to 1969 Christian Democratic governments had refused any contact with East Germany under the Hallstein Doctrine.
+        plausibilityNote: From 1949 to 1969 Christian Democratic-led governments had refused any contact with East Germany and, from 1957, applied the Hallstein Doctrine.
         outcomeText: >-
           Bonn holds to its claims. The East stays closed, and Washington's détente goes on without West
           Germany.

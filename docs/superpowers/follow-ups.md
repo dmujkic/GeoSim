@@ -96,3 +96,11 @@ Plan 5 (`docs/superpowers/plans/2026-12-21-plan-5-phase3-content.md`) added phas
 - ~~Wars from phase 2 deviations left running.~~ Phase 3 echoes now settle the Indochina and Korean wars in those worlds, and offer talks in a world that kept Algeria French. Only an explicit "fight on" in Algeria (1961) carries a war into phase 4, which plan 6 must pick up.
 - ~~Algeria after phase 2's talks; map labels by date.~~ An echo now settles Algeria's future in that world, and map entries can depend on a flag (`ifFlag`): Ghana and Algeria are drawn as their own countries only once independent in the player's world.
 - A world in which the Bay of Pigs succeeded with American air support skips the missile crisis (Castro is gone). A variant for that Cuba (a Soviet answer elsewhere, Berlin perhaps) would make the path richer than a gap.
+
+## After plan 6
+
+Plan 6 (`docs/superpowers/plans/2026-12-22-plan-6-phase4-content.md`) added phase 4 "Upheaval" (1963–1972): 22 events, 9 encyclopedia entries, Chile and Bangladesh as countries (Bangladesh drawn only once independent in the player's world), a 1963–1972 map, and real alternatives from FRUS for most decisions; see `docs/research/phase4-fact-check.md`. Open:
+
+- The Vietnam War is still running at the end of 1972 on the historical path, as in real history. Phase 5 must open with it (the Paris Peace Accords of 1973 and the fall of Saigon in 1975), and handle worlds where it ended earlier or never began.
+- Several phase 4 events are skipped rather than replaced in worlds from earlier phases (no Vietnam events after a united communist Vietnam, no Prague Spring without a Warsaw Pact, no Six-Day War without Israel). Variants for those worlds would make them richer.
+- Indonesia 1965–66 and Biafra are not in the game; both are sensitive and would need careful sourcing.

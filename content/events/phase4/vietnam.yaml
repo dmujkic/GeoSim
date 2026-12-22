@@ -32,7 +32,7 @@ events:
         url: https://history.state.gov/milestones/1961-1968/gulf-of-tonkin
         accessed: 2026-12-22
     codexLinks: [ngo_dinh_diem, john_f_kennedy, cia]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase4-fact-check.md." }
     options:
       - id: let_coup_happen
         label: Let the generals act
@@ -89,7 +89,7 @@ events:
         url: https://en.wikipedia.org/wiki/Gulf_of_Tonkin_incident
         accessed: 2026-12-22
     codexLinks: [lyndon_b_johnson, robert_mcnamara]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase4-fact-check.md." }
     options:
       - id: resolution
         label: Ask Congress for broad powers
@@ -154,7 +154,7 @@ events:
         url: https://history.state.gov/historicaldocuments/frus1964-68v01/d370
         accessed: 2026-12-22
     codexLinks: [lyndon_b_johnson, robert_mcnamara]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase4-fact-check.md." }
     options:
       - id: escalate
         label: Bomb the North and send ground troops
@@ -176,9 +176,9 @@ events:
       - id: bombing_only
         label: Bomb, but keep American troops out of the jungle war
         description: Pressure Hanoi from the air and leave the fighting in the countryside to the South Vietnamese army.
-        proposedBy: Ambassador Maxwell Taylor, who opposed American troops in a counter-guerrilla role
+        proposedBy: Ambassador Maxwell Taylor (on ground troops) and McGeorge Bundy (on graduated air reprisals)
         plausibility: real
-        plausibilityNote: On 22 February 1965 Taylor cabled that the American soldier "is not suitable guerrilla fighter for Asian forests and jungles", though he accepted a Marine battalion to protect the Da Nang base.
+        plausibilityNote: Bundy's memo of 7 February 1965 recommended graduated air reprisals as the most promising course; on 22 February Taylor cabled that the American soldier "is not suitable guerrilla fighter for Asian forests and jungles", though he was willing to recommend a Marine battalion landing team at Da Nang.
         outcomeText: >-
           The bombing goes on for months. The South Vietnamese army keeps losing, and the pressure for troops
           only grows.
