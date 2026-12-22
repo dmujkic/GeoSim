@@ -1,0 +1,113 @@
+events:
+  - id: chinese_bomb
+    type: anchor
+    window: { from: 1964-09, to: 1964-09 }
+    location: { country: CHN, point: [88.4, 41.5] }
+    decider: USA
+    requires: { flag: prc_proclaimed }
+    title: China's bomb
+    summary: American intelligence expects the People's Republic to test its first atomic bomb soon. Should the United States try to stop it?
+    context:
+      whyNow: >-
+        China's nuclear programme, begun in 1955, has continued without Soviet help since relations between the
+        two communist powers cooled. A test site has been built at Lop Nur in Xinjiang, and a first test looks
+        imminent.
+      actors: [Lyndon B. Johnson, Mao Zedong, Zhou Enlai]
+      background: >-
+        In the 1950s the Soviet Union had agreed to share defence technology with China, but Sino-Soviet
+        relations cooled in 1958–59 and Soviet help ended.
+    historiansDebate: >-
+      The test influenced the People's Republic's eventual recognition at the UN seven years later, and led
+      Taiwan to pursue secret nuclear weapons of its own until 1988.
+    whatHappened: >-
+      American leaders had decided against military strikes on China's nuclear facilities. China tested its
+      first bomb, a 22-kiloton fission device, at Lop Nur on 16 October 1964, becoming the fifth nuclear power.
+      Zhou Enlai announced it the same day, denouncing American "nuclear blackmail".
+    sources:
+      - citation: 'Wikipedia, "596 (nuclear test)"'
+        url: https://en.wikipedia.org/wiki/596_(nuclear_test)
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "The Limited Test Ban Treaty, 1963"'
+        url: https://history.state.gov/milestones/1961-1968/limited-ban
+        accessed: 2026-12-22
+    codexLinks: [mao_zedong, zhou_enlai]
+    review: { status: draft }
+    options:
+      - id: no_strike
+        label: Do not strike
+        description: Accept that China will test, and step up intelligence on its programme.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The mushroom cloud rises over Lop Nur. China is a nuclear power, and Asia's balance shifts.
+        effects: { world.nuclearRisk: 3, CHN.stability: 5 }
+        setFlags: [china_bomb]
+        setCountry: { CHN: { nuclear: true } }
+      - id: strike
+        label: Strike China's nuclear facilities
+        description: Destroy the test site and the plants before the first test.
+        plausibility: real
+        plausibilityNote: American leaders considered military strikes on China's nuclear facilities before deciding against them.
+        outcomeText: >-
+          The raid destroys the test site, but Beijing promises revenge, and Moscow warns Washington. The bomb is
+          delayed, not prevented.
+        effects: { world.tension: 10, world.nuclearRisk: 6, relations.CHN:USA: -30, relations.SUN:USA: -10 }
+        setFlags: [china_bomb_struck]
+        later:
+          - { in: 24m, setFlags: [china_bomb], setCountry: { CHN: { nuclear: true } }, effects: { world.nuclearRisk: 2 } }
+
+  - id: india_pakistan_1965
+    type: anchor
+    window: { from: 1965-09, to: 1965-09 }
+    location: { country: IND, point: [74.8, 34.08] }
+    decider: USA
+    requires: { flag: india_partitioned }
+    title: War over Kashmir again
+    summary: Pakistan's army has tried to take Kashmir by force, and India has struck back. Both sides fight with American weapons. What should Washington do?
+    context:
+      whyNow: >-
+        Fighting along the border flared in early 1965, and in August the Pakistani army tried to take Kashmir
+        by force. The attempt failed and the war has reached a stalemate. India has asked the UN to end it.
+      actors: [Lyndon B. Johnson]
+      background: >-
+        The United States saw Pakistan, a member of SEATO and the Baghdad Pact, as an ally, and had supplied it
+        with arms. After China's victory over India in their border war of 1962, the United States and Britain
+        sent military supplies to India too, and India also turned to the Soviet Union.
+    historiansDebate: >-
+      The war engaged the United States and the Soviet Union in ways that shaped later superpower involvement in
+      South Asia; it did not resolve the dispute over Kashmir.
+    whatHappened: >-
+      The UN Security Council called for a ceasefire on 20 September 1965, and the United States and Britain
+      supported it by cutting off arms supplies to both sides, which hurt the weaker Pakistan more. India
+      accepted the ceasefire on 21 September and Pakistan on 22 September. At Tashkent in January 1966, with
+      the Soviet Union mediating, both withdrew their armies.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The India-Pakistan War of 1965"'
+        url: https://history.state.gov/milestones/1961-1968/india-pakistan-war
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Indo-Pakistani war of 1965"'
+        url: https://en.wikipedia.org/wiki/Indo-Pakistani_war_of_1965
+        accessed: 2026-12-22
+    codexLinks: [princely_states]
+    review: { status: draft }
+    options:
+      - id: arms_cutoff
+        label: Cut off arms to both and back the UN
+        description: Stop arms supplies to India and Pakistan alike, and support the Security Council's call for a ceasefire.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The guns fall silent within days. Pakistan feels betrayed by its ally, and Moscow wins credit as the
+          peacemaker at Tashkent.
+        effects: { relations.PAK:USA: -10, relations.IND:SUN: 5, IND.stability: -2, PAK.stability: -5 }
+        setFlags: [indopak_1965_ceasefire]
+      - id: back_pakistan
+        label: Stand by Pakistan
+        description: Keep supplying Pakistan as a treaty ally, while urging a ceasefire.
+        plausibility: speculative
+        plausibilityNote: Pakistan was a member of SEATO and the Baghdad Pact, but the fighting was against India, not a communist power.
+        outcomeText: >-
+          The war drags on for weeks. India turns firmly toward Moscow, and the subcontinent is split between the
+          superpowers.
+        effects: { relations.PAK:USA: 10, relations.IND:USA: -20, relations.IND:SUN: 15, world.tension: 3 }
+        setFlags: [indopak_1965_us_backs_pakistan]

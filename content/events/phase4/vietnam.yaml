@@ -1,0 +1,184 @@
+events:
+  - id: diem_coup
+    type: anchor
+    window: { from: 1963-08, to: 1963-08 }
+    location: { country: RVN, point: [106.7, 10.78] }
+    decider: USA
+    requires: { all: [{ flag: vietnam_partitioned }, { not: { flag: vietnam_united_communist } }] }
+    title: What to do about Diệm
+    summary: South Vietnamese generals are plotting against President Ngô Đình Diệm. Should Washington let them go ahead?
+    context:
+      whyNow: >-
+        Diệm's government is increasingly seen as repressive, above all after its violent crackdown on Buddhist
+        protests, and the Kennedy administration has grown convinced that he cannot unite South Vietnam against
+        communism. A group of army officers is planning a coup.
+      actors: [John F. Kennedy, Ngô Đình Diệm, Henry Cabot Lodge Jr., Frederick Nolting]
+      background: >-
+        The Viet Cong insurgency in the South had grown since 1959. Diệm's rural policies and his reluctance on
+        land reform had only bolstered support for the Viet Cong in the countryside.
+    historiansDebate: >-
+      The decision to support the coup stemmed from the conviction that Diệm could not unite South Vietnam
+      against communism; but the post-Diệm South proved no more stable than it had been before his ouster.
+    whatHappened: >-
+      Cable 243 told Ambassador Lodge that it was American policy not to try to stop a coup; the CIA's liaison
+      told the plotters the United States would not intervene. General Dương Văn Minh's coup began on
+      1 November 1963, and Diệm and his brother Nhu were killed the next day. Three weeks later Kennedy was
+      assassinated.
+    sources:
+      - citation: 'Wikipedia, "1963 South Vietnamese coup"'
+        url: https://en.wikipedia.org/wiki/1963_South_Vietnamese_coup
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "U.S. Involvement in the Vietnam War: the Gulf of Tonkin and Escalation, 1964"'
+        url: https://history.state.gov/milestones/1961-1968/gulf-of-tonkin
+        accessed: 2026-12-22
+    codexLinks: [ngo_dinh_diem, john_f_kennedy, cia]
+    review: { status: draft }
+    options:
+      - id: let_coup_happen
+        label: Let the generals act
+        description: Tell the plotters that the United States will not try to stop a coup.
+        proposedBy: The Kennedy administration, in Cable 243
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Diệm falls and is killed. Saigon celebrates briefly, then one general replaces another.
+        effects: { RVN.stability: -15, world.tension: 1 }
+        setFlags: [diem_overthrown]
+      - id: live_with_diem
+        label: Live with Diệm
+        description: Keep supporting Diệm and press him quietly for reforms.
+        proposedBy: Ambassador Frederick Nolting
+        plausibility: real
+        plausibilityNote: Nolting argued, "We should take it slow and easy and see if we can live with the Diem government."
+        outcomeText: >-
+          Diệm stays, and so do the protests. The war in the countryside goes no better, but Saigon has one
+          government, not a carousel of generals.
+        effects: { RVN.stability: -5, RVN.freedom: -5 }
+        setFlags: [diem_kept]
+
+  - id: gulf_of_tonkin
+    type: anchor
+    window: { from: 1964-08, to: 1964-08 }
+    location: { country: VNM, point: [107.5, 19.5] }
+    decider: USA
+    requires: { all: [{ flag: vietnam_partitioned }, { not: { flag: vietnam_united_communist } }] }
+    title: Attack in the Gulf of Tonkin
+    summary: Two American destroyers report attacks by North Vietnamese boats. President Johnson must decide how to respond.
+    context:
+      whyNow: >-
+        South Vietnam remains politically unstable and keeps losing ground, and the Johnson administration
+        believes escalation may be the only solution. American destroyers support South Vietnamese raids on the North's coast. The Maddox
+        reported an attack by patrol boats on 2 August 1964, and a second attack on 4 August.
+      actors: [Lyndon B. Johnson, Robert McNamara]
+      background: >-
+        After the Geneva Conference of 1954 divided Vietnam, the United States supported Diệm when he refused to
+        hold the elections meant to reunite the country, which the communists seemed likely to win. By 1959 the
+        Viet Cong had begun a large-scale insurgency in the South.
+    historiansDebate: >-
+      Doubts about the second attack were raised from 1964; years later it was shown conclusively never to have
+      happened, and the administration had relied on wrongly interpreted intercepts.
+    whatHappened: >-
+      Johnson asked Congress for authority to defend American forces in Southeast Asia. On 7 August 1964 the
+      Senate passed the Gulf of Tonkin Resolution with two votes against and the House unanimously. It became
+      the legal basis for the Johnson and Nixon administrations' conduct of the war.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "U.S. Involvement in the Vietnam War: the Gulf of Tonkin and Escalation, 1964"'
+        url: https://history.state.gov/milestones/1961-1968/gulf-of-tonkin
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Gulf of Tonkin incident"'
+        url: https://en.wikipedia.org/wiki/Gulf_of_Tonkin_incident
+        accessed: 2026-12-22
+    codexLinks: [lyndon_b_johnson, robert_mcnamara]
+    review: { status: draft }
+    options:
+      - id: resolution
+        label: Ask Congress for broad powers
+        description: Retaliate, and ask Congress to authorise any measures needed to defend American forces in Southeast Asia.
+        proposedBy: Lyndon B. Johnson
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Congress agrees almost unanimously. The President now has the authority he needs for a wider war.
+        effects: { world.tension: 3, USA.stability: 2, relations.CHN:USA: -3 }
+        setFlags: [tonkin_resolution]
+      - id: verify_first
+        label: Wait until the second attack is confirmed
+        description: Order an investigation of the second attack before any retaliation.
+        plausibility: speculative
+        plausibilityNote: Doubts about the second attack were expressed from 1964 onward.
+        outcomeText: >-
+          The investigation finds no clear evidence. Hawks accuse the President of weakness, and the moment for
+          a blank cheque from Congress passes.
+        effects: { USA.stability: -3, world.tension: -1 }
+        setFlags: [tonkin_investigated]
+
+  - id: vietnam_escalation
+    type: anchor
+    window: { from: 1965-02, to: 1965-02 }
+    location: { country: RVN, point: [108.2, 16.07] }
+    decider: USA
+    requires: { all: [{ flag: vietnam_partitioned }, { not: { flag: vietnam_united_communist } }] }
+    title: Bomb the North, send the troops?
+    summary: The South Vietnamese army is losing. Johnson's advisers propose bombing the North and sending American combat troops.
+    context:
+      whyNow: >-
+        South Vietnam continues to suffer political instability and military losses, and its troops are
+        generally ineffective. Johnson and his advisers believe Hanoi will weaken in the face of stepped-up
+        bombing.
+      actors: [Lyndon B. Johnson, Robert McNamara, Ho Chi Minh]
+      background: >-
+        The bombing campaign's aims would be to boost South Vietnam's morale, force the North to stop sending
+        soldiers and supplies south, and destroy its transport, industry and air defences.
+    historiansDebate: >-
+      The bombing was hampered by restraints the Cold War imposed on the United States and by the aid North
+      Vietnam received from its communist allies; it is widely counted a strategic failure.
+    whatHappened: >-
+      Johnson ordered Operation Rolling Thunder, which ran from 2 March 1965 to 31 October 1968, and authorised
+      the first of many deployments of ground combat troops to fight the Viet Cong in the countryside.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "U.S. Involvement in the Vietnam War: the Gulf of Tonkin and Escalation, 1964"'
+        url: https://history.state.gov/milestones/1961-1968/gulf-of-tonkin
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Operation Rolling Thunder"'
+        url: https://en.wikipedia.org/wiki/Operation_Rolling_Thunder
+        accessed: 2026-12-22
+    codexLinks: [lyndon_b_johnson, robert_mcnamara, ho_chi_minh]
+    review: { status: draft }
+    options:
+      - id: escalate
+        label: Bomb the North and send ground troops
+        description: Start a sustained bombing campaign and deploy American combat troops.
+        proposedBy: Lyndon B. Johnson and his advisers
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The bombers fly north, and the Marines land at Da Nang. America is at war in Vietnam.
+        effects: { world.tension: 4, USA.stability: -2, USA.economy: -2, relations.CHN:USA: -5, relations.SUN:USA: -5 }
+        setFlags: [vietnam_war_american]
+        startWar: { id: vietnam_war, sides: [[USA, RVN], [VNM]], casualties: 5000 }
+        branches:
+          - if: { flag: tonkin_investigated }
+            outcomeText: >-
+              Without a blank cheque from Congress, Johnson must fight for every troop deployment. The war begins
+              anyway, but America goes in divided from the first day.
+            effects: { USA.stability: -4 }
+      - id: bombing_only
+        label: Bomb, but send no ground troops
+        description: Pressure Hanoi from the air and leave the ground war to the South Vietnamese army.
+        plausibility: speculative
+        outcomeText: >-
+          The bombing goes on for months. The South Vietnamese army keeps losing, and the pressure for troops
+          only grows.
+        effects: { world.tension: 2, RVN.stability: -8, relations.CHN:USA: -3 }
+        setFlags: [vietnam_bombing_only]
+      - id: negotiate
+        label: Seek a negotiated settlement
+        description: Hold back from escalation and look for talks on a neutral South Vietnam.
+        plausibility: speculative
+        outcomeText: >-
+          Hanoi sees no reason to compromise while it is winning. Saigon's generals panic, and the South drifts
+          toward collapse.
+        effects: { RVN.stability: -15, USA.stability: -3, world.tension: -2 }
+        setFlags: [vietnam_talks_1965]
+        later:
+          - { in: 30m, setFlags: [vietnam_united_communist], effects: { world.decolonization: 2 }, setCountry: { RVN: { alignment: east, alignmentStrength: 40, government: communist } } }

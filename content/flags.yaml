@@ -250,3 +250,16 @@ flags:
   - { id: sino_soviet_frost, description: Moscow cut new aid to China but kept its old commitments }
   # Phase 4
   - { id: bangladesh_independent, description: Bangladesh became independent from Pakistan, fact: true, mentions: ["Bangladesh"] }
+  - { id: test_ban_treaty, description: The superpowers signed the Limited Test Ban Treaty }
+  - { id: test_ban_stalled, description: Test ban talks stalled over inspections }
+  - { id: diem_overthrown, description: Generals overthrew Diệm with American acquiescence, fact: true, mentions: ["Diệm's fall", "since Diệm's fall", "post-Diệm"] }
+  - { id: diem_kept, description: Washington kept supporting Diệm }
+  - { id: tonkin_resolution, description: Congress passed the Gulf of Tonkin Resolution, fact: true, mentions: ["Tonkin Resolution"] }
+  - { id: tonkin_investigated, description: Johnson waited for the second Tonkin attack to be confirmed }
+  - { id: vietnam_war_american, description: American combat troops are fighting in Vietnam, fact: true, mentions: ["American troops in Vietnam", "American war in Vietnam", "American soldiers in Vietnam", "the Marines in Vietnam"] }
+  - { id: vietnam_bombing_only, description: The United States bombed North Vietnam but sent no ground troops }
+  - { id: vietnam_talks_1965, description: The United States sought a negotiated settlement in Vietnam in 1965 }
+  - { id: china_bomb, description: China tested an atomic bomb, fact: true, mentions: ["China's bomb", "Chinese bomb", "nuclear China"] }
+  - { id: china_bomb_struck, description: The United States struck China's nuclear facilities }
+  - { id: indopak_1965_ceasefire, description: The United States cut off arms to India and Pakistan in 1965 }
+  - { id: indopak_1965_us_backs_pakistan, description: The United States stood by Pakistan in the 1965 war }

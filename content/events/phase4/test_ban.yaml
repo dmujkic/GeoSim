@@ -1,0 +1,54 @@
+events:
+  - id: test_ban_treaty
+    type: anchor
+    window: { from: 1963-07, to: 1963-07 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: USA
+    title: A ban on nuclear tests
+    summary: After the Cuban Missile Crisis, Washington, Moscow and London are close to a treaty on nuclear tests. How far should it go?
+    context:
+      whyNow: >-
+        The Cuban Missile Crisis of October 1962 compelled leaders in Washington and Moscow to pursue an
+        agreement more urgently. Talks on a comprehensive test ban had begun in 1958, but had foundered on
+        verification: the United States and Britain wanted on-site inspections, which the Soviets saw as a ruse
+        for spying. France exploded its first weapon in 1960, and China appeared close to building one.
+      actors: [John F. Kennedy, Nikita Khrushchev]
+      background: >-
+        Tests in the atmosphere had raised worldwide concern about radioactive fallout and led to activist
+        groups and public debate. Underground and atmospheric tests were equally useful for scientific purposes.
+    historiansDebate: >-
+      The treaty had little practical effect on the development and spread of nuclear weapons, but it set an
+      important precedent for arms control and was the first of several Cold War agreements on nuclear arms.
+    whatHappened: >-
+      Once both sides agreed to leave underground tests out, terms came quickly. The United States, the Soviet
+      Union and Britain signed the treaty in Moscow on 5 August 1963, banning nuclear tests in the atmosphere,
+      in space and under water; it came into force on 10 October.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Limited Test Ban Treaty, 1963"'
+        url: https://history.state.gov/milestones/1961-1968/limited-ban
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Partial Nuclear Test Ban Treaty"'
+        url: https://en.wikipedia.org/wiki/Partial_Nuclear_Test_Ban_Treaty
+        accessed: 2026-12-22
+    codexLinks: [john_f_kennedy, nikita_khrushchev]
+    review: { status: draft }
+    options:
+      - id: limited_ban
+        label: Sign a limited ban
+        description: Ban tests in the atmosphere, in space and under water, and leave underground tests out.
+        proposedBy: John F. Kennedy and Nikita Khrushchev
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The treaty is signed in Moscow. The fallout stops falling, and the two powers have shown they can agree.
+        effects: { world.nuclearRisk: -4, world.tension: -3, relations.SUN:USA: 8 }
+        setFlags: [test_ban_treaty]
+      - id: comprehensive
+        label: Hold out for a full ban with inspections
+        description: Insist on a ban on all tests, verified by on-site inspections.
+        plausibility: real
+        plausibilityNote: The United States and Britain had pushed for on-site inspections since the talks began in 1958; the Soviets refused them.
+        outcomeText: >-
+          Moscow refuses the inspectors, and the talks stall again. The tests in the atmosphere go on.
+        effects: { world.nuclearRisk: 2, relations.SUN:USA: -3 }
+        setFlags: [test_ban_stalled]

@@ -237,10 +237,12 @@ events:
         description: Keep the army in Algeria until the rebellion is crushed.
         plausibility: speculative
         outcomeText: >-
-          The war goes on into its eighth year. France is isolated at the United Nations, and the cost keeps
-          rising.
+          The war goes on into its eighth year. France is isolated at the United Nations, and by the end of 1962
+          a worn-out Paris gives up; Algeria becomes independent anyway.
         effects: { FRA.economy: -5, FRA.stability: -4, world.decolonization: -3, relations.FRA:USA: -5 }
         setFlags: [algeria_fought_on]
+        later:
+          - { in: 18m, endWar: algerian_war, setFlags: [algeria_independent], effects: { FRA.stability: -3, world.decolonization: 5 }, setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: one-party state } } }
 
   - id: algeria_negotiated
     type: echo
