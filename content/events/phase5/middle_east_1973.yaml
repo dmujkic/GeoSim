@@ -16,7 +16,7 @@ events:
         States to do the same.
       actors: [Richard Nixon, Henry Kissinger, Golda Meir, Anwar Sadat, Leonid Brezhnev]
       background: >-
-        Since 1969 every American peace effort had stalled. Sadat expelled Soviet advisers in 1972 and signalled
+        Since 1969 American peace efforts had mostly stalled. Sadat expelled Soviet advisers in 1972 and signalled
         through a back channel that Egypt would make peace if Israel withdrew from all the territories taken in
         1967. Nixon and Kissinger, backed by much of American intelligence, believed Egypt and Syria would not
         attack.
@@ -42,7 +42,7 @@ events:
       - id: airlift
         label: Airlift weapons to Israel
         description: Resupply the Israeli army by air, as Moscow is resupplying the Arabs.
-        proposedBy: Richard Nixon
+        proposedBy: Israel's request, agreed by Richard Nixon
         historical: true
         plausibility: real
         outcomeText: >-
@@ -52,10 +52,10 @@ events:
         setFlags: [yom_kippur_airlift, yom_kippur_war]
       - id: ceasefire_first
         label: Press for a ceasefire on the old lines
-        description: Hold back the weapons and work with Moscow for an immediate ceasefire.
+        description: Work with Moscow for an immediate ceasefire on the 1967 lines before sending arms.
         proposedBy: Henry Kissinger, at the start of the war
         plausibility: real
-        plausibilityNote: At the start of the war Kissinger proposed that the superpowers call for an end to the fighting and a return to the ceasefire lines; Egypt rejected it.
+        plausibilityNote: At the start of the war Kissinger proposed that the superpowers call for an end to the fighting and a return to the 1967 ceasefire lines; Egypt rejected it.
         outcomeText: >-
           Egypt refuses to stop while it is winning, and Israel's losses mount. When the ceasefire comes, Arab
           armies hold ground across the canal, and Israel feels abandoned.
@@ -167,9 +167,9 @@ events:
         setFlags: [shuttle_diplomacy]
       - id: consumers_front
         label: Unite the consumers against the cartel
-        description: Build a common front of oil-consuming countries to control prices and share supplies, without linking it to Israel.
+        description: Rely on a consumers' union and cartel of oil-importing countries to control prices, without linking the embargo to peace talks.
         plausibility: real
-        plausibilityNote: The administration promoted a consumers' union and a consumers' cartel to control oil pricing, with only partial success.
+        plausibilityNote: The administration promoted a consumers' union and a consumers' cartel to control oil pricing, with only partial success, but alongside its linked diplomacy rather than instead of it.
         outcomeText: >-
           The allies hesitate, each seeking its own deal. The embargo lasts longer, and the recession bites deeper.
         effects: { USA.economy: -10, GBR.economy: -4, FRA.economy: -4, JPN.economy: -6, world.tension: 1 }

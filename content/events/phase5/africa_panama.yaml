@@ -1,0 +1,178 @@
+events:
+  - id: angola_1975
+    type: anchor
+    window: { from: 1975-07, to: 1975-07 }
+    location: { country: AGO, point: [13.23, -8.84] }
+    decider: USA
+    title: Angola's civil war
+    summary: Portugal is leaving Angola, and the three independence movements are at war for power. Moscow arms the Marxist MPLA. Should Washington back its rivals?
+    context:
+      whyNow: >-
+        After the coup in Portugal of April 1974, Lisbon sought to give up its costly colonies. In January 1975 the
+        three Angolan movements signed the Alvor Agreement for independence and a shared government, but trust
+        broke down and the country descended into civil war. By the summer the Soviet-supported MPLA had pushed the
+        FNLA out of the capital, Luanda.
+      actors: [Gerald Ford, Henry Kissinger, Agostinho Neto, Holden Roberto, Jonas Savimbi]
+      background: >-
+        The MPLA, a Marxist movement led by Agostinho Neto, was centred on Luanda and had long ties to Cuba. The
+        FNLA of Holden Roberto, in the north, was close to Mobutu Sese Seko of neighbouring Zaire. UNITA, led by
+        Jonas Savimbi, was supported by the Ovimbundu, the country's largest ethnic group. China sent instructors
+        to the FNLA.
+    historiansDebate: >-
+      The Angola crisis strained relations between the superpowers during détente. Many in Congress were wary of
+      intervening abroad after Vietnam, others wanted to avoid any connection with South Africa, and others did not
+      think Angola mattered.
+    whatHappened: >-
+      The United States supplied aid and training to the FNLA and UNITA. Angola became independent on
+      11 November 1975. South African forces entered the south in October in support of UNITA, and Cuba sent
+      troops to stop them. Congress rejected Ford's request for more money, South Africa withdrew in spring 1976,
+      and the MPLA remained the government; UNITA fought on until Savimbi's death in 2002.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Angola Crisis 1974–75"'
+        url: https://history.state.gov/milestones/1969-1976/angola
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Angolan War of Independence"'
+        url: https://en.wikipedia.org/wiki/Angolan_War_of_Independence
+        accessed: 2026-12-22
+    codexLinks: [gerald_ford, henry_kissinger, fidel_castro]
+    review: { status: draft }
+    options:
+      - id: covert_aid
+        label: Arm the FNLA and UNITA
+        description: Send secret aid and training to the MPLA's rivals.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          American weapons reach the north and the south. Then South African columns drive on Luanda, Cuban troops
+          arrive to stop them, and Washington finds itself on the same side as apartheid. Congress cuts off the money.
+        effects: { world.tension: 4, relations.SUN:USA: -6, relations.CUB:USA: -5, USA.stability: -2, AGO.stability: -10 }
+        setFlags: [angola_independent, angola_covert_aid, cubans_in_angola]
+        setCountry: { AGO: { government: MPLA one-party state, alignment: east, alignmentStrength: 60 } }
+      - id: stay_out
+        label: Stay out
+        description: Leave Angola's civil war to the Angolans and press Moscow to do the same.
+        plausibility: speculative
+        outcomeText: >-
+          The MPLA takes Luanda and wins recognition across Africa. With no superpower rival to fight, the war in
+          the south stays smaller, and Washington avoids the apartheid connection.
+        effects: { world.tension: 1, relations.SUN:USA: -2, AGO.stability: 0 }
+        setFlags: [angola_independent]
+        setCountry: { AGO: { government: MPLA one-party state, alignment: east, alignmentStrength: 45 } }
+
+  - id: panama_canal_treaties
+    type: anchor
+    window: { from: 1977-09, to: 1977-09 }
+    location: { country: USA, point: [-79.68, 9.08] }
+    decider: USA
+    title: The Panama Canal
+    summary: Panama wants the canal. Negotiators have drafted treaties to hand it over, but many senators, and Ronald Reagan, oppose giving it up. Will President Carter sign?
+    context:
+      whyNow: >-
+        Draft agreements negotiated by Ellsworth Bunker from 1973 to 1976 formed the basis for new treaties with
+        Panama's leader, General Omar Torrijos. Carter, who had vowed in 1976 not to give up "practical control" of
+        the Canal Zone, was persuaded after his election by Sol Linowitz and Cyrus Vance to make the treaties a
+        priority.
+      actors: [Jimmy Carter, Omar Torrijos, Cyrus Vance, Strom Thurmond, Ronald Reagan]
+      background: >-
+        The United States had held permanent rights to the Canal Zone under a 1903 treaty that many Panamanians
+        questioned. A riot in 1964 over the right to fly Panama's flag in the zone briefly broke off relations.
+        Kissinger warned Ford in 1975 that if the negotiations failed there would be "riots all over Latin America".
+    historiansDebate: >-
+      Opponents such as Senator Strom Thurmond argued that losing the canal would help encircle the United States,
+      and distrusted Torrijos as pro-communist. The treaties let the United States answer charges of imperialism
+      from Soviet-aligned states.
+    whatHappened: >-
+      The two treaties were signed on 7 September 1977. The Neutrality Treaty let the United States defend the
+      canal's neutrality; the Panama Canal Treaty ended the Canal Zone in 1979 and handed over the canal on
+      31 December 1999. The Senate ratified both in 1978 by 68 votes to 32, just enough.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Panama Canal and the Torrijos-Carter Treaties"'
+        url: https://history.state.gov/milestones/1977-1980/panama-canal
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Torrijos–Carter Treaties"'
+        url: https://en.wikipedia.org/wiki/Torrijos%E2%80%93Carter_Treaties
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter]
+    review: { status: draft }
+    options:
+      - id: sign
+        label: Sign the treaties
+        description: Hand over the canal by the end of the century, keeping the right to defend its neutrality.
+        proposedBy: Sol Linowitz and Cyrus Vance
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          After the longest treaty fight in decades, the Senate ratifies with a single vote to spare. Latin America
+          applauds; at home, conservatives do not forget.
+        effects: { USA.stability: -2, world.tension: -1 }
+        setFlags: [panama_treaties]
+      - id: keep_zone
+        label: Keep the Canal Zone
+        description: Refuse to give up control of the zone.
+        proposedBy: Ronald Reagan and Senate conservatives
+        plausibility: real
+        plausibilityNote: Reagan opposed a canal treaty in the 1976 primaries, and Senators such as Strom Thurmond opposed giving Panama control of the zone.
+        outcomeText: >-
+          The talks collapse. Riots break out in Panama, and governments across Latin America condemn the United
+          States.
+        effects: { USA.stability: 1, world.tension: 2 }
+        setFlags: [canal_zone_kept]
+
+  - id: ogaden_war
+    type: anchor
+    window: { from: 1978-02, to: 1978-02 }
+    location: { country: SUN, point: [42.13, 7.5] }
+    decider: USA
+    title: The Ogaden war
+    summary: Somalia invaded Ethiopia's Ogaden. Now a Soviet airlift and Cuban troops are turning the war in Ethiopia's favour. Carter's advisers are split on how to answer.
+    context:
+      whyNow: >-
+        Somalia invaded Ethiopia in the summer of 1977 to conquer the Ogaden, a region populated by ethnic Somalis.
+        That autumn the Soviet Union began a massive airlift of advisers and supplies, and Cuban troops, to aid
+        Ethiopia's Marxist regime, and the tide turned.
+      actors: [Jimmy Carter, Zbigniew Brzezinski, Cyrus Vance, Mengistu Haile Mariam, Siad Barre]
+      background: >-
+        The United States had backed Emperor Haile Selassie, deposed in 1974. After Mengistu took control, Ethiopia
+        turned to the Soviet Union. Somalia's Siad Barre, a Soviet ally since 1974, reached out to the United States
+        and expelled the Soviets; Moscow chose Ethiopia, completing a total flip of alliances.
+    historiansDebate: >-
+      In real history this came on the heels of communist involvement in Angola, and the Carter administration
+      feared a pattern was emerging. Brzezinski and later Carter suggested that Soviet behaviour in the Horn was undermining support in Congress
+      for a new strategic arms treaty; Vance feared it was their own rhetoric that linked the two. Brzezinski
+      later said that "SALT lies buried in the sands of the Ogaden."
+    whatHappened: >-
+      Vance won the initial arguments and the United States did not send a carrier task force, though officials kept
+      raising their concerns with the Soviets. The Horn was the first in a series of disputes over the Third World
+      during the Carter years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Buried in the Sands of the Ogaden: The Horn of Africa and SALT II, 1977–1979"'
+        url: https://history.state.gov/milestones/1977-1980/horn-of-africa
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Ogaden War"'
+        url: https://en.wikipedia.org/wiki/Ogaden_War
+        accessed: 2026-12-22
+    codexLinks: [jimmy_carter, zbigniew_brzezinski, cyrus_vance]
+    review: { status: draft }
+    options:
+      - id: restraint
+        label: Protest, but keep détente on track
+        description: Raise the issue with Moscow without military moves that could endanger the arms talks.
+        proposedBy: Cyrus Vance
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          No ships sail. Ethiopia, with Cuban help, drives the Somalis out of the Ogaden, and in Washington the
+          argument about what détente is worth grows louder.
+        effects: { world.tension: 2, relations.SUN:USA: -4 }
+        setFlags: [ogaden_restraint]
+      - id: carrier
+        label: Send a carrier task force
+        description: Show the Soviets they cannot intervene in Africa without an answer.
+        proposedBy: Zbigniew Brzezinski
+        plausibility: real
+        plausibilityNote: Brzezinski proposed sending a carrier task force to the region; Vance argued against a hard stance.
+        outcomeText: >-
+          An American carrier group steams into the Indian Ocean. The war on land goes on as before, but Moscow is
+          angered, and the arms talks slow.
+        effects: { world.tension: 5, relations.SUN:USA: -10, world.nuclearRisk: 1 }
+        setFlags: [ogaden_carrier]

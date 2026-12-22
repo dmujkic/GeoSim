@@ -1,0 +1,123 @@
+events:
+  - id: fall_of_saigon
+    type: anchor
+    window: { from: 1975-04, to: 1975-04 }
+    location: { country: RVN, point: [106.7, 10.78] }
+    decider: USA
+    requires: { all: [{ flag: paris_accords }, { not: { flag: vietnam_unified } }] }
+    title: Saigon falls
+    summary: North Vietnam's spring offensive is breaking South Vietnam's army. Nixon promised Saigon that America would react to violations of the Paris agreement. What will President Ford do?
+    context:
+      whyNow: >-
+        Having rebuilt its forces and supply lines, North Vietnam opened a major offensive in the Central
+        Highlands in March 1975. Throughout April President Ford tried to get Congress to approve $722 million in
+        military aid to rebuild some of the South Vietnamese forces that had been destroyed. South Vietnam's
+        president resigned on 21 April.
+      actors: [Gerald Ford, Henry Kissinger, Graham Martin]
+      background: >-
+        Nixon had won Saigon's acceptance of the Paris accords with letters promising American military support if
+        Hanoi violated them; both sides understood this to mean the return of the B-52s. Congress was reluctant to
+        re-enter the war, the economy was strained, and the Watergate scandal had weakened Nixon before his
+        resignation.
+    historiansDebate: >-
+      Nixon's commitments to Saigon were not upheld, because of congressional reluctance, economic constraints and
+      Watergate. In Saigon, Ambassador Graham Martin and others still believed in a negotiated solution and wanted
+      the evacuation kept quiet to avoid panic, which put him at odds with the Pentagon.
+    whatHappened: >-
+      Operation Frequent Wind, the largest helicopter evacuation in history, took about 7,000 people out of Saigon
+      on 29–30 April, almost all the remaining Americans and thousands of South Vietnamese associated with the
+      government. On 30 April North Vietnamese tanks rolled through the gate of the Presidential Palace. Vietnam was
+      unified under one regime for the first time since 1954.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Ending the Vietnam War, 1969–1973"'
+        url: https://history.state.gov/milestones/1969-1976/ending-vietnam
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Fall of Saigon"'
+        url: https://en.wikipedia.org/wiki/Fall_of_Saigon
+        accessed: 2026-12-22
+    codexLinks: [gerald_ford, henry_kissinger]
+    review: { status: draft }
+    options:
+      - id: evacuate
+        label: Ask for aid, prepare to evacuate
+        description: Press Congress for emergency military aid, and plan the evacuation of Americans and endangered South Vietnamese.
+        proposedBy: Gerald Ford
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Congress will not pay for a lost war. Helicopters lift the last Americans off the embassy roof, and
+          North Vietnamese tanks roll into the palace grounds. The war is over.
+        effects: { USA.stability: -4, world.tension: -2, VNM.stability: 10, relations.USA:VNM: -10 }
+        endWar: vietnam_final_war
+        setFlags: [vietnam_unified]
+        setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } }
+      - id: bombers_back
+        label: Send back the B-52s
+        description: Keep Nixon's promise and return American bombers to the war.
+        plausibility: speculative
+        plausibilityNote: Nixon's letters promised Saigon a strong American reaction, understood as the recommitment of B-52s; by 1975 Congress was unwilling to re-enter the war.
+        outcomeText: >-
+          The bombers slow the offensive for a few weeks while Congress and the White House fight over the war
+          powers. Without money, Saigon's army cannot hold, and the end comes in the autumn.
+        effects: { USA.stability: -12, world.tension: 5, relations.SUN:USA: -5, relations.CHN:USA: -5 }
+        addCasualties: { vietnam_final_war: 20000 }
+        later:
+          - { in: 6m, endWar: vietnam_final_war, setFlags: [vietnam_unified], setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } } }
+
+  - id: helsinki_final_act
+    type: anchor
+    window: { from: 1975-07, to: 1975-07 }
+    location: { country: SUN, point: [24.94, 60.17] }
+    decider: SUN
+    title: The Helsinki bargain
+    summary: After two years of talks, 35 nations are ready to sign the Final Act of the European security conference. Moscow gains recognition of its borders, but must accept human rights commitments.
+    context:
+      whyNow: >-
+        Talks that began in Helsinki in 1972 and continued in Geneva from 1973 have produced a Final Act, to be
+        signed at a summit in Helsinki on 1 August 1975. Its first "basket" covers borders and territorial
+        integrity; its third covers human rights, emigration, family reunification, cultural exchanges and freedom
+        of the press.
+      actors: [Leonid Brezhnev, Gerald Ford, Henry Kissinger]
+      background: >-
+        The Soviet Union had first sought a European security conference in 1954, hoping it would formally
+        recognise the borders drawn in Eastern Europe after the Second World War. The West refused through the 1950s
+        and 1960s, but détente led its leaders to reconsider.
+    historiansDebate: >-
+      The Act was initially unpopular in the West: some activists opposed the concession on borders, which in
+      effect acknowledged Soviet domination of Eastern Europe and the annexation of Estonia, Latvia and Lithuania.
+      Its third basket proved important to dissidents in Eastern Europe and the Soviet Union.
+    whatHappened: >-
+      Every European country except Albania signed, with the United States and Canada. Activists set up Helsinki
+      monitoring groups in the Soviet Union and across Europe to track violations, and follow-up meetings in
+      Belgrade (1977–78) introduced a review process. The Helsinki process later contributed to the end of Soviet
+      dominance in Eastern Europe.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Helsinki Final Act, 1975"'
+        url: https://history.state.gov/milestones/1969-1976/helsinki
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Helsinki Final Act"'
+        url: https://en.wikipedia.org/wiki/Helsinki_Final_Act
+        accessed: 2026-12-22
+    codexLinks: [leonid_brezhnev, gerald_ford]
+    review: { status: draft }
+    options:
+      - id: sign
+        label: Sign the Final Act
+        description: Accept the human rights basket as the price of recognised borders.
+        proposedBy: Leonid Brezhnev
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Brezhnev has his borders. Within a year, small groups in Moscow and across the bloc start counting every
+          broken Helsinki promise, and the West listens.
+        effects: { world.tension: -5, relations.SUN:USA: 5, SUN.freedom: 2 }
+        setFlags: [helsinki_final_act]
+      - id: refuse_basket_three
+        label: Refuse the human rights basket
+        description: Insist on recognition of borders without commitments on human rights and the free movement of people.
+        plausibility: speculative
+        outcomeText: >-
+          The conference stalls. Détente loses its showpiece, and Western critics who called it a one-way street
+          feel vindicated.
+        effects: { world.tension: 2, relations.SUN:USA: -5 }
+        setFlags: [helsinki_failed]

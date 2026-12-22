@@ -11,11 +11,13 @@ events:
         On 15 July 1974 the Cypriot National Guard, on the orders of the junta in Greece and with the EOKA B
         organisation, deposed Archbishop Makarios III and installed Nikos Sampson. The coup's aim was the union
         (enosis) of Cyprus with Greece. The island has a history of violence between Greek and Turkish Cypriots.
-      actors: [Bülent Ecevit, Makarios III, Nikos Sampson]
+      actors: [Bülent Ecevit, Makarios III, Nikos Sampson, Joseph Sisco]
       background: >-
-        Turkey, like Greece and Britain, was a guarantor of the 1960 settlement that made Cyprus independent.
+        Turkey, like Greece and Britain, was a guarantor of the 1960 settlement that made Cyprus independent. Prime
+        Minister Bülent Ecevit flew to London seeking joint action; the American envoy Joseph Sisco followed him to
+        Ankara.
     historiansDebate: >-
-      Around 150,000 people, a third of the Greek Cypriot population, were displaced from the north, and about
+      Ankara said it was protecting the Turkish Cypriots, who had suffered intercommunal violence. Around 150,000 people, a third of the Greek Cypriot population, were displaced from the north, and about
       60,000 Turkish Cypriots were moved from the south to the north the following year. Turkey claimed the
       right to intervene as a guarantor of the 1960 agreement; some scholars describe the invasion and its
       aftermath as a case of ethnic cleansing.
@@ -29,6 +31,12 @@ events:
         accessed: 2026-12-22
       - citation: 'Wikipedia, "1974 Cypriot coup d''état"'
         url: https://en.wikipedia.org/wiki/1974_Cypriot_coup_d%27%C3%A9tat
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume XXX, Greece; Cyprus; Turkey, 1973–1976, Document 92'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v30/d92
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume XXX, Greece; Cyprus; Turkey, 1973–1976, Document 96'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v30/d96
         accessed: 2026-12-22
     review: { status: draft }
     options:
@@ -44,11 +52,13 @@ events:
         setFlags: [cyprus_divided]
         setCountry: { GRC: { government: democracy } }
       - id: diplomacy
-        label: Call on the guarantors and the UN
-        description: Demand that Britain and the UN restore Makarios before acting alone.
-        plausibility: speculative
+        label: Accept Sisco's package
+        description: Hold back the troops in return for a return to constitutional order, with Glafcos Clerides as acting president of Cyprus.
+        proposedBy: Joseph Sisco, the American envoy
+        plausibility: real
+        plausibilityNote: On 19 July 1974 Sisco put together a "return to constitutional arrangements" proposal with Clerides as acting president, and asked for Turkish assurances not to take military action.
         outcomeText: >-
-          London hesitates, and the UN debates. The coup regime consolidates, but in Athens the junta's
-          adventure discredits it, and Turkey keeps the moral high ground.
-        effects: { GRC.stability: -8, relations.GRC:TUR: -10 }
+          The coup regime gives way to an interim president, and Turkey avoids the cost of an invasion. The island
+          stays whole, but its communities remain divided, and Ankara's patience is short.
+        effects: { GRC.stability: -8, relations.GRC:TUR: -10, relations.TUR:USA: 5 }
         setFlags: [cyprus_diplomacy]

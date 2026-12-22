@@ -301,7 +301,7 @@ flags:
   # Phase 5
   - { id: angola_independent, description: Angola became independent, fact: true, mentions: ["independent Angola"] }
   - { id: paris_accords, description: The United States signed the Paris Peace Accords and left the Vietnam War, fact: true, mentions: ["Paris Peace Accords", "Paris agreement"] }
-  - { id: paris_delayed, description: Washington kept bombing for better terms before signing the Paris accords }
+  - { id: paris_rejected_by_saigon, description: South Vietnam publicly rejected the Paris agreement and Washington signed without it }
   - { id: chile_junta_backed, description: The United States worked with Pinochet's junta }
   - { id: chile_junta_distanced, description: The United States kept Pinochet's junta at arm's length }
   - { id: yom_kippur_war, description: Egypt and Syria attacked Israel in October 1973, fact: true, mentions: ["October War", "Yom Kippur War", "war of October 1973"] }
@@ -313,3 +313,12 @@ flags:
   - { id: consumers_front, description: The United States built a consumers' front against the oil cartel }
   - { id: cyprus_divided, description: Turkey invaded Cyprus and the island was divided, fact: true, mentions: ["divided Cyprus", "Turkish-held north"] }
   - { id: cyprus_diplomacy, description: Turkey called on the guarantors and the UN over Cyprus }
+  - { id: vietnam_unified, description: North Vietnam conquered the South and unified Vietnam, fact: true, mentions: ["unified Vietnam", "fall of Saigon"] }
+  - { id: helsinki_final_act, description: The Helsinki Final Act was signed, fact: true, mentions: ["Helsinki Final Act", "Helsinki promise", "Helsinki groups", "Helsinki monitoring"] }
+  - { id: helsinki_failed, description: Moscow refused the human rights basket and the Helsinki conference stalled }
+  - { id: angola_covert_aid, description: The United States armed the MPLA's rivals in Angola }
+  - { id: cubans_in_angola, description: Cuban troops fought in Angola, fact: true, mentions: ["Cubans in Angola", "Cuban troops in Angola"] }
+  - { id: panama_treaties, description: Carter signed the Panama Canal treaties }
+  - { id: canal_zone_kept, description: The United States refused to give up the Panama Canal Zone }
+  - { id: ogaden_restraint, description: The United States answered the Soviet airlift to Ethiopia with protests only }
+  - { id: ogaden_carrier, description: The United States sent a carrier task force during the Ogaden war }
