@@ -18,6 +18,14 @@ events:
         text: >-
           America kept its commitments abroad through hard times at home. Its allies trust it, but its voters are
           tired.
+      - if: { flag: iran_fought_on_1988 }
+        text: >-
+          Iran fought on for a year after refusing the UN's ceasefire in 1988. Iraq came out of that war
+          more exhausted and deeper in debt than it might have.
+      - if: { flag: sanctions_signed }
+        text: >-
+          Supporters of more time for sanctions point to South Africa, where Reagan signed sweeping
+          sanctions into law in 1986 rather than veto them.
     context:
       whyNow: >-
         On 2 August 1990 about 100,000 Iraqi troops overran Kuwait in a few hours, and Iraq later declared it
@@ -90,5 +98,5 @@ events:
         outcomeText: >-
           The deadline passes and nothing happens. Iraq digs in deeper in Kuwait, the coalition's Arab members grow
           restless, and hundreds of thousands of soldiers sit in the desert through the spring heat.
-        effects: { world.tension: 2, USA.stability: -3, IRQ.economy: -8, relations.IRQ:USA: -5 }
+        effects: { world.tension: 2, USA.stability: -4, IRQ.economy: -8, relations.IRQ:USA: -5 }
         setFlags: [kuwait_occupied]

@@ -91,6 +91,18 @@ events:
         text: >-
           Only weeks ago real alerts on both sides answered NATO's Able Archer exercise. Rumours of how close it
           came are reaching Bonn, and opponents of the missiles say they prove the danger.
+      - if: { flag: falklands_haig_deal }
+        text: >-
+          Thatcher accepted Haig's compromise over the Falklands in your world, and her government has never
+          recovered its authority. Bonn cannot count on a firm lead from London.
+      - if: { flag: salt_ii_ratified }
+        text: >-
+          The Senate ratified the strategic arms treaty in 1980, and its limits still bind both superpowers.
+          Opponents of the new missiles say that negotiation has worked before.
+      - if: { flag: salt_ii_vote_deferred }
+        text: >-
+          The strategic arms treaty Carter signed has waited on the Senate calendar since 1980 without a
+          vote. Moscow points to it as proof that Washington does not keep its bargains.
     context:
       whyNow: >-
         In December 1979 NATO decided on two tracks: negotiations to remove the Soviet SS-20 missiles aimed at
@@ -140,7 +152,7 @@ events:
         outcomeText: >-
           The Bundestag votes yes, and the first Pershing IIs are stationed. Moscow walks out of the Geneva talks
           the next day, and the arms race enters its coldest winter.
-        effects: { world.nuclearRisk: 3, world.tension: 3, relations.DEU:SUN: -10, relations.SUN:USA: -5, DEU.stability: -3, relations.DEU:USA: 3 }
+        effects: { world.nuclearRisk: 3, world.tension: 2, relations.DEU:SUN: -10, relations.SUN:USA: -5, DEU.stability: -3, relations.DEU:USA: 3 }
         setFlags: [euromissiles_deployed]
         branches:
           - if: { flag: able_archer_escalated }

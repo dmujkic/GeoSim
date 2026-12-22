@@ -81,6 +81,11 @@ events:
     requires: { flag: solidarity_legal }
     title: Martial law in Poland
     summary: Solidarity has millions of members, the economy is collapsing, and Moscow has pressed for more than a year for a crackdown. General Jaruzelski must choose.
+    inYourWorld:
+      - if: { flag: grain_sales_kept }
+        text: >-
+          Carter kept the grain flowing to the Soviet Union after Afghanistan, and Moscow has not felt the
+          West's economic punishment. Western threats of sanctions over Poland worry the Kremlin less.
     context:
       whyNow: >-
         General Wojciech Jaruzelski, prime minister since February, replaced Kania as party leader in October.
@@ -130,7 +135,7 @@ events:
         plausibility: real
         outcomeText: >-
           The army takes over overnight. Thousands are interned, and miners who resist are shot. Solidarity goes underground, and the West answers with sanctions.
-        effects: { POL.freedom: -20, POL.stability: 5, POL.economy: -3, world.tension: 2, relations.POL:USA: -20, relations.SUN:USA: -5 }
+        effects: { POL.freedom: -20, POL.stability: 5, POL.economy: -3, world.tension: 1, relations.POL:USA: -20, relations.SUN:USA: -5 }
         setFlags: [martial_law_poland]
       - id: national_accord
         label: Keep talking
@@ -144,5 +149,5 @@ events:
           The talks go on through a hungry winter. Strikes come and go, Moscow cuts its deliveries and accuses
           Warsaw of surrender, and hardliners in the party plot against Jaruzelski. But Solidarity survives in the
           open.
-        effects: { POL.freedom: 5, POL.stability: -10, POL.economy: -5, world.tension: 3, relations.POL:SUN: -15, relations.SUN:USA: -3 }
+        effects: { POL.freedom: 5, POL.stability: -10, POL.economy: -5, world.tension: 2, relations.POL:SUN: -15, relations.SUN:USA: -3 }
         setFlags: [poland_national_accord]

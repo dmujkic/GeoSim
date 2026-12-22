@@ -8,6 +8,15 @@ events:
     summary: >-
       Students have filled Tiananmen Square for a month, and many are on hunger strike. China's leaders meet at
       Deng Xiaoping's home to decide whether to keep talking or to declare martial law.
+    inYourWorld:
+      - if: { flag: china_normalization_delayed }
+        text: >-
+          Washington and Beijing never completed their normalisation in your world. The students look to
+          America, but China's leaders have less to lose from its displeasure.
+      - if: { flag: china_restraint_1979 }
+        text: >-
+          China answered Vietnam's invasion of Cambodia with diplomacy in 1979, not war. Deng's army has not
+          been tested in battle under his leadership, and no one knows how it will act in the capital.
     context:
       whyNow: >-
         On 15 April students gathered in Tiananmen Square to mark the death of the reformer Hu Yaobang. The

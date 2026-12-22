@@ -72,7 +72,7 @@ events:
         outcomeText: >-
           A fumbled answer at a press conference sends thousands to the checkpoints that night. The guards give
           way, and Berliners dance on the Wall. Within weeks communist rule is crumbling in Prague as well.
-        effects: { world.tension: -6, DDR.stability: -15, DDR.freedom: 20, DDR.alignmentStrength: -20, SUN.stability: -3, relations.DDR:DEU: 15, relations.SUN:USA: 5 }
+        effects: { world.tension: -5, DDR.stability: -15, DDR.freedom: 20, DDR.alignmentStrength: -20, SUN.stability: -3, relations.DDR:DEU: 15, relations.SUN:USA: 5 }
         setFlags: [berlin_wall_open]
         branches:
           - if: { any: [{ flag: hungary_returns_refugees }, { flag: hungary_waits_1989 }] }
@@ -124,6 +124,11 @@ events:
         text: >-
           Hungary once sent East Germany's refugees back at East Berlin's request. Bonn has not forgotten, and the
           new Germany will look east with some suspicion.
+      - if: { flag: inf_package_kept }
+        text: >-
+          Moscow never untied its package in 1987, and no treaty has removed the intermediate-range
+          missiles. They still stand in Europe, and Soviet generals weigh what a united Germany in NATO
+          would mean for them.
     context:
       whyNow: >-
         The two German states and the four wartime Allies have been negotiating since March in the
@@ -171,7 +176,7 @@ events:
         outcomeText: >-
           At Arkhyz, in the Caucasus mountains, Gorbachev and Kohl shake hands on it. Soviet troops will go home over
           four years, West German money will help them, and on 3 October Germany is one country again.
-        effects: { world.tension: -5, world.nuclearRisk: -2, SUN.stability: -4, relations.DEU:SUN: 15, relations.SUN:USA: 5 }
+        effects: { world.tension: -4, world.nuclearRisk: -2, SUN.stability: -4, relations.DEU:SUN: 15, relations.SUN:USA: 5 }
         later:
           - in: 3m
             setFlags: [germany_unified]

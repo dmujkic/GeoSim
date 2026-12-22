@@ -83,7 +83,7 @@ events:
     type: systemic
     window: { from: 1980-01, to: 1991-12 }
     decider: USA
-    requires: { var: USA.stability, lte: 39 }
+    requires: { var: USA.stability, lte: 38 }
     location: { country: USA, point: [-77.04, 38.9] }
     title: America in a slump
     summary: In this world America's economy and confidence have fallen far below their level in real history.

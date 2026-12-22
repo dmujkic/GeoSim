@@ -12,6 +12,10 @@ events:
         text: >-
           In 1979 Washington proposed an inter-American peace force for Nicaragua. The plan died, but the
           Sandinistas have never forgotten that it was meant to stop them.
+      - if: { flag: lebanon_mnf_declined }
+        text: >-
+          Reagan kept the Marines out of Beirut in 1982, and no American servicemen have died in Lebanon.
+          His critics in Congress have one disaster fewer to point to.
     context:
       whyNow: >-
         Reagan has backed a clandestine guerrilla force, the Contras, against the Sandinista government,
@@ -73,7 +77,7 @@ events:
         outcomeText: >-
           Congress cuts off the money in the autumn, but the Contras keep fighting, paid by Saudi Arabia and private
           donors and supplied by a secret network run by the National Security Council staff. Its secrets will not stay buried.
-        effects: { world.tension: 2, USA.stability: -1 }
+        effects: { USA.stability: -1 }
         setFlags: [contras_covert_funding]
         later:
           - { in: 29m, setFlags: [iran_contra_scandal], effects: { USA.stability: -6, relations.IRN:USA: -3 } }

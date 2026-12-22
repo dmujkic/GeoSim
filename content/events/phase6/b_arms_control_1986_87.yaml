@@ -94,6 +94,10 @@ events:
       - if: { flag: chernobyl_full_disclosure }
         text: >-
           Moscow's frankness after Chernobyl has won it a hearing in Western Europe, where the missiles stand.
+      - if: { flag: euromissiles_rejected }
+        text: >-
+          West Germany refused the American missiles in 1983, so no Pershing IIs stand on its soil. Moscow
+          has less to gain from a separate deal, and more to lose in giving up its SS-20s.
     context:
       whyNow: >-
         At Reykjavík the two sides came close to deep cuts, but Moscow tied an agreement on intermediate-range

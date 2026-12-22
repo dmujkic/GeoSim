@@ -167,7 +167,7 @@ events:
         outcomeText: >-
           On Christmas Day Gorbachev resigns on television. The red flag comes down over the Kremlin, the Russian
           tricolour goes up, and fifteen countries stand where the Soviet Union stood.
-        effects: { world.tension: -8, SUN.stability: -8, SUN.economy: -5, SUN.freedom: 10, SUN.military: -15, relations.SUN:USA: 15 }
+        effects: { world.tension: -5, SUN.stability: -8, SUN.economy: -5, SUN.freedom: 10, SUN.military: -15, relations.SUN:USA: 15 }
         setFlags: [soviet_union_dissolved]
         setCountry: { SUN: { government: Russian Federation, alignment: nonaligned, alignmentStrength: 20 } }
       - id: constitutional_fight

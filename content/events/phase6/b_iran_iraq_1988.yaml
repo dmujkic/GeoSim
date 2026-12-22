@@ -7,6 +7,11 @@ events:
     requires: { flag: iran_revolution }
     title: The poisoned chalice
     summary: After nearly eight years of war with Iraq, Iran's army is being driven back, and its leaders press Khomeini to make peace. Will he accept the UN's call for a ceasefire?
+    inYourWorld:
+      - if: { flag: gulf_strict_neutrality }
+        text: >-
+          When the war began Washington refused even to send radar planes to the Saudis. Some in Tehran
+          argue that America never rushed to Iraq's side and can be dealt with.
     context:
       whyNow: >-
         On 20 July 1987 the UN Security Council unanimously adopted Resolution 598, demanding an immediate

@@ -12,6 +12,10 @@ events:
         text: >-
           Carter held off signing the strategic arms treaty in 1979, so there is no treaty in the Senate to
           hold hostage. The pressure must come from trade, sport and aid to the insurgents.
+      - if: { flag: afghan_ties_cut }
+        text: >-
+          Washington closed its embassy in Kabul in 1978 rather than deal with the communist regime. It has
+          no diplomats on the spot, and everything it learns about the invasion comes through Pakistan.
     context:
       whyNow: >-
         On Christmas Eve 1979 the Soviet Army moved into Afghanistan. The administration wants Moscow's
@@ -63,7 +67,7 @@ events:
           Carter tells the nation that the grain will not be delivered and asks the Senate to set aside the SALT
           II treaty, which is never ratified. Athletes stay home from Moscow, more weapons flow to the mujahideen,
           and farmers in the grain states count the cost.
-        effects: { world.tension: 3, relations.SUN:USA: -12, USA.stability: -3, USA.economy: -2, SUN.economy: -2, relations.PAK:USA: 15 }
+        effects: { world.tension: 2, relations.SUN:USA: -12, USA.stability: -3, USA.economy: -2, SUN.economy: -2, relations.PAK:USA: 15 }
         setFlags: [salt_ii_shelved, afghan_grain_embargo]
         branches:
           - if: { not: { flag: salt_ii_signed } }
@@ -86,7 +90,7 @@ events:
           The grain ships keep sailing to Soviet ports, and the farm states stay calm. The rest of the package
           bites, and the Olympic boycott becomes the symbol of America's anger. Critics say Moscow is being fed
           while it fights.
-        effects: { world.tension: 2, relations.SUN:USA: -8, USA.stability: -1, relations.PAK:USA: 15 }
+        effects: { world.tension: 1, relations.SUN:USA: -8, USA.stability: -1, relations.PAK:USA: 15 }
         setFlags: [salt_ii_shelved, grain_sales_kept]
         branches:
           - if: { not: { flag: salt_ii_signed } }
@@ -140,4 +144,4 @@ events:
           The treaty sits on the calendar. Both sides keep to its limits for now, and Moscow wonders whether any
           American president can deliver a treaty.
         effects: { world.tension: 1, relations.SUN:USA: -2 }
-        setFlags: [salt_ii_shelved]
+        setFlags: [salt_ii_shelved, salt_ii_vote_deferred]
