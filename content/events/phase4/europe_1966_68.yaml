@@ -1,0 +1,114 @@
+events:
+  - id: france_leaves_nato_command
+    type: anchor
+    window: { from: 1966-03, to: 1966-03 }
+    location: { country: FRA, point: [2.35, 48.86] }
+    decider: FRA
+    requires: { flag: nato_founded }
+    title: De Gaulle and NATO
+    summary: De Gaulle wants France to control its own forces and its own bomb. Should France leave NATO's integrated command?
+    context:
+      whyNow: >-
+        De Gaulle's vision of European security conflicts with American leadership in NATO, above all the
+        integration of member states' forces under a US-led command and control of NATO's nuclear arsenal. He
+        has already removed the French Mediterranean fleet from NATO command in 1959, and the Atlantic and
+        Channel fleets in 1962.
+      actors: [Charles de Gaulle, Lyndon B. Johnson]
+      background: >-
+        France played a leading role in creating NATO, and its supreme headquarters, SHAPE, was built near
+        Paris. Washington remained firmly opposed to de Gaulle's idea of a three-power directorate of the
+        alliance, seeing it as a threat to NATO's cohesion.
+    historiansDebate: >-
+      Cooperation agreements between French and NATO forces were quickly signed, reducing the practical impact
+      of the withdrawal. France returned to NATO's unified command in 2009.
+    whatHappened: >-
+      In 1966 France withdrew from NATO's integrated military command, while remaining a member of the
+      alliance.
+    sources:
+      - citation: 'Wikipedia, "France and NATO"'
+        url: https://en.wikipedia.org/wiki/France_and_NATO
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "The Nuclear Non-Proliferation Treaty (NPT), 1968"'
+        url: https://history.state.gov/milestones/1961-1968/npt
+        accessed: 2026-12-22
+    codexLinks: [charles_de_gaulle, nato]
+    review: { status: draft }
+    options:
+      - id: leave_command
+        label: Leave the integrated command
+        description: Take French forces out of NATO's integrated command and ask the allied headquarters to leave France, but stay in the alliance.
+        proposedBy: Charles de Gaulle
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The allied headquarters packs up and moves to Belgium. France keeps its alliance and its independence,
+          and Washington is not pleased.
+        effects: { relations.FRA:USA: -10, FRA.stability: 2, FRA.alignmentStrength: -15 }
+        setFlags: [france_out_of_nato_command]
+      - id: directorate
+        label: Stay, and demand a three-power directorate
+        description: Remain in the integrated command, but insist that France share leadership of the alliance with the United States and Britain.
+        proposedBy: Charles de Gaulle, since 1958
+        plausibility: real
+        plausibilityNote: De Gaulle had pressed for a three-power directorate, which Washington firmly opposed as a threat to NATO's cohesion.
+        outcomeText: >-
+          Washington refuses again. France stays in, sullen, and the quarrel drags on inside the alliance.
+        effects: { relations.FRA:USA: -3 }
+        setFlags: [france_directorate_demand]
+
+  - id: prague_spring
+    type: anchor
+    window: { from: 1968-08, to: 1968-08 }
+    location: { country: CSK, point: [14.42, 50.09] }
+    decider: SUN
+    requires: { all: [{ flag: czech_coup }, { flag: warsaw_pact }] }
+    title: The Prague Spring
+    summary: Under Alexander Dubček, Czechoslovakia has ended censorship and debates reform openly. Will Moscow let it go on?
+    context:
+      whyNow: >-
+        In early 1968 the conservative party leader Antonín Novotný was replaced by Alexander Dubček. Dubček's
+        government ended censorship, and in April it issued a plan for further reforms within the existing
+        Marxist–Leninist state. Soviet leaders fear that other satellites, or Soviet republics such as Ukraine
+        and the Baltic states, will follow.
+      actors: [Leonid Brezhnev, Alexander Dubček]
+      background: >-
+        Czechoslovakia's economy had been slowing since the early 1960s. Even de-Stalinisation after 1953 had
+        not brought liberalisation to its fundamentally conservative government.
+    historiansDebate: >-
+      The invasion delayed the splintering of Eastern European communism without provoking Western
+      intervention. Moscow justified it by what became known as the Brezhnev Doctrine, the right to intervene
+      wherever a communist government was threatened; Beijing feared the doctrine could be used against China.
+    whatHappened: >-
+      After much debate the Soviet leadership decided to intervene. On 20–21 August 1968 Warsaw Pact troops
+      invaded and swiftly took Prague and the other cities. The United States condemned the invasion but did
+      not intervene, and Johnson cancelled a summit with Brezhnev. In April 1969 Dubček was forced from power,
+      and censorship returned.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Soviet Invasion of Czechoslovakia, 1968"'
+        url: https://history.state.gov/milestones/1961-1968/soviet-invasion-czechoslavkia
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Prague Spring"'
+        url: https://en.wikipedia.org/wiki/Prague_Spring
+        accessed: 2026-12-22
+    codexLinks: [leonid_brezhnev, alexander_dubcek, warsaw_pact_term]
+    review: { status: draft }
+    options:
+      - id: invade
+        label: Invade
+        description: Send Warsaw Pact troops to install a more conservative, pro-Soviet government.
+        proposedBy: The Soviet leadership, after much debate
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Tanks fill the streets of Prague. Young people climb on them with flags, but the reforms are over.
+        effects: { CSK.freedom: -20, CSK.stability: -10, CSK.alignmentStrength: 10, world.tension: 3, relations.SUN:USA: -8, relations.CHN:SUN: -10 }
+        setFlags: [prague_invaded]
+      - id: tolerate
+        label: Tolerate Dubček's reforms
+        description: Put pressure on Prague but accept its reforms, as long as Czechoslovakia stays in the Warsaw Pact.
+        plausibility: real
+        plausibilityNote: The Soviet leadership debated at length before deciding to intervene.
+        outcomeText: >-
+          Prague keeps its free press, and Warsaw and Budapest watch closely. Moscow's hold on its allies loosens.
+        effects: { CSK.freedom: 20, CSK.stability: 5, SUN.stability: -5, POL.stability: -3, DDR.stability: -3, world.tension: -2 }
+        setFlags: [prague_spring_tolerated]

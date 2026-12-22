@@ -1,0 +1,58 @@
+events:
+  - id: tet_decision
+    type: anchor
+    window: { from: 1968-03, to: 1968-03 }
+    location: { country: RVN, point: [106.7, 10.78] }
+    decider: USA
+    requires: { flag: vietnam_war_american }
+    title: After Tet
+    summary: The Tet Offensive has been beaten back, but Americans no longer believe victory is near. The generals ask for more troops. What will Johnson do?
+    context:
+      whyNow: >-
+        At the end of January 1968, during the Tet holiday, North Vietnamese and Viet Cong forces attacked
+        cities and bases across South Vietnam, even breaching the outer walls of the U.S. Embassy in Saigon.
+        American and South Vietnamese forces repelled them at heavy cost, but vivid reporting showed Americans
+        that victory was not imminent. Protests against the war are growing.
+      actors: [Lyndon B. Johnson, Ho Chi Minh]
+      background: >-
+        Hanoi had planned the offensive hoping for a decisive victory that might force the United States to
+        negotiate or withdraw.
+    historiansDebate: >-
+      Both sides claimed victory. The communist forces were almost eliminated in the South, yet the offensive
+      weakened American public support for the war.
+    whatHappened: >-
+      Johnson read the situation differently from his generals. He halted the bombing of North Vietnam above the
+      20th parallel, capped the number of American troops, and tried to set terms for peace talks. On 31 March
+      1968 he announced that he would not seek a second term.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "U.S. Involvement in the Vietnam War: The Tet Offensive, 1968"'
+        url: https://history.state.gov/milestones/1961-1968/tet
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Tet Offensive"'
+        url: https://en.wikipedia.org/wiki/Tet_Offensive
+        accessed: 2026-12-22
+    codexLinks: [lyndon_b_johnson, ho_chi_minh]
+    review: { status: draft }
+    options:
+      - id: de_escalate
+        label: Limit the war and seek talks
+        description: Stop most of the bombing of the North, cap American troop numbers and offer peace talks.
+        proposedBy: Lyndon B. Johnson
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The bombing stops above the 20th parallel, and talks begin in Paris. Johnson steps aside; the war
+          will be the next president's.
+        effects: { world.tension: -3, USA.stability: -3, relations.SUN:USA: 3 }
+        setFlags: [tet_de_escalation]
+      - id: more_troops
+        label: Send the troops the generals want
+        description: Approve the generals' request for more troops and press a wider offensive.
+        proposedBy: The U.S. military command in Vietnam
+        plausibility: real
+        plausibilityNote: After Tet American generals, believing the North could be defeated, asked for additional troops for an offensive.
+        outcomeText: >-
+          More troops sail for Vietnam. The protests swell, the war widens, and victory still does not come.
+        effects: { world.tension: 5, USA.stability: -8, USA.economy: -4, relations.SUN:USA: -5 }
+        addCasualties: { vietnam_war: 30000 }
+        setFlags: [tet_escalation]

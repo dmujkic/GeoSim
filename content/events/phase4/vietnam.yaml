@@ -103,9 +103,10 @@ events:
         setFlags: [tonkin_resolution]
       - id: verify_first
         label: Wait until the second attack is confirmed
-        description: Order an investigation of the second attack before any retaliation.
-        plausibility: speculative
-        plausibilityNote: Doubts about the second attack were expressed from 1964 onward.
+        description: Order a full evaluation of the second attack before any retaliation.
+        proposedBy: Captain John Herrick, commanding the destroyers
+        plausibility: real
+        plausibilityNote: On 4 August 1964 Herrick cabled that many reported contacts and torpedoes appeared doubtful and suggested "complete evaluation before any further action taken".
         outcomeText: >-
           The investigation finds no clear evidence. Hawks accuse the President of weakness, and the moment for
           a blank cheque from Congress passes.
@@ -125,15 +126,16 @@ events:
         South Vietnam continues to suffer political instability and military losses, and its troops are
         generally ineffective. Johnson and his advisers believe Hanoi will weaken in the face of stepped-up
         bombing.
-      actors: [Lyndon B. Johnson, Robert McNamara, Ho Chi Minh]
+      actors: [Lyndon B. Johnson, Robert McNamara]
       background: >-
-        The bombing campaign's aims would be to boost South Vietnam's morale, force the North to stop sending
+        The bombing campaign's aims, which changed over time, were to boost South Vietnam's morale, force the North to stop sending
         soldiers and supplies south, and destroy its transport, industry and air defences.
     historiansDebate: >-
       The bombing was hampered by restraints the Cold War imposed on the United States and by the aid North
-      Vietnam received from its communist allies; it is widely counted a strategic failure.
+      Vietnam received from its communist allies; it is generally described as a strategic failure.
     whatHappened: >-
-      Johnson ordered Operation Rolling Thunder, which ran from 2 March 1965 to 31 October 1968, and authorised
+      Johnson ordered Operation Rolling Thunder, which began in early 1965 (sources give 13 February or 2 March)
+      and lasted into 1967 or 1968, and authorised
       the first of many deployments of ground combat troops to fight the Viet Cong in the countryside.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "U.S. Involvement in the Vietnam War: the Gulf of Tonkin and Escalation, 1964"'
@@ -142,7 +144,16 @@ events:
       - citation: 'Wikipedia, "Operation Rolling Thunder"'
         url: https://en.wikipedia.org/wiki/Operation_Rolling_Thunder
         accessed: 2026-12-22
-    codexLinks: [lyndon_b_johnson, robert_mcnamara, ho_chi_minh]
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. II, Document 84 (Bundy to Johnson, 7 February 1965)'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v02/d84
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. II, Document 153 (Taylor to the Joint Chiefs, 22 February 1965)'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v02/d153
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. I, Document 370 (editorial note on Ball''s memorandum of October 1964)'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v01/d370
+        accessed: 2026-12-22
+    codexLinks: [lyndon_b_johnson, robert_mcnamara]
     review: { status: draft }
     options:
       - id: escalate
@@ -165,7 +176,9 @@ events:
       - id: bombing_only
         label: Bomb, but send no ground troops
         description: Pressure Hanoi from the air and leave the ground war to the South Vietnamese army.
-        plausibility: speculative
+        proposedBy: Ambassador Maxwell Taylor argued against combat troops
+        plausibility: real
+        plausibilityNote: In February 1965 Taylor cabled that the American soldier "is not suitable guerrilla fighter for Asian forests and jungles", while the bombing programme went ahead.
         outcomeText: >-
           The bombing goes on for months. The South Vietnamese army keeps losing, and the pressure for troops
           only grows.
@@ -173,8 +186,10 @@ events:
         setFlags: [vietnam_bombing_only]
       - id: negotiate
         label: Seek a negotiated settlement
-        description: Hold back from escalation and look for talks on a neutral South Vietnam.
-        plausibility: speculative
+        description: Hold back from escalation and work for a political settlement.
+        proposedBy: Under Secretary of State George Ball
+        plausibility: real
+        plausibilityNote: In October 1964 Ball listed working for a political settlement among the options; in February 1965 McGeorge Bundy weighed negotiation and judged that it offered no serious promise.
         outcomeText: >-
           Hanoi sees no reason to compromise while it is winning. Saigon's generals panic, and the South drifts
           toward collapse.

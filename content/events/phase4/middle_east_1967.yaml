@@ -1,0 +1,71 @@
+events:
+  - id: six_day_war
+    type: anchor
+    window: { from: 1967-05, to: 1967-05 }
+    location: { country: ISR, point: [34.5, 30.5] }
+    decider: USA
+    requires: { flag: israel_founded }
+    title: The Straits of Tiran
+    summary: Nasser has moved his army into the Sinai and closed the Straits of Tiran to Israeli shipping. What should Johnson do?
+    context:
+      whyNow: >-
+        On 13 May 1967 Soviet officials told Syria and Egypt that Israel had massed troops on Syria's border.
+        The report was false, but Nasser sent large forces into the Sinai, and on 22 May he announced he would
+        close the Straits of Tiran to Israeli shipping. In 1957 Eisenhower had promised that the United States
+        would treat a closure of the Straits as an act of war. Jordan has joined the Arab coalition.
+      actors: [Lyndon B. Johnson, Gamal Abdel Nasser, Abba Eban]
+      background: >-
+        Palestinian guerrilla groups such as Fatah had been attacking targets inside Israel, and by spring 1967
+        Israel was retaliating forcefully against Syria. Soviet arms sales to Egypt worried Washington, which had
+        begun selling Israel tanks in 1965 and aircraft in 1966.
+    historiansDebate: >-
+      The war displaced some 413,000 Palestinians. The occupation of the West Bank, Gaza, East Jerusalem, Sinai
+      and the Golan Heights, and UN Resolution 242's formula of withdrawal in exchange for peace, interpreted
+      differently by Israelis and Arabs, shaped the conflict for decades.
+    whatHappened: >-
+      Johnson played for time, seeking support for a multinational "probing force" through the Straits and
+      urging Israeli restraint. Between 5 and 10 June 1967 Israel defeated Egypt, Jordan and Syria and occupied
+      the Sinai, the Gaza Strip, the West Bank, East Jerusalem and the Golan Heights. Several Arab states broke
+      relations with the United States. Resolution 242 of 22 November called for Israeli withdrawal from
+      territories occupied in the conflict in exchange for peace and recognition.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The 1967 Arab-Israeli War"'
+        url: https://history.state.gov/milestones/1961-1968/arab-israeli-war-1967
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Six-Day War"'
+        url: https://en.wikipedia.org/wiki/Six-Day_War
+        accessed: 2026-12-22
+    codexLinks: [lyndon_b_johnson, gamal_abdel_nasser]
+    review: { status: draft }
+    options:
+      - id: play_for_time
+        label: Play for time
+        description: Seek international support for a convoy through the Straits, ask Moscow to restrain Nasser, and urge Israel to wait.
+        proposedBy: Lyndon B. Johnson
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The convoy finds no takers. Israel strikes first, and in six days its army stands on the Suez Canal,
+          the Jordan and the Golan Heights.
+        effects: { world.tension: 4, relations.EGY:USA: -15, ISR.military: 10, EGY.stability: -15, EGY.military: -20 }
+        setFlags: [six_day_war, territories_occupied_1967]
+      - id: reopen_straits
+        label: Reopen the Straits with American forces
+        description: Honour Eisenhower's promise and send the Navy to force the Straits open.
+        plausibility: real
+        plausibilityNote: Ordering American forces to reopen the waterway was one of the three options before Johnson, along with reneging on Eisenhower's promise or accepting an Israeli attack.
+        outcomeText: >-
+          American warships steam into the Red Sea. Nasser backs down after a tense week, but the Arab world now
+          sees the United States as its enemy, and Moscow arms Egypt further.
+        effects: { world.tension: 6, world.nuclearRisk: 3, relations.EGY:USA: -25, relations.EGY:SUN: 10, relations.SUN:USA: -5 }
+        setFlags: [straits_reopened_by_us]
+      - id: green_light
+        label: Let Israel act
+        description: Stop urging restraint and let Israel decide for itself.
+        plausibility: real
+        plausibilityNote: By the time Israel struck, several of Johnson's advisers had concluded that American interests were best served by Israel "going it alone".
+        outcomeText: >-
+          Israel strikes at once and wins in six days. Arab governments accuse Washington of collusion, and
+          several break relations.
+        effects: { world.tension: 5, relations.EGY:USA: -20, ISR.military: 10, EGY.stability: -15, EGY.military: -20 }
+        setFlags: [six_day_war, territories_occupied_1967]

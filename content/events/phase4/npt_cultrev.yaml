@@ -1,0 +1,108 @@
+events:
+  - id: npt
+    type: anchor
+    window: { from: 1968-06, to: 1968-06 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    title: A treaty against the spread of the bomb
+    summary: After years of talks, a treaty to stop the spread of nuclear weapons is ready. Should Washington sign it?
+    context:
+      whyNow: >-
+        By 1964 there were five nuclear powers, and other technologically advanced countries could build bombs
+        before long. Negotiations began in earnest at Geneva in 1965. American negotiators had to balance
+        stopping the spread of the technology against a plan to give Western European allies some control over
+        nuclear weapons.
+      actors: [Lyndon B. Johnson]
+      background: >-
+        Ireland first proposed a ban on spreading nuclear technology at the UN General Assembly in 1961. In 1967
+        the two superpowers had agreed an Outer Space Treaty keeping nuclear weapons out of orbit.
+    historiansDebate: >-
+      The treaty did not ultimately prevent proliferation: France and China did not sign, nor did several
+      countries close to the technology, among them India, Israel and Pakistan. India tested a bomb in 1974.
+    whatHappened: >-
+      The United States abandoned the plan for a nuclear NATO to reach a treaty. Signed on 1 July 1968, it
+      barred nuclear states from transferring weapons or the technology, barred non-nuclear states from
+      acquiring them, and put safeguards under the International Atomic Energy Agency.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Nuclear Non-Proliferation Treaty (NPT), 1968"'
+        url: https://history.state.gov/milestones/1961-1968/npt
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "The Limited Test Ban Treaty, 1963"'
+        url: https://history.state.gov/milestones/1961-1968/limited-ban
+        accessed: 2026-12-22
+    codexLinks: [lyndon_b_johnson]
+    review: { status: draft }
+    options:
+      - id: sign
+        label: Sign the treaty
+        description: Drop the plan to share control of nuclear weapons with the allies, and sign with the Soviet Union and Britain.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The treaty is signed in Washington, London and Moscow. The bomb will spread more slowly, though not
+          everywhere.
+        effects: { world.nuclearRisk: -4, relations.SUN:USA: 5, world.tension: -2 }
+        setFlags: [npt_signed]
+      - id: nuclear_nato
+        label: Keep the plan to share nuclear weapons
+        description: Insist on giving the Western European allies a share in controlling nuclear weapons, even if the treaty fails.
+        plausibility: real
+        plausibilityNote: The plan to give allies a share of control over nuclear weapons threatened to scuttle the talks before the United States abandoned it.
+        outcomeText: >-
+          Moscow walks out of the talks. The arms race speeds up.
+        effects: { world.nuclearRisk: 4, world.tension: 3, relations.SUN:USA: -8 }
+        setFlags: [nuclear_nato]
+
+  - id: cultural_revolution
+    type: anchor
+    window: { from: 1966-05, to: 1966-05 }
+    location: { country: CHN, point: [116.4, 39.9] }
+    decider: CHN
+    requires: { flag: prc_proclaimed }
+    title: A Cultural Revolution
+    summary: Mao says bourgeois elements have infiltrated the party and the state. Should he launch a revolution against his own party?
+    context:
+      whyNow: >-
+        Moderates such as Liu Shaoqi and Deng Xiaoping run much of the day-to-day work of government. Mao now says that bourgeois elements have infiltrated the government and society to restore
+        capitalism.
+      actors: [Mao Zedong, Liu Shaoqi, Deng Xiaoping]
+      background: >-
+        The stated goal is to advance communism by purging capitalist and traditional elements from Chinese
+        society and government.
+    historiansDebate: >-
+      The Cultural Revolution was marked by violence and chaos across Chinese society. Estimates of the death
+      toll vary, from hundreds of thousands to between 1 and 2 million, including massacres in Guangxi, Beijing,
+      Inner Mongolia, Guangdong, Yunnan and Hunan.
+    whatHappened: >-
+      In May 1966, with the help of the Cultural Revolution Group, Mao launched the revolution. He called on
+      young people to "bombard the headquarters"; Red Guards formed across China and set out to destroy the
+      "Four Olds". It lasted until Mao's death in 1976 and the arrest of the Gang of Four.
+    sources:
+      - citation: 'Wikipedia, "Cultural Revolution"'
+        url: https://en.wikipedia.org/wiki/Cultural_Revolution
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Great Leap Forward"'
+        url: https://en.wikipedia.org/wiki/Great_Leap_Forward
+        accessed: 2026-12-22
+    codexLinks: [mao_zedong]
+    review: { status: draft }
+    options:
+      - id: launch
+        label: Launch the Cultural Revolution
+        description: Call on the young to rebel against party leaders and purge "bourgeois" elements.
+        proposedBy: Mao Zedong
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Red Guards fill the streets. Teachers, officials and party leaders are beaten and humiliated, and
+          China turns inward in chaos.
+        effects: { CHN.stability: -20, CHN.economy: -8, CHN.freedom: -10, relations.CHN:SUN: -10 }
+        setFlags: [cultural_revolution]
+      - id: party_rectification
+        label: A rectification inside the party
+        description: Pursue Mao's concerns through the party's own channels, without mass mobilisation.
+        plausibility: speculative
+        outcomeText: >-
+          Meetings, self-criticisms and a few dismissals follow. China stays poor and rigid, but spared the chaos.
+        effects: { CHN.stability: 2, CHN.economy: 3 }
+        setFlags: [china_rectification]

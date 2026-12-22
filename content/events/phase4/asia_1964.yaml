@@ -63,7 +63,7 @@ events:
     decider: USA
     requires: { flag: india_partitioned }
     title: War over Kashmir again
-    summary: Pakistan's army has tried to take Kashmir by force, and India has struck back. Both sides fight with American weapons. What should Washington do?
+    summary: Pakistan's army has tried to take Kashmir by force, and India has struck back. Both sides have received American military supplies. What should Washington do?
     context:
       whyNow: >-
         Fighting along the border flared in early 1965, and in August the Pakistani army tried to take Kashmir
@@ -77,8 +77,9 @@ events:
       The war engaged the United States and the Soviet Union in ways that shaped later superpower involvement in
       South Asia; it did not resolve the dispute over Kashmir.
     whatHappened: >-
-      The UN Security Council called for a ceasefire on 20 September 1965, and the United States and Britain
-      supported it by cutting off arms supplies to both sides, which hurt the weaker Pakistan more. India
+      Early in September 1965 Johnson approved suspending military aid to both sides, partly to protect the aid
+      bill in Congress. The UN Security Council called for a ceasefire on 20 September, and the United States
+      and Britain supported it by cutting off arms supplies to both sides, which hurt the weaker Pakistan more. India
       accepted the ceasefire on 21 September and Pakistan on 22 September. At Tashkent in January 1966, with
       the Soviet Union mediating, both withdrew their armies.
     sources:
@@ -87,6 +88,12 @@ events:
         accessed: 2026-12-22
       - citation: 'Wikipedia, "Indo-Pakistani war of 1965"'
         url: https://en.wikipedia.org/wiki/Indo-Pakistani_war_of_1965
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. XXV, Document 190 (Komer to Johnson, 7 September 1965)'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v25/d190
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. XXV, Document 196 (Rusk to Johnson, 9 September 1965)'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v25/d196
         accessed: 2026-12-22
     codexLinks: [princely_states]
     review: { status: draft }
@@ -105,9 +112,20 @@ events:
         label: Stand by Pakistan
         description: Keep supplying Pakistan as a treaty ally, while urging a ceasefire.
         plausibility: speculative
-        plausibilityNote: Pakistan was a member of SEATO and the Baghdad Pact, but the fighting was against India, not a communist power.
+        plausibilityNote: Pakistan was a member of SEATO and the Baghdad Pact, and the United States had supplied it with arms.
         outcomeText: >-
           The war drags on for weeks. India turns firmly toward Moscow, and the subcontinent is split between the
           superpowers.
         effects: { relations.PAK:USA: 10, relations.IND:USA: -20, relations.IND:SUN: 15, world.tension: 3 }
         setFlags: [indopak_1965_us_backs_pakistan]
+      - id: broker_kashmir
+        label: Broker a settlement, Kashmir included
+        description: Engage fully and offer to back negotiations on all the disputes between India and Pakistan, including Kashmir.
+        proposedBy: Secretary of State Dean Rusk
+        plausibility: real
+        plausibilityNote: On 9 September 1965 Rusk wrote that both countries might stop fighting "if we were prepared to give full support to efforts towards a negotiation of their outstanding disputes, including Kashmir".
+        outcomeText: >-
+          Washington becomes the peacemaker, and the talks drag on for months. Neither side gives up Kashmir, but
+          both come to depend on American goodwill.
+        effects: { relations.IND:USA: 5, relations.PAK:USA: 5, world.tension: -1 }
+        setFlags: [indopak_1965_us_mediation]
