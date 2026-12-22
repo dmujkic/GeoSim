@@ -202,6 +202,7 @@ export function validateContent(b: ContentBundle): Issue[] {
     }
     if (u.from && u.to && compareYM(u.from, u.to) > 0) error(`Map unit ${u.gwcode}: from ${u.from} is after to ${u.to}`);
     if (u.ifFlag) checkFlag(u.ifFlag, `Map unit ${u.gwcode}`);
+    if (u.shapeAt && (!u.from || compareYM(u.shapeAt, u.from) >= 0)) error(`Map unit ${u.gwcode}: "shapeAt" must be a month before the entry's "from"`);
     // An entry that depends on a flag may overlap its fallback, which must come after it.
     const overlaps = units.some(
       (o, j) => j > i && o.gwcode === u.gwcode && !u.ifFlag && !o.ifFlag && compareYM(lo(u), hi(o)) <= 0 && compareYM(lo(o), hi(u)) <= 0,

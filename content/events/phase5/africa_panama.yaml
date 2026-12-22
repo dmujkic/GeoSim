@@ -4,6 +4,11 @@ events:
     window: { from: 1975-07, to: 1975-07 }
     location: { country: AGO, point: [13.23, -8.84] }
     decider: USA
+    inYourWorld:
+      - if: { flag: biafra_relief_defied_lagos }
+        text: Nigeria has not forgotten that Washington flew food into Biafra against its will, and Lagos warns African governments against any American role in Angola.
+      - if: { flag: biafra_lagos_backed }
+        text: Since Washington stood with Lagos in the Biafran war, Nigeria's government is readier to hear American views on Angola.
     title: Angola's civil war
     summary: Portugal is leaving Angola, and the three independence movements are at war for power. Moscow arms the Marxist MPLA. Should Washington back its rivals?
     context:
@@ -192,5 +197,5 @@ events:
         outcomeText: >-
           An American carrier group steams into the Indian Ocean. The war on land goes on as before, but Moscow is
           angered, and the arms talks slow.
-        effects: { world.tension: 5, relations.SUN:USA: -10, world.nuclearRisk: 1 }
+        effects: { world.tension: 5, relations.SUN:USA: -10, world.nuclearRisk: 4 }
         setFlags: [ogaden_carrier]

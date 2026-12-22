@@ -7,6 +7,27 @@ events:
     requires: { flag: castro_cuba }
     title: Missiles in Cuba
     summary: An American spy plane has photographed Soviet nuclear missile sites under construction in Cuba. What will Kennedy do?
+    inYourWorld:
+      - if: { flag: bay_of_pigs_cancelled }
+        text: >-
+          Kennedy called off the exile invasion in 1961. Moscow cannot point to an American attack on Cuba to
+          justify the missiles, and fewer governments accept its case.
+      - if: { flag: u2_denied }
+        text: >-
+          Washington was caught lying about the U-2 in 1960. When it shows the world its photographs of the
+          missile sites, many abroad want more proof before they believe it.
+      - if: { flag: checkpoint_forced }
+        text: >-
+          American bulldozers broke through the Berlin barriers last year, and Khrushchev was seen to back
+          down. He is in no mood to be humiliated a second time.
+      - if: { flag: missile_build_up }
+        text: >-
+          America's missile build-up has left the Soviet Union far behind. Some in Moscow see missiles in Cuba
+          as the cheapest way to close the gap.
+      - if: { flag: early_hotline }
+        text: >-
+          The direct line to Moscow, opened during the earlier nuclear scare, is there to use, and both
+          leaders know it.
     context:
       whyNow: >-
         In July 1962 Khrushchev secretly agreed with Castro to place Soviet nuclear missiles in Cuba to deter an
@@ -47,6 +68,12 @@ events:
           will turn back.
         effects: { world.tension: 6, world.nuclearRisk: 8 }
         setFlags: [cuba_quarantine]
+        branches:
+          - if: { flag: early_hotline }
+            outcomeText: >-
+              American warships take up the quarantine line. Soviet ships approach, but this time the two leaders
+              can talk directly, and each knows what the other is saying.
+            effects: { world.nuclearRisk: -2 }
       - id: air_strike
         label: Bomb the missile sites
         description: Destroy the missiles from the air, then invade Cuba.
@@ -141,3 +168,79 @@ events:
           a nuclear war, and only exhaustion stops them going over it.
         effects: { world.tension: 10, world.nuclearRisk: 15, relations.SUN:USA: -20 }
         setFlags: [quarantine_run]
+
+  - id: soviet_answer_without_cuba
+    type: echo
+    window: { from: 1961-06, to: 1961-06 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { all: [{ flag: castro_overthrown }, { not: { flag: castro_cuba } }] }
+    title: Moscow's answer to the loss of Cuba
+    summary: In this world an American-backed invasion overthrew Cuba's revolutionary government in April. Moscow has lost its new ally. How should Khrushchev answer?
+    context:
+      whyNow: >-
+        Here, the landing at the Bay of Pigs succeeded with American support, and Moscow lost its only ally in
+        the Americas. Khrushchev is about to meet Kennedy in Vienna, and American medium-range Jupiter missiles
+        are going into Italy and Turkey.
+      actors: [Nikita Khrushchev, John F. Kennedy]
+      background: >-
+        In real history Khrushchev later answered the failed invasion by secretly sending nuclear missiles to
+        Cuba. In this world there is no friendly government in Havana to take them.
+    historiansDebate: >-
+      This is a speculative echo. In real history the State Department's historians describe the missiles
+      in Cuba as meant to deter another invasion after the Bay of Pigs; the American Jupiter missiles in Turkey
+      became part of the bargaining that ended the crisis.
+    whatHappened: >-
+      This did not happen. In real history the Bay of Pigs invasion failed in April 1961, and the Soviet Union
+      secretly placed nuclear missiles in Cuba. The crisis of October 1962 ended when Khrushchev agreed to remove
+      them, in return for an American guarantee not to attack Cuba and a private assurance that the Jupiter
+      missiles would leave Turkey; they were gone by April 1963.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Cuban Missile Crisis, October 1962"'
+        url: https://history.state.gov/milestones/1961-1968/cuban-missile-crisis
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "PGM-19 Jupiter"'
+        url: https://en.wikipedia.org/wiki/PGM-19_Jupiter
+        accessed: 2026-12-22
+    codexLinks: [nikita_khrushchev, john_f_kennedy]
+    review: { status: draft }
+    options:
+      - id: berlin_pressure
+        label: Turn up the pressure on Berlin
+        description: Answer the loss of Cuba where the West is weakest, by squeezing the Western garrisons in Berlin.
+        plausibility: speculative
+        outcomeText: >-
+          Soviet convoys block the roads and Soviet fighters buzz the air corridors. For weeks the two sides
+          stand nose to nose in Berlin before Moscow eases off.
+        effects: { world.tension: 6, world.nuclearRisk: 4, relations.SUN:USA: -10 }
+        setFlags: [soviet_berlin_pressure_1962]
+      - id: missile_drive
+        label: Build long-range missiles at home
+        description: Close the gap the slow way, with a crash programme of intercontinental missiles.
+        plausibility: speculative
+        outcomeText: >-
+          The factories run day and night. The Soviet arsenal grows, and so does the bill, but there is no crisis
+          for now.
+        effects: { SUN.economy: -4, SUN.military: 3, world.nuclearRisk: 3 }
+        setFlags: [soviet_missile_drive_1962]
+        branches:
+          - if: { var: SUN.economy, lte: 40 }
+            outcomeText: >-
+              The factories run day and night, but the bill falls on an economy that cannot carry it. Shortages
+              spread, and grumbling with them.
+            effects: { SUN.stability: -2 }
+      - id: talks_on_turkey
+        label: Demand talks on the missiles in Turkey
+        description: Take the loss of Cuba quietly, and press Washington to pull its missiles back from the Soviet border.
+        plausibility: speculative
+        outcomeText: >-
+          Washington agrees to talk, though it promises nothing. Hardliners in Moscow mutter that Khrushchev has
+          lost Cuba and got nothing back.
+        effects: { world.tension: -3, relations.SUN:USA: 5, SUN.stability: -3 }
+        setFlags: [turkey_missile_talks_1962]
+        branches:
+          - if: { var: relations.SUN:USA, lte: -25 }
+            outcomeText: >-
+              Washington, flushed with its victory in Cuba, refuses to discuss its missiles at all. Hardliners in
+              Moscow say Khrushchev has lost Cuba and been snubbed besides.
+            effects: { relations.SUN:USA: -5, world.tension: 2, SUN.stability: -2 }

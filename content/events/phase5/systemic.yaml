@@ -3,7 +3,7 @@ events:
     type: systemic
     window: { from: 1973-06, to: 1979-12 }
     decider: USA
-    requires: { var: world.nuclearRisk, gte: 48 }
+    requires: { var: world.nuclearRisk, gte: 31 }
     location: { country: USA, point: [-77.04, 38.9] }
     title: The nuclear alert
     summary: In this world the risk of nuclear war has climbed far beyond its level in real history. Both sides' forces are on alert.
@@ -82,7 +82,7 @@ events:
     type: systemic
     window: { from: 1973-06, to: 1979-12 }
     decider: SUN
-    requires: { var: SUN.stability, lte: 52 }
+    requires: { var: SUN.stability, lte: 54 }
     location: { country: SUN, point: [37.62, 55.75] }
     title: Cracks in the Soviet bloc
     summary: In this world the Soviet leadership has been badly weakened. Allies and dissidents test their freedom.

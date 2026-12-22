@@ -1,0 +1,69 @@
+events:
+  - id: daoud_coup
+    type: anchor
+    window: { from: 1973-07, to: 1973-07 }
+    location: { country: AFG, point: [69.17, 34.53] }
+    decider: USA
+    title: A republic in Kabul
+    summary: Prince Daoud, the king's cousin, has seized power in a single day, abolished the monarchy and declared a republic. His brother asks Washington for continued support. How should the United States respond?
+    context:
+      whyNow: >-
+        On 17 July 1973 Mohammed Daoud, prime minister from 1953 to 1963, took over Afghanistan with the support
+        of a small number of dissident army officers, abolished the monarchy, set aside the 1964 constitution and
+        declared a republic with himself at its head. The American embassy reported public jubilation in Kabul.
+        On 20 July Daoud's brother, Prince Naim, made a strong plea to the ambassador for continued American
+        economic and political support, promised that Afghanistan would stay non-aligned, and denied that the
+        Soviets had known of the coup in advance.
+      actors: [Mohammed Daoud, Prince Naim, Richard Nixon]
+      background: >-
+        Daoud was more nationalist than socialist, but his coup depended on pro-Soviet military and political
+        factions. Moscow had trained and equipped the Afghan army since 1955; by 1973 a third of its active troops
+        had trained on Soviet soil.
+    historiansDebate: >-
+      The Office of the Historian describes the Soviet invasion of 1979 as the culmination of growing Soviet
+      domination going back to 1973. Daoud later tried to steer Afghanistan away from Soviet influence and improve
+      relations with the United States.
+    whatHappened: >-
+      The State Department chose to play any question of recognition in as low a key as possible, avoiding any
+      appearance of approving or disapproving the new government, and later advised it that the United States
+      would maintain diplomatic relations.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Soviet Invasion of Afghanistan and the U.S. Response, 1978–1980"'
+        url: https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume E-8, Documents on South Asia, 1973–1976, Document 4'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve08/d4
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume E-8, Documents on South Asia, 1973–1976, Document 5'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve08/d5
+        accessed: 2026-12-22
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume E-8, Documents on South Asia, 1973–1976, Document 6'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve08/d6
+        accessed: 2026-12-22
+    codexLinks: [richard_nixon]
+    review: { status: draft }
+    options:
+      - id: low_key
+        label: Keep it low-key
+        description: Avoid any sign of approving or disapproving the new regime, and quietly carry on relations.
+        proposedBy: the State Department
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Washington says little and carries on. Daoud's republic settles in, leaning on the officers who brought
+          it to power.
+        effects: { AFG.stability: -5 }
+        setFlags: [daoud_republic]
+        setCountry: { AFG: { government: republic (Daoud) } }
+      - id: back_daoud
+        label: Answer Naim's plea
+        description: Promise Daoud's government continued and visible American economic and political support.
+        proposedBy: Prince Naim, Daoud's brother
+        plausibility: real
+        plausibilityNote: On 20 July 1973 Naim made a strong plea to the American ambassador for continued US economic and political support of Afghanistan.
+        outcomeText: >-
+          American aid becomes a visible pillar of the new republic. Moscow takes note, and so do the pro-Soviet
+          officers around Daoud.
+        effects: { AFG.stability: -3, AFG.economy: 3, relations.AFG:USA: 15, relations.SUN:USA: -2 }
+        setFlags: [daoud_republic, daoud_backed]
+        setCountry: { AFG: { government: republic (Daoud), alignment: nonaligned, alignmentStrength: 20 } }

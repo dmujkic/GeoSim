@@ -4,6 +4,9 @@ events:
     window: { from: 1978-05, to: 1978-05 }
     location: { country: AFG, point: [69.17, 34.53] }
     decider: USA
+    inYourWorld:
+      - if: { flag: daoud_backed }
+        text: Since 1973 Daoud has ruled with open American backing, and the pro-Soviet officers around him never forgave it.
     title: Revolution in Kabul
     summary: Communist soldiers have killed President Daoud and his family, and Nur Muhammad Taraki rules in Kabul. Should Washington recognise the new regime?
     context:
@@ -43,6 +46,12 @@ events:
           against the regime's reforms.
         effects: { relations.AFG:USA: -10, AFG.stability: -10 }
         setFlags: [saur_revolution]
+        branches:
+          - if: { flag: daoud_backed }
+            outcomeText: >-
+              An American ambassador presents his credentials in Kabul, but the new rulers remember who backed
+              Daoud. Within months the countryside is in revolt against the regime's reforms.
+            effects: { relations.AFG:USA: -10 }
         setCountry: { AFG: { government: communist (PDPA), alignment: east, alignmentStrength: 60 } }
       - id: cut_ties
         label: Cut ties
@@ -295,5 +304,5 @@ events:
         plausibilityNote: In 1979 Kosygin declined Kabul's requests for troops, and Moscow compromised on military aid without troops.
         outcomeText: >-
           The Afghan army fights on with Soviet weapons. The regime totters, but détente survives another year.
-        effects: { world.tension: 1, AFG.stability: -15 }
+        effects: { world.tension: 1, AFG.stability: -15, SUN.stability: -5 }
         setFlags: [soviet_aid_only]

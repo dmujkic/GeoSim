@@ -124,6 +124,15 @@ events:
     requires: { all: [{ flag: germany_divided }, { flag: west_germany_in_nato }] }
     title: Brandt's Ostpolitik
     summary: Chancellor Willy Brandt wants to recognise Europe's postwar borders and ease relations with the East. Should Bonn sign with Moscow?
+    inYourWorld:
+      - if: { flag: prague_invaded_without_pact }
+        text: >-
+          Soviet tanks entered Prague in 1968 with no alliance to cover them. Brandt's critics ask what any
+          treaty with Moscow is worth.
+      - if: { flag: prague_spring_tolerated }
+        text: >-
+          Moscow let Prague's reforms run on in 1968. Brandt argues that the East is changing and must be met
+          halfway.
     context:
       whyNow: >-
         Brandt, chancellor since 1969, has met his East German counterpart Willi Stoph at Erfurt. His policy of

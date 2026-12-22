@@ -8,6 +8,11 @@ events:
     requires: { flag: iran_oil_boycott }
     title: A coup against Mosaddegh?
     summary: Britain wants Iran's prime minister overthrown and has asked the new Eisenhower administration for help. Should the CIA do it?
+    inYourWorld:
+      - if: { flag: iran_ultimatum }
+        text: >-
+          Washington already faced Moscow down over Iran with a threat of force in 1946, so the Soviets will
+          read any American move in Tehran as the next round of that contest.
     context:
       whyNow: >-
         Two years after nationalisation, the oil dispute is unresolved and Iran's exports have collapsed under

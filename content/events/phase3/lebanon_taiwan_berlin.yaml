@@ -6,6 +6,23 @@ events:
     decider: USA
     title: Marines to Lebanon?
     summary: A bloody coup in Iraq has killed its pro-Western king. Lebanon's president, Camille Chamoun, asks the United States for help.
+    inYourWorld:
+      - if: { flag: middle_east_left_to_britain }
+        text: >-
+          Washington left the region to Britain after Suez, so no American doctrine stands behind Chamoun's
+          appeal. A landing would be a sharp change of course.
+      - if: { flag: nasser_courted }
+        text: >-
+          Washington has spent the last year and a half courting Nasser. Landing troops against his supporters
+          in Lebanon would put all of that at risk.
+      - if: { flag: middle_east_treaties }
+        text: >-
+          After Suez, Washington chose formal treaties over a doctrine. Chamoun's appeal is the first test of
+          whom those treaties really cover.
+      - if: { flag: suez_negotiated }
+        text: >-
+          Britain settled the canal dispute at the table in 1956 instead of by force. Nasser's prestige is
+          high, but the West's standing in the Arab world has suffered less.
     context:
       whyNow: >-
         Lebanon has been in political crisis since May 1958. In July a bloody coup in Iraq killed the
@@ -49,6 +66,12 @@ events:
           troops leave within months.
         effects: { world.tension: 1, relations.EGY:USA: -5, USA.military: -1 }
         setFlags: [lebanon_marines]
+        branches:
+          - if: { flag: nasser_courted }
+            outcomeText: >-
+              Marines wade ashore past sunbathers, and there is little fighting. But in Cairo the landing ends a
+              year and a half of American courtship, and Nasser says so loudly.
+            effects: { relations.EGY:USA: -8 }
       - id: stay_out
         label: Stay out
         description: Refuse to send troops and leave the Lebanese to settle their crisis.
@@ -80,6 +103,14 @@ events:
     requires: { all: [{ flag: prc_proclaimed }, { not: { flag: offshore_islands_abandoned } }] }
     title: Shelling of Jinmen again
     summary: The People's Republic is again bombarding Jinmen and Mazu and blocking supplies to their garrisons. Should the United States help resupply them?
+    inYourWorld:
+      - if: { flag: korea_fought_on }
+        text: >-
+          The Korean war dragged on until this spring. Chinese and American soldiers were fighting each other
+          only months ago, and neither side trusts the other's restraint.
+      - if: { all: [{ flag: korean_armistice_late }, { not: { flag: korea_fought_on } }] }
+        text: >-
+          The Korean war ended only in 1956 here, and its memory is still fresh in Beijing and Washington.
     context:
       whyNow: >-
         The People's Republic has resumed its bombardment of Jinmen (Quemoy) and Mazu, islands held by

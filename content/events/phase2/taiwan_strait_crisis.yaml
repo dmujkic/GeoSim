@@ -6,6 +6,11 @@ events:
     decider: USA
     title: Shelling in the Taiwan Strait
     summary: The People's Republic has begun shelling Jinmen, an island held by Chiang Kai-shek's forces two miles off the mainland. How far will the United States go to defend Taiwan?
+    inYourWorld:
+      - if: { flag: china_last_aid }
+        text: >-
+          Because Washington poured its last aid into Chiang's armies in 1949, Beijing sees the United States
+          as the Nationalists' patron, and Taipei expects American help as a matter of course.
     context:
       whyNow: >-
         In September 1954 the People's Republic began to bombard Jinmen (Quemoy), and soon Mazu and the Dachen

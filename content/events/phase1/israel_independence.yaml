@@ -7,6 +7,12 @@ events:
     requires: { not: { flag: palestine_trusteeship } }
     title: Declare a state, or accept a truce?
     summary: The British mandate ends at midnight on 14 May. The Jewish leadership must choose between declaring independence and an American proposal for a truce.
+    inYourWorld:
+      - if: { flag: partition_enforced }
+        text: >-
+          Because British troops spent their last months enforcing the UN partition plan, Arab governments
+          blame London for partition, and the Jewish leadership decides with the plan's lines more firmly
+          drawn on the ground.
     context:
       whyNow: >-
         Since the UN partition vote, a civil war has raged in Palestine between Arab irregulars and Jewish

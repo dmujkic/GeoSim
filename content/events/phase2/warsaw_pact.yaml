@@ -1,6 +1,7 @@
 events:
   - id: warsaw_pact
     type: anchor
+    slot: warsaw_pact
     window: { from: 1955-05, to: 1955-05 }
     location: { country: POL, point: [21.01, 52.23] }
     decider: SUN
@@ -8,6 +9,11 @@ events:
     regardless: [tito_split] # only the branch for a Yugoslavia that stayed with Moscow mentions it
     title: An answer to NATO
     summary: West Germany has joined NATO. Moscow must decide how to bind its Eastern European allies to it.
+    inYourWorld:
+      - if: { flag: yugoslavia_aids_greek_rebels }
+        text: >-
+          Because Tito kept supporting the Greek guerrillas in 1949, Yugoslavia won few friends in the West,
+          and Moscow wonders whether Belgrade could yet be drawn back.
     context:
       whyNow: >-
         In early May 1955 the Federal Republic of Germany entered NATO. The Soviet leaders fear a stronger NATO
@@ -76,3 +82,76 @@ events:
           The West rejects the offer as propaganda, but it wins Moscow some sympathy in neutral countries.
         effects: { world.tension: -2, relations.SUN:USA: 3 }
         setFlags: [soviet_security_proposal]
+
+  - id: warsaw_pact_neutral_germany
+    type: variant
+    slot: warsaw_pact
+    window: { from: 1955-05, to: 1955-05 }
+    location: { country: POL, point: [21.01, 52.23] }
+    decider: SUN
+    requires: { flag: germany_neutral_1952 }
+    title: An Eastern alliance without a German army?
+    summary: In your world Germany was reunited as a neutral state in 1952. With no German army in either camp, does Moscow still need a new alliance in the East?
+    context:
+      whyNow: >-
+        In your world the occupying powers have left a united Germany that belongs to no bloc, so there is no
+        German army for the West to rearm. Moscow must still decide how to hold on to the Eastern European
+        states, where unrest has been rising.
+      actors: [Vyacheslav Molotov]
+      background: >-
+        After the war the Soviet Union had signed bilateral treaties with each Eastern European state. In 1954
+        Foreign Minister Molotov proposed a General European Treaty on Collective Security in Europe, which
+        Eden, Dulles and Bidault opposed. He also proposed German reunification on condition that the four
+        powers' armies withdrew and Germany stayed neutral.
+    whatHappened: >-
+      In history Germany stayed divided. After the Federal Republic entered NATO in early May 1955, the Soviet
+      Union, Albania, Poland, Czechoslovakia, Hungary, Bulgaria, Romania and the German Democratic Republic
+      founded the Warsaw Treaty Organization on 14 May 1955. The next day the Allied foreign ministers and
+      Austria signed the Austrian State Treaty in Vienna; Austria declared its permanent neutrality that
+      October and never joined either NATO or the Warsaw Pact.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Warsaw Treaty Organization, 1955"'
+        url: https://history.state.gov/milestones/1953-1960/warsaw-treaty
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Warsaw Pact"'
+        url: https://en.wikipedia.org/wiki/Warsaw_Pact
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Austrian State Treaty"'
+        url: https://en.wikipedia.org/wiki/Austrian_State_Treaty
+        accessed: 2026-12-22
+    codexLinks: [warsaw_pact_term, vyacheslav_molotov]
+    review: { status: draft }
+    options:
+      - id: bilateral
+        label: Keep the bilateral treaties
+        description: Rely on the existing treaties with each Eastern European state. With Germany neutral, there is no new threat to answer.
+        plausibility: real
+        plausibilityNote: Moscow already had bilateral treaties with each Eastern European state; in history the pact was founded in answer to a rearmed German state joining NATO.
+        outcomeText: >-
+          The East stays tied to Moscow treaty by treaty. Europe has one formal alliance rather than two armed
+          blocs facing each other.
+        effects: { world.tension: -2, POL.alignmentStrength: -3, CSK.alignmentStrength: -3 }
+        setFlags: [no_warsaw_pact]
+        clearFlags: [warsaw_pact]
+      - id: security_conference
+        label: Propose a pan-European security treaty
+        description: With Germany already outside both camps, offer a collective-security treaty for all of Europe in place of blocs.
+        proposedBy: Vyacheslav Molotov, in 1954
+        plausibility: real
+        plausibilityNote: Molotov had proposed a general European collective-security treaty in 1954; Eden, Dulles and Bidault opposed it.
+        outcomeText: >-
+          With Germany neutral, the offer is harder to dismiss as propaganda. Western governments agree to talk,
+          though none of them is ready to give up its alliance with the United States.
+        effects: { world.tension: -3, relations.SUN:USA: 4, POL.alignmentStrength: -2 }
+        setFlags: [soviet_security_proposal]
+        clearFlags: [warsaw_pact]
+      - id: found_pact
+        label: Found an Eastern alliance anyway
+        description: Bind the Eastern European states into one military and political alliance under Soviet command, German threat or not.
+        plausibility: speculative
+        plausibilityNote: In history Moscow presented its alliance as an answer to a rearmed German state in NATO; in this world that reason is gone.
+        outcomeText: >-
+          Moscow binds its neighbours into one alliance under Soviet command. With no German army to point to,
+          Western governments call it plain domination, and neutral Germany watches its eastern border warily.
+        effects: { POL.alignmentStrength: 8, CSK.alignmentStrength: 8, world.tension: 2, relations.SUN:USA: -3 }
+        setFlags: [warsaw_pact]

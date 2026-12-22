@@ -6,6 +6,11 @@ events:
     decider: USA
     title: Italy's election
     summary: Italy votes on 18 April 1948, and a communist-led Popular Front could win. Should Washington intervene?
+    inYourWorld:
+      - if: { flag: czech_elections }
+        text: >-
+          In your world Czechoslovakia's communists faced the voters in February instead of seizing power, so
+          the fear of a communist takeover weighs less on this election.
     context:
       whyNow: >-
         Italy's first parliamentary election under the new republic pits Alcide De Gasperi's Christian

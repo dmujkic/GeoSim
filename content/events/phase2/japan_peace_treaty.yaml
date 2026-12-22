@@ -7,6 +7,11 @@ events:
     decider: USA
     title: A peace treaty with Japan
     summary: Six years after its surrender, Japan is still occupied. What kind of peace should end the occupation?
+    inYourWorld:
+      - if: { flag: japan_emperor_abdicated }
+        text: >-
+          Because Hirohito abdicated in 1945, a regency reigns for the young emperor, and Japan's throne
+          carries less of the wartime past into the peace talks.
     context:
       whyNow: >-
         The Korean War has made Japan the main supply base for UN forces and a key ally. John Foster Dulles has

@@ -6,6 +6,27 @@ events:
     decider: USA
     title: A ban on nuclear tests
     summary: Washington, Moscow and London are close to a treaty on nuclear tests. How far should it go?
+    inYourWorld:
+      - if: { flag: u2_apology }
+        text: >-
+          The first steps toward a test ban were taken at the Paris summit in 1960, after Eisenhower
+          apologised for the U-2. The negotiators are building on three years of work.
+      - if: { flag: space_talks }
+        text: >-
+          The space talks Washington proposed after Sputnik went nowhere, but scientists and diplomats from
+          both sides got used to talking to each other.
+      - if: { flag: missile_crisis_public_trade }
+        text: >-
+          Washington publicly gave up its missiles in Turkey to end the Cuban crisis. Allies in Europe are
+          uneasy, and to some a treaty with Moscow looks like one more concession.
+      - if: { flag: quarantine_run }
+        text: >-
+          Last October American ships fired on a Soviet freighter, and the world came closer to nuclear war
+          than ever before. Both governments badly want to show it will not happen again.
+      - if: { flag: soviet_berlin_pressure_1962 }
+        text: >-
+          Khrushchev answered the loss of Cuba in 1961 by turning the screws on Berlin. The talks begin in the
+          shadow of that crisis.
     context:
       whyNow: >-
         Talks on a comprehensive test ban had begun in 1958, but had foundered on
@@ -43,6 +64,12 @@ events:
           The treaty is signed in Moscow. The fallout stops falling, and the two powers have shown they can agree.
         effects: { world.nuclearRisk: -4, world.tension: -3, relations.SUN:USA: 8 }
         setFlags: [test_ban_treaty]
+        branches:
+          - if: { flag: quarantine_run }
+            outcomeText: >-
+              The treaty is signed in Moscow. After coming so close to war at sea, both sides sign with real relief,
+              and the fallout stops falling.
+            effects: { world.nuclearRisk: -2, world.tension: -2 }
         later:
           - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
       - id: comprehensive

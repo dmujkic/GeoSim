@@ -1,5 +1,6 @@
 events:
   - id: six_day_war
+    slot: middle_east_1967
     type: anchor
     window: { from: 1967-05, to: 1967-05 }
     location: { country: ISR, point: [34.5, 30.5] }
@@ -7,6 +8,11 @@ events:
     requires: { flag: israel_founded }
     title: The Straits of Tiran
     summary: Nasser has moved his army into the Sinai and closed the Straits of Tiran to Israeli shipping. What should Johnson do?
+    inYourWorld:
+      - if: { flag: lebanon_left_alone }
+        text: >-
+          Washington stayed out of Lebanon in 1958, and the Arab governments friendly to the West have doubted
+          its promises ever since.
     context:
       whyNow: >-
         On 13 May 1967 Soviet officials told Syria and Egypt that Israel had massed troops on Syria's border.
@@ -69,3 +75,75 @@ events:
           several break relations.
         effects: { world.tension: 5, relations.EGY:USA: -20, ISR.military: 10, EGY.stability: -15, EGY.military: -20 }
         setFlags: [six_day_war, territories_occupied_1967]
+
+  - id: yemen_without_israel
+    slot: middle_east_1967
+    type: variant
+    window: { from: 1967-05, to: 1967-05 }
+    location: { point: [44.2, 15.35] }
+    decider: USA
+    requires: { not: { flag: israel_founded } }
+    title: Nasser's war in Yemen
+    summary: In this world there is no state of Israel, and Egypt's army is still fighting in Yemen for the republic against Saudi-backed royalists. What should Johnson do?
+    context:
+      whyNow: >-
+        Since army officers overthrew Yemen's imam in 1962 and declared a republic, Egypt has sent tens of
+        thousands of troops to defend it, while Saudi Arabia and Jordan arm the royalists. The Soviet Union has
+        supplied the republicans with warplanes. Here Nasser has no other front, and his army stays in Yemen.
+      actors: [Lyndon B. Johnson, Gamal Abdel Nasser]
+      background: >-
+        The United States recognised the Yemen Arab Republic in December 1962, but it is also Saudi Arabia's
+        protector, and earlier American efforts to get Egypt out of Yemen failed.
+    historiansDebate: >-
+      This is a speculative variant. In real history Egypt's commitment in Yemen weakened its army in the 1967
+      war with Israel, and after that war began Nasser pulled his forces out of Yemen.
+    whatHappened: >-
+      This did not happen. In real history Egypt's army, as many as 70,000 men at one point, fought in Yemen
+      from 1962. Once the Six-Day War began in June 1967, Nasser found it ever harder to keep it there, and he
+      began to withdraw his forces.
+    sources:
+      - citation: 'Wikipedia, "North Yemen Civil War"'
+        url: https://en.wikipedia.org/wiki/North_Yemen_Civil_War
+        accessed: 2026-12-22
+    codexLinks: [lyndon_b_johnson, gamal_abdel_nasser]
+    review: { status: draft }
+    options:
+      - id: back_saudis
+        label: Stand by Saudi Arabia
+        description: Send aircraft and arms to protect the Saudi kingdom and warn Nasser off.
+        plausibility: speculative
+        outcomeText: >-
+          American jets fly over Saudi cities. Nasser denounces American imperialism, and Moscow sends Cairo more
+          arms.
+        effects: { world.tension: 3, relations.EGY:USA: -10, relations.EGY:SUN: 5 }
+        setFlags: [yemen_saudis_backed]
+      - id: press_for_deal
+        label: Press both sides for a deal
+        description: Use American aid to Egypt and American protection of Saudi Arabia to push both toward a withdrawal.
+        plausibility: speculative
+        outcomeText: >-
+          The talks are slow and bitter, but Cairo and Riyadh begin to discuss a withdrawal. Yemen's war winds
+          down.
+        effects: { world.tension: -2, relations.EGY:USA: 3, EGY.economy: 2 }
+        setFlags: [yemen_deal_pressed]
+        branches:
+          - if: { var: EGY.economy, lte: 30 }
+            outcomeText: >-
+              Egypt can no longer pay for its war, and Nasser listens. Cairo and Riyadh begin to discuss a
+              withdrawal, and Yemen's war winds down.
+            effects: { EGY.stability: 2 }
+      - id: stay_out
+        label: Stay out
+        description: Leave Yemen's war to the Arabs, and keep American aircraft at home.
+        plausibility: speculative
+        outcomeText: >-
+          The war grinds on. Egypt grows ever more dependent on Soviet arms, and the Saudis wonder what American
+          protection is worth.
+        effects: { EGY.economy: -3, relations.EGY:SUN: 5 }
+        setFlags: [yemen_left_alone]
+        branches:
+          - if: { var: EGY.economy, lte: 30 }
+            outcomeText: >-
+              The war grinds on, and Egypt cannot pay for it. Cairo leans ever harder on Moscow, and the Saudis
+              wonder what American protection is worth.
+            effects: { EGY.stability: -3 }

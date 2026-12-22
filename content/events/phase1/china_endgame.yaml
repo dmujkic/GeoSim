@@ -7,6 +7,11 @@ events:
     decider: USA
     title: Losing China
     summary: The Communists are winning China's civil war. Should Washington keep trying to save Chiang Kai-shek, or explain why it cannot?
+    inYourWorld:
+      - if: { flag: china_us_withdrawal }
+        text: >-
+          Because Washington stayed out of China's quarrel in 1945, the civil war resumed sooner, and the
+          Nationalists have been saying for years that America abandoned them.
     context:
       whyNow: >-
         Through 1948 and 1949 Mao Zedong's armies steadily defeated Chiang Kai-shek's Nationalists. Critics of
@@ -51,6 +56,12 @@ events:
           the People's Republic, and Chiang flees to Taiwan.
         effects: { USA.stability: -3, world.tension: 1 }
         setFlags: [china_aid_ended]
+        branches:
+          - if: { flag: china_us_withdrawal }
+            outcomeText: >-
+              The documents appear, but critics answer that Washington walked away from China in 1945, and the "Who
+              lost China?" charge cuts deeper. Weeks later Mao proclaims the People's Republic, and Chiang flees to Taiwan.
+            effects: { USA.stability: -2 }
         later:
           - { in: 2m, endWar: chinese_civil_war, setFlags: [prc_proclaimed], effects: { CHN.stability: 10, world.tension: 1, relations.CHN:USA: -110, relations.CHN:SUN: 70 }, setCountry: { CHN: { alignment: east, alignmentStrength: 70, government: communist } } }
       - id: massive_aid

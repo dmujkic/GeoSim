@@ -1,0 +1,186 @@
+events:
+  - id: indonesia_1965
+    type: anchor
+    window: { from: 1965-11, to: 1965-11 }
+    location: { country: IDN, point: [110.42, -7.0] }
+    decider: USA
+    requires: { flag: indonesia_independent }
+    title: Indonesia's army turns on the Communists
+    summary: After a failed coup, Indonesia's army is destroying the Communist Party, and killings are spreading through Java. Army leaders quietly ask Washington for help. What should the United States do?
+    context:
+      whyNow: >-
+        In the early hours of 1 October 1965 the "30 September Movement" killed six army generals in Jakarta.
+        General Suharto, commander of the army's strategic reserve, put down the movement within a day. The
+        army and its allies blamed the Indonesian Communist Party (PKI), and a purge followed: party leaders
+        were hunted down, arrested and some summarily executed, and army units and civilian groups began
+        killing suspected Communists, notably in Central and East Java. Army leaders have asked the United
+        States, covertly, for medicines and for secure communications equipment.
+      actors: [Lyndon B. Johnson, Marshall Green, Suharto, Abdul Haris Nasution, Sukarno]
+      background: >-
+        Since the late 1950s Sukarno's position had depended on balancing the army against the PKI, which with
+        his support had gained influence at the army's expense. Since 1963 Indonesia had waged a "confrontation"
+        against the new federation of Malaysia. On 5 October the American ambassador, Marshall Green, advised
+        avoiding overt involvement but indicating covertly to army leaders a desire to help where possible.
+    historiansDebate: >-
+      Who was behind the 30 September Movement is disputed: the army blamed the PKI, while scholars such as
+      Benedict Anderson and Ruth McVey challenged the army's version. No verified count of the dead exists.
+      Before the killings ended the army estimated 78,500 dead and the PKI two million; most scholars now agree
+      that at least half a million people were killed, with common estimates of 500,000 to 1 million and higher
+      estimates of 2 to 3 million. As many as 1.5 million people are thought to have been imprisoned at some
+      point. Historians also differ on the Western role: Geoffrey Robinson argues that the United States, Britain
+      and their allies encouraged and facilitated the killings, while Robert Cribb wrote that the United States
+      encouraged them but that there is no evidence its intervention significantly increased their scale.
+    whatHappened: >-
+      Washington helped quietly. On 5 November 1965 the 303 Committee, which approved covert actions, agreed to
+      send medical supplies to the army; on 19 November its members called supplying secure communications
+      equipment "highly desirable", though McGeorge Bundy insisted it be as untraceable as possible. In December Ambassador Green
+      confirmed his agreement to give Adam Malik fifty million rupiahs for the Kap-Gestapu movement, an
+      army-inspired civilian action group then carrying much of the repression of the PKI. The embassy also
+      passed lists of PKI leaders to Indonesian officials. The PKI was destroyed. In March 1966 Sukarno handed
+      much of his power to Suharto, who became acting president in 1967 and president in 1968.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. XXVI, "Note on U.S. Covert Action Programs"'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v26/actionsstatement
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. XXVI, Document 147 (Djakarta to State, 5 October 1965)'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v26/d147
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. XXVI, Document 175 (memorandum for the 303 Committee, 17 November 1965)'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v26/d175
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. XXVI, Document 179 (Djakarta to State, 2 December 1965)'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v26/d179
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. XXVI, Document 181 (Koren to Hughes, 4 December 1965)'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v26/d181
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. XXVI, Document 185 (Editorial Note)'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v26/d185
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Indonesian mass killings of 1965–66"'
+        url: https://en.wikipedia.org/wiki/Indonesian_mass_killings_of_1965%E2%80%9366
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "30 September Movement"'
+        url: https://en.wikipedia.org/wiki/30_September_Movement
+        accessed: 2026-12-22
+    codexLinks: [sukarno, lyndon_b_johnson, cia]
+    review: { status: draft }
+    options:
+      - id: covert_help
+        label: Help the army quietly
+        description: Send the army medicines and communications equipment, and money to its civilian allies, covertly and without any public sign of American involvement.
+        proposedBy: Ambassador Marshall Green and the CIA
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The help arrives in secret. The army crushes the PKI amid mass killings, and the generals who take power
+          count Washington as a friend.
+        effects: { relations.IDN:USA: 12, relations.CHN:IDN: -10, IDN.freedom: -10, IDN.stability: -6 }
+        setFlags: [indonesia_army_aided]
+        setCountry: { IDN: { government: military rule, alignment: west, alignmentStrength: 45 } }
+      - id: drop_aid
+        label: Drop the covert aid and stay out
+        description: Cancel the secret supplies and keep the United States out of the army's campaign altogether.
+        proposedBy: Samuel D. Berger of the State Department's Bureau of Far Eastern Affairs (on the medicine project)
+        plausibility: real
+        plausibilityNote: At a meeting on 4 December 1965 Berger argued that "what we ought to be considering was how to drop the project" to supply medicines to the army; the meeting decided to go ahead because the project had gone too far to recall.
+        outcomeText: >-
+          The army's campaign goes on without American help, and the generals take power anyway. They remember
+          that Washington held back, and relations start cooler.
+        effects: { relations.IDN:USA: 4, relations.CHN:IDN: -10, IDN.freedom: -10, IDN.stability: -6 }
+        setFlags: [indonesia_aid_dropped]
+        setCountry: { IDN: { government: military rule, alignment: west, alignmentStrength: 30 } }
+
+  - id: biafra_1969
+    type: anchor
+    window: { from: 1969-02, to: 1969-02 }
+    location: { country: GBR, point: [7.49, 5.53] }
+    decider: USA
+    title: Famine in Biafra
+    summary: Nigeria's civil war has stalled, and Biafra, the breakaway East, is short of food. Pictures of starving children have stirred the world. How far should Washington go to feed Biafra?
+    context:
+      whyNow: >-
+        On 30 May 1967 the Eastern Region declared itself the Republic of Biafra, and the war began in July.
+        Federal forces have surrounded Biafra and blockade it; relief comes in only by night flights to a single
+        airstrip. The new administration's own study finds no good figures on the hunger, but estimates that 1.5
+        to 3.5 million people in Biafra will need food by June. The relief operation, 60 percent paid for by the
+        United States, feeds about 2 million people in Biafra and 1 million on the federal side.
+      actors: [Richard Nixon, Henry Kissinger, Yakubu Gowon, Chukwuemeka Odumegwu Ojukwu]
+      background: >-
+        In 1966 pogroms in the North killed an estimated 10,000 to 30,000 Igbo and drove more than a million to
+        flee to the East. Britain and the Soviet Union armed the federal government, and France armed Biafra. The United
+        States recognised Nigeria and backed its reunification, and its sale of eight old transport planes to the
+        relief agencies in 1968 had angered Lagos, which saw relief as keeping the rebellion alive.
+    historiansDebate: >-
+      No accurate count of the dead exists. There were roughly 100,000 military casualties, and estimates of
+      Biafran civilians who died of starvation range from 500,000 to 2 million, with some as high as 3 million.
+      Biafra and some scholars, such as Herbert Ekwe-Ekwe, called the war a genocide; critics of that view accept
+      that starvation was used deliberately but argue that Nigeria fought to keep Biafra and its people, not to
+      destroy them.
+    whatHappened: >-
+      Nixon chose a "two track" policy: high-profile humanitarian steps, including a relief coordinator, C.
+      Clyde Ferguson, while still regarding a Nigerian victory as best for American interests and avoiding
+      political involvement. Ferguson's talks for daylight flights and a river corridor came to nothing; in July
+      1969 Lagos all but expelled the Red Cross and imposed a de facto embargo on relief flights. Biafra
+      surrendered in January 1970, and General Gowon called for national reconciliation.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. E-5, Part 1, Document 25 (Kissinger to Nixon, 28 January 1969)'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d25
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. E-5, Part 1, Document 33 (Policy Options Paper, 7 February 1969)'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d33
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. E-5, Part 1, Document 36 (Richardson–Kissinger telephone conversation, 11 February 1969)'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d36
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. E-5, Part 1, Document 42 (Issues Paper for President Nixon, 14 February 1969)'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d42
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. E-5, Part 1, Document 44 (Kissinger to Nixon, 21 February 1969)'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d44
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. E-5, Part 1, Document 46 (Kissinger to Nixon, 22 February 1969)'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d46
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. E-5, Part 1, Document 80 (Morris to Kissinger, 1 July 1969)'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve05p1/d80
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Nigerian Civil War"'
+        url: https://en.wikipedia.org/wiki/Nigerian_Civil_War
+        accessed: 2026-12-22
+    codexLinks: [richard_nixon, henry_kissinger, charles_de_gaulle]
+    review: { status: draft }
+    options:
+      - id: relief_coordinator
+        label: Push relief, but stay out of the politics
+        description: Appoint a prominent relief coordinator and press both sides for more relief on humanitarian grounds alone, while still recognising Nigeria.
+        proposedBy: Under Secretary of State Elliot Richardson, with Henry Kissinger's agreement
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The coordinator wins headlines at home but little food for Biafra. Lagos tightens its grip on relief,
+          and the war ends in a federal victory.
+        effects: { USA.stability: 1 }
+        setFlags: [biafra_relief_coordinator]
+      - id: bargain_with_lagos
+        label: Back Lagos in return for relief
+        description: Give the federal government more political support in exchange for a land corridor or daylight flights, and challenge Biafra publicly to accept the food.
+        proposedBy: The government-wide study for the National Security Council (Option 2)
+        plausibility: real
+        plausibilityNote: The February 1969 options paper said the thinking throughout the government pointed toward Option 2, bargaining "greater political support for the Federals" for their agreement to a land corridor or daylight flights.
+        outcomeText: >-
+          Lagos welcomes the support and agrees to a corridor on paper, but Biafra refuses food that must cross
+          enemy lines. The war grinds on, and Washington is seen as Nigeria's partner.
+        effects: { relations.GBR:USA: 2, relations.FRA:USA: -2, USA.stability: -1 }
+        setFlags: [biafra_lagos_backed]
+      - id: relief_without_lagos
+        label: Feed Biafra whatever Lagos says
+        description: Expand relief flights without the federal government's consent and take a fully neutral diplomatic stance between the two sides.
+        proposedBy: Advocates of neutrality in Congress and the public (Option 5 of the study)
+        plausibility: real
+        plausibilityNote: The options paper set out Option 5, more relief without Federal acquiescence plus "full diplomatic neutrality", noting that neutral diplomacy was "so often discussed in public and the Congress"; it warned of a likely violent break with Lagos.
+        outcomeText: >-
+          More food reaches Biafra, but Nigerian fighters threaten the relief planes and Lagos breaks bitterly
+          with Washington. Americans in Nigeria face angry crowds, and the war drags on.
+        effects: { relations.GBR:USA: -3, relations.FRA:USA: 3, USA.stability: 2, world.tension: 1 }
+        setFlags: [biafra_relief_defied_lagos]

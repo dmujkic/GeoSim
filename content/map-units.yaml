@@ -126,7 +126,9 @@ units:
   - { gwcode: 710, country: CHN }  # China
   - { gwcode: 740, country: JPN }  # Japan
   - { gwcode: 815, country: VNM, to: 1954-04 }  # Vietnam (Tonkin, Annam, Cochinchina), until the 1954 partition
-  - { gwcode: 816, country: VNM, from: 1954-05 }  # Democratic Republic of Vietnam (north)
+  - { gwcode: 816, country: VNM, from: 1975-04, ifFlag: south_vietnam_holding, shapeAt: 1975-03 }  # North Vietnam alone, while the South holds out in this world
+  - { gwcode: 816, country: VNM, from: 1954-05 }  # Democratic Republic of Vietnam (north); all Vietnam from April 1975
+  - { gwcode: 817, country: RVN, from: 1975-04, ifFlag: south_vietnam_holding, shapeAt: 1975-03 }  # South Vietnam, holding out in this world
   - { gwcode: 817, country: RVN, from: 1954-05 }  # State of Vietnam / South Vietnam
 
   # New in phase 2

@@ -6,6 +6,15 @@ events:
     decider: USA
     title: The Soviet bomb
     summary: American aircraft have detected fallout from a Soviet atomic test. The monopoly is over years earlier than expected. What should the United States do?
+    inYourWorld:
+      - if: { flag: acheson_lilienthal_offer }
+        text: >-
+          Because Washington offered the Acheson–Lilienthal plan unchanged in 1946, the memory of talks that
+          once came closer makes a new attempt at atomic control easier to argue for.
+      - if: { flag: atomic_monopoly_kept }
+        text: >-
+          Because Washington refused in 1946 to put the bomb under any international control, Moscow built its
+          own without ever being offered a say, and it trusts American proposals even less.
     context:
       whyNow: >-
         On 29 August 1949 the Soviet Union tested its first atomic bomb at Semipalatinsk in Kazakhstan.
@@ -78,5 +87,16 @@ events:
         effects: { world.nuclearRisk: 4, world.tension: -1, relations.SUN:USA: 5 }
         setFlags: [soviet_bomb, atomic_talks_1949]
         setCountry: { SUN: { nuclear: true } }
+        branches:
+          - if: { flag: acheson_lilienthal_offer }
+            outcomeText: >-
+              Moscow remembers the American offer of 1946. The Soviets still refuse inspection, but they talk
+              seriously for a while, and the pressure to build the Super eases a little.
+            effects: { relations.SUN:USA: 3, world.nuclearRisk: -1 }
+          - if: { flag: atomic_monopoly_kept }
+            outcomeText: >-
+              Having been offered no say over the bomb in 1946, Moscow treats the approach as a trick. The talks go
+              nowhere, and pressure to build the Super grows.
+            effects: { relations.SUN:USA: -3, world.nuclearRisk: 1 }
         requires: { var: relations.SUN:USA, gte: -30 }
         unavailableNote: Relations with Moscow have broken down too far in your world for talks to be possible.

@@ -6,6 +6,23 @@ events:
     decider: USA
     title: NSC-68
     summary: The State Department's planners say the Soviet threat demands a massive military build-up. Should Truman adopt their programme?
+    inYourWorld:
+      - if: { flag: aid_without_alliance }
+        text: >-
+          In your world the United States signed no alliance with Western Europe in 1949. Europe has American
+          aid but no American guarantee, and the planners argue that only a build-up can fill the gap.
+      - if: { flag: hbomb_deferred }
+        text: >-
+          Because Truman held back from a crash programme for the hydrogen bomb in 1949, the planners want the
+          Super made part of the build-up.
+      - if: { flag: atomic_talks_1949 }
+        text: >-
+          Washington tried once more for atomic talks after the Soviet test. They stalled, and the planners
+          point to the failure as proof that only strength will move Moscow.
+      - if: { any: [{ flag: war_scare_mobilized }, { flag: war_scare_talks }] }
+        text: >-
+          The war scare of the late 1940s is still fresh in Washington, and how it was met shapes the argument
+          over how much strength is enough.
     context:
       whyNow: >-
         After China's Communist victory and the first Soviet atomic test, Secretary of State Dean Acheson asked

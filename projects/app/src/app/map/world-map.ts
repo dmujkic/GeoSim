@@ -99,7 +99,7 @@ export class WorldMap {
 
   protected readonly shapes = computed<Shape[]>(() => {
     const world = this.world();
-    return unitsAt(this.units(), world.date).map((unit) => {
+    return unitsAt(this.units(), world.date, this.mapUnits(), world.flags).map((unit) => {
       const country = countryForUnit(unit.properties.gwcode, world.date, this.mapUnits(), world.flags);
       const countryName = country ? this.countries().find((c) => c.id === country)?.name : undefined;
       return {

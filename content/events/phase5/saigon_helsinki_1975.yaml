@@ -69,8 +69,9 @@ events:
           powers. Without money, Saigon's army cannot hold, and the end comes in the autumn.
         effects: { USA.stability: -12, world.tension: 5, relations.SUN:USA: -5, relations.CHN:USA: -5 }
         addCasualties: { vietnam_final_war: 20000 }
+        setFlags: [south_vietnam_holding]
         later:
-          - { in: 6m, endWar: vietnam_final_war, setFlags: [vietnam_unified], setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } } }
+          - { in: 6m, endWar: vietnam_final_war, setFlags: [vietnam_unified], clearFlags: [south_vietnam_holding], setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } } }
 
       - id: no_military_aid
         label: Humanitarian aid only
@@ -128,8 +129,9 @@ events:
         outcomeText: >-
           The bombers buy months, not years. Saigon falls before the end of the year, and the bill is higher.
         effects: { USA.stability: -6, USA.economy: -3, world.tension: 3, relations.CHN:USA: -3 }
+        setFlags: [south_vietnam_holding]
         later:
-          - { in: 8m, setFlags: [vietnam_unified], setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } } }
+          - { in: 8m, setFlags: [vietnam_unified], clearFlags: [south_vietnam_holding], setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } } }
 
   - id: helsinki_final_act
     type: anchor

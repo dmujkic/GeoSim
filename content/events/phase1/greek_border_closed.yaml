@@ -7,6 +7,19 @@ events:
     requires: { flag: tito_split }
     title: Tito and the Greek guerrillas
     summary: Expelled from the Soviet bloc, Yugoslavia still shelters the Greek communist guerrillas. Should Tito close the border?
+    inYourWorld:
+      - if: { flag: balkan_rivalry }
+        text: >-
+          Tito's bid to lead the Balkans has left Albania and Bulgaria hostile on Yugoslavia's borders, so the
+          Greek communists are among the few allies Belgrade has left nearby.
+      - if: { flag: truman_aid_only }
+        text: >-
+          Because Washington aided Greece in 1947 without a sweeping public doctrine, Tito could close the
+          border without seeming to bow to an American crusade.
+      - if: { flag: greece_left_to_britain }
+        text: >-
+          Because Washington left Greece to Britain and the UN in 1947, the government in Athens is weaker,
+          and the guerrillas' bases across the Yugoslav border matter more than ever.
     context:
       whyNow: >-
         Yugoslavia had been the main supporter of the Greek communist Democratic Army, giving it supplies and
@@ -50,6 +63,12 @@ events:
           independence.
         effects: { GRC.stability: 10, GRC.alignmentStrength: 5, YUG.economy: 3, relations.SUN:YUG: -10, world.tension: -1 }
         setFlags: [greek_border_closed]
+        branches:
+          - if: { flag: greece_left_to_britain }
+            outcomeText: >-
+              Cut off from their bases, the guerrillas are beaten by autumn. For a Greek government that fought on
+              with little American help, the relief is all the greater, and Athens looks to Belgrade with new respect.
+            effects: { GRC.stability: 4 }
       - id: keep_support
         label: Keep supporting the Greek communists
         description: Keep the border open and the camps running, as a revolutionary duty and a lever in the Balkans.

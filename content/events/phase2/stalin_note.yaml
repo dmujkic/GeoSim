@@ -6,6 +6,11 @@ events:
     decider: USA
     title: The Stalin Note
     summary: Stalin offers a reunited, neutral Germany. Is it a real chance for unity, or a trap to stop West German rearmament?
+    inYourWorld:
+      - if: { flag: germany_neutral_talks }
+        text: >-
+          Washington itself sought a neutral, united Germany in 1946. Those talks went nowhere, but Stalin's
+          offer sounds less strange in American ears, and Adenauer fears the old idea may return.
     context:
       whyNow: >-
         On 10 March 1952 the Soviet Union sent Britain, France and the United States a note proposing a
@@ -61,6 +66,12 @@ events:
           Talks begin. West German rearmament is put on hold while the powers argue over the terms of elections.
         effects: { DEU.alignmentStrength: -5, world.tension: -3, relations.SUN:USA: 5 }
         setFlags: [stalin_note_talks]
+        branches:
+          - if: { flag: germany_neutral_talks }
+            outcomeText: >-
+              Talks begin, and Washington, which sought a neutral Germany itself in 1946, takes them more seriously
+              than Bonn would like. West German rearmament is put on hold while the powers argue over elections.
+            effects: { relations.SUN:USA: 2, DEU.alignmentStrength: -2 }
       - id: accept_neutrality
         label: Accept a neutral, united Germany
         description: Agree to reunification on the Soviet terms of neutrality.

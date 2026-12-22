@@ -133,6 +133,19 @@ events:
     requires: { flag: prc_proclaimed }
     title: An opening to Beijing
     summary: Through a secret channel, Beijing has signalled interest in high-level talks. Should Nixon send Kissinger in secret?
+    inYourWorld:
+      - if: { flag: se_asia_troops_thailand }
+        text: >-
+          American troops have guarded Thailand since 1968, facing a communist Vietnam across Laos. Beijing
+          wants them gone, and Washington wants China to stop arming its neighbours.
+      - if: { flag: se_asia_aid_only }
+        text: >-
+          Since 1968 Washington has held the line in Southeast Asia with aid and advisers alone. With no
+          American war in Asia, there is less standing between Washington and Beijing.
+      - if: { flag: se_asia_neutral_talks }
+        text: >-
+          Washington has sought a neutral Southeast Asia since 1968. Beijing has watched those talks closely
+          and sees a partner it might deal with.
     context:
       whyNow: >-
         American officials are looking for better relations with communist governments in Asia, to gain leverage
@@ -194,6 +207,19 @@ events:
     decider: USA
     title: Limiting the missiles
     summary: After two and a half years of talks, Nixon and Brezhnev can sign the first agreements limiting nuclear missiles. Is it a good deal?
+    inYourWorld:
+      - if: { flag: yemen_saudis_backed }
+        text: >-
+          Washington and Moscow backed opposite sides in Yemen in 1967, and the quarrel still colours the
+          talks.
+      - if: { flag: yemen_deal_pressed }
+        text: >-
+          In 1967 Washington pressed both sides in Yemen toward a deal, and Moscow did not stand in the way.
+          Nixon's negotiators cite it as proof that the two powers can agree.
+      - if: { flag: yemen_left_alone }
+        text: >-
+          Washington stayed out of Yemen's war in 1967. Moscow's influence in Cairo grew, and hawks in
+          Congress say the talks reward it.
     context:
       whyNow: >-
         The Soviet Union has built up its intercontinental missiles to reach parity with the United States and

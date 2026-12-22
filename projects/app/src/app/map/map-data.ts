@@ -30,8 +30,15 @@ export async function loadBorders(url: string): Promise<MapUnitFeature[]> {
   }
 }
 
-export function unitsAt(units: MapUnitFeature[], date: string): MapUnitFeature[] {
-  return units.filter((u) => compareYM(u.properties.from, date) <= 0 && compareYM(date, u.properties.to) <= 0);
+/**
+ * The map's features for a month. A content map unit with `shapeAt` (in a world where it applies) draws its
+ * unit with the borders of that month instead, even after the map data has ended the unit.
+ */
+export function unitsAt(units: MapUnitFeature[], date: string, mapUnits: MapUnit[] = [], flags: readonly string[] = []): MapUnitFeature[] {
+  const live = (u: MapUnitFeature, month: string) => compareYM(u.properties.from, month) <= 0 && compareYM(month, u.properties.to) <= 0;
+  const months = new Map<number, string>();
+  for (const gwcode of new Set(units.map((u) => u.properties.gwcode))) months.set(gwcode, findMapUnit(gwcode, date, mapUnits, flags)?.shapeAt ?? date);
+  return units.filter((u) => live(u, months.get(u.properties.gwcode)!));
 }
 
 function findMapUnit(gwcode: number, date: string, mapUnits: MapUnit[], flags: readonly string[]): MapUnit | undefined {

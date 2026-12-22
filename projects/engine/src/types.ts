@@ -241,6 +241,11 @@ export interface MapUnit {
    * independent). The first entry that matches the date and the world wins, so put it before the fallback.
    */
   ifFlag?: string;
+  /**
+   * Draw the unit with the borders it had in this month, for a state that in this world outlives the date
+   * the map data ends it (e.g. a South Vietnam that holds out after April 1975).
+   */
+  shapeAt?: YearMonth;
 }
 
 export interface ContentBundle {

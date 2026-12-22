@@ -7,6 +7,23 @@ events:
     decider: USA
     title: An Atlantic alliance
     summary: Western Europe wants an American promise to defend it. Should the United States sign its first peacetime alliance outside the Americas?
+    inYourWorld:
+      - if: { flag: berlin_convoy }
+        text: >-
+          Because American troops tried to force a convoy through to Berlin in 1948, Europeans saw how close
+          the standoff came to shooting, and they want an American guarantee all the more urgently.
+      - if: { flag: czech_invasion }
+        text: >-
+          Soviet troops marched into Czechoslovakia in 1948 in your world. The shock has made Western Europe's
+          governments readier than ever to bind themselves to Washington.
+      - if: { flag: italy_open_support }
+        text: >-
+          Because Washington backed Italy's centre in 1948 only in the open, with no secret money, Rome's
+          government can join the talks without being called America's paid client.
+      - if: { flag: italy_hands_off }
+        text: >-
+          Because Washington stayed out of Italy's 1948 election, Rome's fragile government is unsure it can
+          carry a military alliance with the United States through its parliament.
     context:
       whyNow: >-
         The Greek civil war, the Italian election and the Berlin blockade have left Western
@@ -56,6 +73,17 @@ events:
           The treaty is signed in Washington. Western Europe feels safer; Moscow calls it an aggressive bloc.
         effects: { world.tension: 2, FRA.stability: 5, ITA.alignmentStrength: 10, NLD.alignmentStrength: 10, DEU.alignmentStrength: 10, relations.SUN:USA: -5 }
         setFlags: [nato_founded]
+        branches:
+          - if: { flag: czech_invasion }
+            outcomeText: >-
+              With the Soviet march into Czechoslovakia fresh in mind, Western European governments sign with relief
+              and their parliaments ratify quickly. Moscow calls it an aggressive bloc.
+            effects: { FRA.stability: 2, ITA.alignmentStrength: 3 }
+          - if: { flag: italy_hands_off }
+            outcomeText: >-
+              The treaty is signed in Washington, but Italy joins only after a bitter fight in its parliament, and
+              its commitment is shakier than its partners'. Moscow calls it an aggressive bloc.
+            effects: { ITA.alignmentStrength: -4, ITA.stability: -2 }
       - id: brussels_only
         label: Back a smaller pact with the Brussels powers
         description: Join Britain, France and the Benelux countries in a tighter alliance, leaving out the wider North Atlantic.

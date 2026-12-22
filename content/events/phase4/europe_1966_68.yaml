@@ -7,6 +7,11 @@ events:
     requires: { flag: nato_founded }
     title: De Gaulle and NATO
     summary: De Gaulle wants France to control its own forces and its own bomb. Should France leave NATO's integrated command?
+    inYourWorld:
+      - if: { flag: algeria_sahara_dispute }
+        text: >-
+          France fought on for most of 1962 over the Sahara before giving way. The extra months of war cost
+          the army dearly and left de Gaulle more set on rebuilding French power his own way.
     context:
       whyNow: >-
         De Gaulle's vision of European security conflicts with American leadership in NATO, above all the
@@ -57,6 +62,7 @@ events:
         setFlags: [france_directorate_demand]
 
   - id: prague_spring
+    slot: prague_1968
     type: anchor
     window: { from: 1968-08, to: 1968-08 }
     location: { country: CSK, point: [14.42, 50.09] }
@@ -64,6 +70,19 @@ events:
     requires: { all: [{ flag: czech_coup }, { flag: warsaw_pact }] }
     title: The Prague Spring
     summary: Under Alexander Dubček, Czechoslovakia has ended censorship and debates reform openly. Will Moscow let it go on?
+    inYourWorld:
+      - if: { flag: hungary_neutral }
+        text: >-
+          Hungary has been neutral since 1956. Czechs and Slovaks point to it as proof that a country can
+          leave Moscow's camp and survive.
+      - if: { flag: hungary_compromise }
+        text: >-
+          Hungary has lived with Imre Nagy's reforms inside the pact since 1956. Dubček's supporters say
+          Prague asks for no more than Budapest already has.
+      - if: { flag: soviet_crackdown }
+        text: >-
+          Moscow cracked down on its allies after the unrest of the late 1950s. Dubček's reforms are the first
+          open challenge since.
     context:
       whyNow: >-
         In early 1968 the conservative party leader Antonín Novotný was replaced by Alexander Dubček. Dubček's
@@ -111,4 +130,62 @@ events:
         outcomeText: >-
           Prague keeps its free press, and Warsaw and Budapest watch closely. Moscow's hold on its allies loosens.
         effects: { CSK.freedom: 20, CSK.stability: 5, SUN.stability: -5, POL.stability: -3, DDR.stability: -3, world.tension: -2 }
+        setFlags: [prague_spring_tolerated]
+
+  - id: prague_spring_without_pact
+    slot: prague_1968
+    type: variant
+    window: { from: 1968-08, to: 1968-08 }
+    location: { country: CSK, point: [14.42, 50.09] }
+    decider: SUN
+    requires: { all: [{ flag: czech_coup }, { not: { flag: warsaw_pact } }] }
+    inYourWorld:
+      - if: { flag: hungary_crushed }
+        text: >-
+          Soviet tanks crushed Hungary's revolution in 1956 with no alliance to cover them. Prague's reformers
+          hope Moscow will not pay that price a second time.
+    title: The Prague Spring, without a Soviet alliance
+    summary: In this world Moscow never built a military alliance in Eastern Europe. Under Alexander Dubček, Czechoslovakia has ended censorship. Will Moscow let it go on?
+    context:
+      whyNow: >-
+        In early 1968 Alexander Dubček replaced the conservative party leader Antonín Novotný. His government
+        ended censorship and in April issued a plan for further reforms. Here there is no Soviet-led alliance,
+        so Moscow cannot call on allies' troops or speak of a common defence.
+      actors: [Leonid Brezhnev, Alexander Dubček]
+      background: >-
+        Czechoslovakia's economy had been slowing since the early 1960s, and its government had stayed
+        conservative even after de-Stalinisation.
+    historiansDebate: >-
+      This is a speculative variant. Without an alliance, an invasion would look like one country attacking
+      another; Moscow's interest in keeping Czechoslovakia communist would be the same.
+    whatHappened: >-
+      This did not happen. In real history the Soviet Union led Warsaw Pact troops into Czechoslovakia on 20
+      August 1968. The United States condemned the invasion but did not intervene, Johnson cancelled a summit
+      with Brezhnev, and in April 1969 Dubček was forced from power.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Soviet Invasion of Czechoslovakia, 1968"'
+        url: https://history.state.gov/milestones/1961-1968/soviet-invasion-czechoslavkia
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Prague Spring"'
+        url: https://en.wikipedia.org/wiki/Prague_Spring
+        accessed: 2026-12-22
+    codexLinks: [leonid_brezhnev, alexander_dubcek]
+    review: { status: draft }
+    options:
+      - id: invade
+        label: Invade alone
+        description: Send Soviet troops to install a more conservative, pro-Soviet government.
+        plausibility: speculative
+        outcomeText: >-
+          Soviet tanks fill the streets of Prague. With no alliance to hide behind, the world sees a great power
+          crushing a small neighbour, and the reforms are over.
+        effects: { CSK.freedom: -20, CSK.stability: -12, CSK.alignmentStrength: 10, world.tension: 6, relations.SUN:USA: -12, relations.CHN:SUN: -10 }
+        setFlags: [prague_invaded_without_pact]
+      - id: tolerate
+        label: Tolerate Dubček's reforms
+        description: Put pressure on Prague but accept its reforms, as long as it stays a friend of Moscow.
+        plausibility: speculative
+        outcomeText: >-
+          Prague keeps its free press, and Warsaw and Budapest watch closely. Moscow's hold on its neighbours loosens.
+        effects: { CSK.freedom: 20, CSK.stability: 5, SUN.stability: -5, POL.stability: -3, world.tension: -2 }
         setFlags: [prague_spring_tolerated]

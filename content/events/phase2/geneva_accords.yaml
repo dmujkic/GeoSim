@@ -7,6 +7,11 @@ events:
     requires: { all: [{ flag: indochina_war }, { not: { flag: vulture_launched } }, { not: { flag: us_troops_indochina } }] }
     title: Peace at Geneva?
     summary: After Dien Bien Phu, France's new prime minister has promised peace in Indochina within 30 days or his resignation.
+    inYourWorld:
+      - if: { flag: vietnam_state_independent }
+        text: >-
+          Because France granted the State of Vietnam full independence in 1949, its government speaks for
+          itself at the conference and is harder for Paris to overrule.
     context:
       whyNow: >-
         The day after the fall of Dien Bien Phu, the Geneva Conference turned to Indochina. On 18 June the

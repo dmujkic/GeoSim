@@ -7,6 +7,11 @@ events:
     requires: { all: [{ flag: suez_invasion }, { not: { flag: suez_backed } }] }
     title: A doctrine for the Middle East
     summary: After Suez, Britain and France have lost prestige in the Middle East. Should the United States step into their place?
+    inYourWorld:
+      - if: { flag: suez_us_neutral }
+        text: >-
+          Washington stood aside while the fighting in Egypt went on for weeks. Arab governments doubt that it
+          would stand up for them either.
     context:
       whyNow: >-
         The Suez Crisis encouraged pan-Arab feeling and raised Nasser's popularity and influence. Eisenhower

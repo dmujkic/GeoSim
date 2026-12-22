@@ -69,6 +69,9 @@ events:
     window: { from: 1973-09, to: 1973-09 }
     location: { country: CHL, point: [-70.65, -33.45] }
     decider: USA
+    inYourWorld:
+      - if: { flag: indonesia_aid_dropped }
+        text: In 1965 Washington refused to help Indonesia's generals in their campaign against the Communists, and the officials who argued for that distance now urge the same toward Chile's junta.
     title: The coup in Chile
     summary: Chile's military has overthrown President Allende, who died in the presidential palace. General Pinochet heads a junta. How should Washington respond?
     context:

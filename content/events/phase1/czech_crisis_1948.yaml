@@ -7,6 +7,11 @@ events:
     decider: CSK
     title: Crisis in Prague
     summary: Twelve non-communist ministers have resigned, believing Gottwald would give way. Communist leader Klement Gottwald must decide how to answer.
+    inYourWorld:
+      - if: { flag: marshall_soviet_join }
+        text: >-
+          With the Soviet Union inside the Marshall Plan in your world, American aid is starting to reach
+          Czechoslovakia, and a seizure of power would put it at risk.
     context:
       whyNow: >-
         The Communists won 38 per cent of the vote in 1946, the best result of any European communist party in
@@ -56,6 +61,12 @@ events:
         effects: { CSK.freedom: -40, CSK.stability: -5, CSK.alignmentStrength: 40, world.tension: 4, relations.SUN:USA: -10 }
         setFlags: [czech_coup]
         setCountry: { CSK: { alignment: east, government: communist } }
+        branches:
+          - if: { flag: marshall_soviet_join }
+            outcomeText: >-
+              Beneš gives in. A Communist-dominated government takes office, opponents are purged, and
+              Czechoslovakia's democracy ends. Congress cuts off the Marshall aid that had begun to reach Prague.
+            effects: { CSK.economy: -3, relations.SUN:USA: -2 }
       - id: face_elections
         label: Accept the resignations' challenge and fight the May election
         description: Let Beneš form a caretaker government and campaign for the elections due in May.

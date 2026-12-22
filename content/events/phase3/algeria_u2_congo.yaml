@@ -77,6 +77,11 @@ events:
     decider: USA
     title: The U-2 is down
     summary: An American spy plane has been shot down over the Soviet Union, and its pilot is alive. The Paris summit is days away.
+    inYourWorld:
+      - if: { flag: sputnik_downplayed }
+        text: >-
+          Since Washington played down Sputnik, critics have charged the President with letting a missile gap
+          open. The spy flights over the Soviet Union are his answer, and now one has been caught.
     context:
       whyNow: >-
         On 1 May 1960 a CIA U-2 flown by Francis Gary Powers was shot down by a Soviet missile near Sverdlovsk.
@@ -143,6 +148,31 @@ events:
     decider: USA
     title: Lumumba's Congo
     summary: The newly independent Congo is in chaos, and Prime Minister Patrice Lumumba has accepted Soviet help. What should Washington do?
+    inYourWorld:
+      - if: { flag: lebanon_un_route }
+        text: >-
+          Washington took Lebanon's crisis to the Security Council first in 1958. Many in the administration
+          now want the United Nations to carry the Congo too.
+      - if: { any: [{ flag: ghana_delayed }, { flag: ghana_federal_dispute }] }
+        text: >-
+          Ghana's independence came late, after a long quarrel with London. Across Africa, nationalists are
+          quick to read Western moves in the Congo as colonialism by other means.
+      - if: { flag: algeria_autonomy }
+        text: >-
+          France has kept Algeria inside the Republic as an autonomous territory. To African nationalists, the
+          West's moves in the Congo look like more of the same.
+      - if: { flag: kenya_emergency_kept }
+        text: >-
+          Britain is still refusing majority rule in Kenya. The Congo's nationalists point to it as proof that
+          the West will not let Africa go.
+      - if: { flag: independence_timetables_1960s }
+        text: >-
+          Britain has set dates for independence across its colonies. Washington can point to them when it
+          tells the Congo's leaders that the West is on Africa's side.
+      - if: { flag: empire_fights_on }
+        text: >-
+          Britain is fighting to hold its colonies, and Moscow and Beijing are arming the rebels. To many
+          Africans, Lumumba's turn to Moscow looks like part of the same war.
     context:
       whyNow: >-
         The former Belgian Congo became independent on 30 June 1960, with Joseph Kasavubu as president and

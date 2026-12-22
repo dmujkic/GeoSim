@@ -7,6 +7,15 @@ events:
     requires: { flag: prc_proclaimed }
     title: The quarrel with Beijing
     summary: Chinese and Soviet communists are insulting each other in public. Khrushchev must decide how to answer Mao.
+    inYourWorld:
+      - if: { flag: offshore_islands_given_up }
+        text: >-
+          Beijing won Jinmen and Mazu in 1958 when Washington pressed Chiang to give them up. Mao says
+          firmness pays, and scorns Khrushchev's caution.
+      - if: { flag: stalin_denounced_openly }
+        text: >-
+          Khrushchev's public attack on Stalin in 1956 still rankles in Beijing, where Mao took it as an
+          attack on the whole communist movement.
     context:
       whyNow: >-
         In the late 1950s debates between Beijing and Moscow over de-Stalinisation and peaceful coexistence

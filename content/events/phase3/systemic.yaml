@@ -37,6 +37,12 @@ events:
         outcomeText: The arsenals grow on both sides. Deterrence holds, but the cost and the danger grow with them.
         effects: { world.nuclearRisk: 4, world.tension: 3, USA.economy: -4, USA.military: 3 }
         setFlags: [missile_build_up]
+        branches:
+          - if: { var: USA.economy, lte: 90 }
+            outcomeText: >-
+              The arsenals grow on both sides. Deterrence holds, but the bill is heavy, and Congress starts to ask
+              where it ends.
+            effects: { USA.stability: -1 }
   - id: bloc_unrest
     type: systemic
     window: { from: 1956-06, to: 1962-12 }
@@ -75,6 +81,12 @@ events:
         outcomeText: The pressure eases. The allies breathe more freely, and the hardliners in Moscow grumble.
         effects: { SUN.stability: 4, SUN.economy: -3, SUN.freedom: 5, POL.stability: 3, world.tension: -2 }
         setFlags: [soviet_reform_course]
+        branches:
+          - if: { var: SUN.economy, lte: 40 }
+            outcomeText: >-
+              The pressure eases and the allies breathe more freely, but the reforms cost money the Soviet economy
+              does not have, and the hardliners say so.
+            effects: { SUN.stability: -2 }
   - id: decolonization_stalls
     type: systemic
     window: { from: 1958-01, to: 1962-12 }
@@ -116,3 +128,9 @@ events:
         outcomeText: The fighting spreads. Moscow and Beijing arm the rebels, and the cost mounts.
         effects: { world.decolonization: -3, GBR.economy: -6, GBR.stability: -4, world.tension: 4 }
         setFlags: [empire_fights_on]
+        branches:
+          - if: { var: GBR.economy, lte: 55 }
+            outcomeText: >-
+              The fighting spreads, and Britain cannot afford it. Sterling wobbles, Moscow and Beijing arm the
+              rebels, and the cost mounts.
+            effects: { GBR.stability: -2 }

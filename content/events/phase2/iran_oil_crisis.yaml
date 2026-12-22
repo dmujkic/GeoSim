@@ -6,6 +6,11 @@ events:
     decider: GBR
     title: Iran nationalises its oil
     summary: Iran's parliament has nationalised the Anglo-Iranian Oil Company, Britain's largest overseas asset. How should London respond?
+    inYourWorld:
+      - if: { any: [{ flag: sterling_devalued }, { flag: sterling_defended }] }
+        text: >-
+          Britain went through a sterling crisis in the late 1940s in your world, and the oil company's
+          earnings matter all the more to a Treasury still short of reserves.
     context:
       whyNow: >-
         In March 1951 Iran's parliament nationalised the British-controlled Anglo-Iranian Oil Company and its

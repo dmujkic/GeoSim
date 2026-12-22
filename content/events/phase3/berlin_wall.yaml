@@ -7,6 +7,27 @@ events:
     requires: { all: [{ flag: germany_divided }, { not: { flag: berlin_withdrawal } }, { not: { flag: berlin_free_city } }] }
     title: Closing the border in Berlin
     summary: East Germans keep leaving through West Berlin. Ulbricht wants to close the city. Will Khrushchev let him?
+    inYourWorld:
+      - if: { flag: soviet_berlin_pressure_1962 }
+        text: >-
+          Khrushchev answered the loss of Cuba by squeezing the Western garrisons in Berlin. The city is
+          already at the centre of a crisis, and Ulbricht expects Moscow to see it through.
+      - if: { flag: soviet_missile_drive_1962 }
+        text: >-
+          Khrushchev answered the loss of Cuba with a crash programme of long-range missiles. Money is short,
+          and he wants no costly showdown in Berlin before the missiles are ready.
+      - if: { flag: turkey_missile_talks_1962 }
+        text: >-
+          Khrushchev took the loss of Cuba quietly and asked only for talks on the American missiles in
+          Turkey. Ulbricht fears that Moscow has lost its nerve.
+      - if: { flag: hungary_neutral }
+        text: >-
+          Hungary has been neutral since 1956. East Germans see that a country can leave Moscow's camp, and
+          more of them are voting with their feet.
+      - if: { flag: soviet_reform_course }
+        text: >-
+          Moscow loosened its grip on its allies after the unrest of the late 1950s. Ulbricht warns that
+          reform without a closed border will empty his country.
     context:
       whyNow: >-
         The open border between the sectors of Berlin has allowed a mass exodus from the East. At Vienna in the summer

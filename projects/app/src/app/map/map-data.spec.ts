@@ -13,6 +13,17 @@ describe('unitsAt', () => {
     expect(unitsAt(units, '1947-08').map((u) => u.properties.name)).toEqual(['British India']);
     expect(unitsAt(units, '1947-09').map((u) => u.properties.name)).toEqual(['India']);
   });
+  it('draws a unit with an earlier month\'s borders where a flagged map unit asks for it', () => {
+    const units = [square(816, 'North', '1954-04', '1975-03'), square(816, 'United', '1975-04', '2019-12'), square(817, 'South', '1954-04', '1975-03')];
+    const mapUnits: MapUnit[] = [
+      { gwcode: 816, country: 'VNM', from: '1975-04', ifFlag: 'south_holds', shapeAt: '1975-03' },
+      { gwcode: 816, country: 'VNM' },
+      { gwcode: 817, country: 'RVN', from: '1975-04', ifFlag: 'south_holds', shapeAt: '1975-03' },
+      { gwcode: 817, country: 'RVN' },
+    ];
+    expect(unitsAt(units, '1975-06', mapUnits).map((u) => u.properties.name)).toEqual(['United']);
+    expect(unitsAt(units, '1975-06', mapUnits, ['south_holds']).map((u) => u.properties.name)).toEqual(['North', 'South']);
+  });
 });
 
 describe('countryForUnit', () => {

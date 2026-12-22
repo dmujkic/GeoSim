@@ -66,6 +66,11 @@ events:
     requires: { flag: korea_crossed_38th }
     title: China and the war in Korea
     summary: American-led forces are advancing toward the Yalu, China's border. Mao Zedong must decide whether to send in Chinese troops.
+    inYourWorld:
+      - if: { flag: china_contacts }
+        text: >-
+          Because Washington kept contacts with the Communists open in 1949, Beijing has an American channel
+          through which to read Washington's aims as the troops near the Yalu.
     context:
       whyNow: >-
         UN forces have crossed the 38th parallel and are driving north. China has warned it would intervene,

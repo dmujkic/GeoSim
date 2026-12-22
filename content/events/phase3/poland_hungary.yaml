@@ -7,6 +7,11 @@ events:
     requires: { flag: secret_speech }
     title: Gomułka returns
     summary: Polish communists want Władysław Gomułka as their leader, against Moscow's wishes. Soviet troops are on the move.
+    inYourWorld:
+      - if: { flag: stalin_denounced_openly }
+        text: >-
+          Khrushchev denounced Stalin in public in February, and his words have been read out across the bloc.
+          Polish communists feel they have Moscow's own verdict on their side.
     context:
       whyNow: >-
         Poland's hardline Stalinists were weakened in 1956 by the Secret Speech in February, the death of the
@@ -73,6 +78,11 @@ events:
     requires: { all: [{ flag: secret_speech }, { flag: warsaw_pact }] }
     title: Revolution in Hungary
     summary: Imre Nagy's new government has declared Hungary's withdrawal from the Warsaw Pact. Should Moscow crush the revolution?
+    inYourWorld:
+      - if: { flag: poland_invaded }
+        text: >-
+          Soviet troops have been holding Poland down since last month's intervention. Hungarians know what
+          Moscow is willing to do, and its army is already stretched.
     context:
       whyNow: >-
         The revolution began in Budapest on 23 October 1956, when students called on the public to protest the
@@ -151,6 +161,11 @@ events:
     requires: { all: [{ flag: secret_speech }, { not: { flag: warsaw_pact } }] }
     title: Revolution in Hungary, without a Warsaw Pact
     summary: In this world there is no Warsaw Pact. Hungarians have risen against their communist government. Should Moscow crush them?
+    inYourWorld:
+      - if: { flag: poland_invaded }
+        text: >-
+          Soviet troops have been holding Poland down since last month's intervention. Hungarians know what
+          Moscow is willing to do, and its army is already stretched.
     context:
       whyNow: >-
         Here, Moscow never founded the Warsaw Pact in 1955, so Soviet troops in Hungary rest on older

@@ -61,6 +61,11 @@ events:
     requires: { flag: prc_proclaimed }
     title: A Cultural Revolution
     summary: Mao says bourgeois elements have infiltrated the government and society. Should he launch a revolution against his own party?
+    inYourWorld:
+      - if: { flag: leap_slowed_1959 }
+        text: >-
+          Mao retreated from the Great Leap at Lushan in 1959. The famine stayed smaller, but the party's
+          pragmatists grew stronger, and Mao fears they have taken his revolution from him.
     context:
       whyNow: >-
         Moderates such as Liu Shaoqi and Deng Xiaoping hold senior party posts. Mao now says that bourgeois elements have infiltrated the government and society to restore

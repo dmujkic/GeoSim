@@ -196,3 +196,76 @@ events:
         setFlags: [vietnam_talks_1965]
         later:
           - { in: 30m, setFlags: [vietnam_united_communist], effects: { world.decolonization: 2 }, setCountry: { RVN: { alignment: east, alignmentStrength: 40, government: communist } } }
+
+  - id: southeast_asia_communist_vietnam
+    slot: vietnam_1968
+    type: variant
+    window: { from: 1968-03, to: 1968-03 }
+    location: { point: [100.5, 13.75] }
+    decider: USA
+    requires: { flag: vietnam_united_communist }
+    title: Holding the line in Southeast Asia
+    summary: In this world all of Vietnam is under communist rule, and no American army is fighting there. Washington fears its neighbours will be next. How far should Johnson go to hold the line?
+    context:
+      whyNow: >-
+        Here, the whole of Vietnam has come under communist rule. There is no American ally in Saigon left to
+        defend, but American leaders still fear that communism will spread from one country of the region to
+        the next.
+      actors: [Lyndon B. Johnson]
+      background: >-
+        Since 1954 American leaders have spoken of "falling dominoes": if one country in Southeast Asia fell to
+        communism, its neighbours would follow.
+    historiansDebate: >-
+      This is a speculative variant. In real history the domino theory shaped American policy in the region;
+      Johnson himself warned in 1965 that the communists would then "take Thailand", Indonesia and Burma.
+    whatHappened: >-
+      This did not happen. In real history Vietnam stayed divided. Sustained American bombing of the North began
+      on 13 February 1965, Johnson authorised the first of many deployments of American ground combat troops to
+      the South, and in 1968 the war was still going on.
+    sources:
+      - citation: 'Wikipedia, "Domino theory"'
+        url: https://en.wikipedia.org/wiki/Domino_theory
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, "The Gulf of Tonkin Incident, 1964"'
+        url: https://history.state.gov/milestones/1961-1968/gulf-of-tonkin
+        accessed: 2026-12-22
+    codexLinks: [lyndon_b_johnson]
+    review: { status: draft }
+    options:
+      - id: troops_to_thailand
+        label: Station American troops in Thailand
+        description: Put American soldiers and aircraft in Thailand to show that the line stops there.
+        plausibility: speculative
+        outcomeText: >-
+          American units arrive in Thailand. The line is drawn, and Hanoi and Moscow call it a provocation.
+        effects: { world.tension: 3, USA.stability: -2, USA.economy: -1 }
+        setFlags: [se_asia_troops_thailand]
+      - id: aid_only
+        label: Send aid and advisers only
+        description: Arm and train the governments of the region, but keep American soldiers at home.
+        plausibility: speculative
+        outcomeText: >-
+          Money, weapons and advisers flow to the region's governments. There is no American war in Asia, and
+          critics call it too little.
+        effects: { world.tension: 1, USA.economy: -1 }
+        setFlags: [se_asia_aid_only]
+        branches:
+          - if: { var: USA.stability, lte: 80 }
+            outcomeText: >-
+              Money, weapons and advisers flow to the region's governments. With so much turmoil at home, few
+              Americans object, but the hawks call it too little.
+            effects: { USA.stability: 1 }
+      - id: neutral_region
+        label: Seek a neutral Southeast Asia
+        description: Offer talks with Hanoi and its backers on keeping the region's other states neutral.
+        plausibility: speculative
+        outcomeText: >-
+          The talks open slowly. Hawks at home call it appeasement, but the region stays quiet for now.
+        effects: { world.tension: -3, USA.stability: -2 }
+        setFlags: [se_asia_neutral_talks]
+        branches:
+          - if: { var: USA.stability, lte: 80 }
+            outcomeText: >-
+              The talks open slowly. With the country already divided at home, the charge of appeasement stings,
+              but the region stays quiet for now.
+            effects: { USA.stability: -1 }

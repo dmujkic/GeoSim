@@ -7,6 +7,15 @@ events:
     requires: { all: [{ any: [{ flag: algerian_war }, { flag: algeria_reforms }] }, { any: [{ flag: algeria_self_determination }, { flag: algeria_early_talks }] }] }
     title: Peace in Algeria
     summary: French and Algerian negotiators at Évian have a deal for a ceasefire and independence. Will de Gaulle sign it?
+    inYourWorld:
+      - if: { flag: independence_timetables_1960s }
+        text: >-
+          Britain has set dates for independence across its colonies, and France looks ever more alone in
+          holding on.
+      - if: { flag: empire_fights_on }
+        text: >-
+          Britain too is fighting to hold its colonies, which gives the champions of French Algeria hope that
+          the tide can still be turned.
     context:
       whyNow: >-
         A referendum on 8 January 1961 approved self-determination for Algeria, and talks with the FLN began.

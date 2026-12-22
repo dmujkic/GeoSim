@@ -189,6 +189,12 @@ events:
         setFlags: [korea_fought_on]
         later:
           - { in: 24m, endWar: korean_war, setFlags: [korean_armistice_late], effects: { world.tension: -3 } }
+        branches:
+          - if: { var: USA.stability, lte: 80 }
+            outcomeText: >-
+              More years of trench warfare follow. Americans grow weary of a war without end, until exhaustion
+              forces both sides to stop where they stand.
+            effects: { USA.stability: -2 }
 
   - id: algeria_war_drags
     type: echo
@@ -291,3 +297,9 @@ events:
           settled.
         effects: { DZA.stability: -5, world.decolonization: -2 }
         setFlags: [algeria_autonomy]
+        branches:
+          - if: { var: DZA.stability, lte: 25 }
+            outcomeText: >-
+              The moderates accept, for now. The radicals call them traitors and begin to plan an armed struggle,
+              and the question is put off, not settled.
+            effects: { DZA.stability: -3, FRA.stability: -1 }
