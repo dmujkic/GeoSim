@@ -6,9 +6,15 @@ events:
     decider: USA
     title: A republic in Kabul
     summary: Prince Daoud, the king's cousin, has seized power in a single day, abolished the monarchy and declared a republic. His brother asks Washington for continued support. How should the United States respond?
+    inYourWorld:
+      - if: { flag: us_neutral_1971 }
+        text: >-
+          Washington publicly condemned the Pakistani army's repression in 1971, and relations with Pakistan,
+          Afghanistan's neighbour, have stayed cool. India's government, by contrast, now listens to American
+          views on the region.
     context:
       whyNow: >-
-        On 17 July 1973 Mohammed Daoud, prime minister from 1953 to 1963, took over Afghanistan with the support
+        In July 1973 Mohammed Daoud, prime minister from 1953 to 1963, took over Afghanistan with the support
         of a small number of dissident army officers, abolished the monarchy, set aside the 1964 constitution and
         declared a republic with himself at its head. The American embassy reported public jubilation in Kabul.
         On 20 July Daoud's brother, Prince Naim, made a strong plea to the ambassador for continued American
@@ -25,8 +31,8 @@ events:
       relations with the United States.
     whatHappened: >-
       The State Department chose to play any question of recognition in as low a key as possible, avoiding any
-      appearance of approving or disapproving the new government, and later advised it that the United States
-      would maintain diplomatic relations.
+      appearance of approving or disapproving the new government, while keeping routine working contacts
+      with it.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "The Soviet Invasion of Afghanistan and the U.S. Response, 1978–1980"'
         url: https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan

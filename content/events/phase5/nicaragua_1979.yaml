@@ -6,6 +6,15 @@ events:
     decider: USA
     title: Somoza's fall
     summary: Sandinista guerrillas and the moderate opposition have formed a provisional government. Somoza, long an American ally, is losing his war. How should Washington shape what comes next?
+    inYourWorld:
+      - if: { flag: chile_junta_distanced }
+        text: >-
+          Washington kept its distance from Chile's junta in 1973. Some Latin American governments remember it,
+          and are readier to believe that the United States will not simply stand by a dictator.
+      - if: { flag: canal_zone_kept }
+        text: >-
+          Washington refused to give up the Canal Zone in 1977, and Panama and much of Latin America are still
+          angry. Few governments in the region are willing to follow an American lead in Nicaragua.
     context:
       whyNow: >-
         The murder of the opposition publisher Pedro Joaquín Chamorro in January 1978 set off civil war in Nicaragua.
@@ -57,3 +66,10 @@ events:
           Sandinistas win anyway, now wary of Washington's intentions.
         effects: { world.tension: 1, USA.stability: -2 }
         setFlags: [sandinistas_in_power, oas_force_proposed]
+        branches:
+          - if: { flag: canal_zone_kept }
+            outcomeText: >-
+              Latin American governments, still angry over the Canal Zone, call the plan American intervention by
+              another name. It dies at once, and the Sandinistas win anyway, convinced that Washington meant to
+              stop them.
+            effects: { USA.stability: -1, world.tension: 1 }

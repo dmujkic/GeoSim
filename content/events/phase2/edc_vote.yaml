@@ -7,6 +7,23 @@ events:
     requires: { all: [{ flag: germany_divided }, { flag: nato_founded }] }
     title: A European army?
     summary: The treaty for a European Defence Community, with West German soldiers in a European army, comes before the French National Assembly.
+    inYourWorld:
+      - if: { flag: ruhr_controls_kept }
+        text: >-
+          Because France kept its controls over German coal in 1950, there is no coal and steel pool to build
+          on, and Bonn doubts that Paris means the European army as a partnership of equals.
+      - if: { flag: coal_steel_intergovernmental }
+        text: >-
+          Because France chose a looser coal and steel scheme in 1950 to bring Britain in, Europe has no
+          supranational authority yet, and many deputies ask why France should accept one for its army.
+      - if: { flag: stalin_note_talks }
+        text: >-
+          Because the West tested Stalin's 1952 offer in four-power talks, West German rearmament was held up
+          while they dragged on, and the treaty's opponents say a united Germany is still worth waiting for.
+      - if: { flag: soviet_german_offer_1953 }
+        text: >-
+          Since Moscow dropped Ulbricht in 1953 and offered talks on Germany, the treaty's opponents argue that
+          West German soldiers in a European army would throw away the chance of a united, neutral Germany.
     context:
       whyNow: >-
         After the Korean War began, the Western powers were more willing to drop the permanent demilitarisation

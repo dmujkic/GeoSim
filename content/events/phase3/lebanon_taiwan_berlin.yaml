@@ -111,6 +111,10 @@ events:
       - if: { all: [{ flag: korean_armistice_late }, { not: { flag: korea_fought_on } }] }
         text: >-
           The Korean war ended only in 1956 here, and its memory is still fresh in Beijing and Washington.
+      - if: { flag: taiwan_nuclear_threat }
+        text: >-
+          Washington threatened Beijing with nuclear weapons over these same islands in 1954. Both sides
+          remember how close that came, and neither wants to be seen backing down.
     context:
       whyNow: >-
         The People's Republic has resumed its bombardment of Jinmen (Quemoy) and Mazu, islands held by

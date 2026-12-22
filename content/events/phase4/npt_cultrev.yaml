@@ -6,6 +6,15 @@ events:
     decider: USA
     title: A treaty against the spread of the bomb
     summary: After years of talks, a treaty to stop the spread of nuclear weapons is ready. Should Washington sign it?
+    inYourWorld:
+      - if: { flag: test_ban_stalled }
+        text: >-
+          The test-ban talks of 1963 stalled over inspections, and the powers still test in the atmosphere. A
+          treaty against the spread of the bomb is a chance to recover some of the ground lost then.
+      - if: { flag: france_directorate_demand }
+        text: >-
+          De Gaulle has kept France in NATO's integrated command, still demanding a share in leading the
+          alliance. Paris insists on a say in any plan for allied control of nuclear weapons.
     context:
       whyNow: >-
         By the mid-1960s there were five nuclear powers, or soon would be, and other advanced countries could build bombs

@@ -135,6 +135,11 @@ events:
     requires: { any: [{ flag: vietnam_unified }, { flag: vietnam_united_communist }] }
     title: A lesson for Vietnam
     summary: Vietnam has invaded Cambodia and overthrown the Khmer Rouge, China's ally. Deng Xiaoping wants to punish Hanoi. President Carter has urged him not to.
+    inYourWorld:
+      - if: { flag: china_normalization_delayed }
+        text: >-
+          Washington put off normalising ties with Beijing in your world. Deng Xiaoping has no new American
+          friendship to lean on, and an attack on Moscow's Vietnamese ally would leave China more alone.
     context:
       whyNow: >-
         In 1978 Vietnam invaded and occupied Cambodia, ending the rule of the Khmer Rouge. In January 1979 Deng
@@ -174,6 +179,12 @@ events:
         effects: { CHN.military: -2, VNM.stability: -5, relations.CHN:SUN: -5, world.tension: 2 }
         startWar: { id: sino_vietnamese_war, sides: [[CHN], [VNM]], casualties: 20000 }
         setFlags: [china_attacked_vietnam]
+        branches:
+          - if: { flag: china_normalization_delayed }
+            outcomeText: >-
+              Chinese columns take the border towns at heavy cost, then withdraw, declaring victory. Without full
+              relations with Washington, Beijing fought alone, and Moscow's warnings were louder.
+            effects: { world.tension: 2, relations.CHN:SUN: -3 }
         later:
           - { in: 1m, endWar: sino_vietnamese_war }
       - id: hold_back
@@ -195,6 +206,23 @@ events:
     decider: USA
     title: SALT II
     summary: After years of talks, a strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
+    inYourWorld:
+      - if: { flag: salt_delayed }
+        text: >-
+          Nixon refused to sign in 1972 and held out for tighter limits. Moscow kept building in the meantime,
+          and critics of this treaty say it only freezes the gap that opened then.
+      - if: { flag: helsinki_failed }
+        text: >-
+          Ford put off the Helsinki summit in 1975 to bargain for more, and the Final Act was signed months late
+          in a colder mood. Soviet negotiators have been warier of American deadlines ever since.
+      - if: { flag: nuclear_talks_1970s }
+        text: >-
+          When the nuclear alerts of your world peaked, the two sides met in an emergency summit and stood down.
+          This treaty is the slower work that followed, and both capitals remember how close it came.
+      - if: { flag: missile_build_up_1970s }
+        text: >-
+          Washington answered the nuclear alert of your world by building more missiles, and Moscow did the same.
+          The treaty on the table must cap larger arsenals than either side planned.
     context:
       whyNow: >-
         Talks on a second strategic arms agreement have produced a treaty. Soviet intervention in Africa has made
@@ -246,6 +274,12 @@ events:
           The treaty waits. Hardliners in both capitals are pleased, and the arms race runs on without limits.
         effects: { world.nuclearRisk: 2, world.tension: 2, relations.SUN:USA: -5 }
         setFlags: [salt_ii_held]
+        branches:
+          - if: { flag: salt_delayed }
+            outcomeText: >-
+              The treaty waits. With no agreement since Nixon held out in 1972, the arms race runs on with nothing
+              to check it, and hardliners in both capitals are pleased.
+            effects: { world.nuclearRisk: 2 }
 
   - id: soviet_invasion_afghanistan
     type: anchor
@@ -255,6 +289,35 @@ events:
     requires: { flag: saur_revolution }
     title: The decision on Afghanistan
     summary: Islamic rebels are nearing Kabul, the Afghan army is mutinying, and Amin, who murdered Taraki, rules alone. Should the Soviet Army go in?
+    inYourWorld:
+      - if: { flag: afghan_ties_cut }
+        text: >-
+          Washington closed its embassy in Kabul in 1978, and the regime has leaned on Moscow alone since. No
+          American presence stands in the way, and Washington sees little of what is happening there.
+      - if: { flag: geneva_revived }
+        text: >-
+          The Geneva conference on the Middle East is meeting again in your world, with Moscow at the table. An
+          invasion would put that seat at risk.
+      - if: { flag: shah_kept_out }
+        text: >-
+          Carter kept the Shah out, and the American embassy in Tehran is still working. In Moscow, those against
+          sending troops warn that Washington, with no crisis in Iran to absorb it, has its hands free to respond.
+      - if: { flag: china_restraint_1979 }
+        text: >-
+          China held back from attacking Vietnam in February, and Moscow's position in Indochina has grown
+          stronger. Those who favour sending troops argue that no one has made Moscow pay for its allies' wars.
+      - if: { flag: salt_ii_held }
+        text: >-
+          Carter held off signing SALT II in June. With no treaty to lose, the advocates of invasion say Moscow
+          has little left to protect in its dealings with Washington.
+      - if: { flag: us_austerity_1970s }
+        text: >-
+          America is cutting spending in a hard recession to break inflation. Moscow's planners doubt that
+          Washington will pay much to answer them in Afghanistan.
+      - if: { flag: us_retrenchment_1970s }
+        text: >-
+          Washington has announced that it is pulling back from its commitments abroad. The advocates of invasion
+          in Moscow argue that the Americans will not respond.
     context:
       whyNow: >-
         The communist regime's reforms provoked armed revolt across the country. In 1979 Kabul sent more than 20
@@ -295,6 +358,13 @@ events:
           them, and the world condemns Moscow.
         effects: { world.tension: 8, world.nuclearRisk: 2, relations.SUN:USA: -20, relations.CHN:SUN: -5, SUN.economy: -3, AFG.stability: -20 }
         setFlags: [soviet_afghan_war]
+        branches:
+          - if: { flag: geneva_revived }
+            outcomeText: >-
+              Soviet paratroopers seize Kabul in days, and Amin dies in his palace. The Middle East talks in Geneva,
+              where Moscow sat beside Washington, break up. Then the mountains rise against the invaders, and the
+              world condemns Moscow.
+            effects: { relations.SUN:USA: -3, world.tension: 1 }
         setCountry: { AFG: { government: Soviet-installed communist regime, alignment: east, alignmentStrength: 90 } }
       - id: aid_only
         label: Aid, but no troops

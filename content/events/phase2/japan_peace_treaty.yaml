@@ -80,7 +80,7 @@ events:
         outcomeText: >-
           Japan signs, but resentfully. Its recovery slows, and nationalists and communists both gain.
         effects: { JPN.stability: -5, JPN.economy: -5, JPN.alignmentStrength: 10 }
-        setFlags: [japan_treaty]
+        setFlags: [japan_treaty, japan_strict_peace]
         setCountry: { JPN: { government: democracy } }
   - id: japan_peace_no_un_war
     slot: japan_peace
@@ -91,6 +91,15 @@ events:
     requires: { not: { flag: korea_intervention } }
     title: A peace treaty with Japan, without a UN war in Korea
     summary: In this world no UN army fought in Korea. Japan is still occupied. What kind of peace should end the occupation?
+    inYourWorld:
+      - if: { flag: korea_unified_north }
+        text: >-
+          With all of Korea under Kim Il Sung, Japan is now the front line of American power in Asia, and
+          Washington wants it as a secure ally quickly.
+      - if: { flag: korea_us_alone_ceasefire }
+        text: >-
+          Washington fought its own war in Korea without a UN mandate, and few allies joined it. A ceasefire now
+          leaves the peninsula divided, and Japan, the nearest friendly ground, matters to Washington more than ever.
     context:
       whyNow: >-
         Here, no UN command went to war in Korea, so Japan has not become a supply base for UN forces. Washington
@@ -149,5 +158,5 @@ events:
         outcomeText: >-
           Japan signs, but resentfully. Its recovery slows, and nationalists and communists both gain.
         effects: { JPN.stability: -5, JPN.economy: -5, JPN.alignmentStrength: 10 }
-        setFlags: [japan_treaty]
+        setFlags: [japan_treaty, japan_strict_peace]
         setCountry: { JPN: { government: democracy } }

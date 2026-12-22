@@ -37,11 +37,15 @@ events:
         outcomeText: The arsenals grow, and the danger with them.
         effects: { world.nuclearRisk: 4, world.tension: 3, USA.economy: -4 }
         setFlags: [missile_build_up_1970s]
+        branches:
+          - if: { flag: salt_delayed }
+            outcomeText: With no arms treaty to cap them, the arsenals grow fast, and the danger with them.
+            effects: { world.nuclearRisk: 2 }
   - id: malaise_crisis
     type: systemic
     window: { from: 1973-06, to: 1979-12 }
     decider: USA
-    requires: { var: USA.stability, lte: 50 }
+    requires: { var: USA.stability, lte: 52 }
     location: { country: USA, point: [-77.04, 38.9] }
     title: America in crisis
     summary: In this world inflation, scandal and setbacks abroad have shaken America far more than in real history.
@@ -78,6 +82,12 @@ events:
         outcomeText: The mood at home lifts a little, and America's allies worry.
         effects: { USA.stability: 6, world.tension: -2, relations.GBR:USA: -3, relations.DEU:USA: -3 }
         setFlags: [us_retrenchment_1970s]
+        branches:
+          - if: { flag: hostage_crisis }
+            outcomeText: >-
+              The mood at home lifts a little, but with Americans held hostage in Tehran the retreat looks like
+              weakness, and America's allies worry.
+            effects: { USA.stability: -2, world.tension: 1 }
   - id: bloc_crisis_1970s
     type: systemic
     window: { from: 1973-06, to: 1979-12 }
@@ -86,6 +96,11 @@ events:
     location: { country: SUN, point: [37.62, 55.75] }
     title: Cracks in the Soviet bloc
     summary: In this world the Soviet leadership has been badly weakened. Allies and dissidents test their freedom.
+    inYourWorld:
+      - if: { flag: soviet_aid_only }
+        text: >-
+          Moscow refused to send its army into Afghanistan, and the regime it armed is tottering. Hardliners in
+          the Kremlin complain that the bloc's allies have watched Moscow flinch.
     context:
       whyNow: >-
         Setbacks have weakened the Kremlin far more than in real history, and its allies in Eastern Europe sense
@@ -116,3 +131,9 @@ events:
         outcomeText: The pressure eases, and the hardliners grumble.
         effects: { SUN.stability: 4, SUN.economy: -2, POL.freedom: 5, CSK.freedom: 5 }
         setFlags: [bloc_loosened_1970s]
+        branches:
+          - if: { flag: prague_spring_tolerated }
+            outcomeText: >-
+              Prague has kept its spring, and now Warsaw and Budapest ask for the same room. The pressure eases, and
+              the hardliners grumble louder.
+            effects: { POL.freedom: 2, SUN.stability: -1 }

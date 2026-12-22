@@ -140,6 +140,28 @@ events:
     decider: USA
     title: The Helsinki bargain
     summary: After two years of talks, 35 nations are ready to sign the Final Act of the European security conference. Moscow gains recognition of its borders, and accepts human rights commitments. Should President Ford go to Helsinki and sign?
+    inYourWorld:
+      - if: { flag: hallstein_kept }
+        text: >-
+          Bonn never signed treaties with Moscow and Warsaw in your world, and still refuses to recognise
+          Europe's postwar borders. The Final Act's clauses on frontiers must do the work Bonn refused, and its
+          delegates fight every word of them.
+      - if: { flag: bloc_tightened_1960s }
+        text: >-
+          Moscow purged its doubters and tightened its grip on its allies in the 1960s. Eastern Europe's
+          delegations arrive in Helsinki on a short leash.
+      - if: { flag: cyprus_diplomacy }
+        text: >-
+          Turkey held back its troops in 1974, and Cyprus is still one island, though its two communities remain
+          far apart. The Final Act's promise that borders will not be changed by force reads differently in Nicosia.
+      - if: { flag: bloc_tightened_1970s }
+        text: >-
+          Moscow answered the cracks in its bloc in your world by arresting dissidents and holding its allies
+          close. The human rights clauses of the Final Act will be tested from the day they are signed.
+      - if: { flag: bloc_loosened_1970s }
+        text: >-
+          Moscow loosened the reins on its allies in your world. Poland's and Czechoslovakia's delegates in
+          Helsinki speak with more of their own voice, and Moscow's hardliners resent every word.
     context:
       whyNow: >-
         Talks that began in Helsinki in 1972 and continued in Geneva from 1973 have produced a Final Act, to be

@@ -7,6 +7,11 @@ events:
     requires: { all: [{ flag: israel_founded }, { flag: territories_occupied_1967 }] }
     title: War in October
     summary: Egypt and Syria have attacked Israel's forces in the Sinai and the Golan Heights. Moscow is resupplying the Arabs, and Israel asks for American weapons.
+    inYourWorld:
+      - if: { flag: israel_green_lit_1967 }
+        text: >-
+          In 1967 Washington stopped urging restraint and let Israel strike first. Arab governments still call
+          it collusion, and they will read any American help to Israel now in that light.
     context:
       whyNow: >-
         On 6 October 1973 Egypt and Syria attacked. Kissinger, now Secretary of State and National Security
@@ -50,6 +55,12 @@ events:
           decide their answer.
         effects: { world.tension: 5, relations.EGY:USA: -10, ISR.military: 5 }
         setFlags: [yom_kippur_airlift, yom_kippur_war]
+        branches:
+          - if: { flag: israel_green_lit_1967 }
+            outcomeText: >-
+              American transports land in Israel day and night, and the battle turns. Arab capitals call it proof
+              of the collusion they alleged in 1967, and their oil ministers meet to decide their answer.
+            effects: { relations.EGY:USA: -3 }
       - id: ceasefire_first
         label: Press for a ceasefire on the old lines
         description: Work with Moscow for an immediate ceasefire on the 1967 lines before sending arms.

@@ -13,6 +13,10 @@ events:
         text: >-
           Washington stayed out of Lebanon in 1958, and the Arab governments friendly to the West have doubted
           its promises ever since.
+      - if: { flag: us_retrenchment }
+        text: >-
+          Washington has been cutting its commitments abroad to calm the turmoil at home. Israel and the Arab
+          governments alike doubt it will act, whatever it promises.
     context:
       whyNow: >-
         On 13 May 1967 Soviet officials told Syria and Egypt that Israel had massed troops on Syria's border.
@@ -74,7 +78,7 @@ events:
           Israel strikes at once and wins in six days. Arab governments accuse Washington of collusion, and
           several break relations.
         effects: { world.tension: 5, relations.EGY:USA: -20, ISR.military: 10, EGY.stability: -15, EGY.military: -20 }
-        setFlags: [six_day_war, territories_occupied_1967]
+        setFlags: [six_day_war, territories_occupied_1967, israel_green_lit_1967]
 
   - id: yemen_without_israel
     slot: middle_east_1967
@@ -92,8 +96,8 @@ events:
         supplied the republicans with warplanes. Here Nasser has no other front, and his army stays in Yemen.
       actors: [Lyndon B. Johnson, Gamal Abdel Nasser]
       background: >-
-        The United States recognised the Yemen Arab Republic in December 1962, but it is also Saudi Arabia's
-        protector, and earlier American efforts to get Egypt out of Yemen failed.
+        The United States recognised the Yemen Arab Republic in December 1962, but in 1963 it had also offered
+        Saudi Arabia American air protection, and earlier American efforts to get Egypt out of Yemen failed.
     historiansDebate: >-
       This is a speculative variant. In real history Egypt's commitment in Yemen weakened its army in the 1967
       war with Israel, and after that war began Nasser pulled his forces out of Yemen.

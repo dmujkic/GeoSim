@@ -65,6 +65,9 @@ events:
       - citation: 'Wikipedia, "Mau Mau rebellion"'
         url: https://en.wikipedia.org/wiki/Mau_Mau_rebellion
         accessed: 2026-12-21
+      - citation: 'Hansard, House of Lords, "Kenya", HL Deb 28 March 1960 vol 222 cc305-420'
+        url: https://api.parliament.uk/historic-hansard/lords/1960/mar/28/kenya
+        accessed: 2026-12-22
     codexLinks: [jomo_kenyatta, mau_mau]
     review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
@@ -79,10 +82,17 @@ events:
         endWar: mau_mau_war
         setFlags: [kenya_emergency_ended]
       - id: keep_emergency
-        label: Hold out for settler-led government
-        description: Insist on a multi-racial government in which the European settlers still dominate.
-        plausibility: speculative
-        plausibilityNote: Before the conference, a European-dominated multi-racial government had been the expected outcome.
+        label: Go slower, with a restricted franchise
+        description: >-
+          Side with the settlers' United Party, which rejected the conference proposals, and begin with a
+          restricted electorate of educated voters instead of moving towards majority rule.
+        plausibility: real
+        proposedBy: Group Captain Briggs's United Party; the Marquess of Salisbury
+        plausibilityNote: >-
+          In the House of Lords debate of 28 March 1960, Lord Hastings said the purely European United Party,
+          led by Group Captain Briggs, "thought that the proposals were a disaster". Lord Salisbury argued it
+          would have been better to start "with a more restricted electorate of educated and responsible
+          people" and broaden it gradually.
         outcomeText: >-
           African leaders refuse. Unrest returns, and two more years pass before London gives way.
         effects: { GBR.stability: -3, world.decolonization: -2 }

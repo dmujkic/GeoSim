@@ -6,6 +6,19 @@ events:
     decider: USA
     title: Sputnik
     summary: The Soviet Union has put the first artificial satellite into orbit. Americans fear they have fallen behind. How should Washington answer?
+    inYourWorld:
+      - if: { flag: defence_cuts_1950s }
+        text: >-
+          Washington cut its defence budget to end a recession earlier in the decade, and critics now blame those
+          cuts for letting Moscow get ahead.
+      - if: { any: [{ flag: stimulus_1950s }, { flag: defence_cuts_1950s }] }
+        text: >-
+          The recession earlier in the decade still weighs on the budget, and the Treasury warns against an
+          expensive crash programme.
+      - if: { flag: war_alert_1950s }
+        text: >-
+          Since the war scare earlier in the decade, American bombers have been kept dispersed and on alert.
+          Now Americans fear Soviet missiles could catch them on the ground anyway.
     context:
       whyNow: >-
         On 4 October 1957 the Soviet Union launched Sputnik 1, the earth's first artificial satellite. The launch

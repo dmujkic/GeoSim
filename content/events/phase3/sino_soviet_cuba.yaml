@@ -16,6 +16,10 @@ events:
         text: >-
           Khrushchev's public attack on Stalin in 1956 still rankles in Beijing, where Mao took it as an
           attack on the whole communist movement.
+      - if: { flag: india_western_pact }
+        text: >-
+          Since India joined a Western alliance in 1955, Beijing has faced an American ally across the
+          Himalayas, and it needs Moscow's backing more than its leaders like to admit.
     context:
       whyNow: >-
         In the late 1950s debates between Beijing and Moscow over de-Stalinisation and peaceful coexistence
@@ -89,6 +93,15 @@ events:
     decider: USA
     title: Castro's Cuba
     summary: Fidel Castro's government has seized American refineries and other property. Should Washington cut off trade with Cuba?
+    inYourWorld:
+      - if: { flag: guatemala_reform_accepted }
+        text: >-
+          Because Washington let Guatemala's land reform go ahead in 1954, Latin Americans have seen it live
+          with a reforming government. Castro's seizures of American property test how far that tolerance goes.
+      - if: { flag: guatemala_isolated }
+        text: >-
+          Washington isolated Árbenz's Guatemala through the Organization of American States in 1954 instead of
+          invading it, and many in Washington want the same diplomatic squeeze for Cuba.
     context:
       whyNow: >-
         Batista fled Cuba on 1 January 1959, and a government led by Fidel Castro took power. After Cuba agreed

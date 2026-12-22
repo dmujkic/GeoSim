@@ -9,6 +9,14 @@ events:
         text: Nigeria has not forgotten that Washington flew food into Biafra against its will, and Lagos warns African governments against any American role in Angola.
       - if: { flag: biafra_lagos_backed }
         text: Since Washington stood with Lagos in the Biafran war, Nigeria's government is readier to hear American views on Angola.
+      - if: { flag: us_crackdown_1960s }
+        text: >-
+          Washington met the turmoil of the 1960s with a crackdown at home. Its critics in Congress distrust any
+          secret operation abroad, and they will want to know what the CIA is doing in Angola.
+      - if: { flag: saigon_aid_refused }
+        text: >-
+          In April Washington refused Saigon even a last request for arms. The MPLA's rivals wonder how long any
+          American help to them would last.
     title: Angola's civil war
     summary: Portugal is leaving Angola, and the three independence movements are at war for power. Moscow arms the Marxist MPLA. Should Washington back its rivals?
     context:
@@ -78,7 +86,7 @@ events:
           The MPLA takes Luanda and wins recognition across Africa. With no superpower rival to fight, the war in
           the south stays smaller, and Washington avoids the apartheid connection.
         effects: { world.tension: 1, relations.SUN:USA: -2, AGO.stability: 0 }
-        setFlags: [angola_independent]
+        setFlags: [angola_independent, angola_stayed_out]
         setCountry: { AGO: { government: MPLA one-party state, alignment: east, alignmentStrength: 45 } }
 
   - id: panama_canal_treaties
@@ -147,6 +155,11 @@ events:
     decider: USA
     title: The Ogaden war
     summary: Somalia invaded Ethiopia's Ogaden. Now a massive Soviet airlift is turning the war in Ethiopia's favour. Carter's advisers are split on how to answer.
+    inYourWorld:
+      - if: { flag: angola_stayed_out }
+        text: >-
+          Washington stayed out of Angola's war in 1975 and pressed Moscow to do the same. Moscow kept arming the
+          MPLA, and Carter's critics now say that leaving Angola alone taught Moscow it could act in Africa freely.
     context:
       whyNow: >-
         Somalia invaded Ethiopia in the summer of 1977 to conquer the Ogaden, a region populated by ethnic Somalis.

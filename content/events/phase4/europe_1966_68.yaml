@@ -71,6 +71,10 @@ events:
     title: The Prague Spring
     summary: Under Alexander Dubček, Czechoslovakia has ended censorship and debates reform openly. Will Moscow let it go on?
     inYourWorld:
+      - if: { flag: bloc_loosened_1960s }
+        text: >-
+          Moscow loosened the reins on its allies earlier in the decade, when its own leadership was weak.
+          Dubček can point to that, and the hardliners in Moscow fear where it has led.
       - if: { flag: hungary_neutral }
         text: >-
           Hungary has been neutral since 1956. Czechs and Slovaks point to it as proof that a country can

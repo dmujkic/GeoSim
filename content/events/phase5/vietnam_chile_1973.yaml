@@ -7,6 +7,11 @@ events:
     requires: { flag: vietnam_war_american }
     title: Peace without victory
     summary: After the Christmas bombing, Washington and Hanoi have an agreement. It leaves North Vietnamese troops in the South. Nixon will initial it with or without Saigon. Will South Vietnam's president accept it?
+    inYourWorld:
+      - if: { flag: vietnam_escalation_1969 }
+        text: >-
+          Nixon's "short, sharp blows" against the North in 1969 did not make Hanoi bend. Saigon's leaders have
+          seen how much American bombing can do, and how little it settled.
     context:
       whyNow: >-
         In October 1972 Kissinger and Le Duc Tho reached a settlement, but South Vietnam's president rejected a
@@ -72,6 +77,10 @@ events:
     inYourWorld:
       - if: { flag: indonesia_aid_dropped }
         text: In 1965 Washington refused to help Indonesia's generals in their campaign against the Communists, and the officials who argued for that distance now urge the same toward Chile's junta.
+      - if: { flag: chile_result_accepted }
+        text: >-
+          Washington accepted Allende's election in 1970 and dealt with his government coolly but correctly.
+          Embracing the generals who overthrew him would be a sharp turn, and Latin America is watching.
     title: The coup in Chile
     summary: Chile's military has overthrown President Allende, who died in the presidential palace. General Pinochet heads a junta. How should Washington respond?
     context:
@@ -121,6 +130,13 @@ events:
           relationship.
         effects: { CHL.freedom: -30, CHL.stability: 5, relations.CHL:USA: 30 }
         setFlags: [chile_junta_backed]
+        branches:
+          - if: { flag: chile_result_accepted }
+            outcomeText: >-
+              Washington welcomes Chile back to the fold, and after three years of correct relations with Allende
+              the speed of the turn draws criticism across Latin America. Reports of human-rights violations soon
+              cloud the relationship.
+            effects: { USA.stability: -1, relations.CHL:USA: -5 }
         setCountry: { CHL: { government: military junta, alignment: west, alignmentStrength: 60 } }
       - id: distance
         label: Wait a few days, keep a low profile

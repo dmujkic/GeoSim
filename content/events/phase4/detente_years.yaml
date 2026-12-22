@@ -67,6 +67,15 @@ events:
     requires: { flag: india_partitioned }
     title: War over East Pakistan
     summary: Pakistan's army has crushed protests in East Pakistan, refugees have fled to India, and India and Pakistan are at war. What should Washington do?
+    inYourWorld:
+      - if: { flag: indopak_1965_us_backs_pakistan }
+        text: >-
+          Washington kept arming Pakistan through the war of 1965, and India's government has leaned on Moscow
+          ever since. New Delhi expects nothing from the Americans this time.
+      - if: { flag: indopak_1965_us_mediation }
+        text: >-
+          Since 1965 Washington has backed talks between India and Pakistan on all their disputes. Both
+          governments still keep an American channel open, and both now appeal to it.
     context:
       whyNow: >-
         In the 1970 elections East Pakistanis voted overwhelmingly for a party seeking autonomy, but the army and
@@ -111,6 +120,12 @@ events:
           Pakistan resent Washington.
         effects: { relations.IND:USA: -15, relations.PAK:USA: -5, relations.IND:SUN: 10, world.tension: 2, PAK.stability: -15, IND.stability: 5 }
         setFlags: [bangladesh_independent, us_tilt_1971]
+        branches:
+          - if: { flag: indopak_1965_us_backs_pakistan }
+            outcomeText: >-
+              The carrier sails, and India, which has looked to Moscow since Washington armed Pakistan in 1965, sees
+              its suspicions confirmed. The war ends in two weeks anyway, and Bangladesh is born.
+            effects: { relations.IND:USA: -5, relations.IND:SUN: 3 }
         setCountry: { BGD: { government: parliamentary republic, alignment: nonaligned, alignmentStrength: 30 } }
       - id: condemn_repression
         label: Condemn the repression and stay out
@@ -123,6 +138,12 @@ events:
           Washington.
         effects: { relations.IND:USA: 10, relations.PAK:USA: -15, PAK.stability: -15, IND.stability: 5 }
         setFlags: [bangladesh_independent, us_neutral_1971]
+        branches:
+          - if: { flag: indopak_1965_us_mediation }
+            outcomeText: >-
+              India wins quickly and Bangladesh is born. Pakistan feels abandoned, but the channel Washington has
+              kept to both capitals since 1965 survives, and India's government thanks Washington.
+            effects: { relations.PAK:USA: 5 }
         setCountry: { BGD: { government: parliamentary republic, alignment: nonaligned, alignmentStrength: 30 } }
 
   - id: nixon_china
@@ -146,6 +167,14 @@ events:
         text: >-
           Washington has sought a neutral Southeast Asia since 1968. Beijing has watched those talks closely
           and sees a partner it might deal with.
+      - if: { flag: china_bomb_struck }
+        text: >-
+          American aircraft struck China's nuclear sites in 1964. Beijing has not forgotten the raid, and any
+          opening will have to get past that grievance.
+      - if: { flag: soviet_strike_on_china }
+        text: >-
+          Soviet forces destroyed China's nuclear sites in 1969. Beijing needs a counterweight to Moscow more
+          urgently than ever, and Washington is the only one there is.
     context:
       whyNow: >-
         American officials are looking for better relations with communist governments in Asia, to gain leverage
@@ -189,6 +218,12 @@ events:
           with Washington too.
         effects: { relations.CHN:USA: 40, relations.SUN:USA: 5, world.tension: -4, relations.TWN:USA: -20 }
         setFlags: [nixon_china]
+        branches:
+          - if: { flag: soviet_strike_on_china }
+            outcomeText: >-
+              Kissinger finds Beijing more eager than anyone expected: after the Soviet strike, China wants a
+              protector. The world is stunned by Nixon's announcement, and Moscow is alarmed.
+            effects: { relations.CHN:USA: 5, relations.SUN:USA: -3 }
       - id: ambassadorial_talks
         label: Take graded steps through official channels
         description: Improve relations step by step through government contacts, such as the ambassadorial talks, while keeping the commitment to Taiwan.
@@ -220,6 +255,14 @@ events:
         text: >-
           Washington stayed out of Yemen's war in 1967. Moscow's influence in Cairo grew, and hawks in
           Congress say the talks reward it.
+      - if: { flag: nuclear_talks_1960s }
+        text: >-
+          The emergency summit that ended the nuclear alert of the 1960s taught both sides' negotiators to
+          talk in a crisis. They come to these talks with that experience behind them.
+      - if: { flag: missile_build_up_1960s }
+        text: >-
+          Washington answered the nuclear alert of the 1960s by building more missiles, and Moscow has raced to
+          match it. The negotiators are trying to cap far larger arsenals.
     context:
       whyNow: >-
         The Soviet Union has built up its intercontinental missiles to reach parity with the United States and

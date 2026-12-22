@@ -11,6 +11,22 @@ events:
         text: >-
           Because Washington poured its last aid into Chiang's armies in 1949, Beijing sees the United States
           as the Nationalists' patron, and Taipei expects American help as a matter of course.
+      - if: { flag: atomic_ultimatum_1953 }
+        text: >-
+          Washington openly threatened Beijing with atomic attack to end the Korean War in 1953. Mao's
+          government knows American nuclear threats are not idle talk, and so does the rest of Asia.
+      - if: { flag: japan_occupation_continues }
+        text: >-
+          The occupation of Japan still goes on while the Allies argue over a peace all of them could sign.
+          Japanese impatience is growing, and every crisis in the region is argued over in Tokyo too.
+      - if: { flag: japan_strict_peace }
+        text: >-
+          Japan is paying reparations under the strict peace of 1951. Its slow recovery leaves Washington's main
+          ally in the region weaker and more resentful than American planners hoped.
+      - if: { all: [{ flag: japan_treaty }, { not: { flag: korea_intervention } }, { not: { flag: japan_strict_peace } }] }
+        text: >-
+          Although no UN army fought in Korea in your world, Japan signed a generous peace and an alliance in
+          1951, and the American bases there are Washington's anchor in the western Pacific.
     context:
       whyNow: >-
         In September 1954 the People's Republic began to bombard Jinmen (Quemoy), and soon Mazu and the Dachen

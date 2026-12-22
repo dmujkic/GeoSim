@@ -6,6 +6,15 @@ events:
     decider: GBR
     title: Independence for the Gold Coast
     summary: A bill to make the Gold Coast independent as Ghana is before the British Parliament. Should Britain let it go?
+    inYourWorld:
+      - if: { flag: empire_hold_on }
+        text: >-
+          Britain met the colonial revolts of the early 1950s with troops and emergencies. Opponents of the bill
+          warn that letting one colony go will bring a dozen more demands.
+      - if: { any: [{ flag: independence_timetables }, { flag: empire_hold_on }] }
+        text: >-
+          The colonial revolts of the early 1950s shook Britain's empire in your world. Nationalists across
+          Africa are watching the Gold Coast to see what London will concede next.
     context:
       whyNow: >-
         Kwame Nkrumah has been prime minister of the Gold Coast since 1952. Independence within the Commonwealth needs an act of the British Parliament,

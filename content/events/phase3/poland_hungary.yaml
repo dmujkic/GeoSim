@@ -12,6 +12,10 @@ events:
         text: >-
           Khrushchev denounced Stalin in public in February, and his words have been read out across the bloc.
           Polish communists feel they have Moscow's own verdict on their side.
+      - if: { flag: east_german_concessions }
+        text: >-
+          Because Moscow gave way to East Germany's strikers in 1953 instead of sending in the tanks, Polish
+          reformers believe the Kremlin can be pushed, and so do the workers in the streets.
     context:
       whyNow: >-
         Poland's hardline Stalinists were weakened in 1956 by the Secret Speech in February, the death of the
@@ -83,6 +87,10 @@ events:
         text: >-
           Soviet troops have been holding Poland down since last month's intervention. Hungarians know what
           Moscow is willing to do, and its army is already stretched.
+      - if: { flag: bandung_both_condemned }
+        text: >-
+          At Bandung in 1955 the Asian and African governments condemned Soviet domination along with Western
+          colonialism. Moscow cannot count on their silence if it sends its tanks into Budapest.
     context:
       whyNow: >-
         The revolution began in Budapest on 23 October 1956, when students called on the public to protest the

@@ -7,6 +7,11 @@ events:
     requires: { flag: vietnam_war_american }
     title: Nixon's war
     summary: Nixon expected to end the war within a year. Pressure on Hanoi and negotiation have brought no settlement. What next?
+    inYourWorld:
+      - if: { flag: tet_escalation }
+        text: >-
+          Johnson sent the generals the troops they asked for after Tet, and the war widened. Nixon has
+          inherited a bigger war, and a country even angrier about it.
     context:
       whyNow: >-
         Nixon took office in January 1969 determined to end the war honourably. He increased military pressure,
@@ -65,6 +70,11 @@ events:
     requires: { all: [{ flag: prc_proclaimed }, { flag: sino_soviet_split }] }
     title: War on the Ussuri?
     summary: Chinese and Soviet troops have fought on the Ussuri River and in Xinjiang. The world's two largest communist states are close to war.
+    inYourWorld:
+      - if: { flag: china_rectification }
+        text: >-
+          China's party kept Mao's campaign against "bourgeois elements" inside its own channels in 1966. The
+          country has been spared upheaval in the streets, and Moscow faces a steadier government in Beijing.
     context:
       whyNow: >-
         In March 1969 Chinese troops attacked Soviet border guards on Zhenbao (Damansky) Island, with dozens of
@@ -133,6 +143,10 @@ events:
         text: >-
           Moscow let Prague's reforms run on in 1968. Brandt argues that the East is changing and must be met
           halfway.
+      - if: { flag: nuclear_nato }
+        text: >-
+          Washington kept its plan to share nuclear weapons with its European allies, and Moscow sees a West
+          German hand near the trigger. Soviet negotiators insist that any treaty with Bonn deal with it.
     context:
       whyNow: >-
         Brandt, chancellor since 1969, has met his East German counterpart Willi Stoph at Erfurt. His policy of

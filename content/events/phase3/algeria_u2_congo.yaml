@@ -82,6 +82,10 @@ events:
         text: >-
           Since Washington played down Sputnik, critics have charged the President with letting a missile gap
           open. The spy flights over the Soviet Union are his answer, and now one has been caught.
+      - if: { any: [{ flag: summit_1950s }, { flag: war_alert_1950s }] }
+        text: >-
+          In your world the superpowers came close to general war in the early 1950s. Both sides remember the
+          war scare, and it hangs over the summit in Paris.
     context:
       whyNow: >-
         On 1 May 1960 a CIA U-2 flown by Francis Gary Powers was shot down by a Soviet missile near Sverdlovsk.

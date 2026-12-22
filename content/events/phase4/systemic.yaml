@@ -37,6 +37,12 @@ events:
         outcomeText: The arsenals grow, and the danger with them.
         effects: { world.nuclearRisk: 4, world.tension: 3, USA.economy: -4 }
         setFlags: [missile_build_up_1960s]
+        branches:
+          - if: { flag: soviet_strike_on_china }
+            outcomeText: >-
+              The arsenals grow. With Soviet weapons just used against China, Congress votes the money without
+              debate, and the danger grows with the missiles.
+            effects: { world.tension: 1 }
   - id: home_front_crisis
     type: systemic
     window: { from: 1965-01, to: 1972-12 }
@@ -74,6 +80,12 @@ events:
         outcomeText: The protests ebb, and America's allies worry.
         effects: { USA.stability: 6, world.tension: -2, relations.GBR:USA: -3 }
         setFlags: [us_retrenchment]
+        branches:
+          - if: { flag: china_full_backing }
+            outcomeText: >-
+              The protests ebb. Chiang's Nationalists on Taiwan, long promised full American backing, fear they
+              will be the first commitment cut, and America's allies worry.
+            effects: { relations.TWN:USA: -3 }
   - id: bloc_crisis_1960s
     type: systemic
     window: { from: 1963-06, to: 1972-12 }
@@ -112,3 +124,9 @@ events:
         outcomeText: The pressure eases, and the hardliners grumble.
         effects: { SUN.stability: 4, SUN.economy: -2, POL.freedom: 5, CSK.freedom: 5 }
         setFlags: [bloc_loosened_1960s]
+        branches:
+          - if: { flag: hungary_compromise }
+            outcomeText: >-
+              The pressure eases. Hungary, which kept its reforms in 1956, is the first to use the new room, and
+              the hardliners grumble.
+            effects: { HUN.freedom: 3 }

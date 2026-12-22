@@ -121,6 +121,11 @@ events:
     requires: { all: [{ flag: vietnam_partitioned }, { not: { flag: vietnam_united_communist } }] }
     title: Bomb the North, send the troops?
     summary: The South Vietnamese army is losing. Johnson's advisers propose bombing the North and sending American combat troops.
+    inYourWorld:
+      - if: { flag: diem_kept }
+        text: >-
+          Diệm still rules in Saigon. His army fights no better, but Washington has one government to deal
+          with, and Diệm is jealous of any American who might command his country's war.
     context:
       whyNow: >-
         South Vietnam continues to suffer political instability and military losses, and its troops are

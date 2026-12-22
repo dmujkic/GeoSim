@@ -7,6 +7,15 @@ events:
     requires: { all: [{ flag: israel_founded }, { flag: territories_occupied_1967 }] }
     title: Camp David
     summary: Sadat went to Jerusalem, but direct talks between Egypt and Israel are deadlocked over the West Bank and Gaza. Should Carter stake his presidency on a summit?
+    inYourWorld:
+      - if: { flag: joint_force_egypt }
+        text: >-
+          Soviet and American soldiers kept the 1973 ceasefire side by side in Egypt, and Moscow has been back in
+          the Middle East ever since. It expects a say in any settlement.
+      - if: { flag: consumers_front }
+        text: >-
+          In 1973 Washington fought the oil embargo through a consumers' front and kept it apart from the
+          Arab–Israeli dispute. No American mediator has yet earned the trust of both Cairo and Jerusalem.
     context:
       whyNow: >-
         Carter and Vance spent 1977 trying to reconvene the Geneva Conference of 1973. In November 1977 Sadat
@@ -48,6 +57,13 @@ events:
           first peace treaty between Israel and an Arab state.
         effects: { world.tension: -3, relations.EGY:USA: 15, EGY.stability: -3 }
         setFlags: [camp_david_accords]
+        branches:
+          - if: { flag: joint_force_egypt }
+            outcomeText: >-
+              Thirteen days in the Maryland hills produce two frameworks, and Moscow, whose soldiers kept the 1973
+              ceasefire beside America's, protests that it has been shut out. Six months later Egypt and Israel sign
+              the first peace treaty between Israel and an Arab state.
+            effects: { relations.SUN:USA: -3, relations.EGY:SUN: -5 }
         later:
           - { in: 7m, setFlags: [egypt_israel_peace], setCountry: { EGY: { alignment: west, alignmentStrength: 45 } } }
       - id: geneva
@@ -144,6 +160,15 @@ events:
     requires: { flag: iran_revolution }
     title: The Shah asks for asylum
     summary: The exiled Shah has cancer and wants treatment in New York. The State Department warns against letting him in. Influential friends are pressing Carter to agree.
+    inYourWorld:
+      - if: { flag: shah_backed_1978 }
+        text: >-
+          Washington stood by the Shah to the end, and his fall was longer and bloodier for it. Iran's
+          revolutionaries are sure that America would bring him back if it could.
+      - if: { flag: iran_coalition_tried }
+        text: >-
+          Washington talked with Khomeini's camp in 1978 and tried to build a coalition around him. The moderates
+          it backed have been pushed aside, but some channels to Iran's new rulers are still open.
     context:
       whyNow: >-
         The exiled Shah has lymphoma and seeks medical treatment in New York.
@@ -179,6 +204,13 @@ events:
           blindfolded and paraded before the cameras, and the crisis swallows Carter's presidency.
         effects: { USA.stability: -8, world.tension: 4, relations.IRN:USA: -30 }
         setFlags: [shah_admitted, hostage_crisis]
+        branches:
+          - if: { flag: shah_backed_1978 }
+            outcomeText: >-
+              Two weeks after the Shah arrives in New York, students climb the embassy walls in Tehran, crying that
+              America is preparing his return as it stood by him to the last. Americans are blindfolded and paraded
+              before the cameras, and the crisis swallows Carter's presidency.
+            effects: { relations.IRN:USA: -5, USA.stability: -1 }
       - id: keep_out
         label: Keep him out
         description: Refuse entry and suggest treatment elsewhere.
@@ -190,3 +222,9 @@ events:
           Tehran stays open, and relations with the revolution remain cold rather than hostile.
         effects: { USA.stability: -2, relations.IRN:USA: 5 }
         setFlags: [shah_kept_out]
+        branches:
+          - if: { flag: iran_coalition_tried }
+            outcomeText: >-
+              The Shah is treated elsewhere. Carter is attacked at home for abandoning an old ally, but the contacts
+              made with Khomeini's camp in 1978 stay open, and the embassy in Tehran goes on working.
+            effects: { relations.IRN:USA: 5 }
