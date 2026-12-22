@@ -55,5 +55,5 @@ events:
         outcomeText: >-
           The Latin American governments will not send troops against a popular revolution. The plan dies, and the
           Sandinistas win anyway, now wary of Washington's intentions.
-        effects: { world.tension: 3, USA.stability: -2 }
+        effects: { world.tension: 1, USA.stability: -2 }
         setFlags: [sandinistas_in_power, oas_force_proposed]

@@ -132,7 +132,7 @@ events:
         outcomeText: >-
           Washington opens talks with Khomeini's camp. The coalition looks promising for a few months, but the
           clerics hold the streets, and the moderates are pushed aside.
-        effects: { world.tension: 2, IRN.stability: -15, relations.IRN:USA: -20 }
+        effects: { world.tension: 3, IRN.stability: -20, IRN.freedom: -5, relations.IRN:USA: -30 }
         setFlags: [iran_revolution, iran_coalition_tried]
         setCountry: { IRN: { government: Islamic republic, alignment: nonaligned, alignmentStrength: 40 } }
 
@@ -146,14 +146,14 @@ events:
     summary: The exiled Shah has cancer and wants treatment in New York. The State Department warns against letting him in. Influential friends are pressing Carter to agree.
     context:
       whyNow: >-
-        The Carter administration has tried to keep a working relationship with Iran's new government in the hope
-        that the situation would stabilise. The exiled Shah has lymphoma and seeks medical treatment in New York.
+        The exiled Shah has lymphoma and seeks medical treatment in New York.
       actors: [Jimmy Carter, Henry Kissinger, David Rockefeller]
       background: >-
         Former Secretary of State Henry Kissinger and David Rockefeller, chairman of the Council on Foreign
         Relations, are pressing the administration to admit him.
     historiansDebate: >-
-      The Shah's admission intensified the revolutionaries' anti-Americanism and spread rumours of another
+      In real history the Carter administration had tried to keep a working relationship with Iran's new government
+      in the hope that the situation would stabilise. The Shah's admission intensified the revolutionaries' anti-Americanism and spread rumours of another
       American-backed coup to restore him.
     whatHappened: >-
       The Shah entered a New York hospital on 22 October 1979. On 4 November Iranian students stormed the American

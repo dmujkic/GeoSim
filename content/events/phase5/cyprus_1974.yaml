@@ -48,7 +48,7 @@ events:
         outcomeText: >-
           Turkish paratroopers land near Kyrenia. Within days the junta in Athens falls, but Cyprus is split in
           two, and a third of the Greek Cypriots lose their homes.
-        effects: { TUR.military: 3, TUR.stability: 3, GRC.stability: -15, relations.GRC:TUR: -30, relations.TUR:USA: -10, world.tension: 2 }
+        effects: { TUR.military: 3, TUR.stability: 3, GRC.stability: -15, GRC.freedom: 30, relations.GRC:TUR: -30, relations.TUR:USA: -10, world.tension: 2 }
         setFlags: [cyprus_divided]
         setCountry: { GRC: { government: democracy } }
       - id: diplomacy
@@ -58,7 +58,9 @@ events:
         plausibility: real
         plausibilityNote: On 19 July 1974 Sisco put together a "return to constitutional arrangements" proposal with Clerides as acting president, and asked for Turkish assurances not to take military action.
         outcomeText: >-
-          The coup regime gives way to an interim president, and Turkey avoids the cost of an invasion. The island
-          stays whole, but its communities remain divided, and Ankara's patience is short.
-        effects: { GRC.stability: -8, relations.GRC:TUR: -10, relations.TUR:USA: 5 }
+          The coup regime gives way to an interim president, and Turkey avoids the cost of an invasion. In Athens
+          the discredited junta hands power to civilians. The island stays whole, but its communities remain
+          divided, and Ankara's patience is short.
+        effects: { GRC.stability: -8, GRC.freedom: 25, relations.GRC:TUR: -10, relations.TUR:USA: 5 }
         setFlags: [cyprus_diplomacy]
+        setCountry: { GRC: { government: democracy } }

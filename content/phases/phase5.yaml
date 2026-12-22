@@ -10,7 +10,9 @@ start: 1973-01
 end: 1979-12
 # Changes by 1973 that phase 4 has no events for, applied when a world continues from phase 4.
 transition:
-  effects: { JPN.economy: 5, DEU.economy: 3 }
+  effects: { JPN.economy: 5, DEU.economy: 3, GRC.freedom: -30 }
+  setCountry:
+    GRC: { government: military junta }
 historicalStart:
   world: { tension: 59, nuclearRisk: 23, decolonization: 76 }
   flags: [algeria_independent, algeria_self_determination, algerian_war, aswan_offer_withdrawn, bandung_nonalignment, bangladesh_independent, baruch_plan, bay_of_pigs, berlin_airlift, berlin_talks_1959, berlin_wall, border_ceasefire_1969, brezhnev_leader, british_withdrawal_palestine, canal_nationalised, castro_cuba, checkpoint_backchannel, chile_covert_action, china_aid_ended, china_bomb, china_in_korea, china_mediation, cuba_embargo, cuba_quarantine, cultural_revolution, czech_coup, diem_overthrown, dien_bien_phu_fallen, dutch_police_action, dutch_second_offensive, east_german_rising_crushed, ecsc_founded, edc_rejected, eisenhower_doctrine, elysee_accords, evian_accords, france_out_of_nato_command, germany_divided, germany_rebuilding, ghana_independent, great_leap, greek_border_closed, guatemala_coup, hbomb_program, hungary_crushed, india_partitioned, indochina_war, indonesia_independent, indopak_1965_ceasefire, iran_coup_1953, iran_crisis_un, iran_oil_boycott, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, japan_treaty, kashmir_ceasefire, kashmir_war, kenya_emergency, kenya_emergency_ended, korea_crossed_38th, korea_intervention, korea_occupation_zones, korea_separate_elections, korean_armistice, lebanon_marines, lumumba_removed, macarthur_relieved, marshall_plan, marshall_soviet_boycott, missile_crisis_resolved, nato_founded, nixon_china, npt_signed, nsc68_adopted, occupation_zones, ostpolitik_treaties, peng_purged, polish_october, prague_invaded, prc_proclaimed, salt_i, secret_speech, sino_soviet_split, six_day_war, soviet_bomb, soviet_thaw, space_race, stalin_note_rejected, suez_invasion, suez_withdrawal, taiwan_1958_resupplied, taiwan_treaty, territories_occupied_1967, test_ban_treaty, tet_de_escalation, tito_split, tonkin_resolution, truman_doctrine, u2_no_apology, us_tilt_1971, vietnam_partitioned, vietnam_war_american, vietnamization, warsaw_pact, west_germany_in_nato]
@@ -29,7 +31,7 @@ historicalStart:
     POL: { stability: 35, economy: 12, military: 20, freedom: 25, alignment: east, alignmentStrength: 80, government: communist, population: 33.4, nuclear: false }
     CSK: { stability: 40, economy: 32, military: 20, freedom: 0, alignment: east, alignmentStrength: 100, government: communist, population: 14.6, nuclear: false }
     YUG: { stability: 40, economy: 13, military: 40, freedom: 10, alignment: nonaligned, alignmentStrength: 20, government: communist, population: 21, nuclear: false }
-    GRC: { stability: 48, economy: 15, military: 20, freedom: 45, alignment: west, alignmentStrength: 80, government: monarchy, population: 8.9, nuclear: false }
+    GRC: { stability: 48, economy: 15, military: 20, freedom: 15, alignment: west, alignmentStrength: 80, government: military junta, population: 8.9, nuclear: false }
     TUR: { stability: 60, economy: 30, military: 40, freedom: 30, alignment: west, alignmentStrength: 50, government: democracy, population: 38, nuclear: false }
     IRN: { stability: 40, economy: 17, military: 15, freedom: 10, alignment: west, alignmentStrength: 60, government: monarchy, population: 31.5, nuclear: false }
     ISR: { stability: 40, economy: 35, military: 45, freedom: 70, alignment: nonaligned, alignmentStrength: 20, government: democracy, population: 3.2, nuclear: false }

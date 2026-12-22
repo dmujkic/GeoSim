@@ -41,7 +41,7 @@ events:
         outcomeText: >-
           An American ambassador presents his credentials in Kabul. Within months the countryside is in revolt
           against the regime's reforms.
-        effects: { relations.AFG:USA: -10 }
+        effects: { relations.AFG:USA: -10, AFG.stability: -10 }
         setFlags: [saur_revolution]
         setCountry: { AFG: { government: communist (PDPA), alignment: east, alignmentStrength: 60 } }
       - id: cut_ties
@@ -52,7 +52,7 @@ events:
         plausibilityNote: Brzezinski advocated cutting ties; Carter supported the State Department's advice to recognise.
         outcomeText: >-
           The embassy closes. Kabul leans entirely on Moscow, and the United States loses its window on the country.
-        effects: { relations.AFG:USA: -30, relations.SUN:USA: -2 }
+        effects: { relations.AFG:USA: -30, relations.SUN:USA: -2, AFG.stability: -10 }
         setFlags: [saur_revolution, afghan_ties_cut]
         setCountry: { AFG: { government: communist (PDPA), alignment: east, alignmentStrength: 75 } }
 
@@ -123,13 +123,13 @@ events:
     window: { from: 1979-02, to: 1979-02 }
     location: { country: VNM, point: [106.0, 22.4] }
     decider: CHN
-    requires: { flag: vietnam_unified }
+    requires: { any: [{ flag: vietnam_unified }, { flag: vietnam_united_communist }] }
     title: A lesson for Vietnam
     summary: Vietnam has invaded Cambodia and overthrown the Khmer Rouge, China's ally. Deng Xiaoping wants to punish Hanoi. President Carter has urged him not to.
     context:
       whyNow: >-
-        In 1978 Vietnam invaded and occupied Cambodia, ending the rule of the Khmer Rouge. During his visit to the
-        United States in January 1979, Deng Xiaoping told Carter that China intended to attack Vietnam in response.
+        In 1978 Vietnam invaded and occupied Cambodia, ending the rule of the Khmer Rouge. In January 1979 Deng
+        Xiaoping told Carter that China intended to attack Vietnam in response.
       actors: [Deng Xiaoping, Jimmy Carter]
       background: >-
         Vietnam was allied with the Soviet Union, China's rival in the communist world.
@@ -185,7 +185,7 @@ events:
     location: { country: SUN, point: [16.37, 48.21] }
     decider: USA
     title: SALT II
-    summary: After seven years of talks, a second strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
+    summary: After years of talks, a strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
     context:
       whyNow: >-
         Talks on a second strategic arms agreement have produced a treaty. Soviet intervention in Africa has made
@@ -219,9 +219,15 @@ events:
         plausibility: real
         outcomeText: >-
           Carter and Brezhnev embrace in Vienna. In Washington, the Senate debate begins, and critics count the
-          Soviet and Cuban interventions in Africa.
+          Soviet interventions in Africa.
         effects: { world.nuclearRisk: -3, world.tension: -2, relations.SUN:USA: 5 }
         setFlags: [salt_ii_signed]
+        branches:
+          - if: { flag: ogaden_carrier }
+            outcomeText: >-
+              The treaty is signed after months of delay over the confrontation in the Horn. In Washington the
+              Senate debate begins in a colder mood.
+            effects: { relations.SUN:USA: -3 }
       - id: no_treaty
         label: Hold off, and make the case
         description: Refuse further concessions and argue publicly that Moscow's terms would jeopardise national security, postponing the treaty.

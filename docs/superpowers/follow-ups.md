@@ -107,11 +107,12 @@ Plan 6 (`docs/superpowers/plans/2026-12-22-plan-6-phase4-content.md`) added phas
 
 ## After plan 7
 
-Plan 7 (`docs/superpowers/plans/2026-12-22-plan-7-phase5-content.md`) added phase 5 "Détente and its cracks" (1973–1979): 23 events, 13 encyclopedia entries, Afghanistan and Angola as countries (Angola drawn only once independent in the player's world), a 1973–1979 map, and real alternatives from FRUS for every decision but one; see `docs/research/phase5-fact-check.md`. Open:
+Plan 7 (`docs/superpowers/plans/2026-12-22-plan-7-phase5-content.md`) added phase 5 "Détente and its cracks" (1973–1979): 24 events, 10 encyclopedia entries, Afghanistan and Angola as countries (Angola drawn only once independent in the player's world), a 1973–1979 map, and real alternatives from FRUS and other sources for every decision but one; see `docs/research/phase5-fact-check.md`. Open:
 
-- Phase 5 ends, as history did, with Soviet troops entering Afghanistan in December 1979; the American response (sanctions, the Olympic boycott, SALT II withdrawn, aid to the insurgents) belongs at the start of phase 6. The hostage crisis is also still running.
-- The map draws a unified Vietnam from April 1975 in every world, because CShapes has one unit for it from then on; in the rare world where the South survives, the map cannot show it.
+- Phase 5 ends, as history did, with Soviet troops entering Afghanistan in December 1979. No war is started for it (the insurgents are not a country in the game); phase 6 must model the war and the American response (sanctions, the Olympic boycott, SALT II withdrawn, aid to the insurgents). The hostage crisis is also still running.
+- The map draws a unified Vietnam from April 1975 in every world, because CShapes has one unit for it from then on. In the one path where the South survives past April 1975 (bombers rushed in after phase 4's "bombing only"), the map shows it united a few months early.
 - Afghanistan is a monarchy at the start of 1973 and stays so on the map's labels until the 1978 revolution event; Daoud's coup of July 1973 has no event.
+- Phase 5 alternatives feed few later phase 5 events (the airlift decides the embargo; a carrier in the Horn colours SALT II). Phase 6 should read more of them (Camp David or Geneva, the Shah kept out, Kabul cut off, China normalisation delayed).
 - The two systemic events for nuclear risk and a weakened Soviet bloc are not reached by any single deviation from history in this phase; only worlds far from history reach them.
 - The Helsinki Final Act has no sourced Soviet alternative, so its decider is the United States.
 

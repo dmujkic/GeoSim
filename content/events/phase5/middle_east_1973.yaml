@@ -122,7 +122,7 @@ events:
     window: { from: 1973-11, to: 1973-11 }
     location: { country: USA, point: [-77.04, 38.9] }
     decider: USA
-    requires: { flag: yom_kippur_war }
+    requires: { flag: yom_kippur_airlift }
     title: The oil embargo
     summary: Arab oil producers have cut off oil to the United States and cut production. Prices are soaring. How should Washington respond?
     context:
@@ -172,5 +172,5 @@ events:
         plausibilityNote: The administration promoted a consumers' union and a consumers' cartel to control oil pricing, with only partial success, but alongside its linked diplomacy rather than instead of it.
         outcomeText: >-
           The allies hesitate, each seeking its own deal. The embargo lasts longer, and the recession bites deeper.
-        effects: { USA.economy: -10, GBR.economy: -4, FRA.economy: -4, JPN.economy: -6, world.tension: 1 }
+        effects: { USA.economy: -10, GBR.economy: -4, FRA.economy: -4, JPN.economy: -6, world.tension: 1, relations.ISR:USA: 5 }
         setFlags: [consumers_front]

@@ -15,8 +15,8 @@ events:
         president resigned on 21 April.
       actors: [Gerald Ford, Henry Kissinger, Graham Martin]
       background: >-
-        Nixon had won Saigon's acceptance of the Paris accords with letters promising American military support if
-        Hanoi violated them; both sides understood this to mean the return of the B-52s. Congress was reluctant to
+        In the Paris negotiations Nixon had sent Saigon letters promising American military support if Hanoi
+        violated the accords; both sides understood this to mean the return of the B-52s. Congress was reluctant to
         re-enter the war, the economy was strained, and the Watergate scandal had weakened and distracted Nixon.
     historiansDebate: >-
       Nixon's commitments to Saigon were not upheld, because of congressional reluctance, economic constraints and
@@ -59,6 +59,8 @@ events:
       - id: bombers_back
         label: Send back the B-52s
         description: Keep Nixon's promise, return American bombers to the war and mine North Vietnam's ports.
+        requires: { not: { flag: paris_rejected_by_saigon } }
+        unavailableNote: Saigon rejected the Paris agreement, and Nixon's promises went with it.
         proposedBy: an NSC staff options paper, 7 April 1975
         plausibility: real
         plausibilityNote: An NSC staff memo of 7 April 1975 listed reinvolving US forces, with B-52s and the mining of North Vietnam's ports, among its options, warning of a negative reaction in Congress.
@@ -78,10 +80,55 @@ events:
         outcomeText: >-
           Washington says it has done enough. Saigon's army loses heart even faster, the end comes in weeks, and the
           Americans and Vietnamese still in Saigon are left to get out as best they can.
-        effects: { USA.stability: -2, world.tension: -2, VNM.stability: 10, relations.RVN:USA: -20 }
+        effects: { USA.stability: -5, world.tension: -2, VNM.stability: 10, relations.RVN:USA: -20 }
         endWar: vietnam_final_war
         setFlags: [vietnam_unified, saigon_aid_refused]
         setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } }
+
+  - id: south_vietnam_alone
+    type: echo
+    window: { from: 1975-03, to: 1975-04 }
+    location: { country: RVN, point: [106.7, 10.78] }
+    decider: USA
+    requires: { all: [{ flag: vietnam_bombing_only }, { not: { flag: vietnam_war_american } }, { not: { flag: vietnam_unified } }, { not: { flag: vietnam_united_communist } }] }
+    title: South Vietnam alone
+    summary: In this world America never sent ground troops to Vietnam. After years of American bombing and aid, South Vietnam's army is breaking under a new offensive from the North.
+    context:
+      whyNow: >-
+        In this world the United States kept its own soldiers out of the fighting in the South and relied on
+        bombing and aid. The South Vietnamese army has carried the war alone, and North Vietnam has opened a major
+        offensive.
+      actors: [Gerald Ford, Henry Kissinger]
+    historiansDebate: >-
+      In real history American troops fought in Vietnam until 1973. After they left, North Vietnam rebuilt its
+      forces and opened a major offensive in the Central Highlands in March 1975, and Saigon fell on 30 April.
+    whatHappened: >-
+      Real history took a different path: American ground troops fought in South Vietnam from 1965 to 1973.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Ending the Vietnam War, 1969–1973"'
+        url: https://history.state.gov/milestones/1969-1976/ending-vietnam
+        accessed: 2026-12-22
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md." }
+    options:
+      - id: let_it_fall
+        label: Let it go
+        description: Refuse to send American troops now, and evacuate the Americans still in Saigon.
+        plausibility: speculative
+        outcomeText: >-
+          North Vietnamese tanks reach Saigon within weeks. America never fought this war on the ground, and it
+          does not start now.
+        effects: { USA.stability: -2, VNM.stability: 10, relations.USA:VNM: -5 }
+        setFlags: [vietnam_unified]
+        setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } }
+      - id: last_aid
+        label: Rush in aid and bombers
+        description: Send emergency aid and bomb the advancing columns, but still no troops.
+        plausibility: speculative
+        outcomeText: >-
+          The bombers buy months, not years. Saigon falls before the end of the year, and the bill is higher.
+        effects: { USA.stability: -6, USA.economy: -3, world.tension: 3, relations.CHN:USA: -3 }
+        later:
+          - { in: 8m, setFlags: [vietnam_unified], setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } } }
 
   - id: helsinki_final_act
     type: anchor

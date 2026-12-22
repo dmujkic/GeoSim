@@ -49,10 +49,19 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          American weapons reach the north and the south. Then South African columns drive on Luanda, Cuban troops
-          arrive to stop them, and Washington finds itself on the same side as apartheid. Congress cuts off the money.
+          American weapons reach the north and the south. Then South African columns drive on Luanda, the MPLA's
+          allies fly in troops to stop them, and Washington finds itself on the same side as apartheid. Congress
+          cuts off the money.
         effects: { world.tension: 4, relations.SUN:USA: -6, relations.CUB:USA: -5, USA.stability: -2, AGO.stability: -10 }
         setFlags: [angola_independent, angola_covert_aid, cubans_in_angola]
+        branches:
+          - if: { not: { flag: castro_cuba } }
+            outcomeText: >-
+              American weapons reach the north and the south. Then South African columns drive on Luanda, and
+              Washington finds itself on the same side as apartheid. The MPLA holds the capital with Soviet arms,
+              and Congress cuts off the money.
+            effects: { relations.CUB:USA: 5 }
+            clearFlags: [cubans_in_angola]
         setCountry: { AGO: { government: MPLA one-party state, alignment: east, alignmentStrength: 60 } }
       - id: stay_out
         label: Stay out
@@ -132,19 +141,20 @@ events:
     location: { country: SUN, point: [42.13, 7.5] }
     decider: USA
     title: The Ogaden war
-    summary: Somalia invaded Ethiopia's Ogaden. Now a Soviet airlift and Cuban troops are turning the war in Ethiopia's favour. Carter's advisers are split on how to answer.
+    summary: Somalia invaded Ethiopia's Ogaden. Now a massive Soviet airlift is turning the war in Ethiopia's favour. Carter's advisers are split on how to answer.
     context:
       whyNow: >-
         Somalia invaded Ethiopia in the summer of 1977 to conquer the Ogaden, a region populated by ethnic Somalis.
-        That autumn the Soviet Union began a massive airlift of advisers and supplies, and Cuban troops, to aid
-        Ethiopia's Marxist regime, and the tide turned.
+        That autumn the Soviet Union began a massive airlift of advisers and supplies to aid Ethiopia's Marxist
+        regime, and the tide turned.
       actors: [Jimmy Carter, Zbigniew Brzezinski, Cyrus Vance, Mengistu Haile Mariam, Siad Barre]
       background: >-
         The United States had backed Emperor Haile Selassie, deposed in 1974. After Mengistu took control, Ethiopia
         turned to the Soviet Union. Somalia's Siad Barre, a Soviet ally since 1974, reached out to the United States
         and expelled the Soviets; Moscow chose Ethiopia, completing a total flip of alliances.
     historiansDebate: >-
-      In real history this came on the heels of communist involvement in Angola, and the Carter administration
+      In real history Cuban troops also came to Ethiopia's aid, and this came on the heels of communist
+      involvement in Angola, and the Carter administration
       feared a pattern was emerging. Brzezinski and later Carter suggested that Soviet behaviour in the Horn was undermining support in Congress
       for a new strategic arms treaty; Vance feared it was their own rhetoric that linked the two. Brzezinski
       later said that "SALT lies buried in the sands of the Ogaden."
@@ -169,7 +179,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          No ships sail. Ethiopia, with Cuban help, drives the Somalis out of the Ogaden, and in Washington the
+          No ships sail. Ethiopia, with Soviet help, drives the Somalis out of the Ogaden, and in Washington the
           argument about what détente is worth grows louder.
         effects: { world.tension: 2, relations.SUN:USA: -4 }
         setFlags: [ogaden_restraint]

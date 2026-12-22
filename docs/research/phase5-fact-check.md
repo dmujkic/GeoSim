@@ -1,6 +1,6 @@
 # Phase 5 fact-check log
 
-**Date:** 2026-12-22 · **Content version:** 0.7.0 · **Scope:** 23 phase 5 events (1973–1979): 19 anchors, Brezhnev's warning of October 1973 and 3 systemic events, plus 13 new encyclopedia entries.
+**Date:** 2026-12-22 · **Content version:** 0.7.0 · **Scope:** 24 phase 5 events (1973–1979): 19 anchors, 2 echoes (Brezhnev's warning of October 1973, and South Vietnam alone in a world without American ground troops) and 3 systemic events, plus 10 new encyclopedia entries.
 
 ## How the check was done
 
@@ -50,4 +50,10 @@ The sensitive events state each side and the sources' figures:
 
 ## Status
 
-All 23 phase 5 events are `ai-verified`.
+The final review (on the strongest model) found texts that earlier choices could make false: Cuban troops in
+Angola and Ethiopia after Castro's fall, Deng's American visit, Nixon's promises after Saigon's rejection of
+Paris, an oil embargo without an airlift, SALT II as a second treaty after SALT I was refused, Greece's junta
+missing from the starting world, and a South Vietnam that lived on unchanged where America sent no troops. All
+were fixed; the one new echo reuses wording already in its checked source.
+
+All 24 phase 5 events are `ai-verified`.
