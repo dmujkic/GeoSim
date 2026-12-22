@@ -18,8 +18,8 @@ events:
       Chernobyl became a test of openness. The leadership's first statements were brief, and Moscow at first denied
       an accident to Sweden; Swedish experts worked out the nature and scale of the release within two days.
       Estimates of the eventual death toll differ widely: a UN-led study in 2005 projected up to 4,000 deaths
-      among the 600,000 most exposed people, other assessments run from a few thousand to tens of thousands, and
-      Greenpeace has put it far higher.
+      among the 600,000 most exposed people, other assessments run from a few thousand to tens of thousands, and a
+      few studies, one of them for Greenpeace, put it in the hundreds of thousands, figures that are widely disputed.
     whatHappened: >-
       At 21:02 on 28 April a twenty-second item on the evening television news announced that there had been an
       accident at the Chernobyl plant, without details. The May Day celebrations in Kiev went ahead, shortened. The
@@ -58,13 +58,14 @@ events:
               to keep quiet, and the world learns more from Swedish scientists than from Moscow.
             effects: { SUN.stability: -1, relations.SUN:USA: -2 }
       - id: full_account
-        label: Tell the whole story, quickly
-        description: Give the Soviet public and the world a full account of the accident, the radiation and the evacuation.
-        plausibility: speculative
+        label: Say plainly that there was an explosion
+        description: Tell the Soviet public first, and plainly, that a reactor exploded, what is being done and who has been evacuated.
+        proposedBy: the General Secretary, backed by Alexander Yakovlev
+        plausibility: real
         plausibilityNote: >-
-          No one at the session asked for a full public account. Yakovlev urged speed ("the sooner we make an
-          announcement the better") and the General Secretary said the Soviet public should be told first, but the statement
-          agreed said only that there had been an accident.
+          At the session the General Secretary said "we should say that there was an explosion" and that "first of
+          all we should inform our own public"; Yakovlev added "the sooner we make an announcement the better". The
+          statement agreed said only that there had been an accident.
         outcomeText: >-
           Soviet television shows the burning reactor and the empty streets of Pripyat. People are frightened, but
           they hear it from Moscow first, and foreign experts are invited to help.

@@ -36,6 +36,9 @@ events:
       - citation: 'Foreign Relations of the United States, 1981–1988, Volume V, Soviet Union, March 1985–October 1986, Document 3 (Lenczowski to McFarlane, 12 March 1985)'
         url: https://history.state.gov/historicaldocuments/frus1981-88v05/d3
         accessed: 2026-12-22
+      - citation: 'Artyom Krechetnikov, "How Gorbachev got the top job", BBC Monitoring, 10 March 2005 (reprinted by the Gorbachev Foundation)'
+        url: https://www.gorby.ru/en/gorbi_fund/publications/post_8057
+        accessed: 2026-12-22
       - citation: 'Wikipedia, "Viktor Grishin"'
         url: https://en.wikipedia.org/wiki/Viktor_Grishin
         accessed: 2026-12-22
@@ -64,10 +67,12 @@ events:
       - id: grishin
         label: Choose Grishin
         description: Keep the party in the hands of the old guard, with Moscow's party chief as leader.
-        plausibility: speculative
+        proposedBy: Viktor Grishin, Moscow's party chief
+        plausibility: real
         plausibilityNote: >-
-          Commentators in Chernenko's last months saw Grishin as a possible successor, but no one put his name
-          forward; he backed Gorbachev at the session.
+          Grishin was seen as a viable candidate, and before the session he "even drew up his own list of the new
+          Politburo", without Gorbachev in it (BBC Monitoring). He mounted no formal challenge and backed Gorbachev
+          at the session.
         outcomeText: >-
           The old men close ranks. Grishin promises continuity, and the stagnating economy is left as it is.
         effects: { world.tension: 1, SUN.stability: 1, SUN.economy: -2 }
