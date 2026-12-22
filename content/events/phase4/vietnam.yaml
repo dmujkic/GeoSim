@@ -255,10 +255,10 @@ events:
         effects: { world.tension: 1, USA.economy: -1 }
         setFlags: [se_asia_aid_only]
         branches:
-          - if: { var: USA.stability, lte: 80 }
+          - if: { flag: us_retrenchment }
             outcomeText: >-
-              Money, weapons and advisers flow to the region's governments. With so much turmoil at home, few
-              Americans object, but the hawks call it too little.
+              Money, weapons and advisers flow to the region's governments. With America already pulling back
+              from its commitments abroad, few Americans object, but the hawks call it too little.
             effects: { USA.stability: 1 }
       - id: neutral_region
         label: Seek a neutral Southeast Asia
@@ -269,8 +269,8 @@ events:
         effects: { world.tension: -3, USA.stability: -2 }
         setFlags: [se_asia_neutral_talks]
         branches:
-          - if: { var: USA.stability, lte: 80 }
+          - if: { flag: us_crackdown_1960s }
             outcomeText: >-
-              The talks open slowly. With the country already divided at home, the charge of appeasement stings,
-              but the region stays quiet for now.
+              The talks open slowly. With the country already divided by the crackdown on protests at home, the
+              charge of appeasement stings, but the region stays quiet for now.
             effects: { USA.stability: -1 }

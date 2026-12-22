@@ -8,15 +8,15 @@ events:
     title: Closing the border in Berlin
     summary: East Germans keep leaving through West Berlin. Ulbricht wants to close the city. Will Khrushchev let him?
     inYourWorld:
-      - if: { flag: soviet_berlin_pressure_1962 }
+      - if: { flag: soviet_berlin_pressure_1961 }
         text: >-
-          Khrushchev answered the loss of Cuba by squeezing the Western garrisons in Berlin. The city is
-          already at the centre of a crisis, and Ulbricht expects Moscow to see it through.
-      - if: { flag: soviet_missile_drive_1962 }
+          Khrushchev squeezed the Western garrisons in Berlin after losing Cuba, then eased off. Ulbricht wants
+          him to finish the job.
+      - if: { flag: soviet_missile_drive_1961 }
         text: >-
           Khrushchev answered the loss of Cuba with a crash programme of long-range missiles. Money is short,
           and he wants no costly showdown in Berlin before the missiles are ready.
-      - if: { flag: turkey_missile_talks_1962 }
+      - if: { flag: turkey_missile_talks_1961 }
         text: >-
           Khrushchev took the loss of Cuba quietly and asked only for talks on the American missiles in
           Turkey. Ulbricht fears that Moscow has lost its nerve.

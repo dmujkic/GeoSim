@@ -302,6 +302,20 @@ describe('validateContent', () => {
     expect(validateContent(b).some((i) => i.eventId === 'late_echo' && i.level === 'error')).toBe(true);
   });
 
+  it('catches a fact\'s mention word inside an "In your world" note', () => {
+    const b = edit((b) => {
+      Object.assign(b.flags.find((f) => f.id === 'germany_divided')!, { fact: true, mentions: ['Soviet zone'] });
+      const late = structuredClone(event(b, 'occupation_policy'));
+      Object.assign(late, { id: 'late_echo', type: 'echo', window: { from: '1946-10', to: '1946-12' } });
+      b.events.push(late);
+    });
+    expect(errors(b)).toEqual([]);
+    event(b, 'late_echo').inYourWorld = [{ if: { flag: 'germany_neutral' }, text: 'Trouble in the Soviet zone.' }];
+    expect(validateContent(b)).toContainEqual(
+      expect.objectContaining({ level: 'error', eventId: 'late_echo', message: expect.stringContaining('can fire without the fact "germany_divided" (after occupation_policy:pastoralize)') }),
+    );
+  });
+
   it('warns about an outcome branch no explored path applies', () => {
     const b = edit((b) => {
       event(b, 'occupation_policy').options.find((o) => !o.historical)!.branches = [{ if: { flag: 'never_set' }, outcomeText: 'Never.' }];
@@ -343,6 +357,23 @@ describe('validateContent', () => {
         'Map unit 365 has overlapping entries',
       ]),
     );
+  });
+
+  it('requires "shapeAt" to be a month before the entry\'s "from"', () => {
+    const b = edit((b) => {
+      b.mapUnits = [
+        { gwcode: 2, country: 'USA', shapeAt: '1945-01' },
+        { gwcode: 365, country: 'SUN', from: '1946-01', shapeAt: '1946-01' },
+        { gwcode: 255, country: 'DEU', from: '1946-01', shapeAt: '1945-06' },
+      ];
+    });
+    expect(errors(b)).toEqual(
+      expect.arrayContaining([
+        'Map unit 2: "shapeAt" must be a month before the entry\'s "from"',
+        'Map unit 365: "shapeAt" must be a month before the entry\'s "from"',
+      ]),
+    );
+    expect(errors(b).filter((m) => m.startsWith('Map unit 255'))).toEqual([]);
   });
 
   it('lets a map entry that depends on a flag overlap its fallback, if it comes first', () => {
@@ -418,7 +449,7 @@ describe('validateContent', () => {
       for (const o of echo.options) delete o.historical;
       b.events.push(echo);
     });
-    expect(validateContent(b).filter((i) => i.eventId === 'after_convoy')).toEqual([]);
+    expect(consequential(validateContent(b)).filter((i) => i.eventId === 'after_convoy')).toEqual([]);
   });
 
   it('carries a choice from two phases back forward', () => {
@@ -430,7 +461,7 @@ describe('validateContent', () => {
       for (const o of echo.options) delete o.historical;
       b.events.push(echo);
     });
-    expect(validateContent(b).filter((i) => i.eventId === 'long_after_convoy')).toEqual([]);
+    expect(consequential(validateContent(b)).filter((i) => i.eventId === 'long_after_convoy')).toEqual([]);
   });
 
   it('explores an option with branches after a deviation even when that option removes later events', () => {
@@ -443,7 +474,7 @@ describe('validateContent', () => {
       option.branches = [{ if: { flag: 'germany_neutral' }, outcomeText: 'Only after pastoralize.' }];
       b.events.push(late);
     });
-    expect(validateContent(b).filter((i) => i.eventId === 'late_echo')).toEqual([]);
+    expect(consequential(validateContent(b)).filter((i) => i.eventId === 'late_echo')).toEqual([]);
   });
 
   it('checks later-phase countries in a phase start, a fromPhase without a phase, and phase transitions', () => {

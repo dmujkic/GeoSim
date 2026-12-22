@@ -81,7 +81,7 @@ events:
       - if: { flag: sputnik_downplayed }
         text: >-
           Since Washington played down Sputnik, critics have charged the President with letting a missile gap
-          open. The spy flights over the Soviet Union are his answer, and now one has been caught.
+          open. The spy flights are how he knows there is no gap, and now one has been caught.
       - if: { any: [{ flag: summit_1950s }, { flag: war_alert_1950s }] }
         text: >-
           In your world the superpowers came close to general war in the early 1950s. Both sides remember the
@@ -157,26 +157,26 @@ events:
         text: >-
           Washington took Lebanon's crisis to the Security Council first in 1958. Many in the administration
           now want the United Nations to carry the Congo too.
-      - if: { any: [{ flag: ghana_delayed }, { flag: ghana_federal_dispute }] }
-        text: >-
-          Ghana's independence came late, after a long quarrel with London. Across Africa, nationalists are
-          quick to read Western moves in the Congo as colonialism by other means.
-      - if: { flag: algeria_autonomy }
-        text: >-
-          France has kept Algeria inside the Republic as an autonomous territory. To African nationalists, the
-          West's moves in the Congo look like more of the same.
-      - if: { flag: kenya_emergency_kept }
-        text: >-
-          Britain is still refusing majority rule in Kenya. The Congo's nationalists point to it as proof that
-          the West will not let Africa go.
-      - if: { flag: independence_timetables_1960s }
-        text: >-
-          Britain has set dates for independence across its colonies. Washington can point to them when it
-          tells the Congo's leaders that the West is on Africa's side.
       - if: { flag: empire_fights_on }
         text: >-
           Britain is fighting to hold its colonies, and Moscow and Beijing are arming the rebels. To many
           Africans, Lumumba's turn to Moscow looks like part of the same war.
+      - if: { all: [{ flag: kenya_emergency_kept }, { not: { flag: empire_fights_on } }] }
+        text: >-
+          Britain is still refusing majority rule in Kenya. The Congo's nationalists point to it as proof that
+          the West will not let Africa go.
+      - if: { all: [{ flag: algeria_autonomy }, { not: { any: [{ flag: empire_fights_on }, { flag: kenya_emergency_kept }] } }] }
+        text: >-
+          France has kept Algeria inside the Republic as an autonomous territory. To African nationalists, the
+          West's moves in the Congo look like more of the same.
+      - if: { all: [{ any: [{ flag: ghana_delayed }, { flag: ghana_federal_dispute }] }, { not: { any: [{ flag: empire_fights_on }, { flag: kenya_emergency_kept }, { flag: algeria_autonomy }] } }] }
+        text: >-
+          Ghana's independence came late, after a long quarrel over its constitution. Across Africa, nationalists
+          are quick to read Western moves in the Congo as colonialism by other means.
+      - if: { all: [{ flag: independence_timetables_1960s }, { not: { any: [{ flag: kenya_emergency_kept }, { flag: algeria_autonomy }, { flag: ghana_delayed }, { flag: ghana_federal_dispute }] } }] }
+        text: >-
+          Britain has set dates for independence across its colonies. Washington can point to them when it
+          tells the Congo's leaders that the West is on Africa's side.
     context:
       whyNow: >-
         The former Belgian Congo became independent on 30 June 1960, with Joseph Kasavubu as president and

@@ -98,7 +98,7 @@ events:
   - id: biafra_1969
     type: anchor
     window: { from: 1969-02, to: 1969-02 }
-    location: { country: GBR, point: [7.49, 5.53] }
+    location: { point: [7.49, 5.53] }
     decider: USA
     title: Famine in Biafra
     summary: Nigeria's civil war has stalled, and Biafra, the breakaway East, is short of food. Pictures of starving children have stirred the world. How far should Washington go to feed Biafra?
@@ -152,7 +152,7 @@ events:
       - citation: 'Wikipedia, "Nigerian Civil War"'
         url: https://en.wikipedia.org/wiki/Nigerian_Civil_War
         accessed: 2026-12-22
-    codexLinks: [richard_nixon, henry_kissinger, charles_de_gaulle]
+    codexLinks: [richard_nixon, henry_kissinger]
     review: { status: draft }
     options:
       - id: relief_coordinator

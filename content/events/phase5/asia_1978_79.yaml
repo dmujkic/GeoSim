@@ -298,15 +298,15 @@ events:
         text: >-
           The Geneva conference on the Middle East is meeting again in your world, with Moscow at the table. An
           invasion would put that seat at risk.
-      - if: { flag: shah_kept_out }
+      - if: { all: [{ flag: shah_kept_out }, { not: { any: [{ flag: us_austerity_1970s }, { flag: us_retrenchment_1970s }] } }] }
         text: >-
           Carter kept the Shah out, and the American embassy in Tehran is still working. In Moscow, those against
           sending troops warn that Washington, with no crisis in Iran to absorb it, has its hands free to respond.
-      - if: { flag: china_restraint_1979 }
+      - if: { all: [{ flag: china_restraint_1979 }, { not: { any: [{ flag: salt_ii_held }, { flag: us_austerity_1970s }, { flag: us_retrenchment_1970s }] } }] }
         text: >-
           China held back from attacking Vietnam in February, and Moscow's position in Indochina has grown
           stronger. Those who favour sending troops argue that no one has made Moscow pay for its allies' wars.
-      - if: { flag: salt_ii_held }
+      - if: { all: [{ flag: salt_ii_held }, { not: { any: [{ flag: us_austerity_1970s }, { flag: us_retrenchment_1970s }] } }] }
         text: >-
           Carter held off signing SALT II in June. With no treaty to lose, the advocates of invasion say Moscow
           has little left to protect in its dealings with Washington.
@@ -374,5 +374,5 @@ events:
         plausibilityNote: In 1979 Kosygin declined Kabul's requests for troops, and Moscow compromised on military aid without troops.
         outcomeText: >-
           The Afghan army fights on with Soviet weapons. The regime totters, but détente survives another year.
-        effects: { world.tension: 1, AFG.stability: -15, SUN.stability: -5 }
+        effects: { world.tension: 1, AFG.stability: -15 }
         setFlags: [soviet_aid_only]

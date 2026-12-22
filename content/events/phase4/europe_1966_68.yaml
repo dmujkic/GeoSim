@@ -83,7 +83,7 @@ events:
         text: >-
           Hungary has lived with Imre Nagy's reforms inside the pact since 1956. Dubček's supporters say
           Prague asks for no more than Budapest already has.
-      - if: { flag: soviet_crackdown }
+      - if: { all: [{ flag: soviet_crackdown }, { not: { flag: bloc_loosened_1960s } }] }
         text: >-
           Moscow cracked down on its allies after the unrest of the late 1950s. Dubček's reforms are the first
           open challenge since.

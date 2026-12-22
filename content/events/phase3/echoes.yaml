@@ -84,13 +84,13 @@ events:
       - id: keep_emergency
         label: Go slower, with a restricted franchise
         description: >-
-          Side with the settlers' United Party, which rejected the conference proposals, and begin with a
-          restricted electorate of educated voters instead of moving towards majority rule.
+          Side with the all-European United Party, which rejected the conference proposals, and begin with a
+          restricted electorate of educated voters instead of moving quickly towards majority rule.
         plausibility: real
         proposedBy: Group Captain Briggs's United Party; the Marquess of Salisbury
         plausibilityNote: >-
-          In the House of Lords debate of 28 March 1960, Lord Hastings said the purely European United Party,
-          led by Group Captain Briggs, "thought that the proposals were a disaster". Lord Salisbury argued it
+          The purely European United Party, led by Group Captain Briggs, objected at the conference; in the House
+          of Lords debate of 28 March 1960, Lord Hastings said it "thought that the proposals were a disaster". Lord Salisbury argued it
           would have been better to start "with a more restricted electorate of educated and responsible
           people" and broaden it gradually.
         outcomeText: >-
@@ -200,10 +200,11 @@ events:
         later:
           - { in: 24m, endWar: korean_war, setFlags: [korean_armistice_late], effects: { world.tension: -3 } }
         branches:
-          - if: { var: USA.stability, lte: 80 }
+          - if: { flag: defence_cuts_1950s }
             outcomeText: >-
-              More years of trench warfare follow. Americans grow weary of a war without end, until exhaustion
-              forces both sides to stop where they stand.
+              More years of trench warfare follow, paid for from a defence budget Washington cut to end the
+              recession. Americans grow weary of a war without end, until exhaustion forces both sides to stop
+              where they stand.
             effects: { USA.stability: -2 }
 
   - id: algeria_war_drags
@@ -308,8 +309,8 @@ events:
         effects: { DZA.stability: -5, world.decolonization: -2 }
         setFlags: [algeria_autonomy]
         branches:
-          - if: { var: DZA.stability, lte: 25 }
+          - if: { flag: independence_timetables }
             outcomeText: >-
-              The moderates accept, for now. The radicals call them traitors and begin to plan an armed struggle,
-              and the question is put off, not settled.
+              The moderates accept, for now. With Britain's colonies given dates for independence, the radicals
+              call autonomy a trap and begin to plan an armed struggle, and the question is put off, not settled.
             effects: { DZA.stability: -3, FRA.stability: -1 }

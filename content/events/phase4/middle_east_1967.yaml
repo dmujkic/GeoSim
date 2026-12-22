@@ -131,10 +131,10 @@ events:
         effects: { world.tension: -2, relations.EGY:USA: 3, EGY.economy: 2 }
         setFlags: [yemen_deal_pressed]
         branches:
-          - if: { var: EGY.economy, lte: 30 }
+          - if: { any: [{ flag: aswan_funded }, { flag: nasser_courted }] }
             outcomeText: >-
-              Egypt can no longer pay for its war, and Nasser listens. Cairo and Riyadh begin to discuss a
-              withdrawal, and Yemen's war winds down.
+              Years of American aid give Washington a hearing in Cairo, and Nasser listens. Cairo and Riyadh begin
+              to discuss a withdrawal, and Yemen's war winds down.
             effects: { EGY.stability: 2 }
       - id: stay_out
         label: Stay out
@@ -146,8 +146,9 @@ events:
         effects: { EGY.economy: -3, relations.EGY:SUN: 5 }
         setFlags: [yemen_left_alone]
         branches:
-          - if: { var: EGY.economy, lte: 30 }
+          - if: { flag: aswan_conditions }
             outcomeText: >-
-              The war grinds on, and Egypt cannot pay for it. Cairo leans ever harder on Moscow, and the Saudis
-              wonder what American protection is worth.
+              The war grinds on, and Egypt cannot pay for it. Nasser turned down Washington's terms for the dam
+              years ago, and now Cairo leans ever harder on Moscow. The Saudis wonder what American protection is
+              worth.
             effects: { EGY.stability: -3 }

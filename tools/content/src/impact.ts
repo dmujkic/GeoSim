@@ -1,4 +1,4 @@
-import type { Condition, ContentBundle, EventDef, OptionDef } from '@geosim/engine';
+import { compareYM, type Condition, type ContentBundle, type EventDef, type OptionDef } from '@geosim/engine';
 
 /** Flags a condition reads. */
 function flagsRead(c: Condition | undefined, out: Set<string>): Set<string> {
@@ -24,24 +24,35 @@ export function eventReads(e: EventDef): Set<string> {
 const set = (o: OptionDef) => [...(o.setFlags ?? []), ...(o.later ?? []).flatMap((l) => l.setFlags ?? []), ...(o.branches ?? []).flatMap((b) => b.setFlags ?? [])];
 const cleared = (o: OptionDef) => [...(o.clearFlags ?? []), ...(o.later ?? []).flatMap((l) => l.clearFlags ?? []), ...(o.branches ?? []).flatMap((b) => b.clearFlags ?? [])];
 
+/** Flags in one list and not the other. */
+const diff = (a: string[], b: string[]) => {
+  const sa = new Set(a);
+  const sb = new Set(b);
+  return [...sa].filter((f) => !sb.has(f)).concat([...sb].filter((f) => !sa.has(f)));
+};
+
 /**
  * Options that change no later event: no flag they set or clear differently from the historical option
- * (or, for events without one, at all) is read by another event or a map unit. Such a choice moves numbers
- * only; nothing later fires, closes or reads differently because of it.
+ * (or, for events without one, at all) is read by another event that can still come (its window ends on or
+ * after the option's window starts) or by a map unit shown from then on. Such a choice moves numbers only;
+ * nothing later fires, closes or reads differently because of it. Events with a single option offer no choice
+ * and are skipped. Pass the bundle that will ship: under `--production` the draft events are already left
+ * out, so readers that exist only in drafts do not count.
  */
 export function choicesWithoutConsequence(b: ContentBundle): { event: EventDef; option: OptionDef }[] {
-  const readers = new Map<string, Set<string>>();
-  for (const e of b.events) for (const f of eventReads(e)) (readers.get(f) ?? readers.set(f, new Set()).get(f)!).add(e.id);
-  for (const u of b.mapUnits ?? []) if (u.ifFlag) (readers.get(u.ifFlag) ?? readers.set(u.ifFlag, new Set()).get(u.ifFlag)!).add('(map)');
+  const readers = new Map<string, { id: string; to: string }[]>();
+  const add = (flag: string, id: string, to: string) => (readers.get(flag) ?? readers.set(flag, []).get(flag)!).push({ id, to });
+  for (const e of b.events) for (const f of eventReads(e)) add(f, e.id, e.window.to);
+  for (const u of b.mapUnits ?? []) if (u.ifFlag) add(u.ifFlag, '(map)', u.to ?? '9999-12');
   const out: { event: EventDef; option: OptionDef }[] = [];
   for (const e of b.events) {
+    if (e.options.length < 2) continue; // a single option is no choice
     const h = e.options.find((o) => o.historical);
     for (const o of e.options) {
       if (o === h) continue;
-      const hs = new Set(h ? set(h) : []);
-      const os = new Set(set(o));
-      const differing = [...os].filter((f) => !hs.has(f)).concat([...hs].filter((f) => !os.has(f)), cleared(o), h ? cleared(h) : []);
-      if (!differing.some((f) => [...(readers.get(f) ?? [])].some((r) => r !== e.id))) out.push({ event: e, option: o });
+      const differing = [...diff(set(o), h ? set(h) : []), ...diff(cleared(o), h ? cleared(h) : [])];
+      const readLater = (f: string) => (readers.get(f) ?? []).some((r) => r.id !== e.id && compareYM(r.to, e.window.from) >= 0);
+      if (!differing.some(readLater)) out.push({ event: e, option: o });
     }
   }
   return out;

@@ -11,7 +11,7 @@ events:
         text: >-
           Washington cut its defence budget to end a recession earlier in the decade, and critics now blame those
           cuts for letting Moscow get ahead.
-      - if: { any: [{ flag: stimulus_1950s }, { flag: defence_cuts_1950s }] }
+      - if: { flag: stimulus_1950s }
         text: >-
           The recession earlier in the decade still weighs on the budget, and the Treasury warns against an
           expensive crash programme.

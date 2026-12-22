@@ -22,7 +22,7 @@ events:
           down. He is in no mood to be humiliated a second time.
       - if: { flag: missile_build_up }
         text: >-
-          America's missile build-up has left the Soviet Union far behind. Some in Moscow see missiles in Cuba
+          Washington's missile build-up has widened America's lead. Some in Moscow see missiles in Cuba
           as the cheapest way to close the gap.
       - if: { flag: early_hotline }
         text: >-
@@ -180,7 +180,7 @@ events:
     context:
       whyNow: >-
         Here, the landing at the Bay of Pigs succeeded with American support, and Moscow lost its only ally in
-        the Americas. Khrushchev is about to meet Kennedy in Vienna, and American medium-range Jupiter missiles
+        the Americas. Khrushchev meets Kennedy in Vienna this month, and American medium-range Jupiter missiles
         are going into Italy and Turkey.
       actors: [Nikita Khrushchev, John F. Kennedy]
       background: >-
@@ -219,7 +219,7 @@ events:
           Soviet convoys block the roads and Soviet fighters buzz the air corridors. For weeks the two sides
           stand nose to nose in Berlin before Moscow eases off.
         effects: { world.tension: 6, world.nuclearRisk: 4, relations.SUN:USA: -10 }
-        setFlags: [soviet_berlin_pressure_1962]
+        setFlags: [soviet_berlin_pressure_1961]
       - id: missile_drive
         label: Build long-range missiles at home
         description: Close the gap the slow way, with a crash programme of intercontinental missiles.
@@ -228,12 +228,12 @@ events:
           The factories run day and night. The Soviet arsenal grows, and so does the bill, but there is no crisis
           for now.
         effects: { SUN.economy: -4, SUN.military: 3, world.nuclearRisk: 3 }
-        setFlags: [soviet_missile_drive_1962]
+        setFlags: [soviet_missile_drive_1961]
         branches:
-          - if: { var: SUN.economy, lte: 40 }
+          - if: { flag: soviet_reform_course }
             outcomeText: >-
-              The factories run day and night, but the bill falls on an economy that cannot carry it. Shortages
-              spread, and grumbling with them.
+              The factories run day and night, and the money comes out of the consumer goods the reforms promised.
+              Shortages spread, and grumbling with them.
             effects: { SUN.stability: -2 }
       - id: talks_on_turkey
         label: Demand talks on the missiles in Turkey
@@ -243,10 +243,11 @@ events:
           Washington agrees to talk, though it promises nothing. Hardliners in Moscow mutter that Khrushchev has
           lost Cuba and got nothing back.
         effects: { world.tension: -3, relations.SUN:USA: 5, SUN.stability: -3 }
-        setFlags: [turkey_missile_talks_1962]
+        setFlags: [turkey_missile_talks_1961]
         branches:
-          - if: { var: relations.SUN:USA, lte: -25 }
+          - if: { flag: missile_build_up }
             outcomeText: >-
-              Washington, flushed with its victory in Cuba, refuses to discuss its missiles at all. Hardliners in
+              Washington, flushed with its victory in Cuba and building more missiles of its own, refuses to discuss
+              its missiles at all. Hardliners in
               Moscow say Khrushchev has lost Cuba and been snubbed besides.
             effects: { relations.SUN:USA: -5, world.tension: 2, SUN.stability: -2 }

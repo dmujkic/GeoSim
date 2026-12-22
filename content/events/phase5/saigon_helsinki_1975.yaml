@@ -146,7 +146,7 @@ events:
           Bonn never signed treaties with Moscow and Warsaw in your world, and still refuses to recognise
           Europe's postwar borders. The Final Act's clauses on frontiers must do the work Bonn refused, and its
           delegates fight every word of them.
-      - if: { flag: bloc_tightened_1960s }
+      - if: { all: [{ flag: bloc_tightened_1960s }, { not: { flag: bloc_loosened_1970s } }, { not: { flag: bloc_tightened_1970s } }] }
         text: >-
           Moscow purged its doubters and tightened its grip on its allies in the 1960s. Eastern Europe's
           delegations arrive in Helsinki on a short leash.

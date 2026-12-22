@@ -7,10 +7,14 @@ events:
     title: The Schuman Plan
     summary: France must decide how to live with a recovering West Germany. Foreign Minister Robert Schuman has a radical idea.
     inYourWorld:
-      - if: { any: [{ flag: france_centre_coalition }, { flag: france_communists_return }] }
+      - if: { flag: france_centre_coalition }
         text: >-
-          A cabinet crisis in the late 1940s left France's governing coalition fragile in your world, and any
-          bold European plan must survive a divided Assembly.
+          A deeper cabinet crisis in the late 1940s ended in a weak centrist coalition, and any bold European
+          plan must survive a divided Assembly.
+      - if: { flag: france_communists_return }
+        text: >-
+          A deeper cabinet crisis in the late 1940s brought the Communists back into government. Any bold
+          European plan must survive a coalition divided over every vote.
     context:
       whyNow: >-
         Five years after the war, West Germany is recovering, and France must decide how to live with its

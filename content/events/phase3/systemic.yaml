@@ -38,10 +38,10 @@ events:
         effects: { world.nuclearRisk: 4, world.tension: 3, USA.economy: -4, USA.military: 3 }
         setFlags: [missile_build_up]
         branches:
-          - if: { var: USA.economy, lte: 90 }
+          - if: { flag: stimulus_1950s }
             outcomeText: >-
-              The arsenals grow on both sides. Deterrence holds, but the bill is heavy, and Congress starts to ask
-              where it ends.
+              The arsenals grow on both sides. Deterrence holds, but the bill comes on top of the spending that
+              ended the recession, and Congress starts to ask where it ends.
             effects: { USA.stability: -1 }
   - id: bloc_unrest
     type: systemic
@@ -82,10 +82,10 @@ events:
         effects: { SUN.stability: 4, SUN.economy: -3, SUN.freedom: 5, POL.stability: 3, world.tension: -2 }
         setFlags: [soviet_reform_course]
         branches:
-          - if: { var: SUN.economy, lte: 40 }
+          - if: { flag: soviet_missile_drive_1961 }
             outcomeText: >-
-              The pressure eases and the allies breathe more freely, but the reforms cost money the Soviet economy
-              does not have, and the hardliners say so.
+              The pressure eases and the allies breathe more freely, but the reforms cost money the missile
+              programme has already claimed, and the hardliners say so.
             effects: { SUN.stability: -2 }
   - id: decolonization_stalls
     type: systemic
@@ -129,8 +129,8 @@ events:
         effects: { world.decolonization: -3, GBR.economy: -6, GBR.stability: -4, world.tension: 4 }
         setFlags: [empire_fights_on]
         branches:
-          - if: { var: GBR.economy, lte: 55 }
+          - if: { flag: empire_hold_on }
             outcomeText: >-
-              The fighting spreads, and Britain cannot afford it. Sterling wobbles, Moscow and Beijing arm the
-              rebels, and the cost mounts.
+              The fighting spreads again, and after a decade of emergencies Britain cannot afford it. Sterling
+              wobbles, Moscow and Beijing arm the rebels, and the cost mounts.
             effects: { GBR.stability: -2 }
