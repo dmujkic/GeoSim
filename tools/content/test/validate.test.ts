@@ -315,6 +315,18 @@ describe('validateContent', () => {
     );
   });
 
+  it('lets a map entry that depends on a flag overlap its fallback, if it comes first', () => {
+    const units = (first: object, second: object) =>
+      edit((b) => {
+        b.mapUnits = [...(b.mapUnits ?? []).filter((u) => u.gwcode !== 999), { gwcode: 999, ...first } as never, { gwcode: 999, ...second } as never];
+      });
+    const flagged = { country: 'DEU', ifFlag: 'germany_neutral' };
+    const fallback = { country: 'DEU' };
+    expect(errors(units(flagged, fallback)).filter((e) => e.startsWith('Map unit 999'))).toEqual([]);
+    expect(errors(units(fallback, flagged))).toContain('Map unit 999: the entry with ifFlag must come before the entry it overrides');
+    expect(errors(units({ country: 'DEU', ifFlag: 'no_such_flag' }, fallback))).toContain('Map unit 999: unknown flag "no_such_flag"');
+  });
+
   it('accepts non-overlapping map unit periods', () => {
     const b = edit((b) => {
       b.mapUnits = [

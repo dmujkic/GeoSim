@@ -32,6 +32,9 @@ events:
       - citation: 'Wikipedia, "Eisenhower Doctrine"'
         url: https://en.wikipedia.org/wiki/Eisenhower_Doctrine
         accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1955–1957, Vol. XII, Document 182 (meeting with congressional leaders, 1 January 1957)'
+        url: https://history.state.gov/historicaldocuments/frus1955-57v12/d182
+        accessed: 2026-12-22
     codexLinks: [dwight_eisenhower, gamal_abdel_nasser]
     review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
@@ -66,3 +69,14 @@ events:
           alarmed.
         effects: { relations.EGY:USA: 15, relations.GBR:USA: -5, EGY.economy: 3 }
         setFlags: [nasser_courted]
+      - id: treaty_route
+        label: Seek formal treaties instead
+        description: Ask whether the commitment could be made through regular treaty procedures instead.
+        proposedBy: Raised as a question by Senator Richard Russell
+        plausibility: real
+        plausibilityNote: On 1 January 1957 Senator Russell asked about proceeding through regular treaty procedures; Eisenhower answered that informal agreements were the feasible alternative.
+        outcomeText: >-
+          The treaties take a year to negotiate, and not every government will sign. The region waits to see
+          whom Washington will stand by.
+        effects: { relations.EGY:USA: -2, USA.stability: -1 }
+        setFlags: [middle_east_treaties]

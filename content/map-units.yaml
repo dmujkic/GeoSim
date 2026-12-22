@@ -25,8 +25,8 @@ units:
   - { gwcode: 352, country: GBR, to: 1960-07 }  # Cyprus
   - { gwcode: 420, country: GBR }  # Gambia
   - { gwcode: 451, country: GBR, to: 1961-03 }  # Sierra Leone
-  - { gwcode: 452, country: GBR, to: 1957-02 }  # Gold Coast
-  - { gwcode: 452, country: GHA, from: 1957-03 }  # Ghana, independent from 6 March 1957
+  - { gwcode: 452, country: GHA, from: 1956-01, ifFlag: ghana_independent }  # Ghana, once independent (6 March 1957 in history)
+  - { gwcode: 452, country: GBR }  # Gold Coast
   - { gwcode: 462, country: GBR, to: 1955-12 }  # British Togoland
   - { gwcode: 472, country: GBR }  # British Cameroons
   - { gwcode: 475, country: GBR, to: 1960-08 }  # Nigeria
@@ -86,8 +86,8 @@ units:
   - { gwcode: 581, country: FRA }  # Comoros
   - { gwcode: 585, country: FRA }  # Réunion
   - { gwcode: 600, country: FRA, to: 1956-02 }  # Morocco (French protectorate)
-  - { gwcode: 615, country: FRA, to: 1962-06 }  # French Algeria
-  - { gwcode: 615, country: DZA, from: 1962-07 }  # Algeria, independent from July 1962
+  - { gwcode: 615, country: DZA, from: 1956-01, ifFlag: algeria_independent }  # Algeria, once independent (July 1962 in history)
+  - { gwcode: 615, country: FRA }  # French Algeria
   - { gwcode: 616, country: FRA, to: 1955-12 }  # Tunisia
   - { gwcode: 811, country: FRA, to: 1953-10 }  # Cambodia, independent in November 1953
   - { gwcode: 812, country: FRA, to: 1954-04 }  # Laos, fully independent in 1954

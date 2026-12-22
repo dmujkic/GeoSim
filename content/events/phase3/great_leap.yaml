@@ -86,6 +86,9 @@ events:
       - citation: 'Wikipedia, "Great Leap Forward"'
         url: https://en.wikipedia.org/wiki/Great_Leap_Forward
         accessed: 2026-12-21
+      - citation: 'Wikipedia, "Peng Dehuai"'
+        url: https://en.wikipedia.org/wiki/Peng_Dehuai
+        accessed: 2026-12-22
     codexLinks: [mao_zedong, peng_dehuai]
     review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
@@ -102,9 +105,10 @@ events:
         setFlags: [peng_purged]
       - id: retreat
         label: Listen and retreat
-        description: Accept the criticism, cut the procurement quotas and slow the Leap.
-        plausibility: speculative
-        plausibilityNote: Many moderate leaders had reservations about the Leap, but only Peng spoke out openly.
+        description: Accept Peng's criticism and slow the Leap.
+        proposedBy: Peng Dehuai and Zhang Wentian
+        plausibility: real
+        plausibilityNote: On 21 July 1959 Zhang Wentian attacked Mao's policies, and a majority of delegates approved Peng's letter, making it an official conference document.
         outcomeText: >-
           The quotas come down and grain stays in the villages. The famine is not over, but it does not spread.
         effects: { CHN.economy: 3, CHN.stability: 3 }

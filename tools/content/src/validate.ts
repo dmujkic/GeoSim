@@ -195,9 +195,13 @@ export function validateContent(b: ContentBundle): Issue[] {
       error(`Map unit ${u.gwcode}: country "${u.country}" exists only from phase ${startPhase.id} (${startPhase.start})`);
     }
     if (u.from && u.to && compareYM(u.from, u.to) > 0) error(`Map unit ${u.gwcode}: from ${u.from} is after to ${u.to}`);
+    if (u.ifFlag) checkFlag(u.ifFlag, `Map unit ${u.gwcode}`);
+    // An entry that depends on a flag may overlap its fallback, which must come after it.
     const overlaps = units.some(
-      (o, j) => j > i && o.gwcode === u.gwcode && compareYM(lo(u), hi(o)) <= 0 && compareYM(lo(o), hi(u)) <= 0,
+      (o, j) => j > i && o.gwcode === u.gwcode && !u.ifFlag && !o.ifFlag && compareYM(lo(u), hi(o)) <= 0 && compareYM(lo(o), hi(u)) <= 0,
     );
+    const shadowed = !u.ifFlag && units.some((o, j) => j > i && o.gwcode === u.gwcode && o.ifFlag && compareYM(lo(u), hi(o)) <= 0 && compareYM(lo(o), hi(u)) <= 0);
+    if (shadowed) error(`Map unit ${u.gwcode}: the entry with ifFlag must come before the entry it overrides`);
     if (overlaps) error(`Map unit ${u.gwcode} has overlapping entries`);
   });
   if (units.length > 0) {

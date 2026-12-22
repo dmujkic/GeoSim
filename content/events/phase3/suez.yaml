@@ -158,6 +158,9 @@ events:
       - citation: 'Office of the Historian, U.S. Department of State, "The Suez Crisis, 1956"'
         url: https://history.state.gov/milestones/1953-1960/suez
         accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1955–1957, Vol. XVI, Document 455 (NSC meeting, 1 November 1956)'
+        url: https://history.state.gov/historicaldocuments/frus1955-57v16/d455
+        accessed: 2026-12-22
     codexLinks: [dwight_eisenhower, anthony_eden]
     review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     regardless: [israel_founded] # the text speaks only of British and French troops
@@ -187,9 +190,11 @@ events:
         later:
           - { in: 4m, endWar: suez_war, effects: { GBR.economy: -5 } }
       - id: stand_aside
-        label: Stay out of it
-        description: Neither help nor hinder the allies, and leave the matter to the United Nations.
-        plausibility: speculative
+        label: Wait for the United Nations
+        description: Take no further action of Washington's own until the United Nations acts.
+        proposedBy: Defense Secretary Charles Wilson and Treasury Secretary George Humphrey
+        plausibility: real
+        plausibilityNote: On 1 November 1956 Wilson asked in the National Security Council whether the United States could wait for the UN to act before doing anything else.
         outcomeText: >-
           The fighting goes on for weeks before exhaustion and world opinion end it. No one thanks Washington.
         effects: { world.tension: 3, relations.EGY:USA: -5, relations.GBR:USA: -3 }

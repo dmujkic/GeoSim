@@ -228,6 +228,11 @@ export interface MapUnit {
   to?: YearMonth;
   /** Name shown on the map instead of the map data's own name, e.g. "Soviet occupation zone". */
   name?: string;
+  /**
+   * The entry applies only in worlds with this flag (e.g. a colony drawn as its own country only once it is
+   * independent). The first entry that matches the date and the world wins, so put it before the fallback.
+   */
+  ifFlag?: string;
 }
 
 export interface ContentBundle {

@@ -43,3 +43,18 @@ flagged five claims (among them a "scandal in Britain" and the emergency's forma
 not give), and a second agent confirmed the rewrites. All 32 phase 3 events are `ai-verified`. Ten events offer only one option
 the sources show as really considered, so their "What if" badges reveal history (validator warnings); the
 sources did not record real alternatives, and none were invented.
+
+## Real alternatives and open wars (content 0.5.1)
+
+Eleven events offered only one option the sources showed as really considered. Three research agents
+searched FRUS documents on history.state.gov and other sources for alternatives that a named person or body
+actually proposed or seriously considered, quoting each; ten events gained one (Kenya's January 1960
+conference did not). An independent agent then checked every new `proposedBy`, note and label against the
+cited documents: nine held, three claimed more than their source (Pentagon "air power", Senator Russell's
+question about treaties, Ambassador Bonsal's sugar proposal) and two attributions were too narrow; all five
+were reworded to the checker's source wording. The research also found that the October 1960 Cuban measure
+was a ban on American exports, not a total trade embargo; the event now says so.
+
+Four new echoes settle the Indochina and Korean wars in worlds where phase 2 left them running, and
+Algeria's future in worlds that kept it French or negotiated from 1954. An independent agent checked their
+statements about real history (14 of 14 supported).

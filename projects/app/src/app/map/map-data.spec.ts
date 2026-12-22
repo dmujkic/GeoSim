@@ -26,6 +26,12 @@ describe('countryForUnit', () => {
     expect(countryForUnit(750, '1947-09', mapUnits)).toBeUndefined();
     expect(countryForUnit(999, '1947-09', mapUnits)).toBeUndefined();
   });
+  it('uses an entry that depends on a flag only in worlds with that flag', () => {
+    const units: MapUnit[] = [{ gwcode: 615, country: 'DZA', from: '1956-01', ifFlag: 'algeria_independent' }, { gwcode: 615, country: 'FRA' }];
+    expect(countryForUnit(615, '1962-08', units)).toBe('FRA');
+    expect(countryForUnit(615, '1962-08', units, ['algeria_independent'])).toBe('DZA');
+    expect(countryForUnit(615, '1950-01', units, ['algeria_independent'])).toBe('FRA');
+  });
 });
 
 describe('unitName', () => {

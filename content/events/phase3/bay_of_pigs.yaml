@@ -32,6 +32,9 @@ events:
       - citation: 'Wikipedia, "Bay of Pigs Invasion"'
         url: https://en.wikipedia.org/wiki/Bay_of_Pigs_Invasion
         accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1961–1963, Vol. X, Document 75 (Bowles to Rusk, 31 March 1961)'
+        url: https://history.state.gov/historicaldocuments/frus1961-63v10/d75
+        accessed: 2026-12-22
     codexLinks: [john_f_kennedy, fidel_castro, cia]
     review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
@@ -50,20 +53,22 @@ events:
       - id: cancel
         label: Cancel the invasion
         description: Disband the brigade and look for other ways to contain Castro.
-        plausibility: speculative
-        plausibilityNote: Kennedy believed Castro was a Soviet client threatening all of Latin America, and the plan had been under way since March 1960.
+        proposedBy: Under Secretary of State Chester Bowles
+        plausibility: real
+        plausibilityNote: In a memo of 31 March 1961 Bowles found the plan "profoundly disturbing", asked what would happen if it were cancelled, and put its chances of success at no better than one in three.
         outcomeText: >-
           The exiles feel betrayed, and critics call the President soft. But there is no fiasco, and Castro has
           no victory to celebrate.
         effects: { USA.stability: -2 }
         setFlags: [bay_of_pigs_cancelled]
       - id: open_support
-        label: Back the landing with American air power
-        description: Let the invasion go ahead and commit American aircraft if it falters.
-        plausibility: speculative
-        plausibilityNote: The operation was designed to be clandestine, without open American forces.
+        label: Back the landing with direct American support
+        description: Let the invasion go ahead and commit American forces if it falters.
+        proposedBy: Pentagon officials, as reported by Bowles
+        plausibility: real
+        plausibilityNote: Bowles reported that the military felt the risk should be reduced by a sharply increased commitment of direct American support.
         outcomeText: >-
-          American planes turn the battle and Castro's government falls, but the world sees an American
+          American forces turn the battle and Castro's government falls, but the world sees an American
           invasion. Latin America is outraged, and Moscow loses its new ally.
         effects: { USA.stability: -3, world.tension: 6, world.nuclearRisk: 3, relations.SUN:USA: -10 }
         setFlags: [bay_of_pigs_air_support, castro_overthrown]
@@ -72,6 +77,6 @@ events:
         branches:
           - if: { var: relations.SUN:USA, lte: -45 }
             outcomeText: >-
-              American planes turn the battle, and with relations already this bad Moscow threatens to answer
+              American forces turn the battle, and with relations already this bad Moscow threatens to answer
               elsewhere. Castro's government falls, but the crisis lasts for weeks.
             effects: { world.tension: 5, world.nuclearRisk: 5 }

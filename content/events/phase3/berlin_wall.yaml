@@ -98,6 +98,9 @@ events:
       - citation: 'Office of the Historian, U.S. Department of State, "The Berlin Crisis, 1958–1961"'
         url: https://history.state.gov/milestones/1953-1960/berlin-crises
         accessed: 2026-12-21
+      - citation: 'Wikipedia, "Berlin Crisis of 1961"'
+        url: https://en.wikipedia.org/wiki/Berlin_Crisis_of_1961
+        accessed: 2026-12-22
     codexLinks: [john_f_kennedy, nikita_khrushchev]
     review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
@@ -112,12 +115,13 @@ events:
         effects: { world.tension: -3, relations.SUN:USA: 5 }
         setFlags: [checkpoint_backchannel]
       - id: push_through
-        label: Force the way through
-        description: Order the tanks forward to assert American rights of access.
-        plausibility: speculative
-        plausibilityNote: Moscow feared exactly this, and a clash between the two armies risked nuclear escalation.
+        label: Tear down the barriers
+        description: Send bulldozer tanks to knock down the wire and barricades at the crossing.
+        proposedBy: The American command in West Berlin, backed by General Lucius Clay
+        plausibility: real
+        plausibilityNote: The American command in West Berlin considered a plan to pull down the wire and barricades with bulldozers; Clay was convinced it would have ended the crisis.
         outcomeText: >-
-          The tanks roll forward and stop at the line. For hours the world holds its breath before the Soviets
-          give way.
+          Bulldozer tanks tear through the wire, and Soviet tanks roll up to the gap. For hours the world holds
+          its breath before both sides pull back.
         effects: { world.tension: 6, world.nuclearRisk: 6, relations.SUN:USA: -10 }
         setFlags: [checkpoint_forced]

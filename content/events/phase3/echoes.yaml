@@ -89,3 +89,203 @@ events:
         setFlags: [kenya_emergency_kept]
         later:
           - { in: 24m, endWar: mau_mau_war, setFlags: [kenya_emergency_ended], effects: { world.decolonization: 3 } }
+
+  - id: indochina_war_drags
+    type: echo
+    window: { from: 1956-04, to: 1956-04 }
+    location: { country: VNM, point: [105.85, 21.03] }
+    decider: FRA
+    requires: { all: [{ any: [{ flag: indochina_war_continues }, { flag: vulture_launched }, { flag: us_troops_indochina }] }, { not: { flag: vietnam_partitioned } }] }
+    title: The war that never ended
+    summary: In this world the war in Indochina did not end in 1954. France's army is still fighting the Viet Minh. Is it time to settle?
+    context:
+      whyNow: >-
+        Here, there was no settlement at Geneva in 1954. Two more years of fighting have cost France men and
+        money, and the war has no end in sight.
+      actors: [Ho Chi Minh]
+      background: >-
+        In real history France was defeated at Dien Bien Phu in 1954, and the Geneva Conference divided Vietnam
+        at the 17th parallel.
+    historiansDebate: >-
+      This is a speculative echo of a war that in real history ended in 1954.
+    whatHappened: >-
+      This did not happen. In real history the Geneva Accords of July 1954 ended the French war in Indochina.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Dien Bien Phu & the Fall of French Indochina, 1954"'
+        url: https://history.state.gov/milestones/1953-1960/dien-bien-phu
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "1954 Geneva Conference"'
+        url: https://en.wikipedia.org/wiki/1954_Geneva_Conference
+        accessed: 2026-12-22
+    codexLinks: [ho_chi_minh, viet_minh]
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Statements about real history checked by an independent fact-check agent against the cited sources. See docs/research/phase3-fact-check.md." }
+    options:
+      - id: partition
+        label: Settle on a partition
+        description: Agree to divide Vietnam between the Viet Minh in the north and a non-communist state in the south.
+        plausibility: speculative
+        outcomeText: >-
+          The guns fall silent two years late. A line is drawn across Vietnam, and few believe it will hold.
+        effects: { FRA.stability: 3, FRA.economy: 3, world.tension: -3 }
+        endWar: first_indochina_war
+        setFlags: [vietnam_partitioned, indochina_settled_late]
+        setCountry: { VNM: { alignment: east, alignmentStrength: 60, government: communist }, RVN: { alignment: west, alignmentStrength: 50, government: authoritarian } }
+      - id: fight_on
+        label: Fight on
+        description: Send more troops and hold on to Indochina.
+        plausibility: speculative
+        outcomeText: >-
+          The fighting grinds on. Two years later a weary France withdraws, and the Viet Minh take the whole
+          country.
+        effects: { FRA.economy: -4, FRA.stability: -3, world.decolonization: -2 }
+        setFlags: [indochina_fought_on]
+        later:
+          - { in: 24m, endWar: first_indochina_war, setFlags: [vietnam_united_communist], effects: { FRA.stability: -5, world.decolonization: 5, world.tension: 2 }, setCountry: { VNM: { alignment: east, alignmentStrength: 60, government: communist }, RVN: { alignment: east, alignmentStrength: 40, government: communist } } }
+
+  - id: korea_war_drags
+    type: echo
+    window: { from: 1956-03, to: 1956-03 }
+    location: { country: KOR, point: [127.0, 38.0] }
+    decider: USA
+    requires: { flag: korea_war_continues }
+    title: Korea, still at war
+    summary: In this world no armistice was signed in 1953. The fighting in Korea goes on along the front. Should Washington settle?
+    context:
+      whyNow: >-
+        Here, Washington backed Syngman Rhee's refusal to accept a divided Korea in 1953, and the war has gone on
+        for three more years along the same front.
+      actors: [Dwight D. Eisenhower, Syngman Rhee]
+      background: >-
+        In real history an armistice was signed in July 1953, leaving the front near the 38th parallel as the
+        line between the two Koreas.
+    historiansDebate: >-
+      This is a speculative echo of a war that in real history stopped in 1953.
+    whatHappened: >-
+      This did not happen. In real history the Korean Armistice Agreement was signed on 27 July 1953.
+    sources:
+      - citation: 'Wikipedia, "Korean Armistice Agreement"'
+        url: https://en.wikipedia.org/wiki/Korean_Armistice_Agreement
+        accessed: 2026-12-22
+    codexLinks: [syngman_rhee, korean_war_term]
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Statements about real history checked by an independent fact-check agent against the cited sources. See docs/research/phase3-fact-check.md." }
+    options:
+      - id: armistice
+        label: Sign an armistice
+        description: Accept a ceasefire on the current line, even without Rhee's agreement.
+        plausibility: speculative
+        outcomeText: >-
+          The guns stop at last. Korea stays divided, and Rhee never forgives Washington.
+        effects: { world.tension: -4, USA.stability: 4, relations.KOR:USA: -10 }
+        endWar: korean_war
+        setFlags: [korean_armistice_late]
+      - id: fight_on
+        label: Keep fighting
+        description: Stay with Rhee and keep up the pressure on the North.
+        plausibility: speculative
+        outcomeText: >-
+          More years of trench warfare follow, until exhaustion forces both sides to stop where they stand.
+        effects: { USA.stability: -4, USA.economy: -3, world.tension: 2 }
+        addCasualties: { korean_war: 50000 }
+        setFlags: [korea_fought_on]
+        later:
+          - { in: 24m, endWar: korean_war, setFlags: [korean_armistice_late], effects: { world.tension: -3 } }
+
+  - id: algeria_war_drags
+    type: echo
+    window: { from: 1961-06, to: 1961-06 }
+    location: { country: DZA, point: [3.06, 36.75] }
+    decider: FRA
+    requires: { flag: algerie_francaise }
+    title: Algeria, seven years on
+    summary: In this world France chose to keep Algeria French in 1959. The war goes on. Should Paris open talks with the FLN after all?
+    context:
+      whyNow: >-
+        Here, France refused self-determination for Algeria in 1959 and pursued integration and victory. The war
+        ties down much of the army, and France's allies grow impatient.
+      actors: [Charles de Gaulle]
+      background: >-
+        In real history de Gaulle offered self-determination in September 1959, a referendum approved it in
+        January 1961, and the Évian Accords of March 1962 ended the war.
+    historiansDebate: >-
+      This is a speculative echo of a different choice in 1959.
+    whatHappened: >-
+      This did not happen. In real history France and the FLN negotiated at Évian, and Algeria became
+      independent in July 1962.
+    sources:
+      - citation: 'Wikipedia, "Algerian War"'
+        url: https://en.wikipedia.org/wiki/Algerian_War
+        accessed: 2026-12-22
+      - citation: 'Wikipedia, "Évian Accords"'
+        url: https://en.wikipedia.org/wiki/%C3%89vian_Accords
+        accessed: 2026-12-22
+    codexLinks: [charles_de_gaulle, fln]
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Statements about real history checked by an independent fact-check agent against the cited sources. See docs/research/phase3-fact-check.md." }
+    options:
+      - id: open_talks
+        label: Open talks with the FLN
+        description: Offer the FLN negotiations on Algeria's future.
+        plausibility: speculative
+        outcomeText: >-
+          The talks are hard and the settlers furious, but by the next year a ceasefire is signed and Algeria is
+          free.
+        effects: { FRA.stability: -6, world.decolonization: 4 }
+        setFlags: [algeria_late_talks]
+        later:
+          - { in: 15m, endWar: algerian_war, setFlags: [algeria_independent], effects: { world.decolonization: 5, FRA.economy: 3 }, setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: one-party state } } }
+      - id: fight_on
+        label: Fight on
+        description: Keep the army in Algeria until the rebellion is crushed.
+        plausibility: speculative
+        outcomeText: >-
+          The war goes on into its eighth year. France is isolated at the United Nations, and the cost keeps
+          rising.
+        effects: { FRA.economy: -5, FRA.stability: -4, world.decolonization: -3, relations.FRA:USA: -5 }
+        setFlags: [algeria_fought_on]
+
+  - id: algeria_negotiated
+    type: echo
+    window: { from: 1957-06, to: 1957-06 }
+    location: { country: DZA, point: [3.06, 36.75] }
+    decider: FRA
+    requires: { flag: algeria_talks }
+    title: Algeria without a war
+    summary: In this world France negotiated with Algerian nationalists from 1954, and there has been no war. What future should Algeria have?
+    context:
+      whyNow: >-
+        Here, Paris opened talks with moderate Algerian nationalists instead of fighting the rising of November
+        1954. The talks have lasted years, and the nationalists now ask for a date for independence.
+      actors: [Ferhat Abbas]
+      background: >-
+        In real history the FLN's attacks of 1 November 1954 began a war that lasted until 1962.
+    historiansDebate: >-
+      This is a speculative echo of a different choice in 1954.
+    whatHappened: >-
+      This did not happen. In real history the Algerian War began in November 1954 and ended with the Évian
+      Accords in 1962.
+    sources:
+      - citation: 'Wikipedia, "Algerian War"'
+        url: https://en.wikipedia.org/wiki/Algerian_War
+        accessed: 2026-12-22
+    codexLinks: [fln]
+    review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Statements about real history checked by an independent fact-check agent against the cited sources. See docs/research/phase3-fact-check.md." }
+    options:
+      - id: independence_by_stages
+        label: Agree on independence by stages
+        description: Set a timetable for an independent Algeria, with guarantees for the settlers.
+        plausibility: speculative
+        outcomeText: >-
+          The settlers protest, but there is no army of conscripts to rally them. Algeria becomes independent
+          in 1959, at peace with France.
+        effects: { FRA.stability: -4, world.decolonization: 5, relations.FRA:USA: 5 }
+        setFlags: [algeria_independence_agreed]
+        later:
+          - { in: 24m, setFlags: [algeria_independent], effects: { world.decolonization: 4, DZA.stability: 10 }, setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 25, government: republic } } }
+      - id: autonomy
+        label: Offer autonomy within France
+        description: Grant Algeria self-government but keep it part of the French Republic.
+        plausibility: speculative
+        outcomeText: >-
+          The moderates accept, for now. The radicals call them traitors, and the question is put off, not
+          settled.
+        effects: { DZA.stability: -5, world.decolonization: -2 }
+        setFlags: [algeria_autonomy]

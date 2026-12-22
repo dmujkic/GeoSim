@@ -100,12 +100,12 @@ export class WorldMap {
   protected readonly shapes = computed<Shape[]>(() => {
     const world = this.world();
     return unitsAt(this.units(), world.date).map((unit) => {
-      const country = countryForUnit(unit.properties.gwcode, world.date, this.mapUnits());
+      const country = countryForUnit(unit.properties.gwcode, world.date, this.mapUnits(), world.flags);
       const countryName = country ? this.countries().find((c) => c.id === country)?.name : undefined;
       return {
         key: `${unit.properties.gwcode}-${unit.properties.from}`,
         d: this.pathOf(unit),
-        label: unitLabel(unitName(unit.properties.gwcode, world.date, this.mapUnits()) ?? unit.properties.name, countryName),
+        label: unitLabel(unitName(unit.properties.gwcode, world.date, this.mapUnits(), world.flags) ?? unit.properties.name, countryName),
         country,
         bloc: (country ? world.countries[country]?.alignment : undefined) ?? 'none',
       };

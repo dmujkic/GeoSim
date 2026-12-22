@@ -34,6 +34,9 @@ events:
       - citation: 'Office of the Historian, U.S. Department of State, "Khrushchev and the Twentieth Congress of the Communist Party, 1956"'
         url: https://history.state.gov/milestones/1953-1960/khrushchev-20th-congress
         accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1958–1960, Vol. XIX, Document 348'
+        url: https://history.state.gov/historicaldocuments/frus1958-60v19/d348
+        accessed: 2026-12-22
     codexLinks: [nikita_khrushchev, mao_zedong]
     review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
@@ -58,6 +61,18 @@ events:
           weakness.
         effects: { relations.CHN:SUN: 5, SUN.economy: -2 }
         setFlags: [sino_soviet_patched]
+      - id: limit_aid
+        label: Cut new aid, honour old promises
+        description: Give China no new aid, but keep the commitments already made.
+        proposedBy: Mikhail Suslov, according to reports
+        plausibility: real
+        plausibilityNote: Unconfirmed reports summarised by U.S. intelligence said Suslov told a party meeting that further aid might no longer be justified, though existing commitments should be honoured.
+        outcomeText: >-
+          The projects already under way are finished; nothing new is promised. The quarrel cools into a long
+          frost rather than a break.
+        effects: { relations.CHN:SUN: -15, CHN.economy: -2 }
+        setFlags: [sino_soviet_frost]
+
   - id: cuba_embargo
     type: anchor
     window: { from: 1960-10, to: 1960-10 }
@@ -78,8 +93,9 @@ events:
       Cuba later held Soviet nuclear missiles during the Cuban Missile Crisis of 1962. The embargo was loosened
       during the "Cuban thaw" of 2015–2017 and tightened sharply again afterwards.
     whatHappened: >-
-      The United States answered the seizures with a total embargo on trade with Cuba, with exceptions for food
-      and medicine.
+      The United States answered the seizures by prohibiting all exports to Cuba except medical supplies and
+      non-subsidised foodstuffs. Restricting imports would have needed the Trading with the Enemy Act, which
+      Washington was not ready to use.
     sources:
       - citation: 'Wikipedia, "United States embargo against Cuba"'
         url: https://en.wikipedia.org/wiki/United_States_embargo_against_Cuba
@@ -87,13 +103,19 @@ events:
       - citation: 'Wikipedia, "Cuban Revolution"'
         url: https://en.wikipedia.org/wiki/Cuban_Revolution
         accessed: 2026-12-21
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1958–1960, Vol. VI, Document 570 (Bonsal to Rubottom, 2 August 1960)'
+        url: https://history.state.gov/historicaldocuments/frus1958-60v06/d570
+        accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1958–1960, Vol. VI, Document 590 (Dillon to Eisenhower, 13 October 1960)'
+        url: https://history.state.gov/historicaldocuments/frus1958-60v06/d590
+        accessed: 2026-12-22
     codexLinks: [fidel_castro, dwight_eisenhower]
     review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
       - id: embargo
         label: Embargo trade with Cuba
-        description: Ban trade with Cuba except for food and medicine.
-        proposedBy: Dwight D. Eisenhower
+        description: Ban American exports to Cuba except medical supplies and food.
+        proposedBy: Under Secretary Dillon, for the Eisenhower administration
         historical: true
         plausibility: real
         outcomeText: >-
@@ -103,10 +125,11 @@ events:
         setFlags: [castro_cuba, cuba_embargo]
         setCountry: { CUB: { alignment: east, alignmentStrength: 40, government: revolutionary government } }
       - id: negotiate
-        label: Negotiate compensation
-        description: Keep trading and press Havana to pay for the seized property.
-        plausibility: speculative
-        plausibilityNote: By October 1960 the two countries were already in a trade war of seizures and sanctions.
+        label: Offer a sugar quota for compensation
+        description: Keep buying Cuban sugar in exchange for a claims commission and payments, so that Castro cannot blame Washington for Cuba's troubles.
+        proposedBy: Ambassador Philip Bonsal
+        plausibility: real
+        plausibilityNote: In August 1960 Bonsal proposed a negotiating attitude on sugar, warning that Castro's expected downfall should not be blamed on American sanctions.
         outcomeText: >-
           Castro takes the trade and pays little. He still turns to Moscow, but more slowly, and Washington keeps
           a foot in the door.

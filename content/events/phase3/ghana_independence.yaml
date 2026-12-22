@@ -29,6 +29,9 @@ events:
       - citation: 'Wikipedia, "Kwame Nkrumah"'
         url: https://en.wikipedia.org/wiki/Kwame_Nkrumah
         accessed: 2026-12-21
+      - citation: 'Wikipedia, "Gold Coast (British colony)"'
+        url: https://en.wikipedia.org/wiki/Gold_Coast_(British_colony)
+        accessed: 2026-12-22
     codexLinks: [kwame_nkrumah]
     review: { status: ai-verified, checkedAt: 2026-12-21, notes: "Checked claim by claim by an independent fact-check agent that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase3-fact-check.md." }
     options:
@@ -53,3 +56,16 @@ events:
         setFlags: [ghana_delayed]
         later:
           - { in: 18m, setFlags: [ghana_independent], effects: { world.decolonization: 4 }, setCountry: { GHA: { government: parliamentary democracy, alignment: nonaligned, alignmentStrength: 20 } } }
+      - id: federal_constitution
+        label: Insist on a federal constitution first
+        description: Make independence wait for a federal constitution giving the regions more power.
+        proposedBy: The National Liberation Movement and Ashanti chiefs
+        plausibility: real
+        plausibilityNote: The National Liberation Movement advocated a federal form of government with more powers for the regions; Britain refused their call for a royal commission in 1955.
+        outcomeText: >-
+          The regions and Nkrumah's party bargain for a year. Ghana is born late, and divided over how it should
+          be ruled.
+        effects: { GHA.stability: -8, world.decolonization: -1 }
+        setFlags: [ghana_federal_dispute]
+        later:
+          - { in: 12m, setFlags: [ghana_independent], effects: { world.decolonization: 4 }, setCountry: { GHA: { government: federal parliamentary democracy, alignment: nonaligned, alignmentStrength: 20 } } }
