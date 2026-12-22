@@ -5,8 +5,8 @@
 units:
   # United States and its territories
   - { gwcode: 2, country: USA }    # United States of America
-  - { gwcode: 3, country: USA }    # Alaska
-  - { gwcode: 4, country: USA }    # Hawaii
+  - { gwcode: 3, country: USA, to: 1958-12 }    # Alaska
+  - { gwcode: 4, country: USA, to: 1959-07 }    # Hawaii
   - { gwcode: 6, country: USA }    # Puerto Rico
   - { gwcode: 840, country: USA, to: 1946-07 }  # Philippines, independent on 4 July 1946
 
@@ -18,35 +18,35 @@ units:
   - { gwcode: 31, country: GBR }   # Bahamas
   - { gwcode: 51, country: GBR, to: 1962-07 }   # Jamaica
   - { gwcode: 52, country: GBR, to: 1962-07 }   # Trinidad and Tobago
-  - { gwcode: 53, country: GBR }   # Barbados
+  - { gwcode: 53, country: GBR, to: 1966-10 }   # Barbados
   - { gwcode: 80, country: GBR }   # British Honduras (Belize)
-  - { gwcode: 110, country: GBR }  # British Guiana
-  - { gwcode: 338, country: GBR }  # Malta
+  - { gwcode: 110, country: GBR, to: 1966-04 }  # British Guiana
+  - { gwcode: 338, country: GBR, to: 1964-08 }  # Malta
   - { gwcode: 352, country: GBR, to: 1960-07 }  # Cyprus
-  - { gwcode: 420, country: GBR }  # Gambia
+  - { gwcode: 420, country: GBR, to: 1965-01 }  # Gambia
   - { gwcode: 451, country: GBR, to: 1961-03 }  # Sierra Leone
   - { gwcode: 452, country: GHA, from: 1956-01, ifFlag: ghana_independent }  # Ghana, once independent (6 March 1957 in history)
   - { gwcode: 452, country: GBR }  # Gold Coast
   - { gwcode: 462, country: GBR, to: 1955-12 }  # British Togoland
-  - { gwcode: 472, country: GBR }  # British Cameroons
+  - { gwcode: 472, country: GBR, to: 1961-09 }  # British Cameroons
   - { gwcode: 475, country: GBR, to: 1960-08 }  # Nigeria
   - { gwcode: 500, country: GBR, to: 1962-09 }  # Uganda
-  - { gwcode: 501, country: GBR }  # Kenya
+  - { gwcode: 501, country: GBR, to: 1963-11 }  # Kenya
   - { gwcode: 510, country: GBR, to: 1961-11 }  # Tanganyika
-  - { gwcode: 511, country: GBR }  # Zanzibar
+  - { gwcode: 511, country: GBR, to: 1963-11 }  # Zanzibar
   - { gwcode: 521, country: GBR, to: 1960-06 }  # British Somaliland
   - { gwcode: 551, country: GBR, to: 1953-07 }  # Northern Rhodesia (Zambia)
-  - { gwcode: 550, country: GBR, from: 1953-08 }  # Federation of Rhodesia and Nyasaland
+  - { gwcode: 550, country: GBR, from: 1953-08, to: 1964-01 }  # Federation of Rhodesia and Nyasaland
   - { gwcode: 552, country: GBR, to: 1953-07 }  # Southern Rhodesia (Zimbabwe)
   - { gwcode: 553, country: GBR, to: 1953-07 }  # Nyasaland (Malawi)
-  - { gwcode: 570, country: GBR }  # Basutoland (Lesotho)
-  - { gwcode: 571, country: GBR }  # Bechuanaland (Botswana)
-  - { gwcode: 572, country: GBR }  # Swaziland
-  - { gwcode: 590, country: GBR }  # Mauritius
+  - { gwcode: 570, country: GBR, to: 1966-09 }  # Basutoland (Lesotho)
+  - { gwcode: 571, country: GBR, to: 1966-08 }  # Bechuanaland (Botswana)
+  - { gwcode: 572, country: GBR, to: 1968-08 }  # Swaziland
+  - { gwcode: 590, country: GBR, to: 1968-02 }  # Mauritius
   - { gwcode: 663, country: GBR, to: 1946-05 }  # Transjordan, a mandate until independence in 1946
   - { gwcode: 665, country: GBR, to: 1948-05 }  # Palestine, a mandate until May 1948
-  - { gwcode: 681, country: GBR }  # Aden
-  - { gwcode: 6812, country: GBR } # East Aden Protectorate
+  - { gwcode: 681, country: GBR, to: 1962-03 }  # Aden
+  - { gwcode: 6812, country: GBR, to: 1962-03 } # East Aden Protectorate
   - { gwcode: 750, country: GBR, to: 1947-08 }  # British India, until independence
   - { gwcode: 775, country: GBR, to: 1948-01 }  # Burma, independent in January 1948
   - { gwcode: 780, country: GBR, to: 1948-02 }  # Ceylon, independent in February 1948
@@ -56,10 +56,10 @@ units:
   - { gwcode: 823, country: GBR }  # North Borneo
   - { gwcode: 824, country: GBR }  # Sarawak
   - { gwcode: 827, country: GBR, to: 1946-03 }  # Straits Settlements
-  - { gwcode: 830, country: GBR }  # Singapore
+  - { gwcode: 830, country: GBR, to: 1962-12 }  # Singapore
   - { gwcode: 835, country: GBR }  # Brunei
   - { gwcode: 940, country: GBR }  # Solomon Islands
-  - { gwcode: 950, country: GBR }  # Fiji
+  - { gwcode: 950, country: GBR, to: 1970-09 }  # Fiji
 
   # France and its colonies, protectorates and mandates
   - { gwcode: 220, country: FRA }  # France
@@ -137,3 +137,7 @@ units:
   - { gwcode: 310, country: HUN, from: 1956-01 }  # Hungary
   - { gwcode: 40, country: CUB, from: 1956-01 }  # Cuba
   - { gwcode: 490, country: COD, from: 1960-06, name: Congo }  # the Congo, independent from 30 June 1960 (the Belgian Congo is drawn as outside the game)
+  # Countries new in phase 4
+  - { gwcode: 155, country: CHL, from: 1963-01 }  # Chile
+  - { gwcode: 771, country: BGD, from: 1971-12, ifFlag: bangladesh_independent }  # Bangladesh, once independent (December 1971 in history)
+  - { gwcode: 771, country: PAK, from: 1971-12 }  # East Pakistan, where it stays part of Pakistan
