@@ -1,0 +1,309 @@
+events:
+  - id: chechnya_1994
+    slot: caucasus_1994
+    type: anchor
+    window: { from: 1994-12, to: 1994-12 }
+    location: { country: SUN, point: [45.69, 43.32] }
+    decider: SUN
+    requires: { flag: soviet_union_dissolved }
+    title: War in Chechnya?
+    summary: >-
+      Chechnya has declared itself independent of Russia, and a secret attempt to overthrow its president has failed. Yeltsin must decide whether to
+      send in the army.
+    inYourWorld:
+      - if: { flag: russia_double_elections }
+        text: >-
+          The new parliament was elected on the same day as Yeltsin. Its deputies have been to Grozny, and they say that they will not vote money for a war.
+      - if: { flag: russia_dual_power }
+        text: President and parliament still fight over who commands the army. A quick victory would settle more than Chechnya.
+      - if: { flag: ukraine_kept_missiles }
+        text: Ukraine has kept part of its missiles. Yeltsin's generals say that Russia must show it can still hold what is left.
+    context:
+      whyNow: >-
+        On 26 and 27 November forces that Moscow had secretly armed attacked Grozny and were beaten, and Russian soldiers were captured. Russian aircraft have bombed Chechnya since
+        1 December. Deputies from Moscow are in Grozny and report that a peaceful way out can be found.
+      actors: [Boris Yeltsin, Pavel Grachev, Dzhokhar Dudayev, Sergei Yushenkov, Sergei Kovalev]
+      background: >-
+        Dzhokhar Dudayev, a former Soviet air force general, has led Chechnya since 1991. Moscow has cut off flights and blockaded the republic. The men around Yeltsin who want war are his chief of
+        security and his defence minister. His liberal advisers warn him against it. The Chechens ask for direct talks with Yeltsin, who refuses to treat
+        Dudayev as anything but a bandit.
+    historiansDebate: >-
+      The Russian government spoke of disarming illegal gangs and restoring order, never of a war. Human rights groups documented the shelling of
+      cities and the killing of civilians. The National Security Archive notes that President Clinton did not speak to Yeltsin about it for two months.
+    whatHappened: >-
+      About 40,000 troops crossed the border on 11 December. General Vorobyov refused to lead the attack and resigned, calling it a crime to send the army
+      against its own people. Grozny was destroyed. In April 1995 Russian troops killed scores of civilians in the village of Samashki. Dudayev was killed by a missile in April 1996. In
+      August the Chechens took Grozny back, and a truce left the republic's status open until 2001. Tens of thousands of civilians died.
+    sources:
+      - citation: 'National Security Archive, "The Massacre at Samashki and the U.S. Response to Russia''s War in Chechnya", 15 April 2020'
+        url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2020-04-15/massacre-at-samashki-and-us-response-to-russias-war-in-chechnya
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "First Chechen War"'
+        url: https://en.wikipedia.org/wiki/First_Chechen_War
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Khasavyurt Accord"'
+        url: https://en.wikipedia.org/wiki/Khasavyurt_Accord
+        accessed: 2026-12-23
+    codexLinks: [boris_yeltsin, dzhokhar_dudayev]
+    review: { status: draft }
+    options:
+      - id: invade
+        label: Send in the army
+        description: Cross the border, take Grozny and disarm Dudayev's men.
+        proposedBy: Defence Minister Pavel Grachev and the security chief, Alexander Korzhakov
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The quick victory does not come. Conscripts burn in their tanks on New Year's Eve, and then the guns are turned on the city. In its cellars
+          old people, many of them Russians, wait for it to end.
+        effects: { SUN.stability: -8, SUN.economy: -4, SUN.military: -8, SUN.freedom: -4, relations.SUN:USA: -4, world.tension: 2 }
+        setFlags: [chechnya_war]
+      - id: talk_to_dudayev
+        label: Talk to Dudayev
+        description: Call off the bombers, meet the Chechen president and bargain over a wide self-rule.
+        proposedBy: Sergei Yushenkov and other deputies, with some of Yeltsin's own advisers
+        plausibility: real
+        plausibilityNote: >-
+          Yushenkov reported from Grozny on 1 December that he was confident of a peaceful solution. The Chechens asked for direct talks, and Yeltsin never agreed.
+        outcomeText: >-
+          The two men meet, and neither smiles. Chechnya gets its own laws and flag and stays on Russia's maps. Other republics ask for the same, and Yeltsin's
+          generals say that he has lost his nerve. The prisoners come home.
+        effects: { SUN.stability: -3, SUN.freedom: 4, SUN.military: -1, relations.SUN:USA: 3 }
+        setFlags: [chechnya_autonomy]
+      - id: tighten_blockade
+        label: Keep the army out and tighten the blockade
+        description: Close every road and airfield, and go on arming Dudayev's rivals in secret.
+        proposedBy: Those in Moscow who had backed Dudayev's rivals since the summer
+        plausibility: real
+        plausibilityNote: This had been Moscow's policy until then; it had already failed twice in the autumn of 1994.
+        outcomeText: >-
+          Nothing gets in except weapons. Chechnya grows poor and hard, kidnapping becomes a trade, and the rivals whom Moscow pays shoot at each other. The war that did not come in
+          December is only put off.
+        effects: { SUN.stability: -3, SUN.economy: -1 }
+        setFlags: [chechnya_blockade]
+
+  - id: caucasus_revolt_1994
+    slot: caucasus_1994
+    type: variant
+    window: { from: 1994-12, to: 1994-12 }
+    location: { country: SUN, point: [45.69, 43.32] }
+    decider: SUN
+    requires: { not: { flag: soviet_union_dissolved } }
+    title: Revolt in the Caucasus
+    summary: >-
+      In Chechnya, in the mountains of southern Russia, a former Soviet general has declared a state of his own. The Union has survived, and now it must decide
+      whether to fight for this corner of it.
+    inYourWorld:
+      - if: { flag: union_treaty_signed_1993 }
+        text: Last year's treaty gave the big republics nearly everything they asked for. The Chechens ask why a small people should get less.
+      - if: { flag: union_elected_president_1993 }
+        text: The Union's elected president promised the voters order. His rivals ask where it is.
+      - if: { flag: union_army_rule_1993 }
+        text: The army already runs the republics, and it has no soldiers to spare. In Grozny its commander was driven out in a night.
+      - if: { flag: ukraine_let_go_1994 }
+        text: Ukraine was let go in January. The Chechens say that they want no more than Ukraine got.
+      - if: { flag: ukraine_vote_forbidden }
+        text: Troops still watch the streets in Kiev after January's forbidden vote. A second front is the last thing the generals want.
+    context:
+      whyNow: >-
+        Dzhokhar Dudayev commanded a Soviet bomber base in Estonia, and would not use his men against the crowds there. Now he has thousands of armed men of his own, many with weapons
+        taken from army stores. Moscow's supporters in Grozny have been beaten, and trains and pipelines through Chechnya are no longer safe.
+      actors: [Dzhokhar Dudayev, the Union's leadership, the army, the leaders of the other republics]
+    historiansDebate: >-
+      This is a speculative variant. In real history Chechnya broke away from Russia, not from the Union, and three years passed before Moscow attacked. A stronger state might have
+      acted sooner, or offered more.
+    whatHappened: >-
+      This did not happen. The Soviet Union was dissolved in 1991. Yeltsin's Russia invaded Chechnya on 11 December 1994, and tens of thousands of civilians were killed before a
+      truce in August 1996.
+    sources:
+      - citation: 'National Security Archive, "The Massacre at Samashki and the U.S. Response to Russia''s War in Chechnya", 15 April 2020'
+        url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2020-04-15/massacre-at-samashki-and-us-response-to-russias-war-in-chechnya
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "First Chechen War"'
+        url: https://en.wikipedia.org/wiki/First_Chechen_War
+        accessed: 2026-12-23
+    codexLinks: [dzhokhar_dudayev]
+    review: { status: draft }
+    options:
+      - id: force
+        label: Send in the army
+        description: Take Grozny before other peoples follow its example.
+        plausibility: speculative
+        plausibilityNote: Speculative; it is what Russia did in real history.
+        outcomeText: >-
+          The city falls in a month and is not worth having by then. In the mountains the war goes on, and mothers from every republic come to look for their sons.
+        effects: { SUN.stability: -8, SUN.economy: -4, SUN.military: -7, SUN.freedom: -4, relations.SUN:USA: -8, world.tension: 3 }
+        setFlags: [caucasus_union_war]
+      - id: autonomy
+        label: Offer wide self-rule
+        description: Recognise Dudayev as the head of a self-governing republic inside the Union.
+        plausibility: speculative
+        plausibilityNote: Speculative; Russian deputies and some advisers of Yeltsin argued for talks in real history.
+        outcomeText: >-
+          Dudayev accepts a title, a budget and a salute from the guard. Chechnya is quiet. Within a month four other small peoples send delegations to Moscow.
+        effects: { SUN.stability: -2, SUN.freedom: 4 }
+        setFlags: [caucasus_union_autonomy]
+      - id: seal_off
+        label: Seal it off
+        description: Close the roads, cut the pipeline and wait until Dudayev's money runs out.
+        plausibility: speculative
+        plausibilityNote: Speculative; Moscow blockaded Chechnya in real history before it invaded.
+        outcomeText: >-
+          The republic lives on smuggling and on hatred. Soldiers at the roadblocks sell petrol by day and are shot at by night, and nobody in Moscow can say how this ends.
+        effects: { SUN.stability: -4, SUN.economy: -2 }
+        setFlags: [caucasus_union_blockade]
+
+  - id: russian_election_1996
+    slot: moscow_1996
+    type: anchor
+    window: { from: 1996-03, to: 1996-03 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { all: [{ flag: soviet_union_dissolved }, { not: { flag: russia_double_elections } }] }
+    title: An election Yeltsin could lose
+    summary: >-
+      Russians are to elect a president in June, and the polls say that the communist Gennady Zyuganov will win. Some of Yeltsin's closest men tell him to
+      cancel the vote.
+    inYourWorld:
+      - if: { flag: chechnya_autonomy }
+        text: >-
+          Nobody was sent to fight in the Caucasus. Yeltsin's enemies call the bargain with Dudayev a surrender, and his friends call it the best thing he has done.
+      - if: { flag: chechnya_blockade }
+        text: Chechnya is still closed off, and hostages are bought and sold there. Zyuganov promises to clean it up in a month.
+      - if: { flag: russia_dual_power }
+        text: Yeltsin and the parliament have blocked each other since 1993. Both sides say that this vote will decide who rules Russia.
+      - if: { flag: russia_rationing }
+        text: Ration cards came back in 1992. To many voters the communists only offer to run the old system better.
+      - if: { flag: russia_privatise_first }
+        text: Shares in the factories were sold before prices were freed, and the directors got them. Now the directors must choose a candidate.
+    context:
+      whyNow: >-
+        The Communist Party came first in the parliamentary election of December 1995. Yeltsin is ill, and few Russians still say that they approve of him. His campaign has only just begun.
+      actors: [Boris Yeltsin, Gennady Zyuganov, Alexander Korzhakov, Anatoly Chubais, Tatyana Dyachenko]
+      background: >-
+        Wages are paid months late, and life has grown harder and shorter for many people. A few bankers have grown very rich by buying state firms, and they are afraid of what the communists would do.
+        Yeltsin has told President Clinton that Zyuganov would bring back the past, and has asked for his help.
+    historiansDebate: >-
+      Some see the vote as the moment when Russia's democracy was saved. Others say that it was damaged: Yeltsin had the television channels and the bankers behind him, and
+      Washington helped him where it could. The National Security Archive writes that American support for democracy in Russia had come to mean support for one man.
+    whatHappened: >-
+      Yeltsin decided against postponing the election, changed his campaign team, and gave a leading part to his daughter and to Anatoly Chubais. He won 35 per cent of the votes in June, to 32 for Zyuganov, and 54 to 40 in the second
+      round on 3 July.
+    sources:
+      - citation: 'National Security Archive, "The Clinton-Yeltsin Relationship in Their Own Words", 2 October 2018'
+        url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2018-10-02/clinton-yeltsin-relationship-their-own-words
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1996 Russian presidential election"'
+        url: https://en.wikipedia.org/wiki/1996_Russian_presidential_election
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Boris Yeltsin"'
+        url: https://en.wikipedia.org/wiki/Boris_Yeltsin
+        accessed: 2026-12-23
+    codexLinks: [boris_yeltsin, gennady_zyuganov, bill_clinton]
+    review: { status: draft }
+    options:
+      - id: hold_it
+        label: Hold the vote and fight it
+        description: Keep the date, bring in new people, and use everything the Kremlin has to win.
+        proposedBy: Anatoly Chubais and Tatyana Dyachenko
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Yeltsin dances on a stage in the south and wins in July. The men who paid for the campaign come to collect. But a president of Russia has been chosen in a real contest, and the loser
+          goes home and says so.
+        effects: { SUN.stability: 3, SUN.freedom: 3, SUN.economy: -1, relations.SUN:USA: 4 }
+        setFlags: [russia_voted_1996]
+      - id: cancel
+        label: Put the election off
+        description: Dissolve the parliament, ban the Communist Party and rule by decree for two more years.
+        proposedBy: Members of Yeltsin's entourage
+        plausibility: real
+        plausibilityNote: Some of his entourage urged him to cancel the election and rule without one; he decided against it.
+        outcomeText: >-
+          Soldiers stand in front of the parliament again, and this time many of them look away. The communists hold the streets of the provinces. Western governments say that they are
+          concerned, and go on lending.
+        effects: { SUN.stability: -10, SUN.freedom: -15, SUN.economy: -4, relations.SUN:USA: -10, world.tension: 4 }
+        setFlags: [russia_vote_cancelled]
+      - id: step_aside
+        label: Step aside for another candidate
+        description: Withdraw because of ill health and back the prime minister, Viktor Chernomyrdin.
+        plausibility: speculative
+        plausibilityNote: Speculative; Yeltsin was ill and far behind in the polls, but he did not withdraw.
+        outcomeText: >-
+          For the first time in Russia's history a ruler in power gives it up at an election. Chernomyrdin is dull, and he loses. Zyuganov moves into the Kremlin, promises to honour every debt and every border, and
+          finds the treasury empty.
+        effects: { SUN.stability: -3, SUN.freedom: 5, SUN.economy: -4, relations.SUN:USA: -12, world.tension: 2 }
+        setFlags: [russia_zyuganov_president]
+
+  - id: union_election_1996
+    slot: moscow_1996
+    type: variant
+    window: { from: 1996-03, to: 1996-03 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { not: { flag: soviet_union_dissolved } }
+    title: The question of the ballot box
+    summary: >-
+      Five years after the crisis of 1991 the Union's leaders still rule, and people ask when they will be asked. Moscow must decide what kind of election to hold, if any.
+    inYourWorld:
+      - if: { flag: union_elected_president_1993 }
+        text: The Union's president was elected in 1993, and his term is running out. He would like another without the trouble of winning it.
+      - if: { flag: union_army_rule_1993 }
+        text: Officers have run the republics since 1993. They were promised that it would last a year.
+      - if: { flag: union_treaty_signed_1993 }
+        text: Since the treaty of 1993 the republics hold real elections. Only the centre does not.
+      - if: { flag: caucasus_union_war }
+        text: The war in Chechnya is in its second year, and the soldiers' mothers have become the best organised party in the country.
+      - if: { flag: caucasus_union_autonomy }
+        text: Chechnya got its self-rule, and it has already chosen its own leaders.
+    context:
+      whyNow: >-
+        Strikers in the coalfields have stopped asking for wages and started asking for a vote. The Communist Party has split into those who want to win an election and those who want to
+        prevent one.
+      actors: [the Union's leadership, Gennady Zyuganov, Grigory Yavlinsky, the leaders of the republics, the miners]
+    historiansDebate: >-
+      This is a speculative variant. The Soviet Union held its first contested elections in 1989, and whether it could have become a democracy without falling apart is one of the great open
+      questions of its history.
+    whatHappened: >-
+      This did not happen. In real history Russia elected a president in the summer of 1996, five years after the Union's end. Some of Yeltsin's men wanted to cancel the
+      vote, which he seemed certain to lose; he held it, and beat the communist Gennady Zyuganov in the second round.
+    sources:
+      - citation: 'National Security Archive, "The Clinton-Yeltsin Relationship in Their Own Words", 2 October 2018'
+        url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2018-10-02/clinton-yeltsin-relationship-their-own-words
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1996 Russian presidential election"'
+        url: https://en.wikipedia.org/wiki/1996_Russian_presidential_election
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Dissolution of the Soviet Union"'
+        url: https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union
+        accessed: 2026-12-23
+    codexLinks: [gennady_zyuganov]
+    review: { status: draft }
+    options:
+      - id: free_vote
+        label: Hold a free election
+        description: Let any party stand, count the votes in public and accept the result.
+        plausibility: speculative
+        plausibilityNote: Speculative; it resembles Russia's election of 1996 in real history.
+        outcomeText: >-
+          Eleven candidates, forty days and one very long night. The winner promises everything to everyone. The men who lose clear their desks, which has never happened in this building before.
+        effects: { SUN.freedom: 15, SUN.stability: -2, relations.SUN:USA: 8, world.tension: -2 }
+        setFlags: [union_free_vote_1996]
+      - id: managed_vote
+        label: Hold one that cannot be lost
+        description: Choose the candidates, own the television and count the votes behind closed doors.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The result is announced an hour before the last polling stations close. Nobody is surprised, and nobody goes to work the next morning in the Kuzbass.
+        effects: { SUN.freedom: -3, SUN.stability: -3, SUN.economy: -2, relations.SUN:USA: -4 }
+        setFlags: [union_managed_vote_1996]
+      - id: no_vote
+        label: Put it off again
+        description: Announce that the situation does not allow an election this year.
+        plausibility: speculative
+        plausibilityNote: Speculative; in real history members of Yeltsin's entourage urged this on him in 1996.
+        outcomeText: >-
+          The announcement takes four minutes. That evening there are candles in the windows of every big city, and in some republics the flags of the Union come down and are not put up again.
+        effects: { SUN.freedom: -6, SUN.stability: -8, relations.SUN:USA: -6, world.tension: 2 }
+        setFlags: [union_no_vote_1996]

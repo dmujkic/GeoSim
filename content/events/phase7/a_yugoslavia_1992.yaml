@@ -63,8 +63,6 @@ events:
         effects: { BIH.stability: -12, BIH.economy: -8, BIH.freedom: -10, YUG.economy: -5, relations.USA:YUG: -15, relations.BIH:YUG: -40, world.tension: 2 }
         setFlags: [bosnia_war]
         startWar: { id: bosnian_war, sides: [[YUG], [BIH]], casualties: 45000 }
-        later:
-          - { in: 43m, addCasualties: { bosnian_war: 55000 }, endWar: bosnian_war }
       - id: lift_and_strike
         label: Lift the embargo and strike from the air
         description: Let Bosnia's government buy arms, and bomb the guns around Sarajevo.
