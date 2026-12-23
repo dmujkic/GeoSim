@@ -13,6 +13,7 @@ units:
 
   # Soviet Union
   - { gwcode: 365, country: SUN, from: 1992-01, ifFlag: soviet_union_dissolved, name: Russia }
+  - { gwcode: 365, country: SUN, from: 1992-01, ifFlag: union_refounded_1992, name: Russia }
   - { gwcode: 365, country: SUN }  # Russia (Soviet Union); after the breakup the game's Soviet Union goes on as Russia
   # Republics the map data starts as states in 1991: their own units once the Baltic states are independent or the
   # Union is dissolved in the player's world (September and December 1991 in history), Soviet otherwise. Ukraine,
@@ -25,10 +26,12 @@ units:
   - { gwcode: 368, from: 1991-10, ifFlag: baltic_independent }  # Lithuania
   - { gwcode: 368, country: SUN, from: 1991-10 }
   - { gwcode: 359, from: 1991-09, ifFlag: soviet_union_dissolved }  # Moldova
+  - { gwcode: 359, from: 1992-01, ifFlag: union_refounded_1992 }  # not in the smaller union of 1992
   - { gwcode: 359, country: SUN, from: 1991-09 }
   - { gwcode: 370, from: 1991-09, ifFlag: soviet_union_dissolved }  # Belarus
   - { gwcode: 370, country: SUN, from: 1991-09 }
   - { gwcode: 372, from: 1991-10, ifFlag: soviet_union_dissolved }  # Georgia
+  - { gwcode: 372, from: 1992-01, ifFlag: union_refounded_1992 }  # not in the smaller union of 1992
   - { gwcode: 372, country: SUN, from: 1991-10 }
   - { gwcode: 701, from: 1991-11, ifFlag: soviet_union_dissolved }  # Turkmenistan
   - { gwcode: 701, country: SUN, from: 1991-11 }
@@ -39,10 +42,13 @@ units:
   - { gwcode: 704, from: 1991-09, ifFlag: soviet_union_dissolved }  # Uzbekistan
   - { gwcode: 704, country: SUN, from: 1991-09 }
   - { gwcode: 369, country: UKR, from: 1992-01, ifFlag: soviet_union_dissolved }  # Ukraine
+  - { gwcode: 369, country: UKR, from: 1992-01, ifFlag: ukraine_independent }
   - { gwcode: 369, country: SUN, from: 1992-01 }
   - { gwcode: 371, from: 1992-01, ifFlag: soviet_union_dissolved }  # Armenia
+  - { gwcode: 371, from: 1992-01, ifFlag: union_refounded_1992 }  # not in the smaller union of 1992
   - { gwcode: 371, country: SUN, from: 1992-01 }
   - { gwcode: 373, from: 1992-01, ifFlag: soviet_union_dissolved }  # Azerbaijan
+  - { gwcode: 373, from: 1992-01, ifFlag: union_refounded_1992 }  # not in the smaller union of 1992
   - { gwcode: 373, country: SUN, from: 1992-01 }
   - { gwcode: 705, from: 1992-01, ifFlag: soviet_union_dissolved }  # Kazakhstan
   - { gwcode: 705, country: SUN, from: 1992-01 }

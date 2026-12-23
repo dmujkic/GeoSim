@@ -358,11 +358,15 @@ test('real content: phase 4 started from history continues into phase 5 on histo
   await followHistoryToReport(page);
 });
 
-test('real content: phase 6 started from history follows history exactly to the end of the game', async ({ page }) => {
+test('real content: phase 6 started from history continues into phase 7 on history, to the end of the game', async ({ page }) => {
   test.setTimeout(240_000);
   await page.goto('/');
   await showHistoricalOption(page);
   await page.getByRole('button', { name: 'Start from history in January 1980' }).click();
+  await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
+  await followHistoryToReport(page);
+  await page.getByRole('button', { name: /^Continue to .* with my world$/ }).click();
+  await expect(page.locator('.top-bar .phase')).toContainText('After the Cold War');
   await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
   await followHistoryToReport(page);
   await expect(page.getByText('This was the last phase: the game ends here.')).toBeVisible();

@@ -13,7 +13,7 @@ last phase; the app finds the last phase from the content, so its end-of-game li
 **Beyond the spec:** the design spec (§2, §3) ends the game in 1991 with six phases. The owner chose this seventh phase on
 2026-12-23. Task 1 updates the spec.
 
-**Status:** the owner has decided the open questions (see below); task 1 is done; task 2 (batch A) is next. Baseline: `main` at content 0.13.0, 211 events.
+**Status:** the owner has decided the open questions (see below); task 1 is done; task 2 (batch A) is under way. Baseline: `main` at content 0.13.0, 211 events.
 
 ---
 
@@ -97,6 +97,7 @@ second storyline, between one game in five and one in two would lose them all. T
 2. **Release:** batch by batch, as each is verified. Players see the phase end early until the last batch.
 3. **Tone at the end:** the phase closes on the decision and its immediate result, and the final report looks back over the whole game
    rather than forward to later wars.
+4. **Where Gorbachev fought for the Union by law:** the player decides in the first event of 1992 whether it ends or is refounded.
 
 ## Global constraints
 
@@ -239,16 +240,15 @@ it, and two where it does not.
   fights for it by law (`union_fight_1991`), in 179 the plotters stormed the White House (`coup_white_house_stormed`), in 120 a hard man
   holds it by force (`union_held_by_force_1991`), and in 43 there is a looser treaty (`union_treaty_1991`). `gorbachev_leader` is still
   set after the storming, so **do not read it as "Gorbachev leads"** in U1–U7. The transition gives Ukraine and the Union a government for each.
-- **`union_fight_1991` needs a decision in U1.** Its outcome says the Union "lingers on paper into the new year" after the republics have
-  voted. U1 or U2 should let it end or be refounded; a normal Soviet 1990s would contradict that text.
+- **`union_fight_1991`: the player decides (owner, 2026-12-23).** Its outcome says the Union "lingers on paper into the new year" after the
+  republics have voted. The first event of 1992 in that world lets Gorbachev end the Union or try to refound it; it does not collapse by itself.
 - **Communist Czechoslovakia.** 727 of the same 1,500 games still have it in 1992, 334 of them after the Union's end, a third of all
   the worlds that dissolve it. Event 3 needs a democratic one, so it needs a variant or a late Velvet Revolution, not just "skip".
 - **Flags.** Event 3 must set `czechoslovakia_divided` for January 1993 (`later`, not at once): the map and the country's name read it, and until
   then history draws Czechoslovakia to 2001. It should also set `CSK`'s population to 10.3.
 - **Map limits.** Croatia, Bosnia and Slovenia appear in May 1992. East Timor is part of Indonesia until May 2002 in the map data, and Hong
   Kong is not in it, so neither change can be shown. Eritrea appears in June 1993, and Namibia, already in phase 6, needs nothing.
-- **Until batch A,** phase 7 has no events: the start screen says so and the game still ends after phase 6. Its first events move the
-  end-of-game line and need the phase 6 browser test changed (listed under task 5, needed in task 2).
+- **Until batch A is released,** the public site has no phase 7 events: the start screen says so and the game ends after phase 6.
 - **`npm run map:fetch`** needs `NODE_USE_ENV_PROXY=1` in the cloud environment. `icr.ethz.ch` and `nsarchive.gwu.edu` are now allowed.
 
 ### Task 2: Batch A (1992–1994)
@@ -257,6 +257,15 @@ it, and two where it does not.
 - [ ] `content:check`, commit, independent check, fixes, re-check, commit.
 - [ ] Simulate 200 games at 85%, 70% and 45%. No world in the table above may have fewer than half the events of history in these years.
 - [ ] Release 0.14.0 if the owner chose batch by batch.
+
+**Progress (batch A):**
+
+- Drafted, not yet fact-checked, in `content/events/phase7/a_russia_1992.yaml`: event 1 (`shock_therapy_1992`), U1 (`bread_and_roubles_1992`) and
+  `union_on_paper_1992`, the owner's choice for the world where Gorbachev fought on. If he lets the Union end, that world joins storyline 1 in the
+  same month. If he refounds it, it becomes a Union of Sovereign States of seven republics, with Ukraine independent (`ukraine_independent`, which U3 should
+  also use), and the names and the map follow.
+- Their choices are read by nothing yet, which gives five `content:check` warnings. Events 7 and 9 and U2 and U3 should read them.
+- Still to draft: events 2–11, U2, U3, Y1, M1, K1 and the encyclopedia entries (Yegor Gaidar first).
 
 ### Task 3: Batch B (1994–1997)
 - [ ] The same for events 12–21 with U4–U6 and N1.
