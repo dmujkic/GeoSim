@@ -50,7 +50,7 @@ events:
         plausibility: real
         outcomeText: >-
           The letter to Pristina goes out on Monday. Streets there are named after American presidents. In Belgrade the American embassy burns for an hour. Moscow says that it will remember this, and that there are other places on the map.
-        effects: { YUG.stability: -6, relations.USA:YUG: -25, relations.SUN:USA: -12, world.tension: 2, world.decolonization: 1 }
+        effects: { YUG.stability: -6, relations.USA:YUG: -25, relations.SUN:USA: -12, world.tension: 1, world.decolonization: 1 }
         setFlags: [kosovo_independent_2008, serbia_alone]
       - id: partition
         label: Divide it at the river
@@ -196,7 +196,7 @@ events:
         plausibility: real
         outcomeText: >-
           The sentence is written by hand in a corner of the hall. Everyone can go home with it. In Tbilisi they read the first half aloud, and in Moscow too.
-        effects: { relations.SUN:USA: -10, relations.DEU:USA: -2, relations.GEO:SUN: -12, relations.SUN:UKR: -10, world.tension: 2 }
+        effects: { relations.SUN:USA: -10, relations.DEU:USA: -2, relations.GEO:SUN: -12, relations.SUN:UKR: -10, world.tension: 1 }
         setFlags: [nato_someday_2008]
       - id: plan_now
         label: Give them the plan
@@ -206,7 +206,7 @@ events:
         plausibilityNote: Bush pressed for it until the summit. Germany and France prevented it.
         outcomeText: >-
           There is applause, and the Russian president's aircraft turns around over the Black Sea. In Kiev one half of the parliament sings the anthem, and the other half blocks the rostrum. NATO's planners order maps of the Caucasus.
-        effects: { relations.SUN:USA: -20, relations.DEU:SUN: -20, relations.DEU:USA: 8, relations.GEO:SUN: -20, relations.SUN:UKR: -18, UKR.stability: -4, world.tension: 5 }
+        effects: { relations.SUN:USA: -20, relations.DEU:SUN: -20, relations.DEU:USA: 8, relations.GEO:SUN: -20, relations.SUN:UKR: -18, UKR.stability: -4, world.tension: 4 }
         setFlags: [nato_plan_2008]
       - id: say_no
         label: Say no, plainly
@@ -279,7 +279,7 @@ events:
         plausibilityNote: Speculative in this world.
         outcomeText: >-
           The concrete is poured in the rain. The Union moves its own missiles two hundred miles west, to where they can reach the concrete. In the nearest village they sell postcards of the site, which it is forbidden to photograph.
-        effects: { relations.SUN:USA: -22, relations.SUN:POL: -15, USA.military: 2, world.nuclearRisk: 7, world.tension: 6 }
+        effects: { relations.SUN:USA: -22, relations.SUN:POL: -15, USA.military: 2, world.nuclearRisk: 7, world.tension: 4 }
         setFlags: [shield_built]
       - id: drop_it
         label: Drop it, at a price
@@ -345,7 +345,7 @@ events:
         plausibility: real
         outcomeText: >-
           Transport aircraft land in Tbilisi with blankets. Sarkozy flies from Moscow to Tbilisi with a sheet of paper that has six points. The tanks stop thirty miles from the capital. They leave the main road in October, and the two regions not at all.
-        effects: { GEO.stability: -10, GEO.economy: -4, GEO.military: -3, relations.SUN:USA: -15, relations.GEO:SUN: -40, relations.GEO:USA: 5, world.tension: 4 }
+        effects: { GEO.stability: -10, GEO.economy: -4, GEO.military: -3, relations.SUN:USA: -15, relations.GEO:SUN: -40, relations.GEO:USA: 5, world.tension: 3 }
         setFlags: [georgia_ceasefire_2008]
       - id: strike_tunnel
         label: Close the tunnel
@@ -354,7 +354,7 @@ events:
         plausibilityNote: Speculative; American officials are reported to have mentioned such strikes, and nobody in the government wanted a war with Russia.
         outcomeText: >-
           The tunnel is hit at dawn, with a column in it. For two days the presidents do not telephone, and in both countries submarines leave harbour. On the third day a Swiss diplomat carries a sentence from one to the other. The Russians stay where they are. The world has been somewhere that it did not want to be.
-        effects: { GEO.stability: -8, USA.stability: -5, SUN.military: -2, relations.SUN:USA: -45, relations.GEO:SUN: -45, relations.DEU:USA: -15, world.tension: 14, world.nuclearRisk: 14 }
+        effects: { GEO.stability: -8, USA.stability: -5, SUN.military: -2, relations.SUN:USA: -45, relations.GEO:SUN: -45, relations.DEU:USA: -15, world.tension: 11, world.nuclearRisk: 14 }
         setFlags: [georgia_tunnel_struck]
       - id: trade_it_away
         label: Bargain with Moscow over Georgia's head
@@ -427,7 +427,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           It takes four days to get there. A new government is found in a hotel. At night somebody paints the date of an older invasion on the walls, 1921, and in the morning it is painted over, and the next night it is there again.
-        effects: { GEO.stability: -15, GEO.freedom: -20, relations.GEO:SUN: -50, relations.SUN:USA: -30, SUN.stability: -3, world.tension: 7, world.nuclearRisk: 3 }
+        effects: { GEO.stability: -15, GEO.freedom: -20, relations.GEO:SUN: -50, relations.SUN:USA: -30, SUN.stability: -3, world.tension: 5, world.nuclearRisk: 3 }
         setFlags: [union_took_tbilisi]
       - id: let_them_choose
         label: Let every valley vote

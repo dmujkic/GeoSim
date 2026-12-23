@@ -3,7 +3,8 @@ import { dirname, resolve } from 'node:path';
 import type { ContentBundle } from '@geosim/engine';
 import type { Issue } from './issues';
 import { loadContent } from './loader';
-import { validateContent } from './validate';
+import { exploreAll } from './explore-all';
+import { validateExplorations, validateStructure } from './validate';
 
 export interface CliOptions {
   contentDir: string;
@@ -37,7 +38,8 @@ export async function runCli(argv: string[], opts: CliOptions): Promise<number> 
 
   const { bundle, issues } = await loadContent(opts.contentDir);
   const content = bundle && flags.includes('--production') ? filterForProduction(bundle) : bundle;
-  const all: Issue[] = [...issues, ...(content ? validateContent(content) : [])];
+  const all: Issue[] = [...issues, ...(content ? validateStructure(content) : [])];
+  if (content && !all.some((i) => i.level === 'error')) all.push(...validateExplorations(content, await exploreAll(content)));
 
   for (const issue of all) log(formatIssue(issue));
   const errorCount = all.filter((i) => i.level === 'error').length;

@@ -1,0 +1,156 @@
+events:
+  - id: old_kingdom_2006
+    slot: korea_2006
+    type: variant
+    window: { from: 2006-10, to: 2006-10 }
+    location: { country: PRK, point: [126.19, 41.13] }
+    decider: KOR
+    requires: { not: { any: [{ flag: korea_six_parties }, { flag: korea_direct_deal }, { flag: korea_sunshine }, { flag: korea_squeezed }] } }
+    title: Whose kingdom?
+    summary: >-
+      Chinese scholars have written that Goguryeo, the kingdom that ruled northern Korea and Manchuria until the year 668, was a part of China. In your world Korea is not two enemies in the grip of a nuclear quarrel, and it has time to be furious. The government must decide what it is really being told.
+    inYourWorld:
+      - if: { flag: one_korea_markets }
+        text: Korea has followed China's road since 2003. Half of the goods in its markets come over the river, and so did the scholars' book.
+      - if: { flag: one_korea_army_first }
+        text: Korea's army has run the country since 2003. It has found the enemy that it needed, in a footnote.
+      - if: { flag: one_korea_letter }
+        text: Korea wrote to Washington in 2003, and there is an American embassy in Pyongyang now. In Beijing they draw conclusions from that.
+      - if: { flag: korea_north_tax }
+        text: The south has paid for the north since 2003. People there ask whether China would like to have the bill as well.
+      - if: { flag: korea_north_firms }
+        text: The factories in the north sell most of what they make to China. Their owners have asked the historians to be brief.
+      - if: { flag: korea_chinese_port }
+        text: China leased a port on Korea's eastern coast in 2003. That was a contract, people say now, and this is a claim.
+      - if: { flag: korea_rice_for_visits }
+        text: The two Korean states that were founded in 1994 agree on this one thing. Their historians have met for the first time.
+      - if: { flag: korea_two_for_good }
+        text: The two Korean states have had ambassadors in each other's capitals since 2003. Both have been called home from Beijing on the same day.
+    context:
+      whyNow: >-
+        Students have burned a flag, and a film about an ancient general has sold twelve million tickets. The Chinese foreign ministry has changed a page on its website. Trade between the two countries has never been larger.
+      actors: [the Korean government, Chinese and Korean historians, students, exporters, the Chinese government]
+    historiansDebate: >-
+      The quarrel is real and concerns a kingdom that knew neither China nor Korea in today's sense. Korean historians see it as one of the roots of their nation. A Chinese research project counted it among the peoples of China. Many suspect that both sides are speaking about the border of the future.
+    whatHappened: >-
+      Something like this happened in a divided Korea. A Chinese research project that began in 2002 led to protests in South Korea, and in 2004 the two governments agreed not to let it harm their relations. In October 2006 the world was talking about North Korea's first nuclear test.
+    sources:
+      - citation: 'The White House, "President''s Remarks on United Nations Security Council Resolution on North Korea", 14 October 2006'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2006/10/20061014-1.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Goguryeo controversies"'
+        url: https://en.wikipedia.org/wiki/Goguryeo_controversies
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2006 North Korean nuclear test"'
+        url: https://en.wikipedia.org/wiki/2006_North_Korean_nuclear_test
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: scholars
+        label: Leave it to the scholars
+        description: Found an institute together with China, and keep the ambassadors out of it.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real South Korea founded a research institute of its own.
+        outcomeText: >-
+          The institute publishes its first volume after four years. It has two introductions. Exports to China rise by a fifth, and at the football match between the two countries nobody is hurt.
+        effects: { KOR.economy: 3, relations.CHN:KOR: 12, world.tension: -1 }
+        setFlags: [korea_and_china_scholars]
+      - id: look_for_friends
+        label: Take it as a warning
+        description: Look for friends further away, in Washington, Tokyo and Delhi.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The foreign minister is away for forty days. He comes back with a treaty, a loan and an elephant for the zoo. In Beijing the page on the website is changed back.
+        effects: { relations.KOR:USA: 12, relations.JPN:KOR: 8, relations.CHN:KOR: -15, world.tension: 2 }
+        setFlags: [korea_looked_for_friends]
+      - id: statue
+        label: Build a statue
+        description: Put a bronze king on a bronze horse on the river, forty metres high, looking north.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          It is visible from China on clear days. School classes are brought to it from both sides, and are told different things. A Chinese restaurant opens at its foot, and does well.
+        effects: { KOR.stability: 3, PRK.stability: 2, relations.CHN:KOR: -6, world.tension: 1 }
+        setFlags: [korea_built_statue]
+
+  - id: western_door_2008
+    slot: nato_2008
+    type: variant
+    window: { from: 2008-04, to: 2008-04 }
+    location: { point: [4.42, 50.88] }
+    decider: USA
+    requires:
+      all:
+        - { flag: nato_founded }
+        - { flag: soviet_union_dissolved }
+        - { not: { all: [{ flag: nato_enlarged }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] } }
+    title: The waiting room
+    summary: >-
+      In your world NATO has not become what it became in history. In the countries between it and Russia people have waited for almost twenty years for someone to tell them where they belong. The allies meet this spring, and Washington must say something at last.
+    inYourWorld:
+      - if: { flag: nato_partnership_only }
+        text: Since 1997 the countries of the east have been partners and not members. The Polish delegation has brought its own chairs, as a joke, for the eleventh time.
+      - if: { all: [{ flag: nato_enlarged }, { not: { flag: germany_unified } }] }
+        text: NATO took in new members in the east in 1997, but Germany is still two states. On the map the alliance has a hole in the middle.
+      - if: { all: [{ flag: germany_unified }, { not: { var: DEU.alignment, eq: west } }] }
+        text: Germany is united and belongs to no alliance. Every train with soldiers from France to Poland has to ask it for permission.
+      - if: { flag: germany_neutral_1952 }
+        text: Germany has been neutral since 1952 and is rich and content. It is the example that Moscow likes to mention.
+      - if: { flag: orange_revolution }
+        text: Ukraine voted for the West in 2004. It has sent a delegation in orange scarves, which nobody invited.
+      - if: { flag: ukraine_kept_missiles }
+        text: Ukraine kept part of its missiles in 1994. Its delegates say that they are not asking for protection, but offering some.
+      - if: { flag: ukraine_treaty_1995 }
+        text: Ukraine has had a treaty since 1995 that binds the great powers to meet if it is threatened. Poland and the Baltic states ask for one like it.
+    context:
+      whyNow: >-
+        Oil has made Moscow rich and loud again. A Russian general has said on television which cities he could reach. In Warsaw and Vilnius the shelters are being swept.
+      actors: [George W. Bush, the governments of Poland, the Baltic states and Ukraine, the older allies, the leadership in Moscow]
+    historiansDebate: >-
+      This is a speculative variant. In real history NATO took in ten countries of the east between 1999 and 2004. Whether that made Europe safer or drove Russia away is one of the great quarrels about these years.
+    whatHappened: >-
+      This did not happen in this way. NATO invited Poland, Hungary and the Czech Republic in 1997 and seven more countries in 2002. At its summit in Bucharest in April 2008 it promised Ukraine and Georgia membership without a date.
+    sources:
+      - citation: 'NATO, "Bucharest Summit Declaration", 3 April 2008'
+        url: https://www.nato.int/cps/en/natolive/official_texts_8443.htm
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "The Evolution of NATO, 1988–2001"'
+        url: https://history.state.gov/milestones/1993-2000/evolution-of-nato
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2008 Bucharest summit"'
+        url: https://en.wikipedia.org/wiki/2008_Bucharest_summit
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Enlargement of NATO"'
+        url: https://en.wikipedia.org/wiki/Enlargement_of_NATO
+        accessed: 2026-12-23
+    codexLinks: [nato]
+    review: { status: draft }
+    options:
+      - id: let_them_in
+        label: Let them in, all at once
+        description: Offer membership to every democracy between Germany and Russia, and defend them all.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The flags are raised on a rainy morning, and there are not enough poles. In Warsaw church bells ring. Moscow moves two armies, and buys a naval base in the Mediterranean.
+        effects: { relations.SUN:USA: -25, relations.POL:USA: 20, relations.SUN:POL: -20, POL.stability: 4, world.tension: 6, world.nuclearRisk: 3 }
+        setFlags: [nato_late_door]
+      - id: belt_of_treaties
+        label: Offer a belt of neutral states
+        description: Have both sides guarantee the borders of everyone in between, in one treaty.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The treaty has eleven signatures and is signed in Vienna, where they know about such things. The Poles sign last, with the pen turned the wrong way round. In the first year nobody breaks it.
+        effects: { relations.SUN:USA: 18, relations.POL:USA: -12, POL.stability: -3, world.tension: -5 }
+        setFlags: [neutral_belt_2008]
+      - id: one_more_study
+        label: Commission another study
+        description: Thank everybody for their patience, and report next year.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The study is four hundred pages long and recommends a further one. In Vilnius they begin to teach schoolchildren first aid. The Poles order aircraft from Sweden.
+        effects: { relations.POL:USA: -8, POL.military: 4, world.tension: 1 }
+        setFlags: [nato_studied_again]
