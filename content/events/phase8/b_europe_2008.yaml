@@ -13,22 +13,20 @@ events:
     inYourWorld:
       - if: { flag: kosovo_ground_war }
         text: Allied soldiers fought their way into Kosovo in 1999, and many died there. Nobody in Washington wants to tell their families that it was for a province of Serbia.
-      - if: { flag: kosovo_coalition_war }
-        text: Four armies have had their zones in Kosovo since 1999. The new flag flies in two of them.
       - if: { flag: bosnia_three_republics }
         text: Bosnia was divided into three republics in 1995. The Serb one has already asked when it will be its turn.
       - if: { flag: primakov_president }
-        text: President Primakov warned of this in 1999 and has a long memory. He says that others can recognise provinces too.
+        text: President Primakov has a long memory. He says that others can recognise provinces too.
     context:
       whyNow: >-
-        The UN's envoy Martti Ahtisaari proposed independence under foreign supervision a year ago. Serbia rejected it, and Moscow threatened to veto it. More talks brought nothing. Albanians have been dancing in the streets since Sunday, and in the north of Kosovo Serbs have blocked the bridge.
+        The UN's envoy Martti Ahtisaari proposed independence under foreign supervision a year ago. Serbia rejected it, and Moscow would not let it through the Security Council. More talks brought nothing. Albanians have been dancing in the streets since Sunday, and in the north of Kosovo Serbs are protesting.
       actors: [George W. Bush, Hashim Thaçi, Boris Tadić, Vojislav Koštunica, Martti Ahtisaari, the leadership in Moscow, Kosovo's Serbs]
       background: >-
-        More than nine in ten of Kosovo's people are Albanians. For Serbs it is the land of their oldest monasteries. NATO's bombing in 1999 ended the expulsion of the Albanians, and many Serbs fled afterwards. The Security Council's resolution of that year speaks of Yugoslavia's territorial integrity.
+        Most of Kosovo's people are Albanians, and there is a Serb minority. The war of 1999 ended the expulsion of the Albanians, and many Serbs fled afterwards. The Security Council's resolution of that year speaks of Yugoslavia's territorial integrity.
     historiansDebate: >-
-      Is Kosovo a special case, or an example for others? Washington said that it was unique. Moscow warned of a precedent, and in August recognised two regions of Georgia. In 2010 the International Court of Justice found that the declaration had not broken international law, and did not say whether Kosovo was a state.
+      Is Kosovo a special case, or an example for others? The declaration itself called it a special case. Others feared a precedent, and in August Moscow recognised two regions of Georgia. In 2010 the International Court of Justice found that the declaration had not broken international law. It did not say who may break away from whom.
     whatHappened: >-
-      The United States recognised Kosovo on 18 February 2008, and Britain, France and Germany soon did too. Serbia, Russia, China and five members of the European Union did not. In Belgrade a crowd set fire to the American embassy. The north of Kosovo, where most people are Serbs, stayed outside its government's control.
+      The United States recognised Kosovo on 18 February 2008, and Britain, France and Germany soon did too. Serbia, Russia, China and five members of the European Union did not. In Belgrade rioters broke into the American embassy and set it on fire, and one of them seems to have died. The north of Kosovo, where most people are Serbs, stayed outside its government's control.
     sources:
       - citation: 'The White House, "President Bush Discusses Kosovo", 19 February 2008'
         url: https://georgewbush-whitehouse.archives.gov/news/releases/2008/02/20080219-7.html
@@ -38,6 +36,15 @@ events:
         accessed: 2026-12-23
       - citation: 'Wikipedia, "Ahtisaari Plan"'
         url: https://en.wikipedia.org/wiki/Ahtisaari_Plan
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Advisory opinion on Kosovo''s declaration of independence"'
+        url: https://en.wikipedia.org/wiki/Advisory_opinion_on_Kosovo%27s_declaration_of_independence
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "United Nations Security Council Resolution 1244"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_1244
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Russo-Georgian War"'
+        url: https://en.wikipedia.org/wiki/Russo-Georgian_War
         accessed: 2026-12-23
     codexLinks: [kosovo, martti_ahtisaari]
     review: { status: draft }
@@ -49,15 +56,15 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The letter to Pristina goes out on Monday. Streets there are named after American presidents. In Belgrade the American embassy burns for an hour. Moscow says that it will remember this, and that there are other places on the map.
+          The letter to Pristina goes out on Monday. In Belgrade hundreds of thousands protest, and rioters set the American embassy on fire. Moscow speaks of retaliation.
         effects: { YUG.stability: -6, relations.USA:YUG: -25, relations.SUN:USA: -12, world.tension: 1, world.decolonization: 1 }
         setFlags: [kosovo_independent_2008, serbia_alone]
       - id: partition
         label: Divide it at the river
         description: Recognise Kosovo without its Serb north, and let Belgrade have that.
-        proposedBy: Some Serbian politicians and Western commentators
-        plausibility: speculative
-        plausibilityNote: Speculative; the idea was discussed, and the governments that led the talks ruled out a partition.
+        proposedBy: A minister in Belgrade, disavowed by the Serbian government
+        plausibility: real
+        plausibilityNote: A Serbian minister proposed a division along ethnic lines in 2008. The government and the president distanced themselves from it.
         outcomeText: >-
           The bridge over the Ibar becomes a border with two flags. Buses take people across in both directions, with their dead, whom they have dug up. Belgrade recognises what is left. In three other valleys of Europe somebody unrolls a map.
         effects: { YUG.stability: 2, relations.USA:YUG: 5, relations.SUN:USA: -3, world.tension: 2, world.decolonization: 1 }
@@ -67,7 +74,7 @@ events:
         description: Leave the UN in charge, and ask both sides back to the table without a deadline.
         proposedBy: Serbia and Moscow
         plausibility: real
-        plausibilityNote: Both demanded further talks. Several European governments hesitated too.
+        plausibilityNote: Both rejected independence without Serbia's consent. Five members of the European Union did not recognise Kosovo either.
         outcomeText: >-
           The flag stays up, and no embassy opens under it. In the spring young men throw stones at the UN's cars, which had come to protect their fathers. A Finnish policeman is in his ninth year there, and has bought a house.
         effects: { YUG.stability: 3, relations.USA:YUG: 10, relations.SUN:USA: 8, world.tension: 0 }
@@ -80,26 +87,28 @@ events:
     location: { country: YUG, point: [20.46, 44.82] }
     decider: YUG
     requires: { any: [{ not: { flag: kosovo_un_rule } }, { not: { flag: yugoslav_wars } }] }
-    title: Belgrade looks north
+    title: Belgrade looks west
     summary: >-
-      In your world the UN never governed Kosovo. Belgrade had to live with its answer of 1999. Now Serbia's neighbours are joining Europe one after another, and Belgrade must decide what it will give to follow them.
+      In your world the UN never governed Kosovo. Belgrade has had to live with what was done there in 1999. Now some of its neighbours are growing richer beside Western Europe, and Belgrade must decide what it will give to follow them.
     inYourWorld:
       - if: { flag: kosovo_talks_only }
-        text: Hundreds of thousands of Kosovo's Albanians are still in camps abroad. Brussels has put their return at the top of its list.
+        text: Hundreds of thousands of Kosovo's Albanians are still in camps abroad. Western Europe has put their return at the top of its list.
+      - if: { flag: kosovo_coalition_war }
+        text: Four armies have had their zones in Kosovo since 1999. Nobody has told Belgrade what comes after them.
       - if: { flag: kosovo_flown_out }
         text: Most of Kosovo's Albanians live in Winnipeg, Leeds and Milwaukee now. Their children speak of going back, in English.
       - if: { flag: kosovo_self_rule }
-        text: Kosovo has governed itself inside the common state for nine years. It now wants its own signature under the letter to Brussels.
+        text: Kosovo has governed itself inside the common state for nine years. It now wants its own signature under the letter to Western Europe.
       - if: { flag: kosovo_independent_1999 }
-        text: Kosovo has been a state since 1999, and has written to Brussels before Belgrade did.
+        text: Kosovo has been a state since 1999, and has written to Western Europe before Belgrade did.
       - if: { flag: kosovo_crushed_1999 }
         text: Several of the men who gave the orders in Kosovo in 1999 still live in Belgrade, at addresses that everybody knows.
       - if: { flag: yugoslav_confederation }
-        text: The confederation of 1992 has five members and one football team. Slovenes are richer than they were, and would go to Europe without the rest.
+        text: The confederation of 1992 has five members and one football team. Croats are richer than they were, and would go west without the rest.
     context:
       whyNow: >-
-        Young people stand in line for visas from four in the morning. Factories have moved to Hungary. An envoy from Brussels has left a folder with thirty-five chapters, and it is not a present.
-      actors: [the government in Belgrade, the European Commission, Kosovo's Albanians, veterans' associations, students]
+        Young people stand in line for visas from four in the morning. Factories have closed. An envoy from the west has left a thick folder of conditions, and it is not a present.
+      actors: [the government in Belgrade, the governments of Western Europe, Kosovo's Albanians, students]
     historiansDebate: >-
       This is a speculative variant. In real history Serbia lost Kosovo to the UN in 1999, and Kosovo declared its independence in February 2008. Serbia applied to join the European Union in 2009.
     whatHappened: >-
@@ -117,20 +126,11 @@ events:
     codexLinks: [kosovo]
     review: { status: draft }
     options:
-      - id: hand_over_names
-        label: Hand over the men with the addresses
-        description: Send those who are wanted for crimes to a court, and open the archives.
-        plausibility: speculative
-        plausibilityNote: Speculative; the real Serbia handed over its last fugitives by 2011.
-        outcomeText: >-
-          They are arrested at breakfast. One had been practising as a healer under another name. The government falls in the autumn, and its successor finds that it cannot undo it. In Brussels the first chapter is closed.
-        effects: { YUG.stability: -4, YUG.freedom: 10, relations.USA:YUG: 20, relations.DEU:YUG: 20, world.tension: -2 }
-        setFlags: [belgrade_faced_past]
       - id: moscow_money
         label: Take Moscow's pipeline instead
         description: Sell the oil company to Moscow for a gas pipeline and a friend in the Security Council.
         plausibility: speculative
-        plausibilityNote: Speculative; the real Serbia sold most of its oil company to Russia's Gazprom in 2008.
+        plausibilityNote: Speculative.
         outcomeText: >-
           The contract is signed under an icon. The pipeline is drawn on many maps. The line for visas is as long as it was, and at its head they sell tea now.
         effects: { YUG.stability: 2, YUG.economy: 2, relations.SUN:YUG: 25, relations.USA:YUG: -10, world.tension: 1 }
@@ -138,12 +138,25 @@ events:
       - id: neither
         label: Belong to nobody
         description: Trade with everyone, join nothing, and remember Tito.
+        requires: { flag: tito_split }
+        unavailableNote: In your world Tito gave in to Stalin in 1948. There is no tradition of standing alone.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
           An old actor is hired to play the marshal at the anniversary. Delegations come from Algiers, Delhi and Havana, a little frail. It is a good party. The next morning the line for visas begins at four.
         effects: { YUG.economy: -1, YUG.stability: 1 }
         setFlags: [belgrade_alone]
+      - id: hand_over_names
+        label: Hand over the men who gave the orders
+        description: Send those who are wanted for crimes to a court, and open the archives.
+        requires: { any: [{ flag: yugoslav_wars }, { flag: kosovo_crushed_1999 }] }
+        unavailableNote: There was no war, and nobody in Belgrade is wanted for one.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          They are arrested at breakfast. The government falls in the autumn, and its successor finds that it cannot undo it. Women who lost their sons travel to the trial, and are heard.
+        effects: { YUG.stability: -4, YUG.freedom: 10, relations.USA:YUG: 20, relations.DEU:YUG: 20, world.tension: -2 }
+        setFlags: [belgrade_faced_past]
 
   - id: bucharest_2008
     slot: nato_2008
@@ -151,14 +164,12 @@ events:
     window: { from: 2008-04, to: 2008-04 }
     location: { point: [26.1, 44.43] }
     decider: DEU
-    requires: { all: [{ flag: nato_founded }, { flag: nato_enlarged }, { flag: soviet_union_dissolved }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] }
+    requires: { all: [{ flag: nato_founded }, { flag: nato_enlarged }, { flag: soviet_union_dissolved }, { flag: germany_unified }, { var: DEU.alignment, eq: west }, { not: { flag: united_germany_western } }, { not: { flag: maidan_cleared_2004 } }] }
     regardless: [west_germany_in_nato]
     title: A promise in Bucharest
     summary: >-
       Ukraine and Georgia want to join NATO, and President Bush wants to open the door for them at the summit in Bucharest. Chancellor Angela Merkel thinks that it is too early. Without Germany there is no agreement. What will she accept?
     inYourWorld:
-      - if: { flag: maidan_cleared_2004 }
-        text: Kiev's government shot its way to power in 2004 and does not want to join anything. It is the opposition in exile that has come to Bucharest.
       - if: { flag: ukraine_federation_2004 }
         text: Ukraine has been a federation since 2004. Its west has sent a delegation to Bucharest, and its east has sent a protest.
       - if: { flag: ukraine_kept_missiles }
@@ -167,12 +178,12 @@ events:
         text: Britain has gone its own way since 2003. This time Bush cannot count on London to speak for him.
     context:
       whyNow: >-
-        The two countries ask for the Membership Action Plan, the last step before an invitation. The Poles, the Baltic states and Canada support Bush. France, Italy, Spain, the Netherlands and Belgium stand with Merkel. Russia's president will come to Bucharest on the last day.
-      actors: [Angela Merkel, George W. Bush, Nicolas Sarkozy, Mikheil Saakashvili, Viktor Yushchenko, the president of Russia]
+        The two countries ask for the Membership Action Plan, which prepares a country for joining. The Poles, the Baltic states and Canada support Bush. France, Italy, Spain, the Netherlands and Belgium stand with Merkel. Russia's president will come to Bucharest on the last day.
+      actors: [Angela Merkel, George W. Bush, Nicolas Sarkozy, Mikheil Saakashvili, the leaders of Ukraine, the president of Russia]
       background: >-
-        NATO has taken in ten countries of the former East since 1999. Only a minority of Ukrainians want to join. Georgia has two regions that broke away in the 1990s with Russian help, and Russian soldiers stand in both.
+        NATO has taken in most of the former East since 1999. Georgia has two regions that broke away in the 1990s with Russian help, and Russian soldiers stand in both.
     historiansDebate: >-
-      The compromise is often called the worst of both worlds: it provoked Moscow and protected nobody. Merkel has defended her refusal ever since; an open door, she says, would have been a declaration of war to Putin. Others answer that the refusal invited what followed, in Georgia that August and later in Ukraine.
+      Did the compromise do more harm than either a yes or a no? Merkel has stood by her refusal; Ukraine, she says, would have been weaker if a conflict had come earlier. Others, among them Ukraine's President Zelenskyy, have blamed the refusal for what followed.
     whatHappened: >-
       The summit declared on 3 April 2008 that Ukraine and Georgia "will become members of NATO", and gave neither a plan nor a date. Putin called the alliance's advance to Russia's borders a direct threat. Four months later there was war in Georgia.
     sources:
@@ -185,6 +196,12 @@ events:
       - citation: 'Wikipedia, "Angela Merkel"'
         url: https://en.wikipedia.org/wiki/Angela_Merkel
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Enlargement of NATO"'
+        url: https://en.wikipedia.org/wiki/Enlargement_of_NATO
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Russo-Georgian War"'
+        url: https://en.wikipedia.org/wiki/Russo-Georgian_War
+        accessed: 2026-12-23
     codexLinks: [angela_merkel, nato]
     review: { status: draft }
     options:
@@ -195,7 +212,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The sentence is written by hand in a corner of the hall. Everyone can go home with it. In Tbilisi they read the first half aloud, and in Moscow too.
+          The sentence is agreed on 3 April. Everyone can go home with it. In Tbilisi they read the first half aloud, and in Moscow too.
         effects: { relations.SUN:USA: -10, relations.DEU:USA: -2, relations.GEO:SUN: -12, relations.SUN:UKR: -10, world.tension: 1 }
         setFlags: [nato_someday_2008]
       - id: plan_now
@@ -212,7 +229,7 @@ events:
         label: Say no, plainly
         description: Tell both that NATO will not take them in, and offer them trade and visas instead.
         plausibility: speculative
-        plausibilityNote: Speculative; Germany and France opposed the plan, but not membership for ever.
+        plausibilityNote: Speculative; Germany and France blocked the plan, but signed the promise.
         outcomeText: >-
           It is the shortest communiqué in years. Saakashvili leaves before dessert. Moscow is so surprised that it says nothing for two days, and then asks what it is to cost.
         effects: { relations.SUN:USA: 5, relations.DEU:SUN: 15, relations.DEU:USA: -12, relations.GEO:USA: -10, relations.UKR:USA: -10, world.tension: -2 }
@@ -224,7 +241,7 @@ events:
     window: { from: 2008-04, to: 2008-04 }
     location: { point: [17.1, 54.48] }
     decider: USA
-    requires: { all: [{ flag: nato_founded }, { not: { flag: soviet_union_dissolved } }] }
+    requires: { all: [{ flag: nato_founded }, { not: { flag: soviet_union_dissolved } }, { not: { var: POL.alignment, eq: east } }] }
     title: Ten missiles on the Baltic
     summary: >-
       The Union in Moscow is still there, and so is NATO. Washington wants to put interceptors on the edge of the Union's sphere, against missiles from the south, it says. Moscow does not believe a word. The president must decide how many of his friends' nerves they are worth.
@@ -242,13 +259,13 @@ events:
       - if: { flag: union_oil_shared }
         text: The Union's oil money goes to the republics. Its generals have been waiting for a reason to ask for some of it back.
       - if: { flag: kiev_union_troops }
-        text: The Union's soldiers have been in Kiev since 2004. Poles and Balts say that they need no other argument.
+        text: The Union's soldiers have been in Kiev since 2004. Poles say that they need no other argument.
     context:
       whyNow: >-
         Iran has tested a rocket that flies a thousand miles. The site is a disused airfield with good drainage. The Union's leader has said in Munich what he thinks of it, for thirty-two minutes, and nobody has forgotten his face.
       actors: [the president of the United States, the Union's leader, the governments of Eastern Europe, Iran]
     historiansDebate: >-
-      This is a speculative variant. In real history Washington planned ten interceptors in Poland and a radar in the Czech Republic from 2007, against missiles from Iran. Russia saw itself as the target. Whether it really feared them is debated.
+      This is a speculative variant. In real history Washington planned ten interceptors in Poland and a radar in the Czech Republic from 2007, against missiles from Iran. Russia saw itself as the target.
     whatHappened: >-
       This did not happen in this way. The Soviet Union was dissolved in 1991. In 2007 Vladimir Putin attacked American plans for missile defence in a speech in Munich. The plan for Poland and the Czech Republic was dropped in 2009 and replaced by a smaller one.
     sources:
@@ -301,7 +318,7 @@ events:
     regardless: [nato_founded, west_germany_in_nato]
     title: Five days in August
     summary: >-
-      There is war in Georgia. Its army attacked the breakaway region of South Ossetia, and Russian troops have poured in and are advancing beyond it. Tbilisi may be next. President Bush must decide what America will do for a friend who is not an ally.
+      There is war in Georgia. After days of shooting on both sides its army attacked the breakaway region of South Ossetia, and Russian troops have poured in and are advancing beyond it. Tbilisi may be next. President Bush must decide what America will do for a friend who is not an ally.
     inYourWorld:
       - if: { flag: nato_plan_2008 }
         text: In April NATO gave Georgia the plan that leads to membership. Its president says that he had believed what he was told.
@@ -311,6 +328,8 @@ events:
         text: America did not recognise Kosovo in February. Moscow cannot say that it is only doing the same, and says it.
       - if: { flag: iraq_leaving_2007 }
         text: American soldiers have been leaving Iraq since last year. There are brigades at home that could go somewhere.
+      - if: { all: [{ flag: iraq_invaded_2003 }, { flag: iraq_three_regions }] }
+        text: Georgia has two thousand soldiers in Iraq, between the three regions. American aircraft are flying them home.
       - if: { flag: iraq_inspected_2003 }
         text: The army that never went to Iraq is rested. That makes the question harder and not easier.
       - if: { flag: primakov_president }
@@ -319,20 +338,23 @@ events:
         text: Kiev has offered Moscow the use of its harbours.
     context:
       whyNow: >-
-        On the night of 7 August Georgia shelled Tskhinvali after days of fire from Ossetian militias. Two days later Russian aircraft were bombing Gori, and a second front opened in Abkhazia. President Saakashvili appears on American television every evening. Two thousand Georgian soldiers are being flown home from Iraq in American aircraft.
+        On the night of 7 August Georgia shelled Tskhinvali after days of fire from Ossetian militias. Two days later Russian aircraft were bombing Gori, and a second front opened in Abkhazia. President Saakashvili is asking his Western friends for help.
       actors: [George W. Bush, Mikheil Saakashvili, Condoleezza Rice, Nicolas Sarkozy, the leadership in Moscow, Ossetians and Georgians on the run]
       background: >-
         South Ossetia and Abkhazia broke away in wars in the early 1990s, and Russian peacekeepers have stood there since. In Abkhazia most Georgians were driven out. Since the spring there have been shootings, drones and Russian railway troops.
     historiansDebate: >-
-      Who began it? An inquiry for the European Union found that Georgia opened the war with an attack that international law did not justify, after years of Russian provocation, and that Russia's advance went far beyond defence. It found no genocide of Ossetians, as Moscow had claimed. Georgians say that Russian troops were already coming through the tunnel.
+      Who began it? An inquiry for the European Union found that open fighting began with Georgia's attack on Tskhinvali, which was out of proportion to the attacks before it, and that Russia's advance into Georgia went "beyond the reasonable limits of defence". It blamed neither side alone. Georgians say that Russian troops were already coming through the tunnel. Moscow spoke of genocide, and later counted 162 South Ossetian dead.
     whatHappened: >-
-      Nicolas Sarkozy, for the European Union, brokered a ceasefire on 12 August. Several hundred soldiers and civilians had been killed on all sides, and 192,000 people had fled. Ossetian militias burned Georgian villages. American aircraft and ships brought aid. On 26 August Russia recognised South Ossetia and Abkhazia as states, and its troops stayed.
+      Nicolas Sarkozy, for the European Union, brokered a ceasefire on 12 August. Georgia counted about 400 dead, 224 of them civilians, and Russia 162 South Ossetians and more than 60 of its own soldiers. 192,000 people had fled. Ossetian militias burned Georgian villages, and most of their people could not return. American aircraft and ships brought aid. On 26 August Russia recognised South Ossetia and Abkhazia as states, and its troops stayed.
     sources:
       - citation: 'The White House, "President Bush Discusses Situation in Georgia, Urges Russia to Cease Military Operations", 13 August 2008'
         url: https://georgewbush-whitehouse.archives.gov/news/releases/2008/08/20080813.html
         accessed: 2026-12-23
       - citation: 'Wikipedia, "Russo-Georgian War"'
         url: https://en.wikipedia.org/wiki/Russo-Georgian_War
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Responsibility for the Russo-Georgian War"'
+        url: https://en.wikipedia.org/wiki/Responsibility_for_the_Russo-Georgian_War
         accessed: 2026-12-23
     codexLinks: [george_w_bush, mikheil_saakashvili]
     review: { status: draft }
@@ -344,14 +366,14 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Transport aircraft land in Tbilisi with blankets. Sarkozy flies from Moscow to Tbilisi with a sheet of paper that has six points. The tanks stop thirty miles from the capital. They leave the main road in October, and the two regions not at all.
+          Transport aircraft land in Tbilisi with blankets. Sarkozy brings a paper with six points to both presidents. The tanks stop twenty-five miles from the capital. They leave the main road in October, and the two regions not at all.
         effects: { GEO.stability: -10, GEO.economy: -4, GEO.military: -3, relations.SUN:USA: -15, relations.GEO:SUN: -40, relations.GEO:USA: 5, world.tension: 3 }
         setFlags: [georgia_ceasefire_2008]
       - id: strike_tunnel
         label: Close the tunnel
         description: Bomb the Roki tunnel through which the Russian columns come, and warn Moscow an hour before.
         plausibility: speculative
-        plausibilityNote: Speculative; American officials are reported to have mentioned such strikes, and nobody in the government wanted a war with Russia.
+        plausibilityNote: Speculative.
         outcomeText: >-
           The tunnel is hit at dawn, with a column in it. For two days the presidents do not telephone, and in both countries submarines leave harbour. On the third day a Swiss diplomat carries a sentence from one to the other. The Russians stay where they are. The world has been somewhere that it did not want to be.
         effects: { GEO.stability: -8, USA.stability: -5, SUN.military: -2, relations.SUN:USA: -45, relations.GEO:SUN: -45, relations.DEU:USA: -15, world.tension: 11, world.nuclearRisk: 14 }
@@ -375,7 +397,7 @@ events:
     requires: { not: { flag: soviet_union_dissolved } }
     title: Georgia and the Union
     summary: >-
-      Georgia has always been the Union's most restless corner. This August there is shooting in South Ossetia, a small region in its mountains, and both the Ossetians and the Georgians have called Moscow. What does the Union do?
+      No corner of the Caucasus has troubled Moscow longer than Georgia. This August there is shooting in South Ossetia, a small region in its mountains, and both the Ossetians and the Georgians have called Moscow. What does the Union do?
     inYourWorld:
       - if: { flag: union_refounded_1992 }
         text: Georgia did not join the smaller union of 1992. Its army has American boots now, and its president has American advisers.
@@ -390,15 +412,15 @@ events:
       - if: { flag: shield_shared }
         text: American officers sit in the common control room since this spring. They have asked, very politely, what all the traffic in the Caucasus is.
       - if: { flag: shield_built }
-        text: American interceptors stand on the Baltic since this spring. The generals want to show somebody something.
+        text: America has been building interceptors on the Baltic since this spring. The generals want to show somebody something.
     context:
       whyNow: >-
-        A shepherd was shot, then a policeman, then a wedding. The road through the mountains has one tunnel, and two convoys are waiting at its mouth for orders that contradict each other.
+        A shepherd was shot, then a policeman, then guests at a wedding. The road through the mountains has one tunnel, and two convoys are waiting at its mouth for orders that contradict each other.
       actors: [the Union's leadership, the government in Tbilisi, the Ossetians, the army, the oil companies]
     historiansDebate: >-
       This is a speculative variant. In real history Georgia voted for independence in 1991, and South Ossetia broke away from it in a war that began in the same year. In 2008 Russia fought Georgia over the region for five days.
     whatHappened: >-
-      This did not happen in this way. The Soviet Union was dissolved in 1991. In August 2008 Georgia attacked South Ossetia, Russian troops drove its army back and advanced into Georgia, and the two breakaway regions were recognised by Russia as states.
+      This did not happen in this way. The Soviet Union was dissolved in 1991. In August 2008, after days of clashes, Georgia attacked South Ossetia, Russian troops drove its army back and advanced into Georgia, and the two breakaway regions were recognised by Russia as states.
     sources:
       - citation: 'The White House, "President Bush Discusses Situation in Georgia, Urges Russia to Cease Military Operations", 13 August 2008'
         url: https://georgewbush-whitehouse.archives.gov/news/releases/2008/08/20080813.html
@@ -432,6 +454,8 @@ events:
       - id: let_them_choose
         label: Let every valley vote
         description: Hold votes under foreign eyes, in South Ossetia and in Georgia too, and accept both answers.
+        requires: { not: { flag: union_refounded_1992 } }
+        unavailableNote: Georgia has not belonged to the Union since 1991. Moscow cannot hold a vote there.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
