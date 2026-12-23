@@ -1,4 +1,5 @@
 import type { ContentBundle, EventDef, OptionDef, WorldState } from './types';
+import { evaluate } from './conditions';
 import { getPhase } from './content';
 import type { DivergentChoice } from './baseline';
 import { compareYM, type YearMonth } from './time';
@@ -15,6 +16,14 @@ export interface PhaseLookBack {
   onlyHere: number;
   /** The different decisions that shape the world most at the end, in order of date. */
   turningPoints: DivergentChoice[];
+}
+
+/** What became of the player's choices when the phase ends: at most one text per subject. */
+export function epilogue(content: ContentBundle, world: WorldState): { title: string; text: string }[] {
+  return (getPhase(content, world.phase).epilogue ?? []).flatMap(({ title, texts }) => {
+    const found = texts.find((t) => evaluate(t.if, world));
+    return found ? [{ title, text: found.text }] : [];
+  });
 }
 
 /**

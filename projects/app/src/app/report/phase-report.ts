@@ -74,6 +74,18 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
         <p class="banner">This browser is not keeping saves. Export your timeline to keep this world.</p>
       }
 
+      @if (lastPhase() && report().epilogue?.length) {
+        <section class="epilogue" aria-labelledby="epilogue-title">
+          <h2 id="epilogue-title">Your world in {{ endsIn() }}</h2>
+          <dl>
+            @for (t of report().epilogue; track t.title) {
+              <dt>{{ t.title }}</dt>
+              <dd>{{ t.text }}</dd>
+            }
+          </dl>
+        </section>
+      }
+
       @if (lastPhase() && report().lookBack?.length) {
         <section class="look-back" aria-labelledby="look-back-title">
           <h2 id="look-back-title">Looking back: {{ years() }}</h2>
@@ -138,6 +150,11 @@ export class PhaseReportView {
   protected readonly years = computed(() => {
     const phases = this.report().lookBack ?? [];
     return phases.length ? `${phases[0]!.start.slice(0, 4)}–${phases.at(-1)!.end.slice(0, 4)}` : '';
+  });
+
+  protected readonly endsIn = computed(() => {
+    const end = this.report().lookBack?.at(-1)?.end;
+    return end ? formatYearMonth(end) : 'the end';
   });
 
   protected readonly summary = computed(() => {

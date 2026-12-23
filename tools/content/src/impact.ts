@@ -34,7 +34,7 @@ const diff = (a: string[], b: string[]) => {
 /**
  * Options that change no later event: no flag they set or clear differently from the historical option
  * (or, for events without one, at all) is read by another event that can still come (its window ends on or
- * after the option's window starts) or by a map unit shown from then on. Such a choice moves numbers only;
+ * after the option's window starts), by a map unit shown from then on or by the epilogue of the last phase. Such a choice moves numbers only;
  * nothing later fires, closes or reads differently because of it. Events with a single option offer no choice
  * and are skipped. Pass the bundle that will ship: under `--production` the draft events are already left
  * out, so readers that exist only in drafts do not count.
@@ -44,6 +44,7 @@ export function choicesWithoutConsequence(b: ContentBundle): { event: EventDef; 
   const add = (flag: string, id: string, to: string) => (readers.get(flag) ?? readers.set(flag, []).get(flag)!).push({ id, to });
   for (const e of b.events) for (const f of eventReads(e)) add(f, e.id, e.window.to);
   for (const u of b.mapUnits ?? []) if (u.ifFlag) add(u.ifFlag, '(map)', u.to ?? '9999-12');
+  for (const p of b.phases) for (const topic of p.epilogue ?? []) for (const t of topic.texts) for (const f of flagsRead(t.if, new Set())) add(f, '(epilogue)', p.end);
   const out: { event: EventDef; option: OptionDef }[] = [];
   for (const e of b.events) {
     if (e.options.length < 2) continue; // a single option is no choice

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { runBaseline } from '../src/baseline';
 import { createWorld, endPhase, replay } from '../src/game';
-import { lookBack } from '../src/look-back';
+import { epilogue, lookBack } from '../src/look-back';
 import { fixtureContent } from './fixture-content';
 
 describe('lookBack', () => {
@@ -37,5 +37,20 @@ describe('lookBack', () => {
 
   it('leaves out phases that were not played in this world', () => {
     expect(lookBack(fixtureContent, createWorld(fixtureContent, 1), history)).toEqual([]);
+  });
+});
+
+describe('epilogue', () => {
+  it('shows the first text that fits for each subject, and nothing where none does', () => {
+    const topics = [
+      { title: 'Germany', texts: [{ if: { flag: 'x' }, text: 'first' }, { if: { any: [{ flag: 'x' }, { flag: 'y' }] }, text: 'second' }] },
+      { title: 'Asia', texts: [{ if: { flag: 'z' }, text: 'third' }] },
+    ];
+    const content = { ...fixtureContent, phases: fixtureContent.phases.map((p) => ({ ...p, epilogue: topics })) };
+    const world = createWorld(content, 1);
+    expect(epilogue(content, { ...world, flags: ['x', 'y'] })).toEqual([{ title: 'Germany', text: 'first' }]);
+    expect(epilogue(content, { ...world, flags: ['y', 'z'] })).toEqual([{ title: 'Germany', text: 'second' }, { title: 'Asia', text: 'third' }]);
+    expect(epilogue(content, world)).toEqual([]);
+    expect(epilogue(fixtureContent, world)).toEqual([]);
   });
 });

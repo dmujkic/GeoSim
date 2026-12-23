@@ -8,6 +8,7 @@ import {
   createWorld,
   divergence as measureDivergence,
   endPhase,
+  epilogue,
   findNextEvent,
   getPhase,
   indicators,
@@ -45,6 +46,8 @@ export interface PhaseReport {
   countries: { name: string; values: CountryDifference['values'] }[];
   /** After the last phase: every phase played in this world, in short. */
   lookBack?: PhaseLookBack[];
+  /** After the last phase: what became of the player's choices. */
+  epilogue?: { title: string; text: string }[];
 }
 
 export type GameStatus = 'loading' | 'start' | 'event' | 'result' | 'phase-end';
@@ -163,7 +166,7 @@ export class GameService {
       indicators: compareIndicators(indicators(world), indicators(baseline)),
       diff: keyDivergences(content, world, baseline),
       countries: countryDifferences(world, baseline).map(({ country, values }) => ({ name: this.countries().find((c) => c.id === country)?.name ?? country, values })),
-      ...(this.isLastPhase() ? { lookBack: lookBack(content, world, baseline) } : {}),
+      ...(this.isLastPhase() ? { lookBack: lookBack(content, world, baseline), epilogue: epilogue(content, world) } : {}),
     };
   });
 
