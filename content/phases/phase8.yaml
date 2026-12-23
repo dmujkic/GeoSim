@@ -43,7 +43,7 @@ transition:
     # Argentina stopped paying its debts in December 2001, after three years of recession.
     - if: { var: ARG.government, eq: democracy }
       effects: { ARG.economy: -15, ARG.stability: -10 }
-    # Algeria's army cancelled the election that the Islamists were winning in January 1992; the war that followed killed far more than 100,000 people.
+    # Algeria's army cancelled the election that the Islamists were winning in January 1992; estimates of the dead in the war that followed run from 44,000 to 200,000.
     - if: { var: DZA.government, eq: FLN government facing elections }
       effects: { DZA.freedom: -10, DZA.stability: -4 }
       setCountry: { DZA: { government: army-backed presidency } }

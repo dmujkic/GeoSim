@@ -14,23 +14,29 @@ events:
       - if: { flag: saddam_exile_2003 }
         text: Saddam Hussein lives in a villa by the sea. Gaddafi has asked through friends what the house is like.
       - if: { flag: korea_direct_deal }
-        text: America has a deal with North Korea. Gaddafi's son has read it closely, and says that his father deserves a better one.
+        text: America is making a deal with North Korea. Gaddafi's son follows it closely, and says that his father deserves a better one.
     context:
       whyNow: >-
-        In October a ship with parts for uranium centrifuges, bound for Libya, was stopped in the Mediterranean. British and American experts have since been shown ten secret sites. Libya has admitted responsibility for the bomb that killed 270 people over and in Lockerbie in 1988, and is paying their families.
+        In October a ship with parts for uranium centrifuges, bound for Libya, was stopped in the Mediterranean. British and American experts have since been shown ten secret sites. A Libyan was convicted of the bomb that killed 270 people over and in Lockerbie in 1988. Libya is paying their families, and Gaddafi denies that he gave the order.
       actors: [Muammar Gaddafi, his son Saif al-Islam, George W. Bush, Tony Blair, the families of the dead of Lockerbie]
       background: >-
-        Sanctions have hurt Libya for a decade. Gaddafi first offered to talk about his weapons in the 1990s, and Washington put Lockerbie first. He has ruled since 1969, and his prisons are full of people who disagreed.
+        The UN put sanctions on Libya in 1992. In the 1990s Gaddafi already offered to give up his weapons if they were lifted. He has ruled since 1969, and has had opponents jailed at home and killed abroad.
     historiansDebate: >-
-      Did he give in because he had seen what happened to Saddam Hussein? Bush's supporters said so. Others answer that the sanctions had done it, and that he had offered as much years before. What it taught other governments has been argued about since 2011, when he fell.
+      Did he give in because he had seen what happened to Saddam Hussein? Bush's supporters said so. Others point out that he had offered as much years before, in exchange for an end to the sanctions. What it taught other governments has been argued about since 2011, when he fell.
     whatHappened: >-
-      On 19 December 2003 Gaddafi announced that Libya would give up its programmes and let inspectors in. The parts went to Tennessee by ship and plane. The sanctions were lifted step by step, and Western leaders and oil companies came to his tent. In 2011 NATO's aircraft helped rebels to overthrow him.
+      On 19 December 2003 Gaddafi announced that Libya would give up its programmes and let inspectors in. American aircraft took the equipment to a laboratory in Tennessee. The sanctions were lifted step by step, and Tony Blair visited him in March 2004. In 2011 NATO's aircraft helped rebels to overthrow him.
     sources:
       - citation: 'The White House, "President Bush: Libya Pledges to Dismantle WMD Programs", 19 December 2003'
         url: https://georgewbush-whitehouse.archives.gov/news/releases/2003/12/20031219-9.html
         accessed: 2026-12-23
-      - citation: 'Wikipedia, "Libya and weapons of mass destruction"'
-        url: https://en.wikipedia.org/wiki/Libya_and_weapons_of_mass_destruction
+      - citation: 'Wikipedia, "Elimination of Libya''s WMD programs"'
+        url: https://en.wikipedia.org/wiki/Elimination_of_Libya%27s_WMD_programs
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Muammar Gaddafi"'
+        url: https://en.wikipedia.org/wiki/Muammar_Gaddafi
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Pan Am Flight 103"'
+        url: https://en.wikipedia.org/wiki/Pan_Am_Flight_103
         accessed: 2026-12-23
     codexLinks: [muammar_gaddafi, george_w_bush, tony_blair]
     review: { status: draft }
@@ -42,27 +48,25 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The machines are packed in crates and flown to Tennessee. The oil companies book hotels in Tripoli. In March Tony Blair shakes hands with Gaddafi in a tent, and some of the families from Lockerbie watch it on television with the sound off.
+          The machines are packed in crates and flown to Tennessee. The sanctions are lifted one after another. In March Tony Blair comes to shake Gaddafi's hand.
         effects: { LBY.economy: 8, LBY.stability: 5, relations.LBY:USA: 40, relations.GBR:LBY: 40, world.nuclearRisk: -3, world.tension: -2 }
         setFlags: [libya_disarmed]
       - id: ask_for_more
         label: Ask for the prisoners too
         description: Take the weapons, but keep the sanctions until political prisoners are free and the Lockerbie bombing is explained in full.
-        proposedBy: Families of the victims of Lockerbie, and human rights groups
         plausibility: speculative
-        plausibilityNote: Speculative; Washington kept the questions of weapons and of rights apart.
+        plausibilityNote: Speculative.
         outcomeText: >-
           The talks drag on into the summer. Eighty-six men walk out of the prison at Abu Salim, thinner than their photographs. A last crate stays in Tripoli, and everybody knows which one.
         effects: { LBY.freedom: 6, LBY.stability: -3, LBY.economy: 3, relations.LBY:USA: 15, relations.GBR:LBY: 12, world.nuclearRisk: -1 }
         setFlags: [libya_prisoners_freed]
       - id: refuse
         label: Refuse to deal with him
-        description: Say that a man who blew up an airliner cannot buy himself free, and tighten the blockade.
-        proposedBy: Opponents of the talks in Washington
-        plausibility: real
-        plausibilityNote: Some American officials wanted no concessions to Gaddafi. The talks were kept from them until late.
+        description: Say that a government whose agent blew up an airliner cannot buy itself free, and keep the sanctions.
+        plausibility: speculative
+        plausibilityNote: Speculative.
         outcomeText: >-
-          Gaddafi reads the answer aloud on the radio, with comments. The crates go back into the desert. A Pakistani engineer is given a house in Tripoli with a garden, and a better salary.
+          Gaddafi reads the answer aloud on the radio, with comments. The crates go back into the desert. A foreign engineer is given a house in Tripoli with a garden, and a better salary.
         effects: { LBY.economy: -3, LBY.military: 5, relations.LBY:USA: -20, relations.GBR:USA: -5, world.nuclearRisk: 5, world.tension: 3 }
         setFlags: [libya_refused]
 
@@ -77,17 +81,17 @@ events:
       In western Sudan the army and a militia called the Janjaweed are burning the villages of the Fur, Masalit and Zaghawa, raping women and driving people into the desert. More than a million have fled. President Bush must decide what America will ask of the Security Council.
     inYourWorld:
       - if: { flag: rwanda_reinforced }
-        text: Ten years ago the UN sent soldiers to Rwanda, and many people are alive because of it. Kofi Annan reminds the Council of that in every speech.
+        text: Ten years ago the UN sent soldiers to Rwanda. Hundreds of thousands were murdered all the same, and many thousands are alive because of it. Kofi Annan reminds the Council of both.
       - if: { flag: iraq_inspected_2003 }
-        text: The army that did not go to Iraq is at home. This time nobody can say that there are no soldiers.
+        text: The army that did not go to Iraq is at home. It is harder this time to say that there are no soldiers.
     context:
       whyNow: >-
-        Rebels attacked an airfield in Darfur in April 2003, and the government answered with a campaign against whole peoples. A ceasefire signed this April is broken every day. The African Union has a few hundred soldiers there. American investigators have spoken to refugees in Chad and think that it is genocide.
+        Rebels attacked an airfield in Darfur in April 2003, and the government answered with a campaign against whole peoples. A ceasefire signed this April is broken by the government and by rebels. The African Union has a few hundred soldiers there. American investigators have spoken to refugees in the camps and think that it is genocide.
       actors: [George W. Bush, Colin Powell, Kofi Annan, Omar al-Bashir, the African Union, the people of Darfur]
       background: >-
         Sudan's government denies that it arms the militia, and the evidence says that it does. China buys Sudan's oil and has a veto. At the same time Washington is close to ending another war in Sudan, between north and south, which has lasted for twenty years.
     historiansDebate: >-
-      Powell called it genocide, the first time that an American secretary of state had said that of killings that were still going on. A UN commission found crimes just as grave, and no proven policy of genocide. The International Criminal Court later charged President al-Bashir with genocide. Many ask what the word was worth without deeds.
+      Powell was the first member of an American cabinet to call killings genocide while they were still going on. A UN commission found crimes just as grave, and no proven policy of genocide. The International Criminal Court later charged President al-Bashir with genocide. Many ask what the word was worth without deeds.
     whatHappened: >-
       The United States named it genocide on 9 September 2004 and left the protection of the people to the African Union, whose force grew to 7,000. In March 2005 the Council sent the case to the International Criminal Court. The UN's estimate is that about 300,000 people died, most of them of hunger and disease. The Sudanese government speaks of 10,000.
     sources:
@@ -100,6 +104,12 @@ events:
       - citation: 'Wikipedia, "International response to the War in Darfur"'
         url: https://en.wikipedia.org/wiki/International_response_to_the_War_in_Darfur
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Colin Powell"'
+        url: https://en.wikipedia.org/wiki/Colin_Powell
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Comprehensive Peace Agreement"'
+        url: https://en.wikipedia.org/wiki/Comprehensive_Peace_Agreement
+        accessed: 2026-12-23
     codexLinks: [un_security_council, colin_powell]
     review: { status: draft }
     options:
@@ -110,15 +120,15 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The word is said in the Senate and heard around the world. The African soldiers are brave, few and short of petrol. They arrive after the burning, and write it down.
+          The word is said in the Senate and heard around the world. The African soldiers are few and badly equipped, and their orders do not include protecting civilians. They arrive after the burning, and write it down.
         effects: { SDN.stability: -6, SDN.freedom: -2, relations.SDN:USA: -10, relations.CHN:USA: -3, world.tension: 1 }
         setFlags: [darfur_named_genocide]
       - id: un_force
         label: Press for a UN force with the right to shoot
         description: Ask the Council for twenty thousand soldiers and a ban on Sudan's aircraft, and lend transport and money.
-        proposedBy: Aid organisations and members of Congress
+        proposedBy: Members of Congress, who asked the government to lead an international effort
         plausibility: real
-        plausibilityNote: Washington said that it would seek a ban on military flights. The Council approved a UN force of 17,300 only in August 2006, and Sudan kept it out.
+        plausibilityNote: Washington said that it would seek a ban on military flights, and analysts put the need at 15,000 soldiers at least. The Council approved a UN force of 17,300 only in August 2006, and Sudan kept it out.
         outcomeText: >-
           It costs a favour to China that nobody will talk about. The first battalions arrive in the spring. They cannot be everywhere, and where they are not the burning goes on. But around eleven camps the women can fetch wood again.
         effects: { SDN.stability: -4, relations.SDN:USA: -20, relations.CHN:USA: -8, USA.stability: -1, world.tension: 2 }
@@ -126,9 +136,8 @@ events:
       - id: quiet_deal
         label: Finish the peace in the south first
         description: Speak softly about Darfur until the treaty that ends the older war is signed.
-        proposedBy: Diplomats who worked on the peace between north and south
-        plausibility: real
-        plausibilityNote: Diplomats feared that pressure over Darfur would wreck the peace with the south, which was signed in January 2005.
+        plausibility: speculative
+        plausibilityNote: Speculative as a choice; the peace between north and south, with American mediators, was signed on 9 January 2005.
         outcomeText: >-
           The treaty is signed in January, and there is dancing in Juba. In the camps in Chad people hear of it on the radio. A teacher there keeps a list of villages, and has filled a second exercise book.
         effects: { SDN.stability: 2, relations.SDN:USA: 8, relations.CHN:USA: 2 }
@@ -143,7 +152,7 @@ events:
     requires: { flag: soviet_union_dissolved }
     title: Orange scarves in the snow
     summary: >-
-      Ukraine's election has been rigged for the government's man, Viktor Yanukovych. Hundreds of thousands stand in the centre of Kiev day and night and will not leave. President Leonid Kuchma, whose term is over, must decide how it ends.
+      Ukraine's election has been rigged for the government's man, Viktor Yanukovych. Hundreds of thousands stand in the centre of Kiev day and night and will not leave. President Leonid Kuchma, whose term is ending, must decide how it ends.
     inYourWorld:
       - if: { flag: ukraine_kept_missiles }
         text: Part of the Soviet missiles have been in Ukrainian hands since 1994. In Washington and Moscow they ask tonight who has the keys.
@@ -157,12 +166,12 @@ events:
         text: NATO has not moved east, and says that it is not asking. It makes the crowd's flags no less European.
     context:
       whyNow: >-
-        The official count of the second round on 21 November gives Yanukovych a narrow win. Independent counts gave it to his rival Viktor Yushchenko, whose face is scarred by poison. Moscow makes no secret of whom it prefers. In the east of the country officials talk of breaking away.
+        The official count of the second round on 21 November gives Yanukovych a narrow win. Exit polls gave it to his rival Viktor Yushchenko, whose face is scarred by poison. Moscow is watching closely. In the east of the country officials talk of breaking away.
       actors: [Leonid Kuchma, Viktor Yushchenko, Viktor Yanukovych, Yulia Tymoshenko, the government in Moscow, the people on the Maidan]
       background: >-
-        Kuchma has governed for ten years and has been linked by tapes to the murder of a journalist, which he denies. The west and centre of the country want to be closer to Europe, and much of the east is closer to Russia. Troops of the interior ministry have been given orders to move once, and were called back.
+        Kuchma has governed for ten years. Secret tapes published in 2000 led to accusations that he had ordered the kidnapping of a journalist who was found murdered. No court has found him guilty. The west and centre of the country want to be closer to Europe, and much of the east is closer to Russia. Troops of the interior ministry have been given orders to move once, and were called back.
     historiansDebate: >-
-      In Moscow the revolution was called a plot, paid for with American money. American foundations had indeed trained observers and activists. Most historians think that no foundation could have brought so many people into the snow. The hopes of that winter were badly disappointed within a few years.
+      In Moscow the revolution was called a plot, paid for with American money. Others answer that it drew its strength from the people themselves. The hopes of that winter were badly disappointed within a few years.
     whatHappened: >-
       The Supreme Court annulled the vote on 3 December. In a deal, parliament changed the election law and cut the powers of the next president. Yushchenko won the new vote on 26 December with about 52 per cent. In 2010 Yanukovych was elected president in a vote that observers called fair.
     sources:
@@ -175,25 +184,28 @@ events:
       - citation: 'Wikipedia, "2004 Ukrainian presidential election"'
         url: https://en.wikipedia.org/wiki/2004_Ukrainian_presidential_election
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Cassette Scandal"'
+        url: https://en.wikipedia.org/wiki/Cassette_Scandal
+        accessed: 2026-12-23
     codexLinks: [viktor_yushchenko, vladimir_putin]
     review: { status: draft }
     options:
       - id: vote_again
         label: Let the court decide, and vote again
         description: Accept a new second round, in return for a weaker presidency.
-        proposedBy: Mediators from Poland, Lithuania and the European Union, with both camps
+        proposedBy: Yushchenko's camp, with mediators from Poland, Lithuania and the European Union
         historical: true
         plausibility: real
         outcomeText: >-
-          The judges speak, and the crowd listens to a list of paragraphs in complete silence and then roars. The vote is held on the day after Christmas. Yushchenko wins it. The street-sweepers find eleven thousand odd gloves.
+          The court annuls the vote, and the crowd cheers. On 26 December Ukraine votes again, and Yushchenko wins. The next president will have less power than the last.
         effects: { UKR.freedom: 18, UKR.stability: 2, relations.SUN:UKR: -20, relations.UKR:USA: 20, relations.SUN:USA: -8, world.tension: 1 }
         setFlags: [orange_revolution]
       - id: hold_the_result
         label: Clear the square
         description: Swear Yanukovych in, and send the troops of the interior ministry to the Maidan.
-        proposedBy: Hard men in the government
+        proposedBy: The commander of the interior troops, who called them out
         plausibility: real
-        plausibilityNote: Interior ministry troops were set in motion on 28 November and called back, after warnings from the army and the secret service.
+        plausibilityNote: Interior ministry troops were set in motion on 28 November and called back, after warnings from the security service and military intelligence.
         outcomeText: >-
           The troops come at four in the morning. Some of them stop in front of the first row and sit down in the snow. Others do not stop. By noon the square is empty, there are flowers on the steps, and the west of the country no longer answers the telephone.
         effects: { UKR.freedom: -20, UKR.stability: -18, UKR.economy: -5, relations.SUN:UKR: 15, relations.UKR:USA: -30, relations.SUN:USA: -15, world.tension: 5 }
@@ -203,7 +215,7 @@ events:
         description: Give east and west their own governments, and let each have its president in all but name.
         proposedBy: Officials in the east who supported Yanukovych
         plausibility: real
-        plausibilityNote: Regional officials met in Severodonetsk on 28 November and threatened a vote on autonomy.
+        plausibilityNote: Officials in the east and south threatened separation or a federation, and parliament condemned it.
         outcomeText: >-
           The crowd in Kiev thinks it a trick, and the one in Donetsk a start. There are now two sets of ministers for everything except the railway. People begin to say "over there" about places where they have cousins.
         effects: { UKR.freedom: 3, UKR.stability: -10, relations.SUN:UKR: 5, relations.UKR:USA: -5, world.tension: 2 }
@@ -231,15 +243,15 @@ events:
       - if: { flag: ukraine_let_go_1994 }
         text: The pipelines to Europe run through Ukraine, which left ten years ago. Each side holds one end of the tap.
       - if: { flag: caucasus_union_war }
-        text: The war in Chechnya has gone on for ten years. For the first time there is money enough to end it, in one way or the other.
+        text: The war in Chechnya has gone on for almost ten years. For the first time there is money enough to end it, in one way or the other.
     context:
       whyNow: >-
         China buys everything that burns, and the wells of the Middle East are far from safe. Pensions are being paid on time for the first time since the old days. Everybody in Moscow has a plan for the rest.
       actors: [the Union's leader, the presidents of the republics, the generals, the oil ministry]
     historiansDebate: >-
-      This is a speculative variant. In real history dear oil paid Russia's debts, raised its wages and made its president strong after 2000. Whether it also kept the country from becoming anything but an exporter of oil is an old question.
+      This is a speculative variant. In real history dear oil paid Russia's debts, raised its people's incomes and made its president strong after 2000. Whether it also kept the country from becoming anything but an exporter of oil is an old question.
     whatHappened: >-
-      This did not happen. The Soviet Union was dissolved in December 1991. Russia under Vladimir Putin grew by about seven per cent a year while the oil price rose from under 25 dollars a barrel before 2003 to 147 in 2008.
+      This did not happen. The Soviet Union was dissolved in December 1991. Russia under Vladimir Putin grew by about seven per cent a year while the oil price rose from about 30 dollars a barrel in 2000 to 147 in 2008.
     sources:
       - citation: 'National Security Archive, "Putin''s First Election, March 2000", 21 March 2024'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2024-03-21/putins-first-election-march-2000
@@ -258,14 +270,14 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          Tajik villages get roads, and Belarus a tractor works that nobody needs. For the first time in a generation no republic is talking about leaving. The generals say that this is because they are being paid not to.
+          Tajik villages get roads, and Belarus a tractor works that nobody needs. For the first time in a generation hardly any republic is talking about leaving. The generals say that this is because they are being paid not to.
         effects: { SUN.stability: 10, SUN.economy: 5, SUN.freedom: 4, SUN.military: -3, world.tension: -1 }
         setFlags: [union_oil_shared]
       - id: arms
         label: Rebuild the army
         description: New missiles, new ships, and flights along the coasts of the West again.
         plausibility: speculative
-        plausibilityNote: Speculative; the real Russia began long flights by its bombers again in 2007.
+        plausibilityNote: Speculative.
         outcomeText: >-
           The bombers fly as far as Scotland, and are met there by young pilots who have only read about this. In the shipyards of the north they are hiring. In the hospitals of the north they are not.
         effects: { SUN.military: 14, SUN.stability: 3, relations.SUN:USA: -18, relations.GBR:SUN: -12, world.tension: 7, world.nuclearRisk: 4 }

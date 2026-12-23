@@ -26,20 +26,26 @@ events:
         text: Primakov, who once knew Saddam Hussein well, has flown to Baghdad himself. He came back alone.
     context:
       whyNow: >-
-        In November the Security Council gave Iraq a last chance, and inspectors under Hans Blix went back. France says that it will veto a new resolution. On 15 February millions of people marched against the war in hundreds of cities. The summer heat will soon make fighting harder.
+        In November the Security Council gave Iraq a last chance, and inspectors under Hans Blix went back. France says that it will veto a new resolution. On 15 February millions of people marched against the war in hundreds of cities. The White House says that it will not wait much longer.
       actors: [George W. Bush, Tony Blair, Saddam Hussein, Hans Blix, Jacques Chirac, Gerhard Schröder, Colin Powell]
       background: >-
         Iraq used poison gas in the 1980s and hid its programmes from the inspectors of the 1990s. Since the attacks of September 2001 Washington has spoken of overthrowing Saddam; planning for a war began that November. The International Atomic Energy Agency has found no sign of a new nuclear programme.
     historiansDebate: >-
-      Did the government believe what it said about the weapons, or did it look for reasons? Its defenders say that most intelligence services thought that Iraq had something. Critics point to plans that were older than the evidence. Kofi Annan later called the invasion illegal, and London and Washington denied it.
+      Did the government believe what it said about the weapons, or did it look for reasons? Critics point to plans that were older than the evidence. Kofi Annan later called the invasion illegal, and Washington and its allies disputed it.
     whatHappened: >-
-      The invasion began on 20 March 2003, without a second resolution. Baghdad fell on 9 April. About 7,500 Iraqi civilians were killed in the first weeks, by the count of Iraq Body Count. No stocks of forbidden weapons were found. A long and far bloodier war followed.
+      The invasion began on 20 March 2003, without a second resolution. Baghdad fell on 9 April. Between 3,200 and 4,300 Iraqi civilians were killed in the invasion by one study, and about 7,400 by the count of Iraq Body Count. No active weapons programme was found. A long and far bloodier war followed.
     sources:
       - citation: 'The White House, "President Says Saddam Hussein Must Leave Iraq Within 48 Hours", 17 March 2003'
         url: https://georgewbush-whitehouse.archives.gov/news/releases/2003/03/20030317-7.html
         accessed: 2026-12-23
       - citation: 'National Security Archive, "The Iraq War – Part I: The U.S. Prepares for Conflict, 2001", Electronic Briefing Book No. 326, 22 September 2010'
         url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB326/index.htm
+        accessed: 2026-12-23
+      - citation: 'House of Commons, "Iraq", Hansard, 18 March 2003'
+        url: https://api.parliament.uk/historic-hansard/commons/2003/mar/18/iraq
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2003 Arab League summit"'
+        url: https://en.wikipedia.org/wiki/2003_Arab_League_summit
         accessed: 2026-12-23
       - citation: 'Wikipedia, "2003 invasion of Iraq"'
         url: https://en.wikipedia.org/wiki/2003_invasion_of_Iraq
@@ -57,25 +63,25 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Saddam is given 48 hours to leave, and stays. On 20 March the first missiles fall on Baghdad. Three weeks later American tanks stand on the bridges of the Tigris, and the crowds are already carrying the furniture out of the ministries.
+          Saddam is given 48 hours to leave, and stays. The inspectors fly out, and the soldiers move up to the border. In Baghdad people tape their windows and fill their bathtubs with water.
         effects: { USA.stability: -2, USA.military: -2, IRQ.stability: -25, IRQ.economy: -10, IRQ.military: -10, relations.FRA:USA: -20, relations.DEU:USA: -15, relations.SUN:USA: -12, relations.GBR:USA: 5, world.tension: 7 }
         setFlags: [iraq_invaded_2003]
       - id: more_time
         label: Give the inspectors more time
-        description: Keep the soldiers where they are, and let Blix go on looking until the autumn.
-        proposedBy: France, Germany and Russia
+        description: Keep the soldiers where they are, and let Blix go on looking for some months more.
+        proposedBy: France, Germany and Moscow
         plausibility: real
-        plausibilityNote: The three governments asked for stronger inspections in place of war.
+        plausibilityNote: The three governments asked for stronger inspections in place of war, last in a memorandum of 24 February 2003.
         outcomeText: >-
           The soldiers sit in the desert through the summer. Blix's people open one empty shed after another. In October he reports that he has found nothing, and that he cannot prove that there is nothing. Saddam has himself photographed with him.
         effects: { USA.stability: -5, IRQ.stability: 3, relations.FRA:USA: 10, relations.DEU:USA: 10, relations.SUN:USA: 8, world.tension: -1 }
         setFlags: [iraq_inspected_2003]
       - id: exile
         label: Buy him out
-        description: Let Arab governments offer Saddam and his sons a safe house abroad, and put Iraq under the UN.
+        description: Let Arab governments offer Saddam and his sons a safe house abroad, and keep the army at the border until they have gone.
         proposedBy: The United Arab Emirates
         plausibility: real
-        plausibilityNote: The Emirates proposed at an Arab summit in March 2003 that Saddam should go into exile. He never agreed to it.
+        plausibilityNote: The Emirates' president proposed this to an Arab summit at the beginning of March 2003, and Saudi Arabia had urged it too. Saddam did not go.
         outcomeText: >-
           He accepts on the last evening, to the surprise of those who had offered it. One aircraft takes him, his sons and forty suitcases to a villa by the sea. Behind him six generals each announce that they are in charge.
         effects: { USA.stability: 1, IRQ.stability: -15, IRQ.freedom: 5, relations.IRQ:USA: 20, relations.FRA:USA: 8, world.tension: 1 }
@@ -84,30 +90,36 @@ events:
 
   - id: commons_2003
     type: echo
-    window: { from: 2003-03, to: 2003-04 }
+    window: { from: 2003-03, to: 2003-03 }
     location: { country: GBR, point: [-0.12, 51.5] }
     decider: GBR
     requires: { flag: iraq_invaded_2003 }
     title: The vote in the Commons
     summary: >-
-      America will go to war in Iraq with or without Britain. Tony Blair has promised to stand beside it, and has let Parliament decide. His own party is split. What does he ask it for?
+      America is about to go to war in Iraq. Tony Blair has promised to stand beside it, and has let Parliament decide. His own party is split. What does he ask it for?
     context:
       whyNow: >-
-        It is Tuesday 18 March. The night before, Robin Cook, a former foreign secretary, left the government and was applauded for his speech, which hardly ever happens in the Commons. Forty-five thousand British soldiers are waiting in Kuwait. Washington has let it be known that it could manage without them.
+        It is Tuesday 18 March. The night before, Robin Cook, a former foreign secretary, left the government, and his speech has been praised on all sides. Some 46,000 British servicemen and women are in the Gulf. If the vote is lost they will have to come home, and Blair will probably have to go.
       actors: [Tony Blair, Robin Cook, Iain Duncan Smith, Charles Kennedy, Labour members of Parliament]
     historiansDebate: >-
-      Blair told the Commons that weakness would invite worse, and blamed France for the failure at the UN. Those who voted against him said that the case was not proved. The questions of what he knew, and what he had promised Bush beforehand, have followed him ever since.
+      Blair told the Commons that weakness would invite worse, and blamed France for the failure at the UN. Those who voted against him said that the case was not proved. A public inquiry later quoted a private note that he had sent to Bush: "I will be with you, whatever". It found that peaceful means had not been exhausted when Britain went to war.
     whatHappened: >-
-      The Commons voted for the war by 412 to 149. An amendment saying that the case was not yet made had been lost by 396 to 217, with 139 Labour members voting for it. British forces took Basra. 179 British soldiers died in Iraq by 2009.
+      The Commons voted for the war by 412 to 149. An amendment saying that the case was not yet made had been lost by 396 to 217. More members of the governing party rebelled than at any time since 1846. Baghdad fell on 9 April. 179 British servicemen and women died in Iraq by 2009.
     sources:
+      - citation: 'House of Commons, "Iraq" (second part and divisions), Hansard, 18 March 2003'
+        url: https://api.parliament.uk/historic-hansard/commons/2003/mar/18/iraq-1
+        accessed: 2026-12-23
       - citation: 'House of Commons, "Iraq", Hansard, 18 March 2003'
         url: https://api.parliament.uk/historic-hansard/commons/2003/mar/18/iraq
         accessed: 2026-12-23
       - citation: 'Wikipedia, "2003 invasion of Iraq"'
         url: https://en.wikipedia.org/wiki/2003_invasion_of_Iraq
         accessed: 2026-12-23
-      - citation: 'Wikipedia, "British Armed Forces fatalities in Iraq"'
-        url: https://en.wikipedia.org/wiki/British_Armed_Forces_fatalities_in_Iraq
+      - citation: 'Wikipedia, "Operation Telic"'
+        url: https://en.wikipedia.org/wiki/Operation_Telic
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Iraq Inquiry"'
+        url: https://en.wikipedia.org/wiki/Iraq_Inquiry
         accessed: 2026-12-23
     codexLinks: [tony_blair]
     review: { status: draft }
@@ -119,32 +131,31 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The debate lasts until ten at night, and he wins it. More than a third of his own members vote against him. British soldiers cross into Iraq two days later and take Basra.
+          He wins the vote at ten at night, against the largest revolt in his party that anyone can remember. The first missiles fall on Baghdad on 20 March, and British soldiers advance on Basra. By 9 April Baghdad has fallen, and thousands of Iraqi civilians are dead.
         effects: { GBR.stability: -7, GBR.military: -2, relations.GBR:USA: 8, relations.FRA:GBR: -12, relations.DEU:GBR: -8 }
         setFlags: [britain_in_iraq]
-        startWar: { id: iraq_war_2003, sides: [[USA, GBR], [IRQ]], casualties: 100000 }
+        startWar: { id: iraq_war_2003, sides: [[USA, GBR], [IRQ]], casualties: 30000 }
       - id: bases_only
         label: Lend the bases, keep the soldiers home
         description: Let the Americans fly from Britain, send ships and hospitals, and leave the fighting to them.
-        plausibility: real
-        proposedBy: Donald Rumsfeld, who said that America could go in without the British
-        plausibilityNote: Rumsfeld spoke in public on 11 March 2003 of ways to do without British troops, and officials looked at a smaller part for Britain.
+        plausibility: speculative
+        plausibilityNote: Speculative; no source used here shows that such a smaller part was offered to Parliament.
         outcomeText: >-
-          The bombers take off from Gloucestershire over the heads of people with candles. In Kuwait forty-five thousand men pack their tents. Blair keeps his office, and loses the look of a man who is sure.
+          The bombers take off from Gloucestershire over the heads of people with candles. In the Gulf 46,000 servicemen and women pack. American soldiers take Baghdad in three weeks, and Basra too. Thousands of Iraqi civilians are dead. Blair keeps his office, and loses the look of a man who is sure.
         effects: { GBR.stability: -2, relations.GBR:USA: -6, relations.FRA:GBR: 3 }
         setFlags: [britain_bases_only]
-        startWar: { id: iraq_war_2003, sides: [[USA], [IRQ]], casualties: 100000 }
+        startWar: { id: iraq_war_2003, sides: [[USA], [IRQ]], casualties: 30000 }
       - id: stay_out
         label: Stay out
         description: Say that without the UN there is no case for war, and that a friend may say no.
-        proposedBy: Robin Cook, the Liberal Democrats, and the 217 who voted for the amendment
+        proposedBy: Robin Cook and the Liberal Democrats
         plausibility: real
-        plausibilityNote: 217 members voted that the case for war had not been made.
+        plausibilityNote: 217 members voted that the case for war had not yet been made. The same motion promised support for British forces if war came.
         outcomeText: >-
-          Washington is polite about it, which is worse than anger. In Paris and Berlin they hang out more flags than they need to. There are no coffins at Brize Norton that spring, and no British voice in Baghdad.
+          Washington is polite about it, which is worse than anger. The Americans take Baghdad in three weeks without the British, and thousands of Iraqi civilians are dead. There are no coffins at Brize Norton that spring, and no British voice in Baghdad.
         effects: { GBR.stability: 4, relations.GBR:USA: -22, relations.FRA:GBR: 15, relations.DEU:GBR: 12 }
         setFlags: [britain_out_of_iraq]
-        startWar: { id: iraq_war_2003, sides: [[USA], [IRQ]], casualties: 100000 }
+        startWar: { id: iraq_war_2003, sides: [[USA], [IRQ]], casualties: 30000 }
 
   - id: iraq_army_2003
     type: echo
@@ -154,7 +165,7 @@ events:
     requires: { flag: iraq_invaded_2003 }
     title: Four hundred thousand soldiers
     summary: >-
-      Saddam Hussein's rule is over, and Iraq has no government, no police and no power in the lines. Its soldiers have gone home with their rifles. Paul Bremer, the new American governor, must say what will become of them.
+      Saddam Hussein's rule is over, and Iraq has no government, no police and no power in the lines. Its soldiers have gone home. Paul Bremer, the new American administrator, must say what will become of them.
     inYourWorld:
       - if: { flag: britain_out_of_iraq }
         text: There are no British soldiers in Basra. The Americans there have a map on which most streets have no names.
@@ -162,12 +173,12 @@ events:
         text: Britain has sent hospital ships and no soldiers. The Americans hold the whole country, or say so.
     context:
       whyNow: >-
-        The ministries have been looted, and the National Museum too. Bremer arrived on 12 May. His first order has barred the higher ranks of Saddam's Ba'ath party from public office. His second is lying on his desk.
+        The ministries have been looted, and the National Museum too. Bremer arrived on 12 May. His first order has removed members of Saddam's Ba'ath party from public jobs. His second is lying on his desk.
       actors: [Paul Bremer, Donald Rumsfeld, Jay Garner, Iraqi officers, the Governing Council to come]
       background: >-
-        Before the war American generals planned to keep Iraq's regular army and pay it to rebuild roads. Its officers are mostly Sunni Arabs, and most of its conscripts are Shia. Washington has soldiers enough to defeat Iraq, and too few to guard it.
+        Before the war American generals planned to keep Iraq's regular army and use it to help rebuild the country. They warned of the danger of sending so many armed men home without work.
     historiansDebate: >-
-      The order to dissolve the army is often called the worst mistake of the occupation. Bremer answered that there was no army left to dissolve, and that Shia and Kurds would never have trusted it. Who took the decision has never been quite cleared up; Bush himself said later that the plan had been to keep it.
+      The order to dissolve the army is often called the worst mistake of the occupation. Bremer answered that there was no army left to dissolve, and that the Kurds wanted it gone, which Kurdish leaders denied. Who took the decision was disputed for years; Bush himself said later that the plan had been to keep the army.
     whatHappened: >-
       On 23 May 2003 Bremer dissolved the army and the security services. Some 400,000 men lost their work and at first their pay. Many of them later joined the war against the Americans. In June 2004 an Iraqi government took over, and the war went on.
     sources:
@@ -193,16 +204,16 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The order is read on the radio. Men in uniform stand before the gates of the American headquarters and ask for their pay. They know where the arms dumps are, and nobody is guarding them.
+          The order is signed on 23 May. Former soldiers gather in Baghdad and demand their pay, and in June two of them are shot dead at a protest. Weapons are being looted from stores that nobody guards.
         effects: { IRQ.stability: -12, IRQ.military: -10, IRQ.economy: -4, USA.stability: -2, world.tension: 2 }
         setFlags: [iraq_army_dissolved]
         setCountry: { IRQ: { government: American-led occupation, alignment: west, alignmentStrength: 40 } }
       - id: keep_army
         label: Call the soldiers back
-        description: Pay them, put them to work on roads and borders, and dismiss only the worst of the officers.
+        description: Pay them, put them to work, and dismiss only the worst of the officers.
         proposedBy: Jay Garner and American officers
         plausibility: real
-        plausibilityNote: The National Security Council had agreed on such a plan on 12 March, before the war.
+        plausibilityNote: The National Security Council had unanimously favoured keeping the army and using it.
         outcomeText: >-
           Half of them come. They have old boots and an opinion about everything. The Shia clergy call it Saddam's army without Saddam. But the bridges are guarded by people who can read the signs, and that summer the roads can be used.
         effects: { IRQ.stability: 5, IRQ.military: 5, IRQ.freedom: 3, world.tension: 1 }
@@ -247,12 +258,12 @@ events:
         text: Iraq lost its army in Kuwait in the winter of 1998–99. Saddam has built another one, smaller and more afraid of him.
     context:
       whyNow: >-
-        He sleeps in a different house every night, and writes novels. His two sons hate each other and command an army each. The Shia of the south and the Kurds of the north are waiting, as they have for years, for a word from outside.
-      actors: [the president of the United States, Saddam Hussein, his sons Uday and Qusay, Kurdish and Shia leaders]
+        He writes novels. One of his sons commands the Republican Guard and the other a militia, and each may hope to follow him. The Shia of the south and the Kurds of the north are waiting, as they have for years, for a word from outside.
+      actors: [the president of the United States, Saddam Hussein, his sons Qusay and Uday, Kurdish and Shia leaders]
     historiansDebate: >-
       This is a speculative variant. In real history the United States and Britain invaded Iraq in March 2003. Whether Saddam's rule would have ended by itself, and how many would have died then, is a question that the war's defenders and critics have both used.
     whatHappened: >-
-      This did not happen. An American-led invasion overthrew Saddam Hussein in April 2003. His sons were killed that July, he was caught in December, and an Iraqi court had him hanged in December 2006. No stocks of forbidden weapons were found.
+      This did not happen. An American-led invasion overthrew Saddam Hussein in April 2003. His sons were killed that July, he was caught in December, and an Iraqi court had him hanged in December 2006. No active weapons programme was found.
     sources:
       - citation: 'National Security Archive, "The Iraq War – Part I: The U.S. Prepares for Conflict, 2001", Electronic Briefing Book No. 326, 22 September 2010'
         url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB326/index.htm
@@ -270,23 +281,23 @@ events:
         label: Help the Kurds build a state in all but name
         description: Send money and advisers to the north, and let Baghdad see it.
         plausibility: speculative
-        plausibilityNote: Speculative; Iraq's Kurds had governed themselves in the north since 1991.
+        plausibilityNote: Speculative in this world. In the real 2001 the north was under American protection, and officials in Washington spoke of building on it.
         outcomeText: >-
           The Kurds have an airport, a flag and a university by the second year. Turkey counts the airport's runways. Saddam moves two divisions north and leaves them there, because he does not trust the generals to come back.
         effects: { IRQ.stability: -4, IRQ.freedom: 4, relations.TUR:USA: -15, relations.IRQ:USA: -8, world.tension: 2 }
         setFlags: [kurdish_state_built]
       - id: palace_coup
         label: Look for a general
-        description: Let it be known in the right places that a new man in Baghdad would find the embargo gone in a week.
+        description: Let it be known in the right places that a new man in Baghdad would find America a friend within the week.
         plausibility: speculative
-        plausibilityNote: Speculative; the CIA had tried to arrange a coup in Iraq in the 1990s, and it failed.
+        plausibilityNote: Speculative.
         outcomeText: >-
           Three generals think about it, and one of them tells. The executions are filmed and the film is sent to the families. In Washington somebody closes a file and opens another.
         effects: { IRQ.stability: -3, IRQ.freedom: -2, relations.IRQ:USA: -10, world.tension: 2 }
         setFlags: [saddam_coup_failed]
       - id: wait_him_out
         label: Wait for nature
-        description: Keep the pilots flying and the borders watched, and plan quietly for the day after.
+        description: Keep the borders watched, and plan quietly for the day after.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

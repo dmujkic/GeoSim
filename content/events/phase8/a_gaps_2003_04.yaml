@@ -1,0 +1,143 @@
+events:
+  - id: korea_free_choice_2003
+    slot: korea_2003
+    type: variant
+    window: { from: 2003-01, to: 2003-01 }
+    location: { country: KOR, point: [126.98, 37.57] }
+    decider: KOR
+    requires: { any: [{ flag: korea_unified_south }, { all: [{ not: { flag: korea_separate_elections } }, { not: { flag: korea_unified_north } }] }] }
+    title: The bill for the north
+    summary: >-
+      In your world Korea was never two hostile states for half a century. But the north is still much poorer than the south, and patience is wearing thin on both sides. Seoul must decide who pays.
+    inYourWorld:
+      - if: { flag: korea_americans_left }
+        text: The American soldiers went home in the nineties. The money that they cost was promised to the north, and was spent on other things.
+      - if: { flag: korea_americans_moved }
+        text: The old American bases in the north have been empty since the nineties. There are plans for factories there, and potatoes.
+      - if: { flag: korea_americans_on_river }
+        text: American and Korean soldiers still stand on the river. Half of what the north receives goes to the roads that they use.
+      - if: { flag: korea_voted_together }
+        text: North and south have voted together since 1994. The party of the north holds the balance in parliament, and has just remembered it.
+      - if: { flag: korea_gates_open }
+        text: The gates in the line have been open since 1994. Every morning tens of thousands walk through them to work, and in the evening they walk back.
+      - if: { flag: korea_two_states_1994 }
+        text: Since 1994 there have been two states with a fence between them. The southern one is asked every winter whether it can listen to the news from the other.
+    context:
+      whyNow: >-
+        The winter is cold, and there are not enough power stations north of the old line. Young people from there wait tables in Seoul. Their parents say that they are treated as guests in their own country.
+      actors: [the government in Seoul, the governors of the north, trade unions, Korea's large firms, China]
+    historiansDebate: >-
+      This is a speculative variant. In real history the gap between North and South Korea grew wider than the one between the two Germanys had ever been. What it would cost to close it has been estimated many times, with very different results.
+    whatHappened: >-
+      This did not happen. Two states have stood against each other in Korea since 1948. In January 2003 the quarrel was about North Korea's nuclear weapons. South Korea offered its neighbour aid and trade, a policy that it called "sunshine".
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Denuclearization and the Two Koreas, 1993–2001"'
+        url: https://history.state.gov/milestones/1993-2000/two-koreas
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Sunshine Policy"'
+        url: https://en.wikipedia.org/wiki/Sunshine_Policy
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Economy of North Korea"'
+        url: https://en.wikipedia.org/wiki/Economy_of_North_Korea
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: tax
+        label: Raise a tax for the north
+        description: Let every household in the south pay a share for ten years, and build what is missing.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real West Germany raised such a tax for its east.
+        outcomeText: >-
+          It is the least loved tax in the history of the country. In the third year there is a railway on which an apple is still fresh at the other end. Fewer young people buy a ticket for one way only.
+        effects: { KOR.economy: -2, KOR.stability: 3, PRK.economy: 10, PRK.stability: 5, relations.KOR:PRK: 15 }
+        setFlags: [korea_north_tax]
+      - id: firms
+        label: Let the firms do it
+        description: Free the north from taxes and wage laws, and wait for the factories to come.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real South Korea opened a factory park in the North in 2004.
+        outcomeText: >-
+          The factories come. They have good roofs and no windows, and a shift is twelve hours long. In the north there is work now, and a word for the people who own it that cannot be printed.
+        effects: { KOR.economy: 5, KOR.freedom: -2, PRK.economy: 7, PRK.stability: -3 }
+        setFlags: [korea_north_firms]
+      - id: chinese_money
+        label: Take China's offer
+        description: Let Beijing build the power stations and the railway, and lease it a port for fifty years.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The lights stay on that winter. The engineers bring their own cooks and leave good bridges behind. In the port on the eastern coast a second flag goes up, smaller than the first one, and is measured by journalists.
+        effects: { PRK.economy: 9, relations.CHN:KOR: 25, relations.KOR:USA: -12, relations.JPN:KOR: -8 }
+        setFlags: [korea_chinese_port]
+
+  - id: kiev_and_the_union_2004
+    slot: kiev_2004
+    type: variant
+    window: { from: 2004-11, to: 2004-12 }
+    location: { country: UKR, point: [30.52, 50.45] }
+    decider: UKR
+    requires: { not: { flag: soviet_union_dissolved } }
+    title: Kiev votes
+    summary: >-
+      In your world the Union in Moscow still exists, and it looks at Kiev every time that Ukraine votes. This autumn two men want to lead Ukraine, and they look in opposite directions. Too many ballots have been counted in the dark, and the square is full.
+    inYourWorld:
+      - if: { flag: ukraine_let_go_1994 }
+        text: Ukraine left the Union in 1994. One of the two men wants a treaty with Moscow again, and the other wants to be rid of the last ones.
+      - if: { flag: ukraine_special_status }
+        text: Ukraine has had a special place in the Union since 1994, with its own money and its own seat at the UN. One of the two men wants to keep it, and the other says that a guest should know when to go.
+      - if: { flag: ukraine_vote_forbidden }
+        text: The vote on independence that Moscow forbade in 1994 has never been forgotten. People on the square carry the old ballot papers.
+      - if: { flag: union_refounded_1992 }
+        text: Ukraine has not belonged to the Union since 1991. Moscow has never quite got used to it.
+      - if: { flag: union_oil_shared }
+        text: The oil money is shared out by the number of people, and Ukraine's part would be the second largest. That is an argument on the square, for both sides.
+      - if: { flag: union_oil_arms }
+        text: The Union has new tanks this year. They are on manoeuvres not far from Kharkov, as announced.
+    context:
+      whyNow: >-
+        The electoral commission has named a winner, and hardly anyone believes it. It is ten degrees below zero. Those who came for an evening have put up tents.
+      actors: [the outgoing leader in Kiev, the two candidates, the people on the square, the leadership in Moscow, the European Union]
+    historiansDebate: >-
+      This is a speculative variant. In real history hundreds of thousands of Ukrainians forced a new vote in the same weeks, in a Ukraine that had been independent since 1991. How Moscow would have answered inside a surviving Union cannot be known.
+    whatHappened: >-
+      This did not happen in this way. Ukraine became independent in 1991. After a rigged presidential election in November 2004 mass protests in Kiev, the Orange Revolution, led to a new vote on 26 December, which Viktor Yushchenko won.
+    sources:
+      - citation: 'The White House, "Statement on Ukrainian Elections", 23 November 2004'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2004/11/20041123-2.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Orange Revolution"'
+        url: https://en.wikipedia.org/wiki/Orange_Revolution
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2004 Ukrainian presidential election"'
+        url: https://en.wikipedia.org/wiki/2004_Ukrainian_presidential_election
+        accessed: 2026-12-23
+    codexLinks: [viktor_yushchenko]
+    review: { status: draft }
+    options:
+      - id: count_again
+        label: Count again, in the open
+        description: Bring the ballot boxes to the square, and accept what comes out of them.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real court ordered a new vote.
+        outcomeText: >-
+          They count for four days under floodlights, and thermos flasks go round among people who voted for different men. The result is close, and it is believed. Moscow congratulates the winner late and correctly.
+        effects: { UKR.freedom: 15, UKR.stability: 4, relations.SUN:UKR: -12, relations.UKR:USA: 15 }
+        setFlags: [kiev_counted_openly]
+      - id: ask_moscow
+        label: Ask Moscow for help
+        description: Swear in the announced winner, and let the Union's troops keep the streets.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          They come by train and look cold. They have been told that they would be greeted, and some of them are, with tea and with questions. By the new year the square is empty. In Lvov people stop speaking Russian to each other from one day to the next.
+        effects: { UKR.freedom: -18, UKR.stability: -12, relations.SUN:UKR: 10, relations.UKR:USA: -25, relations.SUN:USA: -15, world.tension: 6 }
+        setFlags: [kiev_union_troops]
+      - id: share_office
+        label: Make them govern together
+        description: Give one man the presidency and the other the government, and change places after two years.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          They shake hands without looking at each other. Each keeps the other's laws in a drawer. After two years they change offices, and it takes the cleaners a week to find all the microphones.
+        effects: { UKR.freedom: 5, UKR.stability: -3, relations.SUN:UKR: -2, relations.UKR:USA: 3 }
+        setFlags: [kiev_shared_office]
