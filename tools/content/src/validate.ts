@@ -158,15 +158,6 @@ export function validateContent(b: ContentBundle): Issue[] {
       if (!e.whatHappened) error('Needs "whatHappened"', e.id);
     }
 
-    const real = e.options.filter((o) => o.plausibility === 'real').length;
-    if (historical === 1 && e.options.length > 1 && real === 1) {
-      issues.push({
-        level: 'warning',
-        eventId: e.id,
-        message: 'Only one option is plausibility "real", so the "What if" badges reveal the historical option',
-      });
-    }
-
     const optionIds = new Set<string>();
     for (const o of e.options) {
       if (optionIds.has(o.id)) error(`Duplicate option id "${o.id}"`, e.id);

@@ -16,10 +16,10 @@ events:
         text: Koreans have elected their president directly since the protests of 1987. The question of the bases has been part of every campaign since.
     context:
       whyNow: >-
-        Trade across the border river grows every year. Beijing says that it would grow faster without foreign tanks on the other bank. The people of the north, who are still poorer than the south, would like the land under the bases back.
+        Trade across the border river grows every year. China says that it would grow faster without foreign tanks on the other bank. The people of the north, who are still poorer than the south, would like the land under the bases back.
       actors: [the president of Korea, the American commander, the Chinese government, the farmers of the north]
     historiansDebate: >-
-      This is a speculative variant. In real history American and South Korean troops went north in the autumn of 1950, and China entered the war to stop them. Whether China could have lived with a united Korea allied to America is still argued about.
+      This is a speculative variant. In real history UN troops, most of them American and South Korean, went north in the autumn of 1950, and China entered the war to stop them. Whether China could have lived with a united Korea allied to America cannot be known.
     whatHappened: >-
       This did not happen. Korea stayed divided. In 1994 North Korea agreed to freeze its reactor in exchange for oil and new reactors, and American troops stayed in the South.
     sources:
@@ -54,7 +54,7 @@ events:
         setFlags: [korea_americans_moved]
       - id: stay_on_river
         label: Keep them on the river
-        description: Tell Beijing that nothing changes as long as its army is as large as it is.
+        description: Tell China that nothing changes as long as its army is as large as it is.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -71,13 +71,16 @@ events:
     requires: { all: [{ not: { flag: korea_separate_elections } }, { not: { flag: korea_unified_north } }, { not: { flag: korea_unified_south } }] }
     title: The line that was never meant to last
     summary: >-
-      In your world the separate elections of 1948 were never held. Korea is still cut in two along the 38th parallel, by two administrations that each call themselves temporary. Seoul must decide whether to end it.
+      In your world the separate elections of 1948 were never held. Korea is still cut in two along the 38th parallel, by two administrations that no one meant to last. Seoul must decide whether to end it.
+    inYourWorld:
+      - if: { flag: korea_us_alone }
+        text: America fought a war here in the 1950s without the UN. The line where the shooting stopped is still the only border.
     context:
       whyNow: >-
-        The men who drew the line in 1945 are dead. Those who were separated from their families are old. The north is hungry, the south is richer than it was, and for once both sides have asked for a meeting in the same month.
-      actors: [the authorities in Seoul, the authorities in Pyongyang, families on both sides of the line, Washington, Beijing]
+        The men who drew the line in 1945 have long left office. Those who were separated from their families are old. The north is hungry, the south is richer than it was, and for once both sides have asked for a meeting in the same month.
+      actors: [the authorities in Seoul, the authorities in Pyongyang, families on both sides of the line, Washington, the Chinese government]
     historiansDebate: >-
-      This is a speculative variant. In real history Korean leaders from both halves met in Pyongyang in April 1948 to prevent separate states, and failed. Whether anything could have come of it with Moscow and Washington against each other is doubtful.
+      This is a speculative variant. In real history leaders from the south went to a conference in Pyongyang in April 1948, called by the North, in the hope of preventing separate states. They failed. Whether anything could have come of it with Moscow and Washington against each other is doubtful.
     whatHappened: >-
       This did not happen. Separate elections were held in the south in May 1948, two states were founded that year, and war broke out between them in 1950. In 1994 the quarrel was about North Korea's reactor, which it agreed to freeze.
     sources:
@@ -107,7 +110,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          On the first morning nobody speaks much. By the afternoon there is a market at every gate. The two administrations go on calling themselves temporary, and are less and less believed.
+          On the first morning nobody speaks much. By the afternoon there is a market at every gate. The two administrations still guard the rest of the line, and fewer people each month can say why.
         effects: { KOR.stability: 2, PRK.economy: 5, PRK.freedom: 5, relations.KOR:PRK: 25, world.tension: -3 }
         setFlags: [korea_gates_open]
       - id: own_state
@@ -116,7 +119,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; it is what happened in real history in 1948.
         outcomeText: >-
-          The south gets a flag, an anthem and a seat in New York. Pyongyang answers within the week with the same. The line on the map becomes a border, and the barbed wire arrives by train.
+          The south gets a flag, an anthem and a seat in New York. Pyongyang answers within the week with the same. The line on the map becomes a border, and new barbed wire arrives by train.
         effects: { KOR.stability: 3, KOR.freedom: 5, PRK.freedom: -5, relations.KOR:PRK: -25, world.tension: 3 }
         setFlags: [korea_two_states_1994]
 
@@ -132,17 +135,17 @@ events:
       In your world the West Bank has been Jordan's since 1950. Now its Palestinians want a state of their own, and there are barricades in Nablus. Israel, across the old armistice line, must decide whose side it is on.
     inYourWorld:
       - if: { flag: israel_refugee_deal }
-        text: Three years ago Israel paid the refugees of 1948 and let some return. A few of those who took the money are said to have spent it on this revolt.
+        text: In 1993 Israel paid compensation to the refugees of 1948 and let some return. Their claims are settled on paper, and not in the camps.
       - if: { flag: israel_refugees_postponed }
         text: The commission on the refugees has met since 1993 without a result. In the camps they have stopped waiting for it.
       - if: { flag: israel_armistice_kept }
         text: There is no treaty with Jordan, only the armistice of 1949. The two armies have exchanged fire more often than messages.
     context:
       whyNow: >-
-        King Hussein has sent troops across the river. The rebels say that they want what every other people has. Both he and they have sent someone to Jerusalem by night, to ask what Israel would do.
+        King Hussein has sent more troops across the river. The rebels say that they want what every other people has. Both he and they have sent someone to Jerusalem by night, to ask what Israel would do.
       actors: [the Israeli government, King Hussein of Jordan, Yasser Arafat, the people of Nablus]
     historiansDebate: >-
-      This is a speculative variant. In real history Jordan annexed the West Bank in 1950 and gave its people citizenship, and it gave up its claim in 1988. What Palestinians there would have wanted if Israel had never come cannot be known.
+      This is a speculative variant. In real history Jordan annexed the West Bank in 1950 and gave its people citizenship, and it gave up its claim in 1988. What Palestinians there would have wanted if Israel had not occupied it cannot be known.
     whatHappened: >-
       This did not happen. Israel occupied the West Bank in 1967. In 1996 Palestinians there voted for a president and a council under the Oslo Accords, and that spring bombs in Israeli cities helped to bring the opponents of the accords to power.
     sources:
@@ -167,7 +170,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The king is bitter, and then relieved. A small state is declared in Nablus, with borders nobody has had to conquer. Its first law is about water and its second about the refugees, and both begin with the word "Israel".
+          The king is bitter, and then relieved. A small state is declared in Nablus, with borders that were already on the map. Its first law is about water and its second about the refugees, and both begin with the word "Israel".
         effects: { ISR.stability: 1, relations.EGY:ISR: 12, world.tension: -3, world.decolonization: 3 }
         setFlags: [palestine_on_west_bank]
       - id: help_king
@@ -200,7 +203,9 @@ events:
     summary: >-
       In your world India was never divided, and so it borders on Afghanistan. After eighteen years of war hundreds of thousands of Afghans live in tents on the Indian side. Delhi must decide what to do about the war next door.
     inYourWorld:
-      - if: { not: { flag: soviet_union_dissolved } }
+      - if: { flag: soviet_afghan_war }
+        text: Moscow's soldiers crossed into Afghanistan in 1979. What they left behind, and what is still there, stands between Delhi and every plan for peace.
+      - if: { all: [{ not: { flag: soviet_union_dissolved } }, { not: { flag: soviet_afghan_war } }] }
         text: The Union in Moscow still sends fuel and shells to Kabul, and it would like Delhi to look the other way.
       - if: { flag: soviet_union_dissolved }
         text: No great power pays for this war any more. It goes on with what was left behind.
@@ -209,7 +214,7 @@ events:
         Commanders who once fought together are shelling each other. Religious students from the refugee schools have taken up arms, and say that they will bring order. The frontier provinces want the border closed, and the tribes who live on both sides of it do not recognise it.
       actors: [the government of the Indian Union, the frontier provinces, the Afghan commanders, the refugees]
     historiansDebate: >-
-      This is a speculative variant. In real history it was Pakistan that sheltered the refugees, armed the commanders and later helped the Taliban. What a single India would have done with that frontier nobody can know.
+      This is a speculative variant. In real history it was Pakistan that armed commanders and later helped the Taliban. What a single India would have done with that frontier nobody can know.
     whatHappened: >-
       This did not happen. The Taliban, a movement of religious students that had Pakistan's support, took Kabul in September 1996. The war against their rivals in the north went on.
     sources:
@@ -227,13 +232,14 @@ events:
     options:
       - id: conference
         label: Call everyone to Peshawar
-        description: Bring the commanders, the students and the tribes to one table, and feed them until they agree.
+        description: Bring the commanders, the students and the tribes to one table, and keep them there until they agree.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          It lasts five months and nine thousand sheep. What comes out is a council of old men with very little power, which is what Afghans had before anyone tried to help them. The shelling of Kabul stops.
+          It lasts five months. What comes out is a council of old men with very little power, but one that every side has sworn to. The shelling of Kabul stops.
         effects: { AFG.stability: 12, AFG.freedom: 5, IND.stability: 1, world.tension: -2 }
         setFlags: [afghan_peshawar_council]
+        setCountry: { AFG: { government: council of elders } }
       - id: close_frontier
         label: Close the frontier
         description: Mine the passes, move the camps inland and let the Afghans settle it.
@@ -243,15 +249,19 @@ events:
           The passes are closed to everyone except those who know them. In the camps, now a day's drive from home, the religious schools are the only ones with books. The war goes on without witnesses.
         effects: { AFG.stability: -5, AFG.economy: -3, IND.stability: -2, IND.freedom: -2 }
         setFlags: [afghan_frontier_closed]
+        setCountry: { AFG: { government: civil war } }
       - id: protectorate
         label: Send the army to Kabul
         description: End the war by occupying the city, as others have tried before.
+        requires: { any: [{ flag: soviet_union_dissolved }, { not: { flag: soviet_afghan_war } }] }
+        unavailableNote: Moscow's soldiers are still in Afghanistan. Marching to Kabul would mean war with the Union.
         plausibility: speculative
-        plausibilityNote: Speculative; British India fought three wars in Afghanistan.
+        plausibilityNote: Speculative.
         outcomeText: >-
-          The army is in Kabul within three weeks, and is welcomed by the shopkeepers. By the next summer it is guarding roads. In the officers' library at Quetta the books about 1842 are never on the shelf.
+          The army is in Kabul within three weeks, and is welcomed by the shopkeepers. By the next summer it is guarding roads. The first coffins come home to Lahore and Madras, and the officers no longer say when it will end.
         effects: { AFG.stability: 3, AFG.freedom: -5, IND.stability: -5, IND.economy: -3, relations.IND:SUN: -15, world.tension: 4 }
         setFlags: [india_in_kabul]
+        setCountry: { AFG: { government: government under Indian occupation } }
 
   - id: congo_camps_1997
     slot: mobutu_1997
@@ -262,7 +272,7 @@ events:
     requires: { var: COD.government, eq: parliamentary republic }
     title: The camps at Goma
     summary: >-
-      In your world the Congo kept its parliament, and Mobutu never ruled it. But since the genocide in Rwanda more than a million Rwandans have lived in camps on its soil, with the killers among them. Rwanda's army threatens to come and get them.
+      In your world the Congo kept its parliament, and Mobutu never ruled it. But since the genocide in Rwanda more than a million Rwandans have lived in camps on its soil, with the killers among them. Rwanda's army threatens to come in after the killers.
     context:
       whyNow: >-
         Armed men rule the camps, take their share of the food and raid Rwanda at night. Rwanda says that its patience is over. The parliament in Kinshasa is a thousand miles away, and its army has not been paid in full for a year.
@@ -270,10 +280,13 @@ events:
     historiansDebate: >-
       This is a speculative variant. In real history the men who had carried out the genocide controlled the camps in Zaire, and the aid agencies argued bitterly over whether to go on feeding them.
     whatHappened: >-
-      This did not happen in this way. The Congo's elected government of 1960 lasted only months, and Mobutu took power for good in 1965. In the autumn of 1996 Rwanda attacked the camps in Zaire and joined Laurent Kabila's rebels, who took Kinshasa in May 1997. Many refugees were massacred.
+      This did not happen in this way. Mobutu took power in 1965 and ruled for 32 years. In the autumn of 1996 Rwanda attacked the camps in Zaire and joined Laurent Kabila's rebels, who took Kinshasa in May 1997. Many refugees were massacred.
     sources:
       - citation: 'House of Commons, "Great Lakes Region", Hansard, 21 May 1997'
         url: https://api.parliament.uk/historic-hansard/commons/1997/may/21/great-lakes-region
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Mobutu Sese Seko"'
+        url: https://en.wikipedia.org/wiki/Mobutu_Sese_Seko
         accessed: 2026-12-23
       - citation: 'Wikipedia, "First Congo War"'
         url: https://en.wikipedia.org/wiki/First_Congo_War
@@ -287,9 +300,9 @@ events:
         label: Ask for an African force
         description: Let soldiers from South Africa and its neighbours separate the armed men from the families.
         plausibility: speculative
-        plausibilityNote: Speculative; an international force for eastern Zaire was agreed on in November 1996 and never sent in.
+        plausibilityNote: Speculative.
         outcomeText: >-
-          It is slow and dangerous, and some of the armed men slip away into the forest. But most of the families walk home that autumn in one long column. Several hundred of the killers are flown to the court in Arusha.
+          It is slow and dangerous, and some of the armed men slip away into the forest. But most of the families walk home that autumn in one long column. Some of the leaders of the killing are flown to the court in Arusha.
         effects: { COD.stability: 3, COD.freedom: 2, RWA.stability: 6, world.tension: -2 }
         setFlags: [goma_camps_cleared]
       - id: let_rwanda
@@ -298,7 +311,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; in real history Rwanda's army came without being asked.
         outcomeText: >-
-          The camps are empty in a week. The month becomes a year. In the forest to the west people find what is left of those who ran the wrong way, among them many children, and the date that was agreed is no longer mentioned.
+          The camps are empty in a week. The month becomes a year. In the forest to the west people find the bodies of those who fled that way, many of them children, and the date that was agreed is no longer mentioned.
         effects: { COD.stability: -10, COD.freedom: -4, RWA.stability: 2, RWA.freedom: -4, world.tension: 3 }
         setFlags: [rwanda_in_kivu]
       - id: leave_camps
@@ -307,7 +320,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The food comes and the protests are filed. The raids go on in both directions, and each one leaves a village with fewer people in it. In the camps a school class now has children in it who were born there.
+          The food comes and the protests are filed. The raids go on in both directions, and each one leaves a village with fewer people in it. In the camps there are now children who have never seen Rwanda.
         effects: { COD.stability: -5, RWA.stability: -5, world.tension: 2 }
         setFlags: [goma_camps_remain]
 
@@ -324,6 +337,10 @@ events:
     inYourWorld:
       - if: { flag: nixon_china }
         text: Nixon went to China in 1972 and shook Mao's hand. The embassy that was to follow was put off by one president after another.
+      - if: { not: { flag: nixon_china } }
+        text: No American president has ever been to China since Mao took power. The two governments talk through ambassadors in Warsaw, when they talk.
+      - if: { flag: taiwan_vote_postponed }
+        text: Taiwan put off its first vote for a president in 1996 because Washington asked. It has been held at last, and nobody there has forgotten.
       - if: { flag: us_envoy_beijing_1996 }
         text: Clinton's envoy talked to China's leaders for nine hours in 1996. Since then both sides have had a telephone number.
       - if: { flag: taiwan_vote_guarded }
@@ -334,7 +351,7 @@ events:
         text: China has been opening its economy since Mao died. The factories on its coast work for Japan and Europe.
     context:
       whyNow: >-
-        American diplomats meet China's in Warsaw and Geneva, in rooms that belong to others. European and Japanese firms are already there. Taiwan, which now elects its president, asks its old friend not to forget who has been loyal.
+        American diplomats meet China's without flags or titles. Europe and Japan have had embassies there for years. Taiwan asks its old friend not to forget who has been loyal.
       actors: [Bill Clinton, the leaders in Beijing, the president in Taipei, American business, Congress]
     historiansDebate: >-
       This is a speculative variant. In real history the two countries opened relations in 1979, and Washington has kept only unofficial ties with Taiwan since then.
@@ -357,7 +374,7 @@ events:
         label: Recognise both
         description: Open an embassy in Beijing and keep the one in Taipei, and let each of them protest.
         plausibility: speculative
-        plausibilityNote: Speculative; in real history Beijing refused relations with any country that kept an embassy in Taipei.
+        plausibilityNote: Speculative; in real history Beijing opposed any recognition of two Chinas.
         outcomeText: >-
           Both of them protest. Beijing sends the ambassador's papers back unopened. Then, after a year of silence, a trade office with forty telephones opens in a hotel near the Forbidden City, and nobody asks what it is.
         effects: { relations.CHN:USA: 8, CHN.economy: 3, USA.economy: 1, world.tension: 1 }
@@ -368,7 +385,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; it is what the United States did in real history in 1979.
         outcomeText: >-
-          The flag in Taipei comes down in the rain, in front of people who feel that they have been sold. In Beijing the new ambassador is given tea and a list. Ships that have sailed to Osaka for twenty years change their course.
+          The flag in Taipei comes down in the rain, in front of people who feel that they have been sold. In Beijing the new ambassador is given tea and a list. Ships that used to sail past to Osaka change their course.
         effects: { relations.CHN:USA: 30, CHN.economy: 6, USA.economy: 2, relations.TWN:USA: -25, world.tension: -3 }
         setFlags: [us_china_late_embassy]
       - id: keep_faith
@@ -377,7 +394,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          There is a parade in Taipei. In Beijing nobody is surprised, and an order for two hundred aircraft goes to Europe. The largest country on earth and the richest one go on writing to each other by way of Warsaw.
+          There is a parade in Taipei. In Beijing nobody is surprised, and an order for two hundred aircraft goes to Europe. The most populous country on earth and the richest one go on dealing with each other without an embassy.
         effects: { relations.CHN:USA: -10, relations.TWN:USA: 10, world.tension: 2 }
         setFlags: [us_china_strangers]
 
@@ -390,7 +407,7 @@ events:
     requires: { all: [{ flag: yugoslav_wars }, { not: { flag: nato_founded } }] }
     title: Kosovo, and nobody in charge
     summary: >-
-      Serbian forces are burning villages in Kosovo and driving out the Albanians who live there. In your world there is no Western alliance that could act as one. President Clinton must decide what America will do, and with whom.
+      Serbian forces are burning villages in Kosovo and driving out the Albanians who live there. In your world there is no NATO, and no alliance of the whole West that could act as one. President Clinton must decide what America will do, and with whom.
     inYourWorld:
       - if: { flag: bosnia_three_republics }
         text: In Bosnia the great powers gave each army a republic of its own. In Kosovo both sides have understood how such things are won.
@@ -398,16 +415,22 @@ events:
         text: Bosnia still has only the truce of 1995. If Kosovo burns, it will not burn alone.
       - if: { flag: bosnia_embargo_lifted_1995 }
         text: Bosnia's war was left to the armies until 1997. Nobody in Europe wants to watch another one end that way.
+      - if: { flag: bosnia_gorazde_line }
+        text: Four years ago the outside powers let Srebrenica go and drew a line around what was left. Many of today's ministers have not forgiven themselves.
+      - if: { flag: western_union_pact }
+        text: The old pact with Britain, France and the Low Countries was made against Moscow. Nobody can say whether it covers Kosovo.
+      - if: { not: { flag: soviet_union_dissolved } }
+        text: Moscow is still the capital of a Union with half a continent behind it. It has warned that it will not stand by.
     context:
       whyNow: >-
         In the last days thousands have been driven from their homes, and reports speak of masked men who separate out the men of the villages. Italy, Britain and France each have a plan. Moscow says that it would veto a war in the Security Council.
       actors: [Bill Clinton, Tony Blair, Slobodan Milošević, Ibrahim Rugova, the Kosovo Liberation Army]
       background: >-
-        Milošević took away Kosovo's self-rule in 1989. The Albanians, about nine in ten of the people there, first resisted without violence; since 1996 an armed group, the Kosovo Liberation Army, has attacked police and officials.
+        Milošević took away Kosovo's self-rule in 1989. The Albanians, the great majority of the people there, first resisted without violence; since 1996 an armed group, the Kosovo Liberation Army, has attacked police and officials.
     historiansDebate: >-
       This is a speculative variant. In real history NATO went to war as an alliance of nineteen states without a mandate from the UN, and whether that was lawful is disputed. How a looser group of states would have acted cannot be known.
     whatHappened: >-
-      NATO, founded in 1949, bombed Yugoslavia from 24 March to 10 June 1999. In those weeks some 850,000 Albanians were driven out of Kosovo or fled. About 13,500 people were killed or went missing between 1998 and 2000, most of them Albanian civilians. The UN then took over the province, and more than 160,000 Serbs fled.
+      This did not happen in this way. NATO bombed Yugoslavia from 24 March to 10 June 1999. In those weeks some 850,000 Albanians were driven out of Kosovo or fled. About 13,500 people were killed or went missing between 1998 and 2000, most of them Albanian civilians. The UN then took over the province, and more than 160,000 Serbs fled.
     sources:
       - citation: 'House of Commons, "Kosovo", Hansard, 23 March 1999'
         url: https://api.parliament.uk/historic-hansard/commons/1999/mar/23/kosovo
@@ -427,7 +450,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; it is close to what NATO did in real history.
         outcomeText: >-
-          Four air forces with four commands bomb the same bridge on the same night. It takes until August. Kosovo has been emptied and half filled again by then, and in every capital there is an inquiry into who gave which order.
+          Four air forces with four commands bomb Yugoslavia, and nobody keeps a common list of targets. It takes until August. Kosovo has been emptied and half filled again by then, and thousands of its people are dead.
         effects: { YUG.stability: -12, YUG.economy: -14, YUG.military: -10, USA.stability: -2, relations.USA:YUG: -40, relations.SUN:USA: -15, world.tension: 6 }
         setFlags: [kosovo_coalition_war]
         startWar: { id: kosovo_war, sides: [[USA, GBR, FRA, ITA], [YUG]], casualties: 16000 }
@@ -437,7 +460,7 @@ events:
         label: Work through the Security Council
         description: Find a text that Moscow can live with, and send observers.
         plausibility: speculative
-        plausibilityNote: Speculative; critics of the war asked for a return to the UN in real history.
+        plausibilityNote: Speculative; in real history critics of the war said that it defied the UN Charter.
         outcomeText: >-
           The text takes seven weeks. The observers arrive in white cars and write down what has been done. By the winter a third of the Albanians have gone over the mountains, and most of them do not come back.
         effects: { YUG.stability: -4, YUG.freedom: -4, relations.SUN:USA: 6, relations.USA:YUG: -10, world.tension: 2 }
@@ -446,7 +469,7 @@ events:
         label: Take the people in
         description: Send no soldiers, and fly out every Albanian who wants to leave.
         plausibility: speculative
-        plausibilityNote: Speculative; in real history tens of thousands of refugees were flown out of Macedonia in 1999.
+        plausibilityNote: Speculative.
         outcomeText: >-
           The aircraft fly for four months. Families from Prizren learn the words for snow and bus in Winnipeg, Leeds and Milwaukee. Milošević has what he wanted, a Kosovo with few Albanians in it, and the whole world has helped him to it with the best intentions.
         effects: { YUG.stability: 1, YUG.freedom: -6, USA.freedom: 1, relations.USA:YUG: -15, world.tension: 1 }
@@ -467,7 +490,7 @@ events:
         A president elected only by the people of Taiwan can hardly claim to speak for all of China. Some in Taipei say openly that this is the point. Beijing has no embassy in Washington through which to complain, and has chosen another way.
       actors: [Bill Clinton, the government in Taipei, the leaders in Beijing, the voters of Taiwan]
     historiansDebate: >-
-      This is a speculative variant. In real history Washington had broken off official relations with Taiwan in 1979, and deliberately left it open whether it would fight for the island.
+      This is a speculative variant. In real history Washington broke off official relations with Taiwan in 1979. It went on selling it weapons, but was no longer its ally.
     whatHappened: >-
       This did not happen in this way. The United States recognised Beijing in 1979. When China fired missiles near Taiwan's ports in March 1996, before the island's first direct presidential election, Clinton sent two aircraft carrier groups. The vote took place on 23 March.
     sources:
@@ -485,7 +508,7 @@ events:
     options:
       - id: ships_and_vote
         label: Send ships, and cheer the vote
-        description: Put the fleet between the island and the mainland, and treat the winner as the president of Taiwan.
+        description: Put the fleet between the island and the mainland, and congratulate whoever wins.
         plausibility: speculative
         plausibilityNote: Speculative; in real history Washington sent ships to an island that it did not officially recognise.
         outcomeText: >-
@@ -498,7 +521,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The vote is put off for a year for technical reasons. Students sit down in front of the presidential palace with candles. The missiles stop, and in Beijing someone notes how little it took.
+          The vote is put off for technical reasons. Students sit down in front of the presidential palace with candles. The missiles stop, and in Beijing someone notes how little it took.
         effects: { TWN.freedom: -8, TWN.stability: -5, relations.TWN:USA: -12, relations.CHN:USA: 5, world.tension: -1 }
         setFlags: [taiwan_vote_postponed]
       - id: call_beijing

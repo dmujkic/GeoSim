@@ -116,12 +116,28 @@ describe('EventWindow', () => {
   });
 
   it('hides the historical marker unless asked, and labels speculative options', async () => {
-    await setup(berlinEvent);
+    const other = berlinEvent.options.find((o) => !o.historical)!;
+    const extra = { ...other, id: 'debated', label: 'Also debated', plausibility: 'real' as const };
+    await setup({ ...berlinEvent, options: [...berlinEvent.options, extra] });
     expect(el.querySelector('.historical')).toBeNull();
     expect(el.querySelector('.speculative')?.textContent).toContain('What if');
     fixture.destroy();
     await setup(berlinEvent, true);
     expect(el.querySelector('.historical')?.textContent).toContain('Historical');
+  });
+
+  it('gives no hints where only one option was really debated, until history is revealed', async () => {
+    const oneReal = { ...occupationEvent, options: occupationEvent.options.map((o) => ({ ...o, plausibility: o.historical ? ('real' as const) : ('speculative' as const), proposedBy: 'Somebody', plausibilityNote: 'A telling note.' })) };
+    await setup(oneReal);
+    await click('.read-more');
+    expect(el.querySelector('.speculative')).toBeNull();
+    expect(el.textContent).not.toContain('Proposed by');
+    expect(el.textContent).not.toContain('A telling note.');
+    expect(el.querySelector('.only-one')?.textContent).toContain('only one of these options');
+    fixture.destroy();
+    await setup(oneReal, true);
+    expect(el.querySelector('.only-one')).toBeNull();
+    expect(el.querySelector('.speculative')).not.toBeNull();
   });
 
   it('lets the player peek at the historical option for this event only', async () => {

@@ -36,7 +36,8 @@ How GeoSim events and encyclopedia entries are written, sourced and checked. The
 
 - At least two options are `plausibility: real` (really proposed or debated at the time, ideally with
   `proposedBy`), or the alternatives are all labelled `speculative`, so "What if" badges never give away
-  the historical option. The validator warns otherwise.
+  the historical option. If the sources really show only one, label it truthfully: the app then hides the badges, `proposedBy` and the notes until
+  the player asks for history, and says why. Never stretch a source to make a second option `real`.
 - `plausibilityNote` explains who argued for an option, or why it is speculative.
 - `outcomeText` of a non-historical option describes a plausible consequence; it must not contradict the
   sources. Variant and systemic events say in `whatHappened` that they did not happen.

@@ -75,12 +75,12 @@ events:
         setFlags: [putin_president]
       - id: aksyonenko
         label: Name Nikolai Aksyonenko
-        description: Put the railway minister in the prime minister's chair, and make him the heir.
-        proposedBy: People in Yeltsin's inner circle, among them his daughter Tatyana Dyachenko
+        description: Put a railwayman, now first deputy prime minister, in the prime minister's chair, and make him the heir.
+        proposedBy: By some accounts, people close to Yeltsin in May 1999, among them his daughter Tatyana Dyachenko
         plausibility: real
-        plausibilityNote: Yeltsin considered Aksyonenko for prime minister in May 1999, and he was talked of as an heir. Others around Yeltsin, led by Anatoly Chubais, opposed him.
+        plausibilityNote: Yeltsin considered Aksyonenko for prime minister in May 1999, and he was rumoured to be the heir. By the same accounts Anatoly Chubais and his allies opposed him.
         outcomeText: >-
-          He knows every station in Russia and nobody in the villages. The state's television teaches them to know him. He wins narrowly in the summer, and the men who run the great companies sleep well.
+          He knows every station in Russia, and hardly a voter knows him. The state's television sets to work. He wins narrowly in the summer, and the men who run the great companies sleep well.
         effects: { SUN.stability: 3, SUN.freedom: -2, SUN.economy: 2, relations.SUN:USA: 2 }
         setFlags: [aksyonenko_president]
       - id: open_race

@@ -76,6 +76,9 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
         <h3>Your options</h3>
       }
 
+      @if (hintsGiveAway()) {
+        <p class="note only-one">Our sources show only one of these options being seriously considered at the time. We don't say which, because that would give history away.</p>
+      }
       <ol class="options">
         @for (option of event().options; track option.id; let i = $index) {
           <li>
@@ -84,7 +87,7 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
               <span class="label">{{ option.label }}</span>
               @if (revealed() && option.historical) {
                 <span class="historical">Historical</span>
-              } @else if (option.plausibility === 'speculative') {
+              } @else if (option.plausibility === 'speculative' && !hintsGiveAway()) {
                 <span class="speculative">What if</span>
               }
             </button>
@@ -93,10 +96,10 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
             }
             @if (expanded()) {
               <p class="option-desc"><app-linked-text [text]="option.description" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
-              @if (option.proposedBy; as proposedBy) {
+              @if (!hintsGiveAway() && option.proposedBy; as proposedBy) {
                 <p class="proposed">Proposed by <app-linked-text [text]="proposedBy" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
               }
-              @if (option.plausibilityNote; as note) {
+              @if (!hintsGiveAway() && option.plausibilityNote; as note) {
                 <p class="note"><app-linked-text [text]="note" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
               }
             }
@@ -162,6 +165,11 @@ export class EventWindow {
   /** The player asked to see the historical option for this event only; resets with each new event. */
   private readonly peeked = linkedSignal<EventDef, boolean>({ source: this.event, computation: () => false });
   protected readonly revealed = computed(() => this.showHistorical() || this.peeked());
+  /** Only one option was really debated, so "What if", "Proposed by" and the notes would point at history's choice. */
+  protected readonly hintsGiveAway = computed(() => {
+    const { options } = this.event();
+    return !this.revealed() && options.length > 1 && options.some((o) => o.historical) && options.filter((o) => o.plausibility === 'real').length === 1;
+  });
   protected readonly canPeek = computed(() => !this.revealed() && this.event().options.some((o) => o.historical));
 
   private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
