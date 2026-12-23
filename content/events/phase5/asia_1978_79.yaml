@@ -73,6 +73,16 @@ events:
     requires: { flag: nixon_china }
     title: Recognising Beijing
     summary: Secret talks in Beijing are ready to conclude. Full relations with the People's Republic mean ending recognition of Taiwan and its defence treaty.
+    inYourWorld:
+      - if: { flag: jiang_qing_ruled }
+        text: >-
+          Jiang Qing ruled China for more than a year after Mao and called his meeting with Nixon a
+          mistake. Deng Xiaoping, back in power since the army removed her, wants an agreement before
+          anyone can stop him.
+      - if: { flag: china_early_reforms }
+        text: >-
+          China has been opening its markets since Mao died. American companies are already in Beijing,
+          and they are asking why there is no embassy.
     context:
       whyNow: >-
         In the spring of 1978 Carter decided to proceed with normalisation, and the head of the American liaison
@@ -140,6 +150,10 @@ events:
         text: >-
           Washington put off normalising ties with Beijing in your world. Deng Xiaoping has no new American
           friendship to lean on, and an attack on Moscow's Vietnamese ally would leave China more alone.
+      - if: { flag: china_kept_maos_course }
+        text: >-
+          Mao's heirs have changed little since his death. The army still fights by his handbook, and its
+          generals are eager to show that it works.
     context:
       whyNow: >-
         In 1978 Vietnam invaded and occupied Cambodia, ending the rule of the Khmer Rouge. In January 1979 Deng
