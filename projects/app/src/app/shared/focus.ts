@@ -16,3 +16,15 @@ export function trapTab(container: HTMLElement, e: KeyboardEvent): void {
     (e.shiftKey ? last : first).focus();
   }
 }
+
+/** Focuses the heading of a panel in the side column (on phones, the sheet) and shows the panel from its top. */
+export function focusFromTop(heading: HTMLElement): void {
+  heading.focus({ preventScroll: true });
+  showFromTop(heading);
+}
+
+/** The side column keeps its scroll position when one panel replaces another; without this the new one opens halfway down. */
+export function showFromTop(el: HTMLElement): void {
+  const side = el.closest('.side');
+  if (side) side.scrollTop = 0;
+}

@@ -115,6 +115,19 @@ test('a timeline can be exported, deleted and imported again', async ({ page }) 
   await expect(page.getByText('You followed history exactly.')).toBeVisible();
 });
 
+test('Tab stays inside a dialog, and closing one opened from the map returns focus to the page', async ({ page }) => {
+  await begin(page);
+  await expect.poll(() => page.locator('path.unit.has-country').count()).toBeGreaterThan(0);
+  await page.locator('path.unit.has-country').first().click({ force: true });
+  await expect(page.getByRole('dialog')).toBeVisible();
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press(i < 8 ? 'Tab' : 'Shift+Tab');
+    expect(await page.evaluate(() => document.activeElement?.closest('[role="dialog"]') !== null)).toBe(true);
+  }
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#event-title')).toBeFocused();
+});
+
 test('a broken import file gets a clear message', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel('Import a timeline file').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"hello": 1}') });
@@ -198,6 +211,22 @@ test.describe('on a phone', () => {
     await page.getByRole('button', { name: 'Read the full context ⤢', exact: true }).click();
     await expect(page.locator('section.event-window.expanded')).toBeVisible();
     await expectCreditUncovered(page);
+  });
+
+  test('real content: each panel of the sheet opens at its top', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: /^Begin in / }).click();
+    const inSheet = async (heading: string) => {
+      const title = page.locator(heading);
+      await expect(title).toBeFocused();
+      await expect.poll(async () => (await title.boundingBox())!.y - (await page.locator('.side').boundingBox())!.y).toBeGreaterThanOrEqual(0);
+    };
+    await inSheet('#event-title');
+    await page.locator('.option').first().click();
+    await page.getByRole('button', { name: 'Confirm', exact: true }).click();
+    await inSheet('#result-title');
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await inSheet('#event-title');
   });
 
   test('the About dialog leaves the wrapped credit line uncovered', async ({ page }) => {

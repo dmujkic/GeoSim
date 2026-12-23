@@ -1,7 +1,7 @@
 import { afterNextRender, afterRenderEffect, Component, computed, effect, ElementRef, inject, Injector, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
 import { optionAvailable, worldNotes, type CodexEntry, type CountryInfo, type EventDef, type OptionDef, type WorldState } from '@geosim/engine';
 import { LinkedText } from '../shared/linked-text';
-import { trapTab } from '../shared/focus';
+import { focusFromTop, showFromTop, trapTab } from '../shared/focus';
 import { reportErrorUrl } from '../shared/report-url';
 import { DialogService } from '../shell/dialog.service';
 
@@ -58,6 +58,7 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
       }
 
       @if (expanded()) {
+        <ng-content select="[data-locator]" />
         @if (event().context; as context) {
           <h3>Why now?</h3>
           <p><app-linked-text [text]="context.whyNow" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
@@ -186,7 +187,8 @@ export class EventWindow {
       this.event();
       untracked(() => {
         const active = document.activeElement;
-        if (active === null || active === document.body || this.host.nativeElement.contains(active)) this.title().nativeElement.focus();
+        if (active === null || active === document.body || this.host.nativeElement.contains(active)) focusFromTop(this.title().nativeElement);
+        else showFromTop(this.host.nativeElement);
       });
     });
   }

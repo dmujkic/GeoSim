@@ -56,10 +56,21 @@ function checkPremises(event: EventDef, world: WorldState, check: PremiseCheck, 
   }
 }
 
+/** Another option than history's at one event. */
+interface Deviation {
+  eventId: string;
+  optionId: string;
+}
+
 interface Step {
   eventId: string;
   optionIds: string[];
   historicalId: string;
+  /** The option this path took. */
+  chosenId: string;
+  event: EventDef;
+  /** The world as the decision was made. Worlds are never changed in place, so a path can be resumed from here. */
+  world: WorldState;
 }
 
 function checkAmbiguity(world: WorldState, content: ContentBundle, found: Set<string>): void {
@@ -76,17 +87,16 @@ function checkAmbiguity(world: WorldState, content: ContentBundle, found: Set<st
 }
 
 /**
- * Play one path. `deviation` swaps the option at one step; every other step takes the historical option.
+ * Play one path. `deviation` swaps the option at one event; every other event takes the historical option.
  * `start` is a world continued from the phase before; by default the phase starts from history.
  */
 function runPath(
   content: ContentBundle,
   phaseId: number,
   ambiguities: Set<string>,
-  deviation?: { step: number; optionId: string; eventId?: string },
+  deviation?: Deviation,
   start?: WorldState,
   premises?: { check: PremiseCheck; cause: string },
-  then?: { eventId: string; optionId: string; branchesSeen: Set<string> },
 ): { steps: Step[]; world: WorldState; facts: Map<string, Set<string>> } {
   let w = start ?? createWorld(content, phaseId);
   const steps: Step[] = [];
@@ -102,31 +112,47 @@ function runPath(
     }
     facts.set(next.event.id, new Set(next.world.flags.filter((f) => factIds.has(f))));
     const historicalId = historicalOption(next.event).id;
-    // A deviation names its event when it can (each event fires at most once in a phase), because an
-    // earlier choice can shift the steps. It is skipped if an earlier choice on this path closed the option.
+    // A deviation names its event (each event fires at most once in a phase), because an earlier choice can
+    // shift the steps. It is skipped if an earlier choice on this path closed the option.
     const deviated = next.event.options.find((o) => o.id === deviation?.optionId);
-    const deviate = deviation && (deviation.eventId === undefined ? deviation.step === steps.length : deviation.eventId === next.event.id) && deviated !== undefined && optionAvailable(next.world, deviated);
-    let optionId = deviate ? deviation.optionId : historicalId;
-    if (then && next.event.id === then.eventId) {
-      const chosen = next.event.options.find((o) => o.id === then.optionId);
-      if (chosen && optionAvailable(next.world, chosen)) {
-        optionId = chosen.id;
-        const branch = outcomeBranch(next.world, chosen);
-        if (branch !== undefined) then.branchesSeen.add(`${next.event.id}:${chosen.id}:${branch}`);
-      }
-    }
+    const deviate = deviation && deviation.eventId === next.event.id && deviated !== undefined && optionAvailable(next.world, deviated);
+    const optionId = deviate ? deviation.optionId : historicalId;
     // Options closed in this world are not choosable, so a deviation to one is not a path.
     const available = next.event.options.filter((o) => optionAvailable(next.world, o)).map((o) => o.id);
-    steps.push({ eventId: next.event.id, optionIds: available, historicalId });
+    steps.push({ eventId: next.event.id, optionIds: available, historicalId, chosenId: optionId, event: next.event, world: next.world });
     w = choose(next.world, next.event, optionId);
   }
   return { steps, world: w, facts };
 }
 
 /**
+ * The path `run` (played with `deviation`), but taking `then.optionId` when `then.eventId` comes up. Up to that
+ * event the two paths are the same, so it resumes from there; null when they are the same all the way (the event
+ * never comes up, or the option is closed or already taken). The steps returned are those after the event.
+ */
+function resumePath(
+  content: ContentBundle,
+  phaseId: number,
+  ambiguities: Set<string>,
+  run: { steps: Step[] },
+  then: { eventId: string; optionId: string },
+  deviation?: Deviation,
+  premises?: { check: PremiseCheck; cause: string },
+  branchesSeen?: Set<string>,
+): { steps: Step[]; world: WorldState } | null {
+  const step = run.steps.find((s) => s.eventId === then.eventId);
+  const option = step?.event.options.find((o) => o.id === then.optionId);
+  if (!step || !option || !optionAvailable(step.world, option)) return null;
+  const branch = outcomeBranch(step.world, option);
+  if (branch !== undefined) branchesSeen?.add(`${then.eventId}:${option.id}:${branch}`);
+  if (step.chosenId === option.id) return null;
+  return runPath(content, phaseId, ambiguities, deviation, choose(step.world, step.event, option.id), premises);
+}
+
+/**
  * Events with no counterpart in history (systemic events, echoes, variants) fire only on paths that already
  * left it, and a plain path always takes their first option. For each such event on `steps`, the other
- * options, so a path can choose them too (played with `then`).
+ * options, so a path can choose them too (played with `resumePath`).
  */
 function offHistoryChoices(steps: Step[], historyIds: Set<string>): { eventId: string; optionId: string }[] {
   return steps.flatMap((s) => (historyIds.has(s.eventId) ? [] : s.optionIds.filter((o) => o !== s.historicalId).map((optionId) => ({ eventId: s.eventId, optionId }))));
@@ -150,17 +176,17 @@ function previousPhaseEnds(content: ContentBundle, phaseId: number, memo = endsB
   const historyIds = new Set(base.steps.map((s) => s.eventId));
   const ends: { world: WorldState; choice?: string }[] = [{ world: base.world }];
   // A path's end, and the ends of the same path with another option at each event history does not reach.
-  const addEnds = (choice: string, deviation?: { step: number; optionId: string }, start?: WorldState) => {
+  const addEnds = (choice: string, deviation?: Deviation, start?: WorldState) => {
     const run = runPath(content, previous.id, ignore, deviation, start && createWorld(content, previous.id, start));
     ends.push({ world: run.world, choice });
     for (const then of offHistoryChoices(run.steps, historyIds)) {
-      const alt = runPath(content, previous.id, ignore, deviation, start && createWorld(content, previous.id, start), undefined, { ...then, branchesSeen: new Set() });
+      const alt = resumePath(content, previous.id, ignore, run, then, deviation) ?? run;
       ends.push({ world: alt.world, choice: `${choice}, then ${then.eventId}:${then.optionId}` });
     }
   };
-  base.steps.forEach((step, i) => {
+  base.steps.forEach((step) => {
     for (const optionId of step.optionIds) {
-      if (optionId !== step.historicalId) addEnds(`${step.eventId}:${optionId}`, { step: i, optionId });
+      if (optionId !== step.historicalId) addEnds(`${step.eventId}:${optionId}`, { eventId: step.eventId, optionId });
     }
   });
   for (const earlier of previousPhaseEnds(content, previous.id, memo)) {
@@ -209,42 +235,39 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
     anyFired.add(s.eventId);
   }
 
-  baseline.forEach((step, i) => {
-    for (const optionId of step.optionIds) {
-      if (optionId === step.historicalId) continue;
-      const cause = `${step.eventId}:${optionId}`;
-      try {
-        const run = runPath(content, phaseId, ambiguities, { step: i, optionId }, undefined, { check, cause });
-        for (const s of run.steps) anyFired.add(s.eventId);
-        // Events this path reaches but history does not: choose each of their other options as well.
-        for (const then of offHistoryChoices(run.steps, baselineFired)) {
-          const thenCause = `${cause}, then ${then.eventId}:${then.optionId}`;
-          try {
-            for (const s of runPath(content, phaseId, ambiguities, { step: i, optionId }, undefined, { check, cause: thenCause }, { ...then, branchesSeen: new Set() }).steps) anyFired.add(s.eventId);
-          } catch (e) {
-            errors.push(`Path with ${thenCause} failed: ${(e as Error).message}`);
-          }
-        }
-      } catch (e) {
-        errors.push(`Path with ${cause} failed: ${(e as Error).message}`);
-      }
-    }
-  });
-
-  // Outcome branches apply in worlds that already differ from history: choose each option that has branches
-  // after every single deviation (and on history), so their effects and texts are checked too.
+  // Outcome branches apply in worlds that already differ from history: choose each option that has branches on
+  // history, after every single deviation and in every continued world, so their effects and texts are checked too.
   const branchesSeen = new Set<string>();
-  const withBranches = content.events.filter((e) => e.phase === phaseId).flatMap((e) => e.options.filter((o) => o.branches).map((o) => ({ event: e, option: o })));
-  const firsts: ({ step: number; optionId: string; eventId: string } | undefined)[] = [undefined];
-  baseline.forEach((step, i) => step.optionIds.forEach((optionId) => optionId !== step.historicalId && firsts.push({ step: i, optionId, eventId: step.eventId })));
-  for (const { event, option } of withBranches) {
-    for (const first of firsts) {
-      const cause = first ? `${baseline[first.step]!.eventId}:${first.optionId}, then ${event.id}:${option.id}` : `${event.id}:${option.id}`;
+  const withBranches = content.events.filter((e) => e.phase === phaseId).flatMap((e) => e.options.filter((o) => o.branches).map((o) => ({ eventId: e.id, optionId: o.id })));
+
+  /** Plays one path, then again with each other option of the events only it reaches, and with each option that has branches. */
+  const explore = (cause: string | undefined, deviation?: Deviation, start?: () => WorldState, what = `Path with ${cause ?? 'history'}`): void => {
+    let run: ReturnType<typeof runPath>;
+    try {
+      run = runPath(content, phaseId, ambiguities, deviation, start?.(), cause === undefined ? undefined : { check, cause });
+    } catch (e) {
+      errors.push(`${what} failed: ${(e as Error).message}`);
+      return;
+    }
+    for (const s of run.steps) anyFired.add(s.eventId);
+    const resume = (then: { eventId: string; optionId: string }): Step[] => {
+      const thenCause = `${cause === undefined ? '' : `${cause}, then `}${then.eventId}:${then.optionId}`;
       try {
-        runPath(content, phaseId, ambiguities, first, undefined, { check, cause }, { eventId: event.id, optionId: option.id, branchesSeen });
+        return resumePath(content, phaseId, ambiguities, run, then, deviation, { check, cause: thenCause }, branchesSeen)?.steps ?? [];
       } catch (e) {
-        errors.push(`Path with ${cause} failed: ${(e as Error).message}`);
+        errors.push(`Path with ${thenCause} failed: ${(e as Error).message}`);
+        return [];
       }
+    };
+    // Events this path reaches but history does not: choose each of their other options as well.
+    for (const then of offHistoryChoices(run.steps, baselineFired)) for (const s of resume(then)) anyFired.add(s.eventId);
+    for (const then of withBranches) resume(then);
+  };
+
+  explore(undefined);
+  for (const step of baseline) {
+    for (const optionId of step.optionIds) {
+      if (optionId !== step.historicalId) explore(`${step.eventId}:${optionId}`, { eventId: step.eventId, optionId });
     }
   }
   let ends: { world: WorldState; choice?: string }[] = [];
@@ -253,40 +276,17 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   } catch (e) {
     errors.push(`Exploring phase ${phaseId - 1} for continued worlds failed: ${(e as Error).message}`);
   }
-  for (const { event, option } of withBranches) {
-    for (const end of ends) {
-      const cause = `${end.choice ? `${end.choice} (an earlier phase)` : `history in phase ${phaseId - 1}`}, then ${event.id}:${option.id}`;
-      try {
-        runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end.world), { check, cause }, { eventId: event.id, optionId: option.id, branchesSeen });
-      } catch (e) {
-        errors.push(`Path with ${cause} failed: ${(e as Error).message}`);
-      }
-    }
-  }
-  const unseenBranches = withBranches.flatMap(({ event, option }) =>
-    (option.branches ?? []).flatMap((_, i) => (branchesSeen.has(`${event.id}:${option.id}:${i}`) ? [] : [{ eventId: event.id, message: `Branch ${i + 1} of option "${option.id}" never applies on any explored path` }])),
-  );
-
   // Worlds continued from the phase before reach events (such as variants) that history alone does not.
   // Choices from every earlier phase are carried forward (see previousPhaseEnds); after the start, history.
   ends.forEach((end, i) => {
-    try {
-      const cause = end.choice ? `${end.choice} (an earlier phase)` : `history in phase ${phaseId - 1}`;
-      const run = runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end.world), { check, cause });
-      for (const s of run.steps) anyFired.add(s.eventId);
-      for (const then of offHistoryChoices(run.steps, baselineFired)) {
-        const thenCause = `${cause}, then ${then.eventId}:${then.optionId}`;
-        try {
-          for (const s of runPath(content, phaseId, ambiguities, undefined, createWorld(content, phaseId, end.world), { check, cause: thenCause }, { ...then, branchesSeen: new Set() }).steps) anyFired.add(s.eventId);
-        } catch (e) {
-          errors.push(`Path with ${thenCause} failed: ${(e as Error).message}`);
-        }
-      }
-    } catch (e) {
-      errors.push(`Continuing from phase ${phaseId - 1} (world ${i + 1}) failed: ${(e as Error).message}`);
-    }
+    const cause = end.choice ? `${end.choice} (an earlier phase)` : `history in phase ${phaseId - 1}`;
+    explore(cause, undefined, () => createWorld(content, phaseId, end.world), `Continuing from phase ${phaseId - 1} (world ${i + 1})`);
   });
 
+  const unseenBranches = withBranches.flatMap(({ eventId, optionId }) => {
+    const branches = content.events.find((e) => e.id === eventId)?.options.find((o) => o.id === optionId)?.branches ?? [];
+    return branches.flatMap((_, i) => (branchesSeen.has(`${eventId}:${optionId}:${i}`) ? [] : [{ eventId, message: `Branch ${i + 1} of option "${optionId}" never applies on any explored path` }]));
+  });
   const unseenNotes = content.events
     .filter((e) => e.phase === phaseId)
     .flatMap((e) => (e.inYourWorld ?? []).flatMap((_, i) => (check.notesSeen.has(`${e.id}:${i}`) ? [] : [{ eventId: e.id, message: `"In your world" note ${i + 1} never applies on any explored path` }])));

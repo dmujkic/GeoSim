@@ -74,9 +74,13 @@ export function hasFlag(world: WorldState, flag: string): boolean {
   return world.flags.includes(flag);
 }
 
-/** World state and content are plain JSON, so a JSON round-trip is a safe deep copy. */
+/** Deep copy of plain JSON data (world state and content), leaving out undefined properties as JSON does. */
 export function clone<T>(v: T): T {
-  return JSON.parse(JSON.stringify(v)) as T;
+  if (typeof v !== 'object' || v === null) return v;
+  if (Array.isArray(v)) return v.map(clone) as T;
+  const copy: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(v)) if (value !== undefined) copy[key] = clone(value);
+  return copy as T;
 }
 
 export function clamp(v: number, lo: number, hi: number): number {

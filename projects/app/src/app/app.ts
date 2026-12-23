@@ -67,7 +67,19 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                 @switch (game.status()) {
                   @case ('event') {
                     @if (game.currentEvent(); as event) {
-                      <app-event-window [event]="event" [world]="game.world()" [countries]="game.content()?.countries ?? []" [codex]="game.content()?.codex ?? []" [showHistorical]="settings.settings().showHistorical" [contentVersion]="game.content()?.version ?? ''" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)" />
+                      <app-event-window [event]="event" [world]="game.world()" [countries]="game.content()?.countries ?? []" [codex]="game.content()?.codex ?? []" [showHistorical]="settings.settings().showHistorical" [contentVersion]="game.content()?.version ?? ''" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)">
+                        @if (eventExpanded() && marker() && borders().length) {
+                          <app-world-map
+                            data-locator
+                            [locator]="true"
+                            [units]="borders()"
+                            [world]="world"
+                            [mapUnits]="game.content()?.mapUnits ?? []"
+                            [countries]="game.content()?.countries ?? []"
+                            [marker]="marker()"
+                          />
+                        }
+                      </app-event-window>
                     }
                   }
                   @case ('result') {
@@ -108,7 +120,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
     }
     </div>
     <app-dialog-outlet />
-    <p class="credits" #credits>Borders: CShapes 2.0 (ETH Zürich), CC BY-NC-SA 4.0 · <button type="button" class="link-btn" (click)="dialogs.open({ kind: 'about' })">About the map data</button></p>
+    <p class="credits" #credits>Borders: CShapes 2.0 (ETH Zürich), CC BY-NC-SA 4.0 · <button type="button" class="link-btn" (click)="dialogs.open({ kind: 'about' })">Map data and licence</button></p>
   `,
 })
 export class App {
