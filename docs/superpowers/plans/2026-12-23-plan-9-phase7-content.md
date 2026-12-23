@@ -13,7 +13,7 @@ last phase; the app finds the last phase from the content, so its end-of-game li
 **Beyond the spec:** the design spec (§2, §3) ends the game in 1991 with six phases. The owner chose this seventh phase on
 2026-12-23. Task 1 updates the spec.
 
-**Status:** the owner has decided the open questions (see below); task 1 is done; tasks 2 (batch A, content 0.14.0) and 3 (batch B, content 0.15.0) are done; task 4 (batch C) is next. Baseline: `main` at content 0.13.0, 211 events.
+**Status:** the owner has decided the open questions (see below); task 1 is done; tasks 2 (batch A, content 0.14.0), 3 (batch B, content 0.15.0), 4 (batch C, content 0.16.0) and 5 are done; the release waits for the owner's word. Baseline: `main` at content 0.13.0, 211 events.
 
 ---
 
@@ -282,17 +282,25 @@ it, and two where it does not.
   `oslo_frozen_1995` (30), the Afghan and Taliban choices (24, 31), `suharto_stepped_down` and `indonesia_currency_board` (27), the Taiwan choices (29), the union elections (U7).
 
 ### Task 4: Batch C (1998–2001)
-- [ ] The same for events 22–31 with U7, G1, I1 and Q1, and the systemic events.
-- [ ] The end: event 31 and the final report. The last events' choices change nothing later, so their outcome texts and the report must carry
+- [x] The same for events 22–31 with U7, G1, I1 and Q1, and the systemic events.
+- [x] The end: event 31 and the final report. The last events' choices change nothing later, so their outcome texts and the report must carry
   them. Consider a closing passage in the report that looks back over all seven phases.
 
+**Batch C as built:** 10 anchors (events 22–31) and the echo `pakistan_answer_1998`; 7 variants: U7 (`union_leader_1999`), G1 (`two_germanys_1999`), I1 (`one_india_1998`), Q1 (`kuwait_held_1998`),
+`kosovo_alone_1999`, `holy_land_2000` (no Oslo accord) and `autumn_2001` (no attack on New York, so that every game has an ending); 2 systemic events (`loose_warheads_1990s`, `breaking_away_1990s`).
+
+- `september_11_2001` comes only to worlds that had the embassy bombings of 1998. It stops in December 2001 and names no later war.
+- In 200 games far from history (45% historical choices) players get 9.6 of history's 11 events in these years, and 6 in the worst game.
+- Along history tension stays between 35 and 43 until the summer of 1998, reaches 56 with Kosovo and ends at 62.
+- A full game from 1945 in which the Union survives was played (180 decisions). All of its phase 7 texts were read, and of the earlier phases the "In your world" notes.
+
 ### Task 5: Consequences, tuning, release
-- [ ] Every alternative changes a later event; the phase 6 list above is read; standing warnings are explained in the follow-ups.
-- [ ] Historical drift is plausible: tension low through the 1990s, rising in 1999 and 2001; peace marked by Bosnia, Rwanda and the Congo.
-- [ ] Browser tests: phase 7 from history to the end of the game, and phase 6 continued into phase 7. The phase 6 test that expects
+- [x] Every alternative changes a later event; the phase 6 list above is read; standing warnings are explained in the follow-ups.
+- [x] Historical drift is plausible: tension low through the 1990s, rising in 1999 and 2001; peace marked by Bosnia, Rwanda and the Congo.
+- [x] Browser tests: phase 7 from history to the end of the game, and phase 6 continued into phase 7. The phase 6 test that expects
   "This was the last phase" moves to phase 7.
-- [ ] Play one full game from 1945 in a world where the Soviet Union survives, reading every text.
-- [ ] A final review of the whole branch, `docs/research/phase7-fact-check.md`, README, follow-ups, full chain, pull request.
+- [x] Play one full game from 1945 in a world where the Soviet Union survives, reading every text.
+- [x] A final review of the whole branch, `docs/research/phase7-fact-check.md`, README, follow-ups, full chain, pull request.
 
 ## Risks
 

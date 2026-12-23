@@ -54,7 +54,7 @@ events:
         url: https://en.wikipedia.org/wiki/Rambouillet_Agreement
         accessed: 2026-12-23
     codexLinks: [kosovo, slobodan_milosevic, tony_blair, nato]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: bomb
         label: Bomb without a UN mandate
@@ -75,7 +75,7 @@ events:
         description: Hold the bombers, bring in Moscow and look for a peace that Belgrade can sign.
         proposedBy: Moscow, and critics of the war in Western parliaments
         plausibility: real
-        plausibilityNote: In the Commons on 23 March members objected that the war had no mandate from the UN.
+        plausibilityNote: In the Commons on 23 March Tony Benn objected that the war defied the UN Charter.
         outcomeText: >-
           Moscow finds a form of words, and Milošević finds another. Observers in white cars return for the summer. Behind them village after village goes on burning, and by the winter a third of
           the Albanians have gone over the mountains.
@@ -131,7 +131,7 @@ events:
         url: https://en.wikipedia.org/wiki/Republic_of_Kosova
         accessed: 2026-12-23
     codexLinks: [kosovo, slobodan_milosevic]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: self_rule
         label: Give Kosovo its own government
@@ -203,7 +203,7 @@ events:
         url: https://en.wikipedia.org/wiki/International_Force_East_Timor
         accessed: 2026-12-23
     codexLinks: [east_timor, un_security_council]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: let_them_in
         label: Let a foreign force in
@@ -245,7 +245,7 @@ events:
     requires: { all: [{ flag: germany_divided }, { not: { flag: germany_unified } }, { not: { flag: germany_neutral_1952 } }] }
     title: Two Germanys at fifty
     summary: >-
-      In 1949 two German states were founded, and few wanted them to last. In your world both are turning fifty. The government in Bonn must decide what it wants for the next fifty years.
+      In 1949 two German states were founded. In your world both are turning fifty. The government in Bonn must decide what it wants for the next fifty years.
     inYourWorld:
       - if: { var: DDR.government, eq: communist }
         text: The East is still ruled by its old party.
@@ -263,7 +263,7 @@ events:
         planned.
       actors: [Gerhard Schröder, the government in East Berlin, Helmut Kohl, Germany's neighbours]
     historiansDebate: >-
-      This is a speculative variant. In real history young Germans in East and West saw each other more and more as foreigners in the late 1980s, and then the division was over within a year. How long two states could have gone on without the pressure of 1989 is impossible to say.
+      This is a speculative variant. In real history polls in the late 1980s showed that young Germans in East and West saw each other as foreigners, and then the division was over within a year. How long two states could have gone on without the pressure of 1989 is impossible to say.
     whatHappened: >-
       This did not happen. The Berlin Wall was opened on 9 November 1989, and Germany was united on 3 October 1990. The government then moved from Bonn to Berlin, a move completed in 2000.
     sources:
@@ -274,13 +274,13 @@ events:
         url: https://en.wikipedia.org/wiki/German_reunification
         accessed: 2026-12-23
     codexLinks: [helmut_kohl]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: open_everything
         label: Offer one citizenship
         description: Propose that any German may live, work and vote in either state, and pay the East for what it loses.
         plausibility: speculative
-        plausibilityNote: Speculative; it was the crowds, not a treaty, that opened the border in real history.
+        plausibilityNote: Speculative; in real history the two states were united instead.
         outcomeText: >-
           The offer is accepted after a winter of arithmetic. People go west to earn and east to visit their mothers. The last border posts become cafés, and nobody can say exactly when the two states stop being two.
         effects: { DDR.freedom: 15, DDR.economy: 6, DDR.stability: -3, DEU.economy: -3, relations.DDR:DEU: 25, world.tension: -3 }

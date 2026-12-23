@@ -41,7 +41,7 @@ events:
         url: https://en.wikipedia.org/wiki/The_Troubles
         accessed: 2026-12-23
     codexLinks: [tony_blair, troubles]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: sign_with_ambiguity
         label: Sign, and leave the question of arms open
@@ -97,10 +97,10 @@ events:
         Vajpayee promised a nuclear India before the election. The treaty that bans all tests is open for signature, and India has refused to sign it. Preparations at Pokhran in the Rajasthan desert have been kept from American satellites.
       actors: [Atal Bihari Vajpayee, A. P. J. Abdul Kalam, Nawaz Sharif, Bill Clinton]
       background: >-
-        Pakistan, with which India has fought over Kashmir, is believed to be close to a bomb of its own. An earlier government prepared a test in 1995 and did not carry
+        Pakistan, India's rival next door, is believed to be close to a bomb of its own. An earlier government prepared a test in 1995 and did not carry
         it out.
     historiansDebate: >-
-      Did the tests make India safer? China, with which India had fought a war in 1962, had tested a bomb in 1964. India's government said that national security demanded an answer, and refused to give the programme up. Critics at home accused it of playing politics with the bomb. The British foreign secretary told the Commons that the tests would add to the tension in the region.
+      Did the tests make India safer? China, with which India had fought a war in 1962, had tested a bomb in 1964. India's government refused to give its programme up, saying that this would not be in the interest of national security. Critics at home accused it of playing politics with the bomb. The British foreign secretary told the Commons that the tests would add to the tension in the region.
     whatHappened: >-
       India exploded five devices on 11 and 13 May 1998. The United States and Japan imposed sanctions. Many Indians were jubilant. On 28 and 30 May Pakistan answered with tests of its own.
     sources:
@@ -110,7 +110,7 @@ events:
       - citation: 'Wikipedia, "Pokhran-II"'
         url: https://en.wikipedia.org/wiki/Pokhran-II
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: test
         label: Test
@@ -168,7 +168,7 @@ events:
       - citation: 'House of Commons, "India (Nuclear Tests)", Hansard, 14 May 1998'
         url: https://api.parliament.uk/historic-hansard/commons/1998/may/14/india-nuclear-tests
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: test_too
         label: Test as well
@@ -177,7 +177,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Dust rises from the mountain, and people celebrate in the streets. The president declares a state of emergency to protect the country's money. South Asia has two nuclear powers and one unsettled border.
+          Dust rises from the mountain, and people celebrate in the streets. The president declares a state of emergency to protect the country's money. South Asia has two nuclear powers and very little trust.
         effects: { PAK.stability: 2, PAK.economy: -5, relations.PAK:USA: -15, relations.IND:PAK: -8, world.nuclearRisk: 6, world.tension: 2 }
         setFlags: [pakistan_tested_1998]
         setCountry: { PAK: { nuclear: true } }
@@ -226,7 +226,7 @@ events:
       - citation: 'Wikipedia, "Indo-Pakistani war of 1947–1948"'
         url: https://en.wikipedia.org/wiki/Indo-Pakistani_war_of_1947%E2%80%931948
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: union_bomb
         label: Build it
@@ -295,7 +295,7 @@ events:
         url: https://en.wikipedia.org/wiki/Operation_Infinite_Reach
         accessed: 2026-12-23
     codexLinks: [osama_bin_laden, taliban, bill_clinton]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: cruise_missiles
         label: Fire cruise missiles
@@ -365,7 +365,7 @@ events:
         url: https://en.wikipedia.org/wiki/Sanctions_against_Iraq
         accessed: 2026-12-23
     codexLinks: [saddam_hussein, bill_clinton, tony_blair]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: four_days
         label: Bomb for a few days
@@ -380,7 +380,7 @@ events:
       - id: trade_sanctions
         label: Trade the oil embargo for inspections
         description: Lift the embargo step by step, under a new inspection team, for as long as Iraq lets it in.
-        proposedBy: Moscow, Paris and Beijing
+        proposedBy: Moscow, Paris and the Chinese government
         plausibility: real
         plausibilityNote: In December 1998, after the bombing, all three called for an end to the oil embargo and for the inspection commission to be reorganised or disbanded.
         outcomeText: >-
@@ -426,7 +426,7 @@ events:
         url: https://en.wikipedia.org/wiki/1998_bombing_of_Iraq
         accessed: 2026-12-23
     codexLinks: [saddam_hussein, bill_clinton]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: war_after_all
         label: Go to war after all

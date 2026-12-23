@@ -68,3 +68,25 @@ ambassador where there were no embassies; soldiers "not born" when a seventeen-y
 - **Indonesia, May 1998.** Deaths are given as a range (1,000 to 5,000), rapes by a government team's count (66) and volunteers' (168 cases of sexual assault), and the attacks on Chinese Indonesians are named in the outcome of the historical option.
 - **Three events have only one option labelled `real`:** Dayton, Israel after Rabin, and the missiles near Taiwan. No source shows another option being considered at
   the time, so the alternatives are labelled `speculative`. `content:check` warns about each, and the warnings are accepted.
+
+## Batch C (April 1998 to December 2001)
+
+Checked in the same way by two new agents. Fixes were re-checked once; the last small points were corrected in the checkers' wording and not read again.
+
+| Half | Items | Claims checked | Supported as drafted | Re-check |
+|---|---|---|---|---|
+| 1998, Moscow, systemic | 11 events, 4 entries | about 190 | about 135 | six small points; corrected |
+| 1999–2001 | 9 events, 4 entries | about 205 | about 160 | two points to fix, five small ones; corrected |
+
+**Contradicted by the sources, all corrected:** the embassies as "destroyed" (heavily damaged); the number of prime ministers Yeltsin had dismissed; a Palestinian state as something the Oslo Accords promised; seven
+million Afghans in need of aid (five million by the UN's count); commandos after the embassy bombings as pure speculation (they were considered and rejected).
+
+**False only on some routes:** China's bomb and Beijing's leaders in worlds without them; German soldiers beside a neutral Germany; allies invoking an alliance that was never founded; a Wall that was never built or
+had been opened; Primakov's protest against a war that did not happen.
+
+- **Kosovo.** The dead and missing, the expelled, the civilians killed by the bombing (by Human Rights Watch's count and Serbia's) and the Serbs who fled are all given.
+- **The sanctions on Iraq.** The text says that the number of children who died is disputed, and that later surveys found far fewer than earlier ones.
+- **The Russian apartment bombings.** The authorities' charge, the Chechen denial and the critics' accusation stand side by side, as claims.
+- **September 11 and Afghanistan.** The victims of the attacks and the Afghan civilians killed are both given, the second by the estimate of the Costs of War Project. No option profits from the attack.
+- **One more event has only one option labelled `real`:** Yeltsin's successor. No source shows that he considered another heir at that moment.
+- A few short "In your world" notes were added to the last events after the checks. They describe only the player's own world and make no claim about real history.
