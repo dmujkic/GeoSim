@@ -300,10 +300,11 @@ export class GameService {
   }
 
   private enter(save: SaveGame, start: WorldState, world: WorldState): void {
+    // Advance first: if it throws, the game stays as it was instead of half-entered.
+    this.advance(world);
     this._save.set(save);
     this._phaseStart.set(start);
     this._lastResult.set(null);
-    this.advance(world);
   }
 
   private autosave(): Promise<void> {

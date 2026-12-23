@@ -92,4 +92,16 @@ describe('LocalSaveRepository', () => {
     expect(await repo.list()).toEqual([]);
     expect(attempts).toBe(2);
   });
+
+  it('lets another tab upgrade the database, and reopens when next used', async () => {
+    const factory = new IDBFactory();
+    const repo = new LocalSaveRepository(factory);
+    await repo.save(save('a', '2026-12-20T10:00:00.000Z'));
+    await new Promise<void>((resolve, reject) => {
+      const req = factory.deleteDatabase('geosim'); // asks open connections to close, as an upgrade does
+      req.onsuccess = () => resolve();
+      req.onblocked = () => reject(new Error('blocked by the open connection'));
+    });
+    expect(await repo.list()).toEqual([]);
+  });
 });

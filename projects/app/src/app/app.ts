@@ -1,5 +1,4 @@
-import { Component, DestroyRef, ElementRef, PendingTasks, afterNextRender, computed, effect, inject, linkedSignal, signal, untracked, viewChild } from '@angular/core';
-import { MAP_NOTICE_URL } from './config';
+import { Component, DestroyRef, ElementRef, Injector, PendingTasks, afterNextRender, computed, effect, inject, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { loadContent } from './content/content-loader';
 import { EventWindow } from './event/event-window';
 import { ResultPanel } from './event/result-panel';
@@ -109,12 +108,13 @@ import { TopBar, type MenuItem } from './shell/top-bar';
     }
     </div>
     <app-dialog-outlet />
-    <p class="credits" #credits>Borders: CShapes 2.0 (ETH Zürich), CC BY-NC-SA 4.0 · <a [href]="noticeUrl" target="_blank" rel="noopener">Map data notice</a></p>
+    <p class="credits" #credits>Borders: CShapes 2.0 (ETH Zürich), CC BY-NC-SA 4.0 · <button type="button" class="link-btn" (click)="dialogs.open({ kind: 'about' })">About the map data</button></p>
   `,
 })
 export class App {
   protected readonly game = inject(GameService);
   private readonly tasks = inject(PendingTasks);
+  private readonly injector = inject(Injector);
   protected readonly dialogs = inject(DialogService);
   protected readonly settings = inject(SettingsService);
 
@@ -129,7 +129,6 @@ export class App {
   private loadingMapUrl: string | null = null;
   protected readonly loadError = signal<string | null>(null);
   protected readonly mapError = signal<string | null>(null);
-  protected readonly noticeUrl = MAP_NOTICE_URL;
 
   /** Whether the event window covers the screen; resets whenever the game moves to another status. */
   protected readonly eventExpanded = linkedSignal({ source: this.game.status, computation: () => false });
@@ -259,14 +258,19 @@ export class App {
   }
 
   protected deleteSave(saveId: string): void {
-    void this.tasks.run(() => this.saves.remove(saveId));
+    void this.tasks.run(async () => {
+      await this.saves.remove(saveId);
+      // With the last save the whole list goes, its focused heading too.
+      if (!this.saves.saves().length) afterNextRender(() => document.querySelector<HTMLElement>('.start-screen h1')?.focus(), { injector: this.injector });
+    });
   }
 
   protected importTimeline(text: string): void {
     void this.tasks.run(async () => {
       try {
-        const save = await this.saves.importText(text);
-        this.resume(save.saveId);
+        const pending = await this.saves.readImport(text);
+        if (pending.conflicts.length) this.dialogs.open({ kind: 'import', pending });
+        else this.resume((await this.saves.storeImport(pending, 'replace')).saveId);
       } catch (e) {
         this.dialogs.open({ kind: 'notice', title: 'This file could not be imported', message: (e as Error).message });
       }

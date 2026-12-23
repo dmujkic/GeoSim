@@ -52,7 +52,19 @@ export class LocalSaveRepository implements AppSaveRepository {
       const opening = new Promise<IDBDatabase>((resolve, reject) => {
         const req = this.factory.open(this.name, DB_VERSION);
         req.onupgradeneeded = () => req.result.createObjectStore(STORE, { keyPath: 'saveId' });
-        req.onsuccess = () => resolve(req.result);
+        req.onsuccess = () => {
+          const db = req.result;
+          const forget = () => {
+            if (this.db === opening) this.db = null;
+          };
+          // Another tab needs a newer database version, or the browser closed the connection: reopen when next needed.
+          db.onversionchange = () => {
+            db.close();
+            forget();
+          };
+          db.onclose = forget;
+          resolve(db);
+        };
         req.onerror = () => reject(req.error ?? new Error('Could not open browser storage'));
         req.onblocked = () => reject(new Error('Browser storage is blocked by another GeoSim tab'));
       });

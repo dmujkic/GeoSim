@@ -81,7 +81,8 @@ export class SaveList {
     if (summary.problem) return summary.problem;
     const n = summary.save.choices.length;
     const decisions = `${n} decision${n === 1 ? '' : 's'}`;
-    return summary.finished ? `Finished · ${decisions}` : `${formatYearMonth(summary.date)} · ${decisions}`;
+    const version = summary.otherVersion ? ` · made with content version ${summary.save.contentVersion}` : '';
+    return (summary.finished ? `Finished · ${decisions}` : `${formatYearMonth(summary.date)} · ${decisions}`) + version;
   }
 
   protected remove(summary: SaveSummary): void {
