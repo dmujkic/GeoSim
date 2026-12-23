@@ -204,4 +204,5 @@ Open:
 
 ## Next
 
-1. **Asked for by the owner on 2026-12-23:** make the game more fun, more interactive and richer in options. Not planned yet.
+1. **Asked for by the owner on 2026-12-23:** make the game more fun, more interactive and richer in options. The owner's first wish is a world that reacts to
+   everything, in which history can be rewritten: `docs/superpowers/plans/2026-12-24-plan-11-living-history.md` (proposed).
