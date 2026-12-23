@@ -1,0 +1,133 @@
+events:
+  - id: uprising_1996
+    slot: after_rabin_1995
+    type: variant
+    window: { from: 1996-02, to: 1996-02 }
+    location: { country: ISR, point: [35.2, 31.9] }
+    decider: ISR
+    requires: { all: [{ flag: territories_occupied_1967 }, { any: [{ flag: oslo_refused }, { flag: israel_syria_track }] }] }
+    title: The uprising that did not end
+    summary: >-
+      Israel turned down the paper from Oslo in 1993, and the Palestinian uprising goes on into its ninth year. Yitzhak Rabin must tell the voters this spring how he means to end it.
+    inYourWorld:
+      - if: { flag: israel_syria_track }
+        text: The talks with Syria have produced a thick file and no treaty. In Gaza nobody ever expected them to help.
+      - if: { flag: oslo_refused }
+        text: The Norwegian channel was closed in 1993. The men who used it have written articles about it since, and are not much read.
+    context:
+      whyNow: >-
+        Arafat is old, broke and far away, and the young men in the camps listen to Hamas. Israeli soldiers patrol towns that do not want them, as they have every day since 1967. An election is due in the
+        autumn.
+      actors: [Yitzhak Rabin, Benjamin Netanyahu, Yasser Arafat, Hamas]
+    historiansDebate: >-
+      This is a speculative variant. In real history many Israelis and Palestinians have asked whether the Oslo Accords were a missed chance or a mistake from the beginning. A world without them answers only half of that.
+    whatHappened: >-
+      This did not happen. In September 1993 Israel and the PLO recognised each other, and the first uprising, which had begun in December 1987, came to an end. A Palestinian Authority took over Gaza and the towns of the West Bank. Rabin was
+      murdered in November 1995, and in May 1996 Netanyahu won the election.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
+        url: https://history.state.gov/milestones/1993-2000/oslo
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "First Intifada"'
+        url: https://en.wikipedia.org/wiki/First_Intifada
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1996 Israeli general election"'
+        url: https://en.wikipedia.org/wiki/1996_Israeli_general_election
+        accessed: 2026-12-23
+    codexLinks: [yitzhak_rabin, yasser_arafat]
+    review: { status: draft }
+    options:
+      - id: talk_to_plo_late
+        label: Talk to the PLO after all
+        description: Send for the old paper and offer self-government in Gaza first.
+        plausibility: speculative
+        plausibilityNote: Speculative; it is what Israel did in real history in 1993.
+        outcomeText: >-
+          Three years later the same sentences cost more. Arafat comes to Gaza with fewer friends than he would have had, and Hamas makes him share what he is given. But the soldiers leave Gaza's streets, and children go to school in the
+          morning.
+        effects: { ISR.stability: 1, ISR.freedom: 3, relations.ISR:USA: 5, relations.EGY:ISR: 6, world.tension: -2, world.decolonization: 2 }
+        setFlags: [oslo_late_1996]
+      - id: leave_gaza
+        label: Leave Gaza without an agreement
+        description: Pull out the soldiers and settlers, close the fence and let others rule there.
+        plausibility: speculative
+        plausibilityNote: Speculative; Rabin's government considered nothing of the kind in 1993, but Israel did withdraw from Gaza on its own in 2005.
+        outcomeText: >-
+          The last jeep drives out on a Friday. By Sunday three different flags fly over Gaza. Israelis are glad to be gone, and nobody has promised them anything.
+        effects: { ISR.stability: -1, relations.EGY:ISR: -5, world.tension: 1, world.decolonization: 1 }
+        setFlags: [gaza_left_1996]
+      - id: hold_on
+        label: Hold on
+        description: Send more soldiers, arrest the leaders and wait for a better partner.
+        plausibility: speculative
+        plausibilityNote: Speculative; it continues Israel's policy of the first years of the uprising.
+        outcomeText: >-
+          The prisons are full, and the leaders who come out of them are harder than those who went in. The first bomb on a bus kills eighteen people. Rabin loses the election to a man who says that he was too soft.
+        effects: { ISR.stability: -6, ISR.freedom: -4, ISR.economy: -3, relations.ISR:USA: -4, world.tension: 3 }
+        setFlags: [uprising_hardened_1996]
+
+  - id: jerusalem_1996
+    slot: after_rabin_1995
+    type: variant
+    window: { from: 1996-02, to: 1996-02 }
+    location: { point: [35.21, 31.77] }
+    decider: USA
+    requires: { not: { flag: israel_founded } }
+    title: Who guards Jerusalem?
+    summary: >-
+      In your world Jerusalem has never belonged to one state. Three years after the last decision on Palestine there is shooting around its holy places, and both sides ask America to act.
+    inYourWorld:
+      - if: { flag: palestine_one_state_1993 }
+        text: The single state of 1993 has one parliament and two police forces. Each guards its own half of the city.
+      - if: { flag: palestine_two_states_1993 }
+        text: The two states of 1993 have agreed on every kilometre of their border except the last three, and those run through Jerusalem.
+      - if: { flag: palestine_postponed_1993 }
+        text: The UN's mission was renewed in 1993 for five more years. Its observers have binoculars and no orders.
+    context:
+      whyNow: >-
+        A quarrel over a tunnel and a gate has turned into three days of fighting. Pilgrims are due at Easter, Passover and after Ramadan. King Hussein of Jordan, whose family looks after the mosques, has flown to Washington.
+      actors: [Bill Clinton, King Hussein of Jordan, the Jewish and Arab leaders of Palestine, the United Nations]
+    historiansDebate: >-
+      This is a speculative variant. In 1947 the United Nations wanted to put Jerusalem under international rule, and it never came about. Every peace plan since has had trouble with the city.
+    whatHappened: >-
+      This did not happen. After the war of 1948 Jerusalem was divided between Israel and Jordan. Israel took the eastern part in 1967. In the Oslo Accords of 1993 the question of the city was put off.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
+        url: https://history.state.gov/milestones/1993-2000/oslo
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "Creation of Israel, 1948"'
+        url: https://history.state.gov/milestones/1945-1952/creation-israel
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "United Nations Partition Plan for Palestine"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Partition_Plan_for_Palestine
+        accessed: 2026-12-23
+    codexLinks: [un_partition_plan, un_security_council]
+    review: { status: draft }
+    options:
+      - id: international_city
+        label: Put the city under the UN
+        description: Bring back the plan of 1947 for Jerusalem, with a governor and an international police.
+        plausibility: speculative
+        plausibilityNote: Speculative; the UN's plan of 1947 foresaw international rule for the city.
+        outcomeText: >-
+          The governor is Norwegian and has the least wanted job in the world. Shopkeepers of three religions complain to him about each other, which he takes as progress. There is no shooting that spring.
+        effects: { world.tension: -3, relations.EGY:USA: 5, world.decolonization: 1 }
+        setFlags: [jerusalem_international_1996]
+      - id: religious_council
+        label: Leave it to the religions
+        description: Hand the holy places to a council of rabbis, imams and priests, and the streets to local police.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The council needs a year to agree on who enters the room first. But it meets, and the young men who came to fight find old men in the way.
+        effects: { world.tension: -1, relations.EGY:USA: 3 }
+        setFlags: [jerusalem_council_1996]
+      - id: send_marines
+        label: Send American troops
+        description: Put marines between the two sides until they come to their senses.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The marines keep the peace for eleven weeks. Then a lorry drives into their barracks, and Congress remembers Beirut. When they leave, each side has better maps of the other's roofs.
+        effects: { USA.stability: -3, world.tension: 3, relations.EGY:USA: -6 }
+        setFlags: [jerusalem_marines_1996]

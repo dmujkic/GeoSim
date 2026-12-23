@@ -1,0 +1,485 @@
+events:
+  - id: after_rabin_1995
+    slot: after_rabin_1995
+    type: anchor
+    window: { from: 1995-11, to: 1995-11 }
+    location: { country: ISR, point: [34.78, 32.08] }
+    decider: ISR
+    requires: { flag: oslo_accords }
+    title: After Rabin
+    summary: >-
+      Yitzhak Rabin has been shot dead at a peace rally by an Israeli who wanted to stop the Oslo Accords. Shimon Peres takes his place. He must decide how to carry the peace on.
+    context:
+      whyNow: >-
+        Rabin was killed in Tel Aviv on 4 November 1995, in front of a crowd of more than 100,000. In September he had signed a second accord, under which Israeli troops are to leave the main towns of the West Bank. Elections are due in a
+        year.
+      actors: [Shimon Peres, Benjamin Netanyahu, Yasser Arafat, Yigal Amir]
+      background: >-
+        The country is in shock, and Peres is far ahead in the polls. The right opposes the accords and has been accused of letting hatred of Rabin grow. Hamas rejects them too. For the first time Israelis will
+        elect their prime minister directly.
+    historiansDebate: >-
+      Did the murder end the peace, or was it failing already? Some think that Rabin alone could have carried the country through what came next. Others point out that the hardest questions, Jerusalem, the
+      refugees and the settlements, had not been touched when he died.
+    whatHappened: >-
+      Peres kept to the accords, and in February 1996 he brought the election forward from the autumn to May. In February and March Hamas bombers killed dozens of people on buses and in the streets. On 29 May Netanyahu won by less than one per cent of the
+      votes.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
+        url: https://history.state.gov/milestones/1993-2000/oslo
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Assassination of Yitzhak Rabin"'
+        url: https://en.wikipedia.org/wiki/Assassination_of_Yitzhak_Rabin
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1996 Israeli general election"'
+        url: https://en.wikipedia.org/wiki/1996_Israeli_general_election
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Shimon Peres"'
+        url: https://en.wikipedia.org/wiki/Shimon_Peres
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Oslo II Accord"'
+        url: https://en.wikipedia.org/wiki/Oslo_II_Accord
+        accessed: 2026-12-23
+    codexLinks: [yitzhak_rabin, yasser_arafat]
+    review: { status: draft }
+    options:
+      - id: carry_on
+        label: Carry out the accords, and vote in the spring
+        description: Hand over the towns as agreed, and then ask the voters for a mandate to go on.
+        proposedBy: Shimon Peres
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The soldiers leave Nablus and Bethlehem before Christmas, and there is dancing. Then the buses explode in Jerusalem and Tel Aviv. The lead of twenty points melts, and in May the man who wins is the one
+          who promised safety first.
+        effects: { ISR.stability: -4, relations.ISR:USA: 2, world.tension: 1 }
+        setFlags: [israel_voted_may_1996]
+      - id: vote_at_once
+        label: Call an election at once
+        description: Go to the voters within ninety days, while the shock is fresh.
+        plausibility: speculative
+        plausibilityNote: Speculative; Peres was well ahead in the polls, but he waited until February to call the election.
+        outcomeText: >-
+          Peres wins, by more than anyone in his party has won for years. He is told that he has won with a dead man's votes. The bombs come in the spring all the same, but the talks on the last questions have begun and are not
+          called off.
+        effects: { ISR.stability: -2, relations.ISR:USA: 5, relations.EGY:ISR: 5, world.tension: -2 }
+        setFlags: [israel_peres_mandate]
+      - id: pause
+        label: Stop and heal the country first
+        description: Freeze the withdrawals, bring the right into the government and hold the elections in the autumn.
+        proposedBy: Israel's right, whose leaders rejected any withdrawal
+        plausibility: real
+        plausibilityNote: Likud's leaders and the religious right opposed giving up any of the land. Bringing them into the government is speculative.
+        outcomeText: >-
+          In the Knesset old enemies shake hands. In Ramallah the soldiers who were to leave are still there at New Year, and Arafat's policemen have nothing to police. Yigal Amir reads about it in
+          prison.
+        effects: { ISR.stability: 3, relations.ISR:USA: -5, relations.EGY:ISR: -8, world.tension: 2 }
+        setFlags: [oslo_frozen_1995]
+
+  - id: taiwan_strait_1996
+    slot: taiwan_1996
+    type: anchor
+    window: { from: 1996-03, to: 1996-03 }
+    location: { country: TWN, point: [119.9, 24.3] }
+    decider: USA
+    requires: { flag: prc_proclaimed }
+    title: Missiles near Taiwan
+    summary: >-
+      Taiwan is about to elect its president for the first time, and China is firing missiles into the sea off its two main ports. President Clinton must decide how to
+      answer.
+    inYourWorld:
+      - if: { flag: yongbyon_bombed }
+        text: >-
+          American bombs on North Korea in 1994 brought nine days of war. Nobody in Washington or Beijing has forgotten how it began.
+      - if: { flag: north_korea_sanctioned }
+        text: China let the sanctions on North Korea pass in 1994, and thinks that Washington owes it something.
+      - if: { not: { flag: us_china_relations } }
+        text: Washington and Beijing still have no embassies in each other's capitals. Messages go through third countries and arrive late.
+      - if: { not: { flag: soviet_union_dissolved } }
+        text: Moscow watches with interest. For once the quarrel in Asia is not its own.
+    context:
+      whyNow: >-
+        On 8 March 1996 missiles landed 20 to 30 miles from Keelung and Kaohsiung, the ports through which most of the island's trade passes. More tests and large exercises have been announced to last past the vote
+        on 23 March.
+      actors: [Bill Clinton, Jiang Zemin, Lee Teng-hui, William Perry]
+      background: >-
+        Beijing regards Taiwan as part of China. It suspects President Lee Teng-hui of wanting independence, and it was furious when Washington let him visit his old university in America in 1995.
+        For the people of Taiwan the vote is the last step from one-party rule to democracy. The United States sells Taiwan arms and has never said plainly whether it would fight for it.
+    historiansDebate: >-
+      In America the carriers were seen as a warning that worked. In China the lesson drawn was that its forces must one day be able to keep such ships away. Whether Beijing ever meant to do more than frighten the
+      voters is doubtful: it had sent word that it did not plan to invade.
+    whatHappened: >-
+      Washington sent the aircraft carrier Independence and then the Nimitz with their escorts, the largest American show of force in Asia since the Vietnam War. The exercises ended without an attack. On 23 March Lee won with 54 per cent
+      of the votes, more than expected.
+    sources:
+      - citation: 'House of Commons, "Taiwan", Hansard, 13 March 1996'
+        url: https://api.parliament.uk/historic-hansard/commons/1996/mar/13/taiwan
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Third Taiwan Strait Crisis"'
+        url: https://en.wikipedia.org/wiki/Third_Taiwan_Strait_Crisis
+        accessed: 2026-12-23
+    codexLinks: [bill_clinton]
+    review: { status: draft }
+    options:
+      - id: two_carriers
+        label: Send two carrier groups
+        description: Put two aircraft carriers and their escorts near the island until the vote is over.
+        proposedBy: Defence Secretary William Perry
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The ships stay out of sight and in every headline. Taiwan votes, the exercises end on time, and Chinese admirals go home to ask for a different navy.
+        effects: { TWN.stability: 3, TWN.freedom: 8, relations.CHN:USA: -10, relations.TWN:USA: 10, CHN.military: 4, world.tension: 2 }
+        setFlags: [taiwan_carriers_sent]
+      - id: quiet_talks
+        label: Ask for restraint, and send no ships
+        description: Leave the navy where it is, speak to Beijing in private and join Europe in calling for calm.
+        proposedBy: The British government and the European Union, which urged restraint on all sides
+        plausibility: real
+        plausibilityNote: British ministers put restraint first in Parliament on 13 March, although they also welcomed the American ships.
+        outcomeText: >-
+          The envoy is given tea and a lecture. The exercises run their full length, and so does the panic at Taipei's stock exchange. Taiwan votes for Lee by a smaller margin, and Tokyo and Seoul
+          want to know what America's promises are worth.
+        effects: { TWN.stability: -5, TWN.economy: -4, TWN.freedom: 6, relations.CHN:USA: 5, relations.TWN:USA: -18, relations.JPN:USA: -6, world.tension: 1 }
+        setFlags: [taiwan_quiet_talks]
+      - id: open_guarantee
+        label: Promise to defend the island
+        description: Say in public what was always left open, that an attack on Taiwan means war with America.
+        plausibility: speculative
+        plausibilityNote: Speculative; Washington had left the question open on purpose, and did so again.
+        outcomeText: >-
+          Taipei cheers, and President Lee begins to use the word "state" more often. Beijing recalls its ambassador, buys submarines in Russia and stops talking to Washington about anything for two years.
+        effects: { TWN.stability: 2, TWN.freedom: 8, relations.CHN:USA: -25, relations.TWN:USA: 20, CHN.military: 6, world.tension: 6, world.nuclearRisk: 3 }
+        setFlags: [taiwan_guaranteed]
+
+  - id: taliban_kabul_1996
+    slot: afghanistan_1996
+    type: anchor
+    window: { from: 1996-10, to: 1996-10 }
+    location: { country: AFG, point: [69.18, 34.53] }
+    decider: USA
+    requires: { all: [{ flag: soviet_union_dissolved }, { flag: saur_revolution }, { flag: india_partitioned }] }
+    title: The Taliban in Kabul
+    summary: >-
+      After years of civil war a movement of religious students has taken Kabul. It has hanged a former president in the street and sent the women home from work. Washington must decide how
+      to deal with it.
+    inYourWorld:
+      - if: { flag: russia_vote_cancelled }
+        text: Russia has no elected president any more, and its generals want to fight the Taliban on the border of Tajikistan.
+      - if: { flag: pakistan_martial_law_1988 }
+        text: Pakistan's army has ruled its country without a break since 1977. Its secret service answers to nobody, least of all about the Taliban.
+    context:
+      whyNow: >-
+        The Taliban entered Kabul on 27 September 1996. The government's commander, Ahmad Shah Massoud, has withdrawn to the north and is still fighting. The State Department has told its embassy in Pakistan to get in touch with
+        the new rulers.
+      actors: [Bill Clinton, Mullah Omar, Ahmad Shah Massoud, the government of Pakistan, Osama bin Laden]
+      background: >-
+        The communist government fell in 1992, and the parties that had fought it then fought each other over Kabul, where thousands of civilians were killed. The Taliban promised order. They forbid girls to go to school. Pakistan's
+        intelligence service helps them with food, fuel and arms. An American oil company wants to build a pipeline through the country. A rich Saudi, Osama bin Laden, has found shelter there.
+    historiansDebate: >-
+      American cables show that officials doubted Pakistan's assurances that it could control the Taliban. Whether an early and firmer line would have changed anything is argued. Afghans remember the first weeks differently: in
+      some places there was relief that the shelling had stopped, and among the women of Kabul mostly fear.
+    whatHappened: >-
+      Washington kept up contacts and never recognised the Taliban; only Pakistan, Saudi Arabia and the United Arab Emirates did. Bin Laden's bombers attacked two American embassies in 1998. The Taliban refused to give him up, also after the attacks on
+      the United States of 11 September 2001.
+    sources:
+      - citation: 'National Security Archive, "The Taliban File", Electronic Briefing Book No. 97, 11 September 2003'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB97/index.htm
+        accessed: 2026-12-23
+      - citation: 'National Security Archive, "Pakistan: The Taliban''s Godfather?", Electronic Briefing Book No. 227, 14 August 2007'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB227/index.htm
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Taliban"'
+        url: https://en.wikipedia.org/wiki/Taliban
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Afghan Civil War (1992–1996)"'
+        url: https://en.wikipedia.org/wiki/Afghan_Civil_War_(1992%E2%80%931996)
+        accessed: 2026-12-23
+    codexLinks: [taliban, bill_clinton]
+    review: { status: draft }
+    options:
+      - id: keep_contacts
+        label: Keep in touch, and do not recognise them
+        description: Talk about drugs, terrorism and women's rights through the embassy in Pakistan.
+        proposedBy: The State Department
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The diplomats drink a great deal of tea. The Taliban say that women will return to school when there is money for separate buildings, and that bin Laden is a guest. The file grows
+          thicker, and nothing in Kabul changes.
+        effects: { AFG.stability: 2, AFG.freedom: -10, relations.AFG:USA: -3 }
+        setFlags: [taliban_contacts]
+        setCountry: { AFG: { government: Taliban rule in Kabul, alignment: nonaligned, alignmentStrength: 60 } }
+      - id: arms_embargo
+        label: Press for an arms embargo
+        description: Ask the UN to stop weapons to all sides, and press Pakistan hardest of all.
+        proposedBy: Robin Raphel, the State Department's senior official for the region
+        plausibility: real
+        plausibilityNote: She proposed an arms embargo on Afghanistan in talks with the Russians in 1996.
+        outcomeText: >-
+          The resolution passes. Pakistan promises to close the border and does not, and the lorries drive at night. But the oil company goes home, and shells grow dear on both
+          sides of the front.
+        effects: { AFG.stability: 1, AFG.freedom: -10, AFG.economy: -2, relations.AFG:USA: -8, relations.PAK:USA: -12 }
+        setFlags: [afghan_arms_embargo]
+        setCountry: { AFG: { government: Taliban rule in Kabul, alignment: nonaligned, alignmentStrength: 60 } }
+      - id: back_massoud
+        label: Help Massoud in the north
+        description: Send money and arms to the commanders who still hold out.
+        plausibility: speculative
+        plausibilityNote: Speculative; Iran and Russia were among those who helped the northern commanders in real history.
+        outcomeText: >-
+          Massoud gets radios, boots and a few helicopters. The front freezes north of Kabul, and the war goes on where people had hoped that it was over. Pakistan's generals take note of who is paying.
+        effects: { AFG.stability: -5, AFG.freedom: -7, AFG.economy: -3, relations.AFG:USA: -10, relations.PAK:USA: -15, relations.SUN:USA: 4, world.tension: 1 }
+        setFlags: [massoud_backed_1996]
+        setCountry: { AFG: { government: divided between the Taliban and the north, alignment: nonaligned, alignmentStrength: 60 } }
+
+  - id: afghan_front_1996
+    slot: afghanistan_1996
+    type: variant
+    window: { from: 1996-10, to: 1996-10 }
+    location: { country: AFG, point: [69.18, 34.53] }
+    decider: SUN
+    requires: { all: [{ not: { flag: soviet_union_dissolved } }, { flag: saur_revolution }, { flag: india_partitioned }] }
+    title: The endless Afghan front
+    summary: >-
+      The Union still keeps its allies in Kabul alive with money, fuel and weapons. Around the city the civil war goes on, and a new movement of religious students is taking province after province. How long should Moscow pay?
+    inYourWorld:
+      - if: { flag: soviet_afghan_war }
+        text: Soviet soldiers are still fighting there, seventeen years after the first of them crossed the river. Some of those who fall now were not born then.
+      - if: { flag: soviet_withdrawal_afghanistan }
+        text: The last Soviet soldiers left years ago. The transport planes never stopped flying.
+      - if: { flag: caucasus_union_war }
+        text: The army has a war of its own in Chechnya, and it needs the shells that go to Kabul.
+    context:
+      whyNow: >-
+        The new movement, the Taliban, comes from the south and has Pakistan's help. It promises order after years of war, and it closes the schools for girls. Kabul's rulers say that they can hold out through the winter if the
+        fuel comes.
+      actors: [the Union's leadership, the government in Kabul, Ahmad Shah Massoud, Mullah Omar, the government of Pakistan]
+    historiansDebate: >-
+      This is a speculative variant. In real history the communist government in Kabul outlived the Soviet withdrawal of 1989 by three years, and many historians think that it fell because the aid from Moscow
+      stopped.
+    whatHappened: >-
+      This did not happen. The Soviet Union ended in 1991 and its aid with it. The government of President Najibullah fell in April 1992, and civil war followed. The Taliban took Kabul on 27 September 1996 and
+      hanged Najibullah.
+    sources:
+      - citation: 'National Security Archive, "The Taliban File", Electronic Briefing Book No. 97, 11 September 2003'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB97/index.htm
+        accessed: 2026-12-23
+      - citation: 'National Security Archive, "Pakistan: The Taliban''s Godfather?", Electronic Briefing Book No. 227, 14 August 2007'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB227/index.htm
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Mohammad Najibullah"'
+        url: https://en.wikipedia.org/wiki/Mohammad_Najibullah
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Afghan Civil War (1992–1996)"'
+        url: https://en.wikipedia.org/wiki/Afghan_Civil_War_(1992%E2%80%931996)
+        accessed: 2026-12-23
+    codexLinks: [taliban, mujahideen]
+    review: { status: draft }
+    options:
+      - id: cut_off
+        label: Stop paying
+        description: End the aid by the new year and fly out those who ask for it.
+        plausibility: speculative
+        plausibilityNote: Speculative; it is close to what happened in real history at the end of 1991.
+        outcomeText: >-
+          The last plane leaves with twice the people it was built for. Kabul falls before the snow does. In Moscow the savings are entered in the budget, and the veterans
+          ask what the list of names on the wall is for.
+        effects: { SUN.economy: 2, SUN.stability: -2, AFG.stability: -5, AFG.freedom: -5, relations.SUN:USA: 5, world.tension: -1 }
+        setFlags: [kabul_abandoned_1996]
+        clearFlags: [soviet_afghan_war]
+        setCountry: { AFG: { government: Taliban rule in Kabul, alignment: nonaligned, alignmentStrength: 60 } }
+      - id: make_peace
+        label: Bring in Massoud
+        description: Use the aid to push Kabul into a government with its old enemies in the north, against the Taliban.
+        plausibility: speculative
+        plausibilityNote: Speculative; Najibullah tried to share power with his opponents in real history, and failed.
+        outcomeText: >-
+          Men who have shot at each other for fifteen years sit down in one room, with their guns outside. The government that comes out of it has thirty ministers and one enemy, and for the time being the enemy is stopped at the gates.
+        effects: { SUN.economy: -1, AFG.stability: 5, AFG.freedom: 3, world.tension: -2 }
+        setFlags: [kabul_coalition_1996]
+        clearFlags: [soviet_afghan_war]
+        setCountry: { AFG: { government: coalition of old enemies, alignment: nonaligned, alignmentStrength: 30 } }
+      - id: send_more
+        label: Send more
+        description: Double the deliveries, and send pilots and advisers with them.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The bombers fly again, and the Taliban's columns burn on the road from Kandahar. Kabul holds. In the villages under the bombers' path the movement finds all the recruits it needs.
+        effects: { SUN.economy: -4, SUN.stability: -3, SUN.military: -2, AFG.stability: -3, relations.SUN:USA: -8, world.tension: 3 }
+        setFlags: [kabul_propped_up_1996]
+
+  - id: mobutu_1997
+    slot: mobutu_1997
+    type: anchor
+    window: { from: 1997-05, to: 1997-05 }
+    location: { country: COD, point: [15.31, -4.32] }
+    decider: ZAF
+    requires: { var: COD.government, eq: military rule }
+    title: The fall of Mobutu
+    summary: >-
+      Mobutu Sese Seko has ruled and robbed Zaire for 32 years. Now a rebel army is marching on his capital. South Africa must decide whether to broker an end, back the rebels or prop up
+      the old order.
+    inYourWorld:
+      - if: { flag: rwanda_reinforced }
+        text: >-
+          UN troops saved many people in Rwanda in 1994, and its government had foreign friends from the start. Its army came to Zaire all the same.
+      - if: { flag: rwanda_shelters_held }
+        text: Those who lived through 1994 in the UN's shelters are now officers in Rwanda's army. Some of them are in Zaire.
+      - if: { flag: south_africa_majority_now }
+        text: South Africa's new government won power by strikes, without sharing it. Many of its men have a weakness for rebels.
+      - if: { flag: south_africa_federal_veto }
+        text: South Africa's own government can hardly agree on a budget. Its neighbours wonder what it has to teach them about sharing power.
+    context:
+      whyNow: >-
+        Laurent Kabila's rebels, with Rwandan and Ugandan troops, have crossed the whole country in seven months, and Mobutu's unpaid soldiers run away or loot. Mobutu is dying of cancer. A South African navy ship, the Outeniqua, lies
+        off the coast as a place for the two men to meet.
+      actors: [Nelson Mandela, Mobutu Sese Seko, Laurent Kabila, Paul Kagame, Thabo Mbeki]
+      background: >-
+        In 1994 more than a million Rwandans fled to Zaire, among them the men who had carried out the genocide. They controlled the camps and attacked Rwanda from there. In the autumn of 1996 Rwanda struck back, and joined forces with Kabila. Many of the
+        refugees were driven into the forest, and there are reports of massacres.
+    historiansDebate: >-
+      Kabila's victory was welcomed almost everywhere as the end of a tyrant. The killing of Hutu refugees by his forces and Rwanda's was reported at the time and played down; Amnesty International put the number at up to 200,000, and a later UN report documented
+      mass killings. How the first war led to the second and much larger one in 1998 is the question most asked today.
+    whatHappened: >-
+      Mandela brought the two together on the ship, and nothing came of it. Kabila would not wait. Mobutu left on 16 May 1997, and the rebels took Kinshasa the next day. Kabila made himself president and gave the country back the name of Congo. In August 1998 a
+      new war began that drew in the armies of half a dozen countries.
+    sources:
+      - citation: 'House of Commons, "Great Lakes Region", Hansard, 21 May 1997'
+        url: https://api.parliament.uk/historic-hansard/commons/1997/may/21/great-lakes-region
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "First Congo War"'
+        url: https://en.wikipedia.org/wiki/First_Congo_War
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Mobutu Sese Seko"'
+        url: https://en.wikipedia.org/wiki/Mobutu_Sese_Seko
+        accessed: 2026-12-23
+    codexLinks: [joseph_mobutu, laurent_kabila, nelson_mandela]
+    review: { status: draft }
+    options:
+      - id: broker
+        label: Broker a handover
+        description: Bring Mobutu and Kabila to one table and offer a government that prepares elections.
+        proposedBy: President Nelson Mandela
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The dying man and the winner pose for a photograph and agree on nothing. A few days later Mobutu is gone and Kabila's boys, some of them no older than twelve, walk into Kinshasa. There
+          is little fighting, and that is something.
+        effects: { COD.stability: -5, COD.economy: -4, COD.freedom: 2, ZAF.stability: 1, relations.COD:RWA: 40 }
+        setFlags: [mobutu_fell, zaire_handover_failed]
+        setCountry: { COD: { government: Kabila's presidency, alignment: nonaligned, alignmentStrength: 30, population: 45 } }
+      - id: back_rebels
+        label: Back Kabila, on conditions
+        description: Recognise the rebels at once, in return for an elected government within two years and access to the refugees.
+        plausibility: speculative
+        plausibilityNote: Speculative; South Africa stayed a mediator until the end.
+        outcomeText: >-
+          Kabila signs everything. The inspectors who come for the refugees are shown empty clearings. But there is a date for an election, and it is harder to forget a promise that was made in front of
+          Africa's most trusted man.
+        effects: { COD.stability: -4, COD.economy: -3, COD.freedom: 5, ZAF.stability: -1, relations.COD:ZAF: 20, relations.COD:RWA: 35 }
+        setFlags: [mobutu_fell, kabila_bound_by_terms]
+        setCountry: { COD: { government: Kabila's presidency with elections promised, alignment: nonaligned, alignmentStrength: 30, population: 45 } }
+      - id: defend_order
+        label: Stop the rebels before the capital
+        description: Call for an African force to hold Kinshasa until there is a government of all sides.
+        proposedBy: France, which called for an international force
+        plausibility: real
+        plausibilityNote: France pressed for foreign troops to stop the rebels and dropped the idea under American pressure. An African force is speculative.
+        outcomeText: >-
+          The force has battalions from four countries and orders from none. Kinshasa is spared a battle and gets a siege. Mobutu dies in September, and his generals and Kabila go on arguing over a country cut in
+          two.
+        effects: { COD.stability: -10, COD.economy: -6, ZAF.stability: -3, ZAF.military: -2, relations.COD:RWA: -20, world.tension: 2 }
+        setFlags: [congo_cut_in_two]
+        setCountry: { COD: { government: divided between two armies, alignment: nonaligned, alignmentStrength: 20, population: 45 } }
+
+  - id: asian_crisis_1998
+    slot: asian_crisis_1998
+    type: anchor
+    window: { from: 1998-01, to: 1998-02 }
+    location: { country: IDN, point: [106.83, -6.18] }
+    decider: IDN
+    requires: { all: [{ flag: indonesia_independent }, { var: IDN.government, eq: military rule }] }
+    title: Asia's money melts
+    summary: >-
+      Indonesia's currency has lost most of its value in six months, and people are buying up rice and oil in panic. President Suharto, in power for more than thirty years, must decide whose advice to take.
+    inYourWorld:
+      - if: { flag: taiwan_quiet_talks }
+        text: Money has been nervous in Asia ever since America kept its ships away from Taiwan in 1996.
+      - if: { flag: one_korea_opens }
+        text: The crisis has shut the new factories in Korea's southern ports, only four years after they opened.
+      - if: { flag: yongbyon_bombed }
+        text: South Korea had only just rebuilt the outskirts of Seoul when the crisis reached it as well.
+    context:
+      whyNow: >-
+        The crisis began in Thailand in July 1997. A dollar bought about 2,600 rupiah before it, and over 11,000 on 9 January 1998. Firms that borrowed in dollars are bankrupt. The International Monetary Fund offers billions of dollars, if Indonesia closes banks, ends monopolies and cuts
+        subsidies.
+      actors: [Suharto, Michel Camdessus, Bill Clinton, Steve Hanke, Prabowo Subianto]
+      background: >-
+        Under Suharto millions of people rose out of poverty, and his children and friends grew very rich. There is no freedom to say so. He is 76 and wants a seventh term in March. An American economist recommends fixing the rupiah to the
+        dollar by law. Even Suharto's son-in-law, a general, has told an American diplomat that it would be better if he stepped down.
+    historiansDebate: >-
+      Did the Fund's medicine cure the patient or make him sicker? Many economists say that closing banks and cutting spending in a panic made it worse. Others blame a government that signed everything
+      and did little, while the president's family was spared. The National Security Archive says that the terms Clinton pressed on Suharto helped to bring about his fall.
+    whatHappened: >-
+      Suharto signed the Fund's terms on 15 January, then turned to the idea of a fixed rate, which Clinton and the Fund warned him against, and gave it up. In May soldiers shot four students. Riots followed in which more than 1,000 people died; many of the shops and homes attacked belonged to
+      Chinese Indonesians, and at least 168 women were reported raped. Suharto resigned on 21 May 1998, and Indonesia became a democracy.
+    sources:
+      - citation: 'National Security Archive, "US Promoted Close Ties to Indonesian Military as Suharto''s Rule Came to an End in Spring 1998", 24 July 2018'
+        url: https://nsarchive.gwu.edu/briefing-book/indonesia/2018-07-24/us-promoted-close-ties-indonesian-military-suhartos-rule-came-end-spring-1998
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1997 Asian financial crisis"'
+        url: https://en.wikipedia.org/wiki/1997_Asian_financial_crisis
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Fall of Suharto"'
+        url: https://en.wikipedia.org/wiki/Fall_of_Suharto
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Suharto"'
+        url: https://en.wikipedia.org/wiki/Suharto
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "May 1998 riots of Indonesia"'
+        url: https://en.wikipedia.org/wiki/May_1998_riots_of_Indonesia
+        accessed: 2026-12-23
+    codexLinks: [suharto, bill_clinton]
+    review: { status: draft }
+    options:
+      - id: imf_terms
+        label: Accept the Fund's terms
+        description: Sign the agreement, close the weak banks and end the subsidies.
+        proposedBy: Michel Camdessus of the International Monetary Fund, with President Clinton's support
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The president bends over the paper while the Fund's director stands behind him with folded arms, and the whole country sees the picture. Prices rise again in May. Within three weeks the students are on the roof of
+          parliament, parts of Jakarta are burning, and the old man resigns.
+        effects: { IDN.economy: -5, IDN.stability: -3, relations.IDN:USA: 3 }
+        setFlags: [indonesia_imf_terms]
+        later:
+          - { in: 4m, setFlags: [suharto_fell], effects: { IDN.freedom: 30, IDN.stability: 4 }, setCountry: { IDN: { government: democracy in transition } } }
+      - id: currency_board
+        label: Fix the rupiah to the dollar
+        description: Promise by law to change every rupiah into dollars at one rate.
+        proposedBy: The economist Steve Hanke, whose plan Suharto took up in February
+        plausibility: real
+        plausibilityNote: Suharto told Clinton on 13 February that there was no alternative to it. Clinton warned that it could cause a run on the currency.
+        outcomeText: >-
+          For nine days the rate holds, and the best informed families change all they have. On the tenth the central bank has no dollars left. The Fund has gone home, and the queues for rice reach
+          round the block. Suharto lasts until the end of the year.
+        effects: { IDN.economy: -9, IDN.stability: -8, relations.IDN:USA: -10 }
+        setFlags: [indonesia_currency_board]
+        later:
+          - { in: 11m, setFlags: [suharto_fell], effects: { IDN.freedom: 24, IDN.stability: 3 }, setCountry: { IDN: { government: army-led transition } } }
+      - id: step_down
+        label: Step down in March
+        description: Do not stand again, and let the assembly choose a successor who can bargain with the Fund.
+        proposedBy: General Prabowo Subianto, in private
+        plausibility: real
+        plausibilityNote: Suharto's son-in-law told an American diplomat in November 1997 that it would be better if Suharto stepped down in March 1998.
+        outcomeText: >-
+          The old man reads his farewell in a low voice, and for a day the rupiah rises. The generals choose the next president among themselves. There are no fires in Jakarta. There is no
+          free election either, until the students ask for one a year later.
+        effects: { IDN.economy: -3, IDN.stability: 1, IDN.freedom: 8, relations.IDN:USA: 5 }
+        setFlags: [suharto_fell, suharto_stepped_down]
+        setCountry: { IDN: { government: generals preparing elections } }
+        later:
+          - { in: 16m, effects: { IDN.freedom: 16 }, setCountry: { IDN: { government: democracy in transition } } }
