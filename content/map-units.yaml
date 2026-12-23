@@ -12,10 +12,12 @@ units:
   - { gwcode: 840, country: USA, to: 1946-07 }  # Philippines, independent on 4 July 1946
 
   # Soviet Union
+  - { gwcode: 365, country: SUN, from: 1992-01, ifFlag: soviet_union_dissolved, name: Russia }
   - { gwcode: 365, country: SUN }  # Russia (Soviet Union); after the breakup the game's Soviet Union goes on as Russia
   # Republics the map data starts as states in 1991: their own units once the Baltic states are independent or the
   # Union is dissolved in the player's world (September and December 1991 in history), Soviet otherwise. Ukraine,
-  # Armenia, Azerbaijan and Kazakhstan start only in 1992 in the map data and stay in unit 365 until then.
+  # Armenia, Azerbaijan and Kazakhstan start only in 1992 in the map data and stay in unit 365 until then. Where the
+  # Union survives, the borders between its republics stay faintly visible.
   - { gwcode: 366, from: 1991-10, ifFlag: baltic_independent }  # Estonia
   - { gwcode: 366, country: SUN, from: 1991-10 }
   - { gwcode: 367, from: 1991-10, ifFlag: baltic_independent }  # Latvia
@@ -36,6 +38,14 @@ units:
   - { gwcode: 703, country: SUN, from: 1991-09 }
   - { gwcode: 704, from: 1991-09, ifFlag: soviet_union_dissolved }  # Uzbekistan
   - { gwcode: 704, country: SUN, from: 1991-09 }
+  - { gwcode: 369, country: UKR, from: 1992-01, ifFlag: soviet_union_dissolved }  # Ukraine
+  - { gwcode: 369, country: SUN, from: 1992-01 }
+  - { gwcode: 371, from: 1992-01, ifFlag: soviet_union_dissolved }  # Armenia
+  - { gwcode: 371, country: SUN, from: 1992-01 }
+  - { gwcode: 373, from: 1992-01, ifFlag: soviet_union_dissolved }  # Azerbaijan
+  - { gwcode: 373, country: SUN, from: 1992-01 }
+  - { gwcode: 705, from: 1992-01, ifFlag: soviet_union_dissolved }  # Kazakhstan
+  - { gwcode: 705, country: SUN, from: 1992-01 }
 
   # United Kingdom and its colonies, mandates and protectorates
   - { gwcode: 200, country: GBR }  # United Kingdom
@@ -132,7 +142,7 @@ units:
   - { gwcode: 265, country: DDR, from: 1949-10, to: 1990-10 }  # German Democratic Republic (founded 7 October 1949)
   # Unification: the map data draws united Germany as unit 260 from 3 October 1990 and ends unit 265. Where
   # Germany stays divided in the player's world, both states keep their borders of October 1990.
-  - { gwcode: 260, country: DEU, from: 1990-11, ifFlag: germany_unified }  # united Germany
+  - { gwcode: 260, country: DEU, from: 1990-11, ifFlag: germany_unified, name: Germany }  # united Germany
   - { gwcode: 260, country: DEU, from: 1990-11, ifFlag: germany_neutral_1952, shapeAt: 1990-10, name: Germany }
   - { gwcode: 260, country: DEU, from: 1990-11, shapeAt: 1990-10 }  # West Germany, still divided in this world
   - { gwcode: 265, from: 1990-11, ifFlag: germany_unified }  # nothing to draw: East Germany is part of unit 260
@@ -148,9 +158,22 @@ units:
   # Other countries
   - { gwcode: 325, country: ITA }  # Italy
   - { gwcode: 290, country: POL }  # Poland
-  - { gwcode: 315, country: CSK }  # Czechoslovakia
+  - { gwcode: 315, country: CSK }  # Czechoslovakia, until December 1992 in the map data
+  # From 1993 the map data has two states. Where Czechoslovakia was not divided, both are drawn as Czechoslovakia.
+  - { gwcode: 316, country: CSK, from: 1993-01, ifFlag: czechoslovakia_divided }  # Czech Republic
+  - { gwcode: 316, country: CSK, from: 1993-01, name: Czechoslovakia }
+  - { gwcode: 317, from: 1993-01, ifFlag: czechoslovakia_divided }  # Slovakia
+  - { gwcode: 317, country: CSK, from: 1993-01, name: Czechoslovakia }
   - { gwcode: 345, country: YUG }  # Yugoslavia
-  - { gwcode: 343, country: YUG, from: 1991-12 }  # Macedonia, which the map data starts in November 1991; it was recognised only in 1993
+  # Macedonia, which the map data starts in November 1991: drawn as Yugoslavia until 1992, and after that where it stayed
+  - { gwcode: 343, from: 1992-01, ifFlag: yugoslav_wars, name: Macedonia }
+  - { gwcode: 343, country: YUG, from: 1991-12, name: Macedonia }
+  # Croatia and Bosnia, from May 1992 in the map data: their own states where war broke Yugoslavia up. Slovenia left in
+  # every world, so it has no entry.
+  - { gwcode: 344, from: 1992-01, ifFlag: yugoslav_wars }  # Croatia
+  - { gwcode: 344, country: YUG, from: 1992-01 }
+  - { gwcode: 346, country: BIH, from: 1992-01, ifFlag: yugoslav_wars, name: Bosnia and Herzegovina }  # Bosnia and Herzegovina
+  - { gwcode: 346, country: YUG, from: 1992-01, name: Bosnia and Herzegovina }
   - { gwcode: 350, country: GRC }  # Greece
   - { gwcode: 640, country: TUR }  # Turkey
   - { gwcode: 630, country: IRN }  # Iran
@@ -192,3 +215,6 @@ units:
   # Countries new in phase 6
   - { gwcode: 645, country: IRQ, from: 1980-01 }  # Iraq
   - { gwcode: 160, country: ARG, from: 1980-01 }  # Argentina
+  # Countries new in phase 7 (Ukraine and Bosnia stand with the Soviet Union and Yugoslavia above)
+  - { gwcode: 517, country: RWA, from: 1992-01 }  # Rwanda
+  - { gwcode: 560, country: ZAF, from: 1992-01 }  # South Africa
