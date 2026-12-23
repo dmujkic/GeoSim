@@ -74,7 +74,7 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
         <p class="banner">This browser is not keeping saves. Export your timeline to keep this world.</p>
       }
 
-      @if (lastPhase() && report().epilogue?.length) {
+      @if (report().epilogue?.length) {
         <section class="epilogue" aria-labelledby="epilogue-title">
           <h2 id="epilogue-title">Your world in {{ endsIn() }}</h2>
           <dl>
@@ -153,7 +153,7 @@ export class PhaseReportView {
   });
 
   protected readonly endsIn = computed(() => {
-    const end = this.report().lookBack?.at(-1)?.end;
+    const end = this.report().phaseEnd;
     return end ? formatYearMonth(end) : 'the end';
   });
 

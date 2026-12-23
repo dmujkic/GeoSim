@@ -116,7 +116,6 @@ export function validateContent(b: ContentBundle): Issue[] {
       if (warSeen.has(w.id)) error(`${where} wars: duplicate war id "${w.id}"`);
       warSeen.add(w.id);
     }
-    if (phase.epilogue && b.events.some((e) => e.phase > phase.id)) error(`${where}: only the last phase with events has an epilogue`);
     (phase.epilogue ?? []).forEach((topic) => topic.texts.forEach((t, i) => checkCondition(t.if, `${where} epilogue "${topic.title}", text ${i + 1}`, '')));
     if (phase.transition) {
       const { conditional = [], ...base } = phase.transition;

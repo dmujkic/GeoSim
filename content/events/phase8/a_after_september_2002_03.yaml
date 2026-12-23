@@ -1,0 +1,459 @@
+events:
+  - id: prisoners_2002
+    slot: america_2002
+    type: anchor
+    window: { from: 2002-02, to: 2002-02 }
+    location: { country: USA, point: [-75.1, 19.9] }
+    decider: USA
+    requires: { flag: afghanistan_war_2001 }
+    title: The prisoners
+    summary: >-
+      Men captured in Afghanistan are being flown to a camp at the American naval base at Guantánamo Bay in Cuba. President Bush must decide what they are: prisoners of war, criminals, or something without a name.
+    context:
+      whyNow: >-
+        The first twenty arrived on 11 January. They live in open-air cages while a prison is built. The Justice Department says that the Geneva Conventions do not cover them. Secretary of State Colin Powell objects strongly.
+      actors: [George W. Bush, Colin Powell, Alberto Gonzales, Donald Rumsfeld, the prisoners]
+      background: >-
+        The Geneva Conventions of 1949 give captured soldiers rights and protect everyone from torture. The government wants to question these men about new attacks. It has chosen Guantánamo because its lawyers believe that American courts have no say there.
+    historiansDebate: >-
+      The papers published by the National Security Archive show an argument inside the government. Its lawyers held that al-Qaeda had signed no treaty and deserved none. Powell and the Navy's top lawyer warned of the danger of leaving the law behind. What the questioning brought to light, and what it cost, is still disputed.
+    whatHappened: >-
+      On 7 February 2002 Bush decided that neither the Taliban nor al-Qaeda were prisoners of war, and promised humane treatment. In August government lawyers approved harsh methods of questioning. The camp was still open when American troops left Iraq in 2011.
+    sources:
+      - citation: 'The White House, "Fact Sheet: Status of Detainees at Guantanamo", 7 February 2002'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2002/02/20020207-13.html
+        accessed: 2026-12-23
+      - citation: 'National Security Archive, "The Interrogation Documents: Debating U.S. Policy and Methods", Electronic Briefing Book No. 127, 13 July 2004'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB127/index.htm
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Torture Memos"'
+        url: https://en.wikipedia.org/wiki/Torture_Memos
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Guantanamo Bay detention camp"'
+        url: https://en.wikipedia.org/wiki/Guantanamo_Bay_detention_camp
+        accessed: 2026-12-23
+    codexLinks: [george_w_bush, colin_powell]
+    review: { status: draft }
+    options:
+      - id: outside
+        label: Give them no prisoner-of-war status
+        description: Declare that the conventions do not protect them, promise humane treatment, and hold them at Guantánamo.
+        proposedBy: The Justice Department and the White House counsel
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The decision fits on two pages. The men stay behind the wire without a charge and without a date. In the ministries of America's allies people read the two pages several times.
+        effects: { USA.freedom: -5, relations.GBR:USA: -2, relations.DEU:USA: -4, world.tension: 1 }
+        setFlags: [guantanamo_no_status]
+      - id: geneva
+        label: Apply the Geneva Conventions
+        description: Treat them all under the conventions, and let a tribunal decide case by case who is a prisoner of war.
+        proposedBy: Secretary of State Colin Powell
+        plausibility: real
+        plausibilityNote: Powell set out the case for applying the conventions in a memorandum of 26 January 2002.
+        outcomeText: >-
+          Officers with law degrees sit at folding tables and hear one man after another. Some turn out to be cooks and farmers and are sent home. The questioning goes on, more slowly, with the Red Cross in the next room.
+        effects: { USA.freedom: 1, relations.GBR:USA: 3, relations.DEU:USA: 5 }
+        setFlags: [guantanamo_geneva]
+      - id: courts
+        label: Try them in American courts
+        description: Bring them to the United States, charge those who can be charged and release the rest.
+        plausibility: speculative
+        plausibilityNote: Speculative; the camp was put at Guantánamo so that American courts would have no say.
+        outcomeText: >-
+          The first trials are held in Virginia behind concrete blocks. Some of the men are convicted in public, by name, for what they did. Two go free for want of evidence, and a senator reads their names aloud every week.
+        effects: { USA.freedom: 4, USA.stability: -4, relations.GBR:USA: 3, relations.DEU:USA: 6 }
+        setFlags: [guantanamo_courts]
+
+  - id: surplus_2002
+    slot: america_2002
+    type: variant
+    window: { from: 2002-02, to: 2002-02 }
+    location: { country: USA, point: [-77.01, 38.89] }
+    decider: USA
+    requires: { any: [{ flag: century_of_disarmament }, { flag: century_of_aid }, { flag: century_of_distance }] }
+    title: What to do with peace
+    summary: >-
+      In your world no aircraft hit New York, and America is at peace. The president made a promise at the United Nations last autumn. Now the bill lies on the table, and so does everything else that Americans want.
+    inYourWorld:
+      - if: { flag: century_of_disarmament }
+        text: The promise was to cut the nuclear warheads to a fraction. Taking a warhead apart costs almost as much as building one.
+      - if: { flag: century_of_aid }
+        text: The promise was a great plan for the poorest countries. Congress has approved the first third of it and asks who will count the rest.
+      - if: { flag: century_of_distance }
+        text: The promise was to look after America first. There is no agreement on which America.
+    context:
+      whyNow: >-
+        The boom of the nineties is over, and the surplus in the budget is shrinking. Taxes were cut last year. Forty million people have no health insurance, and the generals would like a shield against missiles.
+      actors: [the president of the United States, Congress, the governors, the generals]
+    historiansDebate: >-
+      This is a speculative variant. In real history the surplus vanished within a year or two. Tax cuts, a weaker economy, new spending and two wars all played a part, and economists still argue about the shares.
+    whatHappened: >-
+      This did not happen. After the attacks of 11 September 2001 the United States went to war in Afghanistan and then in Iraq. Taxes were cut in 2001 and again in 2003, and the surplus turned into a deficit.
+    sources:
+      - citation: 'National Security Archive, "New Documents Detail America''s Strategic Response to 9/11", Electronic Briefing Book No. 358, 11 September 2011'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB358a/index.htm
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Bush tax cuts"'
+        url: https://en.wikipedia.org/wiki/Bush_tax_cuts
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: insure
+        label: Insure the uninsured
+        description: Spend what is left of the surplus on health insurance for those who have none.
+        plausibility: speculative
+        plausibilityNote: Speculative; a plan to insure everyone had failed in Congress in 1994.
+        outcomeText: >-
+          The law has two thousand pages, and everybody finds one that offends them. In the first winter nine million people see a doctor who had not seen one for years.
+        effects: { USA.stability: 4, USA.freedom: 2, USA.economy: -2 }
+        setFlags: [america_insured_2002]
+      - id: tax_cut
+        label: Give the money back
+        description: Cut taxes a second time, and let people decide for themselves.
+        plausibility: speculative
+        plausibilityNote: Speculative in this world; taxes were in fact cut a second time in 2003.
+        outcomeText: >-
+          The cheques arrive before the summer. Houses are bought with them that cost more than houses ever have. The surplus is gone by the autumn, and nobody asks where it went.
+        effects: { USA.economy: 4, USA.stability: 1 }
+        setFlags: [america_taxes_2002]
+      - id: shield
+        label: Build the shield
+        description: Leave the treaty that forbids missile defences, and put interceptors in Alaska.
+        plausibility: speculative
+        plausibilityNote: Speculative in this world; the real government left the treaty in 2002.
+        outcomeText: >-
+          The first interceptor hits its target, which had been told where to fly. Moscow and Beijing order more missiles, which was what the shield was meant to make pointless.
+        effects: { USA.military: 3, USA.economy: -2, relations.SUN:USA: -15, relations.CHN:USA: -10, world.nuclearRisk: 5, world.tension: 4 }
+        setFlags: [america_shield_2002]
+
+  - id: border_2002
+    slot: india_2002
+    type: anchor
+    window: { from: 2002-06, to: 2002-06 }
+    location: { country: IND, point: [74.86, 32.73] }
+    decider: IND
+    requires: { flag: india_partitioned }
+    title: A million men on the border
+    summary: >-
+      Gunmen attacked India's parliament in December and soldiers' families near Jammu in May. India blames groups in Pakistan. Two armies stand face to face, and Prime Minister Vajpayee must decide whether his should move.
+    inYourWorld:
+      - if: { flag: pakistan_held_back_1998 }
+        text: Pakistan has never tested a bomb. India's generals argue about what that means, and none of them would bet a city on it.
+      - if: { flag: india_signed_test_ban }
+        text: India signed the test ban in 1998 and lives partly on foreign reactors. A war would switch them off.
+      - if: { flag: india_ambiguous_1998 }
+        text: India prepared a test in 1998 and never set it off. Both sides keep saying that nobody should want to find out.
+    context:
+      whyNow: >-
+        On 14 May three men killed 34 people at the army camp of Kaluchak, most of them the wives and children of soldiers. Vajpayee has told parliament that India must answer. President Bush has telephoned both sides and is sending his ministers.
+      actors: [Atal Bihari Vajpayee, Pervez Musharraf, George W. Bush, Richard Armitage]
+      background: >-
+        India called up its army within days of the attack on parliament. A strike against camps in the part of Kashmir that Pakistan holds was planned for January and called off, after General Musharraf had banned five militant groups. Half a million Indian soldiers have now stood at the border for half a year.
+    historiansDebate: >-
+      Did the threat of war work? Pakistan promised to stop the infiltration, and the attacks did not end. Many Indian officers thought afterwards that the army had been too slow to be useful. Others say that the bomb on both sides kept the two states from war, or brought them to its edge.
+    whatHappened: >-
+      India did not attack. Under American pressure both sides stepped back, and in October 2002 the armies began to go home. India lost 798 soldiers without a war, many of them to mines and accidents. A ceasefire along the line in Kashmir followed in November 2003.
+    sources:
+      - citation: 'The White House, "President Speaks to Leaders of India and Pakistan", 5 June 2002'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2002/06/20020605.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2001–2002 India–Pakistan standoff"'
+        url: https://en.wikipedia.org/wiki/2001%E2%80%932002_India%E2%80%93Pakistan_standoff
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: press_and_wait
+        label: Hold the army there and let Washington press
+        description: Keep the threat standing until Pakistan promises to stop the infiltration for good.
+        proposedBy: Prime Minister Vajpayee
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The promise comes by way of Washington. In October the trains take the soldiers home. The fields along the border are full of mines, and farmers will be finding them for years.
+        effects: { IND.stability: -2, IND.economy: -2, PAK.stability: -2, relations.IND:PAK: -5, relations.IND:USA: 5, world.tension: 3, world.nuclearRisk: 2 }
+        setFlags: [india_pressed_2002]
+      - id: strike_camps
+        label: Strike the camps
+        description: Send aircraft and special forces against the camps across the line in Kashmir, and stop there.
+        proposedBy: Indian military planners
+        plausibility: real
+        plausibilityNote: A limited strike of this kind was planned for 14 January 2002, and for June.
+        outcomeText: >-
+          The aircraft are back within the hour. Pakistan's fly the next morning. For nine days two air forces and the artillery fight over one valley, and in Delhi and Karachi people who can afford it leave the city. Then both sides say that they have won, and the dead are counted in the villages.
+        effects: { IND.stability: -5, IND.economy: -6, PAK.stability: -10, PAK.economy: -8, relations.IND:PAK: -20, relations.IND:USA: -10, world.tension: 9, world.nuclearRisk: 9 }
+        setFlags: [kashmir_strike_2002]
+        startWar: { id: kashmir_war_2002, sides: [[IND], [PAK]], casualties: 9000 }
+        later:
+          - { in: 1m, endWar: kashmir_war_2002 }
+      - id: talk_first
+        label: Call the army home and offer talks
+        description: Take Musharraf at his word, and begin with buses, trade and the line in Kashmir.
+        plausibility: speculative
+        plausibilityNote: Speculative in June 2002; Vajpayee offered his hand again in 2003.
+        outcomeText: >-
+          The opposition calls it surrender, and the widows of Kaluchak will not receive the minister. But in the autumn a bus leaves Srinagar for the other side with twenty-one old people in it, who have not seen their brothers since 1947.
+        effects: { IND.stability: -5, PAK.stability: 2, relations.IND:PAK: 18, world.tension: -2, world.nuclearRisk: -2 }
+        setFlags: [kashmir_talks_2002]
+
+  - id: one_india_2002
+    slot: india_2002
+    type: variant
+    window: { from: 2002-06, to: 2002-06 }
+    location: { country: IND, point: [77.21, 28.61] }
+    decider: IND
+    requires: { not: { flag: india_partitioned } }
+    title: The largest democracy asks for its seat
+    summary: >-
+      In your world India was never divided. One in five people on earth is its citizen, and it has no permanent seat in the Security Council. Delhi must decide how hard to knock.
+    inYourWorld:
+      - if: { flag: one_india_bomb }
+        text: India has had the bomb since 1998. It has frightened the neighbours and opened no doors.
+      - if: { flag: one_india_no_bomb }
+        text: India said no to the bomb in 1998, in public. Its diplomats have been praised for it ever since, and given nothing.
+      - if: { flag: india_in_kabul }
+        text: Indian soldiers have been in Kabul since 1996. That is an argument for the seat, or against it, depending on who speaks.
+      - if: { flag: afghan_peshawar_council }
+        text: The peace of Peshawar was made by India in 1996, and has held. No member of the Council can show as much for the same years.
+    context:
+      whyNow: >-
+        The five permanent members were chosen in 1945. This year the provinces of India agreed on a common budget for the first time without a crisis, and Delhi feels that it may ask for something.
+      actors: [the government of the Indian Union, the provinces, the five permanent members, Japan, Brazil]
+    historiansDebate: >-
+      This is a speculative variant. In real history India has asked for a permanent seat for many years, together with Japan, Germany and Brazil, and the five have not agreed.
+    whatHappened: >-
+      This did not happen. In June 2002 India and Pakistan stood on the edge of war. The Security Council still has the five permanent members of 1945.
+    sources:
+      - citation: 'The White House, "President Speaks to Leaders of India and Pakistan", 5 June 2002'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2002/06/20020605.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2001–2002 India–Pakistan standoff"'
+        url: https://en.wikipedia.org/wiki/2001%E2%80%932002_India%E2%80%93Pakistan_standoff
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Reform of the United Nations Security Council"'
+        url: https://en.wikipedia.org/wiki/Reform_of_the_United_Nations_Security_Council
+        accessed: 2026-12-23
+    codexLinks: [un_security_council]
+    review: { status: draft }
+    options:
+      - id: demand
+        label: Demand it, and pay less until it comes
+        description: Hold back soldiers and money from the UN's missions until the Council is reformed.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The missions in Africa miss the Indian battalions within a month. The five express their understanding. China lets it be known that it understands least of all.
+        effects: { IND.stability: 1, relations.CHN:IND: -12, relations.IND:USA: -5, world.tension: 2 }
+        setFlags: [india_seat_demanded]
+      - id: lead_the_south
+        label: Build a table of its own
+        description: Invite Brazil, South Africa, Indonesia and Nigeria to meet every year, and let the Council come to them.
+        plausibility: speculative
+        plausibilityNote: Speculative; Brazil, Russia, India and China began to hold summits of this kind in 2009.
+        outcomeText: >-
+          The first meeting is about cotton and is reported nowhere. At the third one two of the permanent five ask whether they might send an observer.
+        effects: { IND.stability: 2, IND.economy: 2, relations.IND:ZAF: 20, world.decolonization: 2 }
+        setFlags: [india_southern_table]
+      - id: wait
+        label: Wait, and look after the villages
+        description: Leave the seat to others, and spend the energy on roads, wells and schools.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The foreign minister resigns in disappointment. In four years there is a school with a roof in every district, and nobody abroad has noticed.
+        effects: { IND.stability: 4, IND.economy: 4 }
+        setFlags: [india_villages_first]
+
+  - id: korea_npt_2003
+    slot: korea_2003
+    type: anchor
+    window: { from: 2003-01, to: 2003-01 }
+    location: { country: PRK, point: [125.75, 39.8] }
+    decider: USA
+    requires: { flag: agreed_framework }
+    title: North Korea walks out
+    summary: >-
+      The deal of 1994 has broken down. North Korea has sent the inspectors home and is leaving the treaty against the spread of nuclear weapons. President Bush must decide whom to talk to, and whether to talk at all.
+    context:
+      whyNow: >-
+        In October American diplomats told the North Koreans that they knew of a secret programme to enrich uranium. Washington stopped the oil that the deal had promised, and Pyongyang started its reactor again. A year ago Bush called North Korea part of an "axis of evil". His soldiers are gathering near Iraq.
+      actors: [George W. Bush, Kim Jong-il, Colin Powell, the governments of China, South Korea and Japan]
+      background: >-
+        Under the deal North Korea froze its reactor at Yongbyon in return for oil and two safer reactors, which were never finished. Seoul lies within range of thousands of guns, so an attack on the reactor could cost a city.
+    historiansDebate: >-
+      Who broke the deal? Washington points to the secret uranium programme. Critics answer that America was late with its own promises, and that the end of the deal freed the plutonium, which was the greater danger. North Korea exploded its first bomb in 2006.
+    whatHappened: >-
+      North Korea announced on 10 January 2003 that it was leaving the treaty. Washington refused to negotiate alone. In August talks among six states began in Beijing. They went on for four years, produced a promise to disarm in 2005, and did not prevent the test of 9 October 2006.
+    sources:
+      - citation: 'The White House, "President Focuses on U.S. Economy, Iraq & N. Korea", 2 January 2003'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2003/01/20030102.html
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "Denuclearization and the Two Koreas, 1993–2001"'
+        url: https://history.state.gov/milestones/1993-2000/two-koreas
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Six-party talks"'
+        url: https://en.wikipedia.org/wiki/Six-party_talks
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "North Korea and weapons of mass destruction"'
+        url: https://en.wikipedia.org/wiki/North_Korea_and_weapons_of_mass_destruction
+        accessed: 2026-12-23
+    codexLinks: [george_w_bush]
+    review: { status: draft }
+    options:
+      - id: six_parties
+        label: Talk only together with the neighbours
+        description: Refuse a separate deal, and bring China, Russia, Japan and South Korea to the table.
+        proposedBy: President George W. Bush
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          It takes until August to find a table with six sides. Everyone speaks, and little is said. At Yongbyon the reactor is running.
+        effects: { PRK.military: 3, relations.PRK:USA: -12, relations.CHN:USA: 5, world.nuclearRisk: 4, world.tension: 2 }
+        setFlags: [korea_six_parties]
+      - id: direct_talks
+        label: Talk to Pyongyang directly
+        description: Offer to restore the oil and sign a promise not to attack, if everything is frozen again.
+        proposedBy: North Korea, and Democrats in Congress
+        plausibility: real
+        plausibilityNote: North Korea asked for direct talks and a treaty of non-aggression. Bush insisted on talks with all the neighbours.
+        outcomeText: >-
+          The envoy is given noodles, a lecture and, on the third day, a piece of paper. The reactor goes cold again and the inspectors unpack. The uranium is not mentioned, and in Washington that is held against the envoy for the rest of his life.
+        effects: { PRK.stability: 3, relations.PRK:USA: 18, relations.JPN:USA: -4, world.nuclearRisk: -3, world.tension: -2 }
+        setFlags: [korea_direct_deal]
+      - id: squeeze
+        label: Cut them off
+        description: Stop ships, freeze bank accounts, and wait for the government to fall.
+        plausibility: speculative
+        plausibilityNote: Speculative as the only policy; some in Washington hoped for it, and bank accounts were frozen in 2005.
+        outcomeText: >-
+          The ships are stopped and the lights go out in Pyongyang, except in some windows. The government does not fall. In the winter thousands cross the frozen river into China, and in the spring there is an earthquake that is not one.
+        effects: { PRK.economy: -4, PRK.stability: -5, relations.PRK:USA: -25, relations.CHN:USA: -8, world.nuclearRisk: 8, world.tension: 5 }
+        setFlags: [korea_squeezed]
+
+  - id: korea_no_deal_2003
+    slot: korea_2003
+    type: variant
+    window: { from: 2003-01, to: 2003-01 }
+    location: { country: PRK, point: [125.75, 39.03] }
+    decider: USA
+    requires: { all: [{ not: { flag: agreed_framework } }, { not: { flag: korea_unified_north } }, { not: { flag: korea_unified_south } }, { flag: korea_separate_elections }] }
+    title: Nine years after Yongbyon
+    summary: >-
+      In your world there was no deal over North Korea's reactor in 1994. What was done instead has not settled anything. The president in Washington must decide what to try now.
+    inYourWorld:
+      - if: { flag: yongbyon_bombed }
+        text: American bombs destroyed the reactor in 1994. There are tunnels now in eleven mountains, and nobody knows which of them are empty.
+      - if: { flag: north_korea_sanctioned }
+        text: The UN's sanctions are in their ninth year. North Korea has learned to live on very little and to sell missiles for the rest.
+    context:
+      whyNow: >-
+        A hungry winter has begun, and satellites see lorries where there should be none. South Korea's new president wants to talk. Japan wants to know what became of citizens whom North Korea kidnapped a generation ago.
+      actors: [the president of the United States, Kim Jong-il, the governments of South Korea, Japan and China]
+    historiansDebate: >-
+      This is a speculative variant. In real history the deal of 1994 kept North Korea's reactor frozen for eight years and broke down in 2002. Whether that was a success or a delay is still argued about.
+    whatHappened: >-
+      This did not happen. A deal froze the reactor in 1994. It broke down in 2002, and North Korea left the treaty against the spread of nuclear weapons in January 2003. It tested a bomb in October 2006.
+    sources:
+      - citation: 'The White House, "President Focuses on U.S. Economy, Iraq & N. Korea", 2 January 2003'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2003/01/20030102.html
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "Denuclearization and the Two Koreas, 1993–2001"'
+        url: https://history.state.gov/milestones/1993-2000/two-koreas
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "North Korea and weapons of mass destruction"'
+        url: https://en.wikipedia.org/wiki/North_Korea_and_weapons_of_mass_destruction
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: late_deal
+        label: Offer the deal that was not made
+        description: Trade oil, food and a promise not to attack for inspectors in the mountains.
+        plausibility: speculative
+        plausibilityNote: Speculative; it resembles the real deal of 1994.
+        outcomeText: >-
+          It takes a year and costs more than it would have in 1994. The inspectors are shown seven of the mountains. They write in their report that there is a door behind the last wall, and that they were asked not to knock.
+        effects: { PRK.economy: 3, PRK.stability: 2, relations.PRK:USA: 20, relations.KOR:PRK: 10, world.nuclearRisk: -4, world.tension: -3 }
+        setFlags: [korea_direct_deal]
+      - id: let_seoul
+        label: Let Seoul lead
+        description: Stand behind South Korea while it offers trains, factories and family visits.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real South Korea followed such a "sunshine policy" from 1998.
+        outcomeText: >-
+          A factory park opens just north of the line. Women from the North sew shoes there for people whom they are not allowed to meet. Nobody talks about the mountains, and the shoes are good.
+        effects: { PRK.economy: 4, KOR.stability: 1, relations.KOR:PRK: 20, relations.KOR:USA: -3, world.tension: -2 }
+        setFlags: [korea_sunshine]
+      - id: more_pressure
+        label: Tighten the ring
+        description: Stop the ships, and make every neighbour choose a side.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The ships are stopped. China chooses neither side, which is a choice. In the spring instruments in four countries record an earthquake of a kind that does not occur in nature.
+        effects: { PRK.economy: -5, PRK.stability: -4, relations.PRK:USA: -15, relations.CHN:USA: -8, world.nuclearRisk: 8, world.tension: 5 }
+        setFlags: [korea_squeezed]
+
+  - id: one_korea_2003
+    slot: korea_2003
+    type: variant
+    window: { from: 2003-01, to: 2003-01 }
+    location: { country: PRK, point: [125.75, 39.03] }
+    decider: PRK
+    requires: { flag: korea_unified_north }
+    title: The son's Korea
+    summary: >-
+      In your world one communist state rules the whole of Korea. It has a new generation at the top and a China next door that grows richer every year. Pyongyang must decide what it wants to be.
+    inYourWorld:
+      - if: { flag: one_korea_opens }
+        text: The southern ports have been open to foreign firms since 1994. People there eat better than in the capital, and the capital has noticed.
+      - if: { flag: one_korea_food_for_reactor }
+        text: The reactor has been sealed since 1994, and the food has come every year. A generation has grown up on sacks with foreign letters on them.
+      - if: { flag: one_korea_bomb }
+        text: Korea has the bomb for which it went hungry in 1994. It cannot be eaten, and it has to be guarded from its own guards.
+    context:
+      whyNow: >-
+        Lorries full of Chinese goods cross the river every day, legally or not. Officials take a share of everything. The old men who fought in 1950 are being buried with full honours, almost one a week.
+      actors: [Kim Jong-il, the party, the army, the Chinese leadership, the traders of the southern ports]
+    historiansDebate: >-
+      This is a speculative variant. In real history North Korea allowed some markets and higher prices in July 2002 and drew back again a few years later. Whether it could have followed China's road without the party losing power is much debated.
+    whatHappened: >-
+      This did not happen. Korea stayed divided. In January 2003 North Korea left the treaty against the spread of nuclear weapons, and South Korea was by then one of the richer countries in Asia.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Denuclearization and the Two Koreas, 1993–2001"'
+        url: https://history.state.gov/milestones/1993-2000/two-koreas
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "North Korea and weapons of mass destruction"'
+        url: https://en.wikipedia.org/wiki/North_Korea_and_weapons_of_mass_destruction
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Economy of North Korea"'
+        url: https://en.wikipedia.org/wiki/Economy_of_North_Korea
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: china_road
+        label: Take China's road
+        description: Let the farmers keep their land, the traders their shops, and the party its power.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real North Korea tried small steps of this kind in 2002.
+        outcomeText: >-
+          In two years there are more bicycles than uniforms on the roads. The party opens a bank and is surprised by the queue. A man in Pusan buys the first private car, and is asked by nobody where the money came from.
+        effects: { PRK.economy: 10, PRK.stability: 3, PRK.freedom: 5, KOR.economy: 10, KOR.freedom: 5, relations.CHN:PRK: 15, world.tension: -2 }
+        setFlags: [one_korea_markets]
+      - id: army_first
+        label: Give the army everything
+        description: Close the river, shoot the smugglers, and let the generals run the mines.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real North Korea followed a policy that it called "army first".
+        outcomeText: >-
+          The river is closed, and the smugglers pay the guards instead of the officials. The generals run the mines and send their sons to school in Switzerland.
+        effects: { PRK.economy: -5, PRK.stability: -2, PRK.military: 6, PRK.freedom: -3, KOR.freedom: -3, world.tension: 3, world.nuclearRisk: 3 }
+        setFlags: [one_korea_army_first]
+      - id: ask_america
+        label: Write to Washington
+        description: Offer an end to the war of 1950, embassies, and a full list of the prisoners who never came home.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The letter lies unanswered for five months, because nobody in Washington can tell whether it is genuine. Then an elderly American with a list of names lands in Pyongyang, and is taken to a hillside with numbers on small stones.
+        effects: { PRK.stability: 2, relations.PRK:USA: 25, relations.JPN:PRK: 8, world.tension: -4 }
+        setFlags: [one_korea_letter]
