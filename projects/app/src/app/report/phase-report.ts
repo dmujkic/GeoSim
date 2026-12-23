@@ -40,20 +40,6 @@ const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as
         </tbody>
       </table>
 
-      @if (report().diff.choices.length || report().diff.flags.length) {
-        <h2>Where your world went its own way</h2>
-        <ul class="divergences">
-          @for (c of report().diff.choices; track c.eventId) {
-            <li>{{ month(c.date) }}: you chose “{{ c.chosenLabel }}”; history chose “{{ c.historicalLabel }}”</li>
-          }
-          @for (f of report().diff.flags; track f.flag) {
-            <li>{{ flagText(f) }}</li>
-          }
-        </ul>
-      } @else {
-        <p>You followed history exactly.</p>
-      }
-
       @if (report().countries.length) {
         <h2>Whose lives changed most</h2>
         <ul class="country-differences">
@@ -66,6 +52,20 @@ const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as
             </li>
           }
         </ul>
+      }
+
+      @if (report().diff.choices.length || report().diff.flags.length) {
+        <h2>Where your world went its own way</h2>
+        <ul class="divergences">
+          @for (c of report().diff.choices; track c.eventId) {
+            <li>{{ month(c.date) }}: you chose “{{ c.chosenLabel }}”; history chose “{{ c.historicalLabel }}”</li>
+          }
+          @for (f of report().diff.flags; track f.flag) {
+            <li>{{ flagText(f) }}</li>
+          }
+        </ul>
+      } @else {
+        <p>You followed history exactly.</p>
       }
 
       @if (!persistent()) {

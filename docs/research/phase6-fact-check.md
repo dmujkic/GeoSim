@@ -66,3 +66,17 @@ model):
   refusing Pinochet).
 
 All 49 phase 6 events are `ai-verified`.
+
+## What-if worlds of the polish pass (content 0.11.0)
+
+Eight variants across phases 2 to 6 were drafted for worlds that used to skip events: `edc_without_nato`, `nasser_unbowed_1957`,
+`neutral_germany_1958`, `neutral_germany_1970`, `oil_price_1973`, `gdr_exodus_1989`, `german_unity_without_nato` and
+`neutral_germany_1990`. All their options are speculative. Two separate agents saw only the drafts, the guidelines and the cited
+pages. They found no statement about real history contradicted by its source, but about fifteen that said more than the source
+did, and several that could not be true in every world where the event fires (for example "no American promise" where the
+United States had backed a compact alliance). One claim was supported by Wikipedia and wrong: the oil producers' meeting of December
+1973 was in Tehran, not Vienna (FRUS 1969–1976, Vol. XXXVI, Document 273). All were fixed and re-checked.
+
+Eleven released events, nine of them anchors, cited only Wikipedia. Each now also cites a State Department or National Security
+Archive document, checked the same way. That check also corrected Malenkov's title in March 1953 (chairman of the Council
+of Ministers) and the year given for de Gaulle's election.

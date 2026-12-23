@@ -4,37 +4,22 @@ Findings from code reviews that were deliberately left for a later plan. Each pl
 
 ## Plan 2b (saves, encyclopedia, settings, About, hosting) — done
 
-Plan 2b (`docs/superpowers/plans/2026-12-20-plan-2b-saves-codex-hosting.md`) resolved every item listed here before it, except one, which moves to the next plan that touches the event window:
-- **Small map in the full-screen event view (§7.4).** Deferred: the full view names the location, the main map shows the marker as soon as the view shrinks, and a second D3 map needs per-instance pattern ids and its own zoom. Decide once real events show whether players miss it.
+Plan 2b (`docs/superpowers/plans/2026-12-20-plan-2b-saves-codex-hosting.md`) resolved every item listed here before it, except one, which was done in the polish pass of December 2026:
+- ~~**Small map in the full-screen event view (§7.4).** Deferred: the full view names the location, the main map shows the marker as soon as the view shrinks, and a second D3 map needs per-instance pattern ids and its own zoom. Decide once real events show whether players miss it.~~
 
-## Later (UI and saves polish, found in the plan 2b reviews)
+## Later (UI and saves polish, found in the plan 2b reviews) — done
 
-**Accessibility**
-- Focus return when a dialog's opener is `<body>`: Safari and Firefox do not focus a button on mouse click, and map paths are not focusable, so `DialogService` has nothing to return to. Let `open()` take an explicit opener, or track the last `pointerdown` target's `closest('button,a,[tabindex]')`.
-- Dialogs have no focus trap (Tab can reach the credits link outside the inert `.app-body`). Acceptable for now.
-- Deleting the last save focuses the "Your saves" heading, which then disappears; move focus to the start-screen heading instead.
-- No `isComposing` check on the dialog's Escape (matters once a dialog has a text field).
-- Replacing a `notice` with another `notice` reuses the dialog instance and does not re-focus its heading.
+The polish pass of December 2026 (content 0.11.0) resolved these: focus return and focus traps, the heading focus of replaced
+dialogs and after deleting the last save, imports that would overwrite a save (the player is asked and can keep both), known
+saves kept when browser storage fails, stale save lists, database upgrades from another tab, the note on saves made with
+another content version, `GameService.enter()`, the phone gap and menu, the empty band under the map, and the credit line
+(it opens the About dialog). Not needed: `CSS.escape` for codex ids, which the schema limits to `[a-z0-9_]`.
 
-**Saves**
-- `restore()` reads the cached save list; a resume within milliseconds of a pending autosave (or two overlapping refreshes) can use a stale list. Update `_saves` in `persist()` before awaiting the repository.
-- After an IndexedDB failure the service falls back to memory: earlier IndexedDB saves vanish from the list, and `remove()` leaves the record in IndexedDB. The save-with-fallback block is duplicated in `persist` and `importText`.
-- Importing a timeline silently overwrites local saves with the same `saveId` (can roll back progress); consider asking.
-- `LocalSaveRepository` has no `onversionchange`/`onclose` handling; add it before the first schema bump (DB_VERSION 2).
-- A save made with another content version that still replays restores silently (§10 allows it); a short "made with an older content version" note would be kinder.
-- `GameService.enter()` sets the save before `advance()`; if `advance` ever threw, the state would be half-entered.
-
-**Layout and polish**
-- Phones: `.desk` keeps `padding-bottom: 62vh` even when no sheet is shown; the "Start screen" menu link wraps; the tension value touches its meter.
-- Wide screens: the 2:1 map leaves an empty band below it at about 1200×900.
-- The credits link opens `map/NOTICE.md` (served as text/markdown; Firefox may download it). Pointing it at the About dialog, which has the full credits, would be nicer.
-- Codex: escape the entry id in the `button[data-entry=…]` selector (`CSS.escape`).
-
-**Tests**
-- Untested: "Replay from the last valid point", Cancel/Escape and `canReplay: false` in the recovery dialog through App; 'fresh' on a broken continue-mode save; a `persist` rejection; `App.start()` error notice; the `SAVE_REPOSITORY` factory; the settings panel's "does not keep settings" banner.
+Still open:
+- After browser storage has failed, saves made since then live in memory until the page is reloaded; the app does not try storage again.
 - `--text-size` set by `SettingsService` leaks between unit specs; reset it in `afterEach`.
-- e2e: the map-click test does not check which country opened; the settings test has no baseline; the broken-import test does not assert that no save was created.
-- The production smoke test only covers the not-ready start screen until production content has an `ai-verified` event; then its playable branch runs.
+- Tests: `App.start()` error notice, the `SAVE_REPOSITORY` factory and the settings panel's "does not keep settings" banner are
+  untested; the e2e map-click test does not check which country opened, and the settings test has no baseline.
 
 ## Plan 3 (phase 1 research and content) — done
 
@@ -51,15 +36,15 @@ Plan 3 (`docs/superpowers/plans/2026-12-21-plan-3-phase1-content.md`) delivered 
 Still open from that list (tooling polish, not content):
 - Map-units validator polish: report each overlapping gwcode once; reject a repeated `--out=`; test an invalid `map-units.yaml`.
 - The map tools test fixture calls the pre-1947 unit "British India", but the data calls it "India". Also export `RAW_FILE` from one module.
-- **Small map in the full-screen event view (§7.4).** Still deferred; decide after play-testing with the real events.
+- ~~**Small map in the full-screen event view (§7.4).**~~ Done: a still map of the area around the crisis (`locator` on `WorldMap`).
 
 ## Found during plan 3
 
 **Research and verification**
 - ~~**Independent re-check.**~~ Done after plan 4: separate agents re-checked all 30 phase 1 events and 55 encyclopedia entries, and every fix was re-checked; see `docs/research/phase1-fact-check.md`.
-- Many events lean on Wikipedia as one of their sources. Add more scholarly or archival sources (FRUS documents, Wilson Center Digital Archive, academic articles) when revisiting events, especially for India/Pakistan, Kashmir, Palestine/Israel, Korea and Indonesia.
+- Many events lean on Wikipedia as one of their sources (no anchor cites only Wikipedia since content 0.11.0; 53 encyclopedia entries still do). Add more scholarly or archival sources (FRUS documents, Wilson Center Digital Archive, academic articles) when revisiting events, especially for India/Pakistan, Kashmir, Palestine/Israel, Korea and Indonesia.
 - Encyclopedia entries have no `review` field, so they cannot be marked draft or verified individually. Consider adding one.
-- The nightly source-link check (§6.3, non-blocking) does not exist yet. The fact-check showed sources change (a Wikipedia rate limit, a GlobalSecurity page that now covers a different topic); a scheduled CI job that fetches every `url` would catch rot.
+- ~~The nightly source-link check (§6.3, non-blocking) does not exist yet.~~ `npm run content:links`, run by `.github/workflows/links.yml`. The fact-check showed sources change (a Wikipedia rate limit, a GlobalSecurity page that now covers a different topic); a scheduled CI job that fetches every `url` would catch rot.
 - Populations in `phases/phase1.yaml` are rounded estimates without a cited source, and the 0–100 values are design judgements (documented in the file). Cite a population source (for example the Maddison Project) when phase 2 adds its starting world.
 
 **Content tooling and engine**
@@ -123,7 +108,7 @@ Every non-historical choice in phases 1–5 now changes something later ("In you
 closed options, variants and echoes), and `content:check` warns when one does not. The explorer also plays
 every option of events that fire only off history (systemic events, echoes, variants) on each deviation path
 and in the worlds carried into the next phase, so notes about their choices are checked too; `content:check`
-now takes about three minutes. Open:
+then took about three minutes. Open:
 
 - `content:check` keeps five warnings, each deliberate: `nicaragua_1979:oas_force` (June 1979) has no later
   Latin American event to change, and the 1970s bloc crisis (`bloc_crisis_1970s`) is reached by no single
@@ -159,3 +144,26 @@ report says the game ends there. Open:
 - The systemic US slump (`western_slump_1980s`, USA stability ≤ 36) is reached by only one single deviation (the
   Gulf "sanctions only" option); tuning US stability effects later can make it unreachable.
 - Running four drafting or checking agents at once hit the 5-hour usage limit once; two at a time was enough.
+
+## After the polish pass (content 0.11.0)
+
+Simulated games (history, mostly history, random, always against history) showed what to work on:
+
+- **World averages hardly move.** With some fifty countries, prosperity stays within a point or two of history whatever the
+  player does; weighting by the square root of population does not change that. The formulas stay as they are, and the report
+  now also lists the countries whose economy, stability and freedom differ most from history. Peace and nuclear risk do move
+  (up to 27 and 50 points).
+- **Diverged worlds lost events**, the German question above all: in 75% of games that left history now and then, unification
+  or its alternative never came up. Eight variants now cover a Western Europe without NATO (1954), Nasser without a Suez war
+  (1957), a neutral Germany (1958, 1970, 1990), dear oil without an embargo (1973), an East Germany without a wall (1989) and
+  German unity outside NATO (1990). Ostpolitik no longer requires West Germany to be in NATO.
+- **"In your world" notes are not too many:** three or more appear on about 1% of events, so they are not capped.
+
+Open:
+- Still thin: worlds without an American war in Vietnam (seven events of 1963–75 are skipped), and phase 4 in worlds far from history
+  (about 14 events instead of 21).
+- Nothing happens between July 1975 and September 1977. China after Mao (1976) would fill the gap.
+- The simulations cannot say whether the game is fun or clear. That needs people playing it.
+- `content:check` takes about 40 seconds (it was over three minutes): `explore.ts` resumes a path from the event where it
+  branches off instead of replaying the phase. Its six warnings are deliberate; see "After the consequences pass", and
+  `old_guard_union_1991`, whose choices come too late to change anything.

@@ -4,6 +4,7 @@ import {
   choose as chooseOption,
   compareIndicators,
   countryDifferences,
+  countryName,
   createWorld,
   divergence as measureDivergence,
   endPhase,
@@ -124,10 +125,17 @@ export class GameService {
     return world.log.slice(start.log.length).map(({ eventId, optionId }) => ({ eventId, optionId }));
   });
 
+  /** The content with each country under the name it has in the player's world. */
+  readonly worldContent = computed<ContentBundle | null>(() => {
+    const content = this.content();
+    const world = this.world();
+    return content && world ? { ...content, countries: content.countries.map((c) => ({ ...c, name: countryName(c, world) })) } : content;
+  });
+
   /** The content's countries that exist in the current world (some first appear in later phases). */
   readonly countries = computed(() => {
     const world = this.world();
-    return (this.content()?.countries ?? []).filter((c) => world?.countries[c.id] !== undefined);
+    return (this.worldContent()?.countries ?? []).filter((c) => world?.countries[c.id] !== undefined);
   });
 
   /** Decisions made, events still to come and months passed in the current phase. */
@@ -154,7 +162,7 @@ export class GameService {
       divergence: measureDivergence(world, baseline),
       indicators: compareIndicators(indicators(world), indicators(baseline)),
       diff: keyDivergences(content, world, baseline),
-      countries: countryDifferences(world, baseline).map(({ country, values }) => ({ name: content.countries.find((c) => c.id === country)?.name ?? country, values })),
+      countries: countryDifferences(world, baseline).map(({ country, values }) => ({ name: this.countries().find((c) => c.id === country)?.name ?? country, values })),
     };
   });
 

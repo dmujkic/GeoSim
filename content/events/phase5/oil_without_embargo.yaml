@@ -31,8 +31,8 @@ events:
     whatHappened: >-
       In real history both came together. On 16 October 1973, in the middle of the Arab–Israeli war, the
       Gulf producers raised the price, and Arab states then embargoed the United States for resupplying
-      Israel. In late December the Gulf producers, meeting in Tehran and pressed above all by Iran, set
-      the price at $11.65; Saudi Arabia's King Faisal opposed the rise. Washington announced Project
+      Israel. In late December the producers, meeting in Tehran and pressed above all by Iran, set the
+      price at $11.65; Saudi Arabia's King Faisal opposed the rise. Washington announced Project
       Independence, a plan for energy self-sufficiency, and in November 1974 the International Energy
       Agency, based in Paris, was founded to protect its members against future shocks. France did not
       take part.
@@ -50,7 +50,7 @@ events:
         url: https://en.wikipedia.org/wiki/International_Energy_Agency
         accessed: 2026-12-23
     codexLinks: [richard_nixon, henry_kissinger]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (what-if worlds of the polish pass). Wikipedia places the December meeting in Vienna; FRUS says Tehran." }
     options:
       - id: consumers_pact
         label: Unite the oil importers
@@ -81,8 +81,8 @@ events:
           its new customers' thrones.
         effects: { USA.economy: -4, IRN.military: 8, IRN.economy: 5, IRN.stability: -4, relations.IRN:USA: 10, world.tension: 1 }
         setFlags: [oil_producer_deals_1973]
-        requires: { var: IRN.government, eq: monarchy }
-        unavailableNote: The biggest customer for such a deal would be the Shah, and in your world he does not hold power in Iran.
+        requires: { not: { any: [{ flag: iran_mosaddegh_supported }, { flag: iran_no_coup }, { flag: iran_divided }] } }
+        unavailableNote: The biggest customer for such a deal would be the Shah, and in your world he does not rule all Iran as he pleases.
       - id: self_sufficiency
         label: Go it alone
         description: >-

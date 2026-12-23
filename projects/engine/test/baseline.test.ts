@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { runBaseline, baselineAt, divergence, keyDivergences, countryDifferences } from '../src/baseline';
 import { createWorld, replay, endPhase } from '../src/game';
 import { findNextEvent } from '../src/scheduler';
+import { countryName } from '../src/content';
 import { clone } from '../src/state';
 import { makeWorld } from './fixtures';
 import { fixtureContent } from './fixture-content';
@@ -134,5 +135,14 @@ describe('countryDifferences', () => {
     ]);
     expect(countryDifferences(player, history, 1).map((d) => d.country)).toEqual([b]);
     expect(countryDifferences(history, history)).toEqual([]);
+  });
+});
+
+describe('countryName', () => {
+  it('follows the world: the first name whose flag it has, or else the usual one', () => {
+    const country = { id: 'DEU', name: 'West Germany', renamed: [{ ifFlag: 'neutral', name: 'Germany' }, { ifFlag: 'unified', name: 'United Germany' }] };
+    expect(countryName(country, { flags: [] })).toBe('West Germany');
+    expect(countryName(country, { flags: ['unified'] })).toBe('United Germany');
+    expect(countryName(country, { flags: ['neutral', 'unified'] })).toBe('Germany');
   });
 });

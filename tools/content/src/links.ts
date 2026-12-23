@@ -52,7 +52,7 @@ async function checkOnce(url: string, get: typeof fetch, timeoutMs: number): Pro
 }
 
 /** Opens every link: sites in parallel, but one request at a time per site. What is not "ok" is tried once more. */
-export async function checkLinks(links: Map<string, string[]>, { fetch: get = fetch, delayMs = 500, timeoutMs = 20_000 }: LinkCheckOptions = {}): Promise<LinkResult[]> {
+export async function checkLinks(links: Map<string, string[]>, { fetch: get = fetch, delayMs = 1000, timeoutMs = 20_000 }: LinkCheckOptions = {}): Promise<LinkResult[]> {
   const bySite = new Map<string, string[]>();
   for (const url of links.keys()) {
     const site = new URL(url).host;

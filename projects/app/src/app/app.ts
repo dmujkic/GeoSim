@@ -57,7 +57,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                   [units]="borders()"
                   [world]="world"
                   [mapUnits]="game.content()?.mapUnits ?? []"
-                  [countries]="game.content()?.countries ?? []"
+                  [countries]="game.worldContent()?.countries ?? []"
                   [marker]="marker()"
                   [upcoming]="upcomingPoints()"
                   (countrySelected)="dialogs.open({ kind: 'country', countryId: $event })"
@@ -67,7 +67,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                 @switch (game.status()) {
                   @case ('event') {
                     @if (game.currentEvent(); as event) {
-                      <app-event-window [event]="event" [world]="game.world()" [countries]="game.content()?.countries ?? []" [codex]="game.content()?.codex ?? []" [showHistorical]="settings.settings().showHistorical" [contentVersion]="game.content()?.version ?? ''" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)">
+                      <app-event-window [event]="event" [world]="game.world()" [countries]="game.worldContent()?.countries ?? []" [codex]="game.content()?.codex ?? []" [showHistorical]="settings.settings().showHistorical" [contentVersion]="game.content()?.version ?? ''" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)">
                         @if (eventExpanded() && marker() && borders().length) {
                           <app-world-map
                             data-locator
@@ -75,7 +75,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                             [units]="borders()"
                             [world]="world"
                             [mapUnits]="game.content()?.mapUnits ?? []"
-                            [countries]="game.content()?.countries ?? []"
+                            [countries]="game.worldContent()?.countries ?? []"
                             [marker]="marker()"
                           />
                         }
@@ -84,7 +84,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                   }
                   @case ('result') {
                     @if (game.lastResult(); as result) {
-                      @if (game.content(); as content) {
+                      @if (game.worldContent(); as content) {
                         <app-result-panel [result]="result" [content]="content" (continued)="game.continue()" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" />
                       }
                     }

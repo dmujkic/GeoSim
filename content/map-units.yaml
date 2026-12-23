@@ -125,14 +125,18 @@ units:
 
   # Germany: the four zones are drawn as two units; display names until the two states existed
   - { gwcode: 260, country: DEU, to: 1949-04, name: Western occupation zones }
+  - { gwcode: 260, country: DEU, from: 1952-03, to: 1990-10, ifFlag: germany_neutral_1952, name: Germany }  # united and neutral in this world
+  - { gwcode: 265, country: DDR, from: 1952-03, to: 1990-10, ifFlag: germany_neutral_1952, name: Eastern Germany }
   - { gwcode: 260, country: DEU, from: 1949-05, to: 1990-10 }  # German Federal Republic (founded 23 May 1949)
   - { gwcode: 265, country: DDR, to: 1949-09, name: Soviet occupation zone }
   - { gwcode: 265, country: DDR, from: 1949-10, to: 1990-10 }  # German Democratic Republic (founded 7 October 1949)
   # Unification: the map data draws united Germany as unit 260 from 3 October 1990 and ends unit 265. Where
   # Germany stays divided in the player's world, both states keep their borders of October 1990.
   - { gwcode: 260, country: DEU, from: 1990-11, ifFlag: germany_unified }  # united Germany
+  - { gwcode: 260, country: DEU, from: 1990-11, ifFlag: germany_neutral_1952, shapeAt: 1990-10, name: Germany }
   - { gwcode: 260, country: DEU, from: 1990-11, shapeAt: 1990-10 }  # West Germany, still divided in this world
   - { gwcode: 265, from: 1990-11, ifFlag: germany_unified }  # nothing to draw: East Germany is part of unit 260
+  - { gwcode: 265, country: DDR, from: 1990-11, ifFlag: germany_neutral_1952, shapeAt: 1990-10, name: Eastern Germany }
   - { gwcode: 265, country: DDR, from: 1990-11, shapeAt: 1990-10 }  # East Germany, still divided in this world
 
   # Korea: the two occupation zones, from 1948 two states
