@@ -482,24 +482,24 @@ templates:
   - id: map_on_the_wall
     inPeace: true
     phases: [3, 8]
-    pairs: [[ARG, CHL], [CHL, ARG], [GRC, TUR], [TUR, GRC], [HUN, CSK], [YUG, HUN], [IRQ, SYR], [EGY, LBY], [CHN, IND], [IDN, VNM]]
+    pairs: [[GRC, TUR], [TUR, GRC], [HUN, CSK], [YUG, HUN], [IRQ, SYR], [EGY, LBY]]
     decider: "{c}"
     because:
       - { var: "{c}.stability", lte: 24, off: 8 }
-    requires: { var: "relations.{c}:{d}", lte: 25 }
+    requires: { all: [{ var: "relations.{c}:{d}", lte: 25 }, { not: { flag: czechoslovakia_divided } }, { not: { all: [{ var: "{c}.alignment", eq: east }, { var: "{d}.alignment", eq: east }] } }] }
     title: "An old map in {capital}"
     summary: >-
       Things are going badly in {country}, and the government has found an old map. On it a strip of land or water that belongs to {other} is drawn in the wrong colour. Newspapers print the map on the front page. Reservists have been called up, and a crowd is singing under the window. What is it to be?
     context:
       whyNow: >-
-        For a year the government has had no good news to give. The strip on the map has some goats or some fish, and until last month nobody had asked about it. Since then people have stopped asking about the price of bread.
+        For a year the government has had no good news to give. The strip on the map has some goats or some fish, and for years only the mapmakers cared about it. Since then people have stopped asking about the price of bread.
       actors: ["the government in {capital}", "the government in {otherCapital}", the officers, the newspapers, the people who live on the strip]
       background: >-
         Borders have often been drawn far away, with a thick pencil. Most neighbours live with the mistakes. Sometimes a mistake is useful to somebody.
     historiansDebate: >-
-      Do governments in trouble at home go looking for quarrels abroad? It is often said, and there are famous cases. There are also many governments in trouble that kept quiet, and nobody writes about those.
+      Do governments in trouble at home go looking for quarrels abroad? It is often said. But many governments in trouble have kept quiet, and nobody writes about those. The cases below had causes of their own as well.
     whatHappened: >-
-      This map is invented. Others were not. In 1978 a quarrel over three islands in the Beagle Channel brought Argentina and Chile to the brink of war; the Pope mediated, and in 1984 they signed a treaty. In July 1969 El Salvador invaded Honduras. The war lasted four days and killed about 2,000 civilians by one count.
+      This map is invented. Others were not. In 1978 a quarrel over three islands in the Beagle Channel brought Argentina and Chile to the brink of war; the Pope mediated, and in 1984 they signed a treaty. In July 1969 El Salvador invaded Honduras. The war lasted four days and killed more than 2,000 civilians.
     sources:
       - citation: 'Wikipedia, "Beagle conflict"'
         url: https://en.wikipedia.org/wiki/Beagle_conflict
@@ -515,7 +515,7 @@ templates:
         plausibility: real
         plausibilityNote: Argentina and Chile accepted the Pope's mediation in 1979.
         outcomeText: >-
-          The old man who is asked takes five years. He has the strip measured, and visits both capitals with a cold. In the end {country} gets the fish and {other} gets the goats. The crowd under the window has long gone home.
+          The old man who is asked takes his time. He has the strip measured, and visits both capitals with a cold. In the end {country} gets the fish and {other} gets the goats. The crowd under the window has long gone home.
         effects: { "{c}.stability": -2, "relations.{c}:{d}": 25, world.tension: -4 }
         setFlags: [border_settled]
       - id: take_the_strip
@@ -538,8 +538,8 @@ templates:
 
   - id: a_province_votes
     inPeace: true
-    phases: [3, 8]
-    countries: [YUG, CSK, IDN, IRN, TUR, GHA, SDN, IRQ, BGD]
+    phases: [3, 6]
+    countries: [YUG, IDN, IRN, TUR, GHA, IRQ, BGD]
     decider: "{c}"
     because:
       - { var: "{c}.stability", lte: 18, off: 10 }
@@ -548,10 +548,10 @@ templates:
       The state is weak in {country}, and one of its provinces has drawn a conclusion. It has printed ballot papers. In three weeks its people are to vote on whether they want a country of their own. The governor has already chosen a flag. The government in {capital} must decide what to do about the ballot boxes.
     context:
       whyNow: >-
-        The province has its own language, or its own mine, or both. Taxes go to {capital}, and what comes back is mostly officials. While the state was strong nobody spoke of it aloud.
-      actors: ["the government in {capital}", the governor with the flag, those in the province who want to stay, the owners of the mine, the neighbours across the border]
+        The province has its own language and its own songs. Taxes go to {capital}, and what comes back is mostly officials. While the state was strong nobody spoke of it aloud.
+      actors: ["the government in {capital}", the governor with the flag, those in the province who want to stay, the merchants of the province, the neighbours across the border]
     historiansDebate: >-
-      When may a part leave the whole? International law protects both the borders of states and the right of peoples to decide for themselves, and does not say which comes first. In practice it has mattered most what the centre did, and whether anybody outside helped.
+      When may a part leave the whole? In Quebec both sides appealed to the law, and they still disagree. In Katanga it was soldiers from outside who decided, and in Czechoslovakia two party leaders.
     whatHappened: >-
       This province is invented. Others were not. Katanga broke away from the Congo in July 1960 and was brought back by force in January 1963. The Czech and Slovak leaders divided Czechoslovakia at the end of 1992, without violence and without a referendum. In October 1995 Quebec voted on sovereignty, and 50.58 per cent said no.
     sources:
@@ -569,11 +569,22 @@ templates:
       - id: let_them_vote
         label: Let them vote, and campaign
         description: Accept the ballot, travel to the province, and say what the state will do better.
+        requires: { var: "{c}.kind", eq: elected }
+        unavailableNote: The government in {capital} does not hold open votes itself, and will not begin with this one.
         plausibility: real
-        plausibilityNote: Canada's leaders campaigned in Quebec in 1995, and kept it by one percentage point.
+        plausibilityNote: Canada's leaders campaigned in Quebec in 1995, and kept it by little more than one percentage point.
         outcomeText: >-
-          The head of the government sleeps in village inns for three weeks and learns forty words of the language. On the evening of the vote it is 51 to 49 for staying. The governor keeps his flag, and may hang it out on Sundays. Schools, police and half of the mine are his from now on.
+          The head of the government sleeps in village inns for three weeks and learns forty words of the language. On the evening of the vote it is 51 to 49 for staying. The governor keeps his flag, and may hang it out on Sundays. Schools, police and half of the taxes are his from now on.
         effects: { "{c}.stability": 12, "{c}.freedom": 8, "{c}.economy": -2, world.tension: -1 }
+        setFlags: [province_stayed]
+      - id: offer_half
+        label: Offer half of it
+        description: Give the province a parliament, a police force and a share of the taxes, if it leaves the ballot papers in their boxes.
+        plausibility: speculative
+        plausibilityNote: Speculative here; self-government instead of independence has ended several such quarrels, among them, in history, the war in Aceh.
+        outcomeText: >-
+          The governor looks at the offer for a long time, and at his flag. He takes it. The new parliament meets in a cinema and argues in two languages about the price of school books. The ballot papers are used up as notepaper over the following ten years.
+        effects: { "{c}.stability": 10, "{c}.freedom": 4, "{c}.economy": -1 }
         setFlags: [province_stayed]
       - id: part_as_friends
         label: Part as friends
@@ -586,7 +597,7 @@ templates:
         setFlags: [province_left]
       - id: seize_the_boxes
         label: Seize the ballot boxes
-        description: Send in the police, arrest the governor, and close the mine.
+        description: Send in the police, arrest the governor, and close the roads.
         plausibility: real
         plausibilityNote: Katanga's secession was ended by force, in that case by troops of the United Nations.
         outcomeText: >-
@@ -595,23 +606,23 @@ templates:
         setFlags: [province_occupied]
 
   - id: bill_for_the_missiles
-    phases: [3, 7]
+    phases: [4, 6]
     pairs: [[USA, SUN], [SUN, USA]]
     decider: "{c}"
     because:
       - { var: "{c}.economy", lte: 62, off: 7 }
-    requires: { all: [{ not: { flag: soviet_union_dissolved } }, { var: world.nuclearRisk, gte: 20 }] }
+    requires: { all: [{ not: { flag: soviet_union_dissolved } }, { not: { flag: salt_i } }, { var: world.nuclearRisk, gte: 20 }] }
     title: The bill for the missiles
     summary: >-
       The generals in {capital} have asked for a new generation of missiles, and they have good reasons. The finance minister has a better one against it: there is no money. In your world {country} is poorer than anyone had expected at this date. {otherCapital} must not find out. {otherCapital} has probably found out.
     context:
       whyNow: >-
-        A missile costs as much as a hospital, and it has to be replaced after fifteen years without having been used. Factories in forty towns live from it. The old ones are still good, say the engineers, if one does not look too closely.
+        A missile costs a great deal, and one day it has to be replaced without having been used. Factories in forty towns live from it. The old ones are still good, say the engineers, if one does not look too closely.
       actors: [the generals, the finance minister, the workers in the missile factories, "the leadership in {otherCapital}", the engineers]
     historiansDebate: >-
-      Did the arms race make anyone safer? Some believe that it was the balance of terror which kept the peace. Others say that both sides built far more than any balance needed, because the factories were there. On the cost there is less dispute.
+      Did the arms race make anyone safer? Some believe that it was the balance of terror which kept the peace. Others, among them the American defence secretary Robert McNamara, warned that each new defence only led to more missiles on the other side.
     whatHappened: >-
-      This evening is invented, and the bill was not. In May 1972 Washington and Moscow agreed for the first time to limit their missiles, and nearly gave up defences against them. The United States stopped building the defences that it was still allowed, for financial and strategic reasons.
+      This evening is invented, and the bill was not. In May 1972 Washington and Moscow agreed for the first time to limit their missiles, and allowed each other only a few defences against them. By the end of the decade the United States had stopped building its own, for financial and strategic reasons.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "Strategic Arms Limitations Talks/Treaty (SALT) I and II"'
         url: https://history.state.gov/milestones/1969-1976/salt
@@ -632,28 +643,33 @@ templates:
         setFlags: [missiles_limited_early]
       - id: cut_in_silence
         label: Cut them in silence
-        description: Leave the old missiles where they are, paint them, and hold a larger parade.
+        description: Leave the old missiles where they are, paint them, and show them more often.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
           The parade lasts four hours. Some of the lorries drive past twice. In the forty towns the factories begin to make refrigerators, and they are the heaviest refrigerators in the world. {otherCapital} counts, wonders, and counts again.
         effects: { "{c}.economy": 5, "{c}.military": -5, world.nuclearRisk: -2 }
         setFlags: [arms_bluff]
+        branches:
+          - if: { var: "{c}.code", eq: USA }
+            outcomeText: >-
+              A film is made for television, and it lasts an hour. Some of the missiles are in it twice. In the forty towns the factories begin to make refrigerators, and they are the heaviest refrigerators in the world. {otherCapital} counts, wonders, and counts again.
       - id: pay_it
         label: Pay it
         description: Build them all. A country that cannot afford missiles cannot afford to say so.
         plausibility: real
-        plausibilityNote: Both sides went on building new missiles after the treaties of 1972.
+        plausibilityNote: Both sides went on enlarging their nuclear forces after the treaties of 1972.
         outcomeText: >-
           They are very beautiful missiles. The hospital in the third of the forty towns closes in the spring, and the one in the seventh in the autumn. {otherCapital} has photographs of the missiles within a week, and orders some more of its own.
         effects: { "{c}.economy": -6, "{c}.stability": -4, "{c}.military": 7, "relations.{c}:{d}": -8, world.tension: 4, world.nuclearRisk: 6 }
 
   - id: quiet_years
-    phases: [2, 8]
+    phases: [2, 6]
     pairs: [[USA, SUN]]
     decider: "{c}"
     because:
       - { var: world.tension, lte: 48, off: 12 }
+    requires: { all: [{ not: { flag: soviet_union_dissolved } }, { var: "USA.atWar", eq: false }] }
     title: What to do with quiet
     summary: >-
       It has become quiet in your world. The generals notice it first, because nobody calls them, and then the families of soldiers. A good part of the money that both sides spend on fear is lying about. In {capital} the president asks for ideas. By the evening there are four hundred, and he may choose one.
@@ -678,7 +694,7 @@ templates:
         label: End a disease together
         description: Offer {otherCapital} to send doctors of both sides to every village on earth, until one disease is gone.
         plausibility: real
-        plausibilityNote: The campaign against smallpox was carried on by countries on both sides of the Cold War.
+        plausibilityNote: The World Health Organization ran such a campaign against smallpox in the middle of the Cold War. The joint offer to Moscow is our invention.
         outcomeText: >-
           They go on foot, on camels and by dugout canoe, always two together, one of theirs and one of ours. They argue about everything except the needle. The last village is on a hill with no name on the map. Now it has one.
         effects: { relations.SUN:USA: 12, world.tension: -5, USA.stability: 2 }
@@ -689,14 +705,14 @@ templates:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          Many of the sergeants are very good at it. In the first winter there is no school in the country without a stove, and none in which anyone speaks out of turn. In the second winter they do, and the sergeants find that they do not mind.
+          Many of the sergeants are very good at it. In the first winter there is no school in the country with a leaking roof, and none in which anyone speaks out of turn. In the second winter they do, and the sergeants find that they do not mind.
         effects: { USA.stability: 6, USA.economy: 4, USA.military: -5 }
         setFlags: [quiet_years_schools]
       - id: stay_ready
         label: Stay ready
         description: Quiet is what it is before a storm. Keep the money where it is.
-        plausibility: real
-        plausibilityNote: Governments on both sides distrusted every thaw.
+        plausibility: speculative
+        plausibilityNote: Speculative.
         outcomeText: >-
           Nothing happens. That is the success, say the generals. The four hundred ideas are filed under D, for "dreams". In {otherCapital} they had waited to see, and now they stay ready as well.
         effects: { USA.military: 4, relations.SUN:USA: -6, world.tension: 4 }
