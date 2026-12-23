@@ -43,7 +43,7 @@ events:
         url: https://en.wikipedia.org/wiki/South_Sudan
         accessed: 2026-12-23
     codexLinks: [barack_obama]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: offer_normal_ties
         label: Reward Khartoum for letting go
@@ -119,7 +119,7 @@ events:
         url: https://en.wikipedia.org/wiki/Egyptian_Armed_Forces
         accessed: 2026-12-23
     codexLinks: [hosni_mubarak]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: push_him_out
         label: Push Mubarak out, and take over
@@ -147,7 +147,7 @@ events:
         description: Put a judge and four civilians in charge, write the rules first and vote afterwards, and go back to the barracks.
         proposedBy: Protesters, who demanded a civilian council
         plausibility: real
-        plausibilityNote: The protesters demanded it. How the generals might have done it is speculative.
+        plausibilityNote: Protesters demanded it soon after the generals had taken over. How the generals might have done it is speculative.
         outcomeText: >-
           The council meets in a library, because nobody owns it. It quarrels for fourteen months about one sentence on religion, on live television, and the country learns the word "clause". The generals keep their factories. That was the price, and it is written down.
         effects: { EGY.freedom: 18, EGY.stability: -3, EGY.economy: -5, relations.EGY:USA: 6, world.tension: -1 }
@@ -199,7 +199,7 @@ events:
         url: https://en.wikipedia.org/wiki/Muammar_Gaddafi
         accessed: 2026-12-23
     codexLinks: [barack_obama, muammar_gaddafi]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: bomb_with_mandate
         label: Bomb with the UN's mandate
@@ -268,7 +268,7 @@ events:
         url: https://en.wikipedia.org/wiki/Killing_of_Osama_bin_Laden
         accessed: 2026-12-23
     codexLinks: [barack_obama, osama_bin_laden]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: helicopters
         label: Send the helicopters
@@ -349,7 +349,7 @@ events:
         url: https://en.wikipedia.org/wiki/Free_Syrian_Army
         accessed: 2026-12-23
     codexLinks: [barack_obama, bashar_al_assad]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: step_aside
         label: Say that he must go, and impose sanctions
@@ -405,10 +405,10 @@ events:
         text: American weapons are crossing Syria's border into one war. In Iraq's western desert they expect some to come out on the other side.
     context:
       whyNow: >-
-        Fewer than 50,000 American soldiers are left. There is less violence than in 2007, but bombs still go off. No party in Baghdad wants to be the one that asked foreigners to stay.
+        Fewer than 50,000 American soldiers are left. There is less violence than in 2007, but bombs still go off. The talks have stuck on one point: Iraq will not give foreign soldiers immunity.
       actors: [Barack Obama, Nouri al-Maliki, the American generals, Iraq's parliament, the Kurdish leaders]
     historiansDebate: >-
-      Did the departure open the door to the Islamic State? Leon Panetta, then secretary of defence, wrote later that it left a vacuum. Others answer that Iraq did not want the soldiers, and that the group came back from the war in Syria.
+      Did the departure open the door to the Islamic State? Leon Panetta, then secretary of defence, said in 2014 that failing to keep a force there had created a vacuum. Others answer that Iraq would not accept the soldiers on Washington's terms. The group advanced into Iraq from Syria.
     whatHappened: >-
       On 21 October 2011 Obama announced that all soldiers would be home by the end of the year. The last convoy crossed into Kuwait on 18 December. Nearly 4,500 Americans had died. Iraq Body Count's yearly totals for 2003 to 2011 add up to about 120,000 civilians killed by violence; all estimates are disputed. In 2014 the Islamic State took Mosul, and American forces came back.
     sources:
@@ -428,7 +428,7 @@ events:
         url: https://en.wikipedia.org/wiki/Leon_Panetta
         accessed: 2026-12-23
     codexLinks: [barack_obama]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: leave_on_time
         label: Leave on the agreed date
@@ -501,7 +501,7 @@ events:
       - citation: 'Wikipedia, "2011 Iraqi protests"'
         url: https://en.wikipedia.org/wiki/2011_Iraqi_protests
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: lights_first
         label: Promise light by the summer
@@ -533,6 +533,8 @@ events:
 
   - id: union_square_2011
     slot: union_square_2011
+    priority: 5
+
     type: variant
     window: { from: 2011-12, to: 2011-12 }
     location: { country: SUN, point: [37.62, 55.75] }
@@ -580,7 +582,7 @@ events:
       - citation: 'Wikipedia, "Dissolution of the Soviet Union"'
         url: https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: vote_again
         label: Hold the election again
@@ -655,7 +657,7 @@ events:
         url: https://en.wikipedia.org/wiki/2008_financial_crisis
         accessed: 2026-12-23
     codexLinks: [barack_obama]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: speak_of_debts
         label: Speak about what is owed

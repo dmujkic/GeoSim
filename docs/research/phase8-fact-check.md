@@ -45,3 +45,22 @@ argument about Gaza, which the draft gave to the supporters.
 - **The war in Georgia.** The text says that both sides had been shooting for days, that open fighting began with Georgia's attack, and what the European Union's inquiry found about both sides and about the charge of genocide. The dead are given as each side counted them.
 - **The war in Lebanon and Gaza.** Both sides' dead, with who counted them. Gaza's status after 2005 as the UN and most scholars see it, with Israel's answer.
 - **Living people** (Merkel, Saakashvili): criticism with their answers or by court and public record.
+
+## Batch C (2008–2011) and the closing report
+
+| Half | Items | Claims checked | Supported as drafted | Re-checks |
+|---|---|---|---|---|
+| 2008–2010 | 8 events, 1 entry, 9 subjects of the epilogue | about 130 | about 100 | five small points, one event added; corrected |
+| 2011 | 9 events, 2 entries, 11 subjects of the epilogue | about 170 | about 130 | four small points; corrected |
+
+**Contradicted by the sources, all corrected:** what Mubarak was convicted of (not stopping the killing, not ordering it); Iraq's civilian dead, where a count up to 2023 stood for the years to 2011; when the first soldiers of the surge of 2009 arrived.
+
+**Cut or reworded for want of a source:** a fire in a bank in Athens; thumbprints and queues in South Sudan; what Robert Gates thought of the war in Libya (the option of staying out is now marked speculative); newspapers in Athens and Berlin.
+
+**Labels:** Biden is named only for arguing against more soldiers; the note says that the rest of the option goes further than the source. Handing over to civilians in Egypt is real, because protesters demanded it.
+
+**False only on some routes:** three fallen rulers in worlds where one or none fell; Britain in a currency union that it had left; closing texts that looked back on the spring of 2012 from December 2011.
+
+- **The wars in Syria, Libya and Iraq.** The dead with who counted them and up to when. No option reads as a success.
+- **The killing of bin Laden.** Women and children in the house are named where the house is bombed; what is disputed (the law, Pakistan's knowledge) is given as disputed.
+- **Living people** (Obama, Biden, Panetta, Bashir, Assad): public acts, charges as charges, with their answers.

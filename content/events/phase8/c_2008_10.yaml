@@ -43,7 +43,7 @@ events:
         url: https://en.wikipedia.org/wiki/Timothy_Geithner
         accessed: 2026-12-23
     codexLinks: [george_w_bush]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: let_it_fall
         label: Let it fall, then rescue the rest
@@ -84,7 +84,7 @@ events:
     requires: { flag: afghanistan_war_2001 }
     title: The ninth winter
     summary: >-
-      America has been at war in Afghanistan for eight years, and the Taliban are stronger than at any time since they fell. The general in command asks for up to 40,000 more soldiers. President Obama has asked his advisers for three months what more soldiers would change. Now he must decide.
+      America has been at war in Afghanistan for eight years, and the Taliban are stronger than at any time since they fell. The general in command asks for up to 40,000 more soldiers. President Obama has asked his advisers what more soldiers would change. Now he must decide.
     inYourWorld:
       - if: { flag: iraq_inspected_2003 }
         text: America never went to Iraq. More soldiers were free for Afghanistan, and it was still not enough.
@@ -98,7 +98,7 @@ events:
         text: Since India's strike of 2002 Pakistan's best troops have stood on the wrong frontier for this war.
     context:
       whyNow: >-
-        The Taliban hold wide stretches of the south. In August Hamid Karzai claimed victory in an election, and more than 400,000 of his votes were struck out for fraud. Obama has met his advisers again and again since September, and they do not agree.
+        The Taliban hold wide stretches of the south. In August Hamid Karzai claimed victory in an election, and more than 400,000 of his votes were struck out for fraud. Obama has been questioning his advisers since the vote, and they do not agree.
       actors: [Barack Obama, General Stanley McChrystal, Vice President Joe Biden, Hamid Karzai, the Taliban, Afghan villagers]
     historiansDebate: >-
       Did the surge fail, or was it given too little time? Some opposed naming any date for the return. Obama answered that without one the Afghan government would feel no urgency. The war ended in 2021 with the Taliban back in Kabul.
@@ -121,7 +121,7 @@ events:
         url: https://en.wikipedia.org/wiki/United_States_military_casualties_in_the_War_in_Afghanistan
         accessed: 2026-12-23
     codexLinks: [barack_obama, taliban]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: surge_with_date
         label: More soldiers, and a date
@@ -135,11 +135,11 @@ events:
         addCasualties: { afghanistan_war_2001: 30000 }
         setFlags: [afghan_surge_2009]
       - id: fewer_and_hunt
-        label: Fewer soldiers, and hunt al-Qaeda
+        label: No surge, and hunt al-Qaeda
         description: Stop fighting for villages, keep a small force, and go after al-Qaeda on both sides of the border.
-        proposedBy: Vice President Joe Biden
+        proposedBy: Vice President Joe Biden, who argued against sending more soldiers
         plausibility: real
-        plausibilityNote: Biden argued inside the government against sending more soldiers. How narrow the aim should be is our reading.
+        plausibilityNote: Biden argued inside the government against sending more soldiers. Giving up the villages and hunting only al-Qaeda goes further than our source.
         outcomeText: >-
           The outposts are given back one after another, with an inventory. Aircraft without pilots circle over the border day and night. In the capital life goes on. In the south there is a new judge, who has been there before.
         effects: { AFG.stability: -6, AFG.freedom: -4, USA.stability: 2, relations.PAK:USA: -8 }
@@ -194,7 +194,7 @@ events:
         url: https://en.wikipedia.org/wiki/Killing_of_Osama_bin_Laden
         accessed: 2026-12-23
     codexLinks: [taliban, osama_bin_laden]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: small_office
         label: Offer an office, not an embassy
@@ -265,7 +265,7 @@ events:
         url: https://en.wikipedia.org/wiki/Presidency_of_Barack_Obama
         accessed: 2026-12-23
     codexLinks: [barack_obama]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: short_accord
         label: Take the short accord
@@ -342,7 +342,7 @@ events:
         url: https://en.wikipedia.org/wiki/Russian_reset
         accessed: 2026-12-23
     codexLinks: [barack_obama]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: sign_it
         label: Sign the treaty
@@ -380,7 +380,7 @@ events:
     location: { point: [16.37, 48.21] }
     decider: USA
     requires: { not: { flag: soviet_union_dissolved } }
-    title: Two old men in Vienna
+    title: Two folders in Vienna
     summary: >-
       The Cold War in your world is sixty-three years old. This spring the leaders of America and the Union meet in Vienna, and for once both of them are short of money. President Obama has two folders with him, a thick one and a thin one.
     inYourWorld:
@@ -421,7 +421,7 @@ events:
         url: https://en.wikipedia.org/wiki/2008_financial_crisis
         accessed: 2026-12-23
     codexLinks: [barack_obama]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: thin_folder
         label: Open the thin folder
@@ -471,7 +471,7 @@ events:
         text: Britain has kept its pound tied to Europe's currencies since 1992. It knows what it costs, and says so.
     context:
       whyNow: >-
-        In October a new Greek government found that its deficit was far larger than the last one had said. Since then nobody will lend to Athens at a price it can pay. A large part of its debts falls due this month.
+        In October a new Greek government found that its deficit was far larger than the last one had said. Since then nobody will lend to Athens at a price it can pay. On 23 April it asked Europe and the Monetary Fund for a loan.
       actors: [Angela Merkel, George Papandreou, Nicolas Sarkozy, Jean-Claude Trichet, the International Monetary Fund, Greek pensioners]
     historiansDebate: >-
       Whom did the rescue save? Critics, some of them inside the Monetary Fund, said that it saved the banks which had lent to Greece, and that Greece should have been freed of part of its debts at once. Defenders say that Europe had to gain time, or Portugal, Ireland and Spain would have fallen too.
@@ -491,7 +491,7 @@ events:
         url: https://en.wikipedia.org/wiki/Greek_withdrawal_from_the_eurozone
         accessed: 2026-12-23
     codexLinks: [angela_merkel]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: loans_and_cuts
         label: Loans, with hard conditions
@@ -567,7 +567,7 @@ events:
       - citation: 'Wikipedia, "Euro"'
         url: https://en.wikipedia.org/wiki/Euro
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: drachma_debts
         label: Take the debts in drachmas
@@ -617,20 +617,20 @@ events:
       - citation: 'National Security Archive, "False Warnings of Soviet Missile Attacks Put U.S. Forces on Alert in 1979-1980", 16 March 2020'
         url: https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2020-03-16/false-warnings-soviet-missile-attacks-during-1979-80-led-alert-actions-us-strategic-forces
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: tell_them
         label: Tell the other side
-        description: Send Moscow and Beijing the report as it is, and ask for theirs.
+        description: Send the other nuclear powers the report as it is, and ask for theirs.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          For nine days there is no answer. Then two reports arrive, one of them eleven pages long. It turns out that everybody has a drawer like this. The bombers are allowed to cool down, and three capitals agree on a telephone that is tested every morning.
+          For nine days there is no answer. Then two reports arrive, one of them eleven pages long. It turns out that everybody has a drawer like this. The bombers are allowed to cool down, and the capitals agree on a telephone that is tested every morning.
         effects: { world.tension: -14, world.nuclearRisk: -10, relations.SUN:USA: 8, relations.CHN:USA: 6 }
         setFlags: [alarm_shared_2009]
       - id: more_time
         label: Buy more time
-        description: Take the missiles off their shortest leash, so that a president has a day and not eleven minutes.
+        description: Take the missiles off their shortest leash, so that a president has a day to decide and not a few minutes.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

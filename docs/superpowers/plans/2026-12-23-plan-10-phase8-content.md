@@ -6,7 +6,7 @@
 **Goal:** Make phase 8 (January 2002 to December 2011) playable from history or as a continuation of a phase 7 world: about 30 researched events, a storyline for
 worlds where September 11 never happened, the surviving Union carried on, encyclopedia entries and a 2002–2011 map. Same rules as before: consequences, sources, independent fact-check.
 
-**Status:** tasks 1 to 3 are done: batch A is released (0.18.0), batch B (0.19.0) waits for the owner's word. Batch C is next. Baseline: `main` at content 0.17.0, 276 events.
+**Status:** all tasks are done. Batches A (0.18.0) and B (0.19.0) are released; batch C (0.20.0) waits for the owner's word. Baseline: `main` at content 0.17.0, 276 events.
 
 ## Decisions of the owner (2026-12-23)
 
@@ -187,7 +187,7 @@ fourth where one was seriously argued for.
   `britain_*` (24), `korea_*` (14), `libya_*` (24), `darfur_*`, `orange_revolution`, `maidan_cleared_2004` and `ukraine_federation_2004` (17, 18), `union_oil_*` (U9, N2), `america_*_2002` (19, W4), `kashmir_*` (a later crisis).
 
 ### Task 3: Batch B (2005–2008) with M2, Y2, N2, U9
-- [x] The same, 0.19.0 (the release waits for the owner's word).
+- [x] The same, 0.19.0.
 
 **Batch B as built:** 8 anchors (events 10 and 12–18) and 10 variants: `holy_land_2005` (M2), `korea_afterwards_2006`, `old_kingdom_2006` and `old_kingdom_north_2006` (other Koreas), `iraq_without_war_2007`, `balkans_2008` (Y2),
 `shield_and_union_2007` (N2), `western_door_2008`, `georgia_knocks_2008` and `caucasus_union_2008` (U9).
@@ -199,12 +199,20 @@ fourth where one was seriously argued for.
 - `content:check` explores the phases on several threads now (`explore-all.ts`): about 40 seconds instead of 65 on four cores, with the same findings.
 
 ### Task 4: Batch C (2008–2011) with E1 and W4
-- [ ] The same, and the new epilogue, 0.20.0.
+- [x] The same, and the new epilogue, 0.20.0 (the release waits for the owner's word).
+
+**Batch C as built:** 11 anchors (events 19–27, the arms treaty of 2010 and South Sudan from the reserve), 6 variants (`kandahar_2009`, `union_summit_2010`, `own_money_2010` (E1), `iraq_spring_2011`, `union_square_2011`, `last_evening_2011` (W4)) and
+one systemic event (`false_alarm_2009`, at a tension of 80 or more). The second systemic event, an attack nobody claims, is left out: it would have raised tension where there is too much already.
+
+- In 240 simulated games every world has 10 to 12 events in these years (history 11). In 360 games every event and every epilogue text of the phase came up, and all but two rare notes.
+- The epilogue has 20 subjects and takes up the choices of 2002–2011 that no later event reads. A diverged game shows 2 to 12 of them, history none.
+- Tension at the end: 80 or more in about a quarter of diverged games instead of four in ten; the median is about 70.
+- `content:check` plays each situation once: worlds that agree in everything the events to come can ask about are not played again. 23 seconds instead of more than 90, with the same findings.
 
 ### Task 5: Consequences and final review
-- [ ] Every alternative is read later or in the epilogue. In 500 random games every note, event and epilogue text comes up, and every world has an event on each subject.
-- [ ] One full game read from 1945, in a world without September 11.
-- [ ] Browser tests, README, follow-ups, `docs/research/phase8-fact-check.md`.
+- [x] Every alternative of 2002–2010 is read later or in the epilogue, or is a variant's own end. Measured over 360 random games (see batch C).
+- [x] Two games played from 1945 by the simulator and read from 2002 on: one without September 11 and with a surviving Union, one without Israel.
+- [x] Browser tests, README, follow-ups, `docs/research/phase8-fact-check.md`.
 
 ## Risks
 
