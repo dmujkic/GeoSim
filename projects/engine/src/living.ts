@@ -100,6 +100,16 @@ export interface Binding {
 
 const LEADER: Record<Alignment, string | undefined> = { west: 'USA', east: 'SUN', nonaligned: undefined };
 
+const bindingLists = new WeakMap<TemplateDef, Binding[]>();
+/** Every country, or pair, that a template can happen to. */
+export function bindingsOf(template: TemplateDef): Binding[] {
+  const known = bindingLists.get(template);
+  if (known) return known;
+  const list = template.pairs ? template.pairs.map(([c, d]) => ({ c, d })) : (template.countries ?? []).map((c) => ({ c }));
+  bindingLists.set(template, list);
+  return list;
+}
+
 export function livingId(template: TemplateDef, binding: Binding, phase: number): string {
   return `${template.id}~${binding.d ? `${binding.c}-${binding.d}` : binding.c}~${phase}`;
 }
@@ -150,9 +160,16 @@ function fillAll<T>(value: T, fill: Fill): T {
   return value;
 }
 
+const paths = new WeakMap<TemplateTrigger, Map<string, string>>();
+/** The value a trigger is about, for one country or pair; asked every month, so worked out once. */
+function pathFor(trigger: TemplateTrigger, { c, d = '' }: Binding): string {
+  const known = paths.get(trigger) ?? paths.set(trigger, new Map()).get(trigger)!;
+  return known.get(c + d) ?? known.set(c + d, trigger.var.replaceAll('{c}', c).replaceAll('{d}', d)).get(c + d)!;
+}
+
 /** By how much a value is further off than history's, on both sides of this month's events; undefined if the trigger does not hold. */
-function off(trigger: TemplateTrigger, world: WorldState, history: HistoryMonth, fill: Fill): number | undefined {
-  const path = fill(trigger.var);
+function off(trigger: TemplateTrigger, world: WorldState, history: HistoryMonth, binding: Binding): number | undefined {
+  const path = pathFor(trigger, binding);
   const value = getValue(world, path);
   const past = [getValue(history.before, path), getValue(history.after, path)];
   if (trigger.differs) return past.every((p) => p !== value) ? 20 : undefined;
@@ -235,10 +252,15 @@ export function instantiate(content: ContentBundle, template: TemplateDef, bindi
   return build(content, template, binding, world.phase, world.date, world, history);
 }
 
+const byId = new WeakMap<EventDef[], Map<string, EventDef>>();
+
 /** An event of the content, or a living one by the id it is logged under. */
 export function findEvent(content: ContentBundle, id: string): EventDef | undefined {
   const parsed = id.includes('~') ? parseLivingId(id) : undefined;
-  if (!parsed) return content.events.find((e) => e.id === id);
+  if (!parsed) {
+    const known = byId.get(content.events) ?? byId.set(content.events, new Map(content.events.map((e) => [e.id, e]))).get(content.events)!;
+    return known.get(id);
+  }
   const template = content.templates?.find((t) => t.id === parsed.template);
   if (!template) return undefined;
   const phase = getPhase(content, parsed.phase);
@@ -274,19 +296,20 @@ export function livingEvent(world: WorldState, content: ContentBundle): EventDef
     const before = seen.filter((e) => e.eventId.startsWith(`${template.id}~`));
     if (before.length >= PER_GAME) continue;
     if (before.filter((e) => e.eventId.endsWith(`~${world.phase}`)).length >= (template.limit ?? 1)) continue;
-    const bindings: Binding[] = template.pairs ? template.pairs.map(([c, d]) => ({ c, d })) : (template.countries ?? []).map((c) => ({ c }));
-    for (const binding of bindings) {
+    for (const binding of bindingsOf(template)) {
+      if (!history.before.countries[binding.c] || !world.countries[binding.c]) continue;
+      const gaps = template.because.map((t) => off(t, world, history, binding));
+      if (gaps.some((g) => g === undefined)) continue;
       const ids = [binding.c, ...(binding.d ? [binding.d] : [])];
       if (ids.some((id) => !history.before.countries[id] || !isState(content, world, id))) continue;
       if (world.firedEvents.includes(livingId(template, binding, world.phase)) || before.some((e) => parseLivingId(e.eventId)?.binding.c === binding.c)) continue;
       if (template.inPeace && world.wars.some((w) => w.end === undefined && w.sides.flat().includes(binding.c))) continue;
-      const fill = filler(content, binding, world, history.before);
       if (needsOldPower(template) && !LEADER[history.before.countries[binding.c]!.alignment]) continue;
-      const gaps = template.because.map((t) => off(t, world, history, fill));
-      if (gaps.some((g) => g === undefined) || isBusy(content, world, binding.c)) continue;
+      if (isBusy(content, world, binding.c)) continue;
+      const fill = filler(content, binding, world, history.before);
       if (template.requires && !evaluate(fillAll<Condition>(template.requires, fill), world)) continue;
       const main = template.because[0]!;
-      const cause = causeOf(content, world, fill(main.var), main.differs ? 'differs' : main.lte !== undefined ? 'down' : 'up');
+      const cause = causeOf(content, world, pathFor(main, binding), main.differs ? 'differs' : main.lte !== undefined ? 'down' : 'up');
       if (!cause) continue;
       found.push({ template, binding, times: before.length, gap: gaps[0]!, cause });
     }

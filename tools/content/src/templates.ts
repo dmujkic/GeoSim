@@ -1,4 +1,4 @@
-import { choose, createWorld, endPhase, findNextEvent, historicalOption, livingId, optionAvailable, parsePath, isNumericPath, evaluate, instantiate, governmentKind, type Condition, type ContentBundle, type Effect, type EventDef, type WorldState } from '@geosim/engine';
+import { bindingsOf, choose, createWorld, endPhase, findNextEvent, historicalOption, livingId, optionAvailable, parsePath, isNumericPath, evaluate, instantiate, governmentKind, type Condition, type ContentBundle, type Effect, type EventDef, type WorldState } from '@geosim/engine';
 import type { Issue } from './issues';
 
 /** The content as history knows it: without the events that can happen to any country, and without the yearly rules. */
@@ -22,8 +22,7 @@ export function validateTemplates(b: ContentBundle): Issue[] {
     if (!template.sources.length) error('A living event needs sources for the real cases it is modelled on');
     if (new Set(template.options.map((o) => o.id)).size !== template.options.length) error('Duplicate option ids');
     (template.codexLinks ?? []).forEach((id) => codex.has(id) || error(`Unknown codex entry "${id}"`));
-    const bindings = template.pairs?.map(([c, d]) => ({ c, d })) ?? (template.countries ?? []).map((c) => ({ c }));
-    for (const binding of bindings) {
+    for (const binding of bindingsOf(template)) {
       for (const id of Object.values(binding)) if (!b.countries.find((c) => c.id === id)?.capital) error(`${id} needs a capital in countries.yaml`);
       for (let phase = template.phases[0]; phase <= template.phases[1]; phase++) {
         const start = b.phases.find((p) => p.id === phase);
