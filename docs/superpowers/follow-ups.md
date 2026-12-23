@@ -170,3 +170,7 @@ Open:
 - `content:check` takes about 40 seconds (it was over three minutes): `explore.ts` resumes a path from the event where it
   branches off instead of replaying the phase. Its six warnings are deliberate; see "After the consequences pass", and
   `old_guard_union_1991`, whose choices come too late to change anything.
+
+## Next: phase 7 (1992–2001)
+
+Planned in `docs/superpowers/plans/2026-12-23-plan-9-phase7-content.md`; not started. That file is written so that a new session can begin from it.
