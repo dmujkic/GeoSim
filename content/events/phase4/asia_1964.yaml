@@ -7,6 +7,9 @@ events:
     requires: { flag: prc_proclaimed }
     title: China's bomb
     summary: American intelligence expects the People's Republic to test its first atomic bomb soon. Should the United States try to stop it?
+    inYourWorld:
+      - if: { flag: moscow_beijing_allied }
+        text: Moscow and Beijing renewed their alliance in 1960. Whoever strikes at Lop Nur strikes at an ally of the Soviet Union.
     context:
       whyNow: >-
         China's nuclear programme, begun in 1955, has built a test site at Lop Nur in Xinjiang, and a first test
