@@ -197,6 +197,14 @@ export interface PhaseDef {
    * Applied only when a world continues from the previous phase; `historicalStart` already includes them.
    */
   transition?: Transition;
+  /** What became of the player's choices, for the report after the last phase (`epilogue`). */
+  epilogue?: EpilogueTopic[];
+}
+
+/** One subject of the closing passage. The first text whose `if` holds is shown; in a world like history none is. */
+export interface EpilogueTopic {
+  title: string;
+  texts: { if: Condition; text: string }[];
 }
 
 /** A phase transition: effects for every continued world, plus parts that apply only where their condition holds. */

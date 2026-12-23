@@ -30,7 +30,7 @@ events:
       whyNow: >-
         In a year and a half Yeltsin has dismissed three prime ministers. The state could not pay its debts in August 1998. In May he survived an attempt to impeach him. The men most likely to win, Yevgeny Primakov and Moscow's mayor Yuri Luzhkov, are his critics. Prosecutors are looking into his
         household's money.
-      actors: [Boris Yeltsin, Vladimir Putin, Yevgeny Primakov, Yuri Luzhkov, Sergei Stepashin]
+      actors: [Boris Yeltsin, Vladimir Putin, Yevgeny Primakov, Yuri Luzhkov, Nikolai Aksyonenko, Sergei Stepashin]
       background: >-
         If the president resigns, the prime minister takes over until an election within three months. Vladimir Putin, 46, was an officer of the KGB, has led its successor, the FSB, and is secretary of the Security Council. Hardly anyone in Russia knows
         his name.
@@ -41,6 +41,9 @@ events:
     sources:
       - citation: 'National Security Archive, "Putin''s First Election, March 2000", 21 March 2024'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2024-03-21/putins-first-election-march-2000
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Nikolay Aksyonenko"'
+        url: https://en.wikipedia.org/wiki/Nikolay_Aksyonenko
         accessed: 2026-12-23
       - citation: 'Wikipedia, "Boris Yeltsin"'
         url: https://en.wikipedia.org/wiki/Boris_Yeltsin
@@ -70,15 +73,16 @@ events:
           In August few people know his name. By December he is the most popular man in Russia, there are Russian troops in Chechnya, and on the last day of 1999 Yeltsin says that the new century needs new faces, and resigns.
         effects: { SUN.stability: 12, SUN.freedom: -6, SUN.economy: 3, SUN.military: 2, relations.SUN:USA: -2, world.tension: 1 }
         setFlags: [putin_president]
-      - id: stepashin
-        label: Keep Sergei Stepashin
-        description: Stay with the loyal prime minister of the last three months, and hope that he can win.
-        plausibility: speculative
-        plausibilityNote: Speculative; Stepashin was prime minister from May to August 1999, and Yeltsin dismissed him.
+      - id: aksyonenko
+        label: Name Nikolai Aksyonenko
+        description: Put the railway minister in the prime minister's chair, and make him the heir.
+        proposedBy: People in Yeltsin's inner circle, among them his daughter Tatyana Dyachenko
+        plausibility: real
+        plausibilityNote: Yeltsin considered Aksyonenko for prime minister in May 1999, and he was talked of as an heir. Others around Yeltsin, led by Anatoly Chubais, opposed him.
         outcomeText: >-
-          Stepashin wins a tired election against tired men. In the Caucasus he sends the army as far as the river Terek and stops there. Nobody loves him, few fear him, and the governors do as they please.
-        effects: { SUN.stability: 3, SUN.freedom: 2, SUN.economy: 2, relations.SUN:USA: 5 }
-        setFlags: [stepashin_president]
+          He knows every station in Russia and nobody in the villages. The state's television teaches them to know him. He wins narrowly in the summer, and the men who run the great companies sleep well.
+        effects: { SUN.stability: 3, SUN.freedom: -2, SUN.economy: 2, relations.SUN:USA: 2 }
+        setFlags: [aksyonenko_president]
       - id: open_race
         label: Name nobody
         description: Let Primakov, Luzhkov and the communists fight it out, and trust the courts to be merciful.

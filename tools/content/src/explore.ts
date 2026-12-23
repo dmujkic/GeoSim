@@ -1,4 +1,4 @@
-import { createWorld, endPhase, findNextEvent, choose, historicalOption, eligibleAt, specificity, optionAvailable, outcomeBranch, evaluate, worldNotes, type Condition, type ContentBundle, type EventDef, type WorldState } from '@geosim/engine';
+import { createWorld, endPhase, epilogue, findNextEvent, choose, historicalOption, eligibleAt, specificity, optionAvailable, outcomeBranch, evaluate, worldNotes, type Condition, type ContentBundle, type EventDef, type WorldState } from '@geosim/engine';
 
 export interface Exploration {
   baselineFired: Set<string>;
@@ -246,6 +246,7 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
     });
     hw = choose(next.world, next.event, option.id);
   }
+  for (const t of epilogue(content, endPhase(hw, content))) errors.push(`Historical path: the epilogue's text on "${t.title}" applies, but it is for worlds that differ from history`);
   for (const s of baseline) {
     baselineFired.add(s.eventId);
     anyFired.add(s.eventId);

@@ -110,6 +110,7 @@ export const phaseSchema = z.strictObject({
     wars: z.array(z.strictObject({ id, sides, start: ym, end: ym.optional(), casualties: z.number().min(0) })),
   }),
   transition: z.strictObject({ ...effectShape, conditional: z.array(z.strictObject({ if: conditionSchema, ...effectShape })).min(1).optional() }).optional(),
+  epilogue: z.array(z.strictObject({ title: text, texts: z.array(z.strictObject({ if: conditionSchema, text })).min(1) })).min(1).optional(),
 });
 
 export const manifestSchema = z.strictObject({ version: text });

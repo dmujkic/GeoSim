@@ -109,6 +109,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .verdict-better { color: var(--better); }
 .verdict-worse { color: var(--worse); }
 .verdict-same { color: var(--ink-soft); }
+.epilogue dt { font-weight: bold; }
+.epilogue dd { margin: 0 0 0.7em; }
 .divergences, .country-differences, .look-back ol, .look-back ul { padding-left: 1.2em; }
 
 /* Top bar menu */
