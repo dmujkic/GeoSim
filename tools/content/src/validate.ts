@@ -2,12 +2,21 @@ import { parsePath, isNumericPath, compareYM, relationKey, codexLinkNames, type 
 import type { Issue } from './issues';
 import { explorePhase } from './explore';
 import { choicesWithoutConsequence } from './impact';
+import { playLiving, validateTemplates, withoutTemplates } from './templates';
 
 /** All checks, one phase after another. The command line explores the phases on several threads (`exploreAll`). */
 export function validateContent(b: ContentBundle): Issue[] {
   const issues = validateStructure(b);
   if (issues.some((i) => i.level === 'error')) return issues;
-  return [...issues, ...validateExplorations(b, new Map(b.phases.map((p) => [p.id, explorePhase(b, p.id)])))];
+  return [...issues, ...validateExplorations(b, new Map(b.phases.map((p) => [p.id, explorePhase(withoutTemplates(b), p.id)])))];
+}
+
+/** Whole games in the living world: the paths that are explored one by one leave it out. */
+export function validateLiving(b: ContentBundle, games = 30): Issue[] {
+  if (!b.templates?.length) return [];
+  const { fired, issues } = playLiving(b, games);
+  for (const t of b.templates) if (!fired.get(t.id)) issues.push({ level: 'warning', eventId: t.id, message: `Did not happen in ${games} simulated games` });
+  return issues;
 }
 
 /** What can be checked without playing. */
@@ -99,6 +108,7 @@ export function validateStructure(b: ContentBundle): Issue[] {
     });
   };
 
+  issues.push(...(b.phases.length ? validateTemplates(b) : []));
   if (b.phases.length === 0) error('No phases found (expected files in phases/)');
   for (const phase of b.phases) {
     const where = `Phase ${phase.id}`;

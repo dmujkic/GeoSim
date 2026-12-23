@@ -307,6 +307,18 @@ events:
     summary: >-
       The last treaty that let Americans and Russians count each other's long-range missiles has run out. President Obama wants a new one, and a better start with Moscow. After the war in Georgia many in Washington think that it is too soon. What will he sign?
     inYourWorld:
+      - if: { flag: alarm_shared_2009 }
+        text: >-
+          Last year the nuclear powers told each other about their false alarms. The telephone that came of it rings every morning at eight, and has made this meeting a good deal easier.
+      - if: { flag: alarm_slowed_2009 }
+        text: >-
+          Last year America took its missiles off their shortest leash, and Moscow followed without a word. The generals have found that one sleeps better.
+      - if: { flag: alarm_hidden_2009 }
+        text: >-
+          Last year a false alarm was kept secret in Washington. Moscow has heard of it all the same, and would like to know what else there is.
+      - if: { flag: another_bomb_built }
+        text: >-
+          In your world more countries have the bomb than in history. Each of them has asked what it will be offered.
       - if: { flag: georgia_tunnel_struck }
         text: American bombs fell on Russian soldiers in Georgia in 2008. Both sides have since looked at how close it was, and that is why they are here.
       - if: { flag: georgia_traded_2008 }
@@ -384,6 +396,15 @@ events:
     summary: >-
       The Cold War in your world is sixty-three years old. This spring the leaders of America and the Union meet in Vienna, and for once both of them are short of money. President Obama has two folders with him, a thick one and a thin one.
     inYourWorld:
+      - if: { flag: alarm_shared_2009 }
+        text: >-
+          Last year the nuclear powers told each other about their false alarms. The two leaders begin with that. It is the only subject on which both have been embarrassed.
+      - if: { flag: alarm_slowed_2009 }
+        text: >-
+          Last year America took its missiles off their shortest leash, and the Union followed without a word. Nobody has mentioned it since, for fear of spoiling it.
+      - if: { flag: alarm_hidden_2009 }
+        text: >-
+          Last year a false alarm was kept secret in Washington. The Union's leader has the report in his folder, in a good translation.
       - if: { flag: shield_shared }
         text: American and Soviet colonels have sat in one control room since 2008. They have sent a joint letter. It says that they are bored, and that this is a good sign.
       - if: { flag: shield_built }

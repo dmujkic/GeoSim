@@ -3,6 +3,7 @@ import { evaluate, specificity } from './conditions';
 import { applyDue } from './effects';
 import { compareIds } from './state';
 import { getPhase } from './content';
+import { isLiving, livingEvent, nextMonth } from './living';
 import { fromIndex, toIndex, type YearMonth } from './time';
 
 export interface NextEvent {
@@ -51,15 +52,18 @@ function byPriority(a: EventDef, b: EventDef): number {
 }
 
 /** Walk month by month from the world's date to the phase end and return the first event to fire. */
-export function findNextEvent(world: WorldState, content: ContentBundle): NextEvent | null {
+export function findNextEvent(world: WorldState, content: ContentBundle, living = isLiving(content)): NextEvent | null {
   const phase = getPhase(content, world.phase);
   let w = world;
   for (let m = toIndex(world.date); m <= toIndex(phase.end); m++) {
     const date = fromIndex(m);
-    w = applyDue(w, date);
+    w = living && m > toIndex(world.date) ? nextMonth(w, content, m) : applyDue(w, date);
     const ready = resolveSlots(eligibleAt(w, content, date)).sort(byPriority);
     const first = ready[0];
     if (first) return { event: first, world: w };
+    // A month in which history has nothing to ask is one in which the player's own world may.
+    const own = living ? livingEvent(w, content) : undefined;
+    if (own) return { event: own, world: w };
   }
   return null;
 }

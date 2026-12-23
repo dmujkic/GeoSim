@@ -176,6 +176,45 @@ export interface EventDef {
    * world where a choice undid them. The validator requires every other undone fact to be handled.
    */
   regardless?: string[];
+  /** The player's decision that led to this event (living events only, see `TemplateDef`). */
+  because?: Cause;
+}
+
+/** A decision of the player's, named where the world shows what came of it. */
+export interface Cause {
+  eventId: string;
+  eventTitle: string;
+  optionLabel: string;
+  date: YearMonth;
+}
+
+/** Holds when a value is past a limit *and* at least `off` further than in real history at the same date, or simply another one (`differs`). */
+export interface TemplateTrigger {
+  var: string;
+  lte?: number;
+  gte?: number;
+  off?: number;
+  differs?: boolean;
+}
+
+/**
+ * An event that can happen to any country it fits (or any two), written once and filled in: `{country}`, `{capital}`,
+ * `{other}`, `{otherCapital}`, `{oldCapital}` (of the power it leaned on in history), `{rivalCapital}`; in conditions and
+ * effects the codes `{c}`, `{d}`, `{o}` and `{r}`. It comes up only in a world that the player has made different.
+ */
+export interface TemplateDef extends Omit<EventDef, 'phase' | 'type' | 'window' | 'location' | 'slot' | 'priority' | 'regardless' | 'because'> {
+  /** The first and last phase it can happen in. */
+  phases: [number, number];
+  countries?: string[];
+  pairs?: [string, string][];
+  /** All must hold. The first names the value whose main cause is shown to the player. */
+  because: [TemplateTrigger, ...TemplateTrigger[]];
+  /** Only for a country that is not at war. */
+  inPeace?: boolean;
+  /** How often per phase (default once). */
+  limit?: number;
+  /** Other titles and summaries for some worlds; the first that fits is used. */
+  versions?: { if: Condition; title?: string; summary?: string }[];
 }
 
 export interface WorldInit {
@@ -232,6 +271,10 @@ export interface CountryInfo {
   name: string;
   /** Names it goes by in worlds with a flag (a united Germany is no longer "West Germany"); the first that applies wins. */
   renamed?: { ifFlag: string; name: string }[];
+  /** Flags of worlds in which it has become a part of another country. */
+  goneWith?: string[];
+  /** Its seat of government, for events that can happen to any country. */
+  capital?: { name: string; point: [number, number] };
   /** The first phase in which the country exists (default 1). */
   fromPhase?: number;
 }
@@ -271,6 +314,8 @@ export interface ContentBundle {
   version: string;
   phases: PhaseDef[];
   events: EventDef[];
+  /** Events that can happen to any country. Without them the world has no yearly rules either. */
+  templates?: TemplateDef[];
   flags: FlagDef[];
   countries: CountryInfo[];
   codex: CodexEntry[];

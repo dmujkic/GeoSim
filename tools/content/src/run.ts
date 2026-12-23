@@ -4,7 +4,8 @@ import type { ContentBundle } from '@geosim/engine';
 import type { Issue } from './issues';
 import { loadContent } from './loader';
 import { exploreAll } from './explore-all';
-import { validateExplorations, validateStructure } from './validate';
+import { withoutTemplates } from './templates';
+import { validateExplorations, validateLiving, validateStructure } from './validate';
 
 export interface CliOptions {
   contentDir: string;
@@ -17,7 +18,11 @@ export interface CliOptions {
 const USAGE = 'Usage: content <check|build> [--production] [--out=<file>]';
 
 export function filterForProduction(b: ContentBundle): ContentBundle {
-  return { ...b, events: b.events.filter((e) => e.review.status === 'ai-verified') };
+  return {
+    ...b,
+    events: b.events.filter((e) => e.review.status === 'ai-verified'),
+    ...(b.templates ? { templates: b.templates.filter((t) => t.review.status === 'ai-verified') } : {}),
+  };
 }
 
 export function formatIssue(i: Issue): string {
@@ -39,7 +44,11 @@ export async function runCli(argv: string[], opts: CliOptions): Promise<number> 
   const { bundle, issues } = await loadContent(opts.contentDir);
   const content = bundle && flags.includes('--production') ? filterForProduction(bundle) : bundle;
   const all: Issue[] = [...issues, ...(content ? validateStructure(content) : [])];
-  if (content && !all.some((i) => i.level === 'error')) all.push(...validateExplorations(content, await exploreAll(content)));
+  if (content && !all.some((i) => i.level === 'error')) {
+    const explorations = exploreAll(withoutTemplates(content));
+    all.push(...validateLiving(content));
+    all.push(...validateExplorations(content, await explorations));
+  }
 
   for (const issue of all) log(formatIssue(issue));
   const errorCount = all.filter((i) => i.level === 'error').length;

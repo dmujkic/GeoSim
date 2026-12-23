@@ -1,5 +1,6 @@
 import type { ContentBundle, EventDef, OptionDef, WorldState } from './types';
 import { evaluate } from './conditions';
+import { findEvent } from './living';
 import { getPhase } from './content';
 import type { DivergentChoice } from './baseline';
 import { compareYM, type YearMonth } from './time';
@@ -47,7 +48,7 @@ export function lookBack(content: ContentBundle, player: WorldState, baseline: W
   const events = new Map(content.events.map((e) => [e.id, e]));
   const phases = new Map<number, PhaseLookBack>();
   for (const entry of player.log) {
-    const event = events.get(entry.eventId);
+    const event = events.get(entry.eventId) ?? findEvent(content, entry.eventId);
     if (!event) continue;
     let row = phases.get(event.phase);
     if (!row) {

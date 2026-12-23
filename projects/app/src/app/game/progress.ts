@@ -1,4 +1,4 @@
-import { getPhase, toIndex, type ContentBundle, type WorldState } from '@geosim/engine';
+import { findEvent, getPhase, toIndex, type ContentBundle, type WorldState } from '@geosim/engine';
 import { upcomingEvents } from './upcoming';
 
 export interface PhaseProgress {
@@ -20,7 +20,7 @@ export function phaseProgress(world: WorldState, content: ContentBundle): PhaseP
   let withHistory = 0;
   let followedHistory = 0;
   for (const entry of world.log) {
-    const event = content.events.find((e) => e.id === entry.eventId);
+    const event = findEvent(content, entry.eventId);
     if (!event || event.phase !== world.phase) continue;
     decided++;
     const historical = event.options.find((o) => o.historical);

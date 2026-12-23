@@ -141,6 +141,9 @@ events:
     title: The Helsinki bargain
     summary: After two years of talks, 35 nations are ready to sign the Final Act of the European security conference. Moscow gains recognition of its borders, and accepts human rights commitments. Should President Ford go to Helsinki and sign?
     inYourWorld:
+      - if: { flag: small_state_mediated }
+        text: >-
+          A small country has already brought the great powers to a table in your world. The delegates know each other, and some of them know each other's children.
       - if: { flag: hallstein_kept }
         text: >-
           Bonn never signed treaties with Moscow and Warsaw in your world, and still refuses to recognise

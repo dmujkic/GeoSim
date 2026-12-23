@@ -4,6 +4,7 @@ export * from './state';
 export * from './conditions';
 export * from './effects';
 export * from './content';
+export * from './living';
 export * from './scheduler';
 export * from './game';
 export * from './baseline';

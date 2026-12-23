@@ -1,47 +1,47 @@
 countries:
-  - { id: USA, name: United States }
-  - { id: SUN, name: Soviet Union, renamed: [{ ifFlag: soviet_union_dissolved, name: Russia }, { ifFlag: union_refounded_1992, name: Union of Sovereign States }] }
-  - { id: GBR, name: United Kingdom }
-  - { id: FRA, name: France }
-  - { id: DEU, name: West Germany, renamed: [{ ifFlag: germany_neutral_1952, name: Germany }, { ifFlag: germany_unified, name: Germany }] }
-  - { id: DDR, name: East Germany, renamed: [{ ifFlag: germany_neutral_1952, name: Eastern Germany }, { ifFlag: germany_unified, name: Eastern Germany }] }
-  - { id: ITA, name: Italy }
-  - { id: NLD, name: Netherlands }
-  - { id: POL, name: Poland }
-  - { id: CSK, name: Czechoslovakia, renamed: [{ ifFlag: czechoslovakia_divided, name: Czech Republic }] }
-  - { id: YUG, name: Yugoslavia, renamed: [{ ifFlag: serbia_alone, name: Serbia }, { ifFlag: serbia_and_montenegro, name: Serbia and Montenegro }] }
-  - { id: GRC, name: Greece }
-  - { id: TUR, name: Turkey }
-  - { id: IRN, name: Iran }
+  - { id: USA, name: United States, capital: { name: Washington, point: [-77.04, 38.9] } }
+  - { id: SUN, name: Soviet Union, renamed: [{ ifFlag: soviet_union_dissolved, name: Russia }, { ifFlag: union_refounded_1992, name: Union of Sovereign States }], capital: { name: Moscow, point: [37.62, 55.75] } }
+  - { id: GBR, name: United Kingdom, capital: { name: London, point: [-0.13, 51.5] } }
+  - { id: FRA, name: France, capital: { name: Paris, point: [2.35, 48.86] } }
+  - { id: DEU, name: West Germany, renamed: [{ ifFlag: germany_neutral_1952, name: Germany }, { ifFlag: germany_unified, name: Germany }], capital: { name: Bonn, point: [7.1, 50.73] } }
+  - { id: DDR, name: East Germany, renamed: [{ ifFlag: germany_neutral_1952, name: Eastern Germany }, { ifFlag: germany_unified, name: Eastern Germany }], goneWith: [germany_neutral_1952, germany_unified], capital: { name: East Berlin, point: [13.41, 52.52] } }
+  - { id: ITA, name: Italy, capital: { name: Rome, point: [12.5, 41.9] } }
+  - { id: NLD, name: Netherlands, capital: { name: The Hague, point: [4.3, 52.08] } }
+  - { id: POL, name: Poland, capital: { name: Warsaw, point: [21.01, 52.23] } }
+  - { id: CSK, name: Czechoslovakia, renamed: [{ ifFlag: czechoslovakia_divided, name: Czech Republic }], capital: { name: Prague, point: [14.42, 50.09] } }
+  - { id: YUG, name: Yugoslavia, renamed: [{ ifFlag: serbia_alone, name: Serbia }, { ifFlag: serbia_and_montenegro, name: Serbia and Montenegro }], capital: { name: Belgrade, point: [20.46, 44.82] } }
+  - { id: GRC, name: Greece, capital: { name: Athens, point: [23.73, 37.98] } }
+  - { id: TUR, name: Turkey, capital: { name: Ankara, point: [32.85, 39.93] } }
+  - { id: IRN, name: Iran, capital: { name: Tehran, point: [51.39, 35.69] } }
   - { id: ISR, name: Israel }
-  - { id: EGY, name: Egypt }
-  - { id: IND, name: India }
-  - { id: PAK, name: Pakistan }
-  - { id: CHN, name: China }
-  - { id: JPN, name: Japan }
-  - { id: KOR, name: South Korea }
-  - { id: PRK, name: North Korea }
-  - { id: VNM, name: Vietnam }
-  - { id: IDN, name: Indonesia }
-  - { id: TWN, name: Taiwan, fromPhase: 2 }
-  - { id: GTM, name: Guatemala, fromPhase: 2 }
-  - { id: RVN, name: South Vietnam, renamed: [{ ifFlag: indochina_negotiated, name: Southern Vietnam }, { ifFlag: indochina_talks_1949, name: Southern Vietnam }, { ifFlag: vietnam_independent, name: Southern Vietnam }, { ifFlag: vietnam_unity_agreed, name: Southern Vietnam }, { ifFlag: vietnam_united_communist, name: Southern Vietnam }, { ifFlag: vietnam_unified, name: Southern Vietnam }], fromPhase: 2 }
-  - { id: HUN, name: Hungary, fromPhase: 3 }
-  - { id: CUB, name: Cuba, fromPhase: 3 }
-  - { id: GHA, name: Ghana, fromPhase: 3 }
-  - { id: COD, name: Congo, fromPhase: 3 }
-  - { id: DZA, name: Algeria, fromPhase: 3 }
-  - { id: BGD, name: Bangladesh, fromPhase: 4 }
-  - { id: CHL, name: Chile, fromPhase: 4 }
-  - { id: AFG, name: Afghanistan, fromPhase: 5 }
-  - { id: AGO, name: Angola, fromPhase: 5 }
-  - { id: IRQ, name: Iraq, fromPhase: 6 }
-  - { id: ARG, name: Argentina, fromPhase: 6 }
-  - { id: UKR, name: Soviet Ukraine, renamed: [{ ifFlag: soviet_union_dissolved, name: Ukraine }, { ifFlag: ukraine_independent, name: Ukraine }], fromPhase: 7 }
-  - { id: BIH, name: Bosnia and Herzegovina, fromPhase: 7 }
-  - { id: RWA, name: Rwanda, fromPhase: 7 }
-  - { id: ZAF, name: South Africa, fromPhase: 7 }
-  - { id: GEO, name: Soviet Georgia, renamed: [{ ifFlag: soviet_union_dissolved, name: Georgia }, { ifFlag: union_refounded_1992, name: Georgia }], fromPhase: 8 }
-  - { id: LBY, name: Libya, fromPhase: 8 }
-  - { id: SYR, name: Syria, fromPhase: 8 }
-  - { id: SDN, name: Sudan, fromPhase: 8 }
+  - { id: EGY, name: Egypt, capital: { name: Cairo, point: [31.24, 30.04] } }
+  - { id: IND, name: India, capital: { name: Delhi, point: [77.21, 28.61] } }
+  - { id: PAK, name: Pakistan, capital: { name: Islamabad, point: [73.05, 33.68] } }
+  - { id: CHN, name: China, capital: { name: "China's capital", point: [116.4, 39.9] } }
+  - { id: JPN, name: Japan, capital: { name: Tokyo, point: [139.69, 35.69] } }
+  - { id: KOR, name: South Korea, goneWith: [korea_unified_north], capital: { name: Seoul, point: [126.98, 37.57] } }
+  - { id: PRK, name: North Korea, goneWith: [korea_unified_south], capital: { name: Pyongyang, point: [125.75, 39.02] } }
+  - { id: VNM, name: Vietnam, capital: { name: Hanoi, point: [105.85, 21.03] } }
+  - { id: IDN, name: Indonesia, capital: { name: Jakarta, point: [106.85, -6.21] } }
+  - { id: TWN, name: Taiwan, fromPhase: 2, capital: { name: Taipei, point: [121.56, 25.04] } }
+  - { id: GTM, name: Guatemala, fromPhase: 2, capital: { name: Guatemala City, point: [-90.52, 14.63] } }
+  - { id: RVN, name: South Vietnam, renamed: [{ ifFlag: indochina_negotiated, name: Southern Vietnam }, { ifFlag: indochina_talks_1949, name: Southern Vietnam }, { ifFlag: vietnam_independent, name: Southern Vietnam }, { ifFlag: vietnam_unity_agreed, name: Southern Vietnam }, { ifFlag: vietnam_united_communist, name: Southern Vietnam }, { ifFlag: vietnam_unified, name: Southern Vietnam }], fromPhase: 2, capital: { name: Saigon, point: [106.7, 10.78] } }
+  - { id: HUN, name: Hungary, fromPhase: 3, capital: { name: Budapest, point: [19.04, 47.5] } }
+  - { id: CUB, name: Cuba, fromPhase: 3, capital: { name: Havana, point: [-82.38, 23.13] } }
+  - { id: GHA, name: Ghana, fromPhase: 3, capital: { name: Accra, point: [-0.19, 5.6] } }
+  - { id: COD, name: Congo, fromPhase: 3, capital: { name: Kinshasa, point: [15.31, -4.32] } }
+  - { id: DZA, name: Algeria, fromPhase: 3, capital: { name: Algiers, point: [3.06, 36.75] } }
+  - { id: BGD, name: Bangladesh, fromPhase: 4, capital: { name: Dhaka, point: [90.41, 23.81] } }
+  - { id: CHL, name: Chile, fromPhase: 4, capital: { name: Santiago, point: [-70.65, -33.45] } }
+  - { id: AFG, name: Afghanistan, fromPhase: 5, capital: { name: Kabul, point: [69.17, 34.53] } }
+  - { id: AGO, name: Angola, fromPhase: 5, capital: { name: Luanda, point: [13.23, -8.84] } }
+  - { id: IRQ, name: Iraq, fromPhase: 6, capital: { name: Baghdad, point: [44.37, 33.31] } }
+  - { id: ARG, name: Argentina, fromPhase: 6, capital: { name: Buenos Aires, point: [-58.38, -34.6] } }
+  - { id: UKR, name: Soviet Ukraine, renamed: [{ ifFlag: soviet_union_dissolved, name: Ukraine }, { ifFlag: ukraine_independent, name: Ukraine }], fromPhase: 7, capital: { name: Kiev, point: [30.52, 50.45] } }
+  - { id: BIH, name: Bosnia and Herzegovina, fromPhase: 7, capital: { name: Sarajevo, point: [18.41, 43.86] } }
+  - { id: RWA, name: Rwanda, fromPhase: 7, capital: { name: Kigali, point: [30.06, -1.95] } }
+  - { id: ZAF, name: South Africa, fromPhase: 7, capital: { name: Pretoria, point: [28.19, -25.75] } }
+  - { id: GEO, name: Soviet Georgia, renamed: [{ ifFlag: soviet_union_dissolved, name: Georgia }, { ifFlag: union_refounded_1992, name: Georgia }], fromPhase: 8, capital: { name: Tbilisi, point: [44.79, 41.72] } }
+  - { id: LBY, name: Libya, fromPhase: 8, capital: { name: Tripoli, point: [13.19, 32.89] } }
+  - { id: SYR, name: Syria, fromPhase: 8, capital: { name: Damascus, point: [36.29, 33.51] } }
+  - { id: SDN, name: Sudan, fromPhase: 8, capital: { name: Khartoum, point: [32.53, 15.5] } }

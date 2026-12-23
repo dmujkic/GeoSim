@@ -7,6 +7,12 @@ events:
     title: A treaty against the spread of the bomb
     summary: After years of talks, a treaty to stop the spread of nuclear weapons is ready. Should Washington sign it?
     inYourWorld:
+      - if: { flag: another_bomb_built }
+        text: >-
+          In your world one more country has built the bomb, and nobody stopped it. Its delegate has asked for a chair on the side of those who have one.
+      - if: { flag: bomb_stopped }
+        text: >-
+          Washington has already stopped a secret bomb in your world. Those who were stopped would like the rule to be written down for everybody.
       - if: { flag: test_ban_stalled }
         text: >-
           The test-ban talks of 1963 stalled over inspections, and the powers still test in the atmosphere. A
