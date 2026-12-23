@@ -8,14 +8,17 @@ events:
     requires: { all: [{ flag: gorbachev_leader }, { flag: germany_divided }, { not: { flag: berlin_wall } }] }
     title: A state without a wall
     summary: >-
-      No wall was ever built through Berlin in your world. Now East Germans are leaving through the
-      neighbouring countries, and huge crowds are marching. The Politburo must decide what is left to
-      save.
+      No wall was ever built through Berlin in your world. Now East Germans are leaving by every road
+      they can find, and huge crowds are marching. The Politburo must decide what is left to save.
     inYourWorld:
+      - if: { flag: berlin_access_handed_over }
+        text: >-
+          Moscow handed the access routes to East Germany in 1961, but no wall was built, and people
+          went on slipping through Berlin.
       - if: { flag: berlin_open_border }
         text: >-
           Moscow left the sector border in Berlin open in 1961. For almost three decades East
-          Germany has lost its doctors, engineers and teachers through it, one tram ride at a time.
+          Germany has lost its doctors, engineers and teachers through it, one train ride at a time.
       - if: { flag: berlin_free_city }
         text: >-
           West Berlin has been a free city without Western garrisons since the Soviet ultimatum of
@@ -36,10 +39,10 @@ events:
       population, left East Germany before the Wall went up in 1961, most of them through Berlin. How a
       state could have lived with that loss for another generation is anyone's guess.
     whatHappened: >-
-      This did not happen: East Germany closed the border in Berlin in August 1961. On 9 November 1989
-      the government announced that its people could travel, and the crossings in Berlin and along the
-      inner German border were opened. Within months hundreds of thousands had moved west for good, and
-      on 18 March 1990 East Germans voted freely for the first time.
+      This did not happen: East Germany closed the border in Berlin in 1961. On 9 November 1989 the
+      government announced that its people could travel, and the crossings in Berlin and along the inner
+      German border were opened. Within months hundreds of thousands had moved west for good, and on 18
+      March 1990 East Germany held its first free election.
     sources:
       - citation: 'Wikipedia, "Inner German border"'
         url: https://en.wikipedia.org/wiki/Inner_German_border
@@ -49,6 +52,9 @@ events:
         accessed: 2026-12-23
       - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
         url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "German reunification"'
+        url: https://en.wikipedia.org/wiki/German_reunification
         accessed: 2026-12-23
     codexLinks: [mikhail_gorbachev, helmut_kohl, erich_honecker]
     review: { status: draft }
@@ -77,8 +83,8 @@ events:
           and a treaty between equals.
         plausibility: speculative
         plausibilityNote: >-
-          Speculative; it is modelled on the talk of a gradual coming together of the two states in
-          the winter of 1989–90.
+          Speculative; it is modelled on Helmut Kohl's ten-point programme of 28 November 1989, in
+          which the two states would expand their cooperation with a view to eventual reunification.
         outcomeText: >-
           Bonn agrees to talk, and to pay. The border opens on a timetable. For a few months it
           seems that there might be two friendly German states, but the marchers' banners already
@@ -86,13 +92,14 @@ events:
         effects: { world.tension: -4, DDR.stability: -6, DDR.freedom: 18, DDR.economy: 4, DDR.alignmentStrength: -15, DEU.economy: -1, relations.DDR:DEU: 20 }
         setFlags: [gdr_border_open_1989, gdr_treaty_community_1989]
         later:
-          - in: 5m
+          - in: 4m
             effects: { DDR.freedom: 35, DDR.alignmentStrength: -25 }
             setCountry: { DDR: { government: democracy } }
       - id: seal
         label: Seal every way out
         description: >-
-          Close the borders with the neighbours as well, and clear the streets.
+          Close every remaining gap, including the borders with the neighbours, and clear the
+          streets.
         plausibility: speculative
         plausibilityNote: >-
           Speculative; East Germany's leaders had such a choice in real history too, and drew back
@@ -112,9 +119,8 @@ events:
     requires: { all: [{ flag: gorbachev_leader }, { flag: germany_divided }, { any: [{ flag: berlin_wall_open }, { flag: gdr_border_open_1989 }] }, { not: { flag: west_germany_in_nato } }] }
     title: One Germany, but whose friend?
     summary: >-
-      East Germany has voted for unity. In your world West Germany never became part of the Atlantic
-      alliance, so there is no membership to keep or to give up. Bonn must say where the new Germany
-      will stand.
+      East Germany has voted for unity. In your world West Germany never joined an Atlantic alliance, so
+      there is no membership to keep or to give up. Bonn must say where the new Germany will stand.
     inYourWorld:
       - if: { flag: gdr_treaty_community_1989 }
         text: >-
@@ -132,8 +138,8 @@ events:
       whyNow: >-
         East Germans chose parties that want unification in March 1990, and since 1 July they have
         been paid in West German marks. The four victors of 1945 still hold rights in Germany, and all
-        of them must agree. In this world the question that worries them is an open one: a country of
-        nearly eighty million people, with no agreed place in anyone's defence plans.
+        of them must agree. In this world the question that worries them is an open one: where a
+        united Germany will belong.
       actors: [Helmut Kohl, Hans-Dietrich Genscher, Mikhail Gorbachev, Margaret Thatcher]
     historiansDebate: >-
       This is a speculative variant. In real history Margaret Thatcher opposed a quick unification, and
@@ -142,10 +148,12 @@ events:
       called for a Germany that was united but neutral.
     whatHappened: >-
       This did not happen: West Germany had been in NATO since 1955, and the united country stayed in
-      it. The treaty that settled Germany's standing limited its army, renounced weapons of mass
-      destruction and confirmed the border with Poland. Unification came on 3 October 1990. That
-      November, in Paris, 34 states of Europe and North America adopted a charter for a new Europe that
-      gave the Helsinki process its first permanent offices.
+      it. In the settlement with the four victors of 1945, Kohl agreed to smaller German forces,
+      renounced weapons of mass destruction and accepted the border with Poland. Unification came on 3
+      October 1990. That November a summit in Paris of most European governments, with the United
+      States, Canada and the Soviet Union, adopted a charter for a new Europe. Building on the Helsinki
+      Accords, it set up an election office in Warsaw, a Conflict Prevention Centre in Vienna and a
+      secretariat.
     sources:
       - citation: 'Wikipedia, "German reunification"'
         url: https://en.wikipedia.org/wiki/German_reunification
@@ -204,8 +212,8 @@ events:
           it.
         plausibility: speculative
         plausibilityNote: >-
-          Speculative; the Paris summit of November 1990 gave the Helsinki process permanent
-          offices, but it did not replace any alliance.
+          Speculative; the Paris summit of November 1990 built on the Helsinki Accords with offices
+          in Warsaw and Vienna and a secretariat, but the united Germany stayed in NATO.
         outcomeText: >-
           Foreign ministers from Lisbon to Moscow agree to a council, a staff and a promise to
           settle quarrels together. No one is sure that it would work in a real crisis, and no one
@@ -251,9 +259,10 @@ events:
         want its money; and many citizens are proud of having taken no side.
       actors: [the German government, Mikhail Gorbachev, François Mitterrand]
     historiansDebate: >-
-      This is a speculative variant. In real history Austria, Sweden and Finland, all neutral in the
-      Cold War, held back from the European Union because its common foreign and security policy seemed
-      incompatible with neutrality, an obstacle that fell away as the Cold War ended.
+      This is a speculative variant. In real history Austria, Sweden and Finland were neutral in the
+      Cold War, and joining a Community that was developing a common foreign and security policy seemed
+      incompatible with that. The obstacle fell away as the Cold War ended, but trade counted too: their
+      firms were finding it harder to export to the Community.
     whatHappened: >-
       This did not happen: Germany was divided until 3 October 1990. Neutral Austria applied to join the
       European Community in July 1989, before the Berlin Wall fell, and entered the European Union
@@ -268,6 +277,9 @@ events:
         accessed: 2026-12-23
       - citation: 'Wikipedia, "German reunification"'
         url: https://en.wikipedia.org/wiki/German_reunification
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Declaration of Neutrality"'
+        url: https://en.wikipedia.org/wiki/Declaration_of_Neutrality
         accessed: 2026-12-23
     codexLinks: [mikhail_gorbachev]
     review: { status: draft }
