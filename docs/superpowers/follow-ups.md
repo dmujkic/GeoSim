@@ -171,7 +171,16 @@ Open:
   branches off instead of replaying the phase. Its six warnings are deliberate; see "After the consequences pass", and
   `old_guard_union_1991`, whose choices come too late to change anything.
 
-## Next: phase 7 (1992–2001)
+## Phase 7 (1992–2001): done
 
-Planned in `docs/superpowers/plans/2026-12-23-plan-9-phase7-content.md`. Task 1 (engine, starting world, map, `content:simulate`) is done; its
-findings are in that file. Batches A (1992–1994, content 0.14.0) and B (to early 1998, content 0.15.0) are done; batch C is next.
+Planned and recorded in `docs/superpowers/plans/2026-12-23-plan-9-phase7-content.md`; fact-check in `docs/research/phase7-fact-check.md`. Content 0.16.0 has 56 events in
+phase 7 and completes the game.
+
+- **Standing warnings of `content:check`.** Choices from April 1998 on that "change no later event" are accepted: little follows them, and their outcome texts and the report carry
+  them. "Only one option is real" is accepted for four events (Dayton, Israel after Rabin, the missiles near Taiwan, Yeltsin's successor), because no source shows another option being
+  considered then. A few notes in `autumn_2001` need worlds so far from history that the check never explores them.
+- **The look back** (`projects/engine/src/look-back.ts`) names at most two choices per phase: first those that undid a fact of history, then those whose flags last longest.
+
+Open:
+- The simulations cannot say whether phase 7 is fun or clear. That needs people playing it.
+- An Israel that never took the territories, and an undivided India facing the Taliban, have no event of their own.

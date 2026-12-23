@@ -37,7 +37,7 @@ events:
     historiansDebate: >-
       The American embassy judged the election of March 2000 "reasonably free and fair". The National Security Archive calls it a managed handover to a chosen heir, prepared by a dirty campaign in the state's media. Who was behind the bombs in four blocks of flats in September 1999 is disputed: the authorities blamed fighters from the Caucasus, Chechen leaders denied any part in it, and critics have accused the security service.
     whatHappened: >-
-      Yeltsin named Putin prime minister on 9 August 1999. In September the bombs killed more than 300 people, and Russian troops went back into Chechnya, where by Amnesty International's estimate about 25,000 civilians were killed in the second war and 5,000 went missing. Putin's hard words made him popular. Yeltsin resigned on 31 December, and in March 2000 Putin won the election with 53 per cent. One of his first acts was to protect Yeltsin from prosecution.
+      Yeltsin named Putin prime minister on 9 August 1999. In September the bombs killed more than 300 people, and Russian troops went back into Chechnya, where by Amnesty International's estimate up to 25,000 civilians were killed in the second war and up to 5,000 went missing. Putin's hard words made him popular. Yeltsin resigned on 31 December, and in March 2000 Putin won the election with 53 per cent. One of his first acts was to protect Yeltsin from prosecution.
     sources:
       - citation: 'National Security Archive, "Putin''s First Election, March 2000", 21 March 2024'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2024-03-21/putins-first-election-march-2000
@@ -58,7 +58,7 @@ events:
         url: https://en.wikipedia.org/wiki/Second_Chechen_War
         accessed: 2026-12-23
     codexLinks: [boris_yeltsin, vladimir_putin]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: putin
         label: Name Vladimir Putin
@@ -150,7 +150,7 @@ events:
       - citation: 'Wikipedia, "Dissolution of the Soviet Union"'
         url: https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: reformer
         label: A reformer from the republics
@@ -158,7 +158,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          For the first time since Stalin the head of the Union grew up speaking another language than Russian. The army is halved, the taxes stay at home, and the new letterheads have no hammer and sickle. It is hardly a great power any more, and people live a little better.
+          For the first time since Stalin the head of the Union grew up speaking another language than Russian. The army is halved, and the taxes stay at home. It is hardly a great power any more, and people live a little better.
         effects: { SUN.stability: 5, SUN.freedom: 10, SUN.economy: 5, SUN.military: -8, relations.SUN:USA: 12, world.tension: -4 }
         setFlags: [union_reformer_1999]
       - id: general

@@ -37,7 +37,7 @@ events:
         url: https://en.wikipedia.org/wiki/United_States%E2%80%93China_Relations_Act_of_2000
         accessed: 2026-12-23
     codexLinks: [bill_clinton]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: permanent
         label: Normal trade for good
@@ -56,7 +56,7 @@ events:
         plausibility: real
         plausibilityNote: In the House 197 members voted against ending the review.
         outcomeText: >-
-          China joins the trade organization in the end and gives America's competitors the better terms. In June there is a debate again, and in a prison in Qinghai someone is told that his name was read out in Washington.
+          China signs its bargains with Europe and Japan, and America's competitors get the better terms. In June there is a debate again, and in a prison in Qinghai someone is told that his name was read out in Washington.
         effects: { CHN.economy: 6, CHN.stability: 1, CHN.freedom: 1, USA.economy: -1, relations.CHN:USA: -8 }
         setFlags: [china_yearly_review]
       - id: conditions
@@ -82,6 +82,10 @@ events:
     inYourWorld:
       - if: { flag: oslo_frozen_1995 }
         text: The withdrawals were stopped after Rabin's murder in 1995, and have never properly begun again. Arafat rules Gaza, Jericho and a list of broken dates.
+      - if: { flag: ulster_talks_failed }
+        text: In Belfast an agreement failed in 1998 because one question could not be left open. Clinton would like one success before he goes.
+      - if: { flag: iraq_sanctions_eased }
+        text: Iraq sells its oil freely again, and Saddam Hussein promises some of the money to the Palestinians.
       - if: { flag: israel_peres_mandate }
         text: Shimon Peres won the election after Rabin's murder and used up his majority on half-answers. Barak has inherited talks that are further on, and tempers that are shorter.
     context:
@@ -107,7 +111,7 @@ events:
         url: https://en.wikipedia.org/wiki/Ehud_Barak
         accessed: 2026-12-23
     codexLinks: [ehud_barak, yasser_arafat, bill_clinton]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: one_summit
         label: Stake everything on one summit
@@ -149,7 +153,7 @@ events:
     requires: { not: { flag: oslo_accords } }
     title: The oldest item on the list
     summary: >-
-      In your world nothing was signed at Oslo in 1993. President Clinton has half a year left in office, and the oldest quarrel on his list is still there. He must decide whether to try.
+      In your world no Oslo accord was signed in 1993. President Clinton has half a year left in office, and the oldest quarrel on his list is still there. He must decide whether to try.
     inYourWorld:
       - if: { flag: oslo_late_1996 }
         text: Israel recognised the PLO in 1996, three years after it first had the chance. Arafat governs Gaza and shares it with men who do not recognise Israel.
@@ -186,7 +190,7 @@ events:
         url: https://en.wikipedia.org/wiki/2000_Camp_David_Summit
         accessed: 2026-12-23
     codexLinks: [bill_clinton]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: try_it
         label: Try, whatever they say
@@ -233,6 +237,10 @@ events:
         text: American soldiers tried to take bin Laden in 1998 and failed. Some of the officers who planned it are being called back.
       - if: { flag: massoud_backed_1996 }
         text: America has helped Ahmad Shah Massoud in the north since 1996. Two days before the attacks he was murdered by men posing as journalists.
+      - if: { flag: china_yearly_review }
+        text: China, which Congress still judges every June, has offered its help without being asked. It would like something in return.
+      - if: { flag: final_talks_continue }
+        text: The talks between Israel and the Palestinians have gone on in small rooms. Both sides send word that they will not let this stop them.
       - if: { flag: pakistan_held_back_1998 }
         text: Pakistan did not test its bomb in 1998 and has had American aid since. Its generals have more to lose than most.
       - if: { flag: primakov_president }
@@ -269,7 +277,7 @@ events:
         url: https://en.wikipedia.org/wiki/Bonn_Agreement_(Afghanistan)
         accessed: 2026-12-23
     codexLinks: [george_w_bush, osama_bin_laden, taliban, tony_blair]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: ultimatum_and_war
         label: An ultimatum, and then war
@@ -278,7 +286,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The ultimatum is refused, and on 7 October the bombing begins. In November men in Kabul shave off their beards and women take off their burqas. Hundreds of Afghan civilians have been killed by the bombs. In December Afghans meet by the Rhine to form a government. Bin Laden has not been found. In New York the fires under the ruins burn until 20 December.
+          The ultimatum is refused, and on 7 October the bombing begins. In November men in Kabul shave off their beards and women take off their burqas. Between 1,500 and 2,400 Afghan civilians have been killed. In December Afghans meet by the Rhine to form a government. Bin Laden has not been found. In New York the fires under the ruins burn until 20 December.
         effects: { USA.stability: 5, USA.freedom: -3, USA.military: 2, USA.economy: -3, AFG.economy: -4, AFG.freedom: 12, relations.PAK:USA: 15, relations.SUN:USA: 10, relations.GBR:USA: 5, world.tension: 6 }
         setFlags: [afghanistan_war_2001]
         startWar: { id: afghanistan_war_2001, sides: [[USA, GBR], [AFG]], casualties: 14000 }
@@ -315,8 +323,24 @@ events:
     summary: >-
       In your world nothing terrible has happened in New York this September. The leaders of the world are coming to the United Nations, as they do every year. The American president may say what the new century should be about.
     inYourWorld:
-      - if: { not: { flag: soviet_union_dissolved } }
-        text: The leader of the Union in Moscow is to speak after him.
+      - if: { flag: union_reformer_1999 }
+        text: The leader of the Union in Moscow is to speak after him. The delegation is said to be bringing an offer to cut the last of the big missiles.
+      - if: { flag: union_general_1999 }
+        text: The general who leads the Union in Moscow is to speak after him, in uniform.
+      - if: { flag: union_policeman_1999 }
+        text: The leader of the Union in Moscow is to speak after him. Nobody has been able to find out what he will say.
+      - if: { flag: two_germanys_confederation }
+        text: The two German states have sent one delegation for the first time.
+      - if: { flag: two_germanys_carry_on }
+        text: The two German delegations sit apart, as they have since they joined.
+      - if: { flag: kosovo_independent_1999 }
+        text: Kosovo's foreign minister, who is 31, is here to ask for a seat.
+      - if: { flag: kosovo_self_rule }
+        text: Belgrade's delegation has two Albanians from Kosovo in it, and shows them to everyone.
+      - if: { flag: one_india_bomb }
+        text: India, which has had the bomb for three years, is asking again for a permanent seat in the Security Council.
+      - if: { flag: loose_warheads_bought }
+        text: The uranium that Washington bought up is being turned into fuel, and lights some of the lamps in the hall.
       - if: { flag: two_germanys_open }
         text: Two German foreign ministers have come, and share one car.
       - if: { flag: jerusalem_international_1996 }
@@ -344,7 +368,7 @@ events:
         url: https://en.wikipedia.org/wiki/September_11_attacks
         accessed: 2026-12-23
     codexLinks: [un_security_council]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: weapons
         label: Fewer weapons
