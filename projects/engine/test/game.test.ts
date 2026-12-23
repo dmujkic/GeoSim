@@ -111,6 +111,26 @@ describe('createWorld', () => {
     expect(n.countries.DEU!.military).toBe(prev.countries.DEU!.military + 5);
   });
 
+  it('lets a transition set the population of a state whose borders differ in the player\'s world', () => {
+    const phase1 = fixtureContent.phases[0]!;
+    const start2 = clone(phase1.historicalStart);
+    start2.countries.SUN = { ...start2.countries.SUN!, population: 148 }; // history: the union has broken up
+    const content: ContentBundle = {
+      ...fixtureContent,
+      phases: [
+        phase1,
+        {
+          ...phase1, id: 2, name: 'Phase 2', start: '1947-01', end: '1947-12', historicalStart: start2,
+          transition: { conditional: [{ if: { not: { flag: 'union_dissolved' } }, setCountry: { SUN: { population: 238 } } }] },
+        },
+      ],
+    };
+    const prev = { ...createWorld(content, 1), date: '1946-12' };
+    expect(createWorld(content, 2, prev).countries.SUN!.population).toBe(238);
+    expect(createWorld(content, 2, { ...prev, flags: ['union_dissolved'] }).countries.SUN!.population).toBe(148);
+    expect(createWorld(content, 2).countries.SUN!.population).toBe(148);
+  });
+
   it('normalizes relation keys from the historical start', () => {
     const phase = fixtureContent.phases[0]!;
     const content: ContentBundle = {

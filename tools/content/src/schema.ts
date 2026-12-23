@@ -33,7 +33,7 @@ const effectShape = {
   setCountry: z
     .record(
       code,
-      z.strictObject({ alignment: alignment.optional(), alignmentStrength: pct.optional(), government: text.optional(), nuclear: z.boolean().optional() }),
+      z.strictObject({ alignment: alignment.optional(), alignmentStrength: pct.optional(), government: text.optional(), nuclear: z.boolean().optional(), population: z.number().positive().optional() }),
     )
     .optional(),
   startWar: z.strictObject({ id, sides, casualties: z.number().min(0).optional() }).optional(),

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { applyEffect, scheduleLater, applyDue } from '../src/effects';
+import { clone } from '../src/state';
 import { makeWorld } from './fixtures';
 
 const src = { eventId: 'e1', optionId: 'o1' };
@@ -39,6 +40,22 @@ describe('applyEffect', () => {
     const w = applyEffect(makeWorld(), { setCountry: { DEU: { alignment: 'west', alignmentStrength: 60 } } }, src);
     expect(w.countries.DEU.alignment).toBe('west');
     expect(w.countries.DEU.alignmentStrength).toBe(60);
+  });
+
+  it('never changes the world it is given', () => {
+    const before = applyEffect(makeWorld(), { startWar: { id: 'korea', sides: [['USA'], ['SUN']] }, setFlags: ['a'] }, src);
+    const copy = clone(before);
+    const after = applyEffect(
+      before,
+      {
+        effects: { 'world.tension': 5, 'DEU.economy': 5, 'relations.SUN:USA': -5 },
+        setFlags: ['b'], clearFlags: ['a'], setCountry: { DEU: { government: 'democracy' } }, addCasualties: { korea: 5 }, endWar: 'korea',
+      },
+      src,
+    );
+    scheduleLater(after, [{ in: '1m', setFlags: ['c'] }], src);
+    expect(before).toEqual(copy);
+    expect(after.pending).toEqual([]);
   });
 
   it('starts, escalates and ends wars', () => {

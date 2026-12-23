@@ -15,40 +15,57 @@ export interface Exploration {
 
 /** What a path is checked against: the fact flags present when each event fired in history. */
 interface PremiseCheck {
-  mentions: Map<string, string[] | undefined>;
+  mentions: Map<string, RegExp[] | undefined>;
+  /** `eventMentions` results, by `eventId:fact`. */
+  eventMentions: Map<string, boolean>;
   historyFacts: Map<string, Set<string>>;
   found: Map<string, { eventId: string; message: string }>;
   /** Notes (`eventId:index`) shown on some checked path. */
   notesSeen: Set<string>;
 }
 
-/** The text a player reads as describing their own world (not the notes about real history). */
-function worldText(event: EventDef, world: WorldState): string {
-  const parts = [event.title, event.summary, event.context?.whyNow ?? '', event.context?.background ?? '', ...(event.context?.actors ?? []), ...worldNotes(world, event)];
-  // An outcome branch's text is only shown in the worlds where it applies.
+/** The text a player reads as describing their own world (not the notes about real history), whatever that world is. */
+function eventText(event: EventDef): string {
+  const parts = [event.title, event.summary, event.context?.whyNow ?? '', event.context?.background ?? '', ...(event.context?.actors ?? [])];
+  for (const o of event.options) parts.push(o.label, o.description, o.outcomeText, o.proposedBy ?? '', o.plausibilityNote ?? '');
+  return parts.join('\n');
+}
+
+/** The text shown only in some worlds: notes, closed options and outcome branches that apply in this one. */
+function conditionalText(event: EventDef, world: WorldState): string {
+  const parts = worldNotes(world, event);
   for (const o of event.options) {
-    parts.push(o.label, o.description, o.outcomeText, o.proposedBy ?? '', o.plausibilityNote ?? '');
     if (!evaluate(o.requires, world)) parts.push(o.unavailableNote ?? '');
     parts.push(...(o.branches ?? []).filter((b) => evaluate(b.if, world)).map((b) => b.outcomeText ?? ''));
   }
   return parts.join('\n');
 }
 
-function mentions(text: string, words: string[] | undefined): boolean {
-  return !words || words.some((w) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u').test(text));
+function mentions(text: string, words: RegExp[] | undefined): boolean {
+  return !words || words.some((w) => w.test(text));
+}
+
+const wholeWord = (w: string) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u');
+
+/** Whether the event's own text mentions the fact; the same on every path, so it is worked out once. */
+function eventMentions(event: EventDef, fact: string, check: PremiseCheck): boolean {
+  const key = `${event.id}:${fact}`;
+  let known = check.eventMentions.get(key);
+  if (known === undefined) check.eventMentions.set(key, (known = mentions(eventText(event), check.mentions.get(fact))));
+  return known;
 }
 
 function checkPremises(event: EventDef, world: WorldState, check: PremiseCheck, cause: string): void {
   const inHistory = check.historyFacts.get(event.id);
   if (!inHistory) return; // an event history never reaches (a variant) is written for the world that reaches it
-  const text = worldText(event, world);
+  let shownHere: string | undefined;
   for (const fact of inHistory) {
     if (world.flags.includes(fact) || (event.regardless ?? []).includes(fact)) continue;
     // Handled if the event is written for the world without the fact: with the fact it would not fire.
     if (!evaluate(event.requires, { ...world, flags: [...world.flags, fact] })) continue;
-    if (!mentions(text, check.mentions.get(fact))) continue;
     const key = `${event.id}:${fact}`;
     if (check.found.has(key)) continue;
+    if (!eventMentions(event, fact, check) && !mentions((shownHere ??= conditionalText(event, world)), check.mentions.get(fact))) continue;
     check.found.set(key, {
       eventId: event.id,
       message: `"${event.id}" can fire without the fact "${fact}" (after ${cause}), which history had when it fired, and its text takes the fact for granted. Require the fact (and add a variant for the other world), or list it under "regardless" if the event still reads true without it.`,
@@ -97,11 +114,9 @@ function runPath(
   deviation?: Deviation,
   start?: WorldState,
   premises?: { check: PremiseCheck; cause: string },
-): { steps: Step[]; world: WorldState; facts: Map<string, Set<string>> } {
+): { steps: Step[]; world: WorldState } {
   let w = start ?? createWorld(content, phaseId);
   const steps: Step[] = [];
-  const facts = new Map<string, Set<string>>();
-  const factIds = new Set(content.flags.filter((f) => f.fact).map((f) => f.id));
   for (;;) {
     const next = findNextEvent(w, content);
     if (!next) break;
@@ -110,7 +125,6 @@ function runPath(
       checkPremises(next.event, next.world, premises.check, premises.cause);
       (next.event.inYourWorld ?? []).forEach((n, i) => evaluate(n.if, next.world) && premises.check.notesSeen.add(`${next.event.id}:${i}`));
     }
-    facts.set(next.event.id, new Set(next.world.flags.filter((f) => factIds.has(f))));
     const historicalId = historicalOption(next.event).id;
     // A deviation names its event (each event fires at most once in a phase), because an earlier choice can
     // shift the steps. It is skipped if an earlier choice on this path closed the option.
@@ -122,7 +136,7 @@ function runPath(
     steps.push({ eventId: next.event.id, optionIds: available, historicalId, chosenId: optionId, event: next.event, world: next.world });
     w = choose(next.world, next.event, optionId);
   }
-  return { steps, world: w, facts };
+  return { steps, world: w };
 }
 
 /**
@@ -209,7 +223,9 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   try {
     const run = runPath(content, phaseId, ambiguities);
     baseline = run.steps;
-    check = { mentions: new Map(content.flags.filter((f) => f.fact).map((f) => [f.id, f.mentions])), historyFacts: run.facts, found: new Map(), notesSeen: new Set() };
+    const factIds = new Set(content.flags.filter((f) => f.fact).map((f) => f.id));
+    const historyFacts = new Map(baseline.map((s) => [s.eventId, new Set(s.world.flags.filter((f) => factIds.has(f)))]));
+    check = { mentions: new Map(content.flags.filter((f) => f.fact).map((f) => [f.id, f.mentions?.map(wholeWord)])), eventMentions: new Map(), historyFacts, found: new Map(), notesSeen: new Set() };
   } catch (e) {
     errors.push(`Historical baseline failed: ${(e as Error).message}`);
     return { baselineFired, anyFired, ambiguities: [...ambiguities], errors, premiseGaps: [], unseenBranches: [], unseenNotes: [] };

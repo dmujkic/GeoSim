@@ -46,7 +46,7 @@ export function createWorld(content: ContentBundle, phaseId: number, previous?: 
     for (const [id, state] of Object.entries(start.countries)) {
       const existing = world.countries[id];
       if (existing) {
-        existing.population = state.population; // populations follow history, whatever the player chose
+        existing.population = state.population; // history's; the transition may correct it below for a state with other borders
       } else {
         // Countries that first exist in this phase join with their historical starting values…
         world.countries[id] = clone(state);
