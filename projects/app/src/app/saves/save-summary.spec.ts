@@ -50,4 +50,8 @@ describe('summarizeSaves', () => {
     expect(summarizeSaves(testContent, [continued2])[0]?.problem).toBe('The earlier phase this save continues from has been deleted');
     expect(summarizeSaves(testContent, [{ ...base, phase: 9 }])[0]).toMatchObject({ phaseName: 'Phase 9', problem: 'Unknown phase 9' });
   });
+
+  it('says when a save was made with another content version', () => {
+    expect(summarizeSaves(testContent, [base, { ...base, saveId: 'old', contentVersion: 'old' }]).map((s) => s.otherVersion)).toEqual([false, true]);
+  });
 });

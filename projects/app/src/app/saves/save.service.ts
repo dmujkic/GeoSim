@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { exportTimeline, importTimeline, SAVE_FORMAT, type SaveGame, type Timeline } from '@geosim/engine';
 import { MemorySaveRepository } from './memory-save-repository';
-import { SAVE_REPOSITORY, type AppSaveRepository } from './save-repository';
+import { SAVE_REPOSITORY, sortSaves, type AppSaveRepository } from './save-repository';
 import { timelineOf } from './save-summary';
 
 const PLAYER_KEY = 'geosim.playerId';
@@ -23,6 +23,17 @@ export interface TimelineFile {
   text: string;
 }
 
+/** A timeline read from a file, and the local saves that storing it as it is would overwrite. */
+export interface TimelineImport {
+  timeline: Timeline;
+  conflicts: SaveGame[];
+}
+
+/** Whether replacing `mine` by `theirs` would lose decisions: it does unless `theirs` only plays on from `mine`. */
+function losesDecisions(mine: SaveGame, theirs: SaveGame): boolean {
+  return mine.choices.some((c, i) => c.eventId !== theirs.choices[i]?.eventId || c.optionId !== theirs.choices[i]?.optionId);
+}
+
 @Injectable({ providedIn: 'root' })
 export class SaveService {
   private repo: AppSaveRepository = inject(SAVE_REPOSITORY);
@@ -36,31 +47,33 @@ export class SaveService {
   /** Anonymous id kept in this browser; linked to an account once a backend exists (spec §9). */
   readonly playerId = loadPlayerId();
 
+  /** Counts writes, so a list read before a write never replaces what that write put in `saves`. */
+  private writes = 0;
+
   async refresh(): Promise<void> {
+    const writes = this.writes;
+    let list: SaveGame[];
     try {
-      this._saves.set(await this.repo.list());
+      list = await this.repo.list();
     } catch {
-      this.fallBack();
-      this._saves.set(await this.repo.list());
+      await this.fallBack();
+      list = await this.repo.list();
     }
+    if (writes === this.writes) this._saves.set(list);
   }
 
   /** Writes a save and refreshes the list. If browser storage fails, carries on in memory. */
   async persist(save: SaveGame): Promise<void> {
-    try {
-      await this.repo.save(save);
-    } catch {
-      this.fallBack();
-      await this.repo.save(save);
-    }
-    await this.refresh();
+    await this.write([save]);
   }
 
   async remove(saveId: string): Promise<void> {
+    this.writes++;
+    this._saves.update((saves) => saves.filter((s) => s.saveId !== saveId));
     try {
       await this.repo.delete(saveId);
     } catch {
-      this.fallBack();
+      await this.fallBack();
     }
     await this.refresh();
   }
@@ -92,24 +105,50 @@ export class SaveService {
     return { filename: `geosim-phase${last.phase}-${last.updatedAt.slice(0, 10)}.json`, text: exportTimeline(timeline) };
   }
 
-  /** Checks a timeline file, stores all of its saves and returns the last one. Throws SaveFormatError. */
-  async importText(text: string): Promise<SaveGame> {
+  /** Reads a timeline file and finds the local saves that storing it would overwrite. Stores nothing. Throws SaveFormatError. */
+  async readImport(text: string): Promise<TimelineImport> {
     const timeline = importTimeline(text);
-    for (const save of timeline) {
-      try {
-        await this.repo.save(save);
-      } catch {
-        this.fallBack();
-        await this.repo.save(save);
-      }
-    }
     await this.refresh();
-    return timeline[timeline.length - 1] as SaveGame;
+    const local = new Map(this.saves().map((s) => [s.saveId, s]));
+    const conflicts = timeline.map((s) => local.get(s.saveId)).filter((mine, i): mine is SaveGame => mine !== undefined && losesDecisions(mine, timeline[i] as SaveGame));
+    return { timeline, conflicts };
   }
 
-  private fallBack(): void {
+  /**
+   * Stores an imported timeline and returns its last save. 'copy' leaves the local saves it conflicts with
+   * alone: those saves, and the ones continuing them, are stored under new ids.
+   */
+  async storeImport({ timeline, conflicts }: TimelineImport, mode: 'replace' | 'copy'): Promise<SaveGame> {
+    const ids = new Map<string, string>();
+    const stored = timeline.map((save): SaveGame => {
+      const previous = save.previousSaveId === undefined ? undefined : ids.get(save.previousSaveId);
+      if (mode === 'replace' || (previous === undefined && !conflicts.some((c) => c.saveId === save.saveId))) return save;
+      const saveId = crypto.randomUUID();
+      ids.set(save.saveId, saveId);
+      return { ...save, saveId, ...(previous === undefined ? {} : { previousSaveId: previous }) };
+    });
+    await this.write(stored);
+    return stored[stored.length - 1] as SaveGame;
+  }
+
+  private async write(saves: SaveGame[]): Promise<void> {
+    this.writes++;
+    const written = new Set(saves.map((s) => s.saveId));
+    this._saves.update((all) => sortSaves([...saves, ...all.filter((s) => !written.has(s.saveId))]));
+    try {
+      for (const save of saves) await this.repo.save(save);
+    } catch {
+      await this.fallBack(); // takes over everything in the list, these saves included
+    }
+    await this.refresh();
+  }
+
+  /** Browser storage failed: carry on in memory with every save known so far. */
+  private async fallBack(): Promise<void> {
     if (!this.repo.persistent) return;
-    this.repo = new MemorySaveRepository();
+    const memory = new MemorySaveRepository();
+    this.repo = memory;
     this._persistent.set(false);
+    for (const save of this.saves()) await memory.save(save);
   }
 }

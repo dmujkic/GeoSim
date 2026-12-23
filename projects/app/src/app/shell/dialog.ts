@@ -1,4 +1,5 @@
-import { Component, ElementRef, afterNextRender, input, output, viewChild } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, input, output, viewChild } from '@angular/core';
+import { trapTab } from '../shared/focus';
 
 let nextId = 0;
 
@@ -11,7 +12,7 @@ let nextId = 0;
   host: { '(document:keydown)': 'onKey($event)' },
   template: `
     <div class="dialog-backdrop" (click)="closed.emit()"></div>
-    <section class="dialog" role="dialog" aria-modal="true" [attr.aria-labelledby]="titleId">
+    <section #panel class="dialog" role="dialog" aria-modal="true" [attr.aria-labelledby]="titleId">
       <header class="dialog-head">
         <h2 [id]="titleId" tabindex="-1" #titleEl>{{ heading() }}</h2>
         <button type="button" class="icon-btn" aria-label="Close" (click)="closed.emit()">×</button>
@@ -25,14 +26,20 @@ export class Dialog {
   readonly closed = output<void>();
 
   protected readonly titleId = `dialog-title-${++nextId}`;
+  private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
   private readonly headingEl = viewChild.required<ElementRef<HTMLElement>>('titleEl');
 
   constructor() {
-    afterNextRender(() => this.headingEl().nativeElement.focus());
+    // Also when a dialog replaces another of the same kind: the component stays and only its heading changes.
+    afterRenderEffect(() => {
+      this.heading();
+      this.headingEl().nativeElement.focus();
+    });
   }
 
   protected onKey(e: KeyboardEvent): void {
-    if (e.key !== 'Escape' || e.defaultPrevented) return;
+    trapTab(this.panel().nativeElement, e);
+    if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing) return;
     e.preventDefault();
     this.closed.emit();
   }

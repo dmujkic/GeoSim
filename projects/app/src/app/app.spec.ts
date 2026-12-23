@@ -334,4 +334,72 @@ describe('App', () => {
     await fixture.whenStable();
     expect(el.querySelector('[role="dialog"] h2')?.textContent).toBe('Germany');
   });
+
+  const routes = { 'content/': () => new Response(JSON.stringify(testContent)), 'map/': () => new Response(JSON.stringify(topology)) };
+  const chooseFile = (el: HTMLElement, text: string) => {
+    const input = el.querySelector('input[type="file"]') as HTMLInputElement;
+    Object.defineProperty(input, 'files', { value: [new File([text], 'timeline.json')], configurable: true });
+    input.dispatchEvent(new Event('change'));
+  };
+
+  it('asks before an import replaces a save with other decisions, and can keep both', async () => {
+    stubFetch(routes);
+    const saves = TestBed.inject(SaveService);
+    const save = { ...saves.create(1, 'historical', 'test-1'), choices: [{ eventId: 'occupation_policy', optionId: 'rebuild' }] };
+    await saves.persist(save);
+    const { text } = saves.exportTimeline(save.saveId);
+    const mine = [{ eventId: 'occupation_policy', optionId: 'deindustrialize' }];
+    await saves.persist({ ...save, choices: mine });
+
+    const { fixture, el } = await render();
+    chooseFile(el, text);
+    await vi.waitFor(() => expect(el.querySelector('[role="dialog"]')?.textContent).toContain('You already have this timeline'));
+    expect(el.querySelector('[role="dialog"]')?.textContent).toContain('Your own save of phase 1 holds other decisions than the file.');
+    byText(el, 'Cancel').click();
+    await fixture.whenStable();
+    expect(saves.saves().map((s) => s.choices)).toEqual([mine]);
+
+    chooseFile(el, text);
+    await vi.waitFor(() => expect(byText(el, 'Keep both')).toBeDefined());
+    byText(el, 'Keep both').click();
+    await vi.waitFor(() => expect(saves.saves().length).toBe(2));
+    await fixture.whenStable();
+    expect(saves.saves().find((s) => s.saveId === save.saveId)?.choices).toEqual(mine);
+    expect(el.querySelector('app-event-window')).not.toBeNull(); // the imported timeline is open
+  });
+
+  it('replays from the last valid point, or leaves the save alone on Cancel', async () => {
+    stubFetch(routes);
+    const saves = TestBed.inject(SaveService);
+    const choices = [{ eventId: 'occupation_policy', optionId: 'rebuild' }, { eventId: 'berlin_crisis', optionId: 'gone' }];
+    await saves.persist({ ...saves.create(1, 'historical', 'old'), choices });
+    const { fixture, el } = await render();
+    const resume = () => (el.querySelector('button[aria-label="Resume Phase 1: The postwar settlement"]') as HTMLButtonElement).click();
+    resume();
+    await fixture.whenStable();
+    byText(el.querySelector('[role="dialog"]')!, 'Cancel').click();
+    await fixture.whenStable();
+    expect(el.querySelector('.start-screen')).not.toBeNull();
+    expect(saves.saves()[0]?.choices).toEqual(choices);
+
+    resume();
+    await fixture.whenStable();
+    byText(el.querySelector('[role="dialog"]')!, 'Replay from the last valid point').click();
+    await fixture.whenStable();
+    expect(el.querySelector('app-event-window h2')?.textContent).toBe('Berlin is cut off');
+    expect(saves.saves()[0]?.choices).toEqual(choices.slice(0, 1));
+  });
+
+  it('moves focus to the page heading when the last save is deleted', async () => {
+    stubFetch(routes);
+    const saves = TestBed.inject(SaveService);
+    await saves.persist(saves.create(1, 'historical', 'test-1'));
+    const { fixture, el } = await render();
+    (el.querySelector('button[aria-label="Delete Phase 1: The postwar settlement"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    byText(el, 'Delete').click();
+    await fixture.whenStable();
+    expect(el.querySelector('.save-list')).toBeNull();
+    expect(document.activeElement).toBe(el.querySelector('h1'));
+  });
 });

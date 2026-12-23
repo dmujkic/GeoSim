@@ -1,6 +1,7 @@
 import { afterNextRender, afterRenderEffect, Component, computed, effect, ElementRef, inject, Injector, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
 import { optionAvailable, worldNotes, type CodexEntry, type CountryInfo, type EventDef, type OptionDef, type WorldState } from '@geosim/engine';
 import { LinkedText } from '../shared/linked-text';
+import { trapTab } from '../shared/focus';
 import { reportErrorUrl } from '../shared/report-url';
 import { DialogService } from '../shell/dialog.service';
 
@@ -245,6 +246,7 @@ export class EventWindow {
 
   protected onKey(e: KeyboardEvent): void {
     if (this.dialogs.isOpen()) return;
+    if (this.expanded()) trapTab(this.host.nativeElement.querySelector<HTMLElement>(this.pending() ? '.confirm' : '.event-window')!, e);
     if (e.defaultPrevented || e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     const target = e.target instanceof HTMLElement ? e.target : null;
     if (e.key === 'Escape') {

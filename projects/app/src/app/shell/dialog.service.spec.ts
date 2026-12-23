@@ -27,4 +27,24 @@ describe('DialogService', () => {
     const dialogs = TestBed.inject(DialogService);
     expect(() => dialogs.close()).not.toThrow();
   });
+
+  it('returns focus to a pressed button the browser did not focus, or else to the page heading', () => {
+    const dialogs = TestBed.inject(DialogService);
+    const page = document.createElement('div');
+    page.className = 'app-body';
+    page.innerHTML = '<h1 tabindex="-1">Page</h1><button><span>Open</span></button><p>Map</p>';
+    document.body.append(page);
+    const press = (selector: string) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+      page.querySelector(selector)!.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      dialogs.open({ kind: 'about' });
+      dialogs.close();
+      TestBed.tick();
+    };
+    press('span');
+    expect(document.activeElement).toBe(page.querySelector('button'));
+    press('p');
+    expect(document.activeElement).toBe(page.querySelector('h1'));
+    page.remove();
+  });
 });

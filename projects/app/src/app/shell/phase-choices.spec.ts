@@ -10,6 +10,7 @@ const summary = (saveId: string, phase: number, finished: boolean, problem: stri
   finished,
   problem,
   continuedBy: 0,
+  otherVersion: false,
 });
 
 describe('phaseChoices', () => {
