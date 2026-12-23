@@ -78,6 +78,9 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
         <section class="look-back" aria-labelledby="look-back-title">
           <h2 id="look-back-title">Looking back: {{ years() }}</h2>
           <p>{{ summary() }}</p>
+          @if (turned()) {
+            <p>Under each phase stand the choices that left the deepest marks on your world.</p>
+          }
           <ol>
             @for (p of report().lookBack; track p.phase) {
               <li>
@@ -85,7 +88,7 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
                 @if (p.turningPoints.length) {
                   <ul>
                     @for (t of p.turningPoints; track t.eventId) {
-                      <li>{{ month(t.date) }}, {{ t.eventTitle }}: “{{ t.chosenLabel }}” instead of “{{ t.historicalLabel }}”. Your world still shows it.</li>
+                      <li>{{ month(t.date) }}, {{ t.eventTitle }}: “{{ t.chosenLabel }}” instead of “{{ t.historicalLabel }}”</li>
                     }
                   </ul>
                 }
@@ -145,6 +148,8 @@ export class PhaseReportView {
     const other = onlyHere === 0 ? '' : ` ${onlyHere === 1 ? 'One was' : `${onlyHere} were`} in events that history never had.`;
     return `You made ${count(decisions, 'decision')}. ${different === 0 ? 'None' : different} differed from history.${other}`;
   });
+
+  protected readonly turned = computed(() => (this.report().lookBack ?? []).some((p) => p.turningPoints.length > 0));
 
   protected phaseText(p: PhaseLookBack): string {
     if (p.different === 0 && p.onlyHere === 0) return `${count(p.decisions, 'decision')}, all as in history.`;
