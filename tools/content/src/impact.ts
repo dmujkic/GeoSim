@@ -34,7 +34,7 @@ const diff = (a: string[], b: string[]) => {
 /**
  * Options that change no later event: no flag they set or clear differently from the historical option
  * (or, for events without one, at all) is read by another event that can still come (its window ends on or
- * after the option's window starts), by a map unit shown from then on or by the epilogue of the last phase. Such a choice moves numbers only;
+ * after the option's window starts), by a map unit shown from then on or by the epilogue of a phase. Such a choice moves numbers only;
  * nothing later fires, closes or reads differently because of it. Events with a single option offer no choice
  * and are skipped. Pass the bundle that will ship: under `--production` the draft events are already left
  * out, so readers that exist only in drafts do not count.

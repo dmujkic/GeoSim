@@ -197,7 +197,7 @@ export interface PhaseDef {
    * Applied only when a world continues from the previous phase; `historicalStart` already includes them.
    */
   transition?: Transition;
-  /** What became of the player's choices, for the report after the last phase (`epilogue`). */
+  /** What became of the player's late choices, for the report after this phase (`epilogue`). */
   epilogue?: EpilogueTopic[];
 }
 

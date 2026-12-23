@@ -39,6 +39,7 @@ export interface ChoiceResult {
 
 export interface PhaseReport {
   phaseName: string;
+  phaseEnd?: string;
   divergence: number;
   indicators: IndicatorComparison[];
   diff: PhaseDiff;
@@ -46,7 +47,7 @@ export interface PhaseReport {
   countries: { name: string; values: CountryDifference['values'] }[];
   /** After the last phase: every phase played in this world, in short. */
   lookBack?: PhaseLookBack[];
-  /** After the last phase: what became of the player's choices. */
+  /** What became of the player's choices by the end of the phase, where the phase tells it. */
   epilogue?: { title: string; text: string }[];
 }
 
@@ -166,7 +167,9 @@ export class GameService {
       indicators: compareIndicators(indicators(world), indicators(baseline)),
       diff: keyDivergences(content, world, baseline),
       countries: countryDifferences(world, baseline).map(({ country, values }) => ({ name: this.countries().find((c) => c.id === country)?.name ?? country, values })),
-      ...(this.isLastPhase() ? { lookBack: lookBack(content, world, baseline), epilogue: epilogue(content, world) } : {}),
+      phaseEnd: getPhase(content, world.phase).end,
+      epilogue: epilogue(content, world),
+      ...(this.isLastPhase() ? { lookBack: lookBack(content, world, baseline) } : {}),
     };
   });
 

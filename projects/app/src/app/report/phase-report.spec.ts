@@ -84,13 +84,12 @@ describe('PhaseReportView', () => {
     expect(el.textContent).not.toContain('the game ends here');
   });
 
-  it('tells what became of the world after the last phase, and only then', async () => {
-    const told = { ...report, lookBack: [{ phase: 7, name: 'After the Cold War', start: '1992-01', end: '2001-12', decisions: 1, different: 1, onlyHere: 0, turningPoints: [] }], epilogue: [{ title: 'Moscow', text: 'The general still rules.' }] };
-    const shown = (await setup({ lastPhase: true, report: told })).el.querySelector('.epilogue')?.textContent;
+  it('tells what became of the world by the end of a phase', async () => {
+    const told = { ...report, phaseEnd: '2001-12', epilogue: [{ title: 'Moscow', text: 'The general still rules.' }] };
+    const shown = (await setup({ report: told })).el.querySelector('.epilogue')?.textContent;
     expect(shown).toContain('Your world in December 2001');
     expect(shown).toContain('The general still rules.');
-    expect((await setup({ lastPhase: false, report: told })).el.querySelector('.epilogue')).toBeNull();
-    expect((await setup({ lastPhase: true, report: { ...told, epilogue: [] } })).el.querySelector('.epilogue')).toBeNull();
+    expect((await setup({ report: { ...told, epilogue: [] } })).el.querySelector('.epilogue')).toBeNull();
   });
 
   it('looks back over every phase after the last one', async () => {
