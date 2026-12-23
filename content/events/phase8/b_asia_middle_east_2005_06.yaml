@@ -1,0 +1,422 @@
+events:
+  - id: aceh_2005
+    slot: aceh_2005
+    type: anchor
+    window: { from: 2005-07, to: 2005-07 }
+    location: { country: IDN, point: [95.32, 5.55] }
+    decider: IDN
+    requires: { flag: indonesia_independent }
+    title: Peace after the wave
+    summary: >-
+      On 26 December the sea rose over Aceh, and more than 160,000 people died there. The province had been at war with Indonesia for almost thirty years. Rebels and government are talking in Helsinki. President Yudhoyono must decide what Aceh may have.
+    inYourWorld:
+      - if: { flag: east_timor_kept }
+        text: Indonesia kept East Timor by force in 1999, and is still fighting there. The generals say that a promise to Aceh would be heard in Dili.
+      - if: { flag: east_timor_martial_law }
+        text: The army held on in East Timor for weeks in 1999, and everything there was burned. In Helsinki the rebels have brought photographs.
+      - if: { flag: indonesia_currency_board }
+        text: Indonesia has never quite recovered from the dollar gamble of 1998. The money for rebuilding Aceh comes from abroad, and its givers want a peace to go with it.
+    context:
+      whyNow: >-
+        Foreign soldiers and helpers are in a province that was closed to foreigners a year ago. The rebels of the Free Aceh Movement have been badly weakened by the army's offensive of 2003, and have found no government abroad that supports independence. The former president of Finland is leading the talks.
+      actors: [Susilo Bambang Yudhoyono, Jusuf Kalla, Malik Mahmud, Martti Ahtisaari, the Indonesian army, the survivors of Aceh]
+      background: >-
+        The Free Aceh Movement took up arms in 1976. Some 15,000 people have been killed since then, many of them villagers. Aceh has gas and oil, and its people say that they have seen little of the money. Two earlier ceasefires broke down.
+    historiansDebate: >-
+      Did the wave bring the peace? It brought the world to Aceh and gave both sides a reason to stop. But secret talks had begun before it, and neither side could win. Some point to what the agreement left out: hardly anyone has been tried for what was done to civilians.
+    whatHappened: >-
+      The agreement was signed on 15 August 2005. The rebels gave up their weapons and the demand for independence. Aceh got wide self-government and a larger share of its own income, and most of the soldiers left. A former rebel was elected governor in 2006.
+    sources:
+      - citation: 'The White House, "Joint Statement Between the United States of America and the Republic of Indonesia", 25 May 2005'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2005/05/20050525-11.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Insurgency in Aceh"'
+        url: https://en.wikipedia.org/wiki/Insurgency_in_Aceh
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Free Aceh Movement"'
+        url: https://en.wikipedia.org/wiki/Free_Aceh_Movement
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2004 Indian Ocean earthquake and tsunami"'
+        url: https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami
+        accessed: 2026-12-23
+    codexLinks: [martti_ahtisaari]
+    review: { status: draft }
+    options:
+      - id: self_government
+        label: Offer self-government
+        description: Give Aceh its own parties, laws and most of its gas money, if the rebels give up their weapons and independence.
+        proposedBy: President Yudhoyono and Vice President Jusuf Kalla
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The agreement is signed in Helsinki on 15 August. By the end of the year the rebels have handed over their weapons, and the last soldiers from other parts of Indonesia have gone aboard their ships. In Banda Aceh they are building houses, and this time nobody burns them.
+        effects: { IDN.stability: 10, IDN.freedom: 6, IDN.economy: 3, relations.IDN:USA: 8, world.tension: -2 }
+        setFlags: [aceh_peace]
+      - id: finish_them
+        label: Finish the war
+        description: Use the rebels' weakness, and end the rising with the army before the helpers go home.
+        proposedBy: Officers of the Indonesian army
+        plausibility: real
+        plausibilityNote: The army had fought a large offensive in Aceh in 2003 and 2004, and parts of it distrusted the talks.
+        outcomeText: >-
+          The helpers are asked to leave for their own safety. The soldiers go into the hills behind the ruined coast. They find three hundred rebels and kill them, and in the camps for the homeless two thousand boys are missing at the next count.
+        effects: { IDN.stability: -5, IDN.freedom: -8, IDN.economy: -3, relations.IDN:USA: -18, world.tension: 2 }
+        setFlags: [aceh_war_goes_on]
+      - id: ballot
+        label: Let Aceh vote on independence
+        description: Hold a referendum when the houses have been rebuilt, and accept the answer.
+        plausibility: speculative
+        plausibilityNote: Speculative; the rebels gave up the demand for independence during the talks.
+        outcomeText: >-
+          In Jakarta the president is called the man who gave Indonesia away. The vote is set for 2010, and until then everybody in Aceh is polite to everybody else. Papua sends observers.
+        effects: { IDN.stability: -10, IDN.freedom: 8, relations.IDN:USA: 3, world.decolonization: 2 }
+        setFlags: [aceh_vote_promised]
+
+  - id: gaza_2005
+    slot: gaza_2005
+    type: anchor
+    window: { from: 2005-08, to: 2005-08 }
+    location: { country: ISR, point: [34.45, 31.5] }
+    decider: ISR
+    requires: { all: [{ flag: territories_occupied_1967 }, { flag: camp_david_failed }, { not: { flag: gaza_left_1996 } }] }
+    title: Out of Gaza
+    summary: >-
+      Ariel Sharon helped to build the settlements, and now he wants to clear every one in the Gaza Strip. Several thousand Israelis live there among well over a million Palestinians. He must decide whether to do it, and whether to do it alone.
+    inYourWorld:
+      - if: { flag: saddam_exile_2003 }
+        text: Saddam Hussein is gone from Baghdad without a war. Sharon says that Israel has never had a better year to take a risk.
+      - if: { flag: iraq_inspected_2003 }
+        text: There is no American army in Iraq. Sharon's generals miss it more than he does.
+    context:
+      whyNow: >-
+        The soldiers are to begin on 15 August. On the 7th Benjamin Netanyahu left the government in protest. Settlers have locked themselves into synagogues. Yasser Arafat died last November, and his successor Mahmoud Abbas asks to be included.
+      actors: [Ariel Sharon, Benjamin Netanyahu, Shimon Peres, Mahmoud Abbas, the settlers of Gush Katif, Hamas]
+      background: >-
+        The second Palestinian uprising has cost thousands of lives since 2000, most of them Palestinian. Israel occupied Gaza in 1967. Sharon says that it cannot be held for ever, because the number of Palestinians there doubles with every generation.
+    historiansDebate: >-
+      Was it a step towards peace or away from it? Supporters say that Israel gave up land and got rockets. Critics say that leaving without an agreement let Hamas claim the victory, and that Israel kept control of Gaza's borders, coast and air. Whether Gaza was still occupied afterwards is disputed among lawyers.
+    whatHappened: >-
+      Israel cleared all 21 settlements in Gaza and four in the West Bank between 15 August and late September 2005. In January 2006 Hamas won the Palestinian election with 74 of 132 seats. In 2007 it drove its rivals of Fatah out of Gaza by force.
+    sources:
+      - citation: 'The White House, "President Welcomes Palestinian President Abbas to the White House", 26 May 2005'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2005/05/20050526.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Israeli disengagement from the Gaza Strip"'
+        url: https://en.wikipedia.org/wiki/Israeli_disengagement_from_the_Gaza_Strip
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2006 Palestinian legislative election"'
+        url: https://en.wikipedia.org/wiki/2006_Palestinian_legislative_election
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Second Intifada"'
+        url: https://en.wikipedia.org/wiki/Second_Intifada
+        accessed: 2026-12-23
+    codexLinks: [ariel_sharon, yasser_arafat, hamas]
+    review: { status: draft }
+    options:
+      - id: leave_alone
+        label: Leave, without an agreement
+        description: Clear the settlements by the army, and hand the key to nobody.
+        proposedBy: Prime Minister Ariel Sharon
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Soldiers carry weeping settlers to the buses, and some of the soldiers weep as well. On 12 September the last of them lock a gate behind them. The next morning people from the refugee camps walk to the sea. Hamas hangs up a banner: four years of resistance beat ten years of negotiations.
+        effects: { ISR.stability: -4, ISR.economy: 1, relations.EGY:ISR: 5, relations.ISR:USA: 8, world.tension: -1, world.decolonization: 1 }
+        setFlags: [gaza_left_alone_2005]
+      - id: leave_with_abbas
+        label: Leave by agreement with Abbas
+        description: Hand over the houses, the crossings and the port step by step, so that he can show what talking brings.
+        proposedBy: Mahmoud Abbas, and Israelis who wanted a partner strengthened
+        plausibility: real
+        plausibilityNote: The Palestinian leadership and President Bush spoke for coordination. Israel carried the plan out alone.
+        outcomeText: >-
+          It takes until the winter and three quarrels about a customs shed. Abbas cuts a ribbon at a crossing where lorries with strawberries wait. In January his party wins the election by four seats, and Hamas says that it can wait.
+        effects: { ISR.stability: -6, ISR.economy: 2, relations.EGY:ISR: 12, relations.ISR:USA: 10, world.tension: -3, world.decolonization: 2 }
+        setFlags: [gaza_handed_over_2005]
+      - id: stay
+        label: Stay
+        description: Call the operation off, or put it to a referendum that will bury it.
+        proposedBy: Benjamin Netanyahu and the opponents of the plan in Likud
+        plausibility: real
+        plausibilityNote: They demanded a referendum, which Sharon refused. The Knesset voted the demand down.
+        outcomeText: >-
+          The buses drive away empty. In Gush Katif they dance, and plant tomatoes for another year. A brigade guards each of the longer roads. In the spring a soldier writes home that he is protecting eleven families, and has counted them.
+        effects: { ISR.stability: 2, ISR.economy: -3, relations.EGY:ISR: -8, relations.ISR:USA: -10, world.tension: 2 }
+        setFlags: [gaza_kept_2005]
+
+  - id: holy_land_2005
+    slot: gaza_2005
+    type: variant
+    window: { from: 2005-08, to: 2005-08 }
+    location: { point: [35.21, 31.77] }
+    decider: USA
+    requires: { any: [{ not: { flag: camp_david_failed } }, { not: { flag: territories_occupied_1967 } }, { flag: gaza_left_1996 }] }
+    title: Five years later
+    summary: >-
+      In your world the summer of 2000 did not end in a second uprising after a failed summit. Something else came of it. President Bush, who has never been much interested in the Holy Land, is asked what America will do about it now.
+    inYourWorld:
+      - if: { flag: final_talks_continue }
+        text: Israelis and Palestinians have gone on talking in small rooms since 2000. They have agreed on eleven of the fourteen chapters. The last three are the ones that matter.
+      - if: { flag: israel_drew_line }
+        text: Israel withdrew behind a fence of its own in 2000. Gaza is still full of soldiers and settlers, and people on both sides ask why the fence stops there.
+      - if: { flag: holy_land_page_2000 }
+        text: The page and a half of 2000 has been framed. It hangs in an office in Washington, and nobody can say whose signature is missing.
+      - if: { flag: holy_land_small_rooms }
+        text: The professors who used to meet in Norway are ministers or dead. Their pipeline is too narrow by now.
+      - if: { flag: holy_land_left }
+        text: Clinton left the problem to his successor in 2000. The successor left it where it was.
+      - if: { flag: palestine_on_west_bank }
+        text: The small Palestinian state in Nablus is nine years old. It has asked to join the United Nations, and Jordan has asked it to pay its water bill.
+      - if: { flag: jerusalem_international_1996 }
+        text: Jerusalem has its fourth governor from the United Nations. The first three wrote memoirs with nearly the same title.
+    context:
+      whyNow: >-
+        Old men are dying. Those who remember 1948 as adults are nearly eighty, and the young have only ever known things as they are. A Saudi prince has a plan in his briefcase that is one page long.
+      actors: [George W. Bush, Condoleezza Rice, the leaders of the Jews and Arabs of the region, King Abdullah of Jordan, Crown Prince Abdullah of Saudi Arabia]
+    historiansDebate: >-
+      This is a speculative variant. In real history Israel left Gaza alone in the summer of 2005, after five years of a second uprising. An Arab peace plan proposed by Saudi Arabia in 2002 was never taken up.
+    whatHappened: >-
+      This did not happen in this way. The summit at Camp David failed in July 2000 and a second Palestinian uprising began. In August 2005 Israel cleared its settlements in Gaza without an agreement. Hamas won the Palestinian election in January 2006.
+    sources:
+      - citation: 'The White House, "President Welcomes Palestinian President Abbas to the White House", 26 May 2005'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2005/05/20050526.html
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
+        url: https://history.state.gov/milestones/1993-2000/oslo
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Israeli disengagement from the Gaza Strip"'
+        url: https://en.wikipedia.org/wiki/Israeli_disengagement_from_the_Gaza_Strip
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Arab Peace Initiative"'
+        url: https://en.wikipedia.org/wiki/Arab_Peace_Initiative
+        accessed: 2026-12-23
+    codexLinks: [george_w_bush]
+    review: { status: draft }
+    options:
+      - id: saudi_page
+        label: Take up the Saudi page
+        description: Offer the region a trade of all the land for all the recognition, and invite everybody.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real plan of 2002 offered Israel normal relations with the Arab states in return for the land of 1967.
+        outcomeText: >-
+          Twenty-two foreign ministers come, and it takes a morning to seat them. Nothing is signed. But an Israeli and a Saudi are photographed looking at the same map, and both deny it only halfway.
+        effects: { relations.ISR:USA: -3, relations.EGY:USA: 12, world.tension: -3 }
+        setFlags: [holy_land_saudi_page]
+      - id: money
+        label: Pay for something that works
+        description: Leave the great questions, and build a harbour, a power station and a university that everybody can use.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The university opens with nine hundred students and three languages. In the canteen they sit by language. In the laboratory they cannot, because there are only twelve microscopes.
+        effects: { relations.EGY:USA: 5, world.tension: -1 }
+        setFlags: [holy_land_harbour]
+      - id: look_away
+        label: Say that it is not America's quarrel
+        description: Call the envoys home, and let the region find out what it wants.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The envoys come home with good carpets. For a year nothing happens, and people in Washington call it a policy. Then a bus and a mosque burn in the same week, and the telephones are answered by a machine.
+        effects: { relations.ISR:USA: -8, relations.EGY:USA: -8, world.tension: 3 }
+        setFlags: [holy_land_abandoned]
+
+  - id: lebanon_2006
+    slot: lebanon_2006
+    type: anchor
+    window: { from: 2006-07, to: 2006-07 }
+    location: { point: [35.4, 33.2] }
+    decider: ISR
+    requires: { flag: israel_founded }
+    title: Two soldiers
+    summary: >-
+      Fighters of the Lebanese movement Hezbollah have crossed the border, killed three Israeli soldiers and carried off two. Five more died trying to get them back. Prime Minister Ehud Olmert must decide tonight how Israel answers.
+    inYourWorld:
+      - if: { flag: gaza_handed_over_2005 }
+        text: Gaza was handed over by agreement last winter, and lorries go in and out. Hezbollah would like to see that end.
+      - if: { flag: gaza_kept_2005 }
+        text: Two brigades are tied down in Gaza, where Israel stayed last year. The army has fewer men for the north than its maps say.
+      - if: { flag: holy_land_saudi_page }
+        text: Israelis and Saudis have been seen over the same map since last year. In Beirut and Tehran somebody has decided that this has gone far enough.
+    context:
+      whyNow: >-
+        It is the evening of 12 July. Hezbollah wants to exchange the two for Lebanese prisoners. Its leader Hassan Nasrallah has thousands of rockets hidden in villages in the south. Olmert has been in office for half a year, and neither he nor his defence minister is a soldier.
+      actors: [Ehud Olmert, Amir Peretz, Dan Halutz, Hassan Nasrallah, Fouad Siniora, the people of southern Lebanon and northern Israel]
+      background: >-
+        Hezbollah grew up in the 1980s in the fight against Israel's army in Lebanon. Iran pays and arms it, and it sits in Lebanon's parliament. Israel left Lebanon in 2000. It has exchanged prisoners with Hezbollah before, many for a few.
+    historiansDebate: >-
+      An Israeli commission of inquiry found grave failures in how the war was decided and led. Human rights organisations accused both sides of war crimes: Israel for bombing villages and scattering cluster bombs, Hezbollah for firing at towns. Who won is disputed. The border was then quiet for years.
+    whatHappened: >-
+      Israel bombed Lebanon for 34 days and sent in ground troops, and Hezbollah fired some 4,000 rockets at Israel. Between 1,191 and 1,300 Lebanese died, most of them civilians, and 165 Israelis, 44 of them civilians. About a million Lebanese and several hundred thousand Israelis fled. A ceasefire under UN Resolution 1701 began on 14 August. In 2008 Israel got the two soldiers back, dead, in exchange for prisoners.
+    sources:
+      - citation: 'The White House, "President Welcomes U.N. Security Council Resolution to Bring Lasting Peace to Middle East", 12 August 2006'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2006/08/20060812-1.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2006 Lebanon War"'
+        url: https://en.wikipedia.org/wiki/2006_Lebanon_War
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Winograd Commission"'
+        url: https://en.wikipedia.org/wiki/Winograd_Commission
+        accessed: 2026-12-23
+    codexLinks: [hezbollah]
+    review: { status: draft }
+    options:
+      - id: great_war
+        label: Strike Lebanon with everything
+        description: Bomb Hezbollah, the airport and the roads, and go in on the ground if need be.
+        proposedBy: Prime Minister Ehud Olmert and Chief of Staff Dan Halutz
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The runways of Beirut are hit the next morning, and then the bridges and the villages. Rockets fall on Haifa. After 34 days there is a ceasefire. More than a thousand Lebanese are dead, most of them civilians, and 165 Israelis. The two soldiers have not come home.
+        effects: { ISR.stability: -8, ISR.economy: -3, relations.EGY:ISR: -10, relations.ISR:SYR: -8, relations.ISR:USA: 3, world.tension: 4 }
+        setFlags: [lebanon_war_2006]
+      - id: short_reply
+        label: Hit back hard, and stop
+        description: Bomb Hezbollah's positions for two days, and then let others talk.
+        proposedBy: Foreign Minister Tzipi Livni and others who looked for an early way out
+        plausibility: real
+        plausibilityNote: The commission of inquiry criticised that a shorter operation with limited aims was not properly weighed.
+        outcomeText: >-
+          On the third day the aircraft stay on the ground. Forty-one Lebanese are dead, and nine people in Kiryat Shmona. Everybody waits for Nasrallah's next speech. He says that he had not expected so much, and then that he had not expected so little.
+        effects: { ISR.stability: -3, relations.EGY:ISR: -3, relations.ISR:SYR: -3, world.tension: 1 }
+        setFlags: [lebanon_short_reply_2006]
+      - id: exchange
+        label: Bargain for the two
+        description: Use the German go-betweens, as before, and trade prisoners for soldiers.
+        plausibility: speculative
+        plausibilityNote: Speculative in July 2006; Israel had made such exchanges before, and made one for the two soldiers in 2008.
+        outcomeText: >-
+          It takes nine months. Two coffins cross the border in one direction, and five men in new tracksuits in the other. Israel learns only then that the two had died on the first day. In Beirut they shoot into the air, and in Haifa people sit on their balconies and hear only the sea.
+        effects: { ISR.stability: -6, relations.EGY:ISR: 2, world.tension: -1 }
+        setFlags: [lebanon_exchange_2006]
+
+  - id: korea_test_2006
+    slot: korea_2006
+    type: anchor
+    window: { from: 2006-10, to: 2006-10 }
+    location: { country: PRK, point: [129.08, 41.28] }
+    decider: CHN
+    requires: { all: [{ flag: korea_six_parties }, { flag: prc_proclaimed }] }
+    title: The bomb next door
+    summary: >-
+      North Korea has exploded a nuclear device under a mountain. China was told twenty minutes before. It feeds and fuels its small neighbour, and is asked by the whole world to punish it. Beijing must decide how far to go.
+    context:
+      whyNow: >-
+        The explosion of 9 October was small, perhaps a failure, and it is a bomb all the same. Beijing has called it a "flagrant and brazen" defiance of the world's opinion. Washington and Tokyo want the Security Council to act within days.
+      actors: [Hu Jintao, Kim Jong-il, George W. Bush, the governments of Japan and South Korea]
+      background: >-
+        China fought for North Korea in 1950. If the government in Pyongyang fell, millions of hungry people might come over the river, and American soldiers might stand on the other bank. If it keeps the bomb, Japan and South Korea might want one too.
+    historiansDebate: >-
+      Could China have stopped it? Many in the West think that Pyongyang depends on Chinese oil and food and would have to give way. Others answer that China has less influence than people believe, and has never dared to find out.
+    whatHappened: >-
+      On 14 October 2006 the Security Council imposed sanctions with China's vote. Beijing had them softened and applied them mildly. North Korea came back to the six-party talks in December and shut its reactor in 2007. It left the talks for good in 2009 and tested a second bomb.
+    sources:
+      - citation: 'The White House, "President''s Remarks on United Nations Security Council Resolution on North Korea", 14 October 2006'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2006/10/20061014-1.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2006 North Korean nuclear test"'
+        url: https://en.wikipedia.org/wiki/2006_North_Korean_nuclear_test
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Six-party talks"'
+        url: https://en.wikipedia.org/wiki/Six-party_talks
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: mild_sanctions
+        label: Vote for sanctions, and soften them
+        description: Join the others in New York, keep military force out of the text, and bring everyone back to the table in Beijing.
+        proposedBy: The Chinese government
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          For the first time China raises its hand against its neighbour. The list of what may not be sold to Pyongyang includes tanks and luxury goods. The oil goes on flowing. In December the six delegations sit at the table in Beijing again.
+        effects: { relations.CHN:PRK: -10, relations.CHN:USA: 6, relations.PRK:USA: -5, world.nuclearRisk: 4, world.tension: 1 }
+        setFlags: [korea_tested_2006]
+        setCountry: { PRK: { nuclear: true } }
+      - id: turn_off_oil
+        label: Turn off the oil
+        description: Close the pipeline until the inspectors are back.
+        proposedBy: The United States and Japan, who wanted China to use its weight
+        plausibility: speculative
+        plausibilityNote: Speculative; China did not cut off oil or food.
+        outcomeText: >-
+          The pumps stop on a Monday for technical reasons. By the second week no lorry moves in Pyongyang. The inspectors are let in before Christmas and find what they were meant to find. On the river the ice is thick, and people walk across it all winter.
+        effects: { PRK.economy: -5, PRK.stability: -8, relations.CHN:PRK: -30, relations.CHN:USA: 15, world.nuclearRisk: -2, world.tension: 1 }
+        setFlags: [korea_tested_2006, china_cut_oil_2006]
+        setCountry: { PRK: { nuclear: true } }
+      - id: shield
+        label: Shield the neighbour
+        description: Veto the sanctions, and say that whoever threatens a small country must expect it to arm.
+        plausibility: speculative
+        plausibilityNote: Speculative; China voted for the resolution.
+        outcomeText: >-
+          The veto is cast without a speech. In Pyongyang they hang up a portrait of Hu Jintao for a week. In Tokyo the prime minister says for the first time in public that Japan could have a bomb in a year, and the sentence is not taken back.
+        effects: { relations.CHN:PRK: 20, relations.CHN:USA: -18, relations.CHN:JPN: -20, world.nuclearRisk: 7, world.tension: 4 }
+        setFlags: [korea_tested_2006, china_shielded_korea]
+        setCountry: { PRK: { nuclear: true } }
+
+  - id: korea_afterwards_2006
+    slot: korea_2006
+    type: variant
+    window: { from: 2006-10, to: 2006-10 }
+    location: { country: PRK, point: [125.75, 39.03] }
+    decider: KOR
+    requires: { any: [{ flag: korea_direct_deal }, { flag: korea_sunshine }, { flag: korea_squeezed }] }
+    title: Living with the North
+    summary: >-
+      Three years ago Washington changed its way of dealing with North Korea. Now the government in Seoul has to live with what came of it. A letter has arrived from the other side.
+    inYourWorld:
+      - if: { flag: korea_direct_deal }
+        text: The inspectors have been in the North since the deal of 2003. The letter asks for another hundred thousand tons of oil, and mentions a mountain that is not on their list.
+      - if: { flag: korea_sunshine }
+        text: Twenty thousand people from the North sew shoes for firms from the South by now. The letter asks for higher wages, to be paid to the government.
+      - if: { flag: korea_squeezed }
+        text: The North tested its bomb in the first spring after the ships were stopped. The letter says that there is a second one, and offers to talk about the third.
+    context:
+      whyNow: >-
+        The harvest has failed after a flood. Elections are due in Seoul next year, and every candidate has a different word for the letter.
+      actors: [the government in Seoul, Kim Jong-il, the government in Washington, families divided by the border]
+    historiansDebate: >-
+      This is a speculative variant. In real history North Korea exploded its first nuclear device in October 2006, after years of talks among six states. Whether another policy would have prevented it is argued about in Seoul and Washington.
+    whatHappened: >-
+      This did not happen in this way. Washington insisted on talks among six states from 2003. North Korea tested a nuclear device on 9 October 2006, and the Security Council imposed sanctions.
+    sources:
+      - citation: 'The White House, "President''s Remarks on United Nations Security Council Resolution on North Korea", 14 October 2006'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2006/10/20061014-1.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2006 North Korean nuclear test"'
+        url: https://en.wikipedia.org/wiki/2006_North_Korean_nuclear_test
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Sunshine Policy"'
+        url: https://en.wikipedia.org/wiki/Sunshine_Policy
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: pay
+        label: Pay, and ask to see more
+        description: Send what the letter asks for, and one more demand each time.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The oil goes north, and a door is opened that had been painted over. Behind it is another door. The opposition in Seoul calls it the most expensive tour of a cellar in history, and has no better idea.
+        effects: { PRK.economy: 4, KOR.stability: -2, relations.KOR:PRK: 12, world.nuclearRisk: -3, world.tension: -2 }
+        setFlags: [seoul_paid_2006]
+      - id: people_first
+        label: Ask for people, not for bombs
+        description: Offer food for visits, letters and the release of prisoners, and leave the weapons to others.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          Four hundred old people meet for three days in a hotel by the sea. One brings his brother a tooth of their mother's. A year later sixty prisoners walk over the bridge at Panmunjom. The weapons are where they were.
+        effects: { PRK.freedom: 2, PRK.stability: 1, relations.KOR:PRK: 10, relations.KOR:USA: -5, world.tension: -1 }
+        setFlags: [seoul_people_first]
+      - id: silence
+        label: Leave the letter unanswered
+        description: Send nothing, and wait for a better one.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          In the winter the lights in the towns across the line go out one after another. No better letter comes. In March a patrol boat is sunk in fog, and each side publishes a map.
+        effects: { PRK.stability: -5, PRK.economy: -4, relations.KOR:PRK: -18, world.tension: 3, world.nuclearRisk: 2 }
+        setFlags: [seoul_silent_2006]
