@@ -176,11 +176,15 @@ Open:
 Planned and recorded in `docs/superpowers/plans/2026-12-23-plan-9-phase7-content.md`; fact-check in `docs/research/phase7-fact-check.md`. Content 0.16.0 has 56 events in
 phase 7 and completes the game.
 
-- **Standing warnings of `content:check`.** Choices from April 1998 on that "change no later event" are accepted: little follows them, and their outcome texts and the report carry
-  them. "Only one option is real" is accepted for four events (Dayton, Israel after Rabin, the missiles near Taiwan, Yeltsin's successor), because no source shows another option being
-  considered then. A few notes in `autumn_2001` need worlds so far from history that the check never explores them.
-- **The look back** (`projects/engine/src/look-back.ts`) names at most two choices per phase: first those that undid a fact of history, then those whose flags last longest.
+- **Choices without consequences: none left from 1992 on.** The `epilogue` in `content/phases/phase7.yaml` tells, in the report after the last phase, what became of the
+  player's late choices. `content:check` counts it as a reader and rejects an epilogue text that applies on the historical path.
+- **Only one option was real** (Dayton, Israel after Rabin, the missiles near Taiwan): the labels are true, so they stay. The app hides "What if", "Proposed by" and the notes there until
+  the player decides or peeks, and says why. `content:check` no longer warns.
+- **Worlds without an event on a subject.** Content 0.17.0 adds eight variants in phase 7 (`d_other_worlds.yaml`) and one in phase 6: `prague_embassy_1989`, for a Hungary that has been
+  neutral since 1956. That is about one simulated game in five, and "Hungary's open border" used to fire there against the player's own history.
+- **"Never applies on any explored path"** warnings are accepted: the check strays only a little from history. In 520 to 780 simulated games far from history every note, epilogue text and
+  event of phase 7 came up.
+- **A full game was read from 1945**, with a surviving Union (146 events before 1992). It showed the Hungarian contradiction and nothing else.
 
 Open:
-- The simulations cannot say whether phase 7 is fun or clear. That needs people playing it.
-- An Israel that never took the territories, and an undivided India facing the Taliban, have no event of their own.
+- Whether the game is fun and clear needs people playing it.
