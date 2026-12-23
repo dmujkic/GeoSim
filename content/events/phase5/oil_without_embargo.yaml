@@ -9,7 +9,7 @@ events:
     title: The end of cheap oil
     summary: >-
       No Arab embargo followed the autumn of 1973 in your world, but the oil producers have learned
-      their strength. Their meeting in Vienna has more than doubled the price of a barrel. How should
+      their strength. Their December meeting has more than doubled the price of a barrel. How should
       Washington respond?
     inYourWorld:
       - if: { flag: yom_kippur_no_airlift }
@@ -20,25 +20,31 @@ events:
       whyNow: >-
         America's own oil output peaked in 1970, and imports are climbing. In this world no embargo
         closed the taps. The producers have simply found that the world will pay, and in December 1973
-        they raise the price to $11.65 a barrel. It was about $3 in the autumn.
+        they raise the price to $11.65 a barrel. It was about $3 at the start of October, and about $5
+        after a first rise that month.
       actors: [Richard Nixon, Henry Kissinger, the oil producers' ministers]
     historiansDebate: >-
       How much the embargo itself mattered is disputed. Roy Licklider argued that the lasting changes
       came from the producers' price rise, not from the embargo. The historian Giuliano Garavini holds
-      that the Shah of Iran, more than Saudi Arabia's King Faisal, was responsible for the oil shock.
+      that the Shah of Iran, not Saudi Arabia's King Faisal, was the leader most responsible for the
+      West's economic troubles in the oil shock.
     whatHappened: >-
       In real history both came together. On 16 October 1973, in the middle of the Arab–Israeli war, the
       Gulf producers raised the price, and Arab states then embargoed the United States for resupplying
-      Israel. In late December the producers, pressed above all by Iran, set the price at $11.65; Saudi
-      Arabia's King Faisal opposed the rise. Washington announced Project Independence, a plan for
-      energy self-sufficiency, and in November 1974 the International Energy Agency was founded in Paris
-      to protect its members against future shocks. France stayed out.
+      Israel. In late December the Gulf producers, meeting in Tehran and pressed above all by Iran, set
+      the price at $11.65; Saudi Arabia's King Faisal opposed the rise. Washington announced Project
+      Independence, a plan for energy self-sufficiency, and in November 1974 the International Energy
+      Agency, based in Paris, was founded to protect its members against future shocks. France did not
+      take part.
     sources:
       - citation: 'Wikipedia, "1973 oil crisis"'
         url: https://en.wikipedia.org/wiki/1973_oil_crisis
         accessed: 2026-12-23
       - citation: 'Office of the Historian, U.S. Department of State, "Oil Embargo, 1973–1974"'
         url: https://history.state.gov/milestones/1969-1976/oil-embargo
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. XXXVI, Document 273'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v36/d273
         accessed: 2026-12-23
       - citation: 'Wikipedia, "International Energy Agency"'
         url: https://en.wikipedia.org/wiki/International_Energy_Agency
@@ -75,6 +81,8 @@ events:
           its new customers' thrones.
         effects: { USA.economy: -4, IRN.military: 8, IRN.economy: 5, IRN.stability: -4, relations.IRN:USA: 10, world.tension: 1 }
         setFlags: [oil_producer_deals_1973]
+        requires: { var: IRN.government, eq: monarchy }
+        unavailableNote: The biggest customer for such a deal would be the Shah, and in your world he does not hold power in Iran.
       - id: self_sufficiency
         label: Go it alone
         description: >-

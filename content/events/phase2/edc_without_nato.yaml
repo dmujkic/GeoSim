@@ -8,9 +8,9 @@ events:
     requires: { all: [{ flag: germany_divided }, { not: { flag: nato_founded } }] }
     title: Europe's own army?
     summary: >-
-      No Atlantic treaty was signed in your world, and no American promise protects Western Europe. The
-      treaty for a European Defence Community, with West German soldiers in a European army, comes
-      before the French National Assembly.
+      No Atlantic treaty was signed in your world, and Western Europe is unsure how far it can count on
+      America. The treaty for a European Defence Community, with West German soldiers in a European
+      army, comes before the French National Assembly.
     inYourWorld:
       - if: { flag: aid_without_alliance }
         text: >-
@@ -18,14 +18,14 @@ events:
           and no American word.
       - if: { flag: western_union_pact }
         text: >-
-          The compact Western European alliance of 1949 has American goodwill behind it, but no
-          American commitment. Without West Germany, its generals say, it cannot hold the line.
+          The compact alliance of 1949 has American backing, but it is small. Without West Germany,
+          its generals say, it cannot hold the line.
     context:
       whyNow: >-
-        In this world Washington never bound itself to defend Western Europe. A European army would
-        have to stand without an American command above it, and France would have to share it with
-        West Germany nine years after the war. The treaty was signed in Paris in May 1952 by France,
-        West Germany, Italy, Belgium, the Netherlands and Luxembourg.
+        In this world there is no Atlantic alliance and no American command in Europe. A European army
+        would have to stand largely on its own, and France would have to share it with West Germany
+        nine years after the war. The treaty was signed in Paris in May 1952 by France, West Germany,
+        Italy, Belgium, the Netherlands and Luxembourg.
       actors: [Pierre Mendès France, Konrad Adenauer]
     historiansDebate: >-
       This is a speculative variant. In real history the plan was a French answer to the American call
@@ -33,10 +33,10 @@ events:
       dead, the war in Korea was over, and fear of a new war had faded.
     whatHappened: >-
       This did not happen: in real history the North Atlantic Treaty was signed in 1949, and the
-      European army was to work beside it. On 30 August 1954 the National Assembly voted 319 to 264,
-      with 31 abstentions, to postpone ratification indefinitely. That autumn conferences in London and
-      Paris agreed that West Germany would enter NATO and that West Germany and Italy would join the
-      Brussels Treaty, which became the Western European Union.
+      European army was to be a European pillar within the alliance. On 30 August 1954 the National
+      Assembly voted 319 to 264, with 31 abstentions, to postpone ratification indefinitely. That autumn
+      conferences in London and Paris agreed that West Germany would enter NATO and that West Germany
+      and Italy would join the Brussels Treaty, which became the Western European Union.
     sources:
       - citation: 'Wikipedia, "Treaty establishing the European Defence Community"'
         url: https://en.wikipedia.org/wiki/Treaty_establishing_the_European_Defence_Community
@@ -54,15 +54,15 @@ events:
         label: Ratify the European army
         description: >-
           Put French, West German, Italian and Benelux soldiers under one European authority, with
-          no American guarantee behind it.
+          no Atlantic alliance behind it.
         plausibility: speculative
         plausibilityNote: >-
           Speculative; the treaty was real, but it was written for a Europe that already had an
           American guarantee.
         outcomeText: >-
-          By a handful of votes the treaty passes. With no one else to rely on, Western Europe
-          starts to build an army of its own, and Paris and Bonn find themselves bound together
-          sooner than either expected.
+          By a handful of votes the treaty passes. Unsure of America, Western Europe starts to build
+          an army of its own, and Paris and Bonn find themselves bound together sooner than either
+          expected.
         effects: { FRA.stability: -4, DEU.alignmentStrength: 8, FRA.alignmentStrength: 3, FRA.military: 4, world.tension: 2 }
         setFlags: [edc_ratified]
       - id: ask_america
@@ -89,9 +89,10 @@ events:
           Reject the treaty and insist that West Germany stay disarmed.
         plausibility: speculative
         plausibilityNote: >-
-          Speculative; many French deputies feared West German rearmament in any form.
+          Speculative; fear of West Germany's remilitarisation was one of the reasons the treaty
+          failed in France.
         outcomeText: >-
-          The Assembly cheers and sings. But without an American promise, a European army or German
+          The Assembly cheers and sings. But without an Atlantic alliance, a European army or German
           soldiers, Western Europe's defence rests on hope, and Bonn begins to wonder who its
           friends are.
         effects: { FRA.stability: 1, DEU.alignmentStrength: -8, FRA.alignmentStrength: -5, world.tension: -1, relations.DEU:FRA: -10 }
