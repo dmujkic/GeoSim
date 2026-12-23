@@ -11,21 +11,21 @@ events:
       Police at a border crossing have stopped a lorry with enough uranium in it for a bomb. Nobody will say where it comes from. In a world with this many warheads and this little trust, Washington must decide what to do about it.
     context:
       whyNow: >-
-        In your world more countries have the bomb, or are close to it, than ten years ago, and their guards are badly paid. This lorry was found by chance.
+        In your world there are more warheads than anyone can guard well, and the guards are badly paid. This lorry was found by chance.
       actors: [the president of the United States, the leaders in Moscow, the International Atomic Energy Agency]
     sources:
       - citation: 'National Security Archive, "Nuclear Weapons and Ukraine", 5 December 2019'
         url: https://nsarchive.gwu.edu/briefing-book/nunn-lugar-russia-programs/2019-12-05/nuclear-weapons-ukraine
         accessed: 2026-12-23
     whatHappened: >-
-      This did not happen. In the 1990s the United States paid for the safe removal and destruction of thousands of Soviet warheads, a programme named after the senators Sam Nunn and Richard Lugar. By 1996 all the nuclear weapons left in Ukraine had been taken to Russia.
+      This did not happen. In the 1990s the United States helped to pay for taking apart the nuclear sites in Ukraine and for turning the material from more than 1,900 warheads into fuel, in a programme named after the senators Sam Nunn and Richard Lugar. By 1996 all the nuclear weapons left in Ukraine had been taken to Russia.
     review: { status: draft }
     options:
       - id: buy_it_up
         label: Buy it all up
         description: Offer money for every gram, and pay the guards' wages if need be.
         plausibility: speculative
-        plausibilityNote: Speculative; the real Nunn–Lugar programme paid for the safe removal of Soviet weapons.
+        plausibilityNote: Speculative; the real Nunn–Lugar programme helped to pay for taking apart nuclear sites in Ukraine.
         outcomeText: >-
           It is the least heroic arms race in history, and Washington wins it with a chequebook. Aircraft without markings fly out of six countries. The price of uranium on the black market rises, which is the proof that it works.
         effects: { world.nuclearRisk: -10, world.tension: -2, relations.SUN:USA: 5, USA.economy: -1 }
@@ -61,15 +61,21 @@ events:
       - citation: 'Wikipedia, "1993 Russian constitutional crisis"'
         url: https://en.wikipedia.org/wiki/1993_Russian_constitutional_crisis
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Tatarstan"'
+        url: https://en.wikipedia.org/wiki/Tatarstan
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Second Chechen War"'
+        url: https://en.wikipedia.org/wiki/Second_Chechen_War
+        accessed: 2026-12-23
     whatHappened: >-
-      This did not happen. Leaders of oil-rich republics such as Tatarstan and Bashkiria called for full independence from Russia in the early 1990s, and stayed in it. Chechnya was the only one to break away, and two wars were fought over it.
+      This did not happen. Leaders of oil-rich republics such as Tatarstan and Bashkiria called for full independence from Russia in the early 1990s, and stayed in it. Chechnya broke away, and two wars were fought over it.
     review: { status: draft }
     options:
       - id: share_the_oil
         label: Share the oil
         description: Let Tatarstan keep most of its taxes and laws, if it stays and says so.
         plausibility: speculative
-        plausibilityNote: Speculative; in real history Moscow made treaties of this kind with Tatarstan and other republics.
+        plausibilityNote: Speculative; in real history Moscow made a treaty of this kind with Tatarstan in 1994.
         outcomeText: >-
           The treaty has two copies in two languages, and they do not quite say the same. Tatarstan stays. Eleven others ask for the same paper, and Moscow signs them all, because a small tax is better than none.
         effects: { SUN.stability: 8, SUN.freedom: 3, SUN.economy: -2 }
