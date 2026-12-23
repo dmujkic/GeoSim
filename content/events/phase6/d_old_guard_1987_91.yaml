@@ -279,8 +279,11 @@ events:
         outcomeText: >-
           The strikes end under martial law and arrests. The bloc stays communist, but it is poorer and more
           bitter, and Western governments add new sanctions.
-        effects: { world.tension: 1, SUN.economy: -3, SUN.stability: -2, POL.stability: -5, POL.freedom: -5, HUN.freedom: -3, CSK.freedom: -2, DDR.freedom: -2, relations.SUN:USA: -5 }
+        effects: { world.tension: 1, SUN.economy: -3, SUN.stability: -2, POL.stability: -5, POL.freedom: -5, CSK.freedom: -2, DDR.freedom: -2, relations.SUN:USA: -5 }
         setFlags: [bloc_tightened_1990]
+        branches:
+          - if: { not: { flag: hungary_neutral } }
+            effects: { HUN.freedom: -3 }
       - id: round_tables
         label: Let them talk to the opposition
         description: Allow Warsaw and other capitals to negotiate with their opponents, legalise opposition groups and hold partly free elections.
@@ -289,8 +292,11 @@ events:
         outcomeText: >-
           Round tables open in Warsaw and, one after another, in other capitals. The parties keep the key ministries, for now, but opposition
           deputies take their seats and the censors fall silent.
-        effects: { world.tension: -3, POL.freedom: 10, HUN.freedom: 10, POL.stability: 3, HUN.stability: 2, SUN.stability: -2, relations.SUN:USA: 5 }
+        effects: { world.tension: -3, POL.freedom: 10, POL.stability: 3, SUN.stability: -2, relations.SUN:USA: 5 }
         setFlags: [bloc_round_tables_1990]
+        branches:
+          - if: { not: { flag: hungary_neutral } }
+            effects: { HUN.freedom: 10, HUN.stability: 2 }
       - id: let_go
         label: Let the allies choose
         description: Tell the allies that Soviet troops will not defend them against their own people, and that they must find their own way.
@@ -299,16 +305,22 @@ events:
         outcomeText: >-
           The news spreads quickly. Free elections are promised from Warsaw to Prague, and communist leaders start
           to negotiate their own exits. In Moscow the marshals call it a betrayal.
-        effects: { world.tension: -5, POL.freedom: 20, HUN.freedom: 20, CSK.freedom: 15, DDR.freedom: 10, SUN.stability: -5, relations.SUN:USA: 10 }
+        effects: { world.tension: -5, POL.freedom: 20, CSK.freedom: 15, DDR.freedom: 10, SUN.stability: -5, relations.SUN:USA: 10 }
         setFlags: [bloc_released_1990]
         later:
           - in: 10m
             setCountry:
               POL: { government: Solidarity-led coalition, alignment: nonaligned, alignmentStrength: 20 }
-              HUN: { government: democracy, alignment: nonaligned, alignmentStrength: 20 }
               CSK: { government: democracy, alignment: nonaligned, alignmentStrength: 20 }
               DDR: { government: democracy, alignment: nonaligned, alignmentStrength: 20 }
-            effects: { world.tension: -2, POL.freedom: 5, HUN.freedom: 5, CSK.freedom: 10, DDR.freedom: 10, POL.stability: 2, HUN.stability: 2, CSK.stability: 2, DDR.stability: -2 }
+            effects: { world.tension: -2, POL.freedom: 5, CSK.freedom: 10, DDR.freedom: 10, POL.stability: 2, CSK.stability: 2, DDR.stability: -2 }
+        branches:
+          - if: { not: { flag: hungary_neutral } }
+            effects: { HUN.freedom: 20 }
+            later:
+              - in: 10m
+                setCountry: { HUN: { government: democracy, alignment: nonaligned, alignmentStrength: 20 } }
+                effects: { HUN.freedom: 5, HUN.stability: 2 }
 
   - id: old_guard_union_1991
     slot: old_guard_union_1991
