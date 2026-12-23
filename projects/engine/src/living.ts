@@ -119,6 +119,11 @@ export function parseLivingId(id: string): { template: string; binding: Binding;
   return m ? { template: m[1]!, binding: { c: m[2]!, ...(m[3] ? { d: m[3] } : {}) }, phase: Number(m[4]) } : undefined;
 }
 
+/** Whether an id is that of a living event rather than one of the content's own. */
+export function isLivingId(id: string): boolean {
+  return id.includes('~');
+}
+
 type Fill = (text: string) => string;
 
 function filler(content: ContentBundle, binding: Binding, world: WorldState | undefined, history: WorldState | undefined): Fill {

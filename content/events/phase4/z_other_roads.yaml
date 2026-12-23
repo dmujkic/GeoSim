@@ -1,0 +1,125 @@
+events:
+  - id: china_steady_1966
+    slot: china_1966
+    type: variant
+    window: { from: 1966-05, to: 1966-05 }
+    location: { country: CHN, point: [116.4, 39.9] }
+    decider: CHN
+    requires: { all: [{ flag: prc_proclaimed }, { not: { flag: great_leap } }] }
+    title: The old man and the plan
+    summary: >-
+      China never made its great leap. It has had ten years of dull plans and full storehouses, under Liu Shaoqi and Zhou Enlai. Mao Zedong is 72, honoured everywhere and asked about nothing. Now he has written a wall newspaper. The party's leadership must decide what to do with it, and with him.
+    inYourWorld:
+      - if: { flag: moscow_beijing_allied }
+        text: Soviet engineers are still working in China, and their children go to Chinese schools. Mao's text says that they are the problem.
+      - if: { flag: china_bomb_struck }
+        text: American aircraft destroyed China's nuclear sites in 1964. Mao says that this is what comes of being careful.
+    context:
+      whyNow: >-
+        Students have copied the text and hung it up all over Beijing's universities. It says that the revolution has fallen asleep in the arms of accountants. Some of them have begun to wear armbands.
+      actors: [Mao Zedong, Liu Shaoqi, Zhou Enlai, Deng Xiaoping, the students of Beijing, the army]
+    historiansDebate: >-
+      This is a speculative variant. In history Mao lost influence after the famine that his Great Leap had caused, and many historians see the Cultural Revolution as his way back to power. Others stress that he really feared the revolution was dying. Without the famine he would have had less to win back.
+    whatHappened: >-
+      In real history the Great Leap Forward of 1958 to 1962 ended in one of the worst famines ever recorded. Liu Shaoqi helped to repair the damage. In 1966 Mao launched the Cultural Revolution against his own party. Tens of millions were persecuted. Liu was purged and died in detention.
+    sources:
+      - citation: 'Wikipedia, "Cultural Revolution"'
+        url: https://en.wikipedia.org/wiki/Cultural_Revolution
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Liu Shaoqi"'
+        url: https://en.wikipedia.org/wiki/Liu_Shaoqi
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: thank_him
+        label: Thank him, and build him a museum
+        description: Praise the text, send the students back to their books, and give Mao a birthday that lasts all year.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The museum has fourteen rooms, and Mao visits it twice. The students sit their examinations in July. In the villages a second harvest is sold on the free market, which is called an experiment. Ten years later half of China is an experiment.
+        effects: { CHN.stability: 12, CHN.economy: 10, CHN.freedom: 2, world.tension: -2 }
+        setFlags: [china_rectification, china_steady]
+      - id: let_them_write
+        label: Let the students write
+        description: Allow the wall newspapers for one summer, as long as nobody is beaten.
+        plausibility: speculative
+        plausibilityNote: Speculative; the party had invited criticism once before, in 1957, and then punished the critics.
+        outcomeText: >-
+          By August one can read the whole of Beijing on foot. People write about flats, about wages, about a brother who never came back. In September it rains, and the paper comes down. The party has read it all. It is not certain that it is glad.
+        effects: { CHN.freedom: 10, CHN.stability: -5, world.tension: -1 }
+        setFlags: [china_rectification, china_wall_summer]
+      - id: his_last_campaign
+        label: Follow him once more
+        description: Let the students loose against the accountants. He was right in 1949, after all.
+        plausibility: real
+        plausibilityNote: This is what happened in 1966, after the famine had weakened Mao's rivals less than his own name.
+        outcomeText: >-
+          The schools close. Teachers are led through the streets with boards around their necks, and some do not survive it. Liu Shaoqi disappears from the photographs, and then from his house. The storehouses are still full. That is the difference, and it is not a small one.
+        effects: { CHN.stability: -20, CHN.economy: -8, CHN.freedom: -5, world.tension: 3 }
+        setFlags: [cultural_revolution]
+
+  - id: closed_door_1971
+    slot: beijing_1971
+    type: variant
+    window: { from: 1971-06, to: 1971-06 }
+    location: { country: CHN, point: [116.4, 39.9] }
+    decider: USA
+    requires: { all: [{ flag: prc_proclaimed }, { not: { flag: sino_soviet_split } }] }
+    title: The table tennis team stays at home
+    summary: >-
+      In your world Moscow and Beijing never broke with each other. There has been no shooting on their border and no secret message to Washington. President Nixon believes that a quarter of mankind cannot be ignored for ever. But nobody in Beijing is waiting for his call.
+    inYourWorld:
+      - if: { flag: moscow_beijing_allied }
+        text: The two communist giants renewed their alliance in 1960. Their maps show one red surface from the Elbe to the South China Sea.
+      - if: { flag: sino_soviet_frost }
+        text: Moscow and Beijing have been cool to each other for ten years, and polite. It is not a quarrel that one could use.
+      - if: { flag: sino_soviet_patched }
+        text: Khrushchev patched up his quarrel with Mao in 1960. It has held, as patches do, as long as nobody pulls at it.
+      - if: { flag: china_steady }
+        text: China did without a great leap and without a cultural revolution. It is poor, orderly and self-confident, and would rather sell something than be visited.
+    context:
+      whyNow: >-
+        The war in Vietnam or its shadow hangs over everything in Asia. American firms look at the size of the market. American generals look at the length of the front.
+      actors: [Richard Nixon, Henry Kissinger, Mao Zedong, Zhou Enlai, Leonid Brezhnev, the government in Taipei]
+    historiansDebate: >-
+      This is a speculative variant. Historians agree that the quarrel with Moscow was one of Beijing's main reasons for receiving Nixon. How much of the opening would have come without it, through trade alone, is a matter of guesswork.
+    whatHappened: >-
+      In real history Chinese and Soviet soldiers fought on their border in 1969. Beijing looked for a counterweight, and in April 1971 it invited an American table tennis team. In July Henry Kissinger flew there in secret, and in February 1972 Nixon met Mao.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Rapprochement with China, 1972"'
+        url: https://history.state.gov/milestones/1969-1976/rapprochement-china
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Sino-Soviet split"'
+        url: https://en.wikipedia.org/wiki/Sino-Soviet_split
+        accessed: 2026-12-23
+    codexLinks: [richard_nixon, henry_kissinger]
+    review: { status: draft }
+    options:
+      - id: trade_first
+        label: Begin with trade
+        description: Lift the ban on trade, sell wheat and aircraft, and leave politics for later.
+        plausibility: speculative
+        plausibilityNote: Speculative as a first step; Nixon did ease the restrictions on travel and trade before his visit.
+        outcomeText: >-
+          The first ship with wheat is unloaded in Tianjin at night, so that nobody has to explain it. Then there is a second one by day. In ten years there are American engineers in Shanghai, and still no ambassador. The firms do not miss him.
+        effects: { "relations.CHN:USA": 20, CHN.economy: 5, USA.economy: 2, world.tension: -3 }
+        setFlags: [china_slow_talks]
+      - id: talk_to_both
+        label: Invite both to one table
+        description: Propose a conference of three on Asia, and treat the alliance as one partner.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The table is triangular, after four weeks of discussion. Moscow and Beijing agree on everything beforehand and then on nothing. At the end there is a paper on Korea and one on fishing. The one on fishing is kept.
+        effects: { "relations.CHN:USA": 10, relations.SUN:USA: 8, world.tension: -5 }
+        setFlags: [asia_table_of_three]
+      - id: pull_them_apart
+        label: Look for the crack
+        description: Offer each of them in secret what the other must not know, and wait.
+        plausibility: speculative
+        plausibilityNote: Speculative; playing one communist power against the other was Washington's policy after 1971.
+        outcomeText: >-
+          It takes two years. A map turns up in Moscow with a border on it that Beijing has never mentioned. A Soviet technician is sent home from Wuhan. Nobody can say who began. By 1975 there are forty divisions on the Amur, and in Washington somebody asks whether that was the idea.
+        effects: { "relations.CHN:SUN": -45, "relations.CHN:USA": 12, world.tension: 4, world.nuclearRisk: 4 }
+        setFlags: [china_slow_talks, sino_soviet_frost]

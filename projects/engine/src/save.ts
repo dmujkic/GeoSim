@@ -22,6 +22,8 @@ export interface SaveGame {
   startMode: 'continue' | 'historical';
   previousSaveId?: string;
   contentVersion: string;
+  /** Some of the decisions were made with other content than `contentVersion`, so they are believed as they stand (see `replay`). */
+  mixed?: boolean;
   choices: Choice[];
   createdAt: string;
   updatedAt: string;
@@ -82,6 +84,7 @@ export function parseSave(input: unknown): SaveGame {
     startMode,
     ...(previousSaveId ? { previousSaveId } : {}),
     contentVersion: str('contentVersion'),
+    ...(input['mixed'] === true ? { mixed: true } : {}),
     choices,
     createdAt: str('createdAt'),
     updatedAt: str('updatedAt'),
@@ -118,5 +121,5 @@ export function loadSaveWorld(content: ContentBundle, save: SaveGame, previousWo
     throw new EngineError(`Save "${save.saveId}" continues an earlier phase; pass that phase's final world`);
   }
   const start = createWorld(content, save.phase, save.startMode === 'continue' ? previousWorld : undefined);
-  return { ...replay(contentFor(content, save), start, save.choices), versionMismatch: save.contentVersion !== content.version };
+  return { ...replay(contentFor(content, save), start, save.choices, save.mixed === true || save.contentVersion !== content.version), versionMismatch: save.contentVersion !== content.version };
 }

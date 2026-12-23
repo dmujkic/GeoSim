@@ -1,12 +1,11 @@
 events:
   - id: afghan_revolution_1978
+    slot: kabul_1978
     type: anchor
     window: { from: 1978-05, to: 1978-05 }
     location: { country: AFG, point: [69.17, 34.53] }
     decider: USA
-    inYourWorld:
-      - if: { flag: daoud_backed }
-        text: Since 1973 Daoud has ruled with open American backing, and the pro-Soviet officers around him never forgave it.
+    requires: { not: { flag: daoud_backed } }
     title: Revolution in Kabul
     summary: Communist soldiers have killed President Daoud and his family, and Nur Muhammad Taraki rules in Kabul. Should Washington recognise the new regime?
     context:

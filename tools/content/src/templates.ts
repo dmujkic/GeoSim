@@ -30,7 +30,7 @@ export function validateTemplates(b: ContentBundle): Issue[] {
           error(`Unknown phase ${phase}`);
           break;
         }
-        if (!start.historicalStart.countries[binding.c]) continue;
+        if (Object.values(binding).some((id) => !start.historicalStart.countries[id])) continue;
         const where = livingId(template, binding, phase);
         const world = createWorld(b, phase);
         // As in a world in which history had the country on either side, so that every placeholder has a value.

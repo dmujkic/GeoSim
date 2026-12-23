@@ -74,7 +74,7 @@ describe('living events', () => {
     const old = loadSaveWorld(content, { ...save, choices });
     expect(old).toMatchObject({ applied: 2, finished: true });
     expect(old.error).toBeUndefined();
-    expect(loadSaveWorld(content, { ...save, rules: WORLD_RULES, choices }).error).toContain('trouble~DEU~1');
+    expect(loadSaveWorld(content, { ...save, contentVersion: content.version, rules: WORLD_RULES, choices }).error).toContain('trouble~DEU~1');
     expect(parseSave({ ...save, choices, rules: 1 }).rules).toBe(1);
     expect(() => parseSave({ ...save, choices, rules: 'x' })).toThrow('rules');
   });

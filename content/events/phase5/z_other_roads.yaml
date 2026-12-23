@@ -1,0 +1,192 @@
+events:
+  - id: chile_vote_1973
+    slot: chile_1973
+    type: variant
+    window: { from: 1973-09, to: 1973-09 }
+    location: { country: CHL, point: [-70.65, -33.45] }
+    decider: CHL
+    requires: { flag: chile_result_accepted }
+    title: The speech of 11 September
+    summary: >-
+      Washington accepted Salvador Allende's election in 1970 and did not close its purse. Chile is short of nearly everything all the same, and split down the middle. The president has a speech in his pocket for Tuesday, 11 September. In it he asks the people to vote on whether he should stay. Does he give it?
+    context:
+      whyNow: >-
+        Prices rise by the week, lorry drivers are on strike, and the parliament has declared the government's acts unlawful. Officers meet in the evenings. Their commander, Augusto Pinochet, has been in office for three weeks.
+      actors: [Salvador Allende, General Augusto Pinochet, the Christian Democrats, the lorry drivers, the workers in the occupied factories, Washington]
+    historiansDebate: >-
+      This is a speculative variant. How much did Washington have to do with the coup? The American Senate found covert action against Allende, but little evidence of direct help for Pinochet's coup. Some historians stress the credits that were cut off, others the quarrels of the Chileans themselves. Without pressure from abroad the crisis would have been milder, and perhaps not mild enough.
+    whatHappened: >-
+      In real history Washington worked against Allende from the start. He meant to announce a vote on his presidency on 11 September 1973. That morning the armed forces attacked the palace, and he died in it. General Pinochet ruled for sixteen and a half years. At least 3,095 people were killed or disappeared.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Allende Years and the Pinochet Coup, 1969–1973"'
+        url: https://history.state.gov/milestones/1969-1976/allende
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Salvador Allende"'
+        url: https://en.wikipedia.org/wiki/Salvador_Allende
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1973 Chilean coup d''état"'
+        url: https://en.wikipedia.org/wiki/1973_Chilean_coup_d%27%C3%A9tat
+        accessed: 2026-12-23
+    codexLinks: [salvador_allende, augusto_pinochet]
+    review: { status: draft }
+    options:
+      - id: give_the_speech
+        label: Give the speech
+        description: Let the people decide in November whether the president stays, and accept what they say.
+        plausibility: real
+        plausibilityNote: Allende planned this. The coup came on the day on which he meant to announce it.
+        outcomeText: >-
+          He gives it at the Technical University, with one hand on the lectern. In November 52 of a hundred Chileans vote for him to go, and he goes, on foot, across the square, with his hat in his hand. The officers who had been meeting in the evenings are invited to the inauguration of his successor. They come in uniform and stand at the back.
+        effects: { CHL.stability: 12, CHL.freedom: 5, CHL.economy: 3, world.tension: -2 }
+        setFlags: [chile_voted_1973]
+        setCountry: { CHL: { government: democracy, alignment: west, alignmentStrength: 40 } }
+      - id: dismiss_officers
+        label: Dismiss the officers first
+        description: Retire Pinochet and twenty others tonight, and give the speech next week.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The list has twenty-one names, and one of them hears of it at supper. Before midnight there are tanks at the palace. The regiment of the guard fires first. When it is over the president is alive and 240 people are not. He holds the vote in the spring, and wins it by the width of a hand. Nobody dances.
+        effects: { CHL.stability: -8, CHL.military: -8, CHL.economy: -4, world.tension: 1 }
+        setFlags: [chile_voted_1973, coup_defeated]
+        setCountry: { CHL: { government: democracy, alignment: nonaligned, alignmentStrength: 40 } }
+      - id: hold_out
+        label: Hold out until 1976
+        description: Keep the speech in the pocket. The term is six years, and the people chose him for six.
+        plausibility: speculative
+        plausibilityNote: Speculative in this world.
+        outcomeText: >-
+          On Tuesday morning aircraft fly low over the palace. By noon it is burning, and the president is dead. In the stadium they are writing lists. The speech is found in the pocket of his jacket. It is two pages long.
+        effects: { CHL.stability: 8, CHL.freedom: -32, CHL.economy: -5, world.tension: 2 }
+        setFlags: [chile_junta_distanced]
+        setCountry: { CHL: { government: military junta, alignment: west, alignmentStrength: 40 } }
+
+  - id: kabul_holds_1978
+    slot: kabul_1978
+    type: variant
+    window: { from: 1978-05, to: 1978-05 }
+    location: { country: AFG, point: [69.17, 34.53] }
+    decider: AFG
+    requires: { flag: daoud_backed }
+    title: The night in the palace
+    summary: >-
+      America has helped President Daoud since 1973, with money, teachers and a radio that works. In the night of 27 April communist officers drove tanks towards his palace in Kabul. This time the garrison had been warned, and held. It is morning. The prisoners are sitting in the courtyard, and Moscow's ambassador has asked for an appointment.
+    context:
+      whyNow: >-
+        A leading communist was murdered ten days ago, and the government arrested his comrades after the funeral. Their friends in the army struck before they could be found. A third of the officers have been trained in the Soviet Union.
+      actors: [Mohammed Daoud Khan, Nur Muhammad Taraki, Babrak Karmal, the officers in the courtyard, the Soviet ambassador, the tribes of the countryside]
+      background: >-
+        Daoud overthrew his cousin the king in 1973, with the help of officers who looked to Moscow. Since then he has tried to loosen their grip and to stand well with everyone. Afghanistan is one of the poorest countries in Asia, and the state ends where the paved road ends.
+    historiansDebate: >-
+      This is a speculative variant. Could Daoud have survived? Some see a ruler without friends, who had promised too much to everybody. Others point out how small the group was that overthrew him, and how close the night was.
+    whatHappened: >-
+      In real history the coup succeeded. On 28 April 1978 the soldiers shot Daoud and his family in the palace. The communists took power, quarrelled, and drove the countryside into revolt. In December 1979 the Soviet army marched in. Afghanistan has hardly known peace since.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Soviet Invasion of Afghanistan and the U.S. Response, 1978–1980"'
+        url: https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1978 Afghan coup d''état"'
+        url: https://en.wikipedia.org/wiki/1978_Afghan_coup_d%27%C3%A9tat
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Mohammad Daoud Khan"'
+        url: https://en.wikipedia.org/wiki/Mohammad_Daoud_Khan
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: trial_and_reform
+        label: Put them on trial, and begin the reforms
+        description: Let a court judge the officers in public, and give the parliament that was promised a date.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          Four are shot, and forty go to prison, where they found a reading circle. The parliament meets in the autumn: landlords, mullahs, two women, and a poet who sleeps. It passes one law on wells. In the villages they say that it is the first law they have been able to drink.
+        effects: { AFG.stability: 18, AFG.freedom: 10, AFG.economy: 4, "relations.AFG:SUN": -10, world.tension: -2 }
+        setFlags: [kabul_held_1978]
+        setCountry: { AFG: { government: elected president and parliament, alignment: nonaligned, alignmentStrength: 30 } }
+      - id: deal_with_moscow
+        label: Send them to Moscow
+        description: Put the officers on an aircraft, and ask Brezhnev in return to leave Afghanistan alone.
+        plausibility: speculative
+        plausibilityNote: Speculative; Daoud had complained to Brezhnev about Soviet interference a year earlier.
+        outcomeText: >-
+          Brezhnev receives them with embraces and gives them posts far from anywhere. For the next ten years Moscow builds a dam in Afghanistan and Washington builds an airport. They are four hundred kilometres apart. Afghans use both, and pay for neither.
+        effects: { AFG.stability: 14, AFG.economy: 6, "relations.AFG:SUN": 12, relations.SUN:USA: 5, world.tension: -4 }
+        setFlags: [kabul_held_1978]
+        setCountry: { AFG: { government: Daoud's republic, alignment: nonaligned, alignmentStrength: 40 } }
+      - id: finish_them
+        label: Strike down everyone who helped
+        description: Arrest every officer and teacher who ever took a book from the Soviet embassy.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          There are eleven thousand names on the lists by the summer, and nobody in Kabul visits anyone any more. The army has no officers who can read a map. In the north some of those who got away have crossed the river, and come back with weapons.
+        effects: { AFG.stability: -2, AFG.freedom: -10, AFG.military: -5, "relations.AFG:SUN": -35, world.tension: 2 }
+        setFlags: [kabul_held_1978]
+        setCountry: { AFG: { government: authoritarian republic, alignment: west, alignmentStrength: 30 } }
+
+  - id: tehran_votes_1978
+    slot: tehran_1978
+    type: variant
+    window: { from: 1978-12, to: 1978-12 }
+    location: { country: IRN, point: [51.39, 35.69] }
+    decider: IRN
+    requires: { all: [{ not: { flag: iran_coup_1953 } }, { not: { flag: iran_divided } }] }
+    title: Too much oil
+    summary: >-
+      Nobody overthrew Mosaddegh in your world. Iran has had twenty-five years of loud elections, short governments and its own oil. Since the price of oil rose fourfold, money has poured into Tehran, and with it corruption, concrete and rents that nobody can pay. This winter the clergy, the students and the bazaar are marching, and not together. The prime minister has to choose a direction.
+    inYourWorld:
+      - if: { flag: iran_mosaddegh_supported }
+        text: Washington helped Mosaddegh to a deal in 1953. His portrait hangs in every school, and every party says that it is his heir.
+      - if: { flag: abadan_seized }
+        text: British troops seized the refinery at Abadan in 1951. The day on which they left is a national holiday, and the only one that all parties celebrate.
+      - if: { flag: iran_oil_deal }
+        text: Britain and Iran agreed on the oil in 1951, half and half. Every government since then has promised to get more, and one did.
+    context:
+      whyNow: >-
+        In January a newspaper insulted Ayatollah Ruhollah Khomeini, who preaches against the parties, the cinemas and the Shah alike. Since then there has been a march every fortieth day. In the parliament eleven parties are trying to form a government.
+      actors: [the prime minister, the Shah who reigns and hardly rules, Ayatollah Khomeini, the merchants of the bazaar, the students, the oil workers]
+    historiansDebate: >-
+      This is a speculative variant. Would there have been an Islamic revolution without the coup of 1953? Many historians see the coup among its causes, because it gave the Shah absolute power and tied him to Washington. Others stress what came later: the oil money, the forced modernisation, and a clergy that was better organised than any party.
+    whatHappened: >-
+      In real history the CIA and British intelligence helped to overthrow Mohammad Mosaddegh in August 1953, and the Shah ruled as an autocrat. In 1978 strikes and marches paralysed the country. He left in January 1979, Khomeini returned, and Iran became an Islamic republic.
+    sources:
+      - citation: 'Wikipedia, "Iranian Revolution"'
+        url: https://en.wikipedia.org/wiki/Iranian_Revolution
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Mohammad Mosaddegh"'
+        url: https://en.wikipedia.org/wiki/Mohammad_Mosaddegh
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Mohammad Reza Pahlavi"'
+        url: https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi
+        accessed: 2026-12-23
+    codexLinks: [mohammad_mosaddegh, ruhollah_khomeini]
+    review: { status: draft }
+    options:
+      - id: share_the_oil
+        label: Pay the oil money out
+        description: Give every family a share of the oil in cash, and let the contractors wait.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The queues at the post offices are longer than the marches. The clergy call it bribery, and collect their share. Prices rise, and tempers fall. The government lasts for four years, which is a record.
+        effects: { IRN.stability: 14, IRN.economy: -3, IRN.freedom: 3, world.tension: -2 }
+        setFlags: [iran_kept_parliament]
+      - id: clergy_in_government
+        label: Bring the clergy into the government
+        description: Offer the mosques the ministry of justice and the schools, and keep the rest.
+        plausibility: speculative
+        plausibilityNote: Speculative; in 1979 the first cabinet after the Shah was formed by moderates who soon lost to the clergy.
+        outcomeText: >-
+          The new minister of justice is learned, courteous and unbending. Cinemas close on Thursdays, and women write letters to the newspapers, which print them. Khomeini calls the whole thing a comedy. A good many of his students take office in it.
+        effects: { IRN.stability: 8, IRN.freedom: -8, relations.IRN:USA: -8 }
+        setFlags: [iran_kept_parliament, iran_clergy_in_office]
+      - id: new_election
+        label: Dissolve the parliament and vote
+        description: Let the marchers count themselves.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          Seventeen million vote. The list of the clergy gets a third, the heirs of Mosaddegh a third, and everyone else the rest. It takes four months to form a government. But the marches have stopped, because all the speakers are in the parliament now and may not be interrupted there.
+        effects: { IRN.stability: 5, IRN.freedom: 12, world.tension: -1 }
+        setFlags: [iran_kept_parliament]
+        setCountry: { IRN: { government: parliamentary democracy } }

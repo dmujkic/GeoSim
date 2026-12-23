@@ -79,7 +79,8 @@ export function loadTimeline(content: ContentBundle, timeline: Timeline): Loaded
   let previous: WorldState | undefined;
   for (const save of timeline.slice(0, -1)) {
     const loaded = loadSaveWorld(content, save, previous);
-    if (loaded.error || !loaded.finished) throw new TimelineError(`Phase ${save.phase} of this timeline no longer matches the game content`);
+    // A phase that was finished with other content stays finished, even if this content has another event for its last months.
+    if (loaded.error || (!loaded.finished && !loaded.versionMismatch && !save.mixed)) throw new TimelineError(`Phase ${save.phase} of this timeline no longer matches the game content`);
     previous = endPhase(loaded.world, contentFor(content, save));
   }
   const last = timeline[timeline.length - 1] as SaveGame;

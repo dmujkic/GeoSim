@@ -147,11 +147,12 @@ events:
         setCountry: { BGD: { government: parliamentary republic, alignment: nonaligned, alignmentStrength: 30 } }
 
   - id: nixon_china
+    slot: beijing_1971
     type: anchor
     window: { from: 1971-06, to: 1971-06 }
     location: { country: CHN, point: [116.4, 39.9] }
     decider: USA
-    requires: { flag: prc_proclaimed }
+    requires: { all: [{ flag: prc_proclaimed }, { flag: sino_soviet_split }] }
     title: An opening to Beijing
     summary: Through a secret channel, Beijing has signalled interest in high-level talks. Should Nixon send Kissinger in secret?
     inYourWorld:
@@ -243,6 +244,12 @@ events:
     title: Limiting the missiles
     summary: After two and a half years of talks, Nixon and Brezhnev can sign the first agreements limiting nuclear missiles. Is it a good deal?
     inYourWorld:
+      - if: { flag: missiles_limited_early }
+        text: >-
+          The two powers have limited their missiles before, when one of them could not pay. The finance ministers have sent flowers.
+      - if: { flag: arms_bluff }
+        text: >-
+          One side has not had as many missiles as it showed for years. Its negotiators are strangely relaxed about counting.
       - if: { flag: yemen_saudis_backed }
         text: >-
           Washington and Moscow backed opposite sides in Yemen in 1967, and the quarrel still colours the

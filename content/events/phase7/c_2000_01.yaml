@@ -329,6 +329,9 @@ events:
     summary: >-
       In your world nothing terrible has happened in New York this September. The leaders of the world are coming to the United Nations, as they do every year. The American president may say what the new century should be about.
     inYourWorld:
+      - if: { flag: kabul_held_1978 }
+        text: >-
+          Afghanistan has been at peace with the world since the failed coup of 1978. Its delegate at the United Nations has asked for money for a school bus.
       - if: { flag: union_reformer_1999 }
         text: The leader of the Union in Moscow is to speak after him. The delegation is said to be bringing an offer to cut the last of the big missiles.
       - if: { flag: union_general_1999 }

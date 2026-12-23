@@ -440,6 +440,30 @@ epilogue:
       - if: { flag: korea_built_statue }
         text: >-
           The bronze king still looks north over the river. The birds do not distinguish. Chinese tourists have themselves photographed in front of him, and buy the small version.
+  - title: Santiago
+    texts:
+      - if: { flag: chile_voted_1973 }
+        text: >-
+          Chile has voted eight times since the speech of 11 September 1973. The palace was never bombed. In the stadium they play football, and nobody would think of asking what else a stadium could be used for.
+  - title: The road through Afghanistan
+    texts:
+      - if: { flag: afghan_road_built }
+        text: >-
+          The road through Kabul still has its bend of eleven metres. The daughters of the tea house's owner are an engineer and a judge. On the wall hangs a photograph of old Daoud, who died in his bed.
+      - if: { flag: afghan_wells }
+        text: >-
+          Afghanistan is poor, stubborn and at peace. Its teachers are paid in the third week of every month. In Kabul tourists photograph the street lamps, because their grandparents did.
+      - if: { flag: afghan_road_guarded }
+        text: >-
+          The guarded road through Afghanistan has become shorter every year, at both ends. The barracks along it stand empty. Goats live in them, and seem to be content.
+  - title: Havana
+    texts:
+      - if: { flag: cuba_treaty_1961 }
+        text: >-
+          The treaty between Washington and Havana is fifty years old. There was never a crisis over missiles. Two old men in Miami still burn a flag each spring, and then go to lunch with their cousins.
+      - if: { flag: cuba_vote_1961 }
+        text: >-
+          Cuba votes every five years, with one list and a great many independents. Last time ninety of them really were. The government has begun to read what they say.
   - title: Elsewhere in your world
     texts:
       - if: { flag: another_bomb_built }
@@ -463,6 +487,18 @@ epilogue:
       - if: { flag: small_state_held_out }
         text: >-
           A small country said no to a great power in your world, and is still there. Its schoolchildren learn the date. The envoy's hat, which he forgot, is in the national museum.
+      - if: { flag: disease_ended_together }
+        text: >-
+          There is one disease fewer in your world. The doctors who ended it, two and two, one from each side, are old now. They still write to each other, mostly about their grandchildren.
+      - if: { flag: province_occupied }
+        text: >-
+          In one province of your world the streets have two names. The soldiers use one, and everybody else the other. The empty ballot boxes are kept in the cellar of a ministry.
+      - if: { flag: province_left }
+        text: >-
+          There is one country more in your world, and nobody was shot for it. Its team has lost to its old capital eleven times. The twelfth time people danced on both sides of the line.
+      - if: { flag: border_war_lost }
+        text: >-
+          On a strip of land that was conquered in one night and lost in nine days the roofs are back on the houses. On one wall somebody has painted the old map. It is used for target practice, with a ball.
       - if: { flag: line_at_sea }
         text: >-
           Two navies that could not stand each other still use the signals they agreed on after a collision. The telephone on the bridge has rung four times. Each time it was answered.

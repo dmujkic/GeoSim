@@ -69,3 +69,30 @@ describe('loadSaveWorld', () => {
     );
   });
 });
+
+describe('a save made with other content', () => {
+  const base = { format: 1, saveId: 'a', playerId: 'p', phase: 1, startMode: 'historical' as const, createdAt: 'x', updatedAt: 'x' };
+  const choices = [
+    { eventId: 'occupation_policy', optionId: 'pastoralize' },
+    // Needs a divided Germany now, which this world does not have.
+    { eventId: 'berlin_crisis', optionId: 'airlift' },
+  ];
+
+  it('is believed: what the player decided has happened', () => {
+    const loaded = loadSaveWorld(fixtureContent, { ...base, contentVersion: 'older', choices });
+    expect(loaded.error).toBeUndefined();
+    expect(loaded.world.log.map((e) => e.eventId)).toEqual(['occupation_policy', 'berlin_crisis']);
+    expect(loaded.world.date).toBe('1946-03');
+  });
+
+  it('stays believed after it has been played on with this content', () => {
+    expect(loadSaveWorld(fixtureContent, { ...base, contentVersion: fixtureContent.version, mixed: true, choices }).error).toBeUndefined();
+    expect(loadSaveWorld(fixtureContent, { ...base, contentVersion: fixtureContent.version, choices }).error).toContain('berlin_crisis');
+  });
+
+  it('stops at a decision that no longer exists', () => {
+    const loaded = loadSaveWorld(fixtureContent, { ...base, contentVersion: 'older', choices: [choices[0]!, { eventId: 'gone', optionId: 'x' }] });
+    expect(loaded).toMatchObject({ applied: 1 });
+    expect(loaded.error).toContain('gone');
+  });
+});

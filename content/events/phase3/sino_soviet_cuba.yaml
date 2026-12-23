@@ -1,10 +1,11 @@
 events:
   - id: sino_soviet_split
+    slot: moscow_beijing_1960
     type: anchor
     window: { from: 1960-07, to: 1960-07 }
     location: { country: CHN, point: [116.4, 39.9] }
     decider: SUN
-    requires: { flag: prc_proclaimed }
+    requires: { all: [{ flag: prc_proclaimed }, { flag: secret_speech }] }
     title: The quarrel with Beijing
     summary: Chinese and Soviet communists are insulting each other in public. Khrushchev must decide how to answer Mao.
     inYourWorld:
