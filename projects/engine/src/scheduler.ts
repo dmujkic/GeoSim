@@ -3,7 +3,7 @@ import { evaluate, specificity } from './conditions';
 import { applyDue } from './effects';
 import { compareIds } from './state';
 import { getPhase } from './content';
-import { compareYM, fromIndex, toIndex, type YearMonth } from './time';
+import { fromIndex, toIndex, type YearMonth } from './time';
 
 export interface NextEvent {
   event: EventDef;
@@ -22,8 +22,9 @@ function phaseEvents(content: ContentBundle, phase: number): EventDef[] {
 export function eligibleAt(world: WorldState, content: ContentBundle, date: YearMonth): EventDef[] {
   return phaseEvents(content, world.phase).filter(
     (e) =>
-      compareYM(e.window.from, date) <= 0 &&
-      compareYM(date, e.window.to) <= 0 &&
+      // Dates are written as YYYY-MM, so their order as text is their order in time.
+      e.window.from <= date &&
+      date <= e.window.to &&
       !world.firedEvents.includes(e.id) &&
       !(e.slot !== undefined && world.firedSlots.includes(e.slot)) &&
       evaluate(e.requires, world),

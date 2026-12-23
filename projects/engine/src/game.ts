@@ -124,10 +124,13 @@ export function choose(world: WorldState, event: EventDef, optionId: string): Wo
     w = applyEffect(w, branch, source);
     w = scheduleLater(w, branch.later ?? [], source);
   }
-  w.log.push({ date: w.date, eventId: event.id, optionId, ...(branchIndex === undefined ? {} : { branch: branchIndex }) });
-  w.firedEvents.push(event.id);
-  if (event.slot !== undefined) w.firedSlots.push(event.slot);
-  return w;
+  // New lists, not longer ones: the world before the choice may still be in use, and shares its lists with this one.
+  return {
+    ...w,
+    log: [...w.log, { date: w.date, eventId: event.id, optionId, ...(branchIndex === undefined ? {} : { branch: branchIndex }) }],
+    firedEvents: [...w.firedEvents, event.id],
+    firedSlots: event.slot === undefined ? w.firedSlots : [...w.firedSlots, event.slot],
+  };
 }
 
 export function endPhase(world: WorldState, content: ContentBundle): WorldState {

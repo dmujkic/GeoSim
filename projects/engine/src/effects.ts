@@ -8,7 +8,14 @@ export interface EffectSource {
 }
 
 export function applyEffect(world: WorldState, effect: Effect, source: EffectSource): WorldState {
-  const w = fork(world);
+  // Worlds are never changed in place, so only the parts that this effect touches are copied; the rest is shared.
+  const w: WorldState = { ...world, world: { ...world.world }, countries: { ...world.countries } };
+  if (effect.effects) w.relations = { ...world.relations };
+  if (effect.setFlags || effect.clearFlags) {
+    w.flags = [...world.flags];
+    w.flagSources = { ...world.flagSources };
+  }
+  if (effect.startWar || effect.addCasualties || effect.endWar) w.wars = world.wars.map((war) => ({ ...war }));
 
   for (const [path, delta] of Object.entries(effect.effects ?? {})) {
     const p = parsePath(path);
