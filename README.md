@@ -20,6 +20,7 @@ npm run app:start          # dev server with draft content at http://localhost:4
 npm test                   # unit tests (engine, content tools, map tools, app)
 npm run typecheck
 npm run content:check      # validate content, including drafts
+npm run content:simulate   # play random games: events per phase, skipped events and why
 npm run content:links      # open every cited source and list dead links (CI runs it nightly)
 npm run app:e2e            # Playwright against the dev server
 npm run app:e2e:prod       # build for GitHub Pages and smoke-test that bundle

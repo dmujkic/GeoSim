@@ -251,6 +251,14 @@ describe('GameService', () => {
     expect(game.report()?.divergence).toBeGreaterThan(0);
   });
 
+  it('ends the game before a later phase that has no events yet', async () => {
+    const last = testContent.phases.at(-1)!;
+    game.load({ ...testContent, phases: [...testContent.phases, { ...last, id: last.id + 1, name: 'Unwritten' }] });
+    await game.startPhase(last.id);
+    expect(game.nextPhase()).toBeNull();
+    expect(game.isLastPhase()).toBe(true);
+  });
+
   it('only continues from a finished previous phase', async () => {
     game.load(testContent);
     expect(() => game.startPhase(2, 'continue')).toThrow('Phase 2 can only continue from a finished phase 1');

@@ -21,7 +21,7 @@ Every event explains **why it happened**: the background, the people involved, w
 
 ### Non-goals (v1)
 - Accounts, cloud saves, leaderboards, statistics (the backend comes later, but the design prepares for it; see §9).
-- Phases 2–6 (content comes in later releases; the engine supports them).
+- Phases 2–7 (content comes in later releases; the engine supports them).
 - AI-generated events while the game is running.
 - Randomness (the engine is fully deterministic; see §5.4).
 - Languages other than English.
@@ -36,7 +36,7 @@ Every event explains **why it happened**: the background, the people involved, w
 | Purpose | Learning first; game mechanics serve understanding |
 | Perspective | World desk: crises anywhere in the world |
 | Player role | The **key decider**: each event is played from the side that faced the real decision |
-| Time span | 1945–1991, built in **6 phases** |
+| Time span | 1945–2001, built in **7 phases** (the owner added the seventh on 2026-12-23; the game first ended in 1991) |
 | Phase start | **Continue my world** (from the previous phase) **or start from history** (the real state of that year) |
 | Alternatives | Mostly options **really debated at the time**, plus occasional, clearly labeled **speculative "what ifs"** |
 | Worlds that drift | Hand-written, fact-checked **variants** of key events, plus rule-based **systemic events** (coups, elections, recessions) |
@@ -61,12 +61,16 @@ Every event explains **why it happened**: the background, the people involved, w
 | 4 | 1963–1972 | Upheaval | Vietnam, Six-Day War, Prague Spring, Sino-Soviet split, détente |
 | 5 | 1973–1979 | Détente and its cracks | Oil crisis, Helsinki Accords, Iranian Revolution, Afghanistan |
 | 6 | 1980–1991 | Endgame | Solidarity, Gorbachev, 1989 revolutions, Yugoslav crisis, Soviet collapse |
+| 7 | 1992–2001 | After the Cold War | Bosnia, Rwanda, Oslo, NATO's enlargement, Kosovo, September 11; a second storyline where the Soviet Union survived |
 
 Each phase defines its date range, its events and a **historical starting world**. A phase can begin from:
 - **continue**: the final world of the player's previous phase, or
 - **historical**: the phase's historical starting world.
 
 So every phase can be played and tested on its own.
+
+The game ends with the American answer to the attacks of 11 September 2001 and its immediate result. The report after the last
+phase looks back over the whole game, not forward to later wars.
 
 ### Phase 1 candidate events (finalized during research)
 Roughly 20–25 anchor events. Candidates, with the decider:

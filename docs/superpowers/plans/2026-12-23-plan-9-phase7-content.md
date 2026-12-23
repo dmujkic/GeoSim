@@ -13,8 +13,7 @@ last phase; the app finds the last phase from the content, so its end-of-game li
 **Beyond the spec:** the design spec (§2, §3) ends the game in 1991 with six phases. The owner chose this seventh phase on
 2026-12-23. Task 1 updates the spec.
 
-**Status:** plan written, waiting for the owner's approval of the open decisions below. Nothing is implemented. Baseline: `main` at
-content 0.13.0, 211 events.
+**Status:** the owner has decided the open questions (see below); task 1 is done; task 2 (batch A) is next. Baseline: `main` at content 0.13.0, 211 events.
 
 ---
 
@@ -24,7 +23,7 @@ content 0.13.0, 211 events.
 2. Read as models of finished work: `content/events/phase5/china_after_mao.yaml` (an anchor with three real options, and its variant),
    `content/events/phase6/other_germanys.yaml` and `content/events/phase5/paracels_1974.yaml` (variants), and
    `docs/research/phase5-fact-check.md` (what the checks tend to find).
-3. Settle "Decisions for the owner" with them if they have not answered yet.
+3. Follow "Decisions of the owner" below.
 4. Work on a branch from `main`, in the order of the tasks. Each batch can be released on its own.
 
 ### What has been learned about working here
@@ -92,13 +91,12 @@ second storyline, between one game in five and one in two would lose them all. T
   and EU documents. Every anchor needs one source that is not Wikipedia.
 - **Content versions:** 0.14.0 for the first released batch, then one minor version per batch.
 
-## Decisions for the owner
+## Decisions of the owner (2026-12-23)
 
-1. **End point.** December 2001 (recommended) or an earlier stop at the end of 1999, which leaves out September 11.
-2. **Release.** Batch by batch as each is verified (recommended; players see the phase end early until the last batch), or all at once.
-   If all at once, keep the work on its branch and merge only at the end.
-3. **Tone at the end.** The phase closes on the response to an attack. The plan is to end on the decision and its immediate result, and to
-   let the final report look back over the whole game rather than forward to later wars.
+1. **End point:** December 2001. The phase ends with the American answer to 11 September.
+2. **Release:** batch by batch, as each is verified. Players see the phase end early until the last batch.
+3. **Tone at the end:** the phase closes on the decision and its immediate result, and the final report looks back over the whole game
+   rather than forward to later wars.
 
 ## Global constraints
 
@@ -213,22 +211,45 @@ it, and two where it does not.
 ## Tasks
 
 ### Task 1: Engine, world and map
-- [ ] Update the design spec (§2 time span, §3 phase table) and the start screen text if it speaks of six phases.
-- [ ] **Population by world.** `createWorld` gives every existing country the phase file's population "whatever the player chose". In
+- [x] Update the design spec (§2 time span, §3 phase table) and the start screen text if it speaks of six phases.
+- [x] **Population by world.** `createWorld` gives every existing country the phase file's population "whatever the player chose". In
   phase 7 that would shrink a surviving Soviet Union to Russia's size. Let a transition's `conditional` part set `population`
   (`CountryPatch`, the schema, `applyEffect`), with an engine test for both worlds.
-- [ ] Countries: `UKR`, `BIH`, `RWA`, `ZAF`; `renamed` entries for `SUN`, `CSK` and, where it applies, `UKR` and `BIH`.
-- [ ] `content/phases/phase7.yaml`: 1992 populations with a cited source, the `transition` with its conditional parts (Russia, Ukraine,
+- [x] Countries: `UKR`, `BIH`, `RWA`, `ZAF`; `renamed` entries for `SUN`, `CSK` and, where it applies, `UKR` and `BIH`.
+- [x] `content/phases/phase7.yaml`: 1992 populations with a cited source, the `transition` with its conditional parts (Russia, Ukraine,
   Bosnia, a surviving union), then `npm run content:derive-start -- 7` for `historicalStart`. The test in `real-content.test.ts` checks that a
   continued historical world equals it.
-- [ ] Map: allow `icr.ethz.ch`, `npm run map:fetch`, `npm run map:build`. This writes `borders-1992-2001.topo.json`; make sure the six existing
+- [x] Map: allow `icr.ethz.ch`, `npm run map:fetch`, `npm run map:build`. This writes `borders-1992-2001.topo.json`; make sure the six existing
   files do not change. Map units for the 15 Soviet successors, the Yugoslav republics, Czechia and Slovakia, Eritrea, Namibia, East
   Timor and Hong Kong, by date and by flag. Note that the last four depend on dates only.
-- [ ] Look at the map in the browser in three worlds: history, a surviving union, a divided Germany.
-- [ ] Keep `content:check` near a minute: it grows with every phase, because each explores the ends of the one before. If it passes 90
+- [x] Look at the map in the browser in three worlds: history, a surviving union, a divided Germany.
+- [x] Keep `content:check` near a minute: it grows with every phase, because each explores the ends of the one before. If it passes 90
   seconds, run the phases in worker threads; they only share the memoised ends.
-- [ ] Add `npm run content:simulate` (plays N games at a given share of historical choices and prints events per phase, skipped anchors with
+- [x] Add `npm run content:simulate` (plays N games at a given share of historical choices and prints events per phase, skipped anchors with
   the condition that failed, and end-of-phase worlds). This was written by hand three times in December 2026 and thrown away.
+
+**What task 1 found and decided:**
+
+- **Speed.** One thread per phase would not have helped: phase 6 alone took 73 of the 97 seconds. The cost was a deep copy of the world for
+  every effect and a new scan of every text on every path. With both gone the check takes about 24 seconds, without threads.
+- **`content:simulate`.** For the check at the end of each batch:
+  `npm run content:simulate -- --history=85,70,45 --phase=7 --from=1992-01 --to=1994-12 --flags=soviet_union_dissolved,germany_unified,nato_founded`.
+  It splits the games by the flags they start the phase with, and prints the average and the fewest events for each.
+- **The surviving union is five worlds, not two.** Of 1,500 games (a third each at 85%, 70% and 45%), 961 dissolve it. In 197 Gorbachev
+  fights for it by law (`union_fight_1991`), in 179 the plotters stormed the White House (`coup_white_house_stormed`), in 120 a hard man
+  holds it by force (`union_held_by_force_1991`), and in 43 there is a looser treaty (`union_treaty_1991`). `gorbachev_leader` is still
+  set after the storming, so **do not read it as "Gorbachev leads"** in U1–U7. The transition gives Ukraine and the Union a government for each.
+- **`union_fight_1991` needs a decision in U1.** Its outcome says the Union "lingers on paper into the new year" after the republics have
+  voted. U1 or U2 should let it end or be refounded; a normal Soviet 1990s would contradict that text.
+- **Communist Czechoslovakia.** 727 of the same 1,500 games still have it in 1992, 334 of them after the Union's end, a third of all
+  the worlds that dissolve it. Event 3 needs a democratic one, so it needs a variant or a late Velvet Revolution, not just "skip".
+- **Flags.** Event 3 must set `czechoslovakia_divided` for January 1993 (`later`, not at once): the map and the country's name read it, and until
+  then history draws Czechoslovakia to 2001. It should also set `CSK`'s population to 10.3.
+- **Map limits.** Croatia, Bosnia and Slovenia appear in May 1992. East Timor is part of Indonesia until May 2002 in the map data, and Hong
+  Kong is not in it, so neither change can be shown. Eritrea appears in June 1993, and Namibia, already in phase 6, needs nothing.
+- **Until batch A,** phase 7 has no events: the start screen says so and the game still ends after phase 6. Its first events move the
+  end-of-game line and need the phase 6 browser test changed (listed under task 5, needed in task 2).
+- **`npm run map:fetch`** needs `NODE_USE_ENV_PROXY=1` in the cloud environment. `icr.ethz.ch` and `nsarchive.gwu.edu` are now allowed.
 
 ### Task 2: Batch A (1992–1994)
 - [ ] Research and draft events 1–11 with U1–U3, Y1, M1 and K1. Draft storyline 2 together with the events it replaces.

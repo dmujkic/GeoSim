@@ -167,10 +167,11 @@ Open:
 - ~~Nothing happens between July 1975 and September 1977.~~ Content 0.12.0 adds China after Mao (October 1976), with a variant for
   worlds without the Cultural Revolution. Phase 6's transition gives China less, because the event now carries part of it.
 - The simulations cannot say whether the game is fun or clear. That needs people playing it.
-- `content:check` takes about 40 seconds (it was over three minutes): `explore.ts` resumes a path from the event where it
+- `content:check` takes about 24 seconds since plan 9 (it was over three minutes): `explore.ts` resumes a path from the event where it
   branches off instead of replaying the phase. Its six warnings are deliberate; see "After the consequences pass", and
   `old_guard_union_1991`, whose choices come too late to change anything.
 
 ## Next: phase 7 (1992–2001)
 
-Planned in `docs/superpowers/plans/2026-12-23-plan-9-phase7-content.md`; not started. That file is written so that a new session can begin from it.
+Planned in `docs/superpowers/plans/2026-12-23-plan-9-phase7-content.md`. Task 1 (engine, starting world, map, `content:simulate`) is done; its
+findings are in that file. Batch A (1992–1994) is next.
