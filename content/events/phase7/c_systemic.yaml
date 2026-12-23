@@ -1,0 +1,85 @@
+events:
+  - id: loose_warheads_1990s
+    type: systemic
+    window: { from: 1998-01, to: 2001-06 }
+    priority: -5
+    location: { country: SUN, point: [61.4, 55.16] }
+    decider: USA
+    requires: { var: world.nuclearRisk, gte: 40 }
+    title: A lorry without papers
+    summary: >-
+      Police at a border crossing have stopped a lorry with enough uranium in it for a bomb. Nobody will say where it comes from. In a world with this many warheads and this little trust, Washington must decide what to do about it.
+    context:
+      whyNow: >-
+        In your world more countries have the bomb, or are close to it, than ten years ago, and their guards are badly paid. This lorry was found by chance.
+      actors: [the president of the United States, the leaders in Moscow, the International Atomic Energy Agency]
+    sources:
+      - citation: 'National Security Archive, "Nuclear Weapons and Ukraine", 5 December 2019'
+        url: https://nsarchive.gwu.edu/briefing-book/nunn-lugar-russia-programs/2019-12-05/nuclear-weapons-ukraine
+        accessed: 2026-12-23
+    whatHappened: >-
+      This did not happen. In the 1990s the United States paid for the safe removal and destruction of thousands of Soviet warheads, a programme named after the senators Sam Nunn and Richard Lugar. By 1996 all the nuclear weapons left in Ukraine had been taken to Russia.
+    review: { status: draft }
+    options:
+      - id: buy_it_up
+        label: Buy it all up
+        description: Offer money for every gram, and pay the guards' wages if need be.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real Nunn–Lugar programme paid for the safe removal of Soviet weapons.
+        outcomeText: >-
+          It is the least heroic arms race in history, and Washington wins it with a chequebook. Aircraft without markings fly out of six countries. The price of uranium on the black market rises, which is the proof that it works.
+        effects: { world.nuclearRisk: -10, world.tension: -2, relations.SUN:USA: 5, USA.economy: -1 }
+        setFlags: [loose_warheads_bought]
+      - id: close_borders
+        label: Close the borders and threaten
+        description: Announce that whoever lets a bomb out will be treated as if he had used it.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          Ports slow to a crawl, and every government swears that it has counted its stock. Some of them count it for the first time. Two decline to give the number.
+        effects: { world.nuclearRisk: -3, world.tension: 5, relations.SUN:USA: -8 }
+        setFlags: [loose_warheads_threat]
+
+  - id: breaking_away_1990s
+    type: systemic
+    window: { from: 1998-01, to: 2001-06 }
+    priority: -5
+    location: { country: SUN, point: [49.12, 55.79] }
+    decider: SUN
+    requires: { var: SUN.stability, lte: 5 }
+    title: Another one leaves
+    summary: >-
+      Moscow hardly governs any more. Tatarstan, on the Volga, with its oil and its own president, has announced that it will pay no more taxes and will hold a vote on independence. Others are waiting to see what happens.
+    context:
+      whyNow: >-
+        Wages have not been paid for half a year, the governors print their own coupons, and the army lives on potatoes that it grows itself. Whoever can leave is thinking about it.
+      actors: [the leaders in Moscow, the president of Tatarstan, the governors, the army]
+    sources:
+      - citation: 'National Security Archive, "Yeltsin Shelled Russian Parliament 25 Years Ago, U.S. Praised ''Superb Handling''", 4 October 2018'
+        url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2018-10-04/yeltsin-shelled-russian-parliament-25-years-ago-us-praised-superb-handling
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1993 Russian constitutional crisis"'
+        url: https://en.wikipedia.org/wiki/1993_Russian_constitutional_crisis
+        accessed: 2026-12-23
+    whatHappened: >-
+      This did not happen. Leaders of oil-rich republics such as Tatarstan and Bashkiria called for full independence from Russia in the early 1990s, and stayed in it. Chechnya was the only one to break away, and two wars were fought over it.
+    review: { status: draft }
+    options:
+      - id: share_the_oil
+        label: Share the oil
+        description: Let Tatarstan keep most of its taxes and laws, if it stays and says so.
+        plausibility: speculative
+        plausibilityNote: Speculative; in real history Moscow made treaties of this kind with Tatarstan and other republics.
+        outcomeText: >-
+          The treaty has two copies in two languages, and they do not quite say the same. Tatarstan stays. Eleven others ask for the same paper, and Moscow signs them all, because a small tax is better than none.
+        effects: { SUN.stability: 8, SUN.freedom: 3, SUN.economy: -2 }
+        setFlags: [republics_bought_off]
+      - id: send_troops
+        label: Send troops
+        description: Arrest the president of Tatarstan before the vote.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          Half of the column arrives. The rest has sold its petrol. Kazan is occupied by tired men who are fed by the people whom they came to frighten, and the vote is held in kitchens.
+        effects: { SUN.stability: -3, SUN.freedom: -6, SUN.military: -4, world.tension: 4, world.nuclearRisk: 3 }
+        setFlags: [republics_occupied]

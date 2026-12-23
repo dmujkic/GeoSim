@@ -1,0 +1,449 @@
+events:
+  - id: good_friday_1998
+    slot: good_friday_1998
+    type: anchor
+    window: { from: 1998-04, to: 1998-04 }
+    location: { country: GBR, point: [-5.93, 54.6] }
+    decider: GBR
+    title: Good Friday in Belfast
+    summary: >-
+      After thirty years of killing, Northern Ireland's parties have an agreement almost ready. One question could still sink it: when must the paramilitaries give up their guns? Tony Blair must decide
+      how hard to press.
+    inYourWorld:
+      - if: { flag: britain_held_erm }
+        text: Britain paid dearly for the pound in the winter of 1992, and voters have not forgiven the men who did it. Blair has a majority that nobody can threaten.
+      - if: { flag: erm_realigned }
+        text: London and Dublin have stayed in Europe's currency system together since 1992, and their ministers know each other from many long nights.
+      - if: { flag: israel_peres_mandate }
+        text: In the Middle East the talks survived a murder and a winter of bombs. In Belfast people quote it to each other.
+      - if: { flag: bosnia_three_republics }
+        text: In Bosnia peace was bought by dividing the country into three. Nobody in Belfast wants a peace like that.
+    context:
+      whyNow: >-
+        The talks have reached the date set for their end. Sinn Féin, the party linked to the Irish Republican Army, is at the table, and so are two small parties linked to loyalist gunmen. The IRA has not given up a single weapon.
+      actors: [Tony Blair, Bertie Ahern, David Trimble, Gerry Adams, John Hume, George Mitchell]
+      background: >-
+        Most Protestants in Northern Ireland want to stay in the United Kingdom, and most Catholics would rather belong to a united Ireland. The draft leaves that choice to a majority there. Until then power is to be shared between both sides, with links to Dublin and to
+        London.
+    historiansDebate: >-
+      The agreement was deliberately vague about weapons, the police and the prisoners. Supporters say that this "constructive ambiguity" is what made it possible. Critics said at the time that ministers would sit in government while their friends kept
+      their guns.
+    whatHappened: >-
+      The agreement was signed on Good Friday, 10 April 1998. It bound the parties to use their influence to get all paramilitary weapons put beyond use within two years. In May voters on both sides of the Irish border approved it by large majorities.
+    sources:
+      - citation: 'House of Commons, "Northern Ireland (Belfast Agreement)", Hansard, 20 April 1998'
+        url: https://api.parliament.uk/historic-hansard/commons/1998/apr/20/northern-ireland-belfast-agreement
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Good Friday Agreement"'
+        url: https://en.wikipedia.org/wiki/Good_Friday_Agreement
+        accessed: 2026-12-23
+    codexLinks: [tony_blair, troubles]
+    review: { status: draft }
+    options:
+      - id: sign_with_ambiguity
+        label: Sign, and leave the question of arms open
+        description: Bind the parties to work for disarmament within two years, and do not make it a condition.
+        proposedBy: The British and Irish governments
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          They sign on Good Friday. In May the voters approve it, north and south. The guns are still where they were, and the argument about them has only begun, but it is an argument.
+        effects: { GBR.stability: 6, GBR.freedom: 2, world.tension: -1 }
+        setFlags: [good_friday_agreement]
+      - id: disarm_first
+        label: No guns, or no seats
+        description: Let no party into government until its paramilitaries have begun to disarm.
+        proposedBy: Unionist critics, and Conservatives in the Commons
+        plausibility: real
+        plausibilityNote: In the Commons on 20 April the opposition asked that no one should become a minister until his paramilitary associates had disarmed substantially.
+        outcomeText: >-
+          Unionists sign with a lighter heart, and Sinn Féin does not sign at all. The ceasefire holds for a summer and frays by the winter. The draft goes into a drawer, where everyone knows its contents by heart.
+        effects: { GBR.stability: -3, world.tension: 1 }
+        setFlags: [ulster_talks_failed]
+      - id: two_governments
+        label: Let London and Dublin decide
+        description: Stop waiting for the parties, and have the two governments run the province's affairs together.
+        plausibility: speculative
+        plausibilityNote: Speculative; the two governments had worked together closely, but wanted an agreement between the parties.
+        outcomeText: >-
+          It is efficient, and nobody voted for it. Unionists march by the thousand. Buses run, schools open, and the province is governed by two capitals and loved by neither.
+        effects: { GBR.stability: -2, GBR.freedom: -1 }
+        setFlags: [ulster_joint_rule]
+
+  - id: india_tests_1998
+    slot: india_bomb_1998
+    type: anchor
+    window: { from: 1998-05, to: 1998-05 }
+    location: { country: IND, point: [71.76, 27.08] }
+    decider: IND
+    requires: { flag: india_partitioned }
+    title: India's bomb
+    summary: >-
+      India exploded a nuclear device in 1974 and has never tested again. Prime Minister Vajpayee's new government must decide whether to end the ambiguity.
+    inYourWorld:
+      - if: { flag: ukraine_kept_missiles }
+        text: Ukraine kept part of its missiles in 1994, and nobody took them away. In New Delhi the lesson has been noted.
+      - if: { flag: one_korea_bomb }
+        text: Korea's rulers chose the bomb before bread in 1994. Nobody has invaded them, and nobody has fed them.
+      - if: { flag: one_korea_food_for_reactor }
+        text: Korea gave up its reactor for food in 1994. India's hawks say that this is what happens to those who cannot feed themselves.
+      - if: { flag: yongbyon_bombed }
+        text: America bombed North Korea's reactor in 1994, before there was a weapon. India's scientists say that it pays to have finished.
+    context:
+      whyNow: >-
+        Vajpayee's party promised its voters a nuclear India. The treaty that bans all tests is open for signature, and India has refused to sign it. Preparations at Pokhran in the Rajasthan desert have been kept from American satellites.
+      actors: [Atal Bihari Vajpayee, A. P. J. Abdul Kalam, Nawaz Sharif, Bill Clinton]
+      background: >-
+        India says that a few powers keep the bomb for themselves and preach to everyone else. China, its neighbour, has had it since 1964, and Pakistan is believed to be close. An earlier government prepared a test in 1995 and did not carry
+        it out.
+    historiansDebate: >-
+      Did the tests make South Asia safer? Some say that two states with the bomb must be careful with each other. Others said at once, like the British foreign secretary in the Commons, that they would add to the tension in the region and not to India's security.
+    whatHappened: >-
+      India exploded five devices on 11 and 13 May 1998. The United States and Japan imposed sanctions. Crowds celebrated in Indian cities. On 28 and 30 May Pakistan answered with tests of its own.
+    sources:
+      - citation: 'House of Commons, "India (Nuclear Tests)", Hansard, 14 May 1998'
+        url: https://api.parliament.uk/historic-hansard/commons/1998/may/14/india-nuclear-tests
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Pokhran-II"'
+        url: https://en.wikipedia.org/wiki/Pokhran-II
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: test
+        label: Test
+        description: Set off the devices and declare India a nuclear power.
+        proposedBy: Prime Minister Vajpayee
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The desert floor shakes, and the Prime Minister reads a short statement. Within days there are sanctions from Washington and Tokyo, and all eyes are on Pakistan.
+        effects: { IND.stability: 3, IND.economy: -1, relations.IND:USA: -20, relations.IND:PAK: -15, relations.CHN:IND: -10, world.nuclearRisk: 6, world.tension: 3 }
+        setFlags: [india_tested_1998]
+        setCountry: { IND: { nuclear: true } }
+      - id: stay_ambiguous
+        label: Keep the world guessing
+        description: Finish the preparations, leave the devices in their shafts and say nothing.
+        proposedBy: Indian governments before Vajpayee's, which had prepared tests and held back
+        plausibility: real
+        plausibilityNote: Prime Minister Narasimha Rao ordered preparations for tests in 1995, and none took place.
+        outcomeText: >-
+          The shafts are filled in again. Vajpayee's own party asks what it won the election for. In Islamabad the generals put their plans back in the safe and leave the key in the lock.
+        effects: { IND.stability: -2, relations.IND:USA: 5, relations.IND:PAK: 3, world.nuclearRisk: -1 }
+        setFlags: [india_ambiguous_1998]
+      - id: trade_the_test
+        label: Offer to sign the test ban, at a price
+        description: Give up testing for good in return for nuclear trade and a permanent seat in the Security Council.
+        plausibility: speculative
+        plausibilityNote: Speculative; India refused to sign the treaty.
+        outcomeText: >-
+          The great powers are polite about the seat and generous about the reactors. India signs in the autumn. At home it is called the sale of the century, by both its friends and its enemies.
+        effects: { IND.stability: -4, IND.economy: 3, relations.IND:USA: 18, relations.IND:PAK: 5, world.nuclearRisk: -4, world.tension: -1 }
+        setFlags: [india_signed_test_ban]
+
+  - id: pakistan_answer_1998
+    type: echo
+    window: { from: 1998-05, to: 1998-06 }
+    location: { country: PAK, point: [64.95, 28.79] }
+    decider: PAK
+    requires: { all: [{ flag: india_tested_1998 }, { flag: india_partitioned }] }
+    title: Pakistan's answer
+    summary: >-
+      India has tested five nuclear devices. Pakistan has its own, ready to be flown to a mountain in Balochistan. Prime Minister Nawaz Sharif is told by Washington to hold back, and by his people not to.
+    context:
+      whyNow: >-
+        Indian ministers have been talking about Kashmir in a new tone since the tests. President Clinton has telephoned Sharif several times and offers aid if Pakistan does not follow. Sharif's advisers point out how little the sanctions seem to trouble
+        India.
+      actors: [Nawaz Sharif, Bill Clinton, Abdul Qadeer Khan, Jehangir Karamat]
+    historiansDebate: >-
+      Some of Sharif's ministers and advisers warned him that Pakistan's weak economy could not bear the sanctions. Others answered that security has no price.
+    whatHappened: >-
+      Pakistan announced five tests on 28 May 1998 and another on 30 May. Sanctions followed. The two neighbours now openly faced each other with nuclear weapons.
+    sources:
+      - citation: 'Wikipedia, "Chagai-I"'
+        url: https://en.wikipedia.org/wiki/Chagai-I
+        accessed: 2026-12-23
+      - citation: 'House of Commons, "India (Nuclear Tests)", Hansard, 14 May 1998'
+        url: https://api.parliament.uk/historic-hansard/commons/1998/may/14/india-nuclear-tests
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: test_too
+        label: Test as well
+        description: Show the people and the neighbour that Pakistan can do the same.
+        proposedBy: Prime Minister Nawaz Sharif, with the army and the scientists
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The mountain turns white with dust, and people dance in the streets of Lahore. The treasury has money for a few weeks. South Asia has two nuclear powers and one unsettled border.
+        effects: { PAK.stability: 2, PAK.economy: -5, relations.PAK:USA: -15, relations.IND:PAK: -8, world.nuclearRisk: 6, world.tension: 2 }
+        setFlags: [pakistan_tested_1998]
+        setCountry: { PAK: { nuclear: true } }
+      - id: hold_back
+        label: Take the aid and wait
+        description: Announce that Pakistan could test and will not, and send Washington the bill.
+        proposedBy: President Clinton, and those in Islamabad who feared for the economy
+        plausibility: real
+        plausibilityNote: Clinton pressed Sharif not to test, and some of Sharif's advisers were against it.
+        outcomeText: >-
+          The aid arrives slowly and the insults quickly. Sharif is called a coward in every bazaar. But the world has only one culprit, and it is India that has to explain itself.
+        effects: { PAK.stability: -8, PAK.economy: 5, relations.PAK:USA: 20, relations.IND:PAK: 3, relations.IND:USA: -5, world.nuclearRisk: 1 }
+        setFlags: [pakistan_held_back_1998]
+
+  - id: one_india_1998
+    slot: india_bomb_1998
+    type: variant
+    window: { from: 1998-05, to: 1998-05 }
+    location: { country: IND, point: [71.76, 27.08] }
+    decider: IND
+    requires: { not: { flag: india_partitioned } }
+    title: One India, and the bomb
+    summary: >-
+      In your world British India was never divided. It is about to become the largest country on earth, and it has no enemy next door except China. Does it need the bomb?
+    context:
+      whyNow: >-
+        The treaty that bans all nuclear tests is open for signature. India's scientists say that they can be ready in weeks. The provinces, which guard their rights jealously, want to know who would hold the key.
+      actors: [the government of the Indian Union, the provincial leaders, China's leaders, Bill Clinton]
+    historiansDebate: >-
+      This is a speculative variant. In 1946 a British mission proposed a loose Union of India with strong provinces, and it failed. Whether such a state could have lasted, or would have wanted nuclear weapons, nobody can know.
+    whatHappened: >-
+      This did not happen. India and Pakistan became separate states in August 1947 and fought over Kashmir. India tested nuclear weapons on 11 and 13 May 1998, and Pakistan did so on 28 and 30 May.
+    sources:
+      - citation: 'House of Commons, "India (Nuclear Tests)", Hansard, 14 May 1998'
+        url: https://api.parliament.uk/historic-hansard/commons/1998/may/14/india-nuclear-tests
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Pokhran-II"'
+        url: https://en.wikipedia.org/wiki/Pokhran-II
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Chagai-I"'
+        url: https://en.wikipedia.org/wiki/Chagai-I
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: union_bomb
+        label: Build it
+        description: Test in the desert and take a seat among the great powers.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real India tested in 1998.
+        outcomeText: >-
+          A billion people have the bomb, and no one is quite sure what for. Beijing moves missiles to Tibet. In Lahore and Dacca the provincial leaders ask who voted for this.
+        effects: { IND.stability: -3, relations.CHN:IND: -20, relations.IND:USA: -10, world.nuclearRisk: 5, world.tension: 3 }
+        setFlags: [one_india_bomb]
+        setCountry: { IND: { nuclear: true } }
+      - id: union_no_bomb
+        label: Say no, in public
+        description: Sign the test ban and ask the five nuclear powers to follow India's example.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real India refused to sign the treaty because the nuclear powers kept their weapons.
+        outcomeText: >-
+          The speech is quoted for years. No great power scraps a single warhead because of it, but four smaller ones that had been thinking about building some stop thinking.
+        effects: { IND.stability: 3, relations.IND:USA: 10, relations.CHN:IND: 8, world.nuclearRisk: -5, world.tension: -2 }
+        setFlags: [one_india_no_bomb]
+
+  - id: embassies_1998
+    slot: embassies_1998
+    type: anchor
+    window: { from: 1998-08, to: 1998-08 }
+    location: { point: [36.83, -1.29] }
+    decider: USA
+    requires: { any: [{ flag: taliban_contacts }, { flag: afghan_arms_embargo }, { flag: massoud_backed_1996 }] }
+    title: The embassies
+    summary: >-
+      Lorries full of explosives have destroyed the American embassies in Nairobi and Dar es Salaam. Of the 224 dead most are Africans. The trail leads to Osama bin Laden in Afghanistan. How should President Clinton answer?
+    inYourWorld:
+      - if: { flag: massoud_backed_1996 }
+        text: American money and arms have gone to Massoud since 1996. His men offer to look for bin Laden, and the CIA would like to let them.
+      - if: { flag: afghan_arms_embargo }
+        text: The arms embargo of 1996 has made shells dear in Afghanistan. It has not kept out a rich Saudi with his own money.
+      - if: { flag: congo_cut_in_two }
+        text: Nairobi was already full of people who had fled from Congo, which has been cut in two since last year.
+      - if: { flag: kabila_bound_by_terms }
+        text: South Africa, which made Kabila promise elections in Congo last year, offers to lead an African inquiry.
+      - if: { flag: somalia_reinforced }
+        text: American soldiers hunted a man through the streets of Mogadishu in 1993, and it ended badly. The generals say so at every meeting.
+    context:
+      whyNow: >-
+        The bombs went off within minutes of each other on 7 August 1998. More than 4,000 people were injured, many of them blinded by glass. Suspects have been caught in Kenya and Pakistan. The CIA reports that bin Laden and his men are to
+        meet at a camp near Khost.
+      actors: [Bill Clinton, Osama bin Laden, Mullah Omar, George Tenet]
+      background: >-
+        Bin Laden, who once helped the war against the Soviet army in Afghanistan, has called on Muslims to kill Americans. The Taliban call him their guest. A plan to have him seized by Afghans was dropped in May. Clinton is in the middle of a scandal over his private life.
+    historiansDebate: >-
+      A study for the American nuclear laboratories, published by the National Security Archive, judged that the missiles may have done more harm than good: they missed bin Laden and made him a hero to many. The factory hit in Sudan made medicines, and most
+      experts doubt that it ever made chemical weapons.
+    whatHappened: >-
+      On 20 August the United States fired cruise missiles at camps in Afghanistan and a medicine factory in Khartoum. Bin Laden was not there. Mullah Omar said that the Taliban would never hand him over. American diplomats asked for him again and again in the years that followed. Four of the bombers
+      were later sentenced to life in prison in New York.
+    sources:
+      - citation: 'National Security Archive, "1998 Missile Strikes on Bin Laden May Have Backfired", Electronic Briefing Book No. 253, 20 August 2008'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB253/index.htm
+        accessed: 2026-12-23
+      - citation: 'National Security Archive, "The Osama Bin Laden File", Electronic Briefing Book No. 343'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB343/index.htm
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1998 United States embassy bombings"'
+        url: https://en.wikipedia.org/wiki/1998_United_States_embassy_bombings
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Operation Infinite Reach"'
+        url: https://en.wikipedia.org/wiki/Operation_Infinite_Reach
+        accessed: 2026-12-23
+    codexLinks: [osama_bin_laden, taliban, bill_clinton]
+    review: { status: draft }
+    options:
+      - id: cruise_missiles
+        label: Fire cruise missiles
+        description: Strike the camps, and a factory in Sudan that is suspected of making poison gas, from ships at sea.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The missiles hit the camps, and bin Laden is not there. In Khartoum a medicine factory lies in ruins and a watchman is dead. On posters in Pakistan the hunted man looks taller than before.
+        effects: { USA.stability: -1, relations.AFG:USA: -15, relations.PAK:USA: -5, world.tension: 3 }
+        setFlags: [bin_laden_struck_1998]
+      - id: courts
+        label: Treat it as a crime
+        description: Try those who are caught, name bin Laden in an indictment, and press the Taliban and Pakistan to give him up.
+        proposedBy: American diplomats, who asked for his extradition
+        plausibility: real
+        plausibilityNote: After the bombings Washington tried to have him sent to Saudi Arabia or Egypt. It failed, because neither Saudi Arabia nor Pakistan put enough pressure on the Taliban.
+        outcomeText: >-
+          The trial in New York hears the Kenyans who lost their eyes, and the world listens to them. The Taliban ask for proof, read it and call it insufficient. Bin Laden moves house and stays in Afghanistan.
+        effects: { USA.stability: -1, USA.freedom: 1, relations.AFG:USA: -8, world.tension: 0 }
+        setFlags: [bin_laden_indicted_1998]
+      - id: raid
+        label: Send men to take him
+        description: Fly commandos into Afghanistan and bring him out, dead or alive.
+        proposedBy: Officers of the CIA, who had prepared to have him seized
+        plausibility: real
+        plausibilityNote: A plan to seize him was cancelled in May 1998 because of doubts about its success, its legality and the danger to civilians. Sending American soldiers is speculative.
+        outcomeText: >-
+          The helicopters come in low and an hour too late. Two do not come back. There are women and children among the dead, and bin Laden speaks on the radio the next evening.
+        effects: { USA.stability: -5, USA.military: -1, relations.AFG:USA: -20, relations.PAK:USA: -15, world.tension: 5 }
+        setFlags: [bin_laden_raid_1998]
+
+  - id: iraq_inspectors_1998
+    slot: iraq_1998
+    type: anchor
+    window: { from: 1998-12, to: 1998-12 }
+    location: { country: IRQ, point: [44.37, 33.31] }
+    decider: USA
+    requires: { flag: kuwait_liberated }
+    title: Iraq and the inspectors
+    summary: >-
+      For seven years UN inspectors have searched Iraq for forbidden weapons, and Saddam Hussein has done what he could to hinder them. The chief inspector now says that they cannot do their work. President Clinton must choose what follows.
+    inYourWorld:
+      - if: { flag: russia_vote_cancelled }
+        text: Moscow, which has not had an election since 1991, says that it will not be lectured about Saddam Hussein.
+      - if: { flag: bin_laden_raid_1998 }
+        text: The failed raid in Afghanistan is four months old. Congress would like something that is done from a great height.
+      - if: { not: { flag: soviet_union_dissolved } }
+        text: The Soviet Union still has friends and debts in Baghdad, and it has told Washington so.
+    context:
+      whyNow: >-
+        In November Iraq gave way at the last moment, when American bombers were already in the air. The new report by the chief inspector, Richard Butler, says that it has not kept its word since. The fasting month of Ramadan begins in a few days.
+      actors: [Bill Clinton, Tony Blair, Saddam Hussein, Richard Butler, Kofi Annan]
+      background: >-
+        The inspectors have destroyed more than 38,000 chemical shells and a factory for germ weapons, and they say that much is still unaccounted for. Since 1990 Iraq has lived under the hardest sanctions the UN has ever imposed. Hospitals lack medicine and children go hungry. London blames Saddam, who sells
+        food abroad, and others blame the sanctions.
+    historiansDebate: >-
+      Clinton's opponents said that he bombed to delay the vote on his impeachment. Russia, France and China said that the inspectors' chief had gone too far. What the raids achieved is doubtful: the inspectors were gone, and Iraq did not let them back.
+    whatHappened: >-
+      American and British aircraft and missiles struck Iraq from 16 to 19 December 1998. The Red Cross counted 40 civilians dead and 80 injured in Baghdad. Russia, France and China called for an end to the oil embargo. The inspectors, who had left the day before, did not return in the time this game covers.
+    sources:
+      - citation: 'House of Commons, "Iraq", Hansard, 17 December 1998'
+        url: https://api.parliament.uk/historic-hansard/commons/1998/dec/17/iraq
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1998 bombing of Iraq"'
+        url: https://en.wikipedia.org/wiki/1998_bombing_of_Iraq
+        accessed: 2026-12-23
+    codexLinks: [saddam_hussein, bill_clinton, tony_blair]
+    review: { status: draft }
+    options:
+      - id: four_days
+        label: Bomb for a few days
+        description: Strike the places where weapons may be made and the guards who hide them, before Ramadan begins.
+        proposedBy: President Clinton and Prime Minister Blair
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          For four nights the sky over Baghdad is green on every television. When it is over Saddam is still there, the inspectors are not, and nobody knows any longer what is behind the walls.
+        effects: { IRQ.military: -5, IRQ.stability: -3, relations.IRQ:USA: -10, relations.SUN:USA: -6, relations.CHN:USA: -4, world.tension: 3 }
+        setFlags: [iraq_bombed_1998]
+      - id: trade_sanctions
+        label: Trade the oil embargo for inspections
+        description: Lift the embargo step by step, under a new inspection team, for as long as Iraq lets it in.
+        proposedBy: Russia, France and China
+        plausibility: real
+        plausibilityNote: In December 1998 all three called for an end to the oil embargo and for the inspection commission to be reorganised or replaced.
+        outcomeText: >-
+          The hospitals of Basra have medicine again. New inspectors with better manners are shown what Saddam wants to show them. He calls it a victory, and for the children it is one.
+        effects: { IRQ.economy: 10, IRQ.stability: 4, relations.IRQ:USA: 8, relations.SUN:USA: 6, relations.GBR:USA: -3, world.tension: -2 }
+        setFlags: [iraq_sanctions_eased]
+      - id: contain
+        label: Keep him in his box
+        description: Leave the sanctions and the no-fly zones in place, give up on the inspectors and wait.
+        plausibility: speculative
+        plausibilityNote: Speculative at this date; it is close to what Western policy became after the bombing.
+        outcomeText: >-
+          Nothing happens, which was the idea. Pilots fly over the same desert for another year, a generation in Baghdad grows up on ration cards, and Saddam builds himself another palace.
+        effects: { IRQ.economy: -3, IRQ.stability: 1, world.tension: 1 }
+        setFlags: [iraq_contained]
+
+  - id: kuwait_held_1998
+    slot: iraq_1998
+    type: variant
+    window: { from: 1998-12, to: 1998-12 }
+    location: { country: IRQ, point: [47.98, 29.37] }
+    decider: USA
+    requires: { flag: kuwait_occupied }
+    title: Eight years in Kuwait
+    summary: >-
+      In your world the sanctions were given more time, and then more. Iraq still calls Kuwait its nineteenth province. President Clinton must decide whether this has gone on long enough.
+    context:
+      whyNow: >-
+        The coalition of 1990 is tired. Its soldiers have been in the Saudi desert for eight years, and more and more ships run the blockade. The Emir's family lives in Taif and London. Inside Kuwait there are fewer Kuwaitis every year.
+      actors: [Bill Clinton, Tony Blair, Saddam Hussein, the Emir of Kuwait, King Fahd of Saudi Arabia]
+    historiansDebate: >-
+      This is a speculative variant. In the winter of 1990 many people in America argued that sanctions would drive Iraq out if they were given a year or more. In real history the sanctions stayed for years after the war, and Saddam Hussein remained in power.
+    whatHappened: >-
+      This did not happen. A coalition led by the United States drove Iraq out of Kuwait in February 1991. In December 1998 America and Britain bombed Iraq for four days because it obstructed the UN's weapons inspectors.
+    sources:
+      - citation: 'House of Commons, "Iraq", Hansard, 17 December 1998'
+        url: https://api.parliament.uk/historic-hansard/commons/1998/dec/17/iraq
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1998 bombing of Iraq"'
+        url: https://en.wikipedia.org/wiki/1998_bombing_of_Iraq
+        accessed: 2026-12-23
+    codexLinks: [saddam_hussein, bill_clinton]
+    review: { status: draft }
+    options:
+      - id: war_after_all
+        label: Go to war after all
+        description: Give Saddam a last date, and drive him out by force when it passes.
+        plausibility: speculative
+        plausibilityNote: Speculative; it is what the coalition did in real history in 1991.
+        outcomeText: >-
+          It takes six weeks, as it would have in 1991. The flag goes up in Kuwait City in front of people who were children when it came down. The wells burn, and thousands of Iraqi conscripts who were born after the first war with Iran lie along the road to Basra.
+        effects: { IRQ.military: -20, IRQ.stability: -12, IRQ.economy: -10, USA.stability: -2, relations.IRQ:USA: -20, world.tension: 6 }
+        setFlags: [kuwait_freed_1999]
+        clearFlags: [kuwait_occupied]
+        startWar: { id: kuwait_war_1998, sides: [[USA, GBR, FRA], [IRQ]], casualties: 30000 }
+        later:
+          - { in: 2m, endWar: kuwait_war_1998 }
+      - id: make_a_deal
+        label: Buy him out
+        description: Offer oil, two islands and an end to the sanctions if Iraq goes home.
+        plausibility: speculative
+        plausibilityNote: Speculative; deals of this kind were talked about in 1990.
+        outcomeText: >-
+          The tanks go home with their radios playing. Saddam has his islands and calls it a triumph. The Emir returns to an empty palace, and every small country with a large neighbour does the sum.
+        effects: { IRQ.economy: 12, IRQ.stability: 8, relations.IRQ:USA: 10, USA.stability: -3, world.tension: -2 }
+        setFlags: [kuwait_bought_free]
+        clearFlags: [kuwait_occupied]
+      - id: accept_it
+        label: Let it rest
+        description: Bring the soldiers home, keep some of the sanctions and stop talking about it.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The last tents are folded in the desert. Oil companies send their second-best men to Baghdad. At the United Nations a small flag still stands behind an empty chair.
+        effects: { IRQ.stability: 6, IRQ.economy: 8, relations.IRQ:USA: 5, USA.stability: -2, world.tension: 2 }
+        setFlags: [kuwait_given_up]

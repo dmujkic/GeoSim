@@ -1,0 +1,307 @@
+events:
+  - id: kosovo_1999
+    slot: kosovo_1999
+    type: anchor
+    window: { from: 1999-03, to: 1999-03 }
+    location: { country: YUG, point: [21.16, 42.66] }
+    decider: USA
+    requires: { all: [{ flag: yugoslav_wars }, { flag: nato_founded }] }
+    regardless: [tito_split]
+    title: Kosovo
+    summary: >-
+      Serbian forces are burning villages in Kosovo and driving out the Albanians who live there. Slobodan Milošević has refused to sign a peace that would bring in foreign troops. President Clinton and his allies must decide whether to go to war without the consent of the UN.
+    inYourWorld:
+      - if: { flag: bosnia_three_republics }
+        text: In Bosnia the great powers gave each army a republic of its own. In Kosovo both sides have understood how such things are won.
+      - if: { flag: bosnia_frozen_1995 }
+        text: Bosnia still has only the truce of 1995, and every spring there is shelling. If Kosovo burns, it will not burn alone.
+      - if: { flag: bosnia_embargo_lifted_1995 }
+        text: Bosnia's war was left to the armies until 1997. Nobody in Europe wants to watch another one end that way.
+      - if: { flag: bosnia_gorazde_line }
+        text: Four years ago the allies let Srebrenica go and drew a line around what was left. Many of today's ministers have not forgiven themselves.
+      - if: { flag: nato_invited_five }
+        text: Romania and Slovenia joined NATO with the first three. For Slovenia this is a war against the state that it left eight years ago.
+      - if: { flag: nato_partnership_only }
+        text: Russia sits at the table in the Partnership for Peace, which NATO never went beyond. It says that bombs on Belgrade would be the end of it.
+      - if: { flag: russia_zyuganov_president }
+        text: Russia's communist president has sent Belgrade his warmest greetings, and perhaps more than greetings.
+      - if: { not: { flag: soviet_union_dissolved } }
+        text: Moscow is still the capital of a Union with half a continent behind it. It has warned that it will not stand by a second time.
+    context:
+      whyNow: >-
+        Talks at Rambouillet in France broke down. The Kosovo Albanians signed on 18 March, and Belgrade refused. In the days since then thousands have been driven from their homes, and reports speak of masked men who separate out the men of the villages. International observers
+        have left.
+      actors: [Bill Clinton, Tony Blair, Slobodan Milošević, Madeleine Albright, Ibrahim Rugova, the Kosovo Liberation Army]
+      background: >-
+        Milošević took away Kosovo's self-rule in 1989. The Albanians, about nine in ten of the people there, first resisted without violence; since 1996 an armed group, the Kosovo Liberation Army, has attacked police and officials. More than 2,000 people had been killed and hundreds of thousands driven
+        out by the spring of 1999. Moscow would veto a war in the Security Council.
+    historiansDebate: >-
+      Was the war lawful, and did it save lives? Its defenders point to Srebrenica and to the refugees who went home. Its critics say that it broke the UN Charter, and that the great expulsions began only when the bombs fell. In the Commons Tony Benn called it an
+      illegal war on the day before it started.
+    whatHappened: >-
+      NATO bombed Yugoslavia from 24 March to 10 June 1999. In those weeks some 850,000 Albanians were driven out of Kosovo or fled. The war of 1998–99 cost about 13,500 lives, most of them Albanian civilians. The bombs killed about 500 civilians by the count of Human Rights Watch, and 1,200 to 2,000 by Serbia's. Milošević then withdrew his forces, the UN
+      took over the province, and the refugees came back. Many of Kosovo's Serbs fled in their turn.
+    sources:
+      - citation: 'House of Commons, "Kosovo", Hansard, 23 March 1999'
+        url: https://api.parliament.uk/historic-hansard/commons/1999/mar/23/kosovo
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "The Evolution of NATO, 1988–2001"'
+        url: https://history.state.gov/milestones/1993-2000/evolution-of-nato
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Kosovo War"'
+        url: https://en.wikipedia.org/wiki/Kosovo_War
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "NATO bombing of Yugoslavia"'
+        url: https://en.wikipedia.org/wiki/NATO_bombing_of_Yugoslavia
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Rambouillet Agreement"'
+        url: https://en.wikipedia.org/wiki/Rambouillet_Agreement
+        accessed: 2026-12-23
+    codexLinks: [kosovo, slobodan_milosevic, tony_blair, nato]
+    review: { status: draft }
+    options:
+      - id: bomb
+        label: Bomb without a UN mandate
+        description: Strike from the air until Belgrade pulls out of Kosovo, and rule out a war on the ground.
+        proposedBy: President Clinton, Prime Minister Blair and the NATO allies
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          It was to last days, and it lasts eleven weeks. While the bombs fall on Belgrade, Kosovo is emptied of its people. Then Milošević gives in, and hundreds of thousands walk home to burnt houses. NATO has won a war without losing a soldier in combat, and has not asked the
+          UN.
+        effects: { YUG.stability: -10, YUG.economy: -12, YUG.military: -10, relations.USA:YUG: -40, relations.SUN:USA: -18, relations.CHN:USA: -15, world.tension: 7 }
+        setFlags: [kosovo_war_nato, kosovo_un_rule]
+        startWar: { id: kosovo_war, sides: [[USA, GBR, FRA, DEU, ITA], [YUG]], casualties: 13500 }
+        later:
+          - { in: 3m, endWar: kosovo_war, effects: { world.tension: -2 } }
+      - id: back_to_council
+        label: Go back to the Security Council
+        description: Hold the bombers, bring in Moscow and look for a peace that Belgrade can sign.
+        proposedBy: Russia and China, and critics of the war in Western parliaments
+        plausibility: real
+        plausibilityNote: In the Commons on 23 March members objected that the war had no mandate from the UN.
+        outcomeText: >-
+          The Russians find a form of words, and Milošević finds another. Observers in white cars return for the summer. Behind them village after village goes on burning, a little more quietly, and by the winter a third of
+          the Albanians have gone over the mountains.
+        effects: { YUG.stability: -4, YUG.freedom: -4, relations.SUN:USA: 8, relations.CHN:USA: 4, relations.USA:YUG: -10, world.tension: 2 }
+        setFlags: [kosovo_talks_only]
+      - id: ground_war
+        label: Prepare a war on the ground
+        description: Bomb, and send an army to the borders that is ready to march in.
+        plausibility: speculative
+        plausibilityNote: Speculative in March; Clinton discussed ground troops with his service chiefs only in June, and France and Germany opposed it.
+        outcomeText: >-
+          The army is ready by May. It loses men in the mountain passes, and the Serbs lose more. Kosovo is free by July and Belgrade is not taken. Fewer Albanians have been driven out than might have been, and the coffins come home
+          to small towns in Ohio, Kent and Bavaria.
+        effects: { YUG.stability: -14, YUG.economy: -10, YUG.military: -20, USA.stability: -4, relations.USA:YUG: -45, relations.SUN:USA: -25, relations.CHN:USA: -12, world.tension: 10, world.nuclearRisk: 3 }
+        setFlags: [kosovo_war_nato, kosovo_ground_war, kosovo_un_rule]
+        startWar: { id: kosovo_war, sides: [[USA, GBR, FRA, DEU, ITA], [YUG]], casualties: 16000 }
+        later:
+          - { in: 4m, endWar: kosovo_war, effects: { world.tension: -2 } }
+
+  - id: kosovo_alone_1999
+    slot: kosovo_1999
+    type: variant
+    window: { from: 1999-03, to: 1999-03 }
+    location: { country: YUG, point: [21.16, 42.66] }
+    decider: YUG
+    requires: { not: { flag: yugoslav_wars } }
+    title: The last question of Yugoslavia
+    summary: >-
+      Yugoslavia escaped the wars that people feared in 1991. One question was never answered: whose is Kosovo? Its Albanians have waited for ten years, and some of the young have stopped waiting.
+    inYourWorld:
+      - if: { flag: yugoslav_confederation }
+        text: Five republics share a treaty and a flag. Kosovo was not asked in 1992, and wants to be the sixth.
+      - if: { flag: yugoslavia_peaceful_divorce }
+        text: Croatia, Macedonia and Bosnia left in peace. The Albanians of Kosovo ask why that door was closed behind them.
+      - if: { flag: yugoslavia_serbian_grip }
+        text: Belgrade's police have held Kosovo down since 1992. The schools of the Albanians meet in cellars, and so do their fighters.
+    context:
+      whyNow: >-
+        Policemen have been shot at the roadside, and a village has been burned in answer. The army asks for a free hand. Belgrade's neighbours ask it to think of what did not happen in 1991.
+      actors: [Slobodan Milošević, Ibrahim Rugova, the Kosovo Liberation Army, the leaders of the other republics]
+    historiansDebate: >-
+      This is a speculative variant. In real history Kosovo's Albanians resisted without violence for years, and their leader, Ibrahim Rugova, was hardly heard abroad until the shooting started.
+    whatHappened: >-
+      This did not happen. War in Croatia and Bosnia from 1991 to 1995 was followed by war in Kosovo in 1998. In 1999 NATO bombed Yugoslavia for eleven weeks, and the UN took over the province.
+    sources:
+      - citation: 'House of Commons, "Kosovo", Hansard, 23 March 1999'
+        url: https://api.parliament.uk/historic-hansard/commons/1999/mar/23/kosovo
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Kosovo War"'
+        url: https://en.wikipedia.org/wiki/Kosovo_War
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Republic of Kosova"'
+        url: https://en.wikipedia.org/wiki/Republic_of_Kosova
+        accessed: 2026-12-23
+    codexLinks: [kosovo, slobodan_milosevic]
+    review: { status: draft }
+    options:
+      - id: self_rule
+        label: Give Kosovo its own government
+        description: Restore what was taken in 1989, and more, with foreign observers to watch over it.
+        plausibility: speculative
+        plausibilityNote: Speculative; the plan put forward at Rambouillet in real history offered wide self-rule.
+        outcomeText: >-
+          The Albanian schools move out of the cellars. Kosovo's Serbs look at the new policemen and count their own children. It is not independence, everyone knows what comes after it, and no one is shot that summer.
+        effects: { YUG.stability: 4, YUG.freedom: 10, relations.USA:YUG: 12, world.tension: -3 }
+        setFlags: [kosovo_self_rule]
+      - id: vote
+        label: Let Kosovo vote
+        description: Hold a referendum and accept the answer, with rights and monasteries protected by treaty.
+        plausibility: speculative
+        plausibilityNote: Speculative; no Serbian government offered it in real history.
+        outcomeText: >-
+          Nine in ten vote to leave. In Belgrade there are tears and broken windows, and a government falls. The monasteries have Italian guards. The new state is poor, small and recognised by almost everyone within a year.
+        effects: { YUG.stability: -6, YUG.freedom: 6, relations.USA:YUG: 20, world.tension: -2 }
+        setFlags: [kosovo_independent_1999]
+      - id: crush
+        label: Give the army a free hand
+        description: Clear the rebel villages before the summer.
+        plausibility: speculative
+        plausibilityNote: Speculative; it follows what Belgrade's forces did in real history in 1998 and 1999.
+        outcomeText: >-
+          What did not happen in 1991 happens now. Hundreds of thousands cross into Albania and Macedonia on foot and on tractors, and many men are missing. Europe closes its borders to Belgrade's leaders and opens its courts to
+          them.
+        effects: { YUG.stability: -14, YUG.economy: -10, YUG.freedom: -12, relations.USA:YUG: -35, world.tension: 6 }
+        setFlags: [kosovo_crushed_1999]
+
+  - id: east_timor_1999
+    slot: east_timor_1999
+    type: anchor
+    window: { from: 1999-09, to: 1999-09 }
+    location: { country: IDN, point: [125.57, -8.56] }
+    decider: IDN
+    requires: { all: [{ flag: indonesia_independent }, { flag: suharto_fell }] }
+    title: East Timor
+    summary: >-
+      The people of East Timor have voted to leave Indonesia, and militias armed by the Indonesian army are taking revenge. President Habibie must decide whether to let foreign soldiers in.
+    inYourWorld:
+      - if: { flag: suharto_stepped_down }
+        text: The generals chose Habibie when Suharto stepped down last year, and they remind him of it daily.
+      - if: { flag: indonesia_currency_board }
+        text: Indonesia's treasury has not recovered from the dollar gamble of 1998. It lives on foreign loans, and the lenders are watching Dili.
+      - if: { flag: rwanda_reinforced }
+        text: The UN sent soldiers to Rwanda in time to save many. In New York people say that it can be done again.
+      - if: { flag: rwanda_shelters_held }
+        text: In Dili people have fled to the UN's compound, as they did in Kigali five years ago. This time everyone knows what it means to leave them there.
+    context:
+      whyNow: >-
+        On 30 August 1999, 78 per cent voted for independence. Since the result was announced the capital, Dili, has been burning, hundreds of thousands have fled or been driven over the border, and the UN's staff are besieged. On 9 September President Clinton broke off
+        military ties.
+      actors: [B. J. Habibie, General Wiranto, Xanana Gusmão, Kofi Annan, John Howard, Bill Clinton]
+      background: >-
+        Indonesia invaded the former Portuguese colony in 1975. The occupation cost at least 100,000 lives. In January Habibie surprised everyone by offering the Timorese a choice. His generals were bitterly against it.
+    historiansDebate: >-
+      Documents published by the National Security Archive show that Washington knew for months that the army was arming the militias, and put its ties to the army first. How far up the orders went is still disputed in Indonesia.
+    whatHappened: >-
+      Habibie agreed to a foreign force on 12 September, and Australian-led troops landed on the 20th. More than 1,000 Timorese had been killed around the vote, and most of the territory's buildings and roads were in ruins. The UN governed East Timor until it became independent in 2002.
+    sources:
+      - citation: 'National Security Archive, "US Sought to Preserve Close Ties to Indonesian Military as It Terrorized East Timor in Runup to 1999 Independence Referendum", 28 August 2019'
+        url: https://nsarchive.gwu.edu/briefing-book/indonesia/2019-08-28/us-sought-preserve-close-ties-indonesian-military-it-terrorized-east-timor-runup-1999-independence
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1999 East Timorese crisis"'
+        url: https://en.wikipedia.org/wiki/1999_East_Timorese_crisis
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "International Force East Timor"'
+        url: https://en.wikipedia.org/wiki/International_Force_East_Timor
+        accessed: 2026-12-23
+    codexLinks: [east_timor, un_security_council]
+    review: { status: draft }
+    options:
+      - id: let_them_in
+        label: Let a foreign force in
+        description: Accept Australian-led troops under the UN's flag, and pull the army out.
+        proposedBy: Kofi Annan, with Australia and the United States
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          On 20 September the first foreign soldiers land in Dili. The town behind the harbour is ash. People come down from the hills, and the last Indonesian troops leave after twenty-four years.
+        effects: { IDN.stability: -2, IDN.freedom: 3, relations.IDN:USA: 5, world.tension: -1, world.decolonization: 4 }
+        setFlags: [east_timor_freed]
+      - id: martial_law
+        label: Give the army more time
+        description: Keep the martial law that was declared on 7 September, and tell the UN that Indonesia will restore order itself.
+        proposedBy: General Wiranto and the army
+        plausibility: real
+        plausibilityNote: Habibie first answered the violence with martial law under the same army.
+        outcomeText: >-
+          Order is restored where nobody is left. The convoys to the west go on for another month. When the UN is let in at last it finds dogs, wells full of rubble and a people in the hills. Indonesia's loans are
+          stopped.
+        effects: { IDN.stability: -6, IDN.economy: -6, IDN.freedom: -6, relations.IDN:USA: -25, world.tension: 3 }
+        setFlags: [east_timor_martial_law]
+      - id: annul
+        label: Declare the vote void
+        description: Claim that the UN rigged the ballot, and keep the territory.
+        plausibility: speculative
+        plausibilityNote: Speculative; the militias' supporters claimed that the vote was unfair.
+        outcomeText: >-
+          The parliament in Jakarta cheers. Within a month Indonesia has no loans, no arms and few friends. In the mountains of Timor the old guerrillas have more recruits than rifles, and it all begins again.
+        effects: { IDN.stability: -8, IDN.economy: -9, IDN.freedom: -10, relations.IDN:USA: -35, world.tension: 4, world.decolonization: -2 }
+        setFlags: [east_timor_kept]
+
+  - id: two_germanys_1999
+    slot: two_germanys_1999
+    type: variant
+    window: { from: 1999-10, to: 1999-10 }
+    location: { country: DEU, point: [13.38, 52.52] }
+    decider: DEU
+    requires: { all: [{ flag: germany_divided }, { not: { flag: germany_unified } }, { not: { flag: germany_neutral_1952 } }] }
+    title: Two Germanys at fifty
+    summary: >-
+      In 1949 two German states were founded, and nobody thought that they would last. In your world both are turning fifty. The government in Bonn must decide what it wants for the next fifty years.
+    inYourWorld:
+      - if: { var: DDR.government, eq: communist }
+        text: The East is still ruled by its old party. Its birthday parade passes a wall that is ten years older than most of the soldiers.
+      - if: { var: DDR.government, eq: democracy }
+        text: The East has elected its governments for years now. What still divides the two states is money, treaties and habit.
+      - if: { flag: soviet_union_dissolved }
+        text: The Soviet Union, which made the eastern state and guarded it, is gone. The state it made is still there.
+      - if: { flag: nato_enlarged }
+        text: Poland is about to be better protected than East Germany, which lies west of it and belongs to nothing.
+    context:
+      whyNow: >-
+        A whole generation in both states has never known one Germany. Young people in Leipzig and Hamburg listen to the same music and need a permit to hear it together. The anniversary has started a debate that neither government
+        planned.
+      actors: [Gerhard Schröder, the government in East Berlin, Helmut Kohl, Germany's neighbours]
+    historiansDebate: >-
+      This is a speculative variant. In real history many experts believed in the 1980s that the division would last for a very long time, and it was over within a year. How long two states could have gone on without the pressure of 1989 is impossible to say.
+    whatHappened: >-
+      This did not happen. The Berlin Wall was opened on 9 November 1989, and Germany was united on 3 October 1990. In 1999 parliament and government moved from Bonn to Berlin.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "German reunification"'
+        url: https://en.wikipedia.org/wiki/German_reunification
+        accessed: 2026-12-23
+    codexLinks: [helmut_kohl]
+    review: { status: draft }
+    options:
+      - id: open_everything
+        label: Offer open borders
+        description: Propose that any German may live and work in either state, and pay the East for what it loses.
+        plausibility: speculative
+        plausibilityNote: Speculative; it was the crowds, not a treaty, that opened the border in real history.
+        outcomeText: >-
+          The offer is accepted after a winter of arithmetic. People go west to earn and east to visit their mothers. The border posts become cafés, and nobody can say exactly when the two states stop being two.
+        effects: { DDR.freedom: 15, DDR.economy: 6, DDR.stability: -3, DEU.economy: -3, relations.DDR:DEU: 25, world.tension: -3 }
+        setFlags: [two_germanys_open]
+      - id: confederation
+        label: Propose a confederation
+        description: Found common offices for money, trade and foreign policy, and keep two governments.
+        plausibility: speculative
+        plausibilityNote: Speculative; Helmut Kohl spoke of confederative structures in his ten-point plan of November 1989.
+        outcomeText: >-
+          The common council meets in Weimar, because neither side would have it anywhere else. It has a flag without an emblem. The neighbours, who had feared one Germany for fifty years, find that they rather like this one and a half.
+        effects: { DDR.freedom: 6, DDR.economy: 4, DDR.stability: 3, DEU.stability: 1, relations.DDR:DEU: 18, world.tension: -2 }
+        setFlags: [two_germanys_confederation]
+      - id: carry_on
+        label: Carry on as before
+        description: Congratulate the other side, sign another transit treaty and leave the rest to time.
+        plausibility: speculative
+        plausibilityNote: Speculative; it continues the policy of small steps of the 1970s and 1980s.
+        outcomeText: >-
+          There are two parades and two concerts, and a stamp that both post offices accept. The young people of Leipzig watch the fireworks over Hamburg on television, and some of them start to walk.
+        effects: { DDR.stability: -6, relations.DDR:DEU: 3 }
+        setFlags: [two_germanys_carry_on]
