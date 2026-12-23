@@ -9,7 +9,7 @@ events:
       In a week the people of southern Sudan will vote on whether to leave. After two civil wars nobody doubts the answer. Nobody knows whether Khartoum will let them go. President Obama must decide what to offer its president, Omar al-Bashir, who is wanted by an international court.
     inYourWorld:
       - if: { flag: darfur_un_force }
-        text: The UN has had a force in Darfur since 2005. Khartoum says that it has seen what foreigners in blue helmets leave behind, and wants none in the south.
+        text: The UN has had a force in Darfur since 2005. Khartoum says that it has seen what foreigners in blue helmets leave behind, and wants no more of them in the south.
       - if: { flag: darfur_soft_words }
         text: In 2004 Washington put this peace before Darfur and kept its voice down. Now it is being asked what it got for that.
       - if: { flag: kosovo_unrecognised }
@@ -19,13 +19,13 @@ events:
     context:
       whyNow: >-
         The peace of 2005 gave the south six years of self-rule and then a vote. Most of the oil lies in the south, and the pipeline runs through the north. The district of Abyei was to vote as well, and that vote has been put off.
-      actors: [Barack Obama, Salva Kiir, Omar al-Bashir, Thabo Mbeki, the voters of the south]
+      actors: [Barack Obama, Salva Kiir, Omar al-Bashir, the voters of the south]
       background: >-
-        The second civil war lasted from 1983 to 2005, and about two million people died of it, most of them in the south. In Darfur, in the west, Bashir's government has been fighting since 2003. The court has charged him with genocide there; he does not recognise it.
+        The second civil war lasted from 1983 to 2005, and about two million people or more died of it. In Darfur, in the west, Bashir's government has been fighting since 2003. The court has charged him with genocide there; he does not recognise it.
     historiansDebate: >-
-      Was independence prepared too quickly? The vote was free and nearly unanimous. But the new state had few roads and schools and many armed men, and in December 2013 its leaders went to war with each other. Others answer that after such a war nobody had the right to tell the south to wait.
+      Was independence prepared too quickly? The vote was nearly unanimous. But the new state had few roads and schools and many armed men, and in December 2013 its leaders went to war with each other. Others answer that after such a war nobody had the right to tell the south to wait.
     whatHappened: >-
-      From 9 to 15 January 2011 almost 99 per cent voted for independence. Bashir accepted the result. South Sudan became a state on 9 July 2011, and the United States recognised it the same day. The status of Abyei was left open. The court's warrants against Bashir remained.
+      From 9 to 15 January 2011 almost 99 per cent voted for independence. Bashir had promised to respect the result, and the south was let go. South Sudan became a state on 9 July 2011, and the United States recognised it the same day. The status of Abyei was left open. The court's warrants against Bashir remained.
     sources:
       - citation: 'The White House, "Statement of President Barack Obama Recognition of the Republic of South Sudan", 9 July 2011'
         url: https://obamawhitehouse.archives.gov/the-press-office/2011/07/09/statement-president-barack-obama-recognition-republic-south-sudan
@@ -47,12 +47,12 @@ events:
     options:
       - id: offer_normal_ties
         label: Reward Khartoum for letting go
-        description: Offer to lift sanctions step by step if the vote is respected, and keep Darfur as a condition of its own.
+        description: Offer to take Sudan off the list of states that support terrorism, if the vote is held on time and respected.
         proposedBy: President Barack Obama's government
         historical: true
         plausibility: real
         outcomeText: >-
-          People queue before dawn on the first day. Almost all of them put their thumbprint next to the open hand, the sign for leaving. Bashir says that he accepts it. In July there is a new flag in Juba. Abyei is left open.
+          The voting lasts a week. Almost all of them vote to leave. Bashir had said that he would respect it, and lets them go. In July there is a new flag in Juba. Abyei is left open.
         effects: { SDN.stability: 4, SDN.economy: -8, relations.SDN:USA: 10, world.tension: -2, world.decolonization: 1 }
         setFlags: [south_sudan_independent]
       - id: monitors_on_border
@@ -82,9 +82,9 @@ events:
     regardless: [israel_founded, egypt_israel_peace]
     title: Eighteen days
     summary: >-
-      For seventeen days hundreds of thousands have filled Tahrir Square in Cairo and demanded that President Hosni Mubarak go. Last night everyone expected him to resign, and he did not. The generals command the tanks around the square. The decision is theirs now.
+      For seventeen days crowds, at times hundreds of thousands, have filled Tahrir Square in Cairo and demanded that President Hosni Mubarak go. Last night everyone expected him to resign, and he did not. The generals command the tanks around the square. The decision is theirs now.
     inYourWorld:
-      - if: { all: [{ flag: israel_founded }, { not: { flag: egypt_israel_peace } }] }
+      - if: { all: [{ flag: israel_founded }, { not: { any: [{ flag: egypt_israel_peace }, { flag: israel_refugee_deal }, { flag: israel_refugees_postponed }] } }] }
         text: Egypt never signed a peace with Israel. The generals say that a country at war cannot change its president. In the square they say that the war is older than they are.
       - if: { flag: iraq_voted_2007 }
         text: Iraqis voted in 2007 without a foreign army having made them. There are posters in the square with a blue finger on them.
@@ -94,10 +94,10 @@ events:
         text: Gaza was handed over by agreement in 2005, and trades through its crossing with Egypt. The traders there have closed their shops for the square.
     context:
       whyNow: >-
-        In January Tunisia's president fled after weeks of protest. Egypt's began on 25 January. The police shot at the crowds and then vanished from the streets. The soldiers who replaced them have not fired, and people have climbed onto their tanks.
+        In January Tunisia's president fled after weeks of protest. Egypt's began on 25 January. The police shot at the crowds and then vanished from the streets. The soldiers who replaced them have not fired on the crowd.
       actors: [Hosni Mubarak, Mohamed Hussein Tantawi and the generals, Omar Suleiman, the people in the square, the Muslim Brotherhood, Barack Obama]
       background: >-
-        Mubarak has ruled since 1981, always under a state of emergency. Many Egyptians are young, without work, and afraid of the police. The army owns factories, land and hotels, and has more to lose than an ally.
+        Mubarak has ruled since 1981, always under a state of emergency. Many Egyptians are young, without work, and afraid of the police. For decades the army has dominated politics and the economy, and it has more to lose than an ally.
     historiansDebate: >-
       Was it a revolution or a coup with a crowd? The army gave way to the square and kept the power. Some say that the protesters went home too early. Others say that the elections of 2012 were a real chance, and that both the elected president and the generals who overthrew him destroyed it.
     whatHappened: >-
@@ -109,8 +109,14 @@ events:
       - citation: 'Wikipedia, "2011 Egyptian revolution"'
         url: https://en.wikipedia.org/wiki/2011_Egyptian_revolution
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Timeline of the 2011 Egyptian revolution"'
+        url: https://en.wikipedia.org/wiki/Timeline_of_the_2011_Egyptian_revolution
+        accessed: 2026-12-23
       - citation: 'Wikipedia, "Hosni Mubarak"'
         url: https://en.wikipedia.org/wiki/Hosni_Mubarak
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Egyptian Armed Forces"'
+        url: https://en.wikipedia.org/wiki/Egyptian_Armed_Forces
         accessed: 2026-12-23
     codexLinks: [hosni_mubarak]
     review: { status: draft }
@@ -122,7 +128,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The vice-president reads two sentences on television. In the square there is a roar that lasts through the night. In the morning young people sweep the pavement. The generals suspend the constitution and dissolve parliament, and say that it is for six months.
+          The vice-president reads a short statement on television. In the square there is a roar that lasts through the night. In the morning young people sweep the pavement. Two days later the generals suspend the constitution and dissolve parliament.
         effects: { EGY.freedom: 8, EGY.stability: -8, EGY.economy: -5, relations.EGY:ISR: -8, world.tension: 2 }
         setFlags: [egypt_council_2011]
         branches:
@@ -139,11 +145,11 @@ events:
       - id: civilians_now
         label: Hand over to civilians at once
         description: Put a judge and four civilians in charge, write the rules first and vote afterwards, and go back to the barracks.
-        proposedBy: Opposition figures who asked for a civilian council
-        plausibility: speculative
-        plausibilityNote: Speculative; opposition leaders wanted civilians to share in the government, and the generals did not agree.
+        proposedBy: Protesters, who demanded a civilian council
+        plausibility: real
+        plausibilityNote: The protesters demanded it. How the generals might have done it is speculative.
         outcomeText: >-
-          The council meets in a library, because nobody owns it. It quarrels for fourteen months about one sentence on religion, on live television, and the country learns the word "clause". The generals keep their hotels. That was the price, and it is written down.
+          The council meets in a library, because nobody owns it. It quarrels for fourteen months about one sentence on religion, on live television, and the country learns the word "clause". The generals keep their factories. That was the price, and it is written down.
         effects: { EGY.freedom: 18, EGY.stability: -3, EGY.economy: -5, relations.EGY:USA: 6, world.tension: -1 }
         setFlags: [egypt_civilians_2011]
 
@@ -173,9 +179,9 @@ events:
         The protests began in Benghazi in February, and soldiers fired into the crowds. Parts of the army changed sides. The Arab League has asked the Security Council for a ban on flights over Libya. Gaddafi called the rebels rats and said that he would go from house to house.
       actors: [Barack Obama, Muammar Gaddafi, Nicolas Sarkozy, David Cameron, the National Transitional Council, the people of Benghazi]
     historiansDebate: >-
-      Did the bombing prevent a massacre? Obama said that one more day would have been too late. A committee of the British parliament found in 2016 that the danger had been overstated and that nobody had planned for what came after. Others ask what the committee would have written if Benghazi had fallen. Moscow said that a mandate to protect had been used to overthrow.
+      Did the bombing prevent a massacre? Obama said that one more day would have been too late. A committee of the British parliament found in 2016 that the danger had been overstated and the rebels poorly understood. Others ask what the committee would have written if Benghazi had fallen. Moscow said that a mandate to protect had been used to overthrow.
     whatHappened: >-
-      On 17 March 2011 the Security Council allowed "all necessary measures" to protect civilians, by ten votes to none; Russia, China, India, Brazil and Germany abstained. Bombing began on 19 March, and NATO took command. Tripoli fell in August. Gaddafi was captured and killed on 20 October. Estimates of the dead of the war differ widely. Libya fell into new civil wars.
+      On 17 March 2011 the Security Council allowed "all necessary measures" to protect civilians, by ten votes to none; Russia, China, India, Brazil and Germany abstained. Bombing began on 19 March, and NATO took command. Tripoli fell in August. Gaddafi was captured and killed on 20 October. Libya's new authorities spoke of 30,000 dead; other counts are much lower. Libya fell into new civil wars.
     sources:
       - citation: 'The White House, "Remarks by the President in Address to the Nation on Libya", 28 March 2011'
         url: https://obamawhitehouse.archives.gov/the-press-office/2011/03/28/remarks-president-address-nation-libya
@@ -202,7 +208,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The tanks burn on the road before the city. Benghazi does not fall. The war goes on for seven months. In October Gaddafi is pulled from a drain near Sirte and killed by the men who find him. The aircraft go home. The armed groups do not.
+          The tanks burn on the road before the city. Benghazi does not fall. The war goes on for seven months. In October Gaddafi is captured in Sirte and killed. The aircraft go home. The armed groups do not.
         effects: { LBY.stability: -25, LBY.economy: -12, LBY.freedom: 10, LBY.military: -8, relations.LBY:USA: 10, relations.SUN:USA: -8, relations.CHN:USA: -4, world.tension: 2 }
         setFlags: [libya_bombed_2011]
         setCountry: { LBY: { government: transitional council and armed groups } }
@@ -219,11 +225,10 @@ events:
       - id: stay_out
         label: Stay out of it
         description: Send food and take in refugees. Let the Europeans bomb, if they want to.
-        proposedBy: Members of Obama's own government who warned against a third war
-        plausibility: real
-        plausibilityNote: Defence Secretary Robert Gates was among those who were sceptical of an intervention.
+        plausibility: speculative
+        plausibilityNote: Speculative for Washington. Germany, Russia, China, India and Brazil abstained in the Security Council.
         outcomeText: >-
-          Benghazi falls in four days. What happens there afterwards is known from telephones that people carried out in their shoes. Hundreds of thousands cross the Egyptian border. The Security Council meets in silence, and Gaddafi sends it a poem.
+          Benghazi falls in four days. What happens there afterwards is known from telephones that people carried out in their shoes. Hundreds of thousands cross the Egyptian border. The Security Council meets in silence.
         effects: { LBY.stability: 4, LBY.freedom: -3, USA.stability: -3, relations.FRA:USA: -10, relations.GBR:USA: -6, EGY.stability: -4, world.tension: 2 }
         setFlags: [benghazi_fell_2011]
 
@@ -238,7 +243,7 @@ events:
       In a Pakistani town, near the military academy, stands a house with high walls and no telephone. A tall man walks in its garden every day. The CIA thinks that he is Osama bin Laden, and cannot prove it. President Obama has to decide with a map, a model and a guess.
     inYourWorld:
       - if: { flag: guantanamo_geneva }
-        text: The prisoners of the war have been treated as prisoners of war. The trace to this house came from a telephone call, and took two years longer than it might have. Nobody in the room mentions it.
+        text: The prisoners of the war have been treated as prisoners of war. The trace to this house came from years of patient work and a telephone call.
       - if: { flag: guantanamo_courts }
         text: America has tried its prisoners in ordinary courts. A judge in New York has kept a date free, just in case.
       - if: { flag: afghan_small_force_2009 }
@@ -249,7 +254,7 @@ events:
         text: India and Pakistan have been talking since 2002. Pakistan's generals have fewer soldiers on that border, and more time to notice helicopters.
     context:
       whyNow: >-
-        For years the CIA followed a courier, and he led to this house. Obama's advisers put the chance that bin Laden is there anywhere between a little and nearly certain. The nights around the end of April will be dark. Every week more people know.
+        For years the CIA followed a courier, and he led to this house. Some of Obama's advisers doubt that bin Laden is there at all. The nights around the end of April will be dark. Every week more people know.
       actors: [Barack Obama, Admiral William McRaven, Leon Panetta, Robert Gates, Joe Biden, Pakistan's government and army]
     historiansDebate: >-
       Did anyone in Pakistan's army know? No proof has been published, and its government denied it. Lawyers disagree about whether killing him instead of capturing him was lawful, and whether it was ever planned to take him alive. Pakistan called the raid a breach of its sovereignty.
@@ -268,7 +273,7 @@ events:
       - id: helicopters
         label: Send the helicopters
         description: Fly commandos into the house at night, and tell Pakistan when they are out again.
-        proposedBy: Leon Panetta, and most of Obama's advisers
+        proposedBy: Most of Obama's advisers
         historical: true
         plausibility: real
         outcomeText: >-
@@ -278,11 +283,11 @@ events:
       - id: from_the_air
         label: Destroy the house from the air
         description: Bomb it, or fire one small missile at the man in the garden, and risk no soldiers.
-        proposedBy: Robert Gates and some of the generals
+        proposedBy: Robert Gates at first, and some of the planners
         plausibility: real
         plausibilityNote: Both were studied. Obama put the bombing aside in March, because neighbours would have died and there would have been no proof.
         outcomeText: >-
-          There is a crater, and half of the next house is gone too. Nobody can say for certain who was in it. Al-Qaeda is silent for a month. Then it names a new leader and does not say why. In Washington the word "probably" is used on television for the rest of the year.
+          There is a crater, and half of the next house is gone too. Women, children and neighbours are among the dead, and nobody can say for certain who else was in it. Al-Qaeda is silent for a month. Then it names a new leader and does not say why. In Washington the word "probably" is used on television for the rest of the year.
         effects: { USA.stability: 2, relations.PAK:USA: -30, PAK.stability: -8, world.tension: 3 }
         setFlags: [bin_laden_bombed_2011]
       - id: ask_pakistan
@@ -312,21 +317,21 @@ events:
       - if: { flag: egypt_civilians_2011 }
         text: In Cairo civilians quarrel over a constitution on live television. In Syria people watch it with the sound turned down.
       - if: { flag: lebanon_exchange_2006 }
-        text: Israel and Hezbollah have not fought a war since 1982 ended in stalemate. Syria is not used to being the loudest place in the region.
+        text: There was no war between Israel and Hezbollah in 2006. Syria is not used to being the loudest place in the region.
       - if: { flag: israel_syria_track }
         text: Israel and Syria nearly made peace in the 1990s. There are still people in both capitals who have the other side's telephone number.
       - if: { flag: iraq_general_2007 }
         text: Since 2007 a general has governed Iraq next door. He has offered Assad advice and a house.
       - if: { flag: iraq_broke_up_2007 }
-        text: Iraq fell into three parts after 2007. Half a million of its people live in Syria, and tell their neighbours how it began.
+        text: Iraq fell into three parts after 2007. Hundreds of thousands of its people fled to Syria and Jordan, and tell their neighbours how it began.
     context:
       whyNow: >-
-        By the end of July about 2,000 people had been killed and thousands had disappeared. Officers who have deserted have founded a Free Syrian Army. Turkey has sent its foreign minister to Damascus, and he came back with promises.
+        By the end of July about 2,000 people had been killed and thousands had disappeared. Officers who have deserted have founded a Free Syrian Army. Turkey's foreign minister has been in Damascus for hours of talks, and the shooting goes on.
       actors: [Barack Obama, Bashar al-Assad, the protesters of Daraa, Homs and Hama, the Arab League, Turkey, Iran]
     historiansDebate: >-
       Could the war have been prevented? Some say that Washington should have armed the opposition early, before others did. Others answer that more weapons would only have meant more dead, and that calling for Assad to go, without a plan to bring it about, closed the door to talks. Assad's government answered peaceful marches with bullets first.
     whatHappened: >-
-      On 18 August 2011 Obama said that the time had come for Assad to step aside, and imposed sanctions with the European Union. In October Russia and China vetoed a resolution against Damascus. The rising became a war in which Iran, Russia, Turkey, the Gulf states and the United States all took sides. Around 620,000 people had died by the time Assad fled to Moscow in December 2024.
+      On 18 August 2011 Obama said that the time had come for Assad to step aside, and imposed sanctions with the European Union. In October Russia and China vetoed a resolution against Damascus. The rising became a war in which Iran, Russia, Turkey, the Gulf states and the United States all took sides. Estimates of the dead run from more than 580,000 (UN, to May 2021) to about 657,000 (Syrian Observatory for Human Rights, to March 2025). Assad fled to Moscow in December 2024.
     sources:
       - citation: 'The White House, "Statement by President Obama on the Situation in Syria", 18 August 2011'
         url: https://obamawhitehouse.archives.gov/the-press-office/2011/08/18/statement-president-obama-situation-syria
@@ -353,7 +358,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The statement is read out in the morning, and repeated in five languages. In Hama people hear it and go out again. Assad does not step aside. In the autumn the marches grow smaller, and the shooting is no longer from one side only.
+          The statement is published in the morning. London, Paris and Berlin say the same. Assad does not step aside. In the autumn the marches grow smaller, and the shooting is no longer from one side only.
         effects: { SYR.stability: -20, SYR.economy: -14, relations.SYR:USA: -25, relations.SUN:USA: -5, world.tension: 3 }
         setFlags: [syria_sanctions_2011]
       - id: a_table_abroad
@@ -384,7 +389,7 @@ events:
     requires: { all: [{ flag: iraq_invaded_2003 }, { not: { flag: iraq_leaving_2007 } }] }
     title: The last convoy
     summary: >-
-      By an agreement of 2008 the last American soldier must leave Iraq by the end of this year. The generals would like to keep some thousands there. Iraq's parliament will not protect them from Iraqi courts. President Obama must decide whether to go on asking.
+      By an agreement of 2008 the last American soldier must leave Iraq by the end of this year. Washington has asked to keep some of them there. Iraq will not protect them from its courts. President Obama must decide whether to go on asking.
     inYourWorld:
       - if: { flag: iraq_army_kept }
         text: Iraq's army was not dissolved in 2003. It has officers who have served under three governments, and they say that they can count to thirty-one December.
@@ -395,17 +400,17 @@ events:
       - if: { flag: britain_out_of_iraq }
         text: Britain never sent soldiers. Its ambassador has offered to help with the packing.
       - if: { flag: syria_table_2011 }
-        text: The talks about Syria have begun, and Iraq is at the table. Baghdad would like to arrive there without foreign soldiers.
+        text: Talks about Syria are being prepared, and Iraq is invited. Baghdad would like to arrive there without foreign soldiers.
       - if: { flag: syria_armed_2011 }
-        text: American weapons are crossing Syria's border into one war. In Iraq's western desert some have already come out on the other side.
+        text: American weapons are crossing Syria's border into one war. In Iraq's western desert they expect some to come out on the other side.
     context:
       whyNow: >-
-        About 40,000 American soldiers are left. There is less violence than in 2007, but bombs still go off every week. The parties in Baghdad would accept trainers, but no foreign soldier who stands above their law.
+        Fewer than 50,000 American soldiers are left. There is less violence than in 2007, but bombs still go off. No party in Baghdad wants to be the one that asked foreigners to stay.
       actors: [Barack Obama, Nouri al-Maliki, the American generals, Iraq's parliament, the Kurdish leaders]
     historiansDebate: >-
-      Did the departure open the door to the Islamic State? Critics say that a few thousand soldiers would have held Iraq's army together and restrained its government. Others answer that Iraq did not want them, that the group had grown out of the occupation, and that it came back from the war in Syria.
+      Did the departure open the door to the Islamic State? Leon Panetta, then secretary of defence, wrote later that it left a vacuum. Others answer that Iraq did not want the soldiers, and that the group came back from the war in Syria.
     whatHappened: >-
-      On 21 October 2011 Obama announced that all soldiers would be home by the end of the year. The last convoy crossed into Kuwait on 18 December. Nearly 4,500 Americans had died. The count of civilians killed by violence stands between 187,000 and 210,000 in the tables of Iraq Body Count; all estimates are disputed. In 2014 the Islamic State took Mosul, and American forces came back.
+      On 21 October 2011 Obama announced that all soldiers would be home by the end of the year. The last convoy crossed into Kuwait on 18 December. Nearly 4,500 Americans had died. Iraq Body Count's yearly totals for 2003 to 2011 add up to about 120,000 civilians killed by violence; all estimates are disputed. In 2014 the Islamic State took Mosul, and American forces came back.
     sources:
       - citation: 'The White House, "Remarks by the President on Ending the War in Iraq", 21 October 2011'
         url: https://obamawhitehouse.archives.gov/the-press-office/2011/10/21/remarks-president-ending-war-iraq
@@ -418,6 +423,9 @@ events:
         accessed: 2026-12-23
       - citation: 'Wikipedia, "Casualties of the Iraq War"'
         url: https://en.wikipedia.org/wiki/Casualties_of_the_Iraq_War
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Leon Panetta"'
+        url: https://en.wikipedia.org/wiki/Leon_Panetta
         accessed: 2026-12-23
     codexLinks: [barack_obama]
     review: { status: draft }
@@ -435,7 +443,7 @@ events:
       - id: small_force
         label: Keep a small force
         description: Offer Baghdad weapons and credit for a new treaty, and leave some thousand trainers.
-        proposedBy: American generals, and Defence Secretary Leon Panetta
+        proposedBy: The American government, in talks with Baghdad
         plausibility: real
         plausibilityNote: Talks about such a force went on until October 2011. They failed over protection from Iraqi courts.
         outcomeText: >-
@@ -461,7 +469,7 @@ events:
     requires: { any: [{ not: { flag: iraq_invaded_2003 } }, { flag: iraq_leaving_2007 }] }
     title: The square of liberation
     summary: >-
-      This year crowds have filled the squares of Tunis, Cairo and Damascus. Now they stand in Baghdad, under the great monument of the revolution of 1958. There are no foreign soldiers in the city. Whoever governs Iraq must answer by himself.
+      This year crowds have filled the squares of Tunis, Cairo and Hama. Now they stand in the middle of Baghdad. There are no foreign soldiers in the city. Whoever governs Iraq must answer by himself.
     inYourWorld:
       - if: { flag: iraq_voted_2007 }
         text: Iraq voted under the eyes of the UN in 2007. The crowd does not want to vote again. It wants electricity.
@@ -477,8 +485,8 @@ events:
         text: In Cairo the army cleared the square in February. The mothers in Baghdad have come along this time, and stand in front.
     context:
       whyNow: >-
-        The country has as much oil as almost any on earth, and in summer there was electricity for five hours a day. Most Iraqis are younger than twenty-five. They have mobile telephones, and nothing to do.
-      actors: [the government in Baghdad, the crowd under the monument, the army, the clerics of Najaf, the Kurdish leaders]
+        The country is rich in oil, and in summer the electricity failed for much of the day. Many Iraqis are young. They have mobile telephones, and nothing to do.
+      actors: [the government in Baghdad, the crowd in the square, the army, the clerics of Najaf, the Kurdish leaders]
     historiansDebate: >-
       This is a speculative variant. In real history there were protests in Iraq in February 2011 as well, against corruption and power cuts. Whether the Arab Spring would have reached an Iraq that nobody had invaded is one of the questions that people ask about the war of 2003.
     whatHappened: >-
@@ -519,7 +527,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The telephones are off for nine days. When they come on again, everyone sees the same forty pictures. The names of the dead are written on the monument at night and painted over in the morning. After a month the painter leaves them there.
+          The telephones are off for nine days. When they come on again, everyone sees the same forty pictures. The names of the dead are written on a wall at night and painted over in the morning. After a month the painter leaves them there.
         effects: { IRQ.stability: -10, IRQ.freedom: -8, world.tension: 2 }
         setFlags: [iraq_square_cleared_2011]
 
@@ -532,7 +540,7 @@ events:
     requires: { not: { flag: soviet_union_dissolved } }
     title: Twenty years later
     summary: >-
-      Twenty years ago this Christmas the Soviet Union nearly ended. This December there are people in the snow on the square below the Kremlin, more of them each evening. They want an election in which they do not know the result. The leadership meets with the curtains drawn.
+      Twenty years ago this Christmas the Union nearly ended. This December there are people in the snow on the square below the Kremlin, more of them each evening. They want an election in which they do not know the result. The leadership meets with the curtains drawn.
     inYourWorld:
       - if: { flag: union_reformer_1999 }
         text: The reformer who has led the Union since 1999 once promised to retire in 2006. The crowd has brought calendars.
@@ -541,13 +549,13 @@ events:
       - if: { flag: union_policeman_1999 }
         text: The man from the security service has governed for twelve years. He knows the names of most of the people in the square, and that no longer helps.
       - if: { flag: union_free_vote_1996 }
-        text: The Union voted freely once, in 1996. Those who were children then are standing outside, and say that they would like to try it.
+        text: The Union voted freely in 1996. Those who were children then are standing outside, and say that they would like to try it.
       - if: { flag: kiev_union_troops }
         text: In 2004 the Union's troops kept order in Kiev. The officers who gave the orders then have asked to be left out of it this time.
       - if: { flag: kiev_counted_openly }
         text: Kiev counted its votes in the open in 2004. Nothing terrible followed, and the crowd has a banner that says so.
       - if: { flag: kiev_shared_office }
-        text: In Kiev two rivals have shared one office since 2004. In Moscow it was a joke for years. Now it is a proposal.
+        text: In Kiev two rivals have governed in turns since 2004. In Moscow it was a joke for years. Now it is a proposal.
       - if: { flag: union_opened_2010 }
         text: Since last year people may travel where they like. Many of those in the square have been away, and have come back.
       - if: { flag: union_race_2010 }
@@ -556,12 +564,12 @@ events:
         text: The truce with Washington of 2010 has saved a great deal of money. The crowd would like to know where it is.
     context:
       whyNow: >-
-        There was an election to the Union's parliament on Sunday, and somebody filmed how the ballot boxes were filled beforehand. In the Arab countries three rulers have fallen this year. The students in Moscow have seen how it is done.
+        There was an election to the Union's parliament on Sunday, and somebody filmed how the ballot boxes were filled beforehand. In the Arab countries crowds have shaken one ruler after another this year. The students in Moscow have seen how it is done.
       actors: [the leadership of the Union, the students and pensioners in the square, the presidents of the republics, the army]
     historiansDebate: >-
       This is a speculative variant. The Soviet Union ended in December 1991. Whether it could have become a free country without falling apart is the oldest question about it.
     whatHappened: >-
-      This did not happen. The Soviet Union was dissolved in December 1991. In December 2011 tens of thousands of Russians protested in Moscow against the results of an election to their parliament, which observers had called unfair.
+      This did not happen. The Soviet Union was dissolved in December 1991. In December 2011 tens of thousands of Russians protested in Moscow against the results of an election to their parliament, which journalists, activists and many voters called rigged.
     sources:
       - citation: 'National Security Archive, "The End of the Soviet Union 1991", 25 December 2016'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2016-12-25/end-soviet-union-1991
@@ -589,7 +597,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The Union is still on every map. It has a flag, an army, a currency and a football team, and very little else. In the republics there are now fourteen kinds of election. Two of them are free, then five.
+          The Union is still on every map. It has a flag, an army, a currency and a football team, and very little else. In the republics there are now as many kinds of election as there are republics. Two of them are free, then five.
         effects: { SUN.freedom: 8, SUN.stability: 2, SUN.military: -4, world.tension: -3 }
         setFlags: [union_loosened_2011]
       - id: wait_for_frost
@@ -624,10 +632,10 @@ events:
       - if: { flag: america_shield_2002 }
         text: The shield of 2002 has cost a hundred billion dollars. It has never been needed, and each side of the argument says that this proves it right.
       - if: { flag: america_taxes_2002 }
-        text: The taxes were cut in 2002, and the houses that were bought with the money were lost in 2008. The writers have been asked to put it differently.
+        text: The taxes were cut in 2002, and many of the houses that were bought with the money were lost after 2008. The writers have been asked to put it differently.
     context:
       whyNow: >-
-        People get on aircraft with their shoes on and say goodbye to each other at the gate. Nobody thinks of it as something that could be lost. The crash of 2008 hurts more than anything that a foreigner has done.
+        People get on aircraft with their shoes on and say goodbye to each other at the gate. Nobody thinks of it as something that could be lost. Nothing in these ten years has hurt as much as the crisis of 2008.
       actors: [Barack Obama, his writers, the night porter of the north tower, a million people in Times Square]
     historiansDebate: >-
       This is a speculative variant. Historians have often asked what the first decade of the century would have been without the attacks of 11 September 2001. The wars that followed them cost hundreds of thousands of lives. That other decade would have had its own mistakes.
