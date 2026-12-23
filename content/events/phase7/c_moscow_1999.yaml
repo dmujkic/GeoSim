@@ -28,21 +28,22 @@ events:
         text: The war that Moscow feared in the Balkans this spring did not come. Its diplomats want the credit, and so does every man who hopes to be president.
     context:
       whyNow: >-
-        In a year and a half Yeltsin has dismissed four prime ministers. The state could not pay its debts in August 1998. In May he survived an attempt to impeach him. The men most likely to win, Yevgeny Primakov and Moscow's mayor Yuri Luzhkov, are his critics. Prosecutors are looking into his
+        In a year and a half Yeltsin has dismissed three prime ministers. The state could not pay its debts in August 1998. In May he survived an attempt to impeach him. The men most likely to win, Yevgeny Primakov and Moscow's mayor Yuri Luzhkov, are his critics. Prosecutors are looking into his
         household's money.
       actors: [Boris Yeltsin, Vladimir Putin, Yevgeny Primakov, Yuri Luzhkov, Sergei Stepashin]
       background: >-
-        Under the constitution the prime minister takes over if the president resigns, and an election must follow within three months. Vladimir Putin, 46, was an officer of the KGB and now heads its successor, the security service. Hardly anyone in Russia knows
+        If the president resigns, the prime minister takes over until an election within three months. Vladimir Putin, 46, was an officer of the KGB, has led its successor, the FSB, and is secretary of the Security Council. Hardly anyone in Russia knows
         his name.
     historiansDebate: >-
-      The American embassy judged the election of March 2000 "reasonably free and fair". The National Security Archive calls it a managed handover to a chosen heir, prepared by a dirty campaign in the state's media. Who was behind the bombs that destroyed four blocks of flats in September
-      1999 is disputed: the authorities blamed fighters from the Caucasus, and critics have accused the security service.
+      The American embassy judged the election of March 2000 "reasonably free and fair". The National Security Archive calls it a managed handover to a chosen heir, prepared by a dirty campaign in the state's media. Who was behind the bombs in four blocks of flats in September 1999 is disputed: the authorities blamed fighters from the Caucasus, Chechen leaders denied any part in it, and critics have accused the security service.
     whatHappened: >-
-      Yeltsin named Putin prime minister on 9 August 1999. In September the bombs killed more than 300 people, and Russian troops went back into Chechnya, where many thousands died in the second war. Putin's hard words made him popular. Yeltsin resigned on 31 December, and in March 2000 Putin won the election with 53 per cent. His first decree protected Yeltsin and his family from
-      prosecution.
+      Yeltsin named Putin prime minister on 9 August 1999. In September the bombs killed more than 300 people, and Russian troops went back into Chechnya, where by Amnesty International's estimate about 25,000 civilians were killed in the second war and 5,000 went missing. Putin's hard words made him popular. Yeltsin resigned on 31 December, and in March 2000 Putin won the election with 53 per cent. One of his first acts was to protect Yeltsin from prosecution.
     sources:
       - citation: 'National Security Archive, "Putin''s First Election, March 2000", 21 March 2024'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2024-03-21/putins-first-election-march-2000
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Boris Yeltsin"'
+        url: https://en.wikipedia.org/wiki/Boris_Yeltsin
         accessed: 2026-12-23
       - citation: 'Wikipedia, "2000 Russian presidential election"'
         url: https://en.wikipedia.org/wiki/2000_Russian_presidential_election
@@ -61,13 +62,12 @@ events:
     options:
       - id: putin
         label: Name Vladimir Putin
-        description: Make the unknown head of the security service prime minister, and call him the next president.
+        description: Make this little-known man from the security service prime minister, and call him the next president.
         proposedBy: Boris Yeltsin and his inner circle
         historical: true
         plausibility: real
         outcomeText: >-
-          In August few people know his name. By December he is the most popular man in Russia, there are Russian troops in Chechnya, and on the last day of 1999 Yeltsin asks his people to forgive him
-          and resigns.
+          In August few people know his name. By December he is the most popular man in Russia, there are Russian troops in Chechnya, and on the last day of 1999 Yeltsin says that the new century needs new faces, and resigns.
         effects: { SUN.stability: 12, SUN.freedom: -6, SUN.economy: 3, SUN.military: 2, relations.SUN:USA: -2, world.tension: 1 }
         setFlags: [putin_president]
       - id: stepashin
@@ -76,7 +76,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; Stepashin was prime minister from May to August 1999, and Yeltsin dismissed him.
         outcomeText: >-
-          Stepashin wins a tired election against tired men. In the Caucasus he sends more police than soldiers. Nobody loves him, few fear him, and the governors do as they please.
+          Stepashin wins a tired election against tired men. In the Caucasus he sends the army as far as the river Terek and stops there. Nobody loves him, few fear him, and the governors do as they please.
         effects: { SUN.stability: 3, SUN.freedom: 2, SUN.economy: 2, relations.SUN:USA: 5 }
         setFlags: [stepashin_president]
       - id: open_race
@@ -98,7 +98,7 @@ events:
     requires: { not: { flag: soviet_union_dissolved } }
     title: The Union's next leader
     summary: >-
-      The men who brought the Union through the crisis of 1991 are old. Who follows them will decide what the Union is in the new century: a federation of free republics, a great power with an army, or a memory.
+      The Union has outlived the crisis of 1991, but its leader is failing. Who comes next will decide what the Union is in the new century: a federation of free republics, a great power with an army, or a memory.
     inYourWorld:
       - if: { flag: union_free_vote_1996 }
         text: The election of 1996 was free, and the next one will be too. That makes it hard to arrange anything.
@@ -121,9 +121,9 @@ events:
       - if: { flag: ukraine_special_status }
         text: Ukraine has its own money and its own seat at the UN. The other republics watch how much a special case can have.
       - if: { flag: ukraine_vote_forbidden }
-        text: In Ukraine those who organised the forbidden vote of 1994 are still in prison. They are the most popular people in Kiev.
+        text: In Ukraine those who organised the forbidden vote of 1994 have come out of prison. They are the most popular people in Kiev.
       - if: { flag: alliances_joint_council }
-        text: The generals of both alliances have met in one council since 1997. They would like to go on.
+        text: NATO's generals and the Union's have met in one council since 1997. They would like to go on.
       - if: { flag: alliances_open_door }
         text: NATO has offered its membership to the whole of Eastern Europe. In Moscow that is the best argument the hard men have.
       - if: { flag: alliances_deep_cuts }
@@ -133,9 +133,9 @@ events:
         The leader has not been seen for three weeks. Oil is cheap, the debts are high, and three men are already having their portraits painted.
       actors: [the Union's leadership, the presidents of the republics, the army, the security service]
     historiansDebate: >-
-      This is a speculative variant. In real history the Soviet Union had been gone for eight years by then, and the question of a successor was Russia's.
+      This is a speculative variant. In real history the Soviet Union had been gone for nearly eight years by then, and the question of a successor was Russia's.
     whatHappened: >-
-      This did not happen. The Soviet Union was dissolved in December 1991. In August 1999 Boris Yeltsin named an almost unknown head of the security service, Vladimir Putin, as Russia's prime minister and his heir. Yeltsin resigned on 31 December, and Putin was elected president in
+      This did not happen. The Soviet Union was dissolved in December 1991. In August 1999 Boris Yeltsin named a little-known former head of the security service, Vladimir Putin, as Russia's prime minister and his heir. Yeltsin resigned on 31 December, and Putin was elected president in
       March 2000.
     sources:
       - citation: 'National Security Archive, "Putin''s First Election, March 2000", 21 March 2024'
@@ -144,6 +144,9 @@ events:
       - citation: 'Wikipedia, "2000 Russian presidential election"'
         url: https://en.wikipedia.org/wiki/2000_Russian_presidential_election
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "1996 Russian presidential election"'
+        url: https://en.wikipedia.org/wiki/1996_Russian_presidential_election
+        accessed: 2026-12-23
       - citation: 'Wikipedia, "Dissolution of the Soviet Union"'
         url: https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union
         accessed: 2026-12-23
@@ -151,28 +154,28 @@ events:
     options:
       - id: reformer
         label: A reformer from the republics
-        description: Choose someone who has governed a republic well, and let the centre become smaller.
+        description: Back someone who has governed a republic well, and let the centre become smaller.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          For the first time the head of the Union grew up speaking another language than Russian. The army is halved, the taxes stay at home, and the word "Soviet" quietly leaves the letterheads. It is hardly a great power any more, and people live a little better.
+          For the first time since Stalin the head of the Union grew up speaking another language than Russian. The army is halved, the taxes stay at home, and the new letterheads have no hammer and sickle. It is hardly a great power any more, and people live a little better.
         effects: { SUN.stability: 5, SUN.freedom: 10, SUN.economy: 5, SUN.military: -8, relations.SUN:USA: 12, world.tension: -4 }
         setFlags: [union_reformer_1999]
       - id: general
         label: A general
-        description: Choose a soldier whom the people trust, and give him a free hand against crime and separatists.
+        description: Back a soldier whom the people trust, and give him a free hand against crime and separatists.
         plausibility: speculative
         plausibilityNote: Speculative; a retired general came third in Russia's election of 1996.
         outcomeText: >-
-          He keeps his promises, which surprises everyone. The streets are safe and the newspapers thin. On the first of May the missiles roll over Red Square again, freshly painted.
+          He keeps his promises, which surprises everyone. The streets are safe and the newspapers thin. In November the missiles roll over Red Square again, freshly painted.
         effects: { SUN.stability: 8, SUN.freedom: -8, SUN.military: 6, relations.SUN:USA: -10, world.tension: 4 }
         setFlags: [union_general_1999]
       - id: policeman
         label: A man from the security service
-        description: Choose someone who knows everybody's files and owes his rise to the old leaders.
+        description: Back someone who knows everybody's files and owes his rise to the leader.
         plausibility: speculative
-        plausibilityNote: Speculative; in real history Yeltsin chose the head of the security service as his heir.
+        plausibilityNote: Speculative; in real history Yeltsin chose a former head of the security service as his heir.
         outcomeText: >-
-          The old men retire to their country houses, and nobody troubles them. Their heir says little and remembers everything. Within a year the presidents of the republics answer the telephone standing up.
+          The leader retires to a country house, and nobody troubles him. The heir says little and remembers everything. Within a year the presidents of the republics answer the telephone standing up.
         effects: { SUN.stability: 10, SUN.freedom: -10, SUN.economy: 2, relations.SUN:USA: -5, world.tension: 2 }
         setFlags: [union_policeman_1999]
