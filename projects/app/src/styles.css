@@ -31,7 +31,7 @@ a { color: var(--accent); }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); padding: 0.4em 1em; border-radius: 3px; }
 .secondary { background: transparent; border: 1px solid var(--ink-soft); padding: 0.4em 1em; border-radius: 3px; }
-.link-btn { background: none; border: none; color: var(--accent); padding: 0; text-decoration: underline; }
+.link-btn { text-align: left; background: none; border: none; color: var(--accent); padding: 0; text-decoration: underline; }
 .peek { display: block; margin: 0.25rem 0 0.75rem; font-size: 0.85rem; }
 .icon-btn { background: none; border: 1px solid var(--paper-edge); border-radius: 3px; width: 2em; height: 2em; }
 
@@ -65,6 +65,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .dots-bg { fill: var(--nonaligned); }
 .dots-dot { fill: var(--nonaligned-dot); }
 .crisis-marker { fill: var(--accent); stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.map.locator { float: right; width: min(20rem, 45%); margin: 0.3em 0 0.8em 1.2em; }
+.map.locator .unit { pointer-events: none; }
 .map-caption { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--ink-soft); padding-top: 0.3em; }
 .swatch { display: inline-block; width: 0.9em; height: 0.9em; margin: 0 0.3em 0 0.8em; vertical-align: -0.1em; border: 1px solid var(--paper-edge); }
 .swatch.bloc-west { background: var(--west); }
@@ -112,6 +114,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 /* Top bar menu */
 .top-bar { flex-wrap: wrap; }
 .top-bar .menu { display: flex; gap: 1em; font-size: 0.9rem; }
+.top-bar .menu .link-btn { white-space: nowrap; }
+.top-bar meter { margin: 0 0.3em; }
 .tension-value { font-variant-numeric: tabular-nums; }
 .top-bar { position: relative; }
 /* A thin line along the bottom edge of the top bar, so it adds no height. */
@@ -174,17 +178,20 @@ input[type='radio']:focus-visible, input[type='checkbox']:focus-visible { outlin
   .app-body:has(> .desk) > .desk { flex: 1 1 auto; min-height: 0; align-items: stretch; }
   .app-body:has(> .desk) .side { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .app-body:has(> .desk) .map-area { position: static; min-height: 0; display: flex; flex-direction: column; }
+  .app-body:has(> .desk) .map-area > app-world-map { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   .app-body:has(> .desk) .map { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-  .app-body:has(> .desk) .map svg { flex: 0 1 auto; min-height: 0; max-height: 100%; }
+  .app-body:has(> .desk) .map svg { flex: 1 1 auto; min-height: 0; max-height: 100%; }
 }
 
 /* Narrow screens (spec §7.4): the tile and the result become a sheet sliding up from the bottom;
    full screen stays full screen. The sheet stops above the credit line. */
 @media (max-width: 700px) {
+  .map.locator { float: none; width: 100%; margin: 0.8em 0; }
   .side { position: fixed; left: 0; right: 0; bottom: calc(var(--credits-height) + 0.8rem); z-index: 5; max-height: 60vh; overflow: auto; }
   .side .event-window:not(.expanded), .side .result-panel { border-radius: 10px 10px 0 0; box-shadow: 0 -4px 16px rgba(43, 42, 38, 0.2); animation: sheet-in 0.25s ease-out; }
-  .desk { padding-bottom: 62vh; }
-  .top-bar .menu { width: 100%; overflow-x: auto; }
+  /* Room to scroll the page out from under the sheet, only while there is one. */
+  .app-body:has(app-event-window, app-result-panel) { padding-bottom: 60vh; }
+  .top-bar .menu { width: 100%; flex-wrap: wrap; gap: 0.2em 0.7em; font-size: 0.85rem; }
 }
 @keyframes sheet-in {
   from { transform: translateY(100%); }

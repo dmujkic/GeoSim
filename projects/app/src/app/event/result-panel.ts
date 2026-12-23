@@ -2,6 +2,7 @@ import { afterNextRender, Component, computed, ElementRef, input, output, viewCh
 import { outcomeText, type ContentBundle } from '@geosim/engine';
 import type { ChoiceResult } from '../game/game.service';
 import { valueChanges } from '../game/value-changes';
+import { focusFromTop } from '../shared/focus';
 import { formatDelta } from '../shared/format';
 import { LinkedText } from '../shared/linked-text';
 import { reportErrorUrl } from '../shared/report-url';
@@ -54,7 +55,7 @@ export class ResultPanel {
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
 
   constructor() {
-    afterNextRender(() => this.heading().nativeElement.focus());
+    afterNextRender(() => focusFromTop(this.heading().nativeElement));
   }
 
   protected readonly option = computed(() => this.result().event.options.find((o) => o.id === this.result().optionId));

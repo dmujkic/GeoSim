@@ -100,4 +100,28 @@ describe('WorldMap', () => {
     expect(spy).toHaveBeenCalledTimes(3);
     spy.mockRestore();
   });
+
+  it('as a locator shows only the area around the marker, still and without legend or clicks', async () => {
+    const { fixture, el } = await render([13.4, 52.5]);
+    const picked: string[] = [];
+    fixture.componentInstance.countrySelected.subscribe((id) => picked.push(id));
+    fixture.componentRef.setInput('locator', true);
+    await fixture.whenStable();
+    const [x, y, w, h] = el.querySelector('svg')!.getAttribute('viewBox')!.split(' ').map(Number) as [number, number, number, number];
+    const marker = el.querySelector('circle.crisis-marker')!;
+    expect([w, h]).toEqual([240, 125]);
+    expect(Number(marker.getAttribute('cx'))).toBeCloseTo(x + w / 2, 0);
+    expect(Number(marker.getAttribute('cy'))).toBeGreaterThan(y);
+    expect(el.querySelector('svg')?.getAttribute('aria-label')).toBe('Where this happens');
+    expect(el.querySelector('.legend')).toBeNull();
+    expect(el.querySelector('pattern')).toBeNull();
+    el.querySelector('path.unit')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(picked).toEqual([]);
+    // Near the edge the area stays inside the map.
+    fixture.componentRef.setInput('marker', [179, -80]);
+    await fixture.whenStable();
+    const edge = el.querySelector('svg')!.getAttribute('viewBox')!.split(' ').map(Number);
+    expect(edge[0]! + 240).toBeLessThanOrEqual(960);
+    expect(edge[1]! + 125).toBeLessThanOrEqual(500);
+  });
 });

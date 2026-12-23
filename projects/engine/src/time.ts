@@ -6,10 +6,18 @@ export function isYearMonth(v: string): boolean {
   return YM.test(v);
 }
 
+/** Months already parsed: the scheduler compares the same few hundred dates over and over. */
+const indexes = new Map<YearMonth, number>();
+
 export function toIndex(ym: YearMonth): number {
-  const m = YM.exec(ym);
-  if (!m) throw new Error(`Invalid year-month: "${ym}"`);
-  return Number(m[1]) * 12 + Number(m[2]) - 1;
+  let index = indexes.get(ym);
+  if (index === undefined) {
+    const m = YM.exec(ym);
+    if (!m) throw new Error(`Invalid year-month: "${ym}"`);
+    index = Number(m[1]) * 12 + Number(m[2]) - 1;
+    indexes.set(ym, index);
+  }
+  return index;
 }
 
 export function fromIndex(i: number): YearMonth {
