@@ -20,9 +20,9 @@ events:
         autumn.
       actors: [Yitzhak Rabin, Benjamin Netanyahu, Yasser Arafat, Hamas]
     historiansDebate: >-
-      This is a speculative variant. In real history many Israelis and Palestinians have asked whether the Oslo Accords were a missed chance or a mistake from the beginning. A world without them answers only half of that.
+      This is a speculative variant. In real history the Oslo Accords were contested on both sides from the start.
     whatHappened: >-
-      This did not happen. In September 1993 Israel and the PLO recognised each other, and the first uprising, which had begun in December 1987, came to an end. A Palestinian Authority took over Gaza and the towns of the West Bank. Rabin was
+      This did not happen. In September 1993 Israel and the PLO recognised each other, and the first uprising, which had begun in December 1987, was over. A Palestinian Authority took over most of Gaza and the towns of the West Bank. Rabin was
       murdered in November 1995, and in May 1996 Netanyahu won the election.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
@@ -34,6 +34,9 @@ events:
       - citation: 'Wikipedia, "1996 Israeli general election"'
         url: https://en.wikipedia.org/wiki/1996_Israeli_general_election
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Shimon Peres"'
+        url: https://en.wikipedia.org/wiki/Shimon_Peres
+        accessed: 2026-12-23
     codexLinks: [yitzhak_rabin, yasser_arafat]
     review: { status: draft }
     options:
@@ -43,7 +46,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; it is what Israel did in real history in 1993.
         outcomeText: >-
-          Three years later the same sentences cost more. Arafat comes to Gaza with fewer friends than he would have had, and Hamas makes him share what he is given. But the soldiers leave Gaza's streets, and children go to school in the
+          The same sentences cost more than they would have in 1993. Arafat comes to Gaza with fewer friends than he would have had, and Hamas makes him share what he is given. But the soldiers leave Gaza's streets, and children go to school in the
           morning.
         effects: { ISR.stability: 1, ISR.freedom: 3, relations.ISR:USA: 5, relations.EGY:ISR: 6, world.tension: -2, world.decolonization: 2 }
         setFlags: [oslo_late_1996]
@@ -51,7 +54,7 @@ events:
         label: Leave Gaza without an agreement
         description: Pull out the soldiers and settlers, close the fence and let others rule there.
         plausibility: speculative
-        plausibilityNote: Speculative; Rabin's government considered nothing of the kind in 1993, but Israel did withdraw from Gaza on its own in 2005.
+        plausibilityNote: Speculative; in real history Israel withdrew from Gaza on its own in 2005.
         outcomeText: >-
           The last jeep drives out on a Friday. By Sunday three different flags fly over Gaza. Israelis are glad to be gone, and nobody has promised them anything.
         effects: { ISR.stability: -1, relations.EGY:ISR: -5, world.tension: 1, world.decolonization: 1 }
@@ -62,7 +65,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; it continues Israel's policy of the first years of the uprising.
         outcomeText: >-
-          The prisons are full, and the leaders who come out of them are harder than those who went in. The first bomb on a bus kills eighteen people. Rabin loses the election to a man who says that he was too soft.
+          The prisons are full, and the leaders who come out of them are harder than those who went in. A bomb on a bus kills eighteen people. Rabin loses the election to a man who says that he was too soft.
         effects: { ISR.stability: -6, ISR.freedom: -4, ISR.economy: -3, relations.ISR:USA: -4, world.tension: 3 }
         setFlags: [uprising_hardened_1996]
 
@@ -75,7 +78,7 @@ events:
     requires: { not: { flag: israel_founded } }
     title: Who guards Jerusalem?
     summary: >-
-      In your world Jerusalem has never belonged to one state. Three years after the last decision on Palestine there is shooting around its holy places, and both sides ask America to act.
+      In your world nobody has ever settled who guards Jerusalem. Less than three years after the last decision on Palestine there is shooting around its holy places, and both sides ask America to act.
     inYourWorld:
       - if: { flag: palestine_one_state_1993 }
         text: The single state of 1993 has one parliament and two police forces. Each guards its own half of the city.
@@ -88,7 +91,7 @@ events:
         A quarrel over a tunnel and a gate has turned into three days of fighting. Pilgrims are due at Easter, Passover and after Ramadan. King Hussein of Jordan, whose family looks after the mosques, has flown to Washington.
       actors: [Bill Clinton, King Hussein of Jordan, the Jewish and Arab leaders of Palestine, the United Nations]
     historiansDebate: >-
-      This is a speculative variant. In 1947 the United Nations wanted to put Jerusalem under international rule, and it never came about. Every peace plan since has had trouble with the city.
+      This is a speculative variant. In 1947 the United Nations wanted to put Jerusalem under international rule, and it never came about. In 2000 the talks between Israel and the Palestinians at Camp David failed over it, among other things.
     whatHappened: >-
       This did not happen. After the war of 1948 Jerusalem was divided between Israel and Jordan. Israel took the eastern part in 1967. In the Oslo Accords of 1993 the question of the city was put off.
     sources:
@@ -128,6 +131,6 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The marines keep the peace for eleven weeks. Then a lorry drives into their barracks, and Congress remembers Beirut. When they leave, each side has better maps of the other's roofs.
+          The marines keep the peace for eleven weeks. Then a lorry drives into their barracks, and Congress asks what they were there for. When they leave, each side has better maps of the other's roofs.
         effects: { USA.stability: -3, world.tension: 3, relations.EGY:USA: -6 }
         setFlags: [jerusalem_marines_1996]

@@ -9,7 +9,7 @@ events:
     regardless: [tito_split]
     title: After Srebrenica
     summary: >-
-      Bosnian Serb forces have taken Srebrenica, a town under UN protection, and are murdering its men and boys. President Clinton and his allies must decide what to do now.
+      Bosnian Serb forces have taken Srebrenica, a town under UN protection, and are murdering its Bosniak men and boys. President Clinton and his allies must decide what to do now.
     inYourWorld:
       - if: { flag: rwanda_reinforced }
         text: >-
@@ -28,14 +28,14 @@ events:
         out. Reports of mass killings are coming in. Another protected town, Žepa, is about to fall, and Goražde may be next.
       actors: [Bill Clinton, Ratko Mladić, Alija Izetbegović, John Major, Jacques Chirac, Bob Dole]
       background: >-
-        The Security Council declared six "safe areas" in 1993, and its members did not send the troops to defend them. Britain and France have soldiers on the ground who can be taken hostage. In Congress a majority wants to end the arms embargo and let
+        The Security Council declared Srebrenica and other besieged towns "safe areas" in 1993, and its members did not send the troops to defend them. Britain and France have soldiers on the ground who can be taken hostage. In Congress many want to end the arms embargo and let
         Bosnia's government defend itself.
     historiansDebate: >-
-      Documents published by the National Security Archive show how reluctant the governments were to back the UN's words with troops and aircraft. How much they knew of the killings while these were going on is still
-      argued. So is what the bombing did: many say that it brought the Serbs to the table, while others point to the defeats on the ground that came at the same time.
+      Documents published by the National Security Archive show how reluctant the governments were to back the UN's words with troops and aircraft. The bombing helped to bring the Bosnian Serbs to the table; so did
+      the defeats that Croatian and Bosnian government troops inflicted on them on the ground at the same time.
     whatHappened: >-
-      More than 8,000 men and boys were murdered. International courts have found that it was genocide. After a shell killed people at a market in Sarajevo on 28 August, NATO bombed Bosnian Serb positions from 30 August to 20 September, while the American envoy
-      Richard Holbrooke went between the capitals. A ceasefire followed in October.
+      More than 8,000 Bosniak men and boys were murdered. International courts have found that it was genocide. After a Bosnian Serb shell killed people at a market in Sarajevo on 28 August, NATO bombed Bosnian Serb positions from 30 August to 20 September, while the American envoy
+      Richard Holbrooke went between the capitals. Peace talks opened in November.
     sources:
       - citation: 'National Security Archive, "Srebrenica Conference Documents Detail Path to Genocide from 1993 to 1995", Electronic Briefing Book No. 519, 1 July 2015'
         url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB519-Srebrenica-conference-documents-detail-path-to-genocide-from-1993-to-1995/
@@ -49,27 +49,33 @@ events:
       - citation: 'Wikipedia, "Operation Deliberate Force"'
         url: https://en.wikipedia.org/wiki/Operation_Deliberate_Force
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Dayton Agreement"'
+        url: https://en.wikipedia.org/wiki/Dayton_Agreement
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Bosnian War"'
+        url: https://en.wikipedia.org/wiki/Bosnian_War
+        accessed: 2026-12-23
     codexLinks: [srebrenica, bill_clinton, richard_holbrooke]
     review: { status: draft }
     options:
       - id: bomb_and_talk
         label: Bomb, and force them to talk
         description: Answer the next attack with a long air campaign, and send an American to make a peace.
-        proposedBy: The allies' governments, which approved the plan in July
+        proposedBy: The allies' governments, which approved the bombing in July, and Washington, which sent the envoy
         historical: true
         plausibility: real
         outcomeText: >-
-          For the graves in the woods around Srebrenica it is too late. But at the end of August the bombs fall for three weeks, the guns are pulled back from Sarajevo, and by October
-          the shooting has stopped.
+          For the graves in the woods around Srebrenica it is too late. But at the end of August the bombs fall for three weeks, the guns are pulled back from Sarajevo, and in November
+          the talking begins.
         effects: { BIH.stability: 5, YUG.stability: -2, relations.USA:YUG: -5, relations.BIH:USA: 15, relations.SUN:USA: -6, world.tension: 1 }
         setFlags: [bosnia_nato_bombing]
         addCasualties: { bosnian_war: 50000 }
       - id: lift_and_leave
         label: End the embargo and bring the UN home
         description: Pull out the peacekeepers and let Bosnia's government buy the weapons it asks for.
-        proposedBy: Senator Bob Dole and a majority in Congress
+        proposedBy: Senator Bob Dole and his supporters in Congress
         plausibility: real
-        plausibilityNote: Congress voted to lift the embargo, and Clinton vetoed it. In the Commons, too, members asked for the embargo to end.
+        plausibilityNote: Congress voted twice to lift the embargo, and Clinton vetoed both resolutions. In the Commons, too, members asked for the embargo to end.
         outcomeText: >-
           The blue helmets go first, and under fire. Then the weapons arrive. The government's army wins back valley after valley for two more years, and in the towns that change hands the neighbours of
           yesterday are driven out again, whoever they are.
@@ -106,12 +112,12 @@ events:
       On an air base in Ohio the presidents of Serbia, Croatia and Bosnia are bargaining over a map. The American mediators must decide what kind of peace to ask for.
     context:
       whyNow: >-
-        The guns have been silent since October. Holbrooke has shut the three delegations up at Dayton, Ohio, since 1 November, away from the press. Nobody knows how long the ceasefire will last if they
+        The guns are quiet for now. Holbrooke has shut the three delegations up at Dayton, Ohio, since 1 November, away from the press. Nobody knows how long that will last if they
         fail.
       actors: [Richard Holbrooke, Slobodan Milošević, Alija Izetbegović, Franjo Tuđman, Warren Christopher]
       background: >-
-        The three sides agreed in September on some principles: Bosnia stays one state on the map, made up of two parts. Everything else is open: the towns, Sarajevo, the way
-        home for those who were driven out. More than two million people have lost their homes. The Bosnian Serb leaders have been charged with war crimes and are not there; Milošević
+        The three sides agreed in September on some principles for a settlement. Nearly everything else is open: the towns, Sarajevo, the way
+        home for those who were driven out. More than two million people have lost their homes. The Bosnian Serb leaders have been charged with war crimes by an international tribunal and are not there; Milošević
         speaks for them.
     historiansDebate: >-
       Dayton ended the killing, and hardly anyone disputes that. Critics say that it rewarded those who had driven people out, because it gave the Serbs a republic of their own on land emptied by
@@ -132,6 +138,12 @@ events:
       - citation: 'Wikipedia, "Peace plans proposed before and during the Bosnian War"'
         url: https://en.wikipedia.org/wiki/Peace_plans_proposed_before_and_during_the_Bosnian_War
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Bosnian War"'
+        url: https://en.wikipedia.org/wiki/Bosnian_War
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Srebrenica massacre"'
+        url: https://en.wikipedia.org/wiki/Srebrenica_massacre
+        accessed: 2026-12-23
     codexLinks: [richard_holbrooke, slobodan_milosevic]
     review: { status: draft }
     options:
@@ -142,8 +154,8 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          It nearly fails on the last morning, over a strip of land and a town called Brčko. Then the three men sign. Soldiers from many countries cross the Sava before the new
-          year, and the guns do not start again.
+          For three weeks they argue over the map. Then the three men sign. Allied soldiers arrive in December, American troops cross the Sava on the last day of the year, and the guns do
+          not start again.
         effects: { BIH.stability: 15, BIH.economy: 5, BIH.freedom: 8, YUG.economy: 3, relations.USA:YUG: 15, relations.BIH:USA: 10, relations.BIH:YUG: 25, world.tension: -5 }
         setFlags: [dayton_peace]
         setCountry: { BIH: { government: one state in two parts } }
@@ -152,12 +164,11 @@ events:
       - id: three_states
         label: A loose union of three republics
         description: Let Serbs, Croats and Bosniaks each have a republic, joined by little more than a name.
-        proposedBy: David Owen and Thorvald Stoltenberg, in their plan of August 1993
-        plausibility: real
+        plausibility: speculative
         plausibilityNote: >-
-          Their map gave 53 per cent of the land to a Serb republic, 30 to a Muslim one and 17 to a Croat one. The Bosniak side rejected it on 29 August 1993.
+          Speculative at this date. David Owen and Thorvald Stoltenberg proposed it in August 1993: their map gave 53 per cent of the land to a Serb republic, 30 to a Muslim one and 17 to a Croat one. The Bosniak side rejected it on 29 August 1993.
         outcomeText: >-
-          The maps are clean at last, and the columns on the roads are longer than before. Belgrade and Zagreb are satisfied. In Sarajevo people ask what they held out
+          The maps are simple at last, and the columns on the roads are longer than before. Belgrade and Zagreb are satisfied. In Sarajevo people ask what they held out
           for, and in every mixed town in Europe the wrong people take note.
         effects: { BIH.stability: 2, BIH.economy: -4, BIH.freedom: -8, relations.USA:YUG: 0, relations.BIH:USA: -20, relations.BIH:YUG: 5, world.tension: 0 }
         setFlags: [bosnia_three_republics]
@@ -168,7 +179,7 @@ events:
         label: Settle for a truce
         description: Freeze the front where it is, and leave the constitution for a later conference.
         plausibility: speculative
-        plausibilityNote: Speculative; an open end was what the mediators tried to avoid.
+        plausibilityNote: Speculative.
         outcomeText: >-
           Everyone can sign this, because it decides nothing. The trenches are dug deeper, no one goes home, and each spring there is shelling somewhere. Congress asks how
           long the soldiers are to stay.
@@ -194,29 +205,32 @@ events:
       - if: { flag: russia_vote_cancelled }
         text: Yeltsin called off Russia's election last year. In Warsaw they say that they knew it all along.
       - if: { flag: russia_zyuganov_president }
-        text: A communist sits in the Kremlin again. He calls the summit a hostile act, and in Warsaw nobody needs more persuading.
+        text: A communist was elected president of Russia last year. In Warsaw nobody needs more persuading.
       - if: { flag: russia_double_elections }
-        text: Russia's parliament, elected in 1994, has voted four times against a larger NATO. Moscow says that no Russian leader could sign what it forbids.
+        text: Russia's parliament, elected in 1994, has voted four times against a larger NATO, and it has not forgiven Yeltsin for the paper he signed in May.
       - if: { flag: bosnia_lift_strike }
         text: America went to war in Bosnia in 1992 against its allies' advice. Some of them want to know what the next member might drag them into.
+      - if: { flag: czechoslovakia_voted_unity }
+        text: Czechoslovakia is still one country, and it asks to come in whole. Some allies would rather have only the Czech half.
       - if: { flag: czechoslovak_confederation }
         text: Prague and Bratislava are still one confederation. The Czechs are welcome, the Slovak leader is not, and nobody knows how to invite half of a country.
       - if: { flag: prague_crackdown_1992 }
         text: Soldiers fired on crowds in Prague only five years ago. Some allies ask how sure one can be of its new government.
     context:
       whyNow: >-
-        The allies agreed in December 1996 to invite new members at this summit. In May Russia signed an agreement with NATO on a permanent joint council. Yeltsin told Clinton in March
-        that moving east was a mistake all the same, and that he signed because it was "a forced step".
-      actors: [Bill Clinton, Boris Yeltsin, Václav Havel, Jacques Chirac, Javier Solana]
+        The allies agreed in December 1996 to invite new members at this summit. Moscow has a new agreement with NATO on a joint council, and says that
+        moving east is a mistake all the same.
+      actors: [Bill Clinton, the Russian president, Václav Havel, Jacques Chirac, Javier Solana]
       background: >-
-        Poland, Hungary and the Czechs ask for protection from what they have known. In 1994 NATO offered every former enemy a "Partnership for Peace" without membership. France wants Romania invited too, and Italy wants Slovenia.
-        The Slovaks have been left out because of the way their leader governs.
+        Poland, Hungary and the government in Prague ask for protection from what they have known. In 1994 NATO offered every former enemy a "Partnership for Peace" without membership. France wants Romania invited too, and Italy wants Slovenia. The
+        allies do not agree.
     historiansDebate: >-
-      Supporters say that enlargement gave a hundred years of insecurity an end and made the new democracies safe. Critics say that it humiliated Russia when Russia was weak and
+      Supporters say that enlargement steadied the new democracies and made them safer. Critics say that it humiliated Russia when Russia was weak and
       helped those who wanted confrontation. American documents show that in 1993 Yeltsin was led to believe that the Partnership would take the place of new
       members. What Moscow was promised, and by whom, is still argued.
     whatHappened: >-
-      NATO invited Poland, Hungary and the Czech Republic on 8 July 1997, and they joined in March 1999. Less than two weeks later NATO began to bomb Serbia over Kosovo. More countries followed from 2004.
+      Yeltsin told Clinton in March 1997 that he would sign the agreement with NATO only because it was "a forced step", and signed it in May. In July NATO invited Poland, Hungary and the Czech
+      Republic, but not Slovakia, because of its prime minister's undemocratic actions. They joined in March 1999, and that same spring NATO bombed Serbia over Kosovo. More countries followed from 2004.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "The Evolution of NATO, 1988–2001"'
         url: https://history.state.gov/milestones/1993-2000/evolution-of-nato
@@ -238,25 +252,26 @@ events:
     options:
       - id: invite_three
         label: Invite three
-        description: Ask Poland, Hungary and the Czechs to join, and leave the door open for others.
+        description: Ask Poland, Hungary and Prague to join, and leave the door open for others.
         proposedBy: President Clinton
         historical: true
         plausibility: real
         outcomeText: >-
-          In Warsaw people cry in the street. In Moscow the newspapers print maps. The new council with Russia meets once a month, and says nothing that anyone remembers.
+          Three countries have their invitation, and the others are told that the door stays open. Moscow protests, and keeps its seat in the new council.
         effects: { POL.stability: 5, HUN.stability: 3, relations.POL:USA: 20, relations.SUN:USA: -10, relations.POL:SUN: -8, world.tension: 2 }
         setFlags: [nato_enlarged]
         setCountry: { POL: { alignment: west, alignmentStrength: 65 }, HUN: { alignment: west, alignmentStrength: 60 } }
       - id: partnership_only
         label: Keep to the Partnership for Peace
         description: Invite nobody for now, and build a security order that Russia belongs to.
-        proposedBy: American officials who had favoured the Partnership in 1993 and 1994
+        proposedBy: Critics of enlargement such as the old diplomat George Kennan
         plausibility: real
         plausibilityNote: >-
-          The Partnership for Peace took in Russia and Ukraine. The National Security Archive describes it as an alternative to enlargement that Washington had set aside by the autumn of 1994.
+          Kennan wrote against enlargement in January 1997. The Partnership took in Russia and Ukraine; the National Security Archive describes it as an alternative
+          that Washington had begun to play down by the autumn of 1994.
         outcomeText: >-
-          Yeltsin embraces everyone he can reach. In Warsaw they do not embrace anyone. The Partnership holds large manoeuvres in which Poles and Russians dig latrines together, and
-          Polish officers quietly ask Berlin what it would do if.
+          In Moscow they open champagne. In Warsaw nobody does. The Partnership holds large manoeuvres in which Poles and Russians dig latrines together, and
+          Polish officers quietly ask the Germans what they would do if.
         effects: { POL.stability: -4, HUN.stability: -2, relations.POL:USA: -15, relations.SUN:USA: 12, world.tension: -3 }
         setFlags: [nato_partnership_only]
       - id: invite_five
@@ -281,7 +296,7 @@ events:
     requires: { all: [{ flag: nato_founded }, { not: { flag: soviet_union_dissolved } }] }
     title: What is NATO for now?
     summary: >-
-      The Soviet Union has not gone away, but it is poorer and weaker than it was. NATO's leaders meet in Madrid and must decide whether to arm, to grow or to talk.
+      The Union in Moscow has not gone away, but it is poorer and weaker than it was. NATO's leaders meet in Madrid and must decide whether to arm, to grow or to talk.
     inYourWorld:
       - if: { flag: union_free_vote_1996 }
         text: The Union held a free election last year. It is hard to be afraid of voters.
@@ -290,14 +305,14 @@ events:
       - if: { flag: union_no_vote_1996 }
         text: Moscow called off its election last year. Its neighbours have not slept well since.
       - if: { flag: caucasus_union_war }
-        text: The Soviet army has been bogged down in Chechnya for two and a half years. It frightens nobody and could do anything.
+        text: The Union's army has been bogged down in Chechnya for two and a half years. It frightens nobody and could do anything.
       - if: { flag: ukraine_independent }
         text: Ukraine is outside the Union now, and lies between two worlds with a very long border on each side.
     context:
       whyNow: >-
-        Budgets everywhere are tight. Treaties on missiles and tanks are running out or are not kept. In central Europe governments want to know which side of the line they are on, and whether there
+        Budgets everywhere are tight. Treaties on missiles and tanks are running out or are not kept. In central Europe people ask whether there
         still has to be a line.
-      actors: [Bill Clinton, the Union's leadership, Helmut Kohl, the governments of central Europe]
+      actors: [Bill Clinton, the Union's leadership, Jacques Chirac, the governments of central Europe]
     historiansDebate: >-
       This is a speculative variant. In real history the Soviet Union ended first, and NATO then had to choose between taking in Moscow's former allies and building an order that included Russia.
       American documents show that both roads were discussed.
@@ -340,9 +355,9 @@ events:
         label: Propose deep cuts on both sides
         description: Offer to halve the armies and warheads in Europe if Moscow does the same.
         plausibility: speculative
-        plausibilityNote: Speculative; the superpowers had agreed on large cuts in real history in 1990 and 1991.
+        plausibilityNote: Speculative.
         outcomeText: >-
-          The inspectors run out of paint for marking old tanks. Whole garrison towns lose their only employer, from Bavaria to the Urals, and get a crane and a sign instead that
+          The inspectors run out of paint for marking old tanks. Whole garrison towns lose their only employer, from Texas to the Urals, and get a crane and a sign instead that
           says what will be built.
         effects: { USA.military: -5, SUN.military: -8, SUN.economy: 3, relations.SUN:USA: 10, world.tension: -4, world.nuclearRisk: -7 }
         setFlags: [alliances_deep_cuts]
