@@ -1,6 +1,6 @@
 countries:
   - { id: USA, name: United States }
-  - { id: SUN, name: Soviet Union, renamed: [{ ifFlag: soviet_union_dissolved, name: Russia }] }
+  - { id: SUN, name: Soviet Union, renamed: [{ ifFlag: soviet_union_dissolved, name: Russia }, { ifFlag: union_refounded_1992, name: Union of Sovereign States }] }
   - { id: GBR, name: United Kingdom }
   - { id: FRA, name: France }
   - { id: DEU, name: West Germany, renamed: [{ ifFlag: germany_neutral_1952, name: Germany }, { ifFlag: germany_unified, name: Germany }] }
@@ -37,7 +37,7 @@ countries:
   - { id: AGO, name: Angola, fromPhase: 5 }
   - { id: IRQ, name: Iraq, fromPhase: 6 }
   - { id: ARG, name: Argentina, fromPhase: 6 }
-  - { id: UKR, name: Soviet Ukraine, renamed: [{ ifFlag: soviet_union_dissolved, name: Ukraine }], fromPhase: 7 }
+  - { id: UKR, name: Soviet Ukraine, renamed: [{ ifFlag: soviet_union_dissolved, name: Ukraine }, { ifFlag: ukraine_independent, name: Ukraine }], fromPhase: 7 }
   - { id: BIH, name: Bosnia and Herzegovina, fromPhase: 7 }
   - { id: RWA, name: Rwanda, fromPhase: 7 }
   - { id: ZAF, name: South Africa, fromPhase: 7 }

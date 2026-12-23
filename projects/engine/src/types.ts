@@ -39,7 +39,7 @@ export interface CountryPatch {
   alignmentStrength?: number;
   government?: string;
   nuclear?: boolean;
-  /** Millions. For a phase `transition` whose worlds hold different borders; otherwise populations follow the phase file. */
+  /** Millions. Only for a change of borders (a union that survives or shrinks); otherwise populations follow the phase file. */
   population?: number;
 }
 
