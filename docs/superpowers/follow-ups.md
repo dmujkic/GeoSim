@@ -162,7 +162,8 @@ Simulated games (history, mostly history, random, always against history) showed
 Open:
 - Still thin: worlds without an American war in Vietnam (seven events of 1963–75 are skipped), and phase 4 in worlds far from history
   (about 14 events instead of 21).
-- Nothing happens between July 1975 and September 1977. China after Mao (1976) would fill the gap.
+- ~~Nothing happens between July 1975 and September 1977.~~ Content 0.12.0 adds China after Mao (October 1976), with a variant for
+  worlds without the Cultural Revolution. Phase 6's transition gives China less, because the event now carries part of it.
 - The simulations cannot say whether the game is fun or clear. That needs people playing it.
 - `content:check` takes about 40 seconds (it was over three minutes): `explore.ts` resumes a path from the event where it
   branches off instead of replaying the phase. Its six warnings are deliberate; see "After the consequences pass", and

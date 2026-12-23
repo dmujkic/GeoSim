@@ -1,0 +1,170 @@
+events:
+  - id: china_after_mao
+    slot: china_after_mao
+    type: anchor
+    window: { from: 1976-10, to: 1976-10 }
+    location: { country: CHN, point: [116.38, 39.91] }
+    decider: CHN
+    requires: { all: [{ flag: prc_proclaimed }, { flag: cultural_revolution }] }
+    title: China after Mao
+    summary: >-
+      Mao is dead. His widow, Jiang Qing, and her three allies from the Cultural Revolution want to rule
+      in his name. Premier Hua Guofeng must decide what to do about them.
+    context:
+      whyNow: >-
+        Mao died on 9 September 1976. At a Politburo meeting in late September Hua attacked the line
+        of the radicals' newspapers, and Jiang Qing demanded to be named party chairman; the meeting
+        ended without a decision. Militia units loyal to the radicals are on alert. On 4 October an
+        article in the Guangming Daily, on the radicals' behalf, warned that anyone who interfered
+        with the principles they said Mao had laid down would "come to no good end".
+      actors: [Hua Guofeng, Jiang Qing, Ye Jianying, Wang Dongxing, Deng Xiaoping]
+      background: >-
+        Zhou Enlai, the Premier, died in January. In April, after crowds mourning him filled Tiananmen
+        Square, Deng Xiaoping was dismissed. Jiang Qing, Zhang Chunqiao, Wang Hongwen and Yao Wenyuan
+        control the press and have a stronghold in Shanghai. Hua has the police behind him, and the
+        old marshal Ye Jianying and Mao's security chief Wang Dongxing are on his side.
+    historiansDebate: >-
+      Hua overthrew the radicals but kept faith with Mao, and blamed the failures of the Cultural
+      Revolution on the four. The party's own verdict of 1981, reached after Deng had pushed him aside,
+      praised him for removing them and faulted him for changing too little. Some scholars think this
+      unfair, and see him as a pragmatist whose policies paved the way for Deng's reforms. Accounts of
+      the night of the arrests differ, even on where the three men were seized.
+    whatHappened: >-
+      On 6 October Zhang, Wang and Yao were called to a meeting in the leadership compound and arrested
+      as they arrived; Jiang Qing was seized at her home. The next day the Politburo made Hua chairman
+      of the party. The coup is usually described as bloodless, and crowds celebrated across the
+      country. The arrests are usually taken as the end of the Cultural Revolution. At their trial in
+      1980–81 the four were accused of persecuting some 750,000 people, of whom more than 34,000 had
+      died. Deng returned to the leadership in 1977, and at the end of 1978 he overtook Hua and began to
+      reform the economy.
+    sources:
+      - citation: 'Wikipedia, "Hua Guofeng"'
+        url: https://en.wikipedia.org/wiki/Hua_Guofeng
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Gang of Four"'
+        url: https://en.wikipedia.org/wiki/Gang_of_Four
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. XVIII, Document 151 (Scowcroft to President Ford on the Chinese leadership after the death of Zhu De, 19 July 1976)'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v18/d151
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1977–1980, Vol. XIII, Document 69 (CIA assessment, "Policy Issues in the Post-Mao Leadership", December 1977)'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v13/d69
+        accessed: 2026-12-23
+    codexLinks: [hua_guofeng, gang_of_four, mao_zedong, deng_xiaoping, zhou_enlai]
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md." }
+    options:
+      - id: arrest
+        label: Arrest them
+        description: >-
+          Call them to a meeting and have Mao's own guards seize them.
+        proposedBy: Hua Guofeng, with Ye Jianying and Wang Dongxing
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          It is over in one night. When the news gets out, crowds celebrate across the country.
+          Hua's portrait goes up beside Mao's, and a new struggle begins almost at once, between Hua
+          and Deng Xiaoping.
+        effects: { CHN.stability: 10, CHN.economy: 3, CHN.freedom: 3, relations.CHN:USA: 2 }
+        setFlags: [gang_of_four_arrested]
+      - id: party_vote
+        label: Remove them by a party vote
+        description: >-
+          Call the Politburo or the Central Committee and vote them out by the rules.
+        proposedBy: Members of Hua's group, before they chose force
+        plausibility: real
+        plausibilityNote: >-
+          Hua and his allies considered a Politburo or Central Committee meeting, but dropped the
+          idea because the four had many supporters on the Central Committee. President Ford's national security
+          adviser had told him in July that the radicals were unlikely to control such a meeting.
+        outcomeText: >-
+          The Central Committee splits, and the four walk out free and warned. In Shanghai their
+          militia hands out rifles. It takes the army until the spring to end it, and this time
+          blood is shed.
+        effects: { CHN.stability: -6, CHN.economy: -3, relations.CHN:USA: -2 }
+        setFlags: [shanghai_rising_1977]
+        later:
+          - { in: 7m, setFlags: [gang_of_four_arrested], effects: { CHN.stability: 8, CHN.economy: 2 } }
+      - id: yield
+        label: Let Jiang Qing take the chair
+        description: >-
+          Give way to Mao's widow and keep the premiership, so that the party stays united.
+        proposedBy: Jiang Qing
+        plausibility: real
+        plausibilityNote: >-
+          At the Politburo meeting of late September Jiang Qing insisted that she be named party
+          chairman.
+        outcomeText: >-
+          Jiang Qing takes Mao's chair, and the campaigns begin again. Universities close, and old
+          officials vanish for a second time. The marshals bear it for a little over a year before
+          they send in their troops and bring back Deng Xiaoping.
+        effects: { CHN.stability: -12, CHN.economy: -4, CHN.freedom: -3, relations.CHN:USA: -8, relations.CHN:SUN: -3, world.tension: 1 }
+        setFlags: [jiang_qing_ruled]
+        later:
+          - { in: 15m, setFlags: [gang_of_four_arrested], effects: { CHN.stability: 12, CHN.economy: 2, CHN.freedom: 2 } }
+
+  - id: china_after_mao_quiet
+    slot: china_after_mao
+    type: variant
+    window: { from: 1976-10, to: 1976-10 }
+    location: { country: CHN, point: [116.38, 39.91] }
+    decider: CHN
+    requires: { all: [{ flag: prc_proclaimed }, { not: { flag: cultural_revolution } }] }
+    title: A quiet succession
+    summary: >-
+      Mao is dead. In your world he never set the young against his own party, and most of the men who
+      ran China beside him are still in their offices. How fast should they change course?
+    context:
+      whyNow: >-
+        In this world Mao kept his last quarrels inside the party, and there were no Red Guards. When
+        he died in September 1976 no faction was ready to fight for his chair. But China is still
+        poor, and the party's leaders disagree about how much of his work to keep.
+      actors: [Deng Xiaoping, Ye Jianying, Li Xiannian]
+    historiansDebate: >-
+      This is a speculative variant. In real history a CIA paper of June 1976 on China's future foreign
+      policy sorted Mao's likely heirs into "moderates" and "ideologues". It thought the moderates would
+      probably come out on top, and expected "less revolution and more realism".
+    whatHappened: >-
+      This did not happen: Mao launched the Cultural Revolution in 1966. After his death on 9 September
+      1976 his widow Jiang Qing demanded the party chairmanship, and Premier Hua Guofeng had her and
+      three allies arrested on 6 October. Deng Xiaoping, dismissed that April, returned in 1977 and
+      became China's real leader at the end of 1978.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. XVIII, Document 148 (CIA paper, "The Foreign Policies of China''s Successor Leadership", June 1976)'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v18/d148
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Hua Guofeng"'
+        url: https://en.wikipedia.org/wiki/Hua_Guofeng
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Gang of Four"'
+        url: https://en.wikipedia.org/wiki/Gang_of_Four
+        accessed: 2026-12-23
+    codexLinks: [mao_zedong, deng_xiaoping, hua_guofeng, gang_of_four]
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md." }
+    options:
+      - id: reform_now
+        label: Open up at once
+        description: >-
+          Let farming families work their own land, buy foreign machines and send students abroad.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; in real history Deng's reforms began at the end of 1978, after two years of
+          struggle over Mao's legacy.
+        outcomeText: >-
+          Markets come back to the villages before Mao's mausoleum is finished. Harvests rise, and
+          foreign salesmen fill the hotels in Beijing. Older comrades mutter that the Chairman would
+          not have stood for it.
+        effects: { CHN.economy: 8, CHN.stability: -2, CHN.freedom: 4, relations.CHN:USA: 6, relations.CHN:SUN: -2 }
+        setFlags: [china_early_reforms]
+      - id: keep_course
+        label: Change as little as possible
+        description: >-
+          Keep Mao's policies, share out his posts and wait.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; in real history Hua promised to uphold Mao's decisions, though he ended the
+          constant campaigns and planned to buy foreign technology on a large scale.
+        outcomeText: >-
+          The portraits stay up and the plans stay the same. The country is calm, and hungry for
+          more than calm.
+        effects: { CHN.stability: 4, CHN.economy: -1 }
+        setFlags: [china_kept_maos_course]

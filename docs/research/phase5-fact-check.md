@@ -66,3 +66,14 @@ only the drafts, the guidelines and the sources. Two claims were flagged and fix
 supported: the coup's date (the FRUS note gives 16 July, Washington time, so the text now says "In July 1973")
 and an unsupported claim that Washington told Kabul it would keep diplomatic relations (now: it kept routine
 working contacts, as FRUS document 6 recommends). All 25 phase 5 events are `ai-verified`.
+
+## China after Mao (content 0.12.0)
+
+One new anchor, `china_after_mao` (October 1976), a variant for worlds without the Cultural Revolution, `china_after_mao_quiet`,
+and two encyclopedia entries, checked by an independent agent that saw only the drafts, the guidelines and the sources. All three
+of the anchor's options are real: the arrests, removal by a party meeting (considered and dropped) and Jiang Qing's demand for the
+chairmanship. The check cut colour no source gave (wine running out in the shops), corrected the scope of a CIA paper on foreign
+policy, added the case for Hua beside the party's verdict of 1981 and the victims named at the trial, and found that phase 6's
+transition already counted China's recovery. The sources disagree on two points, which the texts say or allow for: whether the radicals
+could have controlled a Central Committee meeting, and whether the arrests were entirely bloodless. The fixes were re-checked.
+All 28 phase 5 events are `ai-verified`.

@@ -17,6 +17,14 @@ events:
         text: >-
           China answered Vietnam's invasion of Cambodia with diplomacy in 1979, not war. Deng's army has not
           been tested in battle under his leadership, and no one knows how it will act in the capital.
+      - if: { flag: shanghai_rising_1977 }
+        text: >-
+          In 1977, before Deng led China, the army had to fight the radicals' militia in the streets of
+          Shanghai. The party's elders have not forgotten what it costs to act late.
+      - if: { flag: china_early_reforms }
+        text: >-
+          China began its reforms two years earlier in your world, and prices and hopes have both risen
+          further. The crowds in the square know what they want next.
     context:
       whyNow: >-
         On 15 April students gathered in Tiananmen Square to mark the death of the reformer Hu Yaobang. The
