@@ -36,7 +36,7 @@ Every event explains **why it happened**: the background, the people involved, w
 | Purpose | Learning first; game mechanics serve understanding |
 | Perspective | World desk: crises anywhere in the world |
 | Player role | The **key decider**: each event is played from the side that faced the real decision |
-| Time span | 1945–2001, built in **7 phases** (the owner added the seventh on 2026-12-23; the game first ended in 1991) |
+| Time span | 1945–2001 in **7 phases**; an eighth, 2002–2011, is being written (the owner added both on 2026-12-23; the game first ended in 1991) |
 | Phase start | **Continue my world** (from the previous phase) **or start from history** (the real state of that year) |
 | Alternatives | Mostly options **really debated at the time**, plus occasional, clearly labeled **speculative "what ifs"** |
 | Worlds that drift | Hand-written, fact-checked **variants** of key events, plus rule-based **systemic events** (coups, elections, recessions) |
@@ -69,7 +69,8 @@ Each phase defines its date range, its events and a **historical starting world*
 
 So every phase can be played and tested on its own.
 
-The game ends with the American answer to the attacks of 11 September 2001 and its immediate result. The report after the last
+The game now ends in December 2001, with the American answer to the attacks of 11 September. An eighth phase (2002–2011), which the owner added on
+2026-12-23, is being written (plan 10); then it ends as the last American troops leave Iraq. The report after the last
 phase looks back over the whole game, not forward to later wars.
 
 ### Phase 1 candidate events (finalized during research)

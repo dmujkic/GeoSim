@@ -30,9 +30,10 @@ units:
   - { gwcode: 359, country: SUN, from: 1991-09 }
   - { gwcode: 370, from: 1991-09, ifFlag: soviet_union_dissolved }  # Belarus
   - { gwcode: 370, country: SUN, from: 1991-09 }
-  - { gwcode: 372, from: 1991-10, ifFlag: soviet_union_dissolved }  # Georgia
-  - { gwcode: 372, from: 1992-01, ifFlag: union_refounded_1992 }  # not in the smaller union of 1992
-  - { gwcode: 372, country: SUN, from: 1991-10 }
+  - { gwcode: 372, country: GEO, from: 2002-01 }  # Georgia, a country of its own in the game from phase 8
+  - { gwcode: 372, from: 1991-10, to: 2001-12, ifFlag: soviet_union_dissolved }  # Georgia
+  - { gwcode: 372, from: 1992-01, to: 2001-12, ifFlag: union_refounded_1992 }  # not in the smaller union of 1992
+  - { gwcode: 372, country: SUN, from: 1991-10, to: 2001-12 }
   - { gwcode: 701, from: 1991-11, ifFlag: soviet_union_dissolved }  # Turkmenistan
   - { gwcode: 701, country: SUN, from: 1991-11 }
   - { gwcode: 702, from: 1991-10, ifFlag: soviet_union_dissolved }  # Tajikistan
@@ -164,13 +165,20 @@ units:
   # Other countries
   - { gwcode: 325, country: ITA }  # Italy
   - { gwcode: 290, country: POL }  # Poland
-  - { gwcode: 315, country: CSK }  # Czechoslovakia, until December 1992 in the map data
+  - { gwcode: 315, country: CSK, to: 1992-12 }  # Czechoslovakia, until December 1992 in the map data
   # From 1993 the map data has two states. Where Czechoslovakia was not divided, both are drawn as Czechoslovakia.
   - { gwcode: 316, country: CSK, from: 1993-01, ifFlag: czechoslovakia_divided }  # Czech Republic
   - { gwcode: 316, country: CSK, from: 1993-01, name: Czechoslovakia }
   - { gwcode: 317, from: 1993-01, ifFlag: czechoslovakia_divided }  # Slovakia
   - { gwcode: 317, country: CSK, from: 1993-01, name: Czechoslovakia }
-  - { gwcode: 345, country: YUG }  # Yugoslavia
+  - { gwcode: 345, country: YUG, from: 2003-02, to: 2006-06, ifFlag: serbia_and_montenegro, name: Serbia and Montenegro }
+  - { gwcode: 345, country: YUG, to: 2006-06 }  # Yugoslavia
+  - { gwcode: 340, country: YUG, from: 2006-07, ifFlag: serbia_and_montenegro }  # Serbia
+  - { gwcode: 340, country: YUG, from: 2006-07, name: Yugoslavia }
+  - { gwcode: 341, from: 2006-07, ifFlag: serbia_and_montenegro }  # Montenegro, independent since June 2006
+  - { gwcode: 341, country: YUG, from: 2006-07, name: Yugoslavia }
+  - { gwcode: 347, from: 2008-03, ifFlag: kosovo_independent_1999 }  # Kosovo
+  - { gwcode: 347, country: YUG, from: 2008-03, name: Kosovo }
   # Macedonia, which the map data starts in November 1991: drawn as Yugoslavia until 1992, and after that where it stayed
   - { gwcode: 343, from: 1992-01, ifFlag: yugoslav_wars, name: Macedonia }
   - { gwcode: 343, from: 1992-06, ifFlag: yugoslavia_peaceful_divorce, name: Macedonia }
@@ -208,6 +216,8 @@ units:
   - { gwcode: 713, country: TWN, from: 1950-01 }  # Taiwan
   - { gwcode: 90, country: GTM, from: 1950-01 }   # Guatemala
   - { gwcode: 850, country: IDN }  # Indonesia (Netherlands East Indies)
+  - { gwcode: 860, from: 2002-06, ifFlag: east_timor_freed }  # East Timor, independent since May 2002
+  - { gwcode: 860, country: IDN, from: 2002-06 }
   # Countries new in phase 3
   - { gwcode: 310, country: HUN, from: 1956-01 }  # Hungary
   - { gwcode: 40, country: CUB, from: 1956-01 }  # Cuba
@@ -227,3 +237,6 @@ units:
   # Countries new in phase 7 (Ukraine and Bosnia stand with the Soviet Union and Yugoslavia above)
   - { gwcode: 517, country: RWA, from: 1992-01 }  # Rwanda
   - { gwcode: 560, country: ZAF, from: 1992-01 }  # South Africa
+  - { gwcode: 620, country: LBY, from: 2002-01 }  # Libya
+  - { gwcode: 652, country: SYR, from: 2002-01 }  # Syria
+  - { gwcode: 625, country: SDN, from: 2002-01 }  # Sudan
