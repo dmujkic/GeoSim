@@ -9,6 +9,11 @@ events:
     summary: >-
       Ceaușescu has fallen, but gunfire still echoes through Bucharest. Washington quietly hints that it would
       not object if Soviet troops stepped in. Moscow must decide.
+    inYourWorld:
+      - if: { flag: gdr_borders_sealed }
+        text: >-
+          East Germany has sealed its borders and put its soldiers on the streets. Ceaușescu tells his
+          guests that Berlin has shown how it is done.
     context:
       whyNow: >-
         On 16 December a protest in Timișoara against the eviction of the pastor László Tőkés grew into an

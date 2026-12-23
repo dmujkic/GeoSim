@@ -26,6 +26,26 @@ events:
         text: >-
           In 1990 Moscow let Warsaw and Budapest bargain with their opponents. Slovenes and Croats want more than
           a seat at a round table.
+      - if: { flag: european_security_council_1990 }
+        text: >-
+          Germany was united last year under a new European security order. This is its first real crisis,
+          and its council is meeting without knowing what it may do.
+      - if: { flag: united_germany_neutral }
+        text: >-
+          A united and neutral Germany sits on Yugoslavia's doorstep. It will send no soldiers, and its
+          neighbours cannot agree on whether to send any either.
+      - if: { flag: neutral_germany_mediates }
+        text: >-
+          Neutral Germany has made itself Europe's go-between, and its envoys are already on their way to
+          Belgrade and Ljubljana.
+      - if: { flag: neutral_germany_joins_europe }
+        text: >-
+          Germany is negotiating its way into the European Community, and the Community's governments are
+          watching how it will treat the breakaway republics.
+      - if: { flag: neutral_germany_stays_apart }
+        text: >-
+          Neutral Germany has let it be known that it will stay out of Yugoslavia's quarrel, whatever
+          happens.
     context:
       whyNow: >-
         Slovenia voted overwhelmingly for independence in December 1990, and Croatia in May 1991. Both declared

@@ -162,6 +162,14 @@ events:
         text: >-
           Moscow loosened the reins on its allies in your world. Poland's and Czechoslovakia's delegates in
           Helsinki speak with more of their own voice, and Moscow's hardliners resent every word.
+      - if: { flag: neutral_germany_border_recognised }
+        text: >-
+          Neutral Germany signed away its claim to the lands beyond the Oder and Neisse in 1970. The Final
+          Act's clauses on frontiers only repeat what Berlin has already promised.
+      - if: { flag: neutral_germany_border_open }
+        text: >-
+          Neutral Germany still calls its border with Poland provisional. The clauses on frontiers are the
+          hardest in the whole Final Act, and Warsaw will not sign without them.
     context:
       whyNow: >-
         Talks that began in Helsinki in 1972 and continued in Geneva from 1973 have produced a Final Act, to be

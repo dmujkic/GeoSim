@@ -1,0 +1,82 @@
+events:
+  - id: neutral_germany_1958
+    slot: berlin_1958
+    type: variant
+    window: { from: 1958-11, to: 1958-11 }
+    location: { country: DEU, point: [13.4, 52.52] }
+    decider: DEU
+    requires: { flag: germany_neutral_1952 }
+    title: The country in the middle
+    summary: >-
+      In your world Germany has been united and neutral since 1952. Poland now proposes a Central Europe
+      without nuclear weapons. How should Berlin guard its neutrality?
+    context:
+      whyNow: >-
+        In this world the occupying armies have gone home, and Germany belongs to no bloc. Poland's
+        Foreign Minister, Adam Rapacki, wants a zone in Central Europe where no one may make or keep
+        nuclear weapons. Germany's neighbours, East and West, are watching what kind of army it builds
+        and whom it trades with.
+      actors: [Adam Rapacki, the German government, Nikita Khrushchev]
+      background: >-
+        In this world the neutrality of 1952 was the price of unity. Many Germans think it a bargain;
+        others fear that a neutral country between two camps will be the first battlefield if war
+        comes.
+    historiansDebate: >-
+      This is a speculative variant. In real history the zone's critics in the West feared that it would
+      leave Western Europe exposed to the larger conventional armies of the East. Austria shows another
+      way to be neutral: outside every alliance, but with trade and other ties on both sides.
+    whatHappened: >-
+      This did not happen: Germany stayed divided. Rapacki proposed his zone, covering Poland and both
+      German states, at the United Nations on 2 October 1957, and Czechoslovakia joined the proposal.
+      The Warsaw Pact states supported it; NATO rejected it in December 1957, and West Germany was
+      strongly opposed. Austria had declared its permanent neutrality on 26 October 1955, promising to
+      join no military alliance and to allow no foreign bases.
+    sources:
+      - citation: 'Wikipedia, "Rapacki Plan"'
+        url: https://en.wikipedia.org/wiki/Rapacki_Plan
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Declaration of Neutrality"'
+        url: https://en.wikipedia.org/wiki/Declaration_of_Neutrality
+        accessed: 2026-12-23
+    codexLinks: [nikita_khrushchev]
+    review: { status: draft }
+    options:
+      - id: join_zone
+        label: Join the zone without nuclear weapons
+        description: >-
+          Accept the Polish plan, and with it inspections on German soil.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; in real history West Germany strongly opposed the plan.
+        outcomeText: >-
+          Inspectors take up their posts from the Rhine to the Bug. For the first time since the war
+          Poles sleep a little easier about their western neighbour, and Washington wonders whom its
+          bombs in Europe are now for.
+        effects: { world.tension: -4, world.nuclearRisk: -5, relations.DEU:SUN: 8, relations.DEU:USA: -5, POL.stability: 3 }
+        setFlags: [german_nuclear_free_zone]
+      - id: armed_neutrality
+        label: Build a strong army of its own
+        description: >-
+          Refuse any zone and defend neutrality with a large conscript army, beholden to no one.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; Austria's neutrality law barred alliances and foreign bases, not an army.
+        outcomeText: >-
+          Recruits report to barracks their fathers knew. The army swears to defend neutrality
+          against all comers. In Warsaw, Prague and Paris people count its divisions.
+        effects: { world.tension: 4, DEU.military: 12, DEU.economy: -3, relations.DEU:SUN: -8, relations.DEU:FRA: -8, POL.stability: -3 }
+        setFlags: [germany_armed_neutrality]
+      - id: lean_west
+        label: Stay out of alliances, but trade with the West
+        description: >-
+          Keep a small army, leave the Polish plan unanswered, and tie the economy to Western
+          Europe.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; neutral Austria too kept its economy open to both sides while staying out of
+          alliances.
+        outcomeText: >-
+          German machines and cars fill Western markets, and the country grows rich. Moscow
+          complains that neutrality is becoming a word, but does no more than complain.
+        effects: { world.tension: 1, DEU.economy: 6, DDR.economy: 6, FRA.economy: 2, relations.DEU:USA: 6, relations.DEU:SUN: -5 }
+        setFlags: [neutral_germany_leans_west]

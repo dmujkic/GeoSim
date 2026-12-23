@@ -1,0 +1,91 @@
+events:
+  - id: nasser_unbowed_1957
+    slot: middle_east_1957
+    type: variant
+    window: { from: 1957-01, to: 1957-01 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    requires: { all: [{ any: [{ flag: suez_negotiated }, { flag: suez_accepted }] }, { not: { flag: suez_invasion } }] }
+    title: Nasser without a war
+    summary: >-
+      In your world no foreign army landed in Egypt. Nasser has kept the canal, and his prestige in the
+      Arab world is growing. How should Washington meet him?
+    inYourWorld:
+      - if: { flag: suez_accepted }
+        text: >-
+          Britain accepted the takeover of the canal in 1956. To the Arab world, Nasser has beaten
+          an empire without firing a shot.
+      - if: { flag: suez_negotiated }
+        text: >-
+          London settled the canal dispute at the table in 1956. Nasser got most of what he wanted,
+          and Britain kept a little dignity.
+    context:
+      whyNow: >-
+        In this world Nasser took over the Suez Canal Company in 1956 and got away with it. Arab
+        nationalists everywhere draw the lesson that the West can be defied. Eisenhower's advisers
+        worry that Soviet arms and money will follow Nasser's fame into Syria and Jordan.
+      actors: [Dwight D. Eisenhower, John Foster Dulles, Gamal Abdel Nasser]
+    historiansDebate: >-
+      This is a speculative variant. In real history Eisenhower believed that the Anglo-French failure
+      at Suez had left a power vacuum in the Middle East, which the United States had to fill before the
+      Soviets did. Here Britain still has some of its standing, and the case for an American doctrine is
+      weaker.
+    whatHappened: >-
+      This did not happen. In real history Britain, France and Israel attacked Egypt in the autumn of
+      1956 and were made to withdraw. Eisenhower announced his doctrine in January 1957, and Congress
+      approved it in March: a country threatened by armed aggression from another state could ask for
+      American aid or troops. The United States helped bring the Baghdad Pact about in 1955 but did not
+      join it; in 1958 it joined the pact's military committee.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Eisenhower Doctrine, 1957"'
+        url: https://history.state.gov/milestones/1953-1960/eisenhower-doctrine
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Baghdad Pact"'
+        url: https://en.wikipedia.org/wiki/Baghdad_Pact
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "The Suez Crisis, 1956"'
+        url: https://history.state.gov/milestones/1953-1960/suez
+        accessed: 2026-12-23
+    codexLinks: [dwight_eisenhower, gamal_abdel_nasser, john_foster_dulles]
+    review: { status: draft }
+    options:
+      - id: doctrine
+        label: Promise American aid and troops
+        description: >-
+          Ask Congress for authority to help any Middle Eastern state threatened by
+          communist-controlled aggression.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative in this world; it is the doctrine Eisenhower really announced, but after a war
+          that never came here.
+        outcomeText: >-
+          Congress asks what the emergency is, then agrees. The kings of the region are pleased;
+          Cairo's radio tells its listeners that Washington wants to take over Britain's place.
+        effects: { world.tension: 1, relations.EGY:USA: -6, relations.GBR:USA: 2 }
+        setFlags: [eisenhower_doctrine]
+      - id: join_pact
+        label: Join the Baghdad Pact
+        description: >-
+          Become a full member of the alliance of Turkey, Iraq, Iran, Pakistan and Britain.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; Washington had pressed for the pact but stayed outside it, and only joined
+          its military committee in 1958.
+        outcomeText: >-
+          The flag goes up beside Britain's at the pact's headquarters. Turkey, Iran and Pakistan
+          are delighted. Nasser calls the pact a leash on the Arabs, and in Baghdad young officers
+          agree with him.
+        effects: { world.tension: 3, relations.EGY:USA: -12, relations.EGY:SUN: 8, relations.GBR:USA: 5, TUR.alignmentStrength: 5, PAK.alignmentStrength: 5 }
+        setFlags: [us_in_baghdad_pact]
+      - id: court_nasser
+        label: Come to terms with Nasser
+        description: >-
+          Offer Egypt aid and respect its neutrality, so that it does not need Moscow.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; the administration mostly saw Nasser as a danger to Western interests.
+        outcomeText: >-
+          An American loan reaches Cairo, and Nasser speaks of friendship without strings. London
+          and the conservative Arab monarchies are alarmed.
+        effects: { relations.EGY:USA: 15, relations.EGY:SUN: -5, relations.GBR:USA: -5, EGY.economy: 3 }
+        setFlags: [nasser_courted]

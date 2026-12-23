@@ -101,6 +101,14 @@ events:
         text: >-
           Washington stood by the Shah to the end in your world. In Tehran few doubt that America is behind
           Iraq's invasion.
+      - if: { flag: oil_consumers_pact_1973 }
+        text: >-
+          The oil importers have shared their emergency stocks since the price shock of 1973. The markets
+          are nervous, but no one is panicking yet.
+      - if: { flag: oil_self_sufficiency_1973 }
+        text: >-
+          America set out to do without foreign oil after 1973. It never got there, but its allies depend
+          on the Gulf far more than it does, and they suspect that Washington knows it.
     context:
       whyNow: >-
         Border clashes became a daily occurrence by May 1980. On 17 September Iraq declared the 1975 Algiers

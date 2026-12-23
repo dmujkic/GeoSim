@@ -1,0 +1,314 @@
+events:
+  - id: gdr_exodus_1989
+    slot: berlin_1989
+    type: variant
+    window: { from: 1989-11, to: 1989-11 }
+    location: { country: DDR, point: [13.41, 52.52] }
+    decider: DDR
+    requires: { all: [{ flag: gorbachev_leader }, { flag: germany_divided }, { not: { flag: berlin_wall } }] }
+    title: A state without a wall
+    summary: >-
+      No wall was ever built through Berlin in your world. Now East Germans are leaving through the
+      neighbouring countries, and huge crowds are marching. The Politburo must decide what is left to
+      save.
+    inYourWorld:
+      - if: { flag: berlin_open_border }
+        text: >-
+          Moscow left the sector border in Berlin open in 1961. For almost three decades East
+          Germany has lost its doctors, engineers and teachers through it, one tram ride at a time.
+      - if: { flag: berlin_free_city }
+        text: >-
+          West Berlin has been a free city without Western garrisons since the Soviet ultimatum of
+          1958. It has been a doorway that neither side dared to slam.
+      - if: { flag: berlin_withdrawal }
+        text: >-
+          The Western powers left Berlin in 1948, and the whole city has been under communist rule
+          since. The only way out leads across the fenced border, or through someone else's country.
+    context:
+      whyNow: >-
+        In this world East Germany's rulers never walled in half a city, but they fenced off the long
+        border with West Germany in 1952 and have guarded it ever since. This autumn the flight and
+        the protests have grown together. Erich Honecker has fallen, and his successor, Egon Krenz,
+        knows that Gorbachev will not send tanks.
+      actors: [Egon Krenz, Hans Modrow, Helmut Kohl]
+    historiansDebate: >-
+      This is a speculative variant. In real history an estimated 3.5 million people, a sixth of the
+      population, left East Germany before the Wall went up in 1961, most of them through Berlin. How a
+      state could have lived with that loss for another generation is anyone's guess.
+    whatHappened: >-
+      This did not happen: East Germany closed the border in Berlin in August 1961. On 9 November 1989
+      the government announced that its people could travel, and the crossings in Berlin and along the
+      inner German border were opened. Within months hundreds of thousands had moved west for good, and
+      on 18 March 1990 East Germans voted freely for the first time.
+    sources:
+      - citation: 'Wikipedia, "Inner German border"'
+        url: https://en.wikipedia.org/wiki/Inner_German_border
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Fall of the Berlin Wall"'
+        url: https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-23
+    codexLinks: [mikhail_gorbachev, helmut_kohl, erich_honecker]
+    review: { status: draft }
+    options:
+      - id: open_border
+        label: Open every crossing
+        description: >-
+          Take the guards off the border with West Germany and let people come and go.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative in this world; it is what the East German leadership did in November 1989,
+          half by accident.
+        outcomeText: >-
+          The booms go up from the Baltic to Bavaria. Whole towns drive across for an afternoon, and
+          by Christmas the ruling party is bargaining over its own exit.
+        effects: { world.tension: -5, DDR.stability: -12, DDR.freedom: 25, DDR.alignmentStrength: -20, SUN.stability: -3, relations.DDR:DEU: 15, relations.SUN:USA: 5 }
+        setFlags: [gdr_border_open_1989]
+        later:
+          - in: 4m
+            effects: { DDR.freedom: 35, DDR.alignmentStrength: -30 }
+            setCountry: { DDR: { government: democracy } }
+      - id: treaty_community
+        label: Offer Bonn a partnership of two states
+        description: >-
+          Promise free elections and open the border step by step, in return for West German money
+          and a treaty between equals.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; it is modelled on the talk of a gradual coming together of the two states in
+          the winter of 1989–90.
+        outcomeText: >-
+          Bonn agrees to talk, and to pay. The border opens on a timetable. For a few months it
+          seems that there might be two friendly German states, but the marchers' banners already
+          say something else.
+        effects: { world.tension: -4, DDR.stability: -6, DDR.freedom: 18, DDR.economy: 4, DDR.alignmentStrength: -15, DEU.economy: -1, relations.DDR:DEU: 20 }
+        setFlags: [gdr_border_open_1989, gdr_treaty_community_1989]
+        later:
+          - in: 5m
+            effects: { DDR.freedom: 35, DDR.alignmentStrength: -25 }
+            setCountry: { DDR: { government: democracy } }
+      - id: seal
+        label: Seal every way out
+        description: >-
+          Close the borders with the neighbours as well, and clear the streets.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; East Germany's leaders had such a choice in real history too, and drew back
+          from using force.
+        outcomeText: >-
+          The last roads are shut. The crowds do not go home, and conscripts stand facing their own
+          families with loaded rifles. No help comes from Moscow.
+        effects: { world.tension: 4, DDR.stability: -18, DDR.freedom: -5, SUN.stability: -2, relations.DDR:DEU: -12 }
+        setFlags: [gdr_borders_sealed]
+
+  - id: german_unity_without_nato
+    slot: german_unity_1990
+    type: variant
+    window: { from: 1990-07, to: 1990-07 }
+    location: { country: DEU, point: [7.1, 50.73] }
+    decider: DEU
+    requires: { all: [{ flag: gorbachev_leader }, { flag: germany_divided }, { any: [{ flag: berlin_wall_open }, { flag: gdr_border_open_1989 }] }, { not: { flag: west_germany_in_nato } }] }
+    title: One Germany, but whose friend?
+    summary: >-
+      East Germany has voted for unity. In your world West Germany never became part of the Atlantic
+      alliance, so there is no membership to keep or to give up. Bonn must say where the new Germany
+      will stand.
+    inYourWorld:
+      - if: { flag: gdr_treaty_community_1989 }
+        text: >-
+          East Berlin offered a partnership of two states last winter, and Bonn paid for it. The
+          voters have since made clear that they want one.
+      - if: { flag: edc_ratified }
+        text: >-
+          West German soldiers have worn European uniform since the 1950s. Paris would like to keep
+          it that way, and to know who will command them.
+      - if: { flag: france_blocks_german_army }
+        text: >-
+          France refused in 1954 to accept any West German soldiers, and Bonn has remembered it for
+          thirty-six years.
+    context:
+      whyNow: >-
+        East Germans chose parties that want unification in March 1990, and since 1 July they have
+        been paid in West German marks. The four victors of 1945 still hold rights in Germany, and all
+        of them must agree. In this world the question that worries them is an open one: a country of
+        nearly eighty million people, with no agreed place in anyone's defence plans.
+      actors: [Helmut Kohl, Hans-Dietrich Genscher, Mikhail Gorbachev, Margaret Thatcher]
+    historiansDebate: >-
+      This is a speculative variant. In real history Margaret Thatcher opposed a quick unification, and
+      François Mitterrand had fears of his own. Kohl did not want a neutral Germany, which he believed
+      would destroy NATO and drive France and Britain into an alliance against it; Gorbachev had first
+      called for a Germany that was united but neutral.
+    whatHappened: >-
+      This did not happen: West Germany had been in NATO since 1955, and the united country stayed in
+      it. The treaty that settled Germany's standing limited its army, renounced weapons of mass
+      destruction and confirmed the border with Poland. Unification came on 3 October 1990. That
+      November, in Paris, 34 states of Europe and North America adopted a charter for a new Europe that
+      gave the Helsinki process its first permanent offices.
+    sources:
+      - citation: 'Wikipedia, "German reunification"'
+        url: https://en.wikipedia.org/wiki/German_reunification
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Charter of Paris for a New Europe"'
+        url: https://en.wikipedia.org/wiki/Charter_of_Paris_for_a_New_Europe
+        accessed: 2026-12-23
+    codexLinks: [helmut_kohl, mikhail_gorbachev, margaret_thatcher, nato]
+    review: { status: draft }
+    options:
+      - id: western_defence
+        label: Seek a place in the West's defence
+        description: >-
+          Ask the Western powers for a mutual defence treaty covering the whole of Germany.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; it comes closest to the real outcome, in which a united Germany stayed in the
+          Western alliance.
+        outcomeText: >-
+          Washington, London and Paris sign, with relief. Moscow takes West German money and lets it
+          happen, but in the General Staff they say that Gorbachev has sold the victory of 1945.
+        effects: { world.tension: -1, DEU.alignmentStrength: 15, SUN.stability: -5, SUN.economy: 2, relations.DEU:USA: 10, relations.DEU:SUN: 3 }
+        setFlags: [united_germany_western]
+        later:
+          - in: 3m
+            setFlags: [germany_unified]
+            clearFlags: [germany_divided]
+            effects: { DEU.economy: -3, DDR.stability: 30, DDR.economy: 25, DDR.freedom: 10 }
+            setCountry: { DDR: { government: part of united Germany, alignment: west, alignmentStrength: 80 } }
+      - id: neutral_unity
+        label: Accept neutrality
+        description: >-
+          Promise to join no alliance and to allow no foreign troops, in return for a quick Soviet
+          withdrawal.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; Gorbachev had first called for a united but neutral Germany, and Kohl was
+          against it.
+        outcomeText: >-
+          The Soviet divisions leave faster than anyone planned, and the last Western soldiers go
+          home as well. Germany is whole and bound to no one. Its neighbours smile for the cameras
+          and begin to talk to each other.
+        effects: { world.tension: -4, world.nuclearRisk: -2, DEU.alignmentStrength: -30, relations.DEU:SUN: 15, relations.DEU:USA: -8, relations.DEU:FRA: -6 }
+        setCountry: { DEU: { alignment: nonaligned } }
+        setFlags: [united_germany_neutral]
+        later:
+          - in: 3m
+            setFlags: [germany_unified]
+            clearFlags: [germany_divided]
+            effects: { DEU.economy: -3, DDR.stability: 30, DDR.economy: 25, DDR.freedom: 10 }
+            setCountry: { DDR: { government: part of united Germany, alignment: nonaligned, alignmentStrength: 40 } }
+      - id: european_security
+        label: Put Germany under a European roof
+        description: >-
+          Tie unification to a new security order for all of Europe, with the Soviet Union inside
+          it.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; the Paris summit of November 1990 gave the Helsinki process permanent
+          offices, but it did not replace any alliance.
+        outcomeText: >-
+          Foreign ministers from Lisbon to Moscow agree to a council, a staff and a promise to
+          settle quarrels together. No one is sure that it would work in a real crisis, and no one
+          wants to be the first to say so.
+        effects: { world.tension: -5, SUN.stability: 1, DEU.alignmentStrength: -8, relations.DEU:SUN: 12, relations.SUN:USA: 5 }
+        setFlags: [european_security_council_1990]
+        later:
+          - in: 3m
+            setFlags: [germany_unified]
+            clearFlags: [germany_divided]
+            effects: { DEU.economy: -3, DDR.stability: 30, DDR.economy: 25, DDR.freedom: 10 }
+            setCountry: { DDR: { government: part of united Germany, alignment: west, alignmentStrength: 60 } }
+
+  - id: neutral_germany_1990
+    slot: german_unity_1990
+    type: variant
+    window: { from: 1990-07, to: 1990-07 }
+    location: { country: DEU, point: [13.4, 52.52] }
+    decider: DEU
+    requires: { all: [{ flag: germany_neutral_1952 }, { flag: gorbachev_leader }] }
+    title: Neutral between what?
+    summary: >-
+      Your Germany has been united and neutral since 1952. Now Gorbachev is loosening Moscow's hold on
+      its neighbours, and the two camps it stood between are changing. What is neutrality for?
+    inYourWorld:
+      - if: { flag: neutral_germany_border_open }
+        text: >-
+          Germany never recognised its border with Poland. Warsaw, freer by the month, says that
+          this must be settled first.
+      - if: { flag: neutral_germany_border_recognised }
+        text: >-
+          Germany recognised its border with Poland in 1970. Few neighbours in Europe trust each
+          other more today.
+      - if: { flag: germany_armed_neutrality }
+        text: >-
+          The large army Germany built to guard its neutrality is still there. No one is sure any
+          more whom it is meant to stop.
+    context:
+      whyNow: >-
+        In this world Germany gave up alliances for unity, and for nearly forty years it has lived
+        between two armed camps. With Gorbachev in the Kremlin the danger is fading, and with it the
+        reason for standing apart. Industry wants a seat in Brussels; Germany's eastern neighbours
+        want its money; and many citizens are proud of having taken no side.
+      actors: [the German government, Mikhail Gorbachev, François Mitterrand]
+    historiansDebate: >-
+      This is a speculative variant. In real history Austria, Sweden and Finland, all neutral in the
+      Cold War, held back from the European Union because its common foreign and security policy seemed
+      incompatible with neutrality, an obstacle that fell away as the Cold War ended.
+    whatHappened: >-
+      This did not happen: Germany was divided until 3 October 1990. Neutral Austria applied to join the
+      European Community in July 1989, before the Berlin Wall fell, and entered the European Union
+      together with Finland and Sweden on 1 January 1995. In November 1990 a summit in Paris adopted a
+      charter for a new Europe, with a Conflict Prevention Centre in Vienna.
+    sources:
+      - citation: 'Wikipedia, "1995 enlargement of the European Union"'
+        url: https://en.wikipedia.org/wiki/1995_enlargement_of_the_European_Union
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Charter of Paris for a New Europe"'
+        url: https://en.wikipedia.org/wiki/Charter_of_Paris_for_a_New_Europe
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "German reunification"'
+        url: https://en.wikipedia.org/wiki/German_reunification
+        accessed: 2026-12-23
+    codexLinks: [mikhail_gorbachev]
+    review: { status: draft }
+    options:
+      - id: join_europe
+        label: Apply to join the European Community
+        description: >-
+          Keep out of military alliances but enter Western Europe's economic and political union.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; it follows the road neutral Austria took when it applied in July 1989.
+        outcomeText: >-
+          Brussels has never had an applicant so large. Paris drives a hard bargain, but the talks
+          begin, and German firms are already printing European price lists.
+        effects: { world.tension: -1, DEU.economy: 5, FRA.economy: 2, relations.DEU:FRA: 8, relations.DEU:SUN: -3 }
+        setFlags: [neutral_germany_joins_europe]
+      - id: mediator
+        label: Become the go-between
+        description: >-
+          Host the talks, lend to the East, and make neutral Germany the place where Europe settles
+          its quarrels.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; in real history the Paris summit of November 1990 put a Conflict Prevention
+          Centre in neutral Austria's capital.
+        outcomeText: >-
+          Delegations fill the hotels of Berlin. German credits keep more than one Eastern
+          government afloat, and when trouble starts anywhere in Europe, the telephone rings there
+          first.
+        effects: { world.tension: -4, DEU.economy: -2, POL.economy: 3, HUN.economy: 3, SUN.economy: 2, relations.DEU:SUN: 10 }
+        setFlags: [neutral_germany_mediates]
+      - id: stay_apart
+        label: Change nothing
+        description: >-
+          Neutrality brought unity and peace. Keep it, and stay out of other people's upheavals.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; neutrality can become part of how a country sees itself, as it did in
+          Austria.
+        outcomeText: >-
+          The speeches praise forty years of good sense. Investors look elsewhere, and the new
+          governments to the east learn not to expect much from the rich country next door.
+        effects: { DEU.stability: 2, DEU.economy: -2, POL.economy: -2, relations.DEU:POL: -5 }
+        setFlags: [neutral_germany_stays_apart]

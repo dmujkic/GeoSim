@@ -9,7 +9,7 @@ events:
     inYourWorld:
       - if: { flag: middle_east_left_to_britain }
         text: >-
-          Washington left the region to Britain after Suez, so no American doctrine stands behind Chamoun's
+          Washington left the region to Britain in 1957, so no American doctrine stands behind Chamoun's
           appeal. A landing would be a sharp change of course.
       - if: { flag: nasser_courted }
         text: >-
@@ -17,12 +17,21 @@ events:
           in Lebanon would put all of that at risk.
       - if: { flag: middle_east_treaties }
         text: >-
-          After Suez, Washington chose formal treaties over a doctrine. Chamoun's appeal is the first test of
+          In 1957 Washington chose formal treaties over a doctrine. Chamoun's appeal is the first test of
           whom those treaties really cover.
       - if: { flag: suez_negotiated }
         text: >-
           Britain settled the canal dispute at the table in 1956 instead of by force. Nasser's prestige is
           high, but the West's standing in the Arab world has suffered less.
+      - if: { flag: us_in_baghdad_pact }
+        text: >-
+          The United States joined the Baghdad Pact last year, and the coup has just struck down the
+          pact's Arab member. If Washington does nothing now, its other allies in the region will draw
+          their own conclusions.
+      - if: { all: [{ flag: eisenhower_doctrine }, { not: { flag: suez_invasion } }] }
+        text: >-
+          Congress promised help against communist aggression in 1957, although no war had made it urgent.
+          Chamoun's appeal is the first time that anyone has asked Washington to keep its word.
     context:
       whyNow: >-
         Lebanon has been in political crisis since May 1958. In July a bloody coup in Iraq killed the
@@ -170,6 +179,7 @@ events:
         setFlags: [offshore_islands_given_up]
 
   - id: berlin_ultimatum
+    slot: berlin_1958
     type: anchor
     window: { from: 1958-11, to: 1958-11 }
     location: { country: DDR, point: [13.4, 52.52] }

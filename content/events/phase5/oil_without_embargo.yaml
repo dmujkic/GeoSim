@@ -1,0 +1,92 @@
+events:
+  - id: oil_price_1973
+    slot: oil_1973
+    type: variant
+    window: { from: 1973-12, to: 1973-12 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    requires: { not: { flag: yom_kippur_airlift } }
+    title: The end of cheap oil
+    summary: >-
+      No Arab embargo followed the autumn of 1973 in your world, but the oil producers have learned
+      their strength. Their meeting in Vienna has more than doubled the price of a barrel. How should
+      Washington respond?
+    inYourWorld:
+      - if: { flag: yom_kippur_no_airlift }
+        text: >-
+          Washington held back its weapons when Egypt and Syria attacked Israel in October, so the
+          Arab producers have no quarrel with it. They raised the price all the same.
+    context:
+      whyNow: >-
+        America's own oil output peaked in 1970, and imports are climbing. In this world no embargo
+        closed the taps. The producers have simply found that the world will pay, and in December 1973
+        they raise the price to $11.65 a barrel. It was about $3 in the autumn.
+      actors: [Richard Nixon, Henry Kissinger, the oil producers' ministers]
+    historiansDebate: >-
+      How much the embargo itself mattered is disputed. Roy Licklider argued that the lasting changes
+      came from the producers' price rise, not from the embargo. The historian Giuliano Garavini holds
+      that the Shah of Iran, more than Saudi Arabia's King Faisal, was responsible for the oil shock.
+    whatHappened: >-
+      In real history both came together. On 16 October 1973, in the middle of the Arab–Israeli war, the
+      Gulf producers raised the price, and Arab states then embargoed the United States for resupplying
+      Israel. In late December the producers, pressed above all by Iran, set the price at $11.65; Saudi
+      Arabia's King Faisal opposed the rise. Washington announced Project Independence, a plan for
+      energy self-sufficiency, and in November 1974 the International Energy Agency was founded in Paris
+      to protect its members against future shocks. France stayed out.
+    sources:
+      - citation: 'Wikipedia, "1973 oil crisis"'
+        url: https://en.wikipedia.org/wiki/1973_oil_crisis
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "Oil Embargo, 1973–1974"'
+        url: https://history.state.gov/milestones/1969-1976/oil-embargo
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "International Energy Agency"'
+        url: https://en.wikipedia.org/wiki/International_Energy_Agency
+        accessed: 2026-12-23
+    codexLinks: [richard_nixon, henry_kissinger]
+    review: { status: draft }
+    options:
+      - id: consumers_pact
+        label: Unite the oil importers
+        description: >-
+          Bring the importing countries into one agency that shares stocks in an emergency and
+          bargains together.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative in this world; the real International Energy Agency was founded after the
+          embargo, in November 1974.
+        outcomeText: >-
+          The importers sign, though France stays away. The price does not fall, but tanks fill up
+          across the industrial world, and the next shock will find it better prepared.
+        effects: { USA.economy: -5, GBR.economy: -2, JPN.economy: -2, DEU.economy: -1, relations.FRA:USA: -4 }
+        setFlags: [oil_consumers_pact_1973]
+      - id: producer_deals
+        label: Make special deals with the producers
+        description: >-
+          Offer weapons, factories and friendship to the big producers in return for steady
+          supplies.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; in real history Japan, France and Britain hurried to the producers in search
+          of bilateral deals.
+        outcomeText: >-
+          Contracts are signed for tanks, dams and jet fighters. The oil keeps flowing at the new
+          price, and the money comes back as orders for arms. Washington's fortunes are now tied to
+          its new customers' thrones.
+        effects: { USA.economy: -4, IRN.military: 8, IRN.economy: 5, IRN.stability: -4, relations.IRN:USA: 10, world.tension: 1 }
+        setFlags: [oil_producer_deals_1973]
+      - id: self_sufficiency
+        label: Go it alone
+        description: >-
+          Launch a crash programme for American energy: drilling, coal, nuclear power and lower
+          speed limits.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative in this world; it follows Project Independence, which Washington announced
+          during the embargo.
+        outcomeText: >-
+          Americans drive slower and turn the heating down, and the drills go north to Alaska.
+          Self-sufficiency stays far off, but the allies notice that Washington thought of itself
+          first.
+        effects: { USA.economy: -6, USA.stability: -2, JPN.economy: -4, GBR.economy: -3, FRA.economy: -3, relations.JPN:USA: -4 }
+        setFlags: [oil_self_sufficiency_1973]

@@ -129,6 +129,7 @@ events:
         setFlags: [joint_force_egypt]
 
   - id: oil_embargo
+    slot: oil_1973
     type: anchor
     window: { from: 1973-11, to: 1973-11 }
     location: { country: USA, point: [-77.04, 38.9] }

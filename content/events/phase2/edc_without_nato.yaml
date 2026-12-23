@@ -1,0 +1,98 @@
+events:
+  - id: edc_without_nato
+    slot: edc_1954
+    type: variant
+    window: { from: 1954-08, to: 1954-08 }
+    location: { country: FRA, point: [2.35, 48.86] }
+    decider: FRA
+    requires: { all: [{ flag: germany_divided }, { not: { flag: nato_founded } }] }
+    title: Europe's own army?
+    summary: >-
+      No Atlantic treaty was signed in your world, and no American promise protects Western Europe. The
+      treaty for a European Defence Community, with West German soldiers in a European army, comes
+      before the French National Assembly.
+    inYourWorld:
+      - if: { flag: aid_without_alliance }
+        text: >-
+          Because Washington sent weapons in 1949 but no treaty, French officers have American guns
+          and no American word.
+      - if: { flag: western_union_pact }
+        text: >-
+          The compact Western European alliance of 1949 has American goodwill behind it, but no
+          American commitment. Without West Germany, its generals say, it cannot hold the line.
+    context:
+      whyNow: >-
+        In this world Washington never bound itself to defend Western Europe. A European army would
+        have to stand without an American command above it, and France would have to share it with
+        West Germany nine years after the war. The treaty was signed in Paris in May 1952 by France,
+        West Germany, Italy, Belgium, the Netherlands and Luxembourg.
+      actors: [Pierre Mendès France, Konrad Adenauer]
+    historiansDebate: >-
+      This is a speculative variant. In real history the plan was a French answer to the American call
+      for West German rearmament: a way to use German soldiers without a German army. By 1954 Stalin was
+      dead, the war in Korea was over, and fear of a new war had faded.
+    whatHappened: >-
+      This did not happen: in real history the North Atlantic Treaty was signed in 1949, and the
+      European army was to work beside it. On 30 August 1954 the National Assembly voted 319 to 264,
+      with 31 abstentions, to postpone ratification indefinitely. That autumn conferences in London and
+      Paris agreed that West Germany would enter NATO and that West Germany and Italy would join the
+      Brussels Treaty, which became the Western European Union.
+    sources:
+      - citation: 'Wikipedia, "Treaty establishing the European Defence Community"'
+        url: https://en.wikipedia.org/wiki/Treaty_establishing_the_European_Defence_Community
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "London and Paris Conferences"'
+        url: https://en.wikipedia.org/wiki/London_and_Paris_Conferences
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "North Atlantic Treaty Organization (NATO), 1949"'
+        url: https://history.state.gov/milestones/1945-1952/nato
+        accessed: 2026-12-23
+    codexLinks: [konrad_adenauer, pierre_mendes_france]
+    review: { status: draft }
+    options:
+      - id: ratify
+        label: Ratify the European army
+        description: >-
+          Put French, West German, Italian and Benelux soldiers under one European authority, with
+          no American guarantee behind it.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; the treaty was real, but it was written for a Europe that already had an
+          American guarantee.
+        outcomeText: >-
+          By a handful of votes the treaty passes. With no one else to rely on, Western Europe
+          starts to build an army of its own, and Paris and Bonn find themselves bound together
+          sooner than either expected.
+        effects: { FRA.stability: -4, DEU.alignmentStrength: 8, FRA.alignmentStrength: 3, FRA.military: 4, world.tension: 2 }
+        setFlags: [edc_ratified]
+      - id: ask_america
+        label: Ask Washington for a treaty after all
+        description: >-
+          Shelve the European army and propose that the United States join Western Europe, West
+          Germany included, in an Atlantic alliance.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; in real history the Atlantic treaty came first, and West Germany was let into
+          it once the European army had failed.
+        outcomeText: >-
+          Five years late, Washington says yes. An Atlantic treaty is signed before the year is out,
+          and West Germany is promised a place in it. Moscow calls it the encirclement it has always
+          warned of.
+        effects: { world.tension: 5, FRA.alignmentStrength: 8, GBR.alignmentStrength: 3, relations.FRA:USA: 8, relations.SUN:USA: -8 }
+        setFlags: [edc_rejected]
+        later:
+          - { in: 2m, setFlags: [nato_founded] }
+          - { in: 8m, setFlags: [west_germany_in_nato], effects: { DEU.alignmentStrength: 8 } }
+      - id: refuse
+        label: Refuse any German soldiers
+        description: >-
+          Reject the treaty and insist that West Germany stay disarmed.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; many French deputies feared West German rearmament in any form.
+        outcomeText: >-
+          The Assembly cheers and sings. But without an American promise, a European army or German
+          soldiers, Western Europe's defence rests on hope, and Bonn begins to wonder who its
+          friends are.
+        effects: { FRA.stability: 1, DEU.alignmentStrength: -8, FRA.alignmentStrength: -5, world.tension: -1, relations.DEU:FRA: -10 }
+        setFlags: [edc_rejected, france_blocks_german_army]
