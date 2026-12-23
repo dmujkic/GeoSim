@@ -11,15 +11,16 @@ events:
       Yitzhak Rabin has been shot dead at a peace rally by an Israeli who wanted to stop the Oslo Accords. Shimon Peres takes his place. He must decide how to carry the peace on.
     context:
       whyNow: >-
-        Rabin was killed in Tel Aviv on 4 November 1995, in front of a crowd of more than 100,000. In September he had signed a second accord, under which Israeli troops are to leave the main towns of the West Bank. Elections are due in a
+        Rabin was killed in Tel Aviv on 4 November 1995, in front of a crowd of more than 100,000. In September he had signed a second accord, under which parts of the West Bank pass to Palestinian
+        control. Elections are due in a
         year.
       actors: [Shimon Peres, Benjamin Netanyahu, Yasser Arafat, Yigal Amir]
       background: >-
-        The country is in shock, and Peres is far ahead in the polls. The right opposes the accords and has been accused of letting hatred of Rabin grow. Hamas rejects them too. For the first time Israelis will
+        The country is in shock. The right opposes the accords and has been accused of letting hatred of Rabin grow. Hamas rejects them too. For the first time Israelis will
         elect their prime minister directly.
     historiansDebate: >-
-      Did the murder end the peace, or was it failing already? Some think that Rabin alone could have carried the country through what came next. Others point out that the hardest questions, Jerusalem, the
-      refugees and the settlements, had not been touched when he died.
+      Did the murder end the peace, or did the bombings that followed? The Office of the Historian names both. The hardest questions, borders, refugees and Jerusalem, had
+      not been settled when he died.
     whatHappened: >-
       Peres kept to the accords, and in February 1996 he brought the election forward from the autumn to May. In February and March Hamas bombers killed dozens of people on buses and in the streets. On 29 May Netanyahu won by less than one per cent of the
       votes.
@@ -49,7 +50,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The soldiers leave Nablus and Bethlehem before Christmas, and there is dancing. Then the buses explode in Jerusalem and Tel Aviv. The lead of twenty points melts, and in May the man who wins is the one
+          The soldiers begin to leave the towns. Then bombs go off in Jerusalem, Ashkelon and Tel Aviv. The lead of twenty points melts, and in May the man who wins is the one
           who promised safety first.
         effects: { ISR.stability: -4, relations.ISR:USA: 2, world.tension: 1 }
         setFlags: [israel_voted_may_1996]
@@ -57,7 +58,7 @@ events:
         label: Call an election at once
         description: Go to the voters within ninety days, while the shock is fresh.
         plausibility: speculative
-        plausibilityNote: Speculative; Peres was well ahead in the polls, but he waited until February to call the election.
+        plausibilityNote: Speculative; Peres called the election only in February 1996, when he was well ahead in the polls.
         outcomeText: >-
           Peres wins, by more than anyone in his party has won for years. He is told that he has won with a dead man's votes. The bombs come in the spring all the same, but the talks on the last questions have begun and are not
           called off.
@@ -65,13 +66,12 @@ events:
         setFlags: [israel_peres_mandate]
       - id: pause
         label: Stop and heal the country first
-        description: Freeze the withdrawals, bring the right into the government and hold the elections in the autumn.
+        description: Freeze the withdrawals, calm the country and hold the elections in the autumn.
         proposedBy: Israel's right, whose leaders rejected any withdrawal
         plausibility: real
-        plausibilityNote: Likud's leaders and the religious right opposed giving up any of the land. Bringing them into the government is speculative.
+        plausibilityNote: Likud's leaders and the religious right opposed giving up any of the land; a freeze by Peres after the murder is speculative.
         outcomeText: >-
-          In the Knesset old enemies shake hands. In Ramallah the soldiers who were to leave are still there at New Year, and Arafat's policemen have nothing to police. Yigal Amir reads about it in
-          prison.
+          In the Knesset old enemies shake hands. In Ramallah the soldiers who were to leave are still there at New Year, and Arafat's policemen have nothing to police. Many ask whether the murderer has got what he wanted.
         effects: { ISR.stability: 3, relations.ISR:USA: -5, relations.EGY:ISR: -8, world.tension: 2 }
         setFlags: [oslo_frozen_1995]
 
@@ -81,7 +81,7 @@ events:
     window: { from: 1996-03, to: 1996-03 }
     location: { country: TWN, point: [119.9, 24.3] }
     decider: USA
-    requires: { flag: prc_proclaimed }
+    requires: { all: [{ flag: prc_proclaimed }, { flag: us_china_relations }] }
     title: Missiles near Taiwan
     summary: >-
       Taiwan is about to elect its president for the first time, and China is firing missiles into the sea off its two main ports. President Clinton must decide how to
@@ -92,24 +92,22 @@ events:
           American bombs on North Korea in 1994 brought nine days of war. Nobody in Washington or Beijing has forgotten how it began.
       - if: { flag: north_korea_sanctioned }
         text: China let the sanctions on North Korea pass in 1994, and thinks that Washington owes it something.
-      - if: { not: { flag: us_china_relations } }
-        text: Washington and Beijing still have no embassies in each other's capitals. Messages go through third countries and arrive late.
       - if: { not: { flag: soviet_union_dissolved } }
         text: Moscow watches with interest. For once the quarrel in Asia is not its own.
     context:
       whyNow: >-
-        On 8 March 1996 missiles landed 20 to 30 miles from Keelung and Kaohsiung, the ports through which most of the island's trade passes. More tests and large exercises have been announced to last past the vote
-        on 23 March.
-      actors: [Bill Clinton, Jiang Zemin, Lee Teng-hui, William Perry]
+        On 8 March 1996 missiles landed 20 to 30 miles from Keelung and Kaohsiung, the ports through which most of the island's trade passes. More tests and live-fire exercises have been announced for the days before the
+        vote on 23 March.
+      actors: [Bill Clinton, China's leaders, Lee Teng-hui]
       background: >-
         Beijing regards Taiwan as part of China. It suspects President Lee Teng-hui of wanting independence, and it was furious when Washington let him visit his old university in America in 1995.
-        For the people of Taiwan the vote is the last step from one-party rule to democracy. The United States sells Taiwan arms and has never said plainly whether it would fight for it.
+        For the people of Taiwan the vote is the last step from one-party rule to democracy. The United States sells Taiwan arms, and nobody knows for certain whether it would fight for it.
     historiansDebate: >-
-      In America the carriers were seen as a warning that worked. In China the lesson drawn was that its forces must one day be able to keep such ships away. Whether Beijing ever meant to do more than frighten the
-      voters is doubtful: it had sent word that it did not plan to invade.
+      China's army concluded that it had no means to stop such ships, and began a long programme to modernise. Whether Beijing ever meant to do more than frighten the voters is
+      doubtful: in 1995 it had sent word that it did not plan to invade.
     whatHappened: >-
-      Washington sent the aircraft carrier Independence and then the Nimitz with their escorts, the largest American show of force in Asia since the Vietnam War. The exercises ended without an attack. On 23 March Lee won with 54 per cent
-      of the votes, more than expected.
+      Washington sent the aircraft carrier Independence and then the Nimitz with their escorts. China announced
+      further exercises, which ended without an attack. On 23 March Lee won with a majority; the crisis had raised him by about five points in the polls.
     sources:
       - citation: 'House of Commons, "Taiwan", Hansard, 13 March 1996'
         url: https://api.parliament.uk/historic-hansard/commons/1996/mar/13/taiwan
@@ -123,31 +121,30 @@ events:
       - id: two_carriers
         label: Send two carrier groups
         description: Put two aircraft carriers and their escorts near the island until the vote is over.
-        proposedBy: Defence Secretary William Perry
+        proposedBy: The Clinton administration
         historical: true
         plausibility: real
         outcomeText: >-
-          The ships stay out of sight and in every headline. Taiwan votes, the exercises end on time, and Chinese admirals go home to ask for a different navy.
+          The ships are in every headline. Taiwan votes, the exercises end on time, and Chinese admirals go home to ask for a different navy.
         effects: { TWN.stability: 3, TWN.freedom: 8, relations.CHN:USA: -10, relations.TWN:USA: 10, CHN.military: 4, world.tension: 2 }
         setFlags: [taiwan_carriers_sent]
       - id: quiet_talks
         label: Ask for restraint, and send no ships
         description: Leave the navy where it is, speak to Beijing in private and join Europe in calling for calm.
-        proposedBy: The British government and the European Union, which urged restraint on all sides
+        proposedBy: British and other European governments, which urged restraint on all sides
         plausibility: real
-        plausibilityNote: British ministers put restraint first in Parliament on 13 March, although they also welcomed the American ships.
+        plausibilityNote: A British minister urged restraint in Parliament on 13 March, but welcomed the American ships; sending none is speculative.
         outcomeText: >-
-          The envoy is given tea and a lecture. The exercises run their full length, and so does the panic at Taipei's stock exchange. Taiwan votes for Lee by a smaller margin, and Tokyo and Seoul
-          want to know what America's promises are worth.
+          The envoy is given tea and a lecture. The exercises run their full length, and so does the panic at Taipei's stock exchange. Taiwan votes for Lee by a smaller margin, and Tokyo and Manila want to know what America's promises are worth.
         effects: { TWN.stability: -5, TWN.economy: -4, TWN.freedom: 6, relations.CHN:USA: 5, relations.TWN:USA: -18, relations.JPN:USA: -6, world.tension: 1 }
         setFlags: [taiwan_quiet_talks]
       - id: open_guarantee
         label: Promise to defend the island
-        description: Say in public what was always left open, that an attack on Taiwan means war with America.
+        description: Say in public that an attack on Taiwan means war with America.
         plausibility: speculative
-        plausibilityNote: Speculative; Washington had left the question open on purpose, and did so again.
+        plausibilityNote: Speculative; Washington sent ships in real history, but made no such promise.
         outcomeText: >-
-          Taipei cheers, and President Lee begins to use the word "state" more often. Beijing recalls its ambassador, buys submarines in Russia and stops talking to Washington about anything for two years.
+          Taipei cheers, and President Lee begins to use the word "state" more often. Beijing recalls its ambassador, buys submarines from Moscow and stops talking to Washington about anything for two years.
         effects: { TWN.stability: 2, TWN.freedom: 8, relations.CHN:USA: -25, relations.TWN:USA: 20, CHN.military: 6, world.tension: 6, world.nuclearRisk: 3 }
         setFlags: [taiwan_guaranteed]
 
@@ -160,7 +157,7 @@ events:
     requires: { all: [{ flag: soviet_union_dissolved }, { flag: saur_revolution }, { flag: india_partitioned }] }
     title: The Taliban in Kabul
     summary: >-
-      After years of civil war a movement of religious students has taken Kabul. It has hanged a former president in the street and sent the women home from work. Washington must decide how
+      After years of civil war a movement of religious students has taken Kabul. A former president has been killed and his body hung in the street, and women have been sent home from work. Washington must decide how
       to deal with it.
     inYourWorld:
       - if: { flag: russia_vote_cancelled }
@@ -176,8 +173,8 @@ events:
         The communist government fell in 1992, and the parties that had fought it then fought each other over Kabul, where thousands of civilians were killed. The Taliban promised order. They forbid girls to go to school. Pakistan's
         intelligence service helps them with food, fuel and arms. An American oil company wants to build a pipeline through the country. A rich Saudi, Osama bin Laden, has found shelter there.
     historiansDebate: >-
-      American cables show that officials doubted Pakistan's assurances that it could control the Taliban. Whether an early and firmer line would have changed anything is argued. Afghans remember the first weeks differently: in
-      some places there was relief that the shelling had stopped, and among the women of Kabul mostly fear.
+      American cables show that officials doubted Pakistan's assurances that it could control the Taliban. Whether an early and firmer line would have changed anything is argued. Many Afghans, weary of the fighting, first welcomed the Taliban; others did not, and women lost their work and
+      schooling.
     whatHappened: >-
       Washington kept up contacts and never recognised the Taliban; only Pakistan, Saudi Arabia and the United Arab Emirates did. Bin Laden's bombers attacked two American embassies in 1998. The Taliban refused to give him up, also after the attacks on
       the United States of 11 September 2001.
@@ -204,7 +201,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The diplomats drink a great deal of tea. The Taliban say that women will return to school when there is money for separate buildings, and that bin Laden is a guest. The file grows
+          The diplomats drink a great deal of tea. The Taliban say that their rules for women are Afghan tradition, and that bin Laden is a guest. The file grows
           thicker, and nothing in Kabul changes.
         effects: { AFG.stability: 2, AFG.freedom: -10, relations.AFG:USA: -3 }
         setFlags: [taliban_contacts]
@@ -241,10 +238,10 @@ events:
     requires: { all: [{ not: { flag: soviet_union_dissolved } }, { flag: saur_revolution }, { flag: india_partitioned }] }
     title: The endless Afghan front
     summary: >-
-      The Union still keeps its allies in Kabul alive with money, fuel and weapons. Around the city the civil war goes on, and a new movement of religious students is taking province after province. How long should Moscow pay?
+      The Union still keeps its allies in Kabul alive with money, weapons and, if need be, soldiers. Around the city the civil war goes on, and a new movement of religious students is taking province after province. How long should Moscow go on?
     inYourWorld:
       - if: { flag: soviet_afghan_war }
-        text: Soviet soldiers are still fighting there, seventeen years after the first of them crossed the river. Some of those who fall now were not born then.
+        text: Soviet soldiers are still fighting there, seventeen years after the first of them crossed the river. Some of those who fall now were in the cradle then.
       - if: { flag: soviet_withdrawal_afghanistan }
         text: The last Soviet soldiers left years ago. The transport planes never stopped flying.
       - if: { flag: caucasus_union_war }
@@ -255,11 +252,11 @@ events:
         fuel comes.
       actors: [the Union's leadership, the government in Kabul, Ahmad Shah Massoud, Mullah Omar, the government of Pakistan]
     historiansDebate: >-
-      This is a speculative variant. In real history the communist government in Kabul outlived the Soviet withdrawal of 1989 by three years, and many historians think that it fell because the aid from Moscow
-      stopped.
+      This is a speculative variant. In real history the communist government in Kabul outlived the Soviet withdrawal of 1989 by three years. It fell after the aid from Moscow stopped and
+      its own generals changed sides.
     whatHappened: >-
-      This did not happen. The Soviet Union ended in 1991 and its aid with it. The government of President Najibullah fell in April 1992, and civil war followed. The Taliban took Kabul on 27 September 1996 and
-      hanged Najibullah.
+      This did not happen. The Soviet Union ended in 1991 and its aid with it. The government of President Najibullah fell in April 1992, and civil war followed. The Taliban took Kabul on 27 September 1996. Najibullah was killed, and
+      his body was hung in the street.
     sources:
       - citation: 'National Security Archive, "The Taliban File", Electronic Briefing Book No. 97, 11 September 2003'
         url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB97/index.htm
@@ -277,8 +274,8 @@ events:
     review: { status: draft }
     options:
       - id: cut_off
-        label: Stop paying
-        description: End the aid by the new year and fly out those who ask for it.
+        label: Get out
+        description: End the aid by the new year, and fly out any soldiers still there and those who ask to go with them.
         plausibility: speculative
         plausibilityNote: Speculative; it is close to what happened in real history at the end of 1991.
         outcomeText: >-
@@ -295,6 +292,7 @@ events:
         plausibilityNote: Speculative; Najibullah tried to share power with his opponents in real history, and failed.
         outcomeText: >-
           Men who have shot at each other for fifteen years sit down in one room, with their guns outside. The government that comes out of it has thirty ministers and one enemy, and for the time being the enemy is stopped at the gates.
+          Moscow's part in the war is over.
         effects: { SUN.economy: -1, AFG.stability: 5, AFG.freedom: 3, world.tension: -2 }
         setFlags: [kabul_coalition_1996]
         clearFlags: [soviet_afghan_war]
@@ -305,7 +303,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The bombers fly again, and the Taliban's columns burn on the road from Kandahar. Kabul holds. In the villages under the bombers' path the movement finds all the recruits it needs.
+          The bombers fly day and night, and the Taliban's columns burn on the road from Kandahar. Kabul holds. In the villages under the bombers' path the movement finds all the recruits it needs.
         effects: { SUN.economy: -4, SUN.stability: -3, SUN.military: -2, AFG.stability: -3, relations.SUN:USA: -8, world.tension: 3 }
         setFlags: [kabul_propped_up_1996]
 
@@ -332,17 +330,18 @@ events:
         text: South Africa's own government can hardly agree on a budget. Its neighbours wonder what it has to teach them about sharing power.
     context:
       whyNow: >-
-        Laurent Kabila's rebels, with Rwandan and Ugandan troops, have crossed the whole country in seven months, and Mobutu's unpaid soldiers run away or loot. Mobutu is dying of cancer. A South African navy ship, the Outeniqua, lies
+        Laurent Kabila's rebels, with Rwandan and Ugandan troops, have crossed the whole country in seven months, and Mobutu's badly paid soldiers hardly resist. Mobutu is dying of cancer. A South African navy ship, the Outeniqua, lies
         off the coast as a place for the two men to meet.
       actors: [Nelson Mandela, Mobutu Sese Seko, Laurent Kabila, Paul Kagame, Thabo Mbeki]
       background: >-
-        In 1994 more than a million Rwandans fled to Zaire, among them the men who had carried out the genocide. They controlled the camps and attacked Rwanda from there. In the autumn of 1996 Rwanda struck back, and joined forces with Kabila. Many of the
-        refugees were driven into the forest, and there are reports of massacres.
+        In 1994 more than a million Rwandans fled to Zaire, among them the men who had carried out the genocide. They controlled the camps and attacked Rwanda from there. In the autumn of 1996 Rwanda struck back, and joined forces with Kabila. Many of the refugees fled west, and there are
+        reports of massacres.
     historiansDebate: >-
-      Kabila's victory was welcomed almost everywhere as the end of a tyrant. The killing of Hutu refugees by his forces and Rwanda's was reported at the time and played down; Amnesty International put the number at up to 200,000, and a later UN report documented
-      mass killings. How the first war led to the second and much larger one in 1998 is the question most asked today.
+      Kabila's victory was welcomed by many abroad as the end of a tyrant. The killing of Hutu refugees by his forces and Rwanda's was reported at the time, but the rebels kept
+      journalists and aid workers away. Amnesty International put the number at up to 200,000, and a later UN report documented
+      mass killings. Many of those who fought in 1997 fought again, on changed sides, in the much larger war of 1998.
     whatHappened: >-
-      Mandela brought the two together on the ship, and nothing came of it. Kabila would not wait. Mobutu left on 16 May 1997, and the rebels took Kinshasa the next day. Kabila made himself president and gave the country back the name of Congo. In August 1998 a
+      Mandela brought the two together on the ship, and nothing came of it. Kabila would not wait. Mobutu left on 16 May 1997, and the next day Kabila declared himself president. He gave the country back the name of Congo. In August 1998 a
       new war began that drew in the armies of half a dozen countries.
     sources:
       - citation: 'House of Commons, "Great Lakes Region", Hansard, 21 May 1997'
@@ -354,6 +353,9 @@ events:
       - citation: 'Wikipedia, "Mobutu Sese Seko"'
         url: https://en.wikipedia.org/wiki/Mobutu_Sese_Seko
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Laurent-Désiré Kabila"'
+        url: https://en.wikipedia.org/wiki/Laurent-D%C3%A9sir%C3%A9_Kabila
+        accessed: 2026-12-23
     codexLinks: [joseph_mobutu, laurent_kabila, nelson_mandela]
     review: { status: draft }
     options:
@@ -364,8 +366,8 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The dying man and the winner pose for a photograph and agree on nothing. A few days later Mobutu is gone and Kabila's boys, some of them no older than twelve, walk into Kinshasa. There
-          is little fighting, and that is something.
+          The dying man and the winner meet and agree on nothing. Soon Mobutu is gone, and Kabila's army, with thousands of child soldiers in it, takes Kinshasa. His first orders are
+          harsh.
         effects: { COD.stability: -5, COD.economy: -4, COD.freedom: 2, ZAF.stability: 1, relations.COD:RWA: 40 }
         setFlags: [mobutu_fell, zaire_handover_failed]
         setCountry: { COD: { government: Kabila's presidency, alignment: nonaligned, alignmentStrength: 30, population: 45 } }
@@ -373,7 +375,7 @@ events:
         label: Back Kabila, on conditions
         description: Recognise the rebels at once, in return for an elected government within two years and access to the refugees.
         plausibility: speculative
-        plausibilityNote: Speculative; South Africa stayed a mediator until the end.
+        plausibilityNote: Speculative; in public South Africa was the mediator, though some writers count it among the rebels' supporters.
         outcomeText: >-
           Kabila signs everything. The inspectors who come for the refugees are shown empty clearings. But there is a date for an election, and it is harder to forget a promise that was made in front of
           Africa's most trusted man.
@@ -412,8 +414,8 @@ events:
         text: South Korea had only just rebuilt the outskirts of Seoul when the crisis reached it as well.
     context:
       whyNow: >-
-        The crisis began in Thailand in July 1997. A dollar bought about 2,600 rupiah before it, and over 11,000 on 9 January 1998. Firms that borrowed in dollars are bankrupt. The International Monetary Fund offers billions of dollars, if Indonesia closes banks, ends monopolies and cuts
-        subsidies.
+        The crisis began in Thailand in July 1997. A dollar bought about 2,600 rupiah before it, and over 11,000 on 9 January 1998. Many firms that borrowed in dollars are bankrupt. The International Monetary Fund offers billions of dollars, if Indonesia closes weak banks, cuts spending
+        and reforms its economy.
       actors: [Suharto, Michel Camdessus, Bill Clinton, Steve Hanke, Prabowo Subianto]
       background: >-
         Under Suharto millions of people rose out of poverty, and his children and friends grew very rich. There is no freedom to say so. He is 76 and wants a seventh term in March. An American economist recommends fixing the rupiah to the
@@ -422,8 +424,8 @@ events:
       Did the Fund's medicine cure the patient or make him sicker? Many economists say that closing banks and cutting spending in a panic made it worse. Others blame a government that signed everything
       and did little, while the president's family was spared. The National Security Archive says that the terms Clinton pressed on Suharto helped to bring about his fall.
     whatHappened: >-
-      Suharto signed the Fund's terms on 15 January, then turned to the idea of a fixed rate, which Clinton and the Fund warned him against, and gave it up. In May soldiers shot four students. Riots followed in which more than 1,000 people died; many of the shops and homes attacked belonged to
-      Chinese Indonesians, and at least 168 women were reported raped. Suharto resigned on 21 May 1998, and Indonesia became a democracy.
+      Suharto signed the Fund's terms on 15 January, then turned to the idea of a fixed rate, which Clinton and the Fund told him to drop. In May security forces shot dead student protesters: four by most accounts, six by the National Security Archive's. In the riots that followed between 1,000 and 5,000 people died,
+      many of them trapped in burning shops. The main targets were Chinese Indonesians: their homes and shops were attacked, and at least 85 women, by one report, and 168, by another, were raped. Suharto resigned on 21 May 1998, and Indonesia became a democracy.
     sources:
       - citation: 'National Security Archive, "US Promoted Close Ties to Indonesian Military as Suharto''s Rule Came to an End in Spring 1998", 24 July 2018'
         url: https://nsarchive.gwu.edu/briefing-book/indonesia/2018-07-24/us-promoted-close-ties-indonesian-military-suhartos-rule-came-end-spring-1998
@@ -445,13 +447,13 @@ events:
     options:
       - id: imf_terms
         label: Accept the Fund's terms
-        description: Sign the agreement, close the weak banks and end the subsidies.
+        description: Sign the agreement, close the weak banks and cut spending.
         proposedBy: Michel Camdessus of the International Monetary Fund, with President Clinton's support
         historical: true
         plausibility: real
         outcomeText: >-
-          The president bends over the paper while the Fund's director stands behind him with folded arms, and the whole country sees the picture. Prices rise again in May. Within three weeks the students are on the roof of
-          parliament, parts of Jakarta are burning, and the old man resigns.
+          The president bends over the paper while the Fund's director looks on, and the whole country sees the picture. In May fuel prices rise by 70 per cent. Within three weeks students have occupied parliament, Jakarta is burning, Chinese
+          Indonesians are attacked in their homes and shops, and the old man resigns.
         effects: { IDN.economy: -5, IDN.stability: -3, relations.IDN:USA: 3 }
         setFlags: [indonesia_imf_terms]
         later:

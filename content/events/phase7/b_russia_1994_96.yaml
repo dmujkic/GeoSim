@@ -24,18 +24,19 @@ events:
         1 December. Deputies from Moscow are in Grozny and report that a peaceful way out can be found.
       actors: [Boris Yeltsin, Pavel Grachev, Dzhokhar Dudayev, Sergei Yushenkov, Sergei Kovalev]
       background: >-
-        Dzhokhar Dudayev, a former Soviet air force general, has led Chechnya since 1991. Moscow has cut off flights and blockaded the republic. The men around Yeltsin who want war are his chief of
+        Dzhokhar Dudayev, a former Soviet air force general, has led Chechnya since 1991. Moscow has cut off flights and blockaded the republic. The men around Yeltsin who want war include his chief of
         security and his defence minister. His liberal advisers warn him against it. The Chechens ask for direct talks with Yeltsin, who refuses to treat
         Dudayev as anything but a bandit.
     historiansDebate: >-
       The Russian government spoke of disarming illegal gangs and restoring order, never of a war. Human rights groups documented the shelling of
       cities and the killing of civilians. The National Security Archive notes that President Clinton did not speak to Yeltsin about it for two months.
     whatHappened: >-
-      About 40,000 troops crossed the border on 11 December. General Vorobyov refused to lead the attack and resigned, calling it a crime to send the army
+      About 40,000 troops crossed the border on 11 December. General Vorobyov halted the main attack and resigned, calling it a crime to send the army
       against its own people. Grozny was destroyed. In April 1995 Russian troops killed scores of civilians in the village of Samashki. Dudayev was killed by a missile in April 1996. In
-      August the Chechens took Grozny back, and a truce left the republic's status open until 2001. Tens of thousands of civilians died.
+      August the Chechens took Grozny back, and a truce left the republic's status open until 2001. Estimates of the civilian dead run from 20,000 to 100,000; the human rights group
+      Memorial gives 50,000.
     sources:
-      - citation: 'National Security Archive, "The Massacre at Samashki and the U.S. Response to Russia''s War in Chechnya", 15 April 2020'
+      - citation: 'National Security Archive, "Chechnya, Yeltsin, and Clinton: The Massacre at Samashki in April 1995 and the US Response to Russia''s War in Chechnya", 15 April 2020'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2020-04-15/massacre-at-samashki-and-us-response-to-russias-war-in-chechnya
         accessed: 2026-12-23
       - citation: 'Wikipedia, "First Chechen War"'
@@ -54,8 +55,8 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The quick victory does not come. Conscripts burn in their tanks on New Year's Eve, and then the guns are turned on the city. In its cellars
-          old people, many of them Russians, wait for it to end.
+          The quick victory does not come. Conscripts burn in their tanks on New Year's Eve, and then the guns are turned on the city. Thousands of civilians die in the ruins, many of them
+          Russians.
         effects: { SUN.stability: -8, SUN.economy: -4, SUN.military: -8, SUN.freedom: -4, relations.SUN:USA: -4, world.tension: 2 }
         setFlags: [chechnya_war]
       - id: talk_to_dudayev
@@ -106,17 +107,17 @@ events:
         text: Troops still watch the streets in Kiev after January's forbidden vote. A second front is the last thing the generals want.
     context:
       whyNow: >-
-        Dzhokhar Dudayev commanded a Soviet bomber base in Estonia, and would not use his men against the crowds there. Now he has thousands of armed men of his own, many with weapons
-        taken from army stores. Moscow's supporters in Grozny have been beaten, and trains and pipelines through Chechnya are no longer safe.
+        Dzhokhar Dudayev commanded a Soviet bomber base in Estonia, and would not use his men against the crowds there. Now he has thousands of armed men of his own, and Moscow's supporters in
+        Grozny have been beaten.
       actors: [Dzhokhar Dudayev, the Union's leadership, the army, the leaders of the other republics]
     historiansDebate: >-
-      This is a speculative variant. In real history Chechnya broke away from Russia, not from the Union, and three years passed before Moscow attacked. A stronger state might have
+      This is a speculative variant. In real history the Union was gone within weeks of Chechnya's declaration of independence, and it was Russia that attacked, three years later. A stronger state might have
       acted sooner, or offered more.
     whatHappened: >-
       This did not happen. The Soviet Union was dissolved in 1991. Yeltsin's Russia invaded Chechnya on 11 December 1994, and tens of thousands of civilians were killed before a
       truce in August 1996.
     sources:
-      - citation: 'National Security Archive, "The Massacre at Samashki and the U.S. Response to Russia''s War in Chechnya", 15 April 2020'
+      - citation: 'National Security Archive, "Chechnya, Yeltsin, and Clinton: The Massacre at Samashki in April 1995 and the US Response to Russia''s War in Chechnya", 15 April 2020'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2020-04-15/massacre-at-samashki-and-us-response-to-russias-war-in-chechnya
         accessed: 2026-12-23
       - citation: 'Wikipedia, "First Chechen War"'
@@ -169,7 +170,7 @@ events:
         text: >-
           Nobody was sent to fight in the Caucasus. Yeltsin's enemies call the bargain with Dudayev a surrender, and his friends call it the best thing he has done.
       - if: { flag: chechnya_blockade }
-        text: Chechnya is still closed off, and hostages are bought and sold there. Zyuganov promises to clean it up in a month.
+        text: Chechnya is still closed off, and hostages are bought and sold there. The communists promise order.
       - if: { flag: russia_dual_power }
         text: Yeltsin and the parliament have blocked each other since 1993. Both sides say that this vote will decide who rules Russia.
       - if: { flag: russia_rationing }
@@ -181,13 +182,14 @@ events:
         The Communist Party came first in the parliamentary election of December 1995. Yeltsin is ill, and few Russians still say that they approve of him. His campaign has only just begun.
       actors: [Boris Yeltsin, Gennady Zyuganov, Alexander Korzhakov, Anatoly Chubais, Tatyana Dyachenko]
       background: >-
-        Wages are paid months late, and life has grown harder and shorter for many people. A few bankers have grown very rich by buying state firms, and they are afraid of what the communists would do.
-        Yeltsin has told President Clinton that Zyuganov would bring back the past, and has asked for his help.
+        Wages are paid months late, and life has grown harder and shorter for many people. A few men have grown very rich in these years, and they are afraid of what the communists would do.
+        Yeltsin has asked President Clinton to help with
+        money.
     historiansDebate: >-
-      Some see the vote as the moment when Russia's democracy was saved. Others say that it was damaged: Yeltsin had the television channels and the bankers behind him, and
-      Washington helped him where it could. The National Security Archive writes that American support for democracy in Russia had come to mean support for one man.
+      President Clinton called the vote a milestone for Russian democracy. Critics point to the television channels and the money behind Yeltsin, and to Washington's help for
+      him. The National Security Archive writes that American support for democracy in Russia had come to mean support for one man.
     whatHappened: >-
-      Yeltsin decided against postponing the election, changed his campaign team, and gave a leading part to his daughter and to Anatoly Chubais. He won 35 per cent of the votes in June, to 32 for Zyuganov, and 54 to 40 in the second
+      Yeltsin decided against postponing the election, changed his campaign team, and gave a leading part to his daughter and to Anatoly Chubais. He won 36 per cent of the votes in June, to 32 for Zyuganov, and 54 to 41 in the second
       round on 3 July.
     sources:
       - citation: 'National Security Archive, "The Clinton-Yeltsin Relationship in Their Own Words", 2 October 2018'
@@ -205,22 +207,22 @@ events:
       - id: hold_it
         label: Hold the vote and fight it
         description: Keep the date, bring in new people, and use everything the Kremlin has to win.
-        proposedBy: Anatoly Chubais and Tatyana Dyachenko
+        proposedBy: Boris Yeltsin, with a new campaign team under Anatoly Chubais
         historical: true
         plausibility: real
         outcomeText: >-
-          Yeltsin dances on a stage in the south and wins in July. The men who paid for the campaign come to collect. But a president of Russia has been chosen in a real contest, and the loser
-          goes home and says so.
+          Yeltsin campaigns as if he were well, with the television channels on his side, and wins in July. The men who paid for the campaign come to collect. But the vote was held, and the loser
+          does not challenge the result.
         effects: { SUN.stability: 3, SUN.freedom: 3, SUN.economy: -1, relations.SUN:USA: 4 }
         setFlags: [russia_voted_1996]
       - id: cancel
         label: Put the election off
-        description: Dissolve the parliament, ban the Communist Party and rule by decree for two more years.
-        proposedBy: Members of Yeltsin's entourage
+        description: Call off the vote and rule by decree.
+        proposedBy: Alexander Korzhakov and others around Yeltsin
         plausibility: real
         plausibilityNote: Some of his entourage urged him to cancel the election and rule without one; he decided against it.
         outcomeText: >-
-          Soldiers stand in front of the parliament again, and this time many of them look away. The communists hold the streets of the provinces. Western governments say that they are
+          Soldiers stand in front of the parliament, and many of them look away. The communists hold the streets of the provinces. Western governments say that they are
           concerned, and go on lending.
         effects: { SUN.stability: -10, SUN.freedom: -15, SUN.economy: -4, relations.SUN:USA: -10, world.tension: 4 }
         setFlags: [russia_vote_cancelled]
@@ -230,8 +232,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; Yeltsin was ill and far behind in the polls, but he did not withdraw.
         outcomeText: >-
-          For the first time in Russia's history a ruler in power gives it up at an election. Chernomyrdin is dull, and he loses. Zyuganov moves into the Kremlin, promises to honour every debt and every border, and
-          finds the treasury empty.
+          For the first time in Russia's history a ruler in power gives it up at an election. Chernomyrdin is dull, and he loses. The communists take over the Kremlin by the ballot box, and find the treasury empty.
         effects: { SUN.stability: -3, SUN.freedom: 5, SUN.economy: -4, relations.SUN:USA: -12, world.tension: 2 }
         setFlags: [russia_zyuganov_president]
 
@@ -244,7 +245,7 @@ events:
     requires: { not: { flag: soviet_union_dissolved } }
     title: The question of the ballot box
     summary: >-
-      Five years after the crisis of 1991 the Union's leaders still rule, and people ask when they will be asked. Moscow must decide what kind of election to hold, if any.
+      Five years after the crisis of 1991 people ask who will let them choose their leaders this time. Moscow must decide what kind of election to hold, if any.
     inYourWorld:
       - if: { flag: union_elected_president_1993 }
         text: The Union's president was elected in 1993, and his term is running out. He would like another without the trouble of winning it.
@@ -258,7 +259,7 @@ events:
         text: Chechnya got its self-rule, and it has already chosen its own leaders.
     context:
       whyNow: >-
-        Strikers in the coalfields have stopped asking for wages and started asking for a vote. The Communist Party has split into those who want to win an election and those who want to
+        Strikers in the coalfields have stopped asking for wages and started asking for a vote. The communists have split into those who want to win an election and those who want to
         prevent one.
       actors: [the Union's leadership, Gennady Zyuganov, Grigory Yavlinsky, the leaders of the republics, the miners]
     historiansDebate: >-
@@ -299,7 +300,7 @@ events:
         effects: { SUN.freedom: -3, SUN.stability: -3, SUN.economy: -2, relations.SUN:USA: -4 }
         setFlags: [union_managed_vote_1996]
       - id: no_vote
-        label: Put it off again
+        label: Put it off
         description: Announce that the situation does not allow an election this year.
         plausibility: speculative
         plausibilityNote: Speculative; in real history members of Yeltsin's entourage urged this on him in 1996.
