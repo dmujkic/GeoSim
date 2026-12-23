@@ -1,0 +1,381 @@
+events:
+  - id: china_trade_2000
+    slot: china_trade_2000
+    type: anchor
+    window: { from: 2000-05, to: 2000-05 }
+    location: { country: USA, point: [-77.01, 38.89] }
+    decider: USA
+    requires: { all: [{ flag: prc_proclaimed }, { flag: us_china_relations }] }
+    title: China and the world's market
+    summary: >-
+      China is about to join the World Trade Organization. Every year since 1980 America has decided anew whether to trade with it on normal terms. President Clinton must decide whether to ask Congress to end that yearly judgement.
+    inYourWorld:
+      - if: { flag: taiwan_quiet_talks }
+        text: Washington sent no ships when missiles fell near Taiwan in 1996. Beijing has been friendlier since, and Taiwan's friends in Congress have not.
+      - if: { flag: taiwan_guaranteed }
+        text: America promised in 1996 to defend Taiwan. Relations with Beijing have barely recovered, and trade is what is left of them.
+      - if: { flag: tiananmen_dialogue }
+        text: China's leaders talked to the students in 1989 instead of shooting them. People in Congress who care about human rights ask what the yearly review is for.
+      - if: { flag: kosovo_talks_only }
+        text: No American bombs fell on Belgrade in 1999, and none on China's embassy there. That is one quarrel fewer.
+    context:
+      whyNow: >-
+        American and Chinese negotiators agreed on the terms of entry in November 1999. The House of Representatives will vote in May. Trade unions and defenders of human rights are against the bill, most of big business is for it, and Clinton's own party is split.
+      actors: [Bill Clinton, Jiang Zemin, Zhu Rongji, American trade unions, American business]
+      background: >-
+        Under a law of 1974 the president has to renew China's trading rights each year, and each year Congress has debated China's prisons, its rule in Tibet and the dead of 1989. Beijing calls it an insult. The rules of the World Trade Organization do not allow such
+        special treatment.
+    historiansDebate: >-
+      Clinton argued that trade would open China to the world. Opponents said that America was giving up its only lever and that its own workers would pay. Both sides have found evidence for their case since.
+    whatHappened: >-
+      The House passed the bill on 24 May 2000 by 237 votes to 197, and the Senate followed in September. A commission was set up to watch over human rights in China. China joined the World Trade Organization on 11 December 2001.
+    sources:
+      - citation: 'House of Commons, "World Trade Organisation", Hansard, 9 December 1999'
+        url: https://api.parliament.uk/historic-hansard/commons/1999/dec/09/world-trade-organisation
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "United States–China Relations Act of 2000"'
+        url: https://en.wikipedia.org/wiki/United_States%E2%80%93China_Relations_Act_of_2000
+        accessed: 2026-12-23
+    codexLinks: [bill_clinton]
+    review: { status: draft }
+    options:
+      - id: permanent
+        label: Normal trade for good
+        description: End the yearly review, and set up a commission to report on human rights.
+        proposedBy: President Clinton, with American business
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The House votes yes, and the Senate follows in the autumn. The yearly debate about China's prisoners is over, and a commission is founded to remember them. Factories on the Pearl River place their orders for new machines.
+        effects: { CHN.economy: 10, CHN.stability: 4, USA.economy: 1, relations.CHN:USA: 12, world.tension: -2 }
+        setFlags: [china_normal_trade]
+      - id: yearly_review
+        label: Keep the yearly review
+        description: Let China join the world's trade club, and go on judging it every June.
+        proposedBy: Trade unions, human rights groups and many members of Clinton's own party
+        plausibility: real
+        plausibilityNote: In the House 197 members voted against ending the review.
+        outcomeText: >-
+          China joins all the same and gives America's competitors the better terms. In June there is a debate again, and in a prison in Qinghai someone is told that his name was read out in Washington.
+        effects: { CHN.economy: 6, CHN.stability: 1, CHN.freedom: 1, USA.economy: -1, relations.CHN:USA: -8 }
+        setFlags: [china_yearly_review]
+      - id: conditions
+        label: Trade in return for rights
+        description: Offer permanent terms once China lets independent unions work and frees those held since 1989.
+        plausibility: speculative
+        plausibilityNote: Speculative; Clinton had tied trade to human rights in 1993 and gave it up a year later.
+        outcomeText: >-
+          Beijing frees eleven well-known prisoners, one for each month of talks, and arrests twelve others. The bill is passed in the end by people who are not sure what they have bought.
+        effects: { CHN.economy: 7, CHN.freedom: 3, CHN.stability: -1, relations.CHN:USA: 2 }
+        setFlags: [china_trade_for_rights]
+
+  - id: camp_david_2000
+    slot: camp_david_2000
+    type: anchor
+    window: { from: 2000-07, to: 2000-07 }
+    location: { country: USA, point: [-77.46, 39.65] }
+    decider: ISR
+    requires: { flag: oslo_accords }
+    title: The last questions at Camp David
+    summary: >-
+      Seven years after Oslo the hardest questions are still open: Jerusalem, the borders, the settlements and the refugees. Prime Minister Ehud Barak must decide whether to stake everything on one summit.
+    inYourWorld:
+      - if: { flag: oslo_frozen_1995 }
+        text: The withdrawals were stopped after Rabin's murder in 1995, and have never properly begun again. Arafat rules Gaza, Jericho and a list of broken dates.
+      - if: { flag: israel_peres_mandate }
+        text: Shimon Peres won his election in 1995 and used up his majority on half-answers. Barak has inherited talks that are further on, and tempers that are shorter.
+    context:
+      whyNow: >-
+        Barak has pulled the army out of Lebanon. Talks with Syria have failed. President Clinton has half a year left in office and wants to finish what began on his lawn. Yasser Arafat warns that the ground has not been prepared.
+      actors: [Ehud Barak, Yasser Arafat, Bill Clinton, Ariel Sharon]
+      background: >-
+        Barak is ready to go further than any prime minister before him, and his coalition is falling apart over it. For the Palestinians the state that was to come in five years has not come in seven, and more settlers live in the West Bank than in 1993. Both peoples hold one hill in Jerusalem
+        sacred.
+    historiansDebate: >-
+      Clinton blamed Arafat for the failure, and most Israelis did the same. Robert Malley, who was there for the American side, wrote that this was a myth: the summit was badly prepared, and the offer less generous than it was said to be. The Office of the Historian says only that accounts
+      differ.
+    whatHappened: >-
+      The summit lasted from 11 to 25 July 2000 and ended without an agreement. Barak offered a Palestinian state on most of the West Bank, by most accounts up to about nine tenths of it in stages, and refused sovereignty over the holy hill. At the end of September Ariel Sharon's visit there was followed by
+      riots, and then by a second uprising. Clinton's own proposals in December came too late.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
+        url: https://history.state.gov/milestones/1993-2000/oslo
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2000 Camp David Summit"'
+        url: https://en.wikipedia.org/wiki/2000_Camp_David_Summit
+        accessed: 2026-12-23
+    codexLinks: [ehud_barak, yasser_arafat, bill_clinton]
+    review: { status: draft }
+    options:
+      - id: one_summit
+        label: Stake everything on one summit
+        description: Bring all the last questions to one table, make an offer, and declare the conflict over if it is accepted.
+        proposedBy: Prime Minister Ehud Barak
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          For two weeks the three men and their advisers work behind a fence in the woods of Maryland. It breaks down over Jerusalem. By the autumn there are stones, bullets and funerals again, and each side is sure that it was the
+          other.
+        effects: { ISR.stability: -8, ISR.economy: -4, relations.EGY:ISR: -8, world.tension: 4 }
+        setFlags: [camp_david_failed]
+      - id: step_by_step
+        label: Carry out what was promised first
+        description: Hand over the villages that are overdue, and prepare the last questions properly before any summit.
+        proposedBy: Yasser Arafat
+        plausibility: real
+        plausibilityNote: By Malley's account Arafat thought that the two sides had not narrowed their differences enough for a summit.
+        outcomeText: >-
+          Three villages near Jerusalem change hands. It costs Barak his majority and earns Arafat a quiet summer. The talks go on in small rooms, and by the winter a map exists that neither side denies having seen.
+        effects: { ISR.stability: -3, relations.EGY:ISR: 6, world.tension: -2 }
+        setFlags: [final_talks_continue]
+      - id: draw_the_line
+        label: Withdraw alone
+        description: Do in the West Bank what was done in Lebanon, and draw the border without an agreement.
+        plausibility: speculative
+        plausibilityNote: Speculative; Barak withdrew from Lebanon in this way in May 2000.
+        outcomeText: >-
+          The army leaves the hilltops, the settlers have to be carried away, and a fence goes up. On one side they say that Israel has shut itself in, and on the other that it has shut them out. It is quieter, and it is not peace.
+        effects: { ISR.stability: -5, ISR.economy: -1, relations.EGY:ISR: -3, world.tension: 1, world.decolonization: 2 }
+        setFlags: [israel_drew_line]
+
+  - id: holy_land_2000
+    slot: camp_david_2000
+    type: variant
+    window: { from: 2000-07, to: 2000-07 }
+    location: { point: [35.21, 31.77] }
+    decider: USA
+    requires: { not: { flag: oslo_accords } }
+    title: The oldest item on the list
+    summary: >-
+      In your world there was no Oslo accord. President Clinton has half a year left in office, and the oldest quarrel on his list is still there. He must decide whether to try.
+    inYourWorld:
+      - if: { flag: oslo_late_1996 }
+        text: Israel recognised the PLO in 1996, three years after it first had the chance. Arafat governs Gaza and shares it with men who do not recognise Israel.
+      - if: { flag: gaza_left_1996 }
+        text: Israel left Gaza in 1996 without a treaty. Nobody has governed it for longer than a year since.
+      - if: { flag: uprising_hardened_1996 }
+        text: The uprising is in its thirteenth year. There are Israeli soldiers in Gaza whose elder brothers and fathers served there.
+      - if: { flag: israel_refugee_deal }
+        text: The refugees of 1948 were offered money or a limited return in 1993. Most of the money has been paid, and most of the anger has stayed.
+      - if: { flag: israel_refugees_postponed }
+        text: Israel has treaties with its neighbours. The commission on the refugees has met for seven years and has published a report on its own methods.
+      - if: { flag: israel_armistice_kept }
+        text: The armistice lines of 1949 are still the border. They have been quiet for a year, which is counted as a success.
+      - if: { flag: jerusalem_international_1996 }
+        text: A governor of the United Nations keeps the peace in Jerusalem. He has asked to be allowed to go home.
+      - if: { flag: jerusalem_council_1996 }
+        text: Jerusalem's council of rabbis, imams and priests has survived four years and six walkouts.
+      - if: { flag: jerusalem_marines_1996 }
+        text: American marines were in Jerusalem once, in 1996. Congress has not forgotten how it ended.
+    context:
+      whyNow: >-
+        In Washington the summer is empty and the President is not running for anything. His envoys say that nobody in the region is ready. They have said so for as long as he has known them.
+      actors: [Bill Clinton, the leaders of the Jews and Arabs of the region, King Abdullah of Jordan, Hosni Mubarak]
+    historiansDebate: >-
+      This is a speculative variant. In real history Clinton tried in the same month, at Camp David, and failed. Accounts differ as to why.
+    whatHappened: >-
+      This did not happen. In the Oslo Accord of 1993 Israel and the PLO recognised each other. In July 2000 Clinton brought Ehud Barak and Yasser Arafat together at Camp David to settle the last questions, and no agreement was reached. A second Palestinian uprising began that
+      autumn.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
+        url: https://history.state.gov/milestones/1993-2000/oslo
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2000 Camp David Summit"'
+        url: https://en.wikipedia.org/wiki/2000_Camp_David_Summit
+        accessed: 2026-12-23
+    codexLinks: [bill_clinton]
+    review: { status: draft }
+    options:
+      - id: try_it
+        label: Try, whatever they say
+        description: Invite both sides to Maryland and do not let them leave.
+        plausibility: speculative
+        plausibilityNote: Speculative; it is what Clinton did in real history.
+        outcomeText: >-
+          They stay for eleven days. There is no treaty, but there is a page and a half that both sides have seen and neither has torn up. Clinton keeps a copy in his desk, and leaves it there for the next man.
+        effects: { world.tension: -2, USA.stability: 1 }
+        setFlags: [holy_land_page_2000]
+      - id: work_quietly
+        label: Leave it to the small rooms
+        description: Pay for schools, water and secret talks, and expect nothing before the winter.
+        plausibility: speculative
+        plausibilityNote: Speculative; the talks at Oslo in real history began in this way.
+        outcomeText: >-
+          No one takes a photograph. A pipeline is laid that both sides drink from, and four professors go on meeting in a hotel in Norway.
+        effects: { world.tension: -1 }
+        setFlags: [holy_land_small_rooms]
+      - id: leave_it
+        label: Leave it to his successor
+        description: Spend the last months on things that can be finished.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          Clinton signs a trade bill and plays golf. In September somebody walks up a hill in Jerusalem with too many policemen, and by October his successor's list has the same first line as his own.
+        effects: { world.tension: 2 }
+        setFlags: [holy_land_left]
+
+  - id: september_11_2001
+    slot: september_2001
+    type: anchor
+    window: { from: 2001-09, to: 2001-09 }
+    location: { country: USA, point: [-74.01, 40.71] }
+    decider: USA
+    requires: { any: [{ flag: bin_laden_struck_1998 }, { flag: bin_laden_indicted_1998 }, { flag: bin_laden_raid_1998 }] }
+    title: September 11
+    summary: >-
+      Hijackers have flown airliners into the World Trade Center in New York and the Pentagon. Almost three thousand people from many countries are dead. The attack was planned by Osama bin Laden's network, al-Qaeda, from Afghanistan. President George W. Bush must decide how America will answer.
+    inYourWorld:
+      - if: { flag: bin_laden_indicted_1998 }
+        text: Bin Laden has been under indictment in New York since 1998. The lawyers' files are in an office that could be seen from the towers.
+      - if: { flag: bin_laden_raid_1998 }
+        text: American soldiers tried to take bin Laden in 1998 and failed. Some of the officers who planned it are being called back.
+      - if: { flag: massoud_backed_1996 }
+        text: America has helped Ahmad Shah Massoud in the north since 1996. Two days before the attacks he was murdered by men posing as journalists.
+      - if: { flag: pakistan_held_back_1998 }
+        text: Pakistan did not test its bomb in 1998 and has had American aid since. Its generals have more to lose than most.
+      - if: { flag: primakov_president }
+        text: Yevgeny Primakov, the president of Russia, once turned his aircraft around over the Atlantic in protest at an American war. This time he telephones to offer help.
+      - if: { flag: stepashin_president }
+        text: Russia's President Stepashin is among the first to telephone, and puts his bases in Central Asia at America's disposal.
+      - if: { flag: iraq_sanctions_eased }
+        text: The embargo on Iraq was traded for inspections in 1998. There are people in the Pentagon who want to talk about Iraq all the same.
+      - if: { flag: kuwait_occupied }
+        text: Iraq still holds Kuwait, and American soldiers are still in Saudi Arabia, the grievance that bin Laden names first.
+      - if: { flag: kuwait_given_up }
+        text: The American soldiers in Saudi Arabia went home two years ago. Bin Laden's men came all the same.
+    context:
+      whyNow: >-
+        On the morning of 11 September four aircraft were seized. Two were flown into the towers, which fell within two hours, and one into the Pentagon. The fourth crashed in a field in Pennsylvania after its passengers fought back. Firefighters and police officers are among the dead. America's allies have declared the attack to be one on all of them, and people have laid flowers at
+        American embassies around the world.
+      actors: [George W. Bush, Colin Powell, Donald Rumsfeld, Tony Blair, Pervez Musharraf, Mullah Omar, Osama bin Laden]
+      background: >-
+        The Taliban rule most of Afghanistan and have given bin Laden shelter. They say that they need proof. Pakistan has been their closest friend and has been told to choose its side. In the north Afghans who fight the Taliban are asking for help. Seven million people in the country depend on food from abroad.
+    historiansDebate: >-
+      The American papers show an argument within the government in those first weeks about how wide the war should be. Mullah Omar was willing to let bin Laden go to a third country; whether that offer was serious, and whether a war could have been avoided by taking it up, is
+      disputed. So is the legal basis of the war.
+    whatHappened: >-
+      The attacks killed 2,977 people. Bush demanded that the Taliban hand over bin Laden and close his camps. When they did not, American and British aircraft began to bomb Afghanistan on 7 October, and Afghan forces of the north advanced with their help. Kabul fell on 13 November and Kandahar in December. By then between 1,500 and 2,400 Afghan
+      civilians had been killed. In December Afghan leaders met in Bonn under the UN and agreed on an interim government. Bin Laden escaped.
+    sources:
+      - citation: 'National Security Archive, "New Documents Detail America''s Strategic Response to 9/11", Electronic Briefing Book No. 358A, 11 September 2011'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB358a/index.htm
+        accessed: 2026-12-23
+      - citation: 'House of Commons, "Coalition Against International Terrorism", Hansard, 4 October 2001'
+        url: https://api.parliament.uk/historic-hansard/commons/2001/oct/04/coalition-against-international-terrorism
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "September 11 attacks"'
+        url: https://en.wikipedia.org/wiki/September_11_attacks
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "United States invasion of Afghanistan"'
+        url: https://en.wikipedia.org/wiki/United_States_invasion_of_Afghanistan
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Bonn Agreement (Afghanistan)"'
+        url: https://en.wikipedia.org/wiki/Bonn_Agreement_(Afghanistan)
+        accessed: 2026-12-23
+    codexLinks: [george_w_bush, osama_bin_laden, taliban, tony_blair]
+    review: { status: draft }
+    options:
+      - id: ultimatum_and_war
+        label: An ultimatum, and then war
+        description: Demand bin Laden and the closing of his camps, and overthrow the Taliban if they refuse.
+        proposedBy: President George W. Bush and his war cabinet
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The ultimatum is refused, and on 7 October the bombing begins. In November men in Kabul shave off their beards and women walk out alone, and in the villages there are new graves. In December Afghans meet by the Rhine to form a government. Bin Laden has not been found. In New York the fires
+          under the ruins burn until the end of the year.
+        effects: { USA.stability: 5, USA.freedom: -3, USA.military: 2, AFG.stability: 2, AFG.freedom: 15, relations.PAK:USA: 15, relations.SUN:USA: 10, relations.GBR:USA: 5, world.tension: 6 }
+        setFlags: [afghanistan_war_2001]
+        startWar: { id: afghanistan_war_2001, sides: [[USA, GBR], [AFG]], casualties: 14000 }
+        later:
+          - { in: 3m, setCountry: { AFG: { government: interim government under the UN, alignment: west, alignmentStrength: 40 } } }
+      - id: hunt_only
+        label: Hunt the men, not the country
+        description: Send special forces and the CIA after al-Qaeda, with police work everywhere else, and leave the Taliban in Kabul.
+        plausibility: speculative
+        plausibilityNote: Speculative; American papers of those weeks warn against being drawn into Afghanistan for long, but the government wanted the Taliban gone.
+        outcomeText: >-
+          Small teams move through the mountains with money and lasers. Camps burn, and some of the men who planned the attack are caught in Pakistani cities. The Taliban remain, and so does the question of who will answer for sheltering them. Fewer Afghans die than would have died in a war.
+        effects: { USA.stability: -1, USA.freedom: -2, AFG.stability: -3, relations.PAK:USA: 10, relations.SUN:USA: 8, world.tension: 4 }
+        setFlags: [al_qaeda_hunted_2001]
+      - id: third_country
+        label: Take the offer of a trial
+        description: Lay the evidence before the UN, and use Pakistan to have bin Laden handed to a court in a third country.
+        proposedBy: Mullah Omar's envoys, through Pakistan
+        plausibility: real
+        plausibilityNote: Mullah Omar told Pakistan that he was willing to send bin Laden to a third country. Washington refused and demanded that he be handed over directly.
+        outcomeText: >-
+          For six weeks lawyers read out evidence to a silent Security Council. Then the Taliban split. Some are ready to give bin Laden up, and he is gone before they agree. No bombs have fallen on Afghanistan. In New York the families of the dead are divided about it, as they are about everything
+          else.
+        effects: { USA.stability: -7, USA.freedom: 0, AFG.stability: -2, relations.PAK:USA: 8, relations.SUN:USA: 5, world.tension: 1 }
+        setFlags: [bin_laden_trial_sought_2001]
+
+  - id: autumn_2001
+    slot: september_2001
+    type: variant
+    window: { from: 2001-09, to: 2001-09 }
+    location: { country: USA, point: [-73.97, 40.75] }
+    decider: USA
+    requires: { not: { any: [{ flag: bin_laden_struck_1998 }, { flag: bin_laden_indicted_1998 }, { flag: bin_laden_raid_1998 }] } }
+    title: An ordinary September
+    summary: >-
+      In your world nothing terrible has happened in New York this September. The leaders of the world are coming to the United Nations, as they do every year. The American president may say what the new century should be about.
+    inYourWorld:
+      - if: { not: { flag: soviet_union_dissolved } }
+        text: The leader of the Union in Moscow will speak after him, as Soviet leaders have since 1945.
+      - if: { flag: two_germanys_open }
+        text: Two German foreign ministers have come, and share one car.
+      - if: { flag: jerusalem_international_1996 }
+        text: Jerusalem's governor reports that it has been a quiet year.
+      - if: { flag: one_india_no_bomb }
+        text: India, which said no to the bomb, has put a treaty on the table that would forbid it to everyone.
+      - if: { flag: kosovo_crushed_1999 }
+        text: Outside the building people from Kosovo hold up photographs.
+      - if: { flag: kuwait_occupied }
+        text: The seat of Kuwait is taken by a man in exile, for the eleventh year.
+    context:
+      whyNow: >-
+        The General Assembly opens in New York in the middle of September. It is fifty-six years since the war ended with which this game began. The United States is richer and stronger than any country has ever been, and is at peace.
+      actors: [the president of the United States, Kofi Annan, the member states of the United Nations]
+    historiansDebate: >-
+      This is a speculative variant. In real history this autumn is remembered for the attacks of 11 September. What the first years of the century would have been without them has been imagined many times, and cannot be known.
+    whatHappened: >-
+      This did not happen. On 11 September 2001 hijackers flew airliners into the World Trade Center in New York and the Pentagon, and 2,977 people were killed. The meeting of the General Assembly was put off. In October the United States and Britain went to war against the Taliban in Afghanistan, who had sheltered the
+      men behind the attack.
+    sources:
+      - citation: 'National Security Archive, "New Documents Detail America''s Strategic Response to 9/11", Electronic Briefing Book No. 358A, 11 September 2011'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB358a/index.htm
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "September 11 attacks"'
+        url: https://en.wikipedia.org/wiki/September_11_attacks
+        accessed: 2026-12-23
+    codexLinks: [un_security_council]
+    review: { status: draft }
+    options:
+      - id: weapons
+        label: Fewer weapons
+        description: Offer to cut America's nuclear warheads to a fraction if the others will follow.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The hall is on its feet, and the generals at home are not. The first inspectors leave before Christmas, with an old map of silos and a new one. Someone counts that the world has 30,000 warheads, and that it is the first time in years that anyone has asked.
+        effects: { world.nuclearRisk: -8, world.tension: -5, USA.military: -3 }
+        setFlags: [century_of_disarmament]
+      - id: poverty
+        label: A plan for the poor
+        description: Propose a Marshall Plan for Africa and the poorest countries of Asia.
+        plausibility: speculative
+        plausibilityNote: Speculative; it is modelled on the plan of 1947 for Europe.
+        outcomeText: >-
+          It is a smaller sum than the speech suggested and a larger one than anybody expected. In a district of Malawi a clinic opens in December with a flag on the door, and the nurse has not been told which century it is supposed to stand for.
+        effects: { RWA.economy: 5, COD.economy: 4, GHA.economy: 5, AGO.economy: 4, BGD.economy: 4, USA.stability: 1, world.tension: -3 }
+        setFlags: [century_of_aid]
+      - id: home
+        label: America first
+        description: Say that the world has had its turn, and that America will now look after itself.
+        plausibility: speculative
+        plausibilityNote: Speculative; many Americans had wanted less to do with the world after the Cold War.
+        outcomeText: >-
+          The applause is polite. Garrisons close in three continents, and taxes fall. In capitals that had grown used to complaining about America people begin to do sums, and some of them are about weapons.
+        effects: { USA.economy: 3, USA.stability: 2, USA.military: -4, relations.GBR:USA: -8, relations.DEU:USA: -8, relations.JPN:USA: -10, world.tension: 4 }
+        setFlags: [century_of_distance]
