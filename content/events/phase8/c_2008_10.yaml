@@ -1,0 +1,596 @@
+events:
+  - id: lehman_2008
+    type: anchor
+    window: { from: 2008-09, to: 2008-09 }
+    location: { country: USA, point: [-74.01, 40.71] }
+    decider: USA
+    title: The bank on Seventh Avenue
+    summary: >-
+      Lehman Brothers, one of the great investment banks of New York, will be out of money on Monday. For a weekend the heads of Wall Street have sat in one building and looked for a buyer. There is none left. President Bush's government must decide whether to let it fall.
+    inYourWorld:
+      - if: { flag: america_insured_2002 }
+        text: America has insured its uninsured since 2002. People may lose their houses this autumn, but not their doctors.
+      - if: { flag: america_taxes_2002 }
+        text: The tax cheques of 2002 went into houses. It is those houses that nobody can pay for now.
+      - if: { flag: iraq_inspected_2003 }
+        text: Washington let the inspectors finish their work in Iraq in 2003. The Treasury has more room than it thinks, and the banks know it.
+      - if: { flag: union_oil_saved }
+        text: The Union saved its oil money after 2004. Its bankers have telephoned to ask what is for sale.
+      - if: { flag: china_yearly_review }
+        text: Congress still judges China's trade every year. This year China holds a part of Washington's debts, and is asked politely.
+    context:
+      whyNow: >-
+        American banks lent for years to people who could hardly pay for their houses, and sold the loans on around the world. Prices have fallen, and nobody knows who holds the losses. In March the government helped to save another bank, Bear Stearns. Many said that it must not become a habit.
+      actors: [George W. Bush, Treasury Secretary Henry Paulson, the Federal Reserve, the heads of the Wall Street banks, homeowners]
+    historiansDebate: >-
+      Could Lehman have been saved? The people in charge said later that they had no legal way to do it without a buyer. Critics call its fall the mistake that turned a crisis into a panic. Others answer that the losses were already there, and that some bank had to be the first.
+    whatHappened: >-
+      Lehman Brothers filed for the largest bankruptcy in American history on 15 September 2008. Lending froze around the world. Days later the government rescued the insurer AIG, and on 3 October Congress passed a law with 700 billion dollars for the banks. The money put into the banks came back in the end. Millions of people lost their houses or their work.
+    sources:
+      - citation: 'The White House, "President''s Address to the Nation", 24 September 2008'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2008/09/20080924-10.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Bankruptcy of Lehman Brothers"'
+        url: https://en.wikipedia.org/wiki/Bankruptcy_of_Lehman_Brothers
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2008 financial crisis"'
+        url: https://en.wikipedia.org/wiki/2008_financial_crisis
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Emergency Economic Stabilization Act of 2008"'
+        url: https://en.wikipedia.org/wiki/Emergency_Economic_Stabilization_Act_of_2008
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Timothy Geithner"'
+        url: https://en.wikipedia.org/wiki/Timothy_Geithner
+        accessed: 2026-12-23
+    codexLinks: [george_w_bush]
+    review: { status: draft }
+    options:
+      - id: let_it_fall
+        label: Let it fall, then rescue the rest
+        description: Give Lehman no public money. If others follow, ask Congress for a rescue of the whole system.
+        proposedBy: Henry Paulson, the Secretary of the Treasury
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Lehman files for bankruptcy before the markets open on Monday. Within days banks stop lending to one another. The House of Representatives rejects the rescue on 29 September and accepts a new version on 3 October. The banks survive, and many of their customers' houses are sold.
+        effects: { USA.economy: -10, USA.stability: -4, GBR.economy: -5, DEU.economy: -4, FRA.economy: -4, JPN.economy: -4, GRC.economy: -4, world.tension: 1 }
+        setFlags: [crash_2008]
+      - id: guarantee_it
+        label: Save it with a guarantee
+        description: Have the state carry the worst losses, as it did for Bear Stearns, so that a buyer can be found.
+        proposedBy: Bankers who bid for Lehman and asked for public help
+        plausibility: real
+        plausibilityNote: Bank of America asked for government help with Lehman's losses. The Treasury refused.
+        outcomeText: >-
+          The buyer signs on Sunday night, and the state signs next to him. On Monday the markets are calm. On Tuesday three more banks come with the same request and the same lawyer. The panic is replaced by a queue. In the country people ask who will guarantee them.
+        effects: { USA.economy: -6, USA.stability: -6, GBR.economy: -3, DEU.economy: -2, FRA.economy: -2, JPN.economy: -2, GRC.economy: -2 }
+        setFlags: [banks_guaranteed_2008]
+      - id: take_it_over
+        label: Take the banks over
+        description: Put the weakest banks under the state, throw out their managers, and sell them again when they are well.
+        plausibility: speculative
+        plausibilityNote: Speculative in September 2008; some feared months later that the largest banks would have to be nationalised.
+        outcomeText: >-
+          On Monday a woman from the Treasury sits down at the longest desk in the building. Credit cards go on working. The word that the government uses is "conservation". Two hundred men leave with cardboard boxes, and this time none of them has a contract that pays for it.
+        effects: { USA.economy: -5, USA.stability: 2, USA.freedom: -2, GBR.economy: -3, DEU.economy: -3, FRA.economy: -3, JPN.economy: -3, GRC.economy: -3, world.tension: 0 }
+        setFlags: [banks_nationalised_2008]
+
+  - id: afghanistan_2009
+    slot: afghanistan_2009
+    type: anchor
+    window: { from: 2009-12, to: 2009-12 }
+    location: { country: AFG, point: [65.71, 31.61] }
+    decider: USA
+    requires: { flag: afghanistan_war_2001 }
+    title: The ninth winter
+    summary: >-
+      America has been at war in Afghanistan for eight years, and the Taliban are stronger than at any time since they fell. The general in command asks for up to 40,000 more soldiers. President Obama has asked his advisers for three months what more soldiers would change. Now he must decide.
+    inYourWorld:
+      - if: { flag: iraq_inspected_2003 }
+        text: America never went to Iraq. Everything that it had went to Afghanistan, and it was still not enough.
+      - if: { flag: iraq_leaving_2007 }
+        text: America began to leave Iraq in 2007. Nobody in the room wants to be the first to say that it felt like relief.
+      - if: { flag: guantanamo_geneva }
+        text: The prisoners of this war have been treated as prisoners of war. Some have been exchanged, and one of them now speaks for the Taliban.
+      - if: { flag: guantanamo_courts }
+        text: The first prisoners of this war were tried in ordinary courts. Most are in prison, two were acquitted, and it is still argued about.
+      - if: { flag: kashmir_strike_2002 }
+        text: Since India's strike of 2002 Pakistan's best troops have stood on the wrong frontier for this war.
+    context:
+      whyNow: >-
+        The Taliban hold wide stretches of the south and east. In August President Hamid Karzai was re-elected, and hundreds of thousands of his votes were struck out for fraud. Obama has met his advisers again and again since September, and they do not agree.
+      actors: [Barack Obama, General Stanley McChrystal, Vice President Joe Biden, Hamid Karzai, the Taliban, Afghan villagers]
+    historiansDebate: >-
+      Did the surge fail, or was it given too little time? Its defenders say that naming a date for the return told the Taliban how long to wait. Others say that no number of soldiers could have replaced a government that Afghans trusted. The war ended in 2021 with the Taliban back in Kabul.
+    whatHappened: >-
+      On 1 December 2009 Obama announced 30,000 more soldiers and said that they would begin to come home after eighteen months. The Taliban were pushed back in places, and more American soldiers died in 2010 than in any other year of the war.
+    sources:
+      - citation: 'The White House, "Remarks by the President in Address to the Nation on the Way Forward in Afghanistan and Pakistan", 1 December 2009'
+        url: https://obamawhitehouse.archives.gov/the-press-office/remarks-president-address-nation-way-forward-afghanistan-and-pakistan
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "War in Afghanistan (2001–2021)"'
+        url: https://en.wikipedia.org/wiki/War_in_Afghanistan_(2001%E2%80%932021)
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Stanley A. McChrystal"'
+        url: https://en.wikipedia.org/wiki/Stanley_A._McChrystal
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Presidency of Barack Obama"'
+        url: https://en.wikipedia.org/wiki/Presidency_of_Barack_Obama
+        accessed: 2026-12-23
+    codexLinks: [barack_obama, taliban]
+    review: { status: draft }
+    options:
+      - id: surge_with_date
+        label: More soldiers, and a date
+        description: Send 30,000 more, and begin to bring them home after eighteen months.
+        proposedBy: President Barack Obama
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The first marines arrive before the new year. They clear towns in the south and stay in some of them. The date is read in Washington as a promise and in the mountains as a calendar.
+        effects: { AFG.stability: 2, USA.stability: -2, USA.military: -2, world.tension: 1 }
+        addCasualties: { afghanistan_war_2001: 30000 }
+        setFlags: [afghan_surge_2009]
+      - id: fewer_and_hunt
+        label: Fewer soldiers, and hunt al-Qaeda
+        description: Stop fighting for villages, keep a small force, and go after al-Qaeda on both sides of the border.
+        proposedBy: Vice President Joe Biden
+        plausibility: real
+        plausibilityNote: Biden argued inside the government against a large new force and for a narrower aim.
+        outcomeText: >-
+          The outposts are given back one after another, with an inventory. Aircraft without pilots circle over the border day and night. In the capital life goes on. In the south there is a new judge, who has been there before.
+        effects: { AFG.stability: -6, AFG.freedom: -4, USA.stability: 2, relations.PAK:USA: -8 }
+        addCasualties: { afghanistan_war_2001: 18000 }
+        setFlags: [afghan_small_force_2009]
+      - id: talk_to_taliban
+        label: Invite the Taliban to talk
+        description: Send no more soldiers. Offer the Taliban a place in a new Afghan order, with their neighbours at the table.
+        proposedBy: President Hamid Karzai
+        plausibility: real
+        plausibilityNote: Karzai publicly called for direct talks with the Taliban's leaders in November 2009.
+        outcomeText: >-
+          It takes a year to agree on the shape of the table, and in that year the shooting goes on. Then there is a truce for one winter, and another. Girls' schools stay open in the towns. In the villages it depends on whom you ask, and who is listening.
+        effects: { AFG.stability: 4, AFG.freedom: -6, USA.stability: 1, relations.PAK:USA: 6, world.tension: -3 }
+        endWar: afghanistan_war_2001
+        setFlags: [afghan_talks_2009]
+
+  - id: kandahar_2009
+    slot: afghanistan_2009
+    type: variant
+    window: { from: 2009-12, to: 2009-12 }
+    location: { country: AFG, point: [65.71, 31.61] }
+    decider: USA
+    requires: { any: [{ flag: al_qaeda_hunted_2001 }, { flag: bin_laden_trial_sought_2001 }] }
+    title: A letter from Kandahar
+    summary: >-
+      America never went to war with the Taliban, and they have ruled Afghanistan for thirteen years. Now a letter has come. They would like an embassy, and offer to say where Osama bin Laden's last men are. President Obama must decide what that is worth.
+    inYourWorld:
+      - if: { flag: hunt_by_law }
+        text: America has hunted al-Qaeda with judges and police since 2002. Forty-one trials are over, and the prosecutors would like to have the letter translated by somebody else.
+      - if: { flag: hunt_from_the_air }
+        text: America has killed al-Qaeda's men from the air since 2002, and others who stood near them. The letter contains a list of the others.
+      - if: { flag: hunt_in_the_dark }
+        text: America has sent captured men to secret prisons since 2002. The letter asks after three of them by name.
+      - if: { flag: india_in_kabul }
+        text: India's army marched into Kabul in 1996 and left again. In the south the Taliban outlasted it, and mention it twice in their letter.
+    context:
+      whyNow: >-
+        Afghanistan is one of the poorest countries on earth, and the winter is hard. The Taliban need grain and doctors, and girls may still not go to school beyond the age of eight. In New York the families of the dead of 2001 have been waiting for eight years.
+      actors: [Barack Obama, the Taliban, the families of the victims, Afghan women, Pakistan's government]
+    historiansDebate: >-
+      This is a speculative variant. In real history the Taliban lost power within weeks of the American attack in 2001 and returned to it twenty years later. Whether a separate peace with them was ever possible is disputed to this day.
+    whatHappened: >-
+      This did not happen. In December 2009 the war in Afghanistan was in its ninth year, and Obama sent 30,000 more soldiers. Bin Laden was in Pakistan.
+    sources:
+      - citation: 'The White House, "Remarks by the President in Address to the Nation on the Way Forward in Afghanistan and Pakistan", 1 December 2009'
+        url: https://obamawhitehouse.archives.gov/the-press-office/remarks-president-address-nation-way-forward-afghanistan-and-pakistan
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "War in Afghanistan (2001–2021)"'
+        url: https://en.wikipedia.org/wiki/War_in_Afghanistan_(2001%E2%80%932021)
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Killing of Osama bin Laden"'
+        url: https://en.wikipedia.org/wiki/Killing_of_Osama_bin_Laden
+        accessed: 2026-12-23
+    codexLinks: [taliban, osama_bin_laden]
+    review: { status: draft }
+    options:
+      - id: small_office
+        label: Offer an office, not an embassy
+        description: Take the list, send grain, and open one room in Kandahar, with a sign on the door.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The list is correct in nine cases out of twelve. The room has two chairs, and the diplomat in it learns to drink a great deal of tea. After a year the age for girls' schools is raised to ten. It is called progress, by those who are not ten.
+        effects: { AFG.stability: 3, AFG.economy: 3, USA.stability: 1, world.tension: -3 }
+        setFlags: [taliban_office_2009]
+      - id: schools_first
+        label: Schools first
+        description: Answer that every ship of grain will be matched by a school for girls, and wait.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The Taliban write back that it is none of America's business. Then the grain runs out. The first eleven schools open in the west, where the governor needs flour. Two are burned down, and rebuilt.
+        effects: { AFG.freedom: 5, AFG.economy: 1, world.tension: -1 }
+        setFlags: [taliban_schools_2009]
+      - id: no_answer
+        label: Do not answer
+        description: Whoever hid the murderers of 2001 gets no letter from an American president.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The letter is filed. In New York the families say that it was right. In the spring China sends an engineer to Kandahar to look at a copper mine, and he is given the room that had been meant for the embassy.
+        effects: { AFG.stability: -2, USA.stability: 2, relations.CHN:USA: -3, world.tension: 1 }
+        setFlags: [taliban_unanswered_2009]
+
+  - id: copenhagen_2009
+    type: anchor
+    window: { from: 2009-12, to: 2009-12 }
+    location: { point: [12.57, 55.68] }
+    decider: USA
+    title: The last night in Copenhagen
+    summary: >-
+      Almost all the states of the world are in Copenhagen to agree on how to slow the warming of the earth. It is the last evening, and there is no agreement. President Obama walks into a room where the leaders of China, India, Brazil and South Africa are already sitting. What will he settle for?
+    inYourWorld:
+      - if: { flag: century_of_aid }
+        text: America's great plan of aid is eight years old. The poorest countries have learned to read the small print, and have brought their own lawyers.
+      - if: { flag: india_southern_table }
+        text: India founded a table of southern states in 2002. It is this table that Obama walks up to tonight, and there is no chair for him.
+      - if: { flag: india_seat_demanded }
+        text: India has asked for its seat in the Security Council since 2002. Tonight it lets everyone notice who is sitting in the small room.
+      - if: { flag: banks_nationalised_2008 }
+        text: Washington has owned its largest banks since last autumn. It can hardly say that it does not interfere with industry.
+      - if: { not: { flag: soviet_union_dissolved } }
+        text: The Union's delegation has said that a little warmth would do Siberia good. It was the only joke of the evening.
+    context:
+      whyNow: >-
+        The promises of the Kyoto Protocol run out in 2012, and they never bound America or the poorer countries. China now emits more than anyone else. Small island states ask for a target that would leave them above the water. The aircraft are waiting, and it is snowing in Washington.
+      actors: [Barack Obama, Wen Jiabao, Manmohan Singh, Luiz Inácio Lula da Silva, Jacob Zuma, the small island states, the European Union]
+    historiansDebate: >-
+      Was it a failure or a beginning? Many called it a collapse behind closed doors. Others say that for the first time the large poorer countries named goals of their own, and that this opened the way to the agreement of Paris in 2015. Each side blamed the other for what was missing.
+    whatHappened: >-
+      On 18 December 2009 the United States, China, India, Brazil and South Africa drafted a short accord. It named a limit of two degrees and promised 100 billion dollars a year by 2020 to help poorer countries. It was not binding, and the conference only "took note" of it.
+    sources:
+      - citation: 'The White House, "Remarks by the President During Press Availability in Copenhagen", 18 December 2009'
+        url: https://obamawhitehouse.archives.gov/the-press-office/remarks-president-during-press-availability-copenhagen
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2009 United Nations Climate Change Conference"'
+        url: https://en.wikipedia.org/wiki/2009_United_Nations_Climate_Change_Conference
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Copenhagen Accord"'
+        url: https://en.wikipedia.org/wiki/Copenhagen_Accord
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Presidency of Barack Obama"'
+        url: https://en.wikipedia.org/wiki/Presidency_of_Barack_Obama
+        accessed: 2026-12-23
+    codexLinks: [barack_obama]
+    review: { status: draft }
+    options:
+      - id: short_accord
+        label: Take the short accord
+        description: Agree on two degrees and on promises that each country writes down for itself, and leave the law for later.
+        proposedBy: President Barack Obama, with China, India, Brazil and South Africa
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The accord is announced before most countries have seen it. The next day the conference takes note of it and goes home. Obama has left before the final vote, because of the weather in Washington.
+        effects: { relations.CHN:USA: 4, relations.IND:USA: 4, world.tension: -1 }
+        setFlags: [climate_accord_2009]
+      - id: binding_law
+        label: Hold out for a law
+        description: Offer deeper American cuts and more money, if China and India accept targets that bind them.
+        plausibility: speculative
+        plausibilityNote: Speculative; the European Union and the island states wanted a binding treaty, and America's Congress had not passed a law of its own.
+        outcomeText: >-
+          The night becomes a day and another night. The interpreters are changed three times. In the end there is a treaty with targets, and with a clause that lets everyone leave. Congress takes four years to discuss it. In the meantime the factories in Ohio and Shandong have begun to count.
+        effects: { USA.stability: -4, USA.economy: -2, CHN.economy: -2, relations.CHN:USA: 6, world.tension: -3 }
+        setFlags: [climate_law_2009]
+      - id: with_the_islands
+        label: Side with the islands
+        description: Refuse the small room, go back to the great hall, and vote there with everyone.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          It is the longest vote in the history of the conference. A hundred and thirty states agree on one and a half degrees. China and India do not. The delegate of Tuvalu weeps at the lectern, and then asks who will pay. It is a good question, and the hall is being swept.
+        effects: { relations.CHN:USA: -10, relations.IND:USA: -8, USA.stability: -1, world.tension: 1 }
+        setFlags: [climate_islands_2009]
+
+  - id: new_start_2010
+    slot: arms_2010
+    type: anchor
+    window: { from: 2010-04, to: 2010-04 }
+    location: { point: [14.4, 50.09] }
+    decider: USA
+    requires: { flag: soviet_union_dissolved }
+    title: Fifteen hundred and fifty
+    summary: >-
+      The last treaty that let Americans and Russians count each other's long-range missiles has run out. President Obama wants a new one, and a better start with Moscow. After the war in Georgia many in Washington think that it is too soon. What will he sign?
+    inYourWorld:
+      - if: { flag: georgia_tunnel_struck }
+        text: American bombs fell on Russian soldiers in Georgia in 2008. Both sides have since looked at how close it was, and that is why they are here.
+      - if: { flag: georgia_traded_2008 }
+        text: In 2008 Washington bargained with Moscow over Georgia's head. Moscow has learned that one can talk to these people.
+      - if: { flag: nato_plan_2008 }
+        text: Georgia has had NATO's plan for membership since 2008. The Russians put it on the table each morning before they put down their papers.
+      - if: { flag: neutral_belt_2008 }
+        text: The treaty about the neutral states of 2008 has held. This one was drafted by the same lawyers, in the same café.
+      - if: { flag: nato_late_door }
+        text: NATO took in all the democracies east of Germany in 2008. Moscow has moved short-range missiles west since then, and wants them left out of the count.
+      - if: { flag: century_of_disarmament }
+        text: America promised deep cuts at the United Nations in 2001. Half of them have been made, and nobody has been allowed to look.
+      - if: { flag: ukraine_kept_missiles }
+        text: Ukraine kept part of its missiles in 1994. It has asked whether there will be a third chair.
+      - if: { flag: loose_warheads_bought }
+        text: Washington has bought Russian uranium since the end of the 1990s. One light bulb in ten in America burns with it.
+    context:
+      whyNow: >-
+        The START treaty expired in December 2009, and with it the inspections. Last year Obama said in Prague that he seeks a world without nuclear weapons. Both armies have far more warheads than they can say what for.
+      actors: [Barack Obama, the president of Russia, the generals of both countries, the American Senate]
+    historiansDebate: >-
+      Did the "reset" with Moscow achieve anything that lasted? Its defenders point to the treaty and to the American supplies that went to Afghanistan over Russia. Critics say that it rewarded Moscow less than two years after Georgia. The treaty left out short-range weapons, of which Russia had many more.
+    whatHappened: >-
+      Barack Obama and Dmitry Medvedev signed New START in Prague on 8 April 2010. It limited each side to 1,550 deployed long-range warheads and brought the inspectors back. Seven months earlier Obama had given up a plan for a missile shield in Eastern Europe that Moscow opposed. The Senate approved the treaty by 71 votes to 26, and it entered into force in February 2011.
+    sources:
+      - citation: 'The White House, "Remarks by President Obama and President Medvedev of Russia at New START Treaty Signing Ceremony and Press Conference", 8 April 2010'
+        url: https://obamawhitehouse.archives.gov/the-press-office/remarks-president-obama-and-president-medvedev-russia-new-start-treaty-signing-cere
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "New START"'
+        url: https://en.wikipedia.org/wiki/New_START
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Russian reset"'
+        url: https://en.wikipedia.org/wiki/Russian_reset
+        accessed: 2026-12-23
+    codexLinks: [barack_obama]
+    review: { status: draft }
+    options:
+      - id: sign_it
+        label: Sign the treaty
+        description: Limit each side to 1,550 long-range warheads, bring back the inspectors, and argue about the rest later.
+        proposedBy: President Barack Obama
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The two presidents sign in Prague Castle. The Senate approves the treaty three days before Christmas. In the new year inspectors go back to each other's silos. Missile defence and the short-range weapons are left for another day.
+        effects: { relations.SUN:USA: 18, world.nuclearRisk: -7, world.tension: -6 }
+        setFlags: [arms_treaty_2010]
+      - id: go_to_a_thousand
+        label: Go to a thousand
+        description: Offer a much deeper cut that includes the short-range weapons, and share the warnings of both sides.
+        plausibility: speculative
+        plausibilityNote: Speculative; Obama spoke of further cuts, short-range weapons included, as a next step.
+        outcomeText: >-
+          The generals of both countries are against it, which is the first thing on which they agree. The treaty takes another year. When it is signed, trucks begin to move at night on both sides, slowly, with a policeman in front.
+        effects: { relations.SUN:USA: 20, USA.stability: -2, SUN.stability: -2, world.nuclearRisk: -12, world.tension: -8 }
+        setFlags: [arms_deep_cuts_2010]
+      - id: georgia_first
+        label: Not before Moscow leaves Georgia
+        description: Refuse to sign anything as long as Russian soldiers stand in Georgia.
+        plausibility: speculative
+        plausibilityNote: Speculative; critics of the treaty said that Moscow was being rewarded.
+        outcomeText: >-
+          Moscow answers that it has time. The inspectors stay at home, and each side photographs the other from space and is not sure what it sees. The soldiers stay in Georgia, and so do the villages without people.
+        effects: { relations.SUN:USA: -18, relations.GEO:USA: 10, world.nuclearRisk: 7, world.tension: 4 }
+        setFlags: [arms_uncounted_2010]
+
+  - id: union_summit_2010
+    slot: arms_2010
+    type: variant
+    window: { from: 2010-04, to: 2010-04 }
+    location: { point: [16.37, 48.21] }
+    decider: USA
+    requires: { not: { flag: soviet_union_dissolved } }
+    title: Two old men in Vienna
+    summary: >-
+      The Cold War in your world is sixty-three years old. This spring the leaders of America and the Union meet in Vienna, and for once both of them are short of money. President Obama has two folders with him, a thick one and a thin one.
+    inYourWorld:
+      - if: { flag: shield_shared }
+        text: American and Soviet colonels have sat in one control room since 2008. They have sent a joint letter. It says that they are bored, and that this is a good sign.
+      - if: { flag: shield_built }
+        text: American interceptors stand in Poland, and Soviet missiles are aimed at them. Each side has shown the other the photographs.
+      - if: { flag: shield_traded }
+        text: Washington gave up its shield in Poland in 2008, and Moscow called its engineers home from Iran. Both sides kept their word, and are a little surprised.
+      - if: { flag: union_took_tbilisi }
+        text: The Union's army marched to Tbilisi in 2008. Its soldiers are still there, and the subject is on page one of the thick folder.
+      - if: { flag: georgia_voted_2008 }
+        text: Georgia voted itself out of the Union in 2008, and Moscow let it go. In Washington they have not stopped wondering at it.
+      - if: { flag: ossetia_soldiers_between }
+        text: The Union's soldiers have stood between Georgians and Ossetians since 2008. It has stayed quiet, and nobody has gone home.
+      - if: { flag: union_oil_arms }
+        text: The Union spent its oil money on new missiles after 2004. Two of them have been driven through Red Square, and one of them flies.
+      - if: { flag: union_oil_shared }
+        text: The Union shared its oil money among the republics. They now have hospitals, airports and opinions, and four of them have sent observers.
+      - if: { flag: alliances_deep_cuts }
+        text: The two alliances agreed on deep cuts in 1997. The cutting went well for ten years, and then stopped at the expensive part.
+    context:
+      whyNow: >-
+        The crash of 2008 has emptied the treasuries of the West, and oil has lost half of its price since that summer. Both armies ask for new missiles, because the old ones are older than the soldiers who guard them.
+      actors: [Barack Obama, the leader of the Union, the generals of both alliances, the governments of Eastern Europe]
+    historiansDebate: >-
+      This is a speculative variant. The Soviet Union had ended in 1991. Whether the two powers could have lived side by side for another generation, and at what price for the countries between them, is a question without an answer.
+    whatHappened: >-
+      This did not happen. In April 2010 the United States and Russia signed New START in Prague, which limited each side to 1,550 deployed long-range warheads.
+    sources:
+      - citation: 'The White House, "Remarks by President Obama and President Medvedev of Russia at New START Treaty Signing Ceremony and Press Conference", 8 April 2010'
+        url: https://obamawhitehouse.archives.gov/the-press-office/remarks-president-obama-and-president-medvedev-russia-new-start-treaty-signing-cere
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "New START"'
+        url: https://en.wikipedia.org/wiki/New_START
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2008 financial crisis"'
+        url: https://en.wikipedia.org/wiki/2008_financial_crisis
+        accessed: 2026-12-23
+    codexLinks: [barack_obama]
+    review: { status: draft }
+    options:
+      - id: thin_folder
+        label: Open the thin folder
+        description: Agree to build no new missiles for ten years, and to let the old ones rust together.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The agreement has two pages. It says what will not be done, which makes it easy to check. The two leaders eat cake, and are photographed eating it. The next morning both finance ministers sleep late.
+        effects: { relations.SUN:USA: 15, USA.economy: 2, SUN.economy: 3, world.nuclearRisk: -8, world.tension: -7 }
+        setFlags: [union_truce_2010]
+      - id: thick_folder
+        label: Open the thick folder
+        description: Offer trade, credit and an end to the arms race for free elections and open borders in the East.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The Union's leader reads for an hour without a word. Then he asks for a pencil. A third of the pages survive. Within a year an East European may buy a ticket to anywhere, and has to show it to only one official.
+        effects: { relations.SUN:USA: 10, SUN.freedom: 6, SUN.stability: -4, POL.freedom: 5, HUN.freedom: 4, world.tension: -4, world.nuclearRisk: -3 }
+        setFlags: [union_opened_2010]
+      - id: no_folder
+        label: Leave both closed
+        description: Shake hands, promise to meet again, and order the new missiles.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The communiqué speaks of a useful exchange. The missiles are ordered on both sides within a week of each other. The cake is given to the staff.
+        effects: { relations.SUN:USA: -8, USA.economy: -2, SUN.economy: -4, world.nuclearRisk: 5, world.tension: 4 }
+        setFlags: [union_race_2010]
+
+  - id: greece_2010
+    slot: europe_2010
+    type: anchor
+    window: { from: 2010-05, to: 2010-05 }
+    location: { country: GRC, point: [23.73, 37.98] }
+    decider: DEU
+    requires: { all: [{ flag: ecsc_founded }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] }
+    regardless: [west_germany_in_nato]
+    title: The Greek accounts
+    summary: >-
+      Greece cannot pay its debts. It uses the euro, like Germany, so it cannot print money of its own. If it falls, banks in Paris and Frankfurt may fall with it. Chancellor Angela Merkel's voters do not want to pay. What will she agree to?
+    inYourWorld:
+      - if: { flag: banks_guaranteed_2008 }
+        text: Washington guaranteed its banks in 2008. The banks of Europe have asked for the same, in the same words.
+      - if: { flag: banks_nationalised_2008 }
+        text: Washington took over its weakest banks in 2008 and threw out their managers. The managers of Europe's banks are unusually helpful.
+      - if: { flag: britain_held_erm }
+        text: Britain has kept its pound tied to Europe's currencies since 1992. It knows what it costs, and says so.
+    context:
+      whyNow: >-
+        In October a new Greek government found that its deficit was far larger than the last one had said. Since then nobody will lend to Athens at a price it can pay. On 5 May three people died in a bank in Athens that was set on fire during a strike.
+      actors: [Angela Merkel, George Papandreou, Nicolas Sarkozy, Jean-Claude Trichet, the International Monetary Fund, Greek pensioners]
+    historiansDebate: >-
+      Whom did the rescue save? Critics, some of them inside the Monetary Fund, said that it saved the banks which had lent to Greece, and that Greece should have been freed of part of its debts at once. Defenders say that Europe had to gain time, or Portugal, Ireland and Spain would have fallen too.
+    whatHappened: >-
+      On 2 May 2010 the euro countries and the Monetary Fund agreed on loans of 110 billion euros. In return Greece cut wages and pensions and raised taxes. Its economy shrank for years. In 2011 private lenders had to give up half of what they were owed, and two more loan programmes followed. Greece kept the euro.
+    sources:
+      - citation: 'The White House, "Readout of President Obama''s Call to Greek Prime Minister Papandreou", 2 May 2010'
+        url: https://obamawhitehouse.archives.gov/the-press-office/readout-president-obamas-call-greek-prime-minister-papandreou
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Greek government-debt crisis"'
+        url: https://en.wikipedia.org/wiki/Greek_government-debt_crisis
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Euro area crisis"'
+        url: https://en.wikipedia.org/wiki/Euro_area_crisis
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Greek withdrawal from the eurozone"'
+        url: https://en.wikipedia.org/wiki/Greek_withdrawal_from_the_eurozone
+        accessed: 2026-12-23
+    codexLinks: [angela_merkel]
+    review: { status: draft }
+    options:
+      - id: loans_and_cuts
+        label: Loans, with hard conditions
+        description: Lend Greece what it needs with the other euro countries and the Monetary Fund, and make it save and reform.
+        proposedBy: Chancellor Angela Merkel and the other euro governments
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The money comes in portions, and with each portion come officials with a list. Greece pays its lenders. Wages and pensions are cut, and cut again. The euro holds. In Athens and Berlin the newspapers print things about each other's grandparents.
+        effects: { GRC.economy: -10, GRC.stability: -12, DEU.stability: -1, relations.DEU:GRC: -25, world.tension: 1 }
+        setFlags: [greece_loans_2010]
+      - id: cut_the_debt
+        label: Cut the debt first
+        description: Make the banks give up half of what Greece owes them now, and rescue the banks that cannot bear it.
+        proposedBy: Members of the Monetary Fund's board who thought that Greece could not pay
+        plausibility: real
+        plausibilityNote: Several members of the Fund's board said in May 2010 that Greece's debt could not be repaid. It was cut in 2011 and 2012.
+        outcomeText: >-
+          For two weeks Europe's banks hold their breath, and two of them are taken over by the state. Then it is over. Greece is poor, but it knows how poor. In Frankfurt a banker says on television that he should have read the accounts, and becomes briefly popular.
+        effects: { GRC.economy: -5, GRC.stability: -5, DEU.economy: -3, FRA.economy: -4, relations.DEU:GRC: -5 }
+        setFlags: [greece_debt_cut_2010]
+      - id: let_it_leave
+        label: Let Greece leave the euro
+        description: Help Athens back to its own money, and draw a wall around the rest.
+        plausibility: speculative
+        plausibilityNote: Speculative in 2010; a Greek exit was widely debated in the years that followed.
+        outcomeText: >-
+          The new drachmas are printed at night and are worth half as much by the weekend. Savings are gone. The hotels are full. In Lisbon and Dublin people begin to take their money out of the bank, a little at a time, and politely.
+        effects: { GRC.economy: -14, GRC.stability: -14, GRC.alignmentStrength: -20, DEU.economy: -4, FRA.economy: -4, relations.DEU:GRC: -30, world.tension: 2 }
+        setFlags: [greece_left_euro_2010]
+
+  - id: own_money_2010
+    slot: europe_2010
+    type: variant
+    window: { from: 2010-05, to: 2010-05 }
+    location: { country: GRC, point: [23.73, 37.98] }
+    decider: DEU
+    requires: { not: { all: [{ flag: ecsc_founded }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] } }
+    title: Everybody's own money
+    summary: >-
+      In your world Europe never got one currency. Since the crash of 2008 Greece has printed drachmas day and night, and they are worth less every week. It owes most of its debts in German marks. A minister from Athens has come to the German government, and he has brought olives.
+    inYourWorld:
+      - if: { flag: two_germanys_confederation }
+        text: The two German states have a common council. It has discussed Greece for two days, and the eastern members know what it is to owe marks.
+      - if: { flag: two_germanys_open }
+        text: The border between the two German states has been open since 1999. That has been expensive, and patience for other people's debts is short.
+      - if: { flag: germany_neutral_1952 }
+        text: Germany has been neutral since 1952, and is the richest country in Europe. It lends to both sides, and is thanked by neither.
+      - if: { flag: neutral_germany_joins_europe }
+        text: Neutral Germany asked to join Europe's community in the 1990s. It still has its own mark, and everyone else has a wish.
+      - if: { not: { flag: ecsc_founded } }
+        text: Europe never pooled its coal and steel after the war. There is no office in Brussels to send the minister to.
+      - if: { flag: banks_guaranteed_2008 }
+        text: Washington guaranteed its banks in 2008. The German banks that lent to Greece ask for nothing less.
+    context:
+      whyNow: >-
+        A cheap drachma is good for the hotels and bad for everyone who owes marks. That is the Greek state, the shipyards and half of the taxi drivers. The German banks have lent more than they like to say.
+      actors: [the German government, the government in Athens, the banks, the taxi drivers of Piraeus]
+    historiansDebate: >-
+      This is a speculative variant. In real history many economists have asked whether Greece would have been better off with money of its own. A cheaper drachma would have helped its exports. Its debts would not have become cheaper.
+    whatHappened: >-
+      This did not happen. Greece had used the euro since 2001. In May 2010 the euro countries and the Monetary Fund lent it 110 billion euros, in return for deep cuts.
+    sources:
+      - citation: 'The White House, "Readout of President Obama''s Call to Greek Prime Minister Papandreou", 2 May 2010'
+        url: https://obamawhitehouse.archives.gov/the-press-office/readout-president-obamas-call-greek-prime-minister-papandreou
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Greek government-debt crisis"'
+        url: https://en.wikipedia.org/wiki/Greek_government-debt_crisis
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Greek withdrawal from the eurozone"'
+        url: https://en.wikipedia.org/wiki/Greek_withdrawal_from_the_eurozone
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Euro"'
+        url: https://en.wikipedia.org/wiki/Euro
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: drachma_debts
+        label: Take the debts in drachmas
+        description: Let Greece repay in its own money, and make good the banks at home.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The banks receive a railway wagon full of drachmas and do not know where to put it. The German taxpayer goes on holiday to Crete, where it is suddenly very cheap, and comes home in a better mood.
+        effects: { GRC.economy: 5, GRC.stability: 6, DEU.economy: -2, relations.DEU:GRC: 20, world.tension: -2 }
+        setFlags: [drachmas_accepted_2010]
+      - id: harbour_for_debts
+        label: Take a harbour instead
+        description: Cancel the debts for a long lease on the port of Piraeus.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The cranes are painted, and the ships are unloaded on time. The dockers strike for forty days against the new timetable, and then strike a deal with it. In the cafés people say that it is the second time the Germans have come for the harbour.
+        effects: { GRC.economy: 2, GRC.stability: -4, DEU.economy: 1, relations.DEU:GRC: -15 }
+        setFlags: [piraeus_leased_2010]
+      - id: common_money
+        label: Propose a common currency
+        description: Say that this will happen again and again, and invite the neighbours to talk about one money for all.
+        plausibility: speculative
+        plausibilityNote: Speculative in this world; most of Western Europe had one from 1999.
+        outcomeText: >-
+          Eleven finance ministers meet in a castle. They agree on the name of the coin on the first evening. On the second they discuss who pays if somebody cannot, and the castle has to be booked for another week.
+        effects: { DEU.stability: -2, GRC.stability: 2, relations.DEU:FRA: 8, relations.DEU:GRC: 6, world.tension: -2 }
+        setFlags: [common_money_planned_2010]
