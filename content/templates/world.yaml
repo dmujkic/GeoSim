@@ -1,0 +1,434 @@
+# Events that can happen to any country they fit, in a world that the player has made different from history.
+# {country}, {capital}, {other}, {otherCapital}, {oldCapital} and {rivalCapital} are filled in; {c}, {d}, {o} and {r} are the codes.
+# "whatHappened" tells of the real cases that each one is modelled on.
+templates:
+  - id: army_takes_over
+    inPeace: true
+    phases: [2, 8]
+    countries: [KOR, GRC, TUR, IRN, IDN, EGY, DZA, ARG, CHL, GTM, GHA, BGD, IRQ, SDN]
+    decider: "{c}"
+    because:
+      - { var: "{c}.stability", lte: 15, off: 8 }
+    requires:
+      all:
+        - { any: [{ var: "{c}.kind", eq: elected }, { var: "{c}.kind", eq: crown }, { var: "{c}.kind", eq: other }] }
+        - { not: { var: "{c}.government", eq: Islamic republic } }
+    title: "{capital}, four in the morning"
+    versions:
+      - if: { var: "{c}.kind", eq: crown }
+        summary: >-
+          The government of {country} has lost its hold on the country. Tonight there are armoured cars at the gate of the palace, and a colonel is waiting in the hall. He says that he only wants to save the crown. He has brought a list of ministers.
+      - if: { var: "{c}.economy", lte: 12 }
+        summary: >-
+          Wages in {country} have not been paid for months, and neither have the soldiers'. Tonight there are tanks at the radio station in {capital}. The head of the government still has a telephone, and a few minutes to use it.
+    summary: >-
+      Nobody has been able to govern {country} for more than a few months. Tonight there are tanks at the radio station in {capital}, and officers are knocking at the doors of ministers. The head of the government still has a telephone, and a few minutes to use it.
+    context:
+      whyNow: >-
+        One cabinet has followed another, and none has lasted. The officers say that they are tired of watching. They have trained for this night for a year, under the name of an exercise.
+      actors: [the head of the government, the officers at the radio station, the loyal regiments, the people of the capital]
+      background: >-
+        Armies rarely take over states that work. They come where parties are divided, the treasury is empty, and many people have stopped expecting anything from an election.
+    historiansDebate: >-
+      Why do some coups succeed within hours, while others collapse? Historians point to the first night: whether loyal troops move, whether the government can still be heard, and whether people go into the streets or stay at home.
+    whatHappened: >-
+      This night is not in the history books, but others like it are. In South Korea officers around Park Chung Hee overthrew an elected government in May 1961. In Greece tanks rolled into Athens on 21 April 1967, and the colonels stayed for seven years; opponents were imprisoned, tortured and exiled. In Chile the armed forces overthrew Salvador Allende in September 1973.
+    sources:
+      - citation: 'Wikipedia, "May 16 coup"'
+        url: https://en.wikipedia.org/wiki/May_16_coup
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Greek junta"'
+        url: https://en.wikipedia.org/wiki/Greek_junta
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "The Allende Years and the Pinochet Coup, 1969–1973"'
+        url: https://history.state.gov/milestones/1969-1976/allende
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: call_the_loyal
+        label: Call the loyal regiments
+        description: Speak on the last open radio line, and order the troops outside the capital to march in.
+        plausibility: real
+        plausibilityNote: Governments and kings have tried this. In Greece the king's attempt of December 1967 failed.
+        outcomeText: >-
+          Two regiments march and one does not. By noon the officers have surrendered at the radio station, and {capital} is full of soldiers who are all loyal now. The government has survived. It will never again be quite sure of whom it is governing with.
+        effects: { "{c}.stability": 5, "{c}.freedom": -4, "{c}.military": -5 }
+        setFlags: [coup_defeated]
+      - id: negotiate
+        label: Offer the officers an election
+        description: Resign, on condition that a caretaker government without soldiers holds an election within the year.
+        plausibility: speculative
+        plausibilityNote: Speculative; officers have often promised an early return to the barracks, and seldom kept to it.
+        outcomeText: >-
+          The colonel reads the paper twice and signs. The caretaker is a retired judge who sleeps in his office. The election is held in the eleventh month. The officers have their own candidate, and he comes third.
+        effects: { "{c}.stability": 9, "{c}.freedom": 3 }
+      - id: give_way
+        label: Give way
+        description: Leave by the back door, and spare the city a battle.
+        plausibility: real
+        plausibilityNote: In South Korea the prime minister went into hiding for two days in 1961 and then resigned.
+        outcomeText: >-
+          There is marching music on the radio, and then a list of things that are forbidden. The streets are clean and quiet. Newspapers appear with white spaces. The officers say that it is for a short time, and move into the villas.
+        effects: { "{c}.stability": 16, "{c}.freedom": -22, "{c}.military": 6, world.tension: 1 }
+        setFlags: [army_took_over]
+        setCountry: { "{c}": { government: military rule } }
+
+  - id: crowds_in_the_capital
+    inPeace: true
+    phases: [2, 8]
+    countries: [POL, HUN, CSK, DDR, PRK, KOR, VNM, CUB, YUG, IRN, IRQ, EGY, IDN, SYR, LBY, DZA]
+    decider: "{c}"
+    because:
+      - { var: "{c}.stability", lte: 14, off: 8 }
+    requires: { any: [{ var: "{c}.kind", eq: one_party }, { var: "{c}.kind", eq: army }, { var: "{c}.government", eq: Islamic republic }] }
+    title: "The square in {capital}"
+    versions:
+      - if: { all: [{ var: "{c}.kind", eq: army }] }
+        summary: >-
+          The generals who rule {country} have promised for years that it would be better soon. This week students sat down in the main square of {capital}. Today their parents have come with bread. The generals meet behind closed curtains and must decide what kind of men they are.
+      - if: { all: [{ var: "{c}.alignment", eq: east }, { var: "{c}.kind", eq: one_party }, { not: { flag: soviet_union_dissolved } }] }
+        summary: >-
+          It began with the price of meat. On Monday one shipyard stopped work, and by Friday half of {capital} was in the main square. They are singing the national anthem, and nobody has forbidden that. The party's leadership must decide before the week is over. Moscow has called twice.
+    summary: >-
+      It began with the price of bread. On Monday one factory stopped work, and by Friday half of {capital} was in the main square. They are singing the national anthem, and nobody has forbidden that. The leadership of {country} must decide before the week is over.
+    context:
+      whyNow: >-
+        For years people have been told that things are improving. The shops say something else. Last week a man was arrested for a joke, and this time his neighbours went to the police station with him.
+      actors: [the leadership, the workers and students in the square, the police, the army, the churches and mosques]
+      background: >-
+        Governments that allow no opposition find it hard to know how many people are against them. So do the people. It is often the first full square that tells both.
+    historiansDebate: >-
+      When does a protest become a revolution? Some look to the crowd, others to the men with the guns. In most of the known cases the decisive moment was the one at which soldiers were asked to shoot, or were not asked.
+    whatHappened: >-
+      This did not happen in this way, but the square is a familiar one. In June 1953 Soviet tanks crushed demonstrators in East Berlin, and in 1956 in Hungary. In Poland strikes in August 1980 led to the founding of Solidarity, martial law drove it underground, and in 1989 the government sat down with it at a round table. In the autumn of 1989 the regimes of Eastern Europe fell one after another, most of them without a shot.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: round_table
+        label: Sit down with them
+        description: Invite the strikers and the critics to a table, and agree on an election in which they may stand.
+        plausibility: real
+        plausibilityNote: Poland's government did this in February 1989.
+        outcomeText: >-
+          The table is round, so that nobody sits at the head of it. The talks last for two months, and are printed in full. In the election the leadership wins every seat that it had reserved for itself, and no other. The new prime minister was in prison a year ago.
+        effects: { "{c}.stability": 10, "{c}.freedom": 30, "{c}.economy": -2, world.tension: -2 }
+        setFlags: [square_heard]
+        setCountry: { "{c}": { government: democracy } }
+      - id: bread_and_promises
+        label: Lower the prices, and change the faces
+        description: Send the prime minister into retirement, bring back the old price of bread, and promise reforms.
+        plausibility: real
+        plausibilityNote: Poland's leaders did so in 1956, in 1970 and in 1980.
+        outcomeText: >-
+          The square empties by Sunday. The new man has a good smile, and takes off his jacket when he speaks. In the shops there is meat until the autumn. In one flat in {capital} six people go on meeting every Thursday.
+        effects: { "{c}.stability": 9, "{c}.freedom": 4, "{c}.economy": -5 }
+      - id: clear_the_square
+        label: Clear the square
+        description: Send in the army at night, and arrest whoever has made a speech.
+        plausibility: real
+        plausibilityNote: It was done in East Berlin in 1953 and in Hungary in 1956.
+        outcomeText: >-
+          It is over before it is light. Lorries wash the stones. The number of the dead is a state secret, and every family in {capital} knows one of the names. In the years that follow, those who can leave do.
+        effects: { "{c}.stability": 5, "{c}.freedom": -10, "{c}.economy": -4, world.tension: 3 }
+        setFlags: [square_cleared]
+
+  - id: empty_treasury
+    inPeace: true
+    phases: [2, 8]
+    countries: [YUG, POL, HUN, DDR, KOR, PRK, IRN, EGY, GRC, TUR, IDN, ARG, CHL, GHA, BGD, DZA, VNM, IRQ, CUB, UKR, ZAF]
+    decider: "{c}"
+    because:
+      - { var: "{c}.economy", lte: 12, off: 5 }
+    title: "The last gold of {capital}"
+    summary: >-
+      The finance minister of {country} has come with a sheet of paper and has asked for the door to be closed. In three weeks a loan falls due, and there is no money to pay it. There is some for bread until the end of the month. What does {country} tell the world?
+    context:
+      whyNow: >-
+        {country} borrowed when it was easy. Then exports fell, prices rose, and the lenders began to ask for shorter terms and higher interest. The central bank has sold most of its gold, at night, so that nobody would see the lorries.
+      actors: [the finance minister, the foreign banks, the International Monetary Fund, the unions, housewives with shopping bags]
+      background: >-
+        A state cannot be sold like a firm. If it does not pay, nobody lends to it for years. If it does pay, it may be with the money for its hospitals.
+    historiansDebate: >-
+      Who is to blame when a country goes bankrupt: those who borrowed, or those who lent? Critics of the Monetary Fund say that its cures have made such crises longer. Others answer that countries came to it only when every other door was closed.
+    whatHappened: >-
+      This did not happen in {country} in this way. But in 1976 Britain had to borrow 3.9 billion dollars from the Monetary Fund and cut its spending. In the early 1980s Mexico could no longer serve its debts, and most of Latin America followed. The years after that are known there as the lost decade.
+    sources:
+      - citation: 'Wikipedia, "1976 sterling crisis"'
+        url: https://en.wikipedia.org/wiki/1976_sterling_crisis
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Latin American debt crisis"'
+        url: https://en.wikipedia.org/wiki/Latin_American_debt_crisis
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: the_fund
+        label: Take the loan with the conditions
+        description: Borrow from abroad once more, and accept a list of cuts in return.
+        plausibility: real
+        plausibilityNote: Britain did so in 1976, and many countries of Latin America in the 1980s.
+        outcomeText: >-
+          The officials with the list are polite and stay in the best hotel. Bread costs twice as much by the summer. There are strikes, and then fewer strikes. In the third year the figures turn, and people are told that they are better off.
+        effects: { "{c}.economy": 9, "{c}.stability": -7 }
+      - id: do_not_pay
+        label: Do not pay
+        description: Tell the banks that there is nothing to be had, and feed the country first.
+        plausibility: real
+        plausibilityNote: Several countries of Latin America stopped payments for a time in the 1980s.
+        outcomeText: >-
+          There is dancing in the streets of {capital} for one evening. Then the ships with spare parts stop coming. People learn to repair everything. After four years the banks come back, with new names on their cards, and offer half.
+        effects: { "{c}.economy": 3, "{c}.stability": 4, "relations.{c}:USA": -10 }
+        setFlags: [state_did_not_pay]
+      - id: another_friend
+        label: Ask the other side
+        description: Send the foreign minister to the power that {country} has not been friends with, and ask what help would cost.
+        requires: { not: { var: "{c}.alignment", eq: nonaligned } }
+        unavailableNote: "{country} belongs to neither side, and both have already been asked."
+        plausibility: speculative
+        plausibilityNote: Speculative; poor countries often played the great powers off against each other.
+        outcomeText: >-
+          The money comes within a week, in a suitcase and without conditions. The conditions come in the following year: a harbour, a vote at the United Nations, a trade agreement. In the old alliance {country}'s chair is left standing empty for a while, out of politeness.
+        effects: { "{c}.economy": 10, "{c}.stability": 2, world.tension: 3 }
+        setCountry: { "{c}": { alignment: nonaligned, alignmentStrength: 20 } }
+
+  - id: the_price_of_leaving
+    inPeace: true
+    phases: [2, 7]
+    countries: [TUR, IRN, EGY, CSK, YUG, POL, HUN, DDR, CUB, GTM, VNM, KOR, PRK, AFG, AGO]
+    decider: "{c}"
+    because:
+      - { var: "{c}.alignment", differs: true }
+    requires: { all: [{ not: { var: "{c}.alignment", eq: "{side}" } }, { not: { flag: soviet_union_dissolved } }] }
+    title: "A visitor from {oldCapital}"
+    versions:
+      - if: { var: "{c}.alignment", eq: nonaligned }
+        summary: >-
+          In your world {country} belongs to nobody. {oldCapital} had other plans for it. Now a special envoy has arrived in {capital} with a warm smile and a cold offer: join us, and there will be loans. Stay away, and there will be none, nor spare parts, nor friends. The government must give him something to take home.
+    summary: >-
+      In your world {country} stands on the other side. {oldCapital} has not got used to it. A special envoy has arrived in {capital} with a warm smile and a cold offer: change sides, and all is forgiven. Stay away, and there will be no loans, no spare parts and a fleet off the coast. The government must give him something to take home.
+    context:
+      whyNow: >-
+        Great powers forgive an enemy more easily than a country that says no to them. {oldCapital} has begun to count what it loses if others follow {country}'s example. In {rivalCapital} they are counting too.
+      actors: [the government of the country, the envoy, the ambassadors of both powers, exiles with telephones]
+    historiansDebate: >-
+      How free is a small state between great powers? Some historians see the Cold War as a time in which the great powers decided nearly everything. Others show how often small ones said no, asked for more, or changed their protector, and got away with it.
+    whatHappened: >-
+      In real history {country} was on {oldCapital}'s side at this time. Others did leave. After 1948 the Soviet Union cut off its aid to Yugoslavia and surrounded it with threats and border incidents; Tito held out, and took American help. In July 1972 Egypt sent its Soviet military advisers home and looked for a way to Washington.
+    sources:
+      - citation: 'Wikipedia, "Tito–Stalin split"'
+        url: https://en.wikipedia.org/wiki/Tito%E2%80%93Stalin_split
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "The 1973 Arab-Israeli War"'
+        url: https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: stand_firm
+        label: Show him to the door
+        description: Say no, publish the offer, and call the country together.
+        plausibility: real
+        plausibilityNote: Yugoslavia did this in 1948.
+        outcomeText: >-
+          The envoy's aircraft leaves half empty. Within a month the trade stops, and a ship with machines is held in a harbour. People in {capital} stand in line for petrol and are prouder than they have been for years. It holds.
+        effects: { "{c}.economy": -6, "{c}.stability": 7, "relations.{c}:{o}": -20, world.tension: 4 }
+        setFlags: [small_state_held_out]
+      - id: take_from_both
+        label: Take from both
+        description: Accept a dam from one side and a steel mill from the other, and promise both to think about it.
+        plausibility: real
+        plausibilityNote: Yugoslavia, Egypt and India all did this for years.
+        outcomeText: >-
+          The dam and the mill are opened on the same weekend. The minister gives two speeches and is careful not to mix up the pages. In both great capitals somebody says that {country} cannot be bought, only rented.
+        effects: { "{c}.economy": 7, "{c}.stability": 3, "relations.{c}:{o}": 8, world.tension: -2 }
+        setCountry: { "{c}": { alignment: nonaligned, alignmentStrength: 30 } }
+        setFlags: [small_state_took_from_both]
+      - id: go_along
+        label: Go along, quietly
+        description: Accept the loans, and change sides without calling it that.
+        plausibility: speculative
+        plausibilityNote: Speculative for {country}.
+        outcomeText: >-
+          It is announced as a treaty of friendship, on page three. The advisers arrive with their own desks. A few officers and a poet leave the country. In {rivalCapital} a map is corrected in pencil.
+        effects: { "{c}.economy": 5, "{c}.stability": -6, "{c}.freedom": -3, "relations.{c}:{o}": 25, world.tension: 1 }
+        setCountry: { "{c}": { alignment: "{side}", alignmentStrength: 45 } }
+
+  - id: another_bomb
+    phases: [3, 8]
+    countries: [YUG, TUR, TWN, EGY, ARG, ZAF, IRN, KOR]
+    decider: USA
+    because:
+      - { var: world.nuclearRisk, gte: 30, off: 8 }
+    requires: { all: [{ var: "{c}.nuclear", eq: false }, { var: "{c}.military", gte: 25 }] }
+    title: A building without windows
+    summary: >-
+      A photograph from the air shows a building in {country} without windows and with its own power line. An engineer who worked there has asked for asylum, and has brought drawings. In a world as nervous as yours, {capital} is building an atomic bomb. What does Washington do about it?
+    context:
+      whyNow: >-
+        In your world the great powers have more to fear from each other than they did in history. Smaller ones look at that and draw their conclusion: whoever has the bomb is not attacked, and whoever does not have it is not asked.
+      actors: [the president of the United States, the government in the photograph's country, its neighbours, the engineer, the International Atomic Energy Agency]
+      background: >-
+        A bomb is easier to build than to give up. It needs uranium or plutonium, a few hundred specialists, ten years, and a government that is afraid of something.
+    historiansDebate: >-
+      Why have so few states built the bomb? In the 1960s many expected dozens. Some historians credit the treaty of 1968 and its inspectors. Others say that it was pressure from Washington and Moscow on their own allies, and the protection that they offered instead.
+    whatHappened: >-
+      The building is invented, and the question is not. South Africa secretly built six nuclear weapons and took them apart again around 1990. Taiwan had two secret programmes; under American pressure the first was ended in 1976 and the second in the late 1980s, when a bomb was perhaps one or two years away.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Nuclear Non-Proliferation Treaty (NPT), 1968"'
+        url: https://history.state.gov/milestones/1961-1968/npt
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "South Africa and weapons of mass destruction"'
+        url: https://en.wikipedia.org/wiki/South_Africa_and_weapons_of_mass_destruction
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Taiwan and weapons of mass destruction"'
+        url: https://en.wikipedia.org/wiki/Taiwan_and_weapons_of_mass_destruction
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: squeeze
+        label: Stop it with pressure
+        description: Show {capital} the photograph in private, and threaten to end all aid and trade.
+        plausibility: real
+        plausibilityNote: Washington did this with Taiwan, twice.
+        outcomeText: >-
+          The meeting lasts nine minutes. Two months later inspectors walk through the building, and it is a very clean and very empty hall. In {capital} they have not forgotten who gave the order. They have not forgotten how it is done, either.
+        effects: { "relations.{c}:USA": -20, "{c}.stability": -4, world.nuclearRisk: -5, world.tension: 1 }
+        setFlags: [bomb_stopped]
+      - id: protect_instead
+        label: Offer protection instead
+        description: Promise to defend {country} if it is attacked, in return for the drawings and the machines.
+        plausibility: real
+        plausibilityNote: Protection by an ally was one of the reasons why several states did without a bomb.
+        outcomeText: >-
+          The treaty is short, and Congress argues about it for a long time. The machines are flown out in crates marked as looms. {country} sleeps better. America has one more border to be ready to die for.
+        effects: { "relations.{c}:USA": 20, "{c}.stability": 5, world.nuclearRisk: -4, world.tension: 2, USA.stability: -1 }
+        setCountry: { "{c}": { alignment: west, alignmentStrength: 60 } }
+        setFlags: [bomb_stopped]
+      - id: live_with_it
+        label: Live with it
+        description: Say nothing, and ask only that it is never tested.
+        plausibility: speculative
+        plausibilityNote: Speculative as an open choice.
+        outcomeText: >-
+          Two years later the instruments of six countries record the same short tremor. {country} denies it with a certain pride. Its neighbours call their physicists home from abroad.
+        effects: { "{c}.military": 10, "{c}.stability": 3, world.nuclearRisk: 9, world.tension: 4 }
+        setCountry: { "{c}": { nuclear: true } }
+        setFlags: [another_bomb_built]
+
+  - id: near_collision
+    phases: [2, 8]
+    pairs: [[SUN, USA], [CHN, USA], [IRN, USA], [EGY, USA], [LBY, USA]]
+    decider: USA
+    because:
+      - { var: "relations.{c}:{d}", lte: -55, off: 18 }
+    title: "Eleven metres"
+    summary: >-
+      Last night an American destroyer and a warship of {country} came within eleven metres of each other in the dark. Then an aircraft that was watching them touched the water. One pilot is missing, and it is not yet clear whose. America and {country} hardly speak to each other in your world. Somebody has to say something first.
+    versions:
+      - if: { flag: line_at_sea }
+        title: The telephone on the bridge
+        summary: >-
+          Once again an American destroyer and a warship of {country} have met in the dark, and an aircraft has gone down. But in your world there are rules for this night, because it has happened before. The two captains have used the agreed signals, and are waiting for orders. What are the orders?
+    context:
+      whyNow: >-
+        Relations between America and {country} are far worse in your world than they were in history. Both navies have orders to show themselves and not to give way. That works until both obey.
+      actors: [the president of the United States, "the government of {country}", two captains, a missing pilot]
+      background: >-
+        Most dangerous moments between great powers were not planned. A captain is tired, a radar is wrong, a pilot wants to be brave. What makes them dangerous is that nobody wants to be the first to explain.
+    historiansDebate: >-
+      Is it luck that no such collision led to a war? Some say that both sides were always more careful than they sounded. Others have counted the cases, and are less calm.
+    whatHappened: >-
+      This night is invented. Such nights were not rare. American and Soviet ships and aircraft came so close to each other so often that the two navies agreed on rules in 1972. In 1988 Soviet ships bumped into two American ones in the Black Sea on purpose. In April 2001 a Chinese fighter collided with an American spy aircraft near Hainan; the pilot died, 24 Americans were held for ten days, and Washington wrote that it was "very sorry".
+    sources:
+      - citation: 'Wikipedia, "U.S.–Soviet Incidents at Sea agreement"'
+        url: https://en.wikipedia.org/wiki/U.S.%E2%80%93Soviet_Incidents_at_Sea_agreement
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1988 Black Sea bumping incident"'
+        url: https://en.wikipedia.org/wiki/1988_Black_Sea_bumping_incident
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Hainan Island incident"'
+        url: https://en.wikipedia.org/wiki/Hainan_Island_incident
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: search_together
+        label: Search for the pilot together
+        description: Offer to look for him with both navies, whoever he belongs to, and then to agree on rules.
+        plausibility: real
+        plausibilityNote: Washington and Moscow agreed on such rules in 1972.
+        outcomeText: >-
+          For three days ships that were built to sink each other sail side by side in a straight line. They find a life jacket. On the fourth day the captains exchange caps. By the winter there is an agreement with signals, distances and a telephone.
+        effects: { "relations.{c}:{d}": 14, world.tension: -7, world.nuclearRisk: -3 }
+        setFlags: [line_at_sea]
+      - id: very_sorry
+        label: Regret it, and explain nothing
+        description: Send a letter in which one can read an apology, if one wants to.
+        plausibility: real
+        plausibilityNote: Washington did this after the collision near Hainan in 2001.
+        outcomeText: >-
+          The letter has two adjectives, and eleven people have worked on them. In {country} it is read out as an apology, and in Washington as the opposite. Both are satisfied. The destroyer goes home with a new coat of paint.
+        effects: { "relations.{c}:{d}": 4, world.tension: -1 }
+      - id: send_more_ships
+        label: Send more ships
+        description: Keep the destroyer where it is, and send a carrier to keep it company.
+        plausibility: real
+        plausibilityNote: Shows of force were a usual answer on both sides.
+        outcomeText: >-
+          By the end of the week there are forty ships in a piece of sea that had been empty. Insurance for freighters triples. Nobody shoots. For a month mothers in two countries listen to the radio while they cook.
+        effects: { "relations.{c}:{d}": -10, world.tension: 7, world.nuclearRisk: 4, USA.military: 1 }
+
+  - id: good_example
+    inPeace: true
+    phases: [3, 8]
+    countries: [CSK, HUN, YUG, POL, IDN, EGY, IRN, IND, DZA, GHA, CHL, VNM, KOR, GRC, TUR, ARG, UKR]
+    decider: "{c}"
+    because:
+      - { var: "{c}.stability", gte: 38, off: 14 }
+    requires: { all: [{ not: { flag: soviet_union_dissolved } }, { var: world.tension, gte: 45 }, { not: { var: "{c}.kind", eq: army } }] }
+    title: "An invitation to {capital}"
+    summary: >-
+      In your world {country} has become what few expected: a country where little goes wrong. Its trains are on time, its borders are quiet, and both sides in the great quarrel trust it a little. The two powers only talk past each other. The foreign minister of {country} has an idea, and a large hall that is empty in spring.
+    context:
+      whyNow: >-
+        In real history {country} was a good deal less settled at this time. Quiet countries are useful in noisy years. Diplomats of both sides have begun to spend their weekends here, and to meet by accident.
+      actors: [the foreign minister, the ambassadors of the great powers, hotel managers, interpreters]
+    historiansDebate: >-
+      What can a small country do for peace? Some say that talks succeed when the powers want them, and that the hall does not matter. Others point out that somebody has to offer the hall, carry the first message, and not take the credit.
+    whatHappened: >-
+      This did not happen. But 35 states signed the Final Act of 1975 in Helsinki, the capital of neutral Finland. In January 1981 Algeria brokered the agreement between Iran and the United States that freed the American hostages in Tehran.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Helsinki Final Act, 1975"'
+        url: https://history.state.gov/milestones/1969-1976/helsinki
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Algiers Accords (1981)"'
+        url: https://en.wikipedia.org/wiki/Algiers_Accords_(1981)
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: great_conference
+        label: Invite everybody
+        description: Send the invitation to all sides, with borders, trade and human rights on the agenda.
+        plausibility: real
+        plausibilityNote: A conference with these three subjects led to the Helsinki Final Act of 1975.
+        outcomeText: >-
+          Thirty-one delegations come, and the hotels put beds in the corridors. The final paper promises more than anyone means to keep. Ten years later people in several countries are arrested for quoting from it, and go on quoting.
+        effects: { "{c}.stability": 3, "relations.SUN:USA": 8, world.tension: -8 }
+        setFlags: [small_state_mediated]
+      - id: quiet_messenger
+        label: Carry messages, and tell nobody
+        description: Offer both sides a quiet house by a lake, and a messenger who cannot be photographed.
+        plausibility: real
+        plausibilityNote: Algeria's diplomats worked in this way between Washington and Tehran in 1980 and 1981.
+        outcomeText: >-
+          The messenger flies forty times in one winter, always in economy class. In the spring prisoners are exchanged on a bridge, and a wheat contract is signed. The newspapers never find out why. In {capital} a woman in the ministry is given a small medal and a plant.
+        effects: { "relations.SUN:USA": 10, world.tension: -5, world.nuclearRisk: -3 }
+        setFlags: [small_state_mediated]
+      - id: mind_our_own
+        label: Look after our own
+        description: Keep out of it. {country} is quiet because it has kept out of things.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The hall is rented to a manufacturer of tractors. {country} builds two hospitals and a tram. When the powers finally meet, it is somewhere else, and later than it might have been.
+        effects: { "{c}.stability": 3, "{c}.economy": 5 }

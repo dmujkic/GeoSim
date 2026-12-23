@@ -45,6 +45,9 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
       </header>
 
       <p class="summary">{{ event().summary }}</p>
+      @if (event().because; as cause) {
+        <p class="world-note because"><span class="tag">Because of you</span> In {{ cause.date.slice(0, 4) }} you decided: “{{ cause.optionLabel }}” ({{ cause.eventTitle }}). In real history this did not come about.</p>
+      }
       @for (note of notes(); track $index) {
         <p class="world-note"><span class="tag">In your world</span> <app-linked-text [text]="note" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
       }

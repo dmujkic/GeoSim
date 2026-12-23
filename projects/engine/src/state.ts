@@ -9,7 +9,7 @@ export class EngineError extends Error {
 
 export const COUNTRY_NUMERIC_KEYS = ['stability', 'economy', 'military', 'freedom', 'alignmentStrength'] as const;
 export type NumericCountryKey = (typeof COUNTRY_NUMERIC_KEYS)[number];
-const COUNTRY_OTHER_KEYS = ['alignment', 'government', 'nuclear'] as const;
+const COUNTRY_OTHER_KEYS = ['alignment', 'government', 'nuclear', 'kind'] as const;
 type CountryKey = NumericCountryKey | (typeof COUNTRY_OTHER_KEYS)[number];
 export const WORLD_KEYS = ['tension', 'nuclearRisk', 'decolonization'] as const;
 type WorldKey = (typeof WORLD_KEYS)[number] & keyof WorldValues;
@@ -18,7 +18,7 @@ const CODE = /^[A-Z]{3}$/;
 
 export type ParsedPath =
   | { kind: 'world'; key: WorldKey }
-  | { kind: 'country'; country: string; key: CountryKey & keyof CountryState }
+  | { kind: 'country'; country: string; key: CountryKey }
   | { kind: 'relation'; key: string };
 
 /** Locale-independent id order (UTF-16 code units), so sorting is identical on every machine. */
@@ -55,6 +55,18 @@ export function isNumericPath(p: ParsedPath): boolean {
   return p.kind !== 'country' || (COUNTRY_NUMERIC_KEYS as readonly string[]).includes(p.key);
 }
 
+export type GovernmentKind = 'elected' | 'one_party' | 'army' | 'crown' | 'other' | 'none';
+
+/** What sort of government a description stands for (`XXX.kind` in conditions); 'none' where others rule. */
+export function governmentKind(government: string): GovernmentKind {
+  if (/colony|mandate|occupied|occupation|part of|departments|associated state|Union republic|East Bengal|seeking independence|contested|divided between|civil war/.test(government)) return 'none';
+  if (/military|junta|army|general/i.test(government)) return 'army';
+  if (/communis|one-party|single party|Ba'ath|revolutionary|Gaddafi|authoritarian|emergency|Taliban/i.test(government)) return 'one_party';
+  if (/monarchy|shah/i.test(government)) return 'crown';
+  if (/democra|elected|parliament|civilian|coalition|dominion|shared government|three-party|seven republics|Russian Federation|Solidarity/i.test(government)) return 'elected';
+  return 'other';
+}
+
 export function getValue(world: WorldState, path: string): number | string | boolean {
   const p = parsePath(path);
   switch (p.kind) {
@@ -65,7 +77,7 @@ export function getValue(world: WorldState, path: string): number | string | boo
     case 'country': {
       const c = world.countries[p.country];
       if (!c) throw new EngineError(`Unknown country "${p.country}"`);
-      return c[p.key];
+      return p.key === 'kind' ? governmentKind(c.government) : c[p.key];
     }
   }
 }

@@ -1,5 +1,6 @@
 import type { ContentBundle, EventDef, OptionDef, WorldState } from './types';
-import { applyEffect, applyDue, scheduleLater } from './effects';
+import { applyEffect, scheduleLater } from './effects';
+import { passMonths } from './living';
 import { findNextEvent } from './scheduler';
 import { getPhase } from './content';
 import { evaluate } from './conditions';
@@ -134,7 +135,7 @@ export function choose(world: WorldState, event: EventDef, optionId: string): Wo
 }
 
 export function endPhase(world: WorldState, content: ContentBundle): WorldState {
-  return applyDue(world, getPhase(content, world.phase).end);
+  return passMonths(world, content, getPhase(content, world.phase).end);
 }
 
 /**
@@ -146,7 +147,12 @@ export function replay(content: ContentBundle, start: WorldState, choices: Choic
   let w = start;
   for (let i = 0; i < choices.length; i++) {
     const choice = choices[i] as Choice;
-    const next = findNextEvent(w, content);
+    let next = findNextEvent(w, content);
+    // A save from before an event of this kind existed knows nothing of it. The event is passed over, as if it had not come up.
+    while (next && next.event.id !== choice.eventId && next.event.id.includes('~')) {
+      w = { ...next.world, firedEvents: [...next.world.firedEvents, next.event.id] };
+      next = findNextEvent(w, content);
+    }
     if (!next) {
       return { world: w, applied: i, finished: true, error: `Choice ${i + 1} (${choice.eventId}) comes after the end of the phase` };
     }

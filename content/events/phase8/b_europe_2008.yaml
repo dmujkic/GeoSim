@@ -320,6 +320,9 @@ events:
     summary: >-
       There is war in Georgia. After days of shooting on both sides its army attacked the breakaway region of South Ossetia, and Russian troops have poured in and are advancing beyond it. Tbilisi may be next. President Bush must decide what America will do for a friend who is not an ally.
     inYourWorld:
+      - if: { flag: georgia_promised_alone }
+        text: >-
+          In April NATO promised Georgia, and Georgia alone, that it would be a member one day. In Tbilisi some have understood this to mean soon.
       - if: { flag: nato_plan_2008 }
         text: In April NATO gave Georgia the plan that leads to membership. Its president says that he had believed what he was told.
       - if: { flag: nato_no_2008 }

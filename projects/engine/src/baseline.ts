@@ -1,9 +1,11 @@
 import type { ContentBundle, FlagSource, WorldState } from './types';
-import { createWorld, choose, historicalOption, endPhase } from './game';
+import { createWorld, choose, historicalOption } from './game';
+import { getPhase } from './content';
 import { findNextEvent } from './scheduler';
 import { applyDue } from './effects';
+import { findEvent, useHistory } from './living';
 import { compareIds } from './state';
-import { compareYM, type YearMonth } from './time';
+import { compareYM, fromIndex, toIndex, type YearMonth } from './time';
 
 export interface FlagCause {
   eventId: string;
@@ -33,15 +35,30 @@ export interface PhaseDiff {
   flags: FlagDivergence[];
 }
 
+// History as the living world compares itself with it: every month of the phase, before and after its events.
+useHistory((content, phaseId, month) => {
+  const end = toIndex(getPhase(content, phaseId).end);
+  let w = createWorld(content, phaseId);
+  let index = toIndex(w.date);
+  for (;;) {
+    const next = findNextEvent(w, content, false);
+    const until = next ? toIndex(next.world.date) : end;
+    for (; index <= until; index++) month(index, applyDue(w, fromIndex(index)), false);
+    if (!next) return;
+    w = choose(next.world, next.event, historicalOption(next.event).id);
+    month(until, w, true);
+  }
+});
+
 /** Play a phase from its historical start, always taking the historical option. */
 export function runBaseline(content: ContentBundle, phaseId: number, until?: YearMonth): WorldState {
   let w = createWorld(content, phaseId);
   for (;;) {
-    const next = findNextEvent(w, content);
+    const next = findNextEvent(w, content, false);
     if (!next || (until !== undefined && compareYM(next.world.date, until) > 0)) break;
     w = choose(next.world, next.event, historicalOption(next.event).id);
   }
-  return until !== undefined ? applyDue(w, until) : endPhase(w, content);
+  return until !== undefined ? applyDue(w, until) : applyDue(w, getPhase(content, phaseId).end);
 }
 
 /**
@@ -54,7 +71,7 @@ export function runBaseline(content: ContentBundle, phaseId: number, until?: Yea
 export function baselineAt(content: ContentBundle, player: WorldState): WorldState {
   let w = createWorld(content, player.phase);
   for (;;) {
-    const next = findNextEvent(w, content);
+    const next = findNextEvent(w, content, false);
     if (!next) break;
     const order = compareYM(next.world.date, player.date);
     if (order > 0 || (order === 0 && !player.firedEvents.includes(next.event.id))) break;
@@ -117,7 +134,7 @@ export function countryDifferences(player: WorldState, baseline: WorldState, lim
 export function keyDivergences(content: ContentBundle, player: WorldState, baseline: WorldState): PhaseDiff {
   const choices: DivergentChoice[] = [];
   for (const entry of player.log) {
-    const event = content.events.find((e) => e.id === entry.eventId);
+    const event = findEvent(content, entry.eventId);
     if (!event || event.phase !== player.phase) continue;
     const historical = event.options.find((o) => o.historical);
     if (!historical || historical.id === entry.optionId) continue;
@@ -134,7 +151,7 @@ export function keyDivergences(content: ContentBundle, player: WorldState, basel
   const describe = (flag: string) => content.flags.find((f) => f.id === flag)?.description ?? flag;
   const cause = (src: FlagSource | undefined): FlagCause | undefined => {
     if (!src) return undefined;
-    const event = content.events.find((e) => e.id === src.eventId);
+    const event = findEvent(content, src.eventId);
     const option = event?.options.find((o) => o.id === src.optionId);
     return {
       eventId: src.eventId,

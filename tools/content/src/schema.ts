@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Condition, EventDef, PhaseDef, CodexEntry, MapUnit } from '@geosim/engine';
+import type { Alignment, Condition, EventDef, PhaseDef, CodexEntry, MapUnit, TemplateDef } from '@geosim/engine';
 
 const ym = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'must be YYYY-MM');
 const code = z.string().regex(/^[A-Z]{3}$/, 'must be a 3-letter country code');
@@ -83,6 +83,40 @@ export const eventSchema = z.strictObject({
   regardless: z.array(id).min(1).optional(),
 });
 
+/** A country code in a template may be filled in later. */
+const codeOrPlace = z.string().regex(/^([A-Z]{3}|\{[cdor]\})$/, 'must be a country code or {c}, {d}, {o} or {r}');
+const templateEffectShape = {
+  effects: effectShape.effects,
+  setFlags: effectShape.setFlags,
+  clearFlags: effectShape.clearFlags,
+  setCountry: z.record(codeOrPlace, z.strictObject({ alignment: z.custom<Alignment>((v) => alignment.safeParse(v).success || v === '{side}', 'must be west, east, nonaligned or {side}').optional(), alignmentStrength: pct.optional(), government: text.optional(), nuclear: z.boolean().optional() })).optional(),
+};
+const templateLater = z.strictObject({ in: z.string().regex(/^\d+(m|y)$/, 'must look like 12m or 2y'), ...templateEffectShape });
+const { startWar: _w, endWar: _e, addCasualties: _a, historical: _h, ...plainOption } = optionSchema.shape;
+const templateOption = z.strictObject({
+  ...plainOption,
+  ...templateEffectShape,
+  later: z.array(templateLater).optional(),
+  branches: z.array(z.strictObject({ if: conditionSchema, outcomeText: text.optional(), later: z.array(templateLater).optional(), ...templateEffectShape })).min(1).optional(),
+});
+const trigger = z.strictObject({ var: text, lte: z.number().optional(), gte: z.number().optional(), off: z.number().min(1).optional(), differs: z.boolean().optional() });
+const { slot: _s, type: _t, window: _win, priority: _pr, location: _loc, regardless: _reg, options: _o, ...plainEvent } = eventSchema.shape;
+export const templateSchema = z
+  .strictObject({
+    ...plainEvent,
+    decider: codeOrPlace.optional(),
+    phases: z.tuple([z.number().int().min(1), z.number().int().min(1)]),
+    countries: z.array(code).min(1).optional(),
+    pairs: z.array(z.tuple([code, code])).min(1).optional(),
+    because: z.tuple([trigger], trigger),
+    inPeace: z.boolean().optional(),
+    limit: z.number().int().min(1).optional(),
+    versions: z.array(z.strictObject({ if: conditionSchema, title: text.optional(), summary: text.optional() })).min(1).optional(),
+    options: z.array(templateOption).min(2),
+  })
+  .refine((t) => (t.countries === undefined) !== (t.pairs === undefined), 'a template has either countries or pairs');
+export const templateFileSchema = z.strictObject({ templates: z.array(templateSchema).min(1) });
+
 export const eventFileSchema = z.strictObject({ events: z.array(eventSchema).min(1) });
 
 const countryState = z.strictObject({
@@ -114,7 +148,7 @@ export const phaseSchema = z.strictObject({
 });
 
 export const manifestSchema = z.strictObject({ version: text });
-export const countriesFileSchema = z.strictObject({ countries: z.array(z.strictObject({ id: code, name: text, renamed: z.array(z.strictObject({ ifFlag: id, name: text })).min(1).optional(), fromPhase: z.number().int().min(1).optional() })).min(1) });
+export const countriesFileSchema = z.strictObject({ countries: z.array(z.strictObject({ id: code, name: text, renamed: z.array(z.strictObject({ ifFlag: id, name: text })).min(1).optional(), goneWith: z.array(id).min(1).optional(), capital: z.strictObject({ name: text, point: z.tuple([z.number(), z.number()]) }).optional(), fromPhase: z.number().int().min(1).optional() })).min(1) });
 export const flagsFileSchema = z.strictObject({ flags: z.array(z.strictObject({ id, description: text, fact: z.boolean().optional(), mentions: z.array(text).min(1).optional() })) });
 export const codexEntrySchema = z.strictObject({
   id,
@@ -136,3 +170,4 @@ export const _eventMatches = (e: z.infer<typeof eventSchema>): Omit<EventDef, 'p
 export const _phaseMatches = (p: z.infer<typeof phaseSchema>): PhaseDef => p;
 export const _codexMatches = (c: z.infer<typeof codexEntrySchema>): CodexEntry => c;
 export const _mapUnitMatches = (u: z.infer<typeof mapUnitsFileSchema>['units'][number]): MapUnit => u;
+export const _templateMatches = (t: z.infer<typeof templateSchema>): TemplateDef => t;
