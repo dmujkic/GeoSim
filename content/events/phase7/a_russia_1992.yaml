@@ -57,7 +57,7 @@ events:
         url: https://en.wikipedia.org/wiki/1993_Russian_constitutional_crisis
         accessed: 2026-12-23
     codexLinks: [boris_yeltsin]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: free_prices
         label: Free prices at once
@@ -138,7 +138,7 @@ events:
         url: https://en.wikipedia.org/wiki/1991_Ukrainian_independence_referendum
         accessed: 2026-12-23
     codexLinks: [mikhail_gorbachev, boris_yeltsin]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: let_it_end
         label: Let the Union end
@@ -154,7 +154,9 @@ events:
         setCountry:
           SUN: { government: elected president and parliament, alignment: nonaligned, alignmentStrength: 20, population: 148.5 }
           UKR: { government: elected president and parliament, alignment: nonaligned, alignmentStrength: 20 }
-          AFG: { government: communist regime cut off from Soviet aid, alignment: nonaligned, alignmentStrength: 30 }
+        branches:
+          - if: { flag: saur_revolution }
+            setCountry: { AFG: { government: communist regime cut off from Soviet aid, alignment: nonaligned, alignmentStrength: 30 } }
       - id: refound
         label: Found a smaller union
         description: Let Ukraine and the others go, and sign a treaty with the seven republics that are still willing.
@@ -210,7 +212,7 @@ events:
     historiansDebate: >-
       This is a speculative variant. In real history Yegor Gaidar's supporters argued that he had few choices, and a BBC
       journalist wrote that the only other way was martial law and severe rationing. Grigory Yavlinsky had worked on a
-      reform of the whole Union, backed by Western money.
+      reform of the whole Union, to be backed by Western money.
     whatHappened: >-
       This did not happen. In the autumn of 1991 Gorbachev was still asking Western governments for money to keep
       his Union together. The Union ended in December, and in January 1992 Russia freed its prices alone. They rose by 245 to 300 per cent within the month.
@@ -227,7 +229,7 @@ events:
       - citation: 'Wikipedia, "Economic history of the Russian Federation"'
         url: https://en.wikipedia.org/wiki/Economic_history_of_the_Russian_Federation
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: market
         label: Free prices across the Union

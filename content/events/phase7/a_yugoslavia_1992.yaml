@@ -27,13 +27,13 @@ events:
       actors: [George H. W. Bush, Alija Izetbegović, Radovan Karadžić, Slobodan Milošević, José Cutileiro]
       background: >-
         Bosnia is home to Bosniaks (44 per cent), Serbs (about 32) and Croats (17). In March
-        the leaders of all three accepted a European plan to divide it into ethnic units, wavered, and accepted it again; then the fighting began. A UN arms embargo on all of
+        the leaders of all three accepted a European plan to divide it into ethnic units, wavered, and accepted it again; then full-scale war began. A UN arms embargo on all of
         Yugoslavia has been in force since September 1991. The Serb forces inherited the weapons of the Yugoslav army, so
         the embargo hurts Bosnia's government most.
     historiansDebate: >-
       It was long said that the American ambassador, Warren Zimmermann, talked Izetbegović out of the European plan
-      at a meeting on 28 March 1992. A study published in 2026 argues that almost certainly no such meeting took place and that the plan had already been
-      rejected. Whether to arm Bosnia divided its friends throughout the war: Britain, France and Russia opposed it.
+      at a meeting on 28 March 1992. A study published in 2026 argues that almost certainly no such meeting took place and that the plan had been rejected, for the moment, three days
+      earlier. Whether to arm Bosnia divided its friends throughout the war: Britain, France and Russia opposed it.
     whatHappened: >-
       The UN imposed sanctions on Serbia and Montenegro on 30 May, and aid flights to Sarajevo followed. The embargo
       stayed. The war lasted until November 1995. More than 100,000 people were killed and over 2.2 million driven from
@@ -50,7 +50,7 @@ events:
         url: https://en.wikipedia.org/wiki/Peace_plans_proposed_before_and_during_the_Bosnian_War
         accessed: 2026-12-23
     codexLinks: [george_hw_bush, slobodan_milosevic]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: aid_and_sanctions
         label: Send aid, punish Belgrade, keep the embargo
@@ -88,7 +88,7 @@ events:
         plausibilityNote: >-
           All three sides agreed to the plan's principles on 18 March 1992 and again on 30–31 March, but the war overtook it.
         outcomeText: >-
-          Under American pressure the three leaders sign again, and by autumn the big guns stop. Thousands are dead. Every village on the wrong side of a line
+          Under American pressure the three leaders sign again, and by autumn the big guns stop. Some 20,000 people are dead. Every village on the wrong side of a line
           is afraid, and tens of thousands of families leave at gunpoint or in fear of it. Bosnia exists on paper, and its
           Bosniaks say the world has rewarded those who drove them out.
         effects: { BIH.stability: -13, BIH.economy: -7, BIH.freedom: -14, relations.USA:YUG: -5, relations.BIH:USA: -20, relations.BIH:YUG: -30, world.tension: 2 }
@@ -134,7 +134,7 @@ events:
         url: https://en.wikipedia.org/wiki/Republic_of_Kosova
         accessed: 2026-12-23
     codexLinks: [slobodan_milosevic]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: confederation
         label: Sign a treaty of sovereign republics

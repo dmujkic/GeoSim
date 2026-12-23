@@ -49,7 +49,7 @@ events:
         url: https://en.wikipedia.org/wiki/Agreed_Framework
         accessed: 2026-12-23
     codexLinks: [bill_clinton, kim_il_sung, jimmy_carter]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: deal
         label: Take the deal Carter brings
@@ -69,7 +69,7 @@ events:
         plausibility: real
         plausibilityNote: Washington threatened to ask the Security Council for sanctions; North Korean diplomats said that this would mean war.
         outcomeText: >-
-          Moscow and Beijing let the resolution through and do not enforce it. Seoul's shops sell out of rice and noodles, and more American planes land. No
+          Moscow and China let the resolution through and do not enforce it. Seoul's shops sell out of rice and noodles, and more American planes land. No
           shot is fired, the fuel rods disappear into a building without windows, and hunger comes to the North sooner.
         effects: { PRK.economy: -5, PRK.stability: -6, KOR.stability: -4, relations.PRK:USA: -15, relations.CHN:USA: -4, world.nuclearRisk: 4, world.tension: 5 }
         setFlags: [north_korea_sanctioned]
@@ -125,13 +125,13 @@ events:
         url: https://en.wikipedia.org/wiki/Agreed_Framework
         accessed: 2026-12-23
     codexLinks: [kim_il_sung]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: open_up
         label: Open the southern ports
         description: Follow China's example, with private farming and foreign firms in Pusan and Inchon.
         plausibility: speculative
-        plausibilityNote: Speculative; North Korea did not do this in real history.
+        plausibilityNote: Speculative; in real history North Korea opened only one remote free trade zone, in 1991, and it failed.
         outcomeText: >-
           The first ships bring grain, and the second bring Japanese managers. By autumn there are markets in every town. The old comrades hate
           it, and they eat.

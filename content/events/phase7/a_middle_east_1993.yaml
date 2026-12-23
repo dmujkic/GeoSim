@@ -12,7 +12,7 @@ events:
       Minister Rabin must decide whether to recognise the organisation Israel has always refused to talk to.
     inYourWorld:
       - if: { not: { flag: egypt_israel_peace } }
-        text: Israel has no peace treaty with any Arab state. If this is signed, its first agreement of any such kind will be with the Palestinians.
+        text: Israel has no peace treaty with any Arab state. If this is signed, its first step to peace with an Arab people will be with the Palestinians.
       - if: { flag: geneva_revived }
         text: >-
           The Geneva conference of the 1970s was meant to settle everything at one table. Rabin's envoys say that small
@@ -27,7 +27,7 @@ events:
         principles. Rabin has also told Washington that he would leave the Golan Heights for a full peace with Syria.
       actors: [Yitzhak Rabin, Shimon Peres, Yasser Arafat, Mahmoud Abbas, Hafez al-Assad]
       background: >-
-        Israel has held the West Bank and Gaza since 1967. The PLO lost most of its Arab friends when it backed Iraq in the crisis over Kuwait.
+        Israel has held the West Bank and Gaza since 1967. The PLO has fallen out with most of its old Arab friends.
         The paper from Oslo offers Palestinians self-government for five years. Jerusalem, the refugees, the settlements and the borders are left
         for later.
     historiansDebate: >-
@@ -48,7 +48,7 @@ events:
         url: https://en.wikipedia.org/wiki/Oslo_I_Accord
         accessed: 2026-12-23
     codexLinks: [yitzhak_rabin, yasser_arafat, bill_clinton]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: recognise_plo
         label: Recognise the PLO and sign
@@ -99,7 +99,7 @@ events:
       a price: the Palestinian refugees of 1948. Israel must decide what to offer.
     context:
       whyNow: >-
-        After decades of cold peace, Jordan and Egypt want trade and quiet borders. In the refugee camps a third generation is growing up,
+        After decades of armistice, Jordan and Egypt want trade and quiet borders. In the refugee camps a third generation is growing up,
         and its leaders say that no king and no president may sign for them.
       actors: [Yitzhak Rabin, King Hussein of Jordan, Hosni Mubarak, Yasser Arafat]
       background: >-
@@ -120,7 +120,7 @@ events:
         url: https://en.wikipedia.org/wiki/Palestinian_refugees
         accessed: 2026-12-23
     codexLinks: [yitzhak_rabin, yasser_arafat, nakba]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: compensation
         label: Pay compensation and take some back
@@ -192,7 +192,7 @@ events:
         url: https://history.state.gov/milestones/1945-1952/creation-israel
         accessed: 2026-12-23
     codexLinks: [un_partition_plan, un_security_council]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: one_state
         label: One state for two peoples
