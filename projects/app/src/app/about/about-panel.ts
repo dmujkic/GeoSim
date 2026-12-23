@@ -21,7 +21,7 @@ import { reportErrorUrl } from '../shared/report-url';
       the same way.
     </p>
     <p>
-      Every event lists its sources. Alternatives marked "What if" are speculative; the others were really debated at the time.
+      Every event lists its sources. Alternatives marked "What if" are speculative; the others were really debated at the time. Where only one was, the event says so and does not mark it.
       When an error is reported, the correction is checked the same way and released as a new content version. You are playing
       content version {{ contentVersion() }}.
     </p>

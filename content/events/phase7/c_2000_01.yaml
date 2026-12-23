@@ -85,7 +85,7 @@ events:
       - if: { flag: ulster_talks_failed }
         text: In Belfast an agreement failed in 1998 because one question could not be left open. Clinton would like one success before he goes.
       - if: { flag: iraq_sanctions_eased }
-        text: Iraq sells its oil freely again, and Saddam Hussein promises some of the money to the Palestinians.
+        text: Iraq is selling its oil again, and Saddam Hussein promises some of the money to the Palestinians.
       - if: { flag: israel_peres_mandate }
         text: Shimon Peres won the election after Rabin's murder and used up his majority on half-answers. Barak has inherited talks that are further on, and tempers that are shorter.
     context:
@@ -165,8 +165,14 @@ events:
         text: The refugees of 1948 were offered money or a limited return in 1993. Most of the money has been paid, and most of the anger has stayed.
       - if: { flag: israel_refugees_postponed }
         text: Israel has treaties with its neighbours. The commission on the refugees has met for seven years and has published a report on its own methods.
+      - if: { flag: palestine_on_west_bank }
+        text: A small Palestinian state has existed in Nablus since 1996, beside Israel. Jerusalem is still divided between Israel and Jordan, and all three want it settled.
+      - if: { flag: west_bank_kept_by_king }
+        text: Israel helped the late King Hussein put down the revolt in the West Bank in 1996. His son would like to be forgiven for it.
+      - if: { flag: west_bank_self_rule }
+        text: The West Bank has had a parliament of its own under Jordan's king since 1996, and it has just asked to vote on more.
       - if: { flag: israel_armistice_kept }
-        text: The armistice lines of 1949 are still the border. They have been quiet for a year, which is counted as a success.
+        text: Israel still lives behind the armistice lines of 1949. They have been quiet for a year, which is counted as a success.
       - if: { flag: jerusalem_international_1996 }
         text: A governor of the United Nations keeps the peace in Jerusalem. He has asked to be allowed to go home.
       - if: { flag: jerusalem_council_1996 }
@@ -216,7 +222,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          Clinton signs a trade bill and plays golf. In September somebody walks up a hill in Jerusalem with too many policemen, and by the winter his successor's list has the same first line as his own.
+          Clinton signs a trade bill and plays golf. In the autumn there is shooting again around Jerusalem, and by the winter his successor's list has the same first line as his own.
         effects: { world.tension: 2 }
         setFlags: [holy_land_left]
 

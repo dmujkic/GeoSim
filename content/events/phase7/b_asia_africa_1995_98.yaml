@@ -70,9 +70,8 @@ events:
       - id: pause
         label: Stop and heal the country first
         description: Freeze the withdrawals, calm the country and hold the elections in the autumn.
-        proposedBy: The right-wing opposition, which wanted the withdrawals stopped
-        plausibility: real
-        plausibilityNote: Likud's leaders and the religious right opposed giving up any of the land.
+        plausibility: speculative
+        plausibilityNote: Speculative; Likud's leaders and the religious right opposed giving up any of the land.
         outcomeText: >-
           In the Knesset old enemies shake hands. In Ramallah the soldiers who were to leave are still there at New Year, and Arafat's policemen have nothing to police. Many ask whether the murderer has got what he wanted.
         effects: { ISR.stability: 3, relations.ISR:USA: -5, relations.EGY:ISR: -8, world.tension: 2 }
