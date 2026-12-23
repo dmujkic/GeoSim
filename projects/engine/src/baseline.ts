@@ -2,6 +2,7 @@ import type { ContentBundle, FlagSource, WorldState } from './types';
 import { createWorld, choose, historicalOption, endPhase } from './game';
 import { findNextEvent } from './scheduler';
 import { applyDue } from './effects';
+import { compareIds } from './state';
 import { compareYM, type YearMonth } from './time';
 
 export interface FlagCause {
@@ -85,6 +86,32 @@ export function divergence(player: WorldState, baseline: WorldState): number {
   }
   const valueDiff = diffs.length ? diffs.reduce((s, x) => s + x, 0) / diffs.length : 0;
   return Math.round(100 * (0.6 * flagDiff + 0.4 * valueDiff));
+}
+
+/** The country values a reader feels as living conditions, in the order they are shown. */
+export const LIFE_KEYS = ['economy', 'stability', 'freedom'] as const;
+
+export interface CountryDifference {
+  country: string;
+  /** Only the values that differ clearly. */
+  values: { key: (typeof LIFE_KEYS)[number]; player: number; history: number }[];
+}
+
+/**
+ * The countries whose economy, stability or freedom differ most from history, most different first. World
+ * averages over some fifty countries hardly move with one country's fate; this shows whose life a choice changed.
+ */
+export function countryDifferences(player: WorldState, baseline: WorldState, limit = 6, threshold = 5): CountryDifference[] {
+  return Object.entries(player.countries)
+    .flatMap(([country, p]) => {
+      const h = baseline.countries[country];
+      const values = h ? LIFE_KEYS.map((key) => ({ key, player: Math.round(p[key]), history: Math.round(h[key]) })).filter((v) => Math.abs(v.player - v.history) >= threshold) : [];
+      return values.length ? [{ country, values }] : [];
+    })
+    .map((d) => ({ d, size: d.values.reduce((sum, v) => sum + Math.abs(v.player - v.history), 0) }))
+    .sort((a, b) => b.size - a.size || compareIds(a.d.country, b.d.country))
+    .slice(0, limit)
+    .map(({ d }) => d);
 }
 
 export function keyDivergences(content: ContentBundle, player: WorldState, baseline: WorldState): PhaseDiff {

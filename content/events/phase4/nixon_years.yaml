@@ -131,7 +131,7 @@ events:
     window: { from: 1970-08, to: 1970-08 }
     location: { country: DEU, point: [7.1, 50.73] }
     decider: DEU
-    requires: { all: [{ flag: germany_divided }, { flag: west_germany_in_nato }] }
+    requires: { flag: germany_divided }
     title: Brandt's Ostpolitik
     summary: Chancellor Willy Brandt wants to recognise Europe's postwar borders and ease relations with the East. Should Bonn sign with Moscow?
     inYourWorld:

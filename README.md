@@ -2,13 +2,13 @@
 
 A learning-first geopolitics simulator covering 1945–1991. At each major crisis you make the decision of whoever really faced it: follow real history or choose a historically grounded alternative. Every event explains why it happened, shows what really happened, and each phase ends with a "your world vs. history" report.
 
-**Play:** https://dmujkic.github.io/GeoSim/ (once the repository is public; see "Hosting").
+**Play:** https://dmujkic.github.io/GeoSim/
 
 **Status:** in development. Phase 1 (1945–1949) has 30 researched events, phase 2 (1950–1955) 29, phase 3 (1956–1962) 37, phase 4 (1963–1972) 27, phase 5 (1973–1979) 25 and phase 6 (1980–1991) 49 (content 0.10.1): the whole 1945–1991 game is playable; events marked `ai-verified` reach the public site.
 
 ## How the content is made
 
-Events are researched and drafted by AI from cited sources, then checked in a separate fact-check pass that re-opens each source and checks each claim. Only `ai-verified` events reach the public site. For phase 2 the check is done by separate agents that see only the drafts and their sources (`docs/research/phase2-fact-check.md`); for phase 1 it was done by the same AI session that drafted the content (`docs/research/phase1-fact-check.md`). The rules are in `content/GUIDELINES.md`. Players can report errors from any event (a GitHub issue form).
+Events are researched and drafted by AI from cited sources, then checked in a separate fact-check pass that re-opens each source and checks each claim. Only `ai-verified` events reach the public site. The check is done by separate agents that see only the drafts and their sources (`docs/research/phase<N>-fact-check.md`); phase 1 was first checked by the session that drafted it and then re-checked the same way (`docs/research/phase1-fact-check.md`). The rules are in `content/GUIDELINES.md`. Players can report errors from any event (a GitHub issue form).
 
 ## Development
 
@@ -20,6 +20,7 @@ npm run app:start          # dev server with draft content at http://localhost:4
 npm test                   # unit tests (engine, content tools, map tools, app)
 npm run typecheck
 npm run content:check      # validate content, including drafts
+npm run content:links      # open every cited source and list dead links (CI runs it nightly)
 npm run app:e2e            # Playwright against the dev server
 npm run app:e2e:prod       # build for GitHub Pages and smoke-test that bundle
 ```
@@ -28,7 +29,7 @@ Workspaces: `projects/engine` (deterministic simulation), `projects/app` (Angula
 
 ## Hosting
 
-CI builds the site with `--base-href /GeoSim/`, smoke-tests it, and deploys it to GitHub Pages on every push to `main` once the repository is public. One-time setup by the owner: make the repository public, then in Settings → Pages set "Source" to "GitHub Actions".
+CI builds the site with `--base-href /GeoSim/`, smoke-tests it, and deploys it to GitHub Pages on every push to `main`. In the repository's Settings → Pages, "Source" is "GitHub Actions".
 
 ## Credits and licence
 

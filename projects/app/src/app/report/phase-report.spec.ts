@@ -19,6 +19,7 @@ const report: PhaseReport = {
       { flag: 'germany_divided', description: 'Germany is divided', kind: 'lost' },
     ],
   },
+  countries: [{ name: 'Germany', values: [{ key: 'economy', player: 12, history: 40 }, { key: 'freedom', player: 55, history: 45 }] }],
 };
 
 describe('PhaseReportView', () => {
@@ -95,7 +96,7 @@ describe('PhaseReportView', () => {
 
   it('uses a heading outline and labelled columns', async () => {
     const { el } = await setup();
-    expect([...el.querySelectorAll('h1, h2, h3')].map((h) => h.tagName)).toEqual(['H1', 'H2']);
+    expect([...el.querySelectorAll('h1, h2, h3')].map((h) => h.tagName)).toEqual(['H1', 'H2', 'H2']);
     expect([...el.querySelectorAll('thead th')].map((th) => [th.textContent?.trim(), th.getAttribute('scope')])).toEqual([
       ['Indicator', 'col'],
       ['Your world', 'col'],
@@ -105,9 +106,15 @@ describe('PhaseReportView', () => {
   });
 
   it('says so when the player followed history exactly', async () => {
-    const { el } = await setup({ report: { ...report, divergence: 0, diff: { choices: [], flags: [] } } });
+    const { el } = await setup({ report: { ...report, divergence: 0, diff: { choices: [], flags: [] }, countries: [] } });
     expect(el.textContent).toContain('Divergence from history: 0%');
     expect(el.textContent).toContain('You followed history exactly.');
     expect(el.querySelector('h2')).toBeNull();
+  });
+
+  it('says whose lives changed most, unless nobody\'s did', async () => {
+    const { el } = await setup();
+    expect(el.querySelector('.country-differences')?.textContent?.replace(/\s+/g, ' ')).toContain('Germany: economy 12 ▼ (history 40), freedom 55 ▲ (history 45)');
+    expect((await setup({ report: { ...report, countries: [] } })).el.querySelector('.country-differences')).toBeNull();
   });
 });

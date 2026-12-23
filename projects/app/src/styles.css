@@ -109,7 +109,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .verdict-better { color: var(--better); }
 .verdict-worse { color: var(--worse); }
 .verdict-same { color: var(--ink-soft); }
-.divergences { padding-left: 1.2em; }
+.divergences, .country-differences { padding-left: 1.2em; }
 
 /* Top bar menu */
 .top-bar { flex-wrap: wrap; }

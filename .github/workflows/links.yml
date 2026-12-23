@@ -1,0 +1,21 @@
+# Opens every source the game cites once a night (spec §6.3). Not part of CI: websites change, and that must not
+# block a change to the game. The run fails when a link is dead; its summary lists which, and who cites it.
+name: Source links
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run content:links

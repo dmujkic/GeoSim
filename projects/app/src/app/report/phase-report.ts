@@ -54,6 +54,20 @@ const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as
         <p>You followed history exactly.</p>
       }
 
+      @if (report().countries.length) {
+        <h2>Whose lives changed most</h2>
+        <ul class="country-differences">
+          @for (c of report().countries; track c.name) {
+            <li>
+              <strong>{{ c.name }}</strong>:
+              @for (v of c.values; track v.key; let last = $last) {
+                <span [class]="v.player > v.history ? 'verdict-better' : 'verdict-worse'">{{ v.key }} {{ v.player }} {{ v.player > v.history ? '▲' : '▼' }}</span> (history {{ v.history }}){{ last ? '' : ', ' }}
+              }
+            </li>
+          }
+        </ul>
+      }
+
       @if (!persistent()) {
         <p class="banner">This browser is not keeping saves. Export your timeline to keep this world.</p>
       }

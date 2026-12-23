@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { runBaseline, baselineAt, divergence, keyDivergences } from '../src/baseline';
+import { runBaseline, baselineAt, divergence, keyDivergences, countryDifferences } from '../src/baseline';
 import { createWorld, replay, endPhase } from '../src/game';
 import { findNextEvent } from '../src/scheduler';
 import { makeWorld } from './fixtures';
@@ -115,5 +115,23 @@ describe('baselineAt', () => {
     const player = pending([{ eventId: 'occupation_policy', optionId: 'pastoralize' }]);
     expect(player.date).toBe('1945-09');
     expect(divergence(player, baselineAt(fixtureContent, player))).toBeGreaterThan(0);
+  });
+});
+
+describe('countryDifferences', () => {
+  it('lists the countries that differ clearly from history, most different first, with only the values that do', () => {
+    const history = makeWorld();
+    const player = structuredClone(history);
+    const [a, b, c] = Object.keys(history.countries) as [string, string, string];
+    player.countries[a]!.economy -= 6;
+    player.countries[b]!.stability -= 20;
+    player.countries[b]!.freedom += 4; // too small to mention
+    player.countries[c]!.freedom += 3;
+    expect(countryDifferences(player, history)).toEqual([
+      { country: b, values: [{ key: 'stability', player: player.countries[b]!.stability, history: history.countries[b]!.stability }] },
+      { country: a, values: [{ key: 'economy', player: player.countries[a]!.economy, history: history.countries[a]!.economy }] },
+    ]);
+    expect(countryDifferences(player, history, 1).map((d) => d.country)).toEqual([b]);
+    expect(countryDifferences(history, history)).toEqual([]);
   });
 });
