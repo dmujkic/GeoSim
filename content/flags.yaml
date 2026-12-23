@@ -25,7 +25,7 @@ flags:
   - { id: germany_neutral_talks, description: "The United States sought a neutral, united Germany" }
   - { id: indochina_war, description: France went to war to restore its rule in Vietnam, fact: true, mentions: ["Indochina", "Viet Minh", "Việt Minh"] }
   - { id: indochina_negotiated, description: France returned to the March 1946 accords with Hồ Chí Minh }
-  - { id: vietnam_independent, description: France recognised Vietnam's independence in 1946 }
+  - { id: vietnam_independent, description: "France recognised a united, independent Vietnam" }
   - { id: truman_doctrine, description: The United States proclaimed the Truman Doctrine and aided Greece and Turkey, fact: true, mentions: ["Truman Doctrine"] }
   - { id: truman_aid_only, description: The United States aided Greece and Turkey without proclaiming a doctrine }
   - { id: greece_left_to_britain, description: The United States declined to take over Britain's role in Greece }
@@ -500,3 +500,14 @@ flags:
   - { id: jiang_qing_ruled, description: "Jiang Qing ruled China for more than a year after Mao" }
   - { id: china_early_reforms, description: "China opened its economy as soon as Mao died" }
   - { id: china_kept_maos_course, description: "China kept to Mao's policies after his death" }
+  - { id: vietnam_french_partner, description: "Vietnam became independent but kept French bases, firms and schools" }
+  - { id: vietnam_kept_waiting, description: "France put off Vietnam's independence until 1956" }
+  - { id: vietnam_neutral_1960, description: "A united Vietnam took no side between Moscow and Beijing in 1960" }
+  - { id: vietnam_sides_moscow, description: "A united Vietnam sided with Moscow in 1960" }
+  - { id: vietnam_sides_beijing, description: "A united Vietnam sided with Beijing in 1960" }
+  - { id: great_society_finished, description: "With no war in Vietnam, Johnson put the money into his Great Society" }
+  - { id: us_tax_cut_1966, description: "With no war in Vietnam, Johnson cut taxes in 1966" }
+  - { id: us_arms_drive_1966, description: "With no war in Vietnam, Johnson spent the money on missiles and the Moon" }
+  - { id: vietnam_fought_china_1974, description: "A united Vietnam fought China over the Paracel Islands in 1974" }
+  - { id: vietnam_lost_paracels, description: "A united Vietnam let China take the Paracel Islands in 1974" }
+  - { id: soviet_base_vietnam_1974, description: "A united Vietnam gave the Soviet navy a base at Cam Ranh Bay in 1974" }

@@ -1,0 +1,87 @@
+events:
+  - id: america_without_vietnam
+    slot: america_1966
+    type: variant
+    window: { from: 1966-01, to: 1966-01 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    requires: { not: { any: [{ flag: vietnam_war_american }, { flag: vietnam_bombing_only }] } }
+    title: Guns or butter?
+    summary: >-
+      No American army is fighting in Asia in your world, and the economy is booming. Johnson has money
+      and votes that a war would have eaten. What does he do with them?
+    inYourWorld:
+      - if: { flag: vietnam_talks_1965 }
+        text: >-
+          Johnson sought a settlement in Vietnam last year instead of sending troops. Saigon is
+          slipping toward collapse, and his critics say that he has saved money and lost an ally.
+    context:
+      whyNow: >-
+        In this world the budget for the coming year has no war in it. Congress passed health
+        insurance for the old and the poor and money for schools in 1965, and Johnson wants more. The
+        Pentagon has its own list, and so have the taxpayers.
+      actors: [Lyndon B. Johnson, Robert McNamara, Gardner Ackley]
+      background: >-
+        In real history Johnson's economic adviser Gardner Ackley told him in July 1965, as the war in
+        Vietnam grew, that the economy had room for "both more butter and, if needed, more guns".
+    historiansDebate: >-
+      This is a speculative variant. The Vietnam War was not the only thing that held the Great Society
+      back. Johnson's popularity fell as he sent more troops, and the war drew on money that could have
+      gone to his programmes; but many of them were also opposed by Republicans, who called them
+      government handouts.
+    whatHappened: >-
+      This did not happen. In real history American combat troops had been fighting in Vietnam since
+      1965. The core laws of the Great Society were already passed: the Economic Opportunity Act and the
+      Food Stamp Act in 1964, and Medicaid and federal money for schools in 1965. Some of its projects
+      grew later under Presidents Nixon and Ford, and others were dismantled.
+    sources:
+      - citation: 'Wikipedia, "Great Society"'
+        url: https://en.wikipedia.org/wiki/Great_Society
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. III, Document 101 (Ackley to President Johnson on the economic aspects of Vietnam, 30 July 1965)'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v03/d101
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "U.S. Involvement in the Vietnam War: the Gulf of Tonkin and Escalation, 1964"'
+        url: https://history.state.gov/milestones/1961-1968/gulf-of-tonkin
+        accessed: 2026-12-23
+    codexLinks: [lyndon_b_johnson, robert_mcnamara]
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md (a Vietnam without its war)." }
+    options:
+      - id: great_society
+        label: Finish the Great Society
+        description: >-
+          Put the money into cities, schools, housing and jobs.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; in real history these programmes had to compete with the war for money.
+        outcomeText: >-
+          Clinics and job centres open in Detroit, Newark and the Mississippi Delta. There is waste,
+          and there are lawsuits, and fewer children go to bed hungry. Anger at bad housing and at
+          the police does not go away, but fewer cities burn.
+        effects: { USA.stability: 8, USA.freedom: 3, USA.economy: 1 }
+        setFlags: [great_society_finished]
+      - id: tax_cut
+        label: Give it back to the taxpayers
+        description: >-
+          Cut taxes and balance the budget.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; Ackley's memorandum weighed tax cuts against civilian programmes and defence.
+        outcomeText: >-
+          Wall Street cheers, and suburbs spread. The dollar is strong and prices are steady. In the
+          inner cities people notice that the boom has not found their street.
+        effects: { USA.economy: 5, USA.stability: 2 }
+        setFlags: [us_tax_cut_1966]
+      - id: arms
+        label: Outbuild the Soviets
+        description: >-
+          Spend it on missiles, submarines and the race to the Moon.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; in real history Ackley expected in July 1965 that added defence spending
+          would go to the war in Vietnam.
+        outcomeText: >-
+          Silos are dug across the Dakotas, and the Moon rocket stays on schedule. Moscow counts the
+          new launchers and orders more of its own.
+        effects: { USA.military: 1, USA.economy: 2, world.nuclearRisk: 4, world.tension: 4, SUN.economy: -3, relations.SUN:USA: -6 }
+        setFlags: [us_arms_drive_1966]

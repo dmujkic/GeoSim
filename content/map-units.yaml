@@ -164,6 +164,12 @@ units:
   - { gwcode: 816, country: VNM, from: 1975-04, ifFlag: south_vietnam_holding, shapeAt: 1975-03 }  # North Vietnam alone, while the South holds out in this world
   - { gwcode: 816, country: VNM, from: 1954-05 }  # Democratic Republic of Vietnam (north); all Vietnam from April 1975
   - { gwcode: 817, country: RVN, from: 1975-04, ifFlag: south_vietnam_holding, shapeAt: 1975-03 }  # South Vietnam, holding out in this world
+  # A Vietnam that was never divided, or was united early: the south is drawn as part of it.
+  - { gwcode: 817, country: VNM, from: 1954-05, to: 1975-04, ifFlag: indochina_negotiated, name: Vietnam }
+  - { gwcode: 817, country: VNM, from: 1954-05, to: 1975-04, ifFlag: indochina_talks_1949, name: Vietnam }
+  - { gwcode: 817, country: VNM, from: 1954-05, to: 1975-04, ifFlag: vietnam_independent, name: Vietnam }
+  - { gwcode: 817, country: VNM, from: 1954-05, to: 1975-04, ifFlag: vietnam_unity_agreed, name: Vietnam }
+  - { gwcode: 817, country: VNM, from: 1954-05, to: 1975-04, ifFlag: vietnam_united_communist, name: Vietnam }
   - { gwcode: 817, country: RVN, from: 1954-05, to: 1975-04 }  # State of Vietnam / South Vietnam, until April 1975 in history
 
   # New in phase 2

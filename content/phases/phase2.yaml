@@ -20,6 +20,15 @@ transition:
     FRA: { government: democracy }
     POL: { government: communist, alignmentStrength: 75 }
     CHN: { alignmentStrength: 80 }
+  # RVN, the south of Vietnam, joins in this phase; where France recognised a united Vietnam in 1946 it is part of that state.
+  conditional:
+    - if: { flag: vietnam_independent }
+      setCountry:
+        RVN: { alignment: nonaligned, alignmentStrength: 30, government: communist }
+    # Where France kept the peace by talking to Hồ Chí Minh, no rival State of Vietnam rules the south.
+    - if: { any: [{ flag: indochina_negotiated }, { flag: indochina_talks_1949 }] }
+      setCountry:
+        RVN: { alignment: nonaligned, alignmentStrength: 20, government: provisional government }
 historicalStart:
   world: { tension: 58, nuclearRisk: 28, decolonization: 44 }
   flags: [baruch_plan, berlin_airlift, british_withdrawal_palestine, china_aid_ended, china_mediation, czech_coup, dutch_police_action, dutch_second_offensive, elysee_accords, germany_divided, germany_rebuilding, greek_border_closed, hbomb_program, india_partitioned, indochina_war, indonesia_independent, iran_crisis_un, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, kashmir_ceasefire, kashmir_war, korea_occupation_zones, korea_separate_elections, marshall_plan, marshall_soviet_boycott, nato_founded, occupation_zones, prc_proclaimed, soviet_bomb, tito_split, truman_doctrine]

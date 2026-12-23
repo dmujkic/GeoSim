@@ -160,8 +160,10 @@ Simulated games (history, mostly history, random, always against history) showed
 - **"In your world" notes are not too many:** three or more appear on about 1% of events, so they are not capped.
 
 Open:
-- Still thin: worlds without an American war in Vietnam (seven events of 1963–75 are skipped), and phase 4 in worlds far from history
-  (about 14 events instead of 21).
+- ~~Still thin: worlds without an American war in Vietnam.~~ Content 0.13.0 adds four variants for a Vietnam that was never divided or
+  was united early (1954, 1960, 1966, 1974) and opens "Holding the line in Southeast Asia" to those worlds; they had no Vietnam event at
+  all. In simulated games far from history, phase 4 now has about 19 events (21 in history). `sino_vietnamese_war` still fires only
+  where Vietnam was united by war.
 - ~~Nothing happens between July 1975 and September 1977.~~ Content 0.12.0 adds China after Mao (October 1976), with a variant for
   worlds without the Cultural Revolution. Phase 6's transition gives China less, because the event now carries part of it.
 - The simulations cannot say whether the game is fun or clear. That needs people playing it.

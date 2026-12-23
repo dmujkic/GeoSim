@@ -1,0 +1,95 @@
+events:
+  - id: vietnam_between_giants
+    slot: vietnam_1960
+    type: variant
+    window: { from: 1960-11, to: 1960-11 }
+    location: { country: VNM, point: [105.85, 21.03] }
+    decider: VNM
+    requires: { all: [{ flag: prc_proclaimed }, { any: [{ flag: vietnam_independent }, { flag: vietnam_unity_agreed }, { flag: vietnam_united_communist }] }] }
+    title: Between two giants
+    summary: >-
+      In your world Vietnam is one country, ruled from Hanoi. Now Moscow and Beijing have quarrelled,
+      and both expect its support. Whom does Hồ Chí Minh offend?
+    inYourWorld:
+      - if: { flag: vietnam_french_partner }
+        text: >-
+          French engineers still run Hanoi's power station, and French ships still call at its
+          ports. Both Moscow and Beijing want to know when that will end.
+      - if: { flag: vietnam_kept_waiting }
+        text: >-
+          France made Vietnam wait two more years for its freedom, and sent paratroopers before it
+          let go. The men in Hanoi do not trust promises from anyone far away.
+      - if: { flag: vietnam_unity_agreed }
+        text: >-
+          The elections promised at Geneva in 1954 were held, and Hồ Chí Minh's movement won them.
+          Many in the south still wonder what they voted for.
+    context:
+      whyNow: >-
+        The communist parties of the world are meeting in Moscow, and the Soviet and Chinese
+        delegations are barely polite to each other. In this world Vietnam is united and at peace, and
+        it needs machines, loans and rice. Its northern neighbour is close and very large; Moscow is
+        far away and has more to give.
+      actors: [Hồ Chí Minh, Lê Duẩn, Võ Nguyên Giáp]
+      background: >-
+        China ruled Vietnam for centuries, and few Vietnamese have forgotten it. In real history China
+        also sent Vietnam's communists arms and military training from 1950.
+    historiansDebate: >-
+      This is a speculative variant. An American intelligence estimate of June 1963 found that Hanoi had
+      avoided committing itself to either side, because it wanted the support of both and guarded its
+      independence jealously. It noted that the Vietnamese, long oppressed by imperial China, remained
+      fearful of being ruled by the Chinese again.
+    whatHappened: >-
+      This did not happen: in 1960 Vietnam was divided, and the government in Hanoi ruled only the
+      North. It tried to stay on good terms with both powers, and Hồ Chí Minh acted as a mediator at the
+      conference in Moscow in 1960. By the mid-1970s Vietnam had moved to the Soviet side, and its
+      relations with China were strained.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1961–1963, Vol. III, Document 188 (SNIE 14.3-63, "The Impact of the Sino-Soviet Dispute on North Vietnam and Its Policies", 26 June 1963)'
+        url: https://history.state.gov/historicaldocuments/frus1961-63v03/d188
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "China–Vietnam relations"'
+        url: https://en.wikipedia.org/wiki/China%E2%80%93Vietnam_relations
+        accessed: 2026-12-23
+    codexLinks: [ho_chi_minh, zhou_enlai]
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md (a Vietnam without its war)." }
+    options:
+      - id: mediate
+        label: Stay friends with both
+        description: >-
+          Take no side, carry messages between the two and accept help from each.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative for a united Vietnam; it is the line Hanoi really took in these years.
+        outcomeText: >-
+          Hồ Chí Minh embraces everyone and promises nothing. Both sides grumble, and both keep
+          sending ships. Other small countries begin to ask Hanoi how it is done.
+        effects: { VNM.stability: 3, VNM.economy: 3, relations.CHN:VNM: 5, relations.SUN:VNM: 5, world.tension: -1 }
+        setFlags: [vietnam_neutral_1960]
+      - id: moscow
+        label: Side with Moscow
+        description: >-
+          Sign a treaty of friendship with the Soviet Union and let its engineers in.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative this early; in real history Vietnam moved to the Soviet side later.
+        outcomeText: >-
+          Soviet dams and tractors arrive, and Vietnamese students leave for Leningrad. The Chinese
+          advisers pack their bags without a word, and the border posts are doubled.
+        effects: { VNM.economy: 6, VNM.military: 5, relations.SUN:VNM: 25, relations.CHN:VNM: -25, relations.CHN:SUN: -5 }
+        setFlags: [vietnam_sides_moscow]
+        setCountry: { VNM: { alignment: east, alignmentStrength: 75 }, RVN: { alignment: east, alignmentStrength: 70 } }
+      - id: beijing
+        label: Side with Beijing
+        description: >-
+          Back China's hard line and take its help, on its terms.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; in 1963 American analysts thought that Hanoi's neutrality had shifted
+          somewhat toward the Chinese.
+        outcomeText: >-
+          Beijing sends rifles, engineers and a great deal of advice. The Soviet technicians go
+          home. In the villages old people say that they have seen this before, and that it lasted a
+          thousand years.
+        effects: { VNM.economy: -2, VNM.military: 4, VNM.freedom: -3, relations.CHN:VNM: 25, relations.SUN:VNM: -20, world.tension: 2 }
+        setFlags: [vietnam_sides_beijing]
+        setCountry: { VNM: { alignment: east, alignmentStrength: 60 }, RVN: { alignment: east, alignmentStrength: 55 } }

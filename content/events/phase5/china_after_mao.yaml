@@ -10,6 +10,11 @@ events:
     summary: >-
       Mao is dead. His widow, Jiang Qing, and her three allies from the Cultural Revolution want to rule
       in his name. Premier Hua Guofeng must decide what to do about them.
+    inYourWorld:
+      - if: { flag: vietnam_fought_china_1974 }
+        text: >-
+          China's navy beat Vietnam's off the Paracel Islands in 1974. The commanders who planned it want
+          no more lectures from Jiang Qing's newspapers about spirit being worth more than ships.
     context:
       whyNow: >-
         Mao died on 9 September 1976. At a Politburo meeting in late September Hua attacked the line

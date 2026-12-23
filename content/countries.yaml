@@ -25,7 +25,7 @@ countries:
   - { id: IDN, name: Indonesia }
   - { id: TWN, name: Taiwan, fromPhase: 2 }
   - { id: GTM, name: Guatemala, fromPhase: 2 }
-  - { id: RVN, name: South Vietnam, fromPhase: 2 }
+  - { id: RVN, name: South Vietnam, renamed: [{ ifFlag: indochina_negotiated, name: Southern Vietnam }, { ifFlag: indochina_talks_1949, name: Southern Vietnam }, { ifFlag: vietnam_independent, name: Southern Vietnam }, { ifFlag: vietnam_unity_agreed, name: Southern Vietnam }, { ifFlag: vietnam_united_communist, name: Southern Vietnam }, { ifFlag: vietnam_unified, name: Southern Vietnam }], fromPhase: 2 }
   - { id: HUN, name: Hungary, fromPhase: 3 }
   - { id: CUB, name: Cuba, fromPhase: 3 }
   - { id: GHA, name: Ghana, fromPhase: 3 }

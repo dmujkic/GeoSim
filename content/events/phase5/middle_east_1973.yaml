@@ -137,6 +137,15 @@ events:
     requires: { flag: yom_kippur_airlift }
     title: The oil embargo
     summary: Arab oil producers have cut off oil to the United States and cut production. Prices are soaring. How should Washington respond?
+    inYourWorld:
+      - if: { flag: great_society_finished }
+        text: >-
+          Johnson finished his Great Society with money that no war took away. Now fuel prices are
+          climbing, and those programmes are the first thing his critics want to cut.
+      - if: { flag: us_tax_cut_1966 }
+        text: >-
+          With no war to pay for, taxes were cut in 1966, and prices stayed steady for years. Americans
+          are not used to inflation, and the shock is all the greater.
     context:
       whyNow: >-
         Arab members of OPEC have embargoed oil to the United States, and to other countries that supported

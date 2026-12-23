@@ -208,13 +208,22 @@ events:
     window: { from: 1968-03, to: 1968-03 }
     location: { point: [100.5, 13.75] }
     decider: USA
-    requires: { flag: vietnam_united_communist }
+    requires: { any: [{ flag: vietnam_independent }, { flag: vietnam_unity_agreed }, { flag: vietnam_united_communist }] }
     title: Holding the line in Southeast Asia
     summary: In this world all of Vietnam is under communist rule, and no American army is fighting there. Washington fears its neighbours will be next. How far should Johnson go to hold the line?
+    inYourWorld:
+      - if: { flag: vietnam_sides_beijing }
+        text: >-
+          Hanoi took China's side in 1960. In Bangkok they see China's hand behind every move that Hanoi
+          makes.
+      - if: { flag: vietnam_neutral_1960 }
+        text: >-
+          Hanoi has kept its distance from both Moscow and Beijing since 1960. Some in the State
+          Department say that a proud, neutral Vietnam is the best wall against China that anyone could
+          build.
     context:
       whyNow: >-
-        Here, the whole of Vietnam has come under communist rule. There is no American ally in Saigon left to
-        defend, but American leaders still fear that communism will spread from one country of the region to
+        Here, the whole of Vietnam has come under communist rule. There is no American ally in Saigon to defend, but American leaders still fear that communism will spread from one country of the region to
         the next.
       actors: [Lyndon B. Johnson]
       background: >-

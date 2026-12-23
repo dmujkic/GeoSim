@@ -1,0 +1,108 @@
+events:
+  - id: paracels_1974
+    slot: paracels_1974
+    type: variant
+    window: { from: 1974-01, to: 1974-01 }
+    location: { country: VNM, point: [111.6, 16.5] }
+    decider: VNM
+    requires: { all: [{ flag: prc_proclaimed }, { any: [{ flag: vietnam_independent }, { flag: vietnam_unity_agreed }, { flag: vietnam_united_communist }] }] }
+    title: Islands in the South China Sea
+    summary: >-
+      Chinese ships and militia have landed on the western Paracel Islands, which your united Vietnam
+      holds. There may be oil under the sea. How does Hanoi answer its big neighbour?
+    inYourWorld:
+      - if: { flag: vietnam_sides_beijing }
+        text: >-
+          Vietnam took China's side in 1960 and lived with Chinese advisers for years. It did not
+          expect to see its friend's flag on its own beaches.
+      - if: { flag: vietnam_sides_moscow }
+        text: >-
+          Vietnam chose Moscow in 1960, and Beijing has not forgiven it. The landing is meant to be
+          seen in the Kremlin too.
+      - if: { flag: vietnam_neutral_1960 }
+        text: >-
+          Vietnam has stayed friends with both communist powers since 1960. Now one of them is
+          asking what that friendship is worth.
+    context:
+      whyNow: >-
+        China already holds the eastern islands of the group. In this world Hanoi has held the western
+        ones since it took charge of the whole country. Chinese fishing boats have been working there
+        for months, and now there are flags on the beaches and warships offshore.
+      actors: [Lê Duẩn, Võ Nguyên Giáp, Zhou Enlai]
+      background: >-
+        The Paracels lie about 300 kilometres south of China and 370 kilometres east of Vietnam.
+        Several countries claim them, and by the early 1970s China and, in real history, South Vietnam
+        were looking for oil and gas there.
+    historiansDebate: >-
+      This is a speculative variant. In real history the clash was between China and South Vietnam.
+      North Vietnam had accepted China's claim to the Paracels in 1958. After the Vietnam War it withdrew this,
+      saying that it had needed Chinese aid; how much the 1958 letter gave away is still disputed. What
+      a united Vietnam at peace would have done is an open question.
+    whatHappened: >-
+      This did not happen in this form. On 19 and 20 January 1974 Chinese forces defeated South
+      Vietnam's navy off the Paracels and took the whole group. Saigon counted 75 of its men dead; 18
+      Chinese sailors were killed. The United States took no side on the claims to the islands. From the
+      mid-1970s China and the communist government in Hanoi fell out as well, over the islands among
+      other things, and in 1979 the Soviet navy began to use the base at Cam Ranh Bay.
+    sources:
+      - citation: 'Wikipedia, "Battle of the Paracel Islands"'
+        url: https://en.wikipedia.org/wiki/Battle_of_the_Paracel_Islands
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. XVIII, Document 66 (memorandum of conversation, Kissinger and Han Xu, 23 January 1974)'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v18/d66
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "China–Vietnam relations"'
+        url: https://en.wikipedia.org/wiki/China%E2%80%93Vietnam_relations
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Paracel Islands"'
+        url: https://en.wikipedia.org/wiki/Paracel_Islands
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Territorial disputes in the South China Sea"'
+        url: https://en.wikipedia.org/wiki/Territorial_disputes_in_the_South_China_Sea
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Cam Ranh Base"'
+        url: https://en.wikipedia.org/wiki/Cam_Ranh_Base
+        accessed: 2026-12-23
+    codexLinks: [zhou_enlai]
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md (a Vietnam without its war)." }
+    options:
+      - id: fight
+        label: Send the navy
+        description: >-
+          Land marines and drive the Chinese off the western islands.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; it is what South Vietnam tried, and failed to do, in January 1974.
+        outcomeText: >-
+          The battle lasts less than an hour. Vietnamese gunners hit well, but the Chinese have more
+          ships and more behind them. The coffins come home to Da Nang, and schoolchildren learn the
+          names of the islands.
+        effects: { VNM.military: -4, VNM.stability: 4, relations.CHN:VNM: -35, world.tension: 3 }
+        setFlags: [vietnam_fought_china_1974]
+      - id: protest
+        label: Protest and let it go
+        description: >-
+          Take the case to the United Nations, and do not fight over rocks.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; South Vietnam too turned to the United Nations, and gave up because China had
+          a veto.
+        outcomeText: >-
+          The speech in New York is dignified and changes nothing. Trade with China goes on.
+          Fishermen from the central coast stop sailing east, and they do not say why.
+        effects: { VNM.stability: -3, relations.CHN:VNM: -8, world.tension: -1 }
+        setFlags: [vietnam_lost_paracels]
+      - id: soviet_navy
+        label: Invite the Soviet navy
+        description: >-
+          Offer Moscow the deep harbour at Cam Ranh Bay in return for protection.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative this early; the Soviet navy came to Cam Ranh Bay in 1979.
+        outcomeText: >-
+          Soviet cruisers anchor in one of the best harbours in Asia. The Chinese stay on the
+          islands they have taken and go no further. In Washington and Tokyo admirals unroll new
+          maps.
+        effects: { VNM.military: 5, relations.SUN:VNM: 25, relations.CHN:VNM: -25, relations.CHN:SUN: -8, relations.SUN:USA: -4, world.tension: 4 }
+        setFlags: [soviet_base_vietnam_1974]
+        setCountry: { VNM: { alignment: east, alignmentStrength: 80 }, RVN: { alignment: east, alignmentStrength: 75 } }
