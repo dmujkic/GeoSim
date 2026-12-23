@@ -13,7 +13,7 @@ last phase; the app finds the last phase from the content, so its end-of-game li
 **Beyond the spec:** the design spec (§2, §3) ends the game in 1991 with six phases. The owner chose this seventh phase on
 2026-12-23. Task 1 updates the spec.
 
-**Status:** the owner has decided the open questions (see below); task 1 is done; task 2 (batch A, content 0.14.0) is done; task 3 (batch B) is next. Baseline: `main` at content 0.13.0, 211 events.
+**Status:** the owner has decided the open questions (see below); task 1 is done; tasks 2 (batch A, content 0.14.0) and 3 (batch B, content 0.15.0) are done; task 4 (batch C) is next. Baseline: `main` at content 0.13.0, 211 events.
 
 ---
 
@@ -267,10 +267,19 @@ it, and two where it does not.
 - **Batches B and C must read these choices;** `content:check` lists each one as changing nothing later. Among them: `bosnia_lift_strike` and
   `bosnia_cantons` (13, 14, 26), `yugoslav_confederation` and `yugoslavia_serbian_grip` (26), `oslo_refused` and `israel_syria_track` (15, 30), `ukraine_kept_missiles` (20),
   the Russian and union choices of 1993 (12, 17, U4, U5), the Rwanda choices (19), the Korean ones, `britain_held_erm` and `erm_realigned` (the euro).
-- **`bosnian_war` ends by itself after 43 months** (30 with American strikes). When Dayton (14) exists, remove those `later` effects from `bosnia_1992`.
 
 ### Task 3: Batch B (1994–1997)
-- [ ] The same for events 12–21 with U4–U6 and N1.
+- [x] The same for events 12–21 with U4–U6 and N1.
+
+**Batch B as built:** 10 anchors (events 12–21) and 6 variants: U4 (`caucasus_revolt_1994`), U5 (`union_election_1996`), U6 (`afghan_front_1996`), N1
+(`two_alliances_1997`), and two for a Middle East without Oslo (`uprising_1996`, `jerusalem_1996`).
+
+- In games far from history (45% historical choices) players get 7 to 8 of history's 11 events in these years, and 4 in the worst game.
+- An Israel that never took the territories, and an India that was never divided (for the Taliban), have no event here.
+- `russia_double_elections` means no election in 1996: that Russia votes again in 1998. Event 28 (Yeltsin's successor) must allow for it, and for `russia_zyuganov_president` and
+  `russia_vote_cancelled`.
+- **Batch C must read:** the Chechnya choices (28, a second war in 1999), `nato_partnership_only` and the alliances of N1 (26), the Bosnian endings (26), `oslo_late_1996`, `gaza_left_1996` and
+  `oslo_frozen_1995` (30), the Afghan and Taliban choices (24, 31), `suharto_stepped_down` and `indonesia_currency_board` (27), the Taiwan choices (29), the union elections (U7).
 
 ### Task 4: Batch C (1998–2001)
 - [ ] The same for events 22–31 with U7, G1, I1 and Q1, and the systemic events.

@@ -35,7 +35,7 @@ events:
       the defeats that Croatian and Bosnian government troops inflicted on them on the ground at the same time.
     whatHappened: >-
       More than 8,000 Bosniak men and boys were murdered. International courts have found that it was genocide. After a Bosnian Serb shell killed people at a market in Sarajevo on 28 August, NATO bombed Bosnian Serb positions from 30 August to 20 September, while the American envoy
-      Richard Holbrooke went between the capitals. Peace talks opened in November.
+      Richard Holbrooke went between the capitals. A ceasefire followed in October, and peace talks opened in November.
     sources:
       - citation: 'National Security Archive, "Srebrenica Conference Documents Detail Path to Genocide from 1993 to 1995", Electronic Briefing Book No. 519, 1 July 2015'
         url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB519-Srebrenica-conference-documents-detail-path-to-genocide-from-1993-to-1995/
@@ -112,7 +112,7 @@ events:
       On an air base in Ohio the presidents of Serbia, Croatia and Bosnia are bargaining over a map. The American mediators must decide what kind of peace to ask for.
     context:
       whyNow: >-
-        The guns are quiet for now. Holbrooke has shut the three delegations up at Dayton, Ohio, since 1 November, away from the press. Nobody knows how long that will last if they
+        A ceasefire has held since 12 October. Holbrooke has shut the three delegations up at Dayton, Ohio, since 1 November, away from the press. Nobody knows how long that will last if they
         fail.
       actors: [Richard Holbrooke, Slobodan Milošević, Alija Izetbegović, Franjo Tuđman, Warren Christopher]
       background: >-
@@ -210,7 +210,7 @@ events:
         text: Russia's parliament, elected in 1994, has voted four times against a larger NATO, and it has not forgiven Yeltsin for the paper he signed in May.
       - if: { flag: bosnia_lift_strike }
         text: America went to war in Bosnia in 1992 against its allies' advice. Some of them want to know what the next member might drag them into.
-      - if: { flag: czechoslovakia_voted_unity }
+      - if: { any: [{ flag: czechoslovakia_voted_unity }, { flag: prague_revolution_1992 }, { flag: prague_round_table_1992 }] }
         text: Czechoslovakia is still one country, and it asks to come in whole. Some allies would rather have only the Czech half.
       - if: { flag: czechoslovak_confederation }
         text: Prague and Bratislava are still one confederation. The Czechs are welcome, the Slovak leader is not, and nobody knows how to invite half of a country.
@@ -230,7 +230,7 @@ events:
       members. What Moscow was promised, and by whom, is still argued.
     whatHappened: >-
       Yeltsin told Clinton in March 1997 that he would sign the agreement with NATO only because it was "a forced step", and signed it in May. In July NATO invited Poland, Hungary and the Czech
-      Republic, but not Slovakia, because of its prime minister's undemocratic actions. They joined in March 1999, and that same spring NATO bombed Serbia over Kosovo. More countries followed from 2004.
+      Republic, but not Slovakia, whose prime minister several members considered undemocratic. They joined in March 1999, and that same spring NATO bombed Serbia over Kosovo. More countries followed from 2004.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "The Evolution of NATO, 1988–2001"'
         url: https://history.state.gov/milestones/1993-2000/evolution-of-nato

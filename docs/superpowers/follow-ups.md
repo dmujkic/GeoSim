@@ -174,4 +174,4 @@ Open:
 ## Next: phase 7 (1992–2001)
 
 Planned in `docs/superpowers/plans/2026-12-23-plan-9-phase7-content.md`. Task 1 (engine, starting world, map, `content:simulate`) is done; its
-findings are in that file. Batch A (1992–1994, content 0.14.0) is done; batch B is next.
+findings are in that file. Batches A (1992–1994, content 0.14.0) and B (to early 1998, content 0.15.0) are done; batch C is next.
