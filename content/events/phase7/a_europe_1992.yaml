@@ -80,6 +80,83 @@ events:
         effects: { CSK.stability: 2, CSK.economy: -3, CSK.freedom: 2 }
         setFlags: [czechoslovakia_voted_unity]
 
+  - id: black_wednesday_1992
+    slot: black_wednesday_1992
+    type: anchor
+    window: { from: 1992-09, to: 1992-09 }
+    location: { country: GBR, point: [-0.09, 51.51] }
+    decider: GBR
+    requires: { flag: ecsc_founded }
+    title: Black Wednesday
+    summary: >-
+      Traders are selling pounds faster than the Bank of England can buy them. Britain has promised to hold the pound's
+      value against the other currencies of Europe. John Major's government has until the evening to decide whether to keep that promise.
+    inYourWorld:
+      - if: { not: { flag: germany_unified } }
+        text: >-
+          Germany never united in your world. But its central bank keeps interest rates high all the same, and everyone in Europe has to follow.
+    context:
+      whyNow: >-
+        Britain joined the European Exchange Rate Mechanism in October 1990 at a rate many now think too high. Italy has just devalued the lira. On
+        16 September the government raises interest rates from 10 to 12 per cent and announces 15 for the next day, and the selling does not
+        stop.
+      actors: [John Major, Norman Lamont, John Smith, Helmut Schlesinger, George Soros]
+      background: >-
+        In the mechanism each central bank must keep its currency within a narrow band. High interest rates in Germany pull money there and
+        force the others to keep theirs up, although Britain is in a recession. The president of Germany's central bank has been quoted as saying that a wider
+        realignment is needed.
+    historiansDebate: >-
+      Major told Parliament that there had been no choice, because no mechanism could have survived such an attack. John Smith, the
+      leader of the opposition, answered that an orderly change of rates agreed in Europe had been possible and had not been tried. Some later called it "White Wednesday": lower interest
+      rates and a cheaper pound helped the economy to recover.
+    whatHappened: >-
+      That evening Chancellor Norman Lamont announced that Britain was leaving the mechanism, and the next day interest rates were back at 10 per
+      cent. The Treasury later put the cost at 3.3 billion pounds. The Conservatives fell in the October opinion poll from 43 to 29 per cent and lost the election of
+      1997 by a landslide.
+    sources:
+      - citation: 'House of Commons, "Economic Policy", Hansard, 24 September 1992'
+        url: https://api.parliament.uk/historic-hansard/commons/1992/sep/24/economic-policy
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Black Wednesday"'
+        url: https://en.wikipedia.org/wiki/Black_Wednesday
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: leave
+        label: Leave the mechanism
+        description: Stop buying pounds, let the currency fall and bring interest rates down again.
+        proposedBy: Chancellor Norman Lamont, with the Prime Minister and senior ministers
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The pound drops by more than a tenth within days. The government's name for good management is gone, and the economy begins to
+          breathe.
+        effects: { GBR.stability: -5, GBR.economy: 4, relations.DEU:GBR: -5 }
+        setFlags: [britain_left_erm]
+      - id: hold_on
+        label: Hold the rate at any price
+        description: Keep interest rates at 15 per cent, borrow more marks and wait for the storm to pass.
+        proposedBy: The Treasury, which defended the rate until that evening
+        plausibility: real
+        plausibilityNote: The government announced a rate of 15 per cent that afternoon and spent billions of its reserves before it gave up.
+        outcomeText: >-
+          The pound holds until Christmas. By then homes are being taken back by the banks in every town, and the reserves are nearly gone. When Britain leaves in the new
+          year, it does so poorer and angrier.
+        effects: { GBR.stability: -8, GBR.economy: -8, relations.DEU:GBR: 2 }
+        setFlags: [britain_held_erm]
+      - id: realign
+        label: Ask Europe for new rates
+        description: Close the markets, call the finance ministers together and change several currencies at once.
+        proposedBy: John Smith, the leader of the opposition
+        plausibility: real
+        plausibilityNote: >-
+          Smith told Parliament that a general realignment had been the one feasible alternative. The head of Germany's central bank had also spoken of one.
+        outcomeText: >-
+          The ministers argue until four in the morning. The pound, the lira and the peseta go down together, and Britain stays in. The
+          mechanism lives to be attacked again, and Major's own party asks him why he saved it.
+        effects: { GBR.stability: -4, GBR.economy: 1, relations.DEU:GBR: 5, relations.FRA:GBR: 3 }
+        setFlags: [erm_realigned]
+
   - id: prague_last_communists_1992
     slot: czechoslovakia_1992
     type: variant
