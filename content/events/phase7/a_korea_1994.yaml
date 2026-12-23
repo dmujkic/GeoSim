@@ -1,0 +1,159 @@
+events:
+  - id: north_korea_1994
+    slot: korea_1994
+    type: anchor
+    window: { from: 1994-06, to: 1994-06 }
+    location: { country: PRK, point: [125.75, 39.8] }
+    decider: USA
+    requires: { all: [{ flag: korea_separate_elections }, { not: { flag: korea_unified_north } }, { not: { flag: korea_unified_south } }, { var: PRK.government, eq: communist }] }
+    title: North Korea's reactor
+    summary: >-
+      North Korea is taking fuel from its reactor at Yongbyon, and it could make bombs from it. President Clinton
+      must choose between a deal, sanctions and an attack.
+    inYourWorld:
+      - if: { flag: somalia_reinforced }
+        text: >-
+          The war in Mogadishu has left Congress and the army in no mood for another one.
+      - if: { flag: korea_martial_law_1987 }
+        text: >-
+          South Korea's generals put down the protests of 1987, and Seoul's hard men press Washington to strike.
+      - if: { not: { flag: soviet_union_dissolved } }
+        text: Moscow is still a great power on Korea's border. It warns that it will not watch a war there from the side.
+    context:
+      whyNow: >-
+        In March inspectors were kept out of the plant where bomb material can be separated, and North Korean
+        diplomats threatened war if the matter went to the UN. In May the reactor was emptied out of the inspectors' sight. The Pentagon
+        wants to send more troops. Former President Jimmy Carter is on his way to Pyongyang as a private citizen.
+      actors: [Bill Clinton, Kim Il-sung, Jimmy Carter, William Perry, Kim Young-sam]
+      background: >-
+        North Korea joined the treaty against the spread of nuclear weapons in 1985 and announced in March 1993 that it would leave it. It has
+        lost most of its foreign trade and aid, and the two Koreas have been technically at war since 1950. Millions of people in Seoul live within
+        reach of the North's guns.
+    historiansDebate: >-
+      Defence Secretary Perry said later that the United States had planned for war and would "undoubtedly" have won, "but war involves many casualties". Critics said
+      that the deal paid North Korea for breaking its word. Defenders answer that it froze the reactor for eight
+      years, and that Washington, too, was slow to do what it had promised.
+    whatHappened: >-
+      Carter met Kim Il-sung and announced a freeze. Kim died on 8 July. In the Agreed Framework of 21 October 1994 North Korea stopped work at Yongbyon
+      and let the inspectors in; in return it was promised two safer reactors and fuel oil. The oil came late, the reactors were never finished, and the agreement collapsed in
+      2002.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Denuclearization and the Two Koreas, 1993–2001"'
+        url: https://history.state.gov/milestones/1993-2000/two-koreas
+        accessed: 2026-12-23
+      - citation: 'National Security Archive, "Engaging North Korea II: Evidence from the Clinton Administration", 8 December 2017'
+        url: https://nsarchive.gwu.edu/briefing-book/korea/2017-12-08/engaging-north-korea-ii-evidence-clinton-administration
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1994 North Korean nuclear crisis"'
+        url: https://en.wikipedia.org/wiki/1994_North_Korean_nuclear_crisis
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Agreed Framework"'
+        url: https://en.wikipedia.org/wiki/Agreed_Framework
+        accessed: 2026-12-23
+    codexLinks: [bill_clinton, kim_il_sung, jimmy_carter]
+    review: { status: draft }
+    options:
+      - id: deal
+        label: Take the deal Carter brings
+        description: Trade safer reactors and fuel oil for a freeze under inspection.
+        proposedBy: Jimmy Carter
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Carter tells the world about it on television before he tells the White House. The reactor goes cold, the inspectors move in, and the argument
+          over who is cheating whom begins at once.
+        effects: { PRK.economy: 2, PRK.stability: 2, relations.PRK:USA: 10, relations.KOR:PRK: 3, world.nuclearRisk: -3, world.tension: -2 }
+        setFlags: [agreed_framework]
+      - id: sanctions
+        label: Go to the UN for sanctions
+        description: Cut off trade and money step by step until the inspectors are let in.
+        proposedBy: The Clinton administration, which had drafted them
+        plausibility: real
+        plausibilityNote: Washington threatened to ask the Security Council for sanctions; North Korean diplomats said that this would mean war.
+        outcomeText: >-
+          China lets the resolution through and does not enforce it. Seoul's shops sell out of rice and noodles, and more American planes land. No
+          shot is fired, the fuel rods disappear into a building without windows, and hunger comes to the North sooner.
+        effects: { PRK.economy: -5, PRK.stability: -6, KOR.stability: -4, relations.PRK:USA: -15, relations.CHN:USA: -4, world.nuclearRisk: 4, world.tension: 5 }
+        setFlags: [north_korea_sanctioned]
+      - id: strike
+        label: Bomb Yongbyon
+        description: Destroy the plant with cruise missiles and stealth aircraft, and be ready for what follows.
+        proposedBy: Pentagon planners
+        plausibility: real
+        plausibilityNote: >-
+          Plans existed to destroy the site with F-117 aircraft and cruise missiles. They were called off after Carter's meeting with Kim Il-sung.
+        outcomeText: >-
+          The plant burns. Within the hour the North's guns open up on the outskirts of Seoul. For nine days nobody knows whether this is the second Korean war. When
+          China and Carter stop it, tens of thousands are dead on both sides of the line, most of them civilians.
+        effects: { KOR.stability: -15, KOR.economy: -10, PRK.stability: -15, PRK.economy: -10, PRK.military: -10, relations.PRK:USA: -30, relations.CHN:USA: -20, relations.KOR:USA: -15, world.nuclearRisk: 8, world.tension: 14 }
+        setFlags: [yongbyon_bombed]
+        startWar: { id: korean_clash_1994, sides: [[USA, KOR], [PRK]], casualties: 40000 }
+        later:
+          - { in: 1m, endWar: korean_clash_1994 }
+
+  - id: one_korea_1994
+    slot: korea_1994
+    type: variant
+    window: { from: 1994-06, to: 1994-06 }
+    location: { country: PRK, point: [125.75, 39.03] }
+    decider: PRK
+    requires: { flag: korea_unified_north }
+    title: One Korea, and hungry
+    summary: >-
+      In your world Korea has been one communist state for more than forty years. Its old friends no longer send oil or grain, and the harvest is failing. The
+      leadership must decide where to look for help.
+    context:
+      whyNow: >-
+        Moscow and Beijing now want to be paid in hard money. Factories stand still for lack of power, and the food ration has been cut twice. In the
+        southern cities, which remember another Korea, people have begun to grumble aloud.
+      actors: [Kim Il-sung, Kim Jong-il, the Korean Workers' Party, the Chinese leadership]
+      background: >-
+        The country has a large army, a small reactor at Yongbyon, and more people than its fields can feed. Japan has never recognised it, and the
+        United States still keeps an embargo.
+    historiansDebate: >-
+      This is a speculative variant. In real history the loss of Soviet support, bad management and floods led to a famine in North Korea in the 1990s. Estimates of the dead run from 240,000
+      to 3.5 million; a study by the United States Census Bureau put them at 500,000 to 600,000. The government asked for foreign food
+      only in 1995.
+    whatHappened: >-
+      This did not happen. Korea stayed divided. In 1994 North Korea agreed to freeze its reactor in exchange for oil and new reactors, and a famine followed. South Korea,
+      by then a democracy, was among the richer countries of Asia.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Denuclearization and the Two Koreas, 1993–2001"'
+        url: https://history.state.gov/milestones/1993-2000/two-koreas
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "1990s North Korean famine"'
+        url: https://en.wikipedia.org/wiki/1990s_North_Korean_famine
+        accessed: 2026-12-23
+    codexLinks: [kim_il_sung]
+    review: { status: draft }
+    options:
+      - id: open_up
+        label: Open the southern ports
+        description: Follow China's example, with private farming and foreign firms in Pusan and Inchon.
+        plausibility: speculative
+        plausibilityNote: Speculative; China and Vietnam had taken this road by then.
+        outcomeText: >-
+          The first ships bring grain, and the second bring Japanese managers. By autumn there are markets in every town. The old comrades hate
+          it, and they eat.
+        effects: { PRK.economy: 6, PRK.stability: -2, PRK.freedom: 3, KOR.economy: 6, KOR.freedom: 3, relations.JPN:PRK: 15, world.tension: -2 }
+        setFlags: [one_korea_opens]
+      - id: ask_for_food
+        label: Ask the world for food
+        description: Let UN relief workers in, and trade the reactor for grain and oil.
+        plausibility: speculative
+        plausibilityNote: Speculative; it resembles the real deal over the reactor in 1994 and the appeal for food in 1995.
+        outcomeText: >-
+          White lorries cross the country with minders in the front seats. The reactor is sealed, the worst is avoided, and the party explains that the foreigners
+          are paying tribute.
+        effects: { PRK.stability: 3, PRK.economy: 1, relations.PRK:USA: 12, world.nuclearRisk: -2, world.tension: -2 }
+        setFlags: [one_korea_food_for_reactor]
+      - id: bomb_first
+        label: Tighten belts and build the bomb
+        description: Tell the people nothing, guard the grain, and give the reactor all the power it needs.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real North Korea put its army first through the famine and tested a bomb in 2006.
+        outcomeText: >-
+          The bomb is close, and so is the famine. Villages empty along the old border, and those who cross into China tell of children
+          who stopped going to school because they could not walk.
+        effects: { PRK.economy: -8, PRK.stability: -8, PRK.freedom: -3, KOR.economy: -8, KOR.stability: -10, relations.PRK:USA: -15, world.nuclearRisk: 5, world.tension: 4 }
+        setFlags: [one_korea_bomb]

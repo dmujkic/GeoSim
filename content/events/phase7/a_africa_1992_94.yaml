@@ -1,0 +1,267 @@
+events:
+  - id: south_africa_1992
+    slot: south_africa_1992
+    type: anchor
+    window: { from: 1992-09, to: 1992-09 }
+    location: { country: ZAF, point: [28.05, -26.2] }
+    decider: ZAF
+    title: A new South Africa
+    summary: >-
+      Talks to end white rule broke down in June, and the killing goes on. Nelson Mandela and President de Klerk meet
+      again. Their two sides must agree on how the first constitution for all South Africans will be made.
+    inYourWorld:
+      - if: { flag: sanctions_signed }
+        text: >-
+          Reagan himself signed the American sanctions of 1986, and Washington speaks to Pretoria with one voice. De Klerk's
+          ministers know that no help is coming from there.
+    context:
+      whyNow: >-
+        In June, 45 residents of Boipatong were killed, mostly by men from a nearby hostel. The African National Congress accused the
+        government of complicity and left the talks. On 7 September soldiers of the Ciskei homeland shot dead 28 of its
+        supporters at Bisho. Cyril Ramaphosa and Roelf Meyer have been meeting quietly to find a way back.
+      actors: [Nelson Mandela, F. W. de Klerk, Cyril Ramaphosa, Roelf Meyer, Joe Slovo, Mangosuthu Buthelezi]
+      background: >-
+        De Klerk lifted the ban on the ANC in February 1990 and freed Mandela after 27 years in prison. In March 1992 more than two
+        thirds of white voters backed reform. But the government wants the parties to write the constitution, with
+        strong protection for minorities. The ANC wants an assembly elected by all, one person, one vote.
+    historiansDebate: >-
+      How far the state had a hand in the violence, through a hidden "third force", was disputed at the time and has been
+      since. So is the bargain itself: it gave the white minority time and safeguards, and it brought an election that few had thought
+      possible without a civil war.
+    whatHappened: >-
+      On 26 September 1992 the two sides signed a Record of Understanding: an elected assembly would write the constitution, bound by
+      principles agreed beforehand. Joe Slovo, a communist leader, proposed a "sunset clause" that would share
+      power for a time, and in February 1993 the ANC accepted a coalition of five years. All South Africans voted on 27 April
+      1994, and Mandela became president.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The End of Apartheid"'
+        url: https://history.state.gov/milestones/1989-1992/apartheid
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Negotiations to end apartheid in South Africa"'
+        url: https://en.wikipedia.org/wiki/Negotiations_to_end_apartheid_in_South_Africa
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Nelson Mandela"'
+        url: https://en.wikipedia.org/wiki/Nelson_Mandela
+        accessed: 2026-12-23
+    codexLinks: [nelson_mandela]
+    review: { status: draft }
+    options:
+      - id: shared_power
+        label: Majority rule, with shared power for a time
+        description: Elect an assembly by universal vote, bind it to agreed principles, and govern together for five years.
+        proposedBy: Joe Slovo, whose "sunset clause" the ANC adopted
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Neither side gets all it wanted, and both can sell it. In April 1994 South Africans of every
+          colour vote together for the first time, and Mandela takes the oath with de Klerk as a deputy.
+        effects: { ZAF.stability: 5, ZAF.economy: 2, relations.USA:ZAF: 10 }
+        setFlags: [south_africa_settlement]
+        later:
+          - { in: 19m, effects: { ZAF.freedom: 45, ZAF.stability: 8, world.decolonization: 6, relations.AGO:ZAF: 20, relations.GBR:ZAF: 10 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 30 } } }
+      - id: majority_now
+        label: Majority rule at once
+        description: Hold out for an elected assembly with a free hand, and keep up the strikes until de Klerk gives way.
+        proposedBy: The ANC's supporters of mass action
+        plausibility: real
+        plausibilityNote: >-
+          An assembly elected by one person, one vote was the ANC's lasting demand, and it returned to "rolling mass action" when the
+          talks stalled.
+        outcomeText: >-
+          The strikes empty the factories, and in the end the government agrees to an early vote. Mandela wins it outright. But
+          part of the white-led army will not salute, money leaves the country, and the first year is bloody.
+        effects: { ZAF.stability: -12, ZAF.economy: -8 }
+        setFlags: [south_africa_majority_now]
+        later:
+          - { in: 13m, effects: { ZAF.freedom: 45, ZAF.stability: 2, world.decolonization: 6, relations.AGO:ZAF: 20 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 45 } } }
+      - id: federal_veto
+        label: A federation with a veto for minorities
+        description: Let the parties write the constitution, give the regions wide powers, and let minorities block changes.
+        proposedBy: The National Party and the Inkatha Freedom Party
+        plausibility: real
+        plausibilityNote: >-
+          Both parties argued for a federal system, and the government wanted the constitution to be negotiated among the parties and passed by the
+          existing parliament.
+        outcomeText: >-
+          The ANC's leaders sign, and the townships call it apartheid with a new coat of paint. The vote comes a year late,
+          the regions block what the new government tries, and the anger does not go away.
+        effects: { ZAF.stability: -6, ZAF.economy: -3 }
+        setFlags: [south_africa_federal_veto]
+        later:
+          - { in: 31m, effects: { ZAF.freedom: 28, ZAF.stability: -2, world.decolonization: 4 }, setCountry: { ZAF: { government: federation with minority vetoes } } }
+
+  - id: mogadishu_1993
+    slot: mogadishu_1993
+    type: anchor
+    window: { from: 1993-10, to: 1993-10 }
+    location: { point: [45.34, 2.04] }
+    decider: USA
+    title: After Mogadishu
+    summary: >-
+      Eighteen American soldiers and hundreds of Somalis have died in one battle in Mogadishu. The pictures are on every screen.
+      President Clinton must decide whether to stay in Somalia.
+    inYourWorld:
+      - if: { flag: bosnia_lift_strike }
+        text: American pilots are already at war over Bosnia, and Congress asks how many wars the President wants.
+      - if: { flag: kuwait_occupied }
+        text: The army is still watching the Iraqis in Kuwait. The generals say that they cannot be everywhere.
+    context:
+      whyNow: >-
+        On 3 October American soldiers went to seize two lieutenants of the faction leader Mohamed Farah Aidid. Two helicopters were
+        shot down, and the rescue took until the next morning. Members of both parties in the Senate had been
+        asking for a withdrawal since the summer.
+      actors: [Bill Clinton, Mohamed Farah Aidid, Les Aspin, Robert Gosende, Joseph Hoar]
+      background: >-
+        American troops came in December 1992 to protect food in a famine made worse by war. After 24 Pakistani peacekeepers were killed in June
+        1993 the UN set out to arrest those responsible, and the mission turned into a hunt for Aidid. Raids that
+        killed Somali elders turned many people against the foreigners.
+    historiansDebate: >-
+      Some writers say that Aidid's side aimed from the start at American opinion, not at a victory in the field. Clinton himself said it had been a
+      mistake "to personalize the conflict". Estimates of the Somali dead range from 133 to 700; fighters and civilians were
+      killed side by side.
+    whatHappened: >-
+      Clinton stopped the hunt on 6 October. The next day he announced reinforcements for a few months and a full withdrawal by the end of March
+      1994. The last UN troops left in March 1995, and the fighting in Somalia went on. In May 1994 Clinton signed a directive that set strict conditions
+      for American support of peacekeeping.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Somalia, 1992–1993"'
+        url: https://history.state.gov/milestones/1993-2000/somalia
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Battle of Mogadishu (1993)"'
+        url: https://en.wikipedia.org/wiki/Battle_of_Mogadishu_(1993)
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "United Nations Operation in Somalia II"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Operation_in_Somalia_II
+        accessed: 2026-12-23
+    codexLinks: [bill_clinton]
+    review: { status: draft }
+    options:
+      - id: set_a_date
+        label: Send cover, and set a date to leave
+        description: Reinforce for a few months, stop the hunt for Aidid, and be out by the end of March.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The tanks arrive to guard the way out. The last Americans leave in March, and in Washington a new rule takes
+          hold: no more missions like this one.
+        effects: { USA.stability: -2 }
+        setFlags: [somalia_exit_date]
+      - id: fight_on
+        label: Send thousands more and finish Aidid
+        description: Give the mission the troops it lacked and break off talks with Aidid's side.
+        proposedBy: Robert Gosende, the American envoy in Mogadishu
+        plausibility: real
+        plausibilityNote: >-
+          Before the battle Gosende had urged thousands more troops and an end to contacts with Aidid's side. General Hoar disagreed: if more
+          troops were needed, he wrote, control of Mogadishu was already lost.
+        outcomeText: >-
+          Aidid is caught in the new year, and another man takes his place. Somalis die in street after street, coffins come home to
+          America, and Congress cuts off the money before the summer.
+        effects: { USA.stability: -6, USA.military: -2, world.tension: 2 }
+        setFlags: [somalia_reinforced]
+      - id: leave_now
+        label: Leave at once
+        description: Bring every soldier home within weeks.
+        proposedBy: Senators of both parties
+        plausibility: real
+        plausibilityNote: Support for a withdrawal had been growing among senators of both parties since the summer of 1993.
+        outcomeText: >-
+          The transports are gone by November. The UN mission folds soon after, the food convoys stop, and from the Balkans to
+          Haiti men with rifles draw their own conclusions.
+        effects: { USA.stability: 1, USA.military: -1, world.tension: 1 }
+        setFlags: [somalia_left_at_once]
+
+  - id: rwanda_1994
+    slot: rwanda_1994
+    type: anchor
+    window: { from: 1994-04, to: 1994-04 }
+    location: { country: RWA, point: [30.06, -1.95] }
+    decider: USA
+    title: Rwanda
+    summary: >-
+      In Rwanda soldiers and militias are murdering the Tutsi, and anyone who stands in the way. The UN has a small force there, and
+      its commander is asking for help. Washington must decide what the Security Council will do.
+    inYourWorld:
+      - if: { flag: somalia_reinforced }
+        text: >-
+          American soldiers are still dying in Mogadishu. In the White House nobody will say the words "another
+          African mission".
+      - if: { flag: somalia_left_at_once }
+        text: >-
+          America left Somalia within weeks last autumn. Rwanda's killers have counted on the same thing happening here.
+      - if: { flag: bosnia_lift_strike }
+        text: The United States went to war for Bosnia. African governments ask why it will not do so for Rwanda.
+    context:
+      whyNow: >-
+        On 6 April President Habyarimana's plane was shot down over Kigali. Within an hour the roadblocks went up, and
+        the organised killing began. Ten Belgian peacekeepers were murdered, and Belgium is pulling its men out. General Roméo Dallaire, who
+        commands the UN force, has asked for 5,000 troops and the right to protect civilians.
+      actors: [Bill Clinton, Roméo Dallaire, Warren Christopher, Boutros Boutros-Ghali, the Rwandan Patriotic Front]
+      background: >-
+        A peace signed in August 1993 was to end a war between the government and the Rwandan Patriotic Front, most of whose members are
+        Tutsi. Extremists in the army and the ruling party hated it. In January Dallaire warned New York that an
+        informant had been ordered to register all Tutsi in Kigali, he suspected for their extermination. Radio stations now read out the names of people to be
+        killed.
+    historiansDebate: >-
+      Declassified documents show that American officials knew early how vast the killing was, and that they used their influence at the
+      UN against a stronger force. Dallaire believed that 5,000 soldiers could have stopped much of it. How many lives a
+      force could have saved, and how fast it could have come, is still argued. Estimates of the dead range from about 500,000 to more
+      than a million, Rwanda's official figure. Most were Tutsi.
+    whatHappened: >-
+      On 21 April the Security Council cut the UN force to a remnant. Those who stayed sheltered thousands of people. On 17 May the Council voted for a larger force, which
+      came only when most of the killing was over. In about 100 days hundreds of thousands of Tutsi were murdered, and Hutu who opposed the killers died
+      with them; an estimated 250,000 to 500,000 women were raped. The genocide ended in July, when the
+      Rwandan Patriotic Front defeated the army that was carrying it out. Some two million people, most of them Hutu, fled the country or their homes.
+    sources:
+      - citation: 'National Security Archive, "The US and the Genocide in Rwanda 1994: Evidence of Inaction", 20 August 2001'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB53/index.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Rwandan genocide"'
+        url: https://en.wikipedia.org/wiki/Rwandan_genocide
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "International response to the Rwandan genocide"'
+        url: https://en.wikipedia.org/wiki/International_response_to_the_Rwandan_genocide
+        accessed: 2026-12-23
+    codexLinks: [romeo_dallaire, bill_clinton, un_security_council]
+    review: { status: draft }
+    options:
+      - id: cut_the_force
+        label: Withdraw most of the UN force
+        description: Vote to take out all but a small group of peacekeepers until there is a ceasefire.
+        proposedBy: The State Department, with Belgium
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The lorries drive to the airport past the roadblocks. Behind them the killing goes on for three months, in churches, schools
+          and houses, until the rebels' army reaches the last towns.
+        effects: { RWA.stability: -15, RWA.economy: -5, RWA.freedom: -10, USA.stability: -1, relations.FRA:RWA: -60, relations.COD:RWA: -50, COD.stability: -8 }
+        setFlags: [rwanda_genocide, rwanda_abandoned]
+        setCountry: { RWA: { government: Rwandan Patriotic Front government, population: 6.8 } }
+      - id: reinforce
+        label: Reinforce the UN force
+        description: Fly in several thousand troops and let them protect civilians.
+        proposedBy: General Roméo Dallaire, supported in the Council by New Zealand
+        plausibility: real
+        plausibilityNote: >-
+          Dallaire asked for 5,000 troops and a mandate to protect civilians. New Zealand, which presided over the Council in April, alone argued for reinforcement.
+        outcomeText: >-
+          The first battalions land in May. Around Kigali and the southern towns they open the roadblocks and guard the stadiums, and many
+          thousands live who would have died. In the hills they come too late. Peacekeepers are killed, and the
+          dead are still counted in the hundreds of thousands.
+        effects: { RWA.stability: -12, RWA.economy: -4, RWA.freedom: -6, USA.stability: -2, relations.FRA:RWA: -40, relations.COD:RWA: -30, COD.stability: -4 }
+        setFlags: [rwanda_genocide, rwanda_reinforced]
+        setCountry: { RWA: { government: UN-backed transitional government, population: 7.2 } }
+      - id: jam_and_shelter
+        label: Silence the radio and guard the shelters
+        description: Jam the stations that direct the killing, and keep the peacekeepers at the places where people have fled.
+        proposedBy: Human rights groups and members of Congress
+        plausibility: real
+        plausibilityNote: >-
+          They urged the administration to jam the broadcasts. In May a senior Pentagon official replied that jamming would be
+          "ineffective and expensive".
+        outcomeText: >-
+          The voices that read out the names fall silent, and those inside the stadium and the hospital walls survive. Beyond the walls
+          the militias need no radio to know their neighbours. The killing slows, and it does not stop.
+        effects: { RWA.stability: -14, RWA.economy: -5, RWA.freedom: -8, USA.stability: -1, relations.FRA:RWA: -50, relations.COD:RWA: -45, COD.stability: -7 }
+        setFlags: [rwanda_genocide, rwanda_shelters_held]
+        setCountry: { RWA: { government: Rwandan Patriotic Front government, population: 6.9 } }

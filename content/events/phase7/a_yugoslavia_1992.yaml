@@ -1,0 +1,170 @@
+events:
+  - id: bosnia_1992
+    slot: bosnia_1992
+    type: anchor
+    window: { from: 1992-04, to: 1992-05 }
+    location: { country: BIH, point: [18.41, 43.86] }
+    decider: USA
+    requires: { flag: yugoslav_wars }
+    regardless: [tito_split]
+    title: War comes to Bosnia
+    summary: >-
+      Bosnia has voted for independence, and war has broken out the moment it was recognised. Sarajevo is under fire.
+      President Bush must decide how far America will go.
+    inYourWorld:
+      - if: { flag: yugoslavia_full_offensive }
+        text: >-
+          The army that bombed Slovenia's towns last summer has moved its guns to the hills of Bosnia. Nobody in
+          Washington can say they were not warned.
+      - if: { flag: kuwait_occupied }
+        text: Much of America's army is still in the Arabian desert, facing the Iraqis in Kuwait.
+      - if: { not: { flag: soviet_union_dissolved } }
+        text: Moscow still has its veto in the Security Council, and it is wary of any force used against Belgrade.
+    context:
+      whyNow: >-
+        Bosnia's Serbs boycotted the independence vote of 29 February and 1 March and have declared a state of their
+        own. Early in April Serb paramilitaries killed civilians in Bijeljina, most of them Bosniaks. The United States and the European Community
+        recognised Bosnia on 6 April, and full-scale fighting had begun by that day.
+      actors: [George H. W. Bush, Alija Izetbegović, Radovan Karadžić, Slobodan Milošević, José Cutileiro]
+      background: >-
+        Bosnia is home to Bosniaks (44 per cent), Serbs (about 32) and Croats (17). In March the leaders of all three briefly
+        accepted a European plan to divide it into ethnic units, then drew back. A UN arms embargo on all of
+        Yugoslavia has been in force since September 1991. The Serb forces inherited the weapons of the Yugoslav army, so
+        the embargo hurts Bosnia's government most.
+    historiansDebate: >-
+      It was long said that the American ambassador, Warren Zimmermann, talked Izetbegović out of the European plan
+      at a meeting on 28 March 1992. A study published in 2026 argues that no such meeting can have taken place and that the
+      plan had already been rejected. Whether arming Bosnia would have shortened the war or widened it was argued
+      in Washington and Europe for three years: Britain, France and Russia opposed it.
+    whatHappened: >-
+      The UN imposed sanctions on Serbia and Montenegro on 30 May, and aid flights to Sarajevo followed. The embargo
+      stayed. The war lasted until November 1995. More than 100,000 people were killed and over 2.2 million driven from
+      their homes, and an estimated 12,000 to 50,000 women were raped, most of them Bosniaks. An international tribunal later convicted
+      forty-five Serbs, twelve Croats and four Bosniaks of war crimes.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Breakup of Yugoslavia, 1990–1992"'
+        url: https://history.state.gov/milestones/1989-1992/breakup-yugoslavia
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Bosnian War"'
+        url: https://en.wikipedia.org/wiki/Bosnian_War
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Peace plans proposed before and during the Bosnian War"'
+        url: https://en.wikipedia.org/wiki/Peace_plans_proposed_before_and_during_the_Bosnian_War
+        accessed: 2026-12-23
+    codexLinks: [george_hw_bush, slobodan_milosevic]
+    review: { status: draft }
+    options:
+      - id: aid_and_sanctions
+        label: Send aid, punish Belgrade, keep the embargo
+        description: Back UN sanctions and relief flights, but send no troops and no weapons.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Transport planes land at Sarajevo between the shells. The food keeps people alive, and the siege goes on.
+          In the east of the country whole towns are emptied of their people.
+        effects: { BIH.stability: -12, BIH.economy: -8, BIH.freedom: -10, YUG.economy: -5, relations.USA:YUG: -15, relations.BIH:YUG: -40, world.tension: 2 }
+        setFlags: [bosnia_war]
+        startWar: { id: bosnian_war, sides: [[YUG], [BIH]], casualties: 45000 }
+        later:
+          - { in: 43m, addCasualties: { bosnian_war: 55000 }, endWar: bosnian_war }
+      - id: lift_and_strike
+        label: Lift the embargo and strike from the air
+        description: Let Bosnia's government buy arms, and bomb the guns around Sarajevo.
+        proposedBy: Bosnia's government, which lobbied for an end to the embargo
+        plausibility: real
+        plausibilityNote: >-
+          American proposals of this kind became known as "lift and strike". Britain, France and Russia opposed ending the embargo.
+        outcomeText: >-
+          The guns above Sarajevo fall silent for a time, and weapons reach the government's army. The war becomes more even and no
+          less cruel. European peacekeepers leave, and their governments blame Washington.
+        effects: { BIH.stability: -10, BIH.economy: -8, BIH.freedom: -7, BIH.military: 8, YUG.military: -8, YUG.economy: -5, relations.USA:YUG: -30, relations.BIH:USA: 20, relations.GBR:USA: -8, relations.FRA:USA: -8, relations.SUN:USA: -10, relations.BIH:YUG: -40, world.tension: 5 }
+        setFlags: [bosnia_war, bosnia_lift_strike]
+        startWar: { id: bosnian_war, sides: [[YUG], [BIH]], casualties: 45000 }
+        later:
+          - { in: 30m, addCasualties: { bosnian_war: 35000 }, endWar: bosnian_war }
+      - id: back_partition
+        label: Press for the European plan
+        description: Join the Europeans in pushing all three sides back to a Bosnia of ethnic cantons.
+        proposedBy: Lord Carrington and José Cutileiro, for the European Community
+        plausibility: real
+        plausibilityNote: >-
+          All three sides agreed to the plan's principles on 18 March 1992 and later renounced it.
+        outcomeText: >-
+          Under American pressure the three leaders sign again. The big guns stop, but every village on the wrong side of a line
+          is afraid, and tens of thousands of families leave at gunpoint or in fear of it. Bosnia exists on paper, and its
+          Bosniaks say the world has rewarded those who drove them out.
+        effects: { BIH.stability: -8, BIH.economy: -5, BIH.freedom: -10, relations.USA:YUG: 3, relations.BIH:USA: -10, relations.BIH:YUG: -10, world.tension: -1 }
+        setFlags: [bosnia_cantons]
+
+  - id: yugoslavia_together_1992
+    slot: bosnia_1992
+    type: variant
+    window: { from: 1992-04, to: 1992-05 }
+    location: { country: YUG, point: [20.46, 44.82] }
+    decider: YUG
+    requires: { not: { flag: yugoslav_wars } }
+    title: What is left of Yugoslavia?
+    summary: >-
+      Slovenia has gone in peace, and the other republics are still talking. In Kosovo the Albanians have built a
+      state of their own in secret. Belgrade must decide what kind of country this will be.
+    context:
+      whyNow: >-
+        In your world the army stayed in its barracks in 1991. Months of talks have produced drafts and no treaty.
+        Croatia's Serbs keep their militias, Bosnia fears having to choose a side, and the economy is close to ruin.
+      actors: [Slobodan Milošević, Franjo Tuđman, Alija Izetbegović, Kiro Gligorov]
+      background: >-
+        Serbia ended the self-rule of its province of Kosovo in 1989 and 1990 and dismissed tens of thousands of Albanian
+        workers. The Albanians, the great majority there, answered with a parallel state. Milošević has rejected every plan for a loose
+        union, and says that Serbs too have a right to decide where they live.
+    historiansDebate: >-
+      This is a speculative variant. American intelligence predicted in October 1990 that Yugoslavia would cease to function as
+      a federal state within a year, whatever outsiders did. Others point out that Macedonia left without a shot.
+    whatHappened: >-
+      This did not happen. The army fought in Slovenia for ten days in June 1991, then in Croatia, where tens of
+      thousands died, and Bosnia followed in April 1992. Macedonia left peacefully. Serbia and Montenegro formed a new
+      Yugoslavia, and war came to Kosovo in 1998.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Breakup of Yugoslavia, 1990–1992"'
+        url: https://history.state.gov/milestones/1989-1992/breakup-yugoslavia
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Breakup of Yugoslavia"'
+        url: https://en.wikipedia.org/wiki/Breakup_of_Yugoslavia
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Republic of Kosova"'
+        url: https://en.wikipedia.org/wiki/Republic_of_Kosova
+        accessed: 2026-12-23
+    codexLinks: [slobodan_milosevic]
+    review: { status: draft }
+    options:
+      - id: confederation
+        label: Sign a treaty of sovereign republics
+        description: Keep one market, one currency and one passport, and let each republic run the rest.
+        plausibility: speculative
+        plausibilityNote: Speculative at this date; Slovenia, Croatia and Macedonia had proposed a loose union in 1990.
+        outcomeText: >-
+          Four presidents sign in Sarajevo, and nobody cheers. The new union has a flag, a debt and very little power. But the
+          militias in Croatia lose their quarrel with the capital, and the summer passes without a war.
+        effects: { YUG.stability: 8, YUG.freedom: 8, YUG.economy: 2, BIH.stability: 8, world.tension: -2 }
+        setFlags: [yugoslav_confederation]
+        setCountry: { YUG: { government: confederation of republics } }
+      - id: divorce
+        label: Let the republics go
+        description: Accept independence for any republic that votes for it, in return for written rights for its Serbs.
+        plausibility: speculative
+        plausibilityNote: Speculative; in real history Belgrade let only Macedonia leave without resistance.
+        outcomeText: >-
+          Croatia, Macedonia and Bosnia become states within a year. There are shootings and burnt houses in the
+          borderlands, and long columns of cars. There is no war. In Belgrade Milošević's rivals ask what he has left to offer.
+        effects: { YUG.stability: -6, YUG.economy: -3, YUG.freedom: 5, BIH.stability: -5, BIH.freedom: 5, relations.USA:YUG: 8, world.tension: -2 }
+        setFlags: [yugoslavia_peaceful_divorce]
+        setCountry: { YUG: { government: Serbia and Montenegro, population: 10.3 }, BIH: { government: three-party government } }
+      - id: hold_kosovo
+        label: Close ranks around Serbia
+        description: Break off the talks, send police to Kosovo, and promise Serbs everywhere the army's protection.
+        plausibility: speculative
+        plausibilityNote: Speculative; it follows Milošević's policy in Kosovo and toward the Serbs of Croatia.
+        outcomeText: >-
+          Police shut the Albanians' schools and arrest their leaders. Croatia and Macedonia walk out of the talks. No army has marched
+          yet, but in Croatia and Bosnia men on every side are buying rifles.
+        effects: { YUG.stability: -10, YUG.freedom: -8, YUG.economy: -4, BIH.stability: -10, relations.USA:YUG: -12, world.tension: 2 }
+        setFlags: [yugoslavia_serbian_grip]
