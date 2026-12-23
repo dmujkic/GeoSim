@@ -47,7 +47,7 @@ transition:
     - if: { var: DZA.government, eq: FLN government facing elections }
       effects: { DZA.freedom: -10, DZA.stability: -4 }
       setCountry: { DZA: { government: army-backed presidency } }
-    # Slobodan Milošević lost an election and fell in October 2000. In March 2002 Serbia and Montenegro agreed on a new name for their common state.
+    # Slobodan Milošević lost an election and fell in October 2000. In March 2002 Serbia and Montenegro agreed on a new name for their common state (set here a little early).
     - if: { flag: yugoslav_wars }
       effects: { YUG.freedom: 35, YUG.stability: 20, YUG.economy: 5, relations.USA:YUG: 40, relations.BIH:YUG: 20 }
       setFlags: [serbia_and_montenegro]

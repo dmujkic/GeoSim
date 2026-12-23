@@ -18,7 +18,7 @@ events:
     historiansDebate: >-
       The papers published by the National Security Archive show an argument inside the government. Its lawyers held that al-Qaeda had signed no treaty and was not protected by one. Powell strongly objected. Later the Navy's top lawyer warned against the memoranda on questioning.
     whatHappened: >-
-      On 7 February 2002 Bush decided that neither the Taliban nor al-Qaeda were prisoners of war, and promised humane treatment. In August government lawyers approved harsh methods of questioning. Prisoners told of torture, which the government denied; one of its own officials later said that a prisoner had been tortured. Most of the men were released without a charge. The camp was still open in 2011.
+      On 7 February 2002 Bush decided that neither the Taliban nor al-Qaeda were prisoners of war, and promised humane treatment. In August government lawyers approved harsh methods of questioning. Prisoners told of torture, which the government denied; one of its own officials later said that a prisoner had been tortured. By May 2011 some 600 men had been released, most of them without a charge or into custody at home. The camp was still open in 2011.
     sources:
       - citation: 'The White House, "Fact Sheet: Status of Detainees at Guantanamo", 7 February 2002'
         url: https://georgewbush-whitehouse.archives.gov/news/releases/2002/02/20020207-13.html
@@ -33,7 +33,7 @@ events:
         url: https://en.wikipedia.org/wiki/Guantanamo_Bay_detention_camp
         accessed: 2026-12-23
     codexLinks: [george_w_bush, colin_powell]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: outside
         label: Give them no prisoner-of-war status
@@ -43,7 +43,7 @@ events:
         plausibility: real
         outcomeText: >-
           The men stay behind the wire without a charge and without a date. The Red Cross may visit them. Human rights groups and friendly governments will protest for years.
-        effects: { USA.freedom: -5, relations.GBR:USA: -2, relations.DEU:USA: -4, world.tension: 1 }
+        effects: { USA.freedom: -5, relations.GBR:USA: -2, relations.DEU:USA: -4 }
         setFlags: [guantanamo_no_status]
       - id: geneva
         label: Apply the Geneva Conventions
@@ -106,7 +106,7 @@ events:
       - citation: 'Wikipedia, "2003 invasion of Iraq"'
         url: https://en.wikipedia.org/wiki/2003_invasion_of_Iraq
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: insure
         label: Insure the uninsured
@@ -130,10 +130,10 @@ events:
         label: Build the shield
         description: Build missile defences, whatever the others say, and put interceptors in Alaska.
         plausibility: speculative
-        plausibilityNote: Speculative in this world; the real government left the treaty against missile defences in 2002.
+        plausibilityNote: Speculative in this world; the real government left the treaty that limited missile defences in 2002.
         outcomeText: >-
           The first interceptor hits its target, which had been told where to fly. Moscow and Beijing order more missiles, which was what the shield was meant to make pointless.
-        effects: { USA.military: 3, USA.economy: -2, relations.SUN:USA: -15, relations.CHN:USA: -10, world.nuclearRisk: 5, world.tension: 4 }
+        effects: { USA.military: 3, USA.economy: -2, relations.SUN:USA: -15, relations.CHN:USA: -10, world.nuclearRisk: 5, world.tension: 3 }
         setFlags: [america_shield_2002]
 
   - id: border_2002
@@ -170,7 +170,7 @@ events:
       - citation: 'Wikipedia, "2001–2002 India–Pakistan standoff"'
         url: https://en.wikipedia.org/wiki/2001%E2%80%932002_India%E2%80%93Pakistan_standoff
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: press_and_wait
         label: Hold the army there and let Washington press
@@ -180,7 +180,7 @@ events:
         plausibility: real
         outcomeText: >-
           The promise comes by way of Washington. In October the trains take the soldiers home. The fields along the border are full of mines, and farmers will be finding them for years.
-        effects: { IND.stability: -2, IND.economy: -2, PAK.stability: -2, relations.IND:PAK: -5, relations.IND:USA: 5, world.tension: 3, world.nuclearRisk: 2 }
+        effects: { IND.stability: -2, IND.economy: -2, PAK.stability: -2, relations.IND:PAK: -5, relations.IND:USA: 5, world.tension: 2, world.nuclearRisk: 2 }
         setFlags: [india_pressed_2002]
       - id: strike_camps
         label: Strike the camps
@@ -190,7 +190,7 @@ events:
         plausibilityNote: A limited strike of this kind was planned for 14 January 2002. The plan for June was larger.
         outcomeText: >-
           The aircraft are back within the hour. Pakistan's fly the next morning. For nine days two air forces and the artillery fight over one valley, and in Delhi and Karachi people who can afford it leave the city. Then both sides say that they have won, and the dead are counted in the villages.
-        effects: { IND.stability: -5, IND.economy: -6, PAK.stability: -10, PAK.economy: -8, relations.IND:PAK: -20, relations.IND:USA: -10, world.tension: 9, world.nuclearRisk: 9 }
+        effects: { IND.stability: -5, IND.economy: -6, PAK.stability: -10, PAK.economy: -8, relations.IND:PAK: -20, relations.IND:USA: -10, world.tension: 7, world.nuclearRisk: 9 }
         setFlags: [kashmir_strike_2002]
         startWar: { id: kashmir_war_2002, sides: [[IND], [PAK]], casualties: 9000 }
         later:
@@ -202,7 +202,7 @@ events:
         plausibilityNote: Speculative in June 2002; a ceasefire along the line followed in November 2003.
         outcomeText: >-
           The opposition calls it surrender, and the widows of Kaluchak will not receive the minister. But in the autumn a bus leaves Srinagar for the other side with twenty-one old people in it, who have not seen their brothers since 1947.
-        effects: { IND.stability: -5, PAK.stability: 2, relations.IND:PAK: 18, world.tension: -2, world.nuclearRisk: -2 }
+        effects: { IND.stability: -5, PAK.stability: 2, relations.IND:PAK: 18, world.tension: -3, world.nuclearRisk: -2 }
         setFlags: [kashmir_talks_2002]
 
   - id: one_india_2002
@@ -229,7 +229,7 @@ events:
         The five permanent members were chosen in 1945. This year the provinces of India agreed on a common budget for the first time without a crisis, and Delhi feels that it may ask for something.
       actors: [the government of the Indian Union, the provinces, the five permanent members, Japan, Brazil]
     historiansDebate: >-
-      This is a speculative variant. In real history India has asked for a permanent seat for many years, together with Japan, Germany and Brazil, and nothing has changed. Four of the five have said that they support it, and China has not.
+      This is a speculative variant. In real history India has asked for a permanent seat for many years, together with Japan, Germany and Brazil, and nothing has changed. Four of the five have backed it, and China only on condition that India stops backing Japan.
     whatHappened: >-
       This did not happen. In June 2002 India and Pakistan stood on the edge of war. The Security Council still has the five permanent members of 1945.
     sources:
@@ -246,7 +246,7 @@ events:
         url: https://en.wikipedia.org/wiki/BRICS
         accessed: 2026-12-23
     codexLinks: [un_security_council]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: demand
         label: Demand it, and pay less until it comes
@@ -316,7 +316,7 @@ events:
         url: https://en.wikipedia.org/wiki/1994_North_Korean_nuclear_crisis
         accessed: 2026-12-23
     codexLinks: [george_w_bush]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: six_parties
         label: Talk only together with the neighbours
@@ -326,7 +326,7 @@ events:
         plausibility: real
         outcomeText: >-
           It takes until August to find a table with six sides. Everyone speaks, and little is said. At Yongbyon the reactor is running.
-        effects: { PRK.military: 3, relations.PRK:USA: -12, relations.CHN:USA: 5, world.nuclearRisk: 4, world.tension: 2 }
+        effects: { PRK.military: 3, relations.PRK:USA: -12, relations.CHN:USA: 5, world.nuclearRisk: 4, world.tension: 1 }
         setFlags: [korea_six_parties]
       - id: direct_talks
         label: Talk to Pyongyang directly
@@ -345,7 +345,7 @@ events:
         plausibilityNote: Speculative as the only policy; North Korean money in a bank in Macau was later frozen.
         outcomeText: >-
           The ships are stopped and the lights go out in Pyongyang, except in some windows. The government does not fall. In the winter thousands cross the frozen river into China, and in the spring there is an earthquake that is not one.
-        effects: { PRK.economy: -4, PRK.stability: -5, relations.PRK:USA: -25, relations.CHN:USA: -8, world.nuclearRisk: 8, world.tension: 5 }
+        effects: { PRK.economy: -4, PRK.stability: -5, relations.PRK:USA: -25, relations.CHN:USA: -8, world.nuclearRisk: 8, world.tension: 3 }
         setFlags: [korea_squeezed]
 
   - id: korea_no_deal_2003
@@ -370,7 +370,7 @@ events:
     historiansDebate: >-
       This is a speculative variant. In real history the deal of 1994 kept North Korea's reactor frozen for eight years and broke down in 2002. Whether that was a success or a delay is still argued about.
     whatHappened: >-
-      This did not happen. A deal froze the reactor in 1994. It broke down in 2002, and North Korea left the treaty against the spread of nuclear weapons in January 2003. It tested a bomb in October 2006.
+      This did not happen. A deal froze the reactor in 1994. It broke down in 2002, and North Korea left the treaty against the spread of nuclear weapons in 2003. It tested a bomb in October 2006.
     sources:
       - citation: 'The White House, "President Focuses on U.S. Economy, Iraq & N. Korea", 2 January 2003'
         url: https://georgewbush-whitehouse.archives.gov/news/releases/2003/01/20030102.html
@@ -387,7 +387,7 @@ events:
       - citation: 'Wikipedia, "Sunshine Policy"'
         url: https://en.wikipedia.org/wiki/Sunshine_Policy
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: late_deal
         label: Offer the deal that was not made
@@ -414,7 +414,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           The ships are stopped. China chooses neither side, which is a choice. In the spring instruments in four countries record an earthquake of a kind that does not occur in nature.
-        effects: { PRK.economy: -5, PRK.stability: -4, relations.PRK:USA: -15, relations.CHN:USA: -8, world.nuclearRisk: 8, world.tension: 5 }
+        effects: { PRK.economy: -5, PRK.stability: -4, relations.PRK:USA: -15, relations.CHN:USA: -8, world.nuclearRisk: 7, world.tension: 3 }
         setFlags: [korea_squeezed]
 
   - id: one_korea_2003
@@ -441,7 +441,7 @@ events:
     historiansDebate: >-
       This is a speculative variant. In real history North Korea made private markets legal step by step from 2002. Whether it could have followed China's road without the party losing power is much debated.
     whatHappened: >-
-      This did not happen. Korea stayed divided. In January 2003 North Korea left the treaty against the spread of nuclear weapons, and South Korea was by then many times richer than the North.
+      This did not happen. Korea stayed divided. In 2003 North Korea left the treaty against the spread of nuclear weapons, and South Korea was by then many times richer than the North.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "Denuclearization and the Two Koreas, 1993–2001"'
         url: https://history.state.gov/milestones/1993-2000/two-koreas
@@ -452,7 +452,7 @@ events:
       - citation: 'Wikipedia, "Economy of North Korea"'
         url: https://en.wikipedia.org/wiki/Economy_of_North_Korea
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: china_road
         label: Take China's road
