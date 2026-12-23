@@ -37,11 +37,14 @@ events:
       - citation: 'Wikipedia, "Shimon Peres"'
         url: https://en.wikipedia.org/wiki/Shimon_Peres
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Oslo I Accord"'
+        url: https://en.wikipedia.org/wiki/Oslo_I_Accord
+        accessed: 2026-12-23
       - citation: 'Wikipedia, "Oslo II Accord"'
         url: https://en.wikipedia.org/wiki/Oslo_II_Accord
         accessed: 2026-12-23
     codexLinks: [yitzhak_rabin, yasser_arafat]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: carry_on
         label: Carry out the accords, and vote in the spring
@@ -50,7 +53,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The soldiers begin to leave the towns. Then bombs go off in Jerusalem, Ashkelon and Tel Aviv. The lead of twenty points melts, and in May the man who wins is the one
+          The soldiers begin to leave the towns. Then bombs go off in Jerusalem, Ashkelon and Tel Aviv. Peres's lead of twenty points melts, and in May the man who wins is the one
           who promised safety first.
         effects: { ISR.stability: -4, relations.ISR:USA: 2, world.tension: 1 }
         setFlags: [israel_voted_may_1996]
@@ -67,9 +70,8 @@ events:
       - id: pause
         label: Stop and heal the country first
         description: Freeze the withdrawals, calm the country and hold the elections in the autumn.
-        proposedBy: Israel's right, whose leaders rejected any withdrawal
-        plausibility: real
-        plausibilityNote: Likud's leaders and the religious right opposed giving up any of the land; a freeze by Peres after the murder is speculative.
+        plausibility: speculative
+        plausibilityNote: Speculative; Likud's leaders and the religious right opposed giving up any of the land.
         outcomeText: >-
           In the Knesset old enemies shake hands. In Ramallah the soldiers who were to leave are still there at New Year, and Arafat's policemen have nothing to police. Many ask whether the murderer has got what he wanted.
         effects: { ISR.stability: 3, relations.ISR:USA: -5, relations.EGY:ISR: -8, world.tension: 2 }
@@ -103,7 +105,7 @@ events:
         Beijing regards Taiwan as part of China. It suspects President Lee Teng-hui of wanting independence, and it was furious when Washington let him visit his old university in America in 1995.
         For the people of Taiwan the vote is the last step from one-party rule to democracy. The United States sells Taiwan arms, and nobody knows for certain whether it would fight for it.
     historiansDebate: >-
-      China's army concluded that it had no means to stop such ships, and began a long programme to modernise. Whether Beijing ever meant to do more than frighten the voters is
+      China's army concluded that it was too weak against the United States, and began a long programme to modernise. Whether Beijing ever meant to do more than frighten the voters is
       doubtful: in 1995 it had sent word that it did not plan to invade.
     whatHappened: >-
       Washington sent the aircraft carrier Independence and then the Nimitz with their escorts. China announced
@@ -116,7 +118,7 @@ events:
         url: https://en.wikipedia.org/wiki/Third_Taiwan_Strait_Crisis
         accessed: 2026-12-23
     codexLinks: [bill_clinton]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: two_carriers
         label: Send two carrier groups
@@ -131,9 +133,8 @@ events:
       - id: quiet_talks
         label: Ask for restraint, and send no ships
         description: Leave the navy where it is, speak to Beijing in private and join Europe in calling for calm.
-        proposedBy: British and other European governments, which urged restraint on all sides
-        plausibility: real
-        plausibilityNote: A British minister urged restraint in Parliament on 13 March, but welcomed the American ships; sending none is speculative.
+        plausibility: speculative
+        plausibilityNote: Speculative; a British minister urged restraint in Parliament on 13 March, but welcomed the American ships.
         outcomeText: >-
           The envoy is given tea and a lecture. The exercises run their full length, and so does the panic at Taipei's stock exchange. Taiwan votes for Lee by a smaller margin, and Tokyo and Manila want to know what America's promises are worth.
         effects: { TWN.stability: -5, TWN.economy: -4, TWN.freedom: 6, relations.CHN:USA: 5, relations.TWN:USA: -18, relations.JPN:USA: -6, world.tension: 1 }
@@ -142,7 +143,7 @@ events:
         label: Promise to defend the island
         description: Say in public that an attack on Taiwan means war with America.
         plausibility: speculative
-        plausibilityNote: Speculative; Washington sent ships in real history, but made no such promise.
+        plausibilityNote: Speculative; in real history Washington sent ships.
         outcomeText: >-
           Taipei cheers, and President Lee begins to use the word "state" more often. Beijing recalls its ambassador, buys submarines from Moscow and stops talking to Washington about anything for two years.
         effects: { TWN.stability: 2, TWN.freedom: 8, relations.CHN:USA: -25, relations.TWN:USA: 20, CHN.military: 6, world.tension: 6, world.nuclearRisk: 3 }
@@ -192,7 +193,7 @@ events:
         url: https://en.wikipedia.org/wiki/Afghan_Civil_War_(1992%E2%80%931996)
         accessed: 2026-12-23
     codexLinks: [taliban, bill_clinton]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: keep_contacts
         label: Keep in touch, and do not recognise them
@@ -238,7 +239,7 @@ events:
     requires: { all: [{ not: { flag: soviet_union_dissolved } }, { flag: saur_revolution }, { flag: india_partitioned }] }
     title: The endless Afghan front
     summary: >-
-      The Union still keeps its allies in Kabul alive with money, weapons and, if need be, soldiers. Around the city the civil war goes on, and a new movement of religious students is taking province after province. How long should Moscow go on?
+      The Union still keeps its allies in Kabul alive, at great cost. Around the city the civil war goes on, and a new movement of religious students is taking province after province. How long should Moscow go on?
     inYourWorld:
       - if: { flag: soviet_afghan_war }
         text: Soviet soldiers are still fighting there, seventeen years after the first of them crossed the river. Some of those who fall now were in the cradle then.
@@ -271,13 +272,13 @@ events:
         url: https://en.wikipedia.org/wiki/Afghan_Civil_War_(1992%E2%80%931996)
         accessed: 2026-12-23
     codexLinks: [taliban, mujahideen]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: cut_off
         label: Get out
         description: End the aid by the new year, and fly out any soldiers still there and those who ask to go with them.
         plausibility: speculative
-        plausibilityNote: Speculative; it is close to what happened in real history at the end of 1991.
+        plausibilityNote: Speculative; in real history the aid stopped at the end of 1991.
         outcomeText: >-
           The last plane leaves with twice the people it was built for. Kabul falls before the snow does. In Moscow the savings are entered in the budget, and the veterans
           ask what the list of names on the wall is for.
@@ -337,8 +338,8 @@ events:
         In 1994 more than a million Rwandans fled to Zaire, among them the men who had carried out the genocide. They controlled the camps and attacked Rwanda from there. In the autumn of 1996 Rwanda struck back, and joined forces with Kabila. Many of the refugees fled west, and there are
         reports of massacres.
     historiansDebate: >-
-      Kabila's victory was welcomed by many abroad as the end of a tyrant. The killing of Hutu refugees by his forces and Rwanda's was reported at the time, but the rebels kept
-      journalists and aid workers away. Amnesty International put the number at up to 200,000, and a later UN report documented
+      Kabila's victory was welcomed by many abroad as the end of a tyrant. The killing of Hutu refugees by his forces and Rwanda's was reported at the time, but the rebels and Rwanda controlled where journalists and
+      aid workers could go. Amnesty International put the number at up to 200,000, and a later UN report documented
       mass killings. Many of those who fought in 1997 fought again, on changed sides, in the much larger war of 1998.
     whatHappened: >-
       Mandela brought the two together on the ship, and nothing came of it. Kabila would not wait. Mobutu left on 16 May 1997, and the next day Kabila declared himself president. He gave the country back the name of Congo. In August 1998 a
@@ -357,7 +358,7 @@ events:
         url: https://en.wikipedia.org/wiki/Laurent-D%C3%A9sir%C3%A9_Kabila
         accessed: 2026-12-23
     codexLinks: [joseph_mobutu, laurent_kabila, nelson_mandela]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: broker
         label: Broker a handover
@@ -425,7 +426,7 @@ events:
       and did little, while the president's family was spared. The National Security Archive says that the terms Clinton pressed on Suharto helped to bring about his fall.
     whatHappened: >-
       Suharto signed the Fund's terms on 15 January, then turned to the idea of a fixed rate, which Clinton and the Fund told him to drop. In May security forces shot dead student protesters: four by most accounts, six by the National Security Archive's. In the riots that followed between 1,000 and 5,000 people died,
-      many of them trapped in burning shops. The main targets were Chinese Indonesians: their homes and shops were attacked, and at least 85 women, by one report, and 168, by another, were raped. Suharto resigned on 21 May 1998, and Indonesia became a democracy.
+      many of them trapped in burning shops. The main targets were Chinese Indonesians: their homes and shops were attacked. A government team verified 66 rapes, most of them of Chinese Indonesian women; volunteers recorded 168 cases of sexual assault. Suharto resigned on 21 May 1998, and Indonesia became a democracy.
     sources:
       - citation: 'National Security Archive, "US Promoted Close Ties to Indonesian Military as Suharto''s Rule Came to an End in Spring 1998", 24 July 2018'
         url: https://nsarchive.gwu.edu/briefing-book/indonesia/2018-07-24/us-promoted-close-ties-indonesian-military-suhartos-rule-came-end-spring-1998
@@ -443,7 +444,7 @@ events:
         url: https://en.wikipedia.org/wiki/May_1998_riots_of_Indonesia
         accessed: 2026-12-23
     codexLinks: [suharto, bill_clinton]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: imf_terms
         label: Accept the Fund's terms

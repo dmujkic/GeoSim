@@ -22,11 +22,14 @@ events:
     historiansDebate: >-
       This is a speculative variant. In real history the Oslo Accords were contested on both sides from the start.
     whatHappened: >-
-      This did not happen. In September 1993 Israel and the PLO recognised each other, and the first uprising, which had begun in December 1987, was over. A Palestinian Authority took over most of Gaza and the towns of the West Bank. Rabin was
+      This did not happen. In September 1993 Israel and the PLO recognised each other, and the first uprising, which had begun in December 1987, was over. A Palestinian Authority took over most of Gaza and parts of the West Bank. Rabin was
       murdered in November 1995, and in May 1996 Netanyahu won the election.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
         url: https://history.state.gov/milestones/1993-2000/oslo
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Oslo I Accord"'
+        url: https://en.wikipedia.org/wiki/Oslo_I_Accord
         accessed: 2026-12-23
       - citation: 'Wikipedia, "First Intifada"'
         url: https://en.wikipedia.org/wiki/First_Intifada
@@ -38,7 +41,7 @@ events:
         url: https://en.wikipedia.org/wiki/Shimon_Peres
         accessed: 2026-12-23
     codexLinks: [yitzhak_rabin, yasser_arafat]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: talk_to_plo_late
         label: Talk to the PLO after all
@@ -88,10 +91,10 @@ events:
         text: The UN's mission was renewed in 1993 for five more years. Its observers have binoculars and no orders.
     context:
       whyNow: >-
-        A quarrel over a tunnel and a gate has turned into three days of fighting. Pilgrims are due at Easter, Passover and after Ramadan. King Hussein of Jordan, whose family looks after the mosques, has flown to Washington.
+        A quarrel over a tunnel and a gate has turned into three days of fighting. Pilgrims are due at Easter, Passover and after Ramadan. King Hussein of Jordan has flown to Washington.
       actors: [Bill Clinton, King Hussein of Jordan, the Jewish and Arab leaders of Palestine, the United Nations]
     historiansDebate: >-
-      This is a speculative variant. In 1947 the United Nations wanted to put Jerusalem under international rule, and it never came about. In 2000 the talks between Israel and the Palestinians at Camp David failed over it, among other things.
+      This is a speculative variant. In 1947 the United Nations wanted to put Jerusalem under international rule, and it never came about. At Camp David in 2000 Israel and the Palestinians were still far apart over it.
     whatHappened: >-
       This did not happen. After the war of 1948 Jerusalem was divided between Israel and Jordan. Israel took the eastern part in 1967. In the Oslo Accords of 1993 the question of the city was put off.
     sources:
@@ -105,7 +108,7 @@ events:
         url: https://en.wikipedia.org/wiki/United_Nations_Partition_Plan_for_Palestine
         accessed: 2026-12-23
     codexLinks: [un_partition_plan, un_security_council]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: international_city
         label: Put the city under the UN
