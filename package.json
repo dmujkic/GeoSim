@@ -9,6 +9,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "content:check": "npm run check -w @geosim/content-tools",
     "content:check:production": "npm run check -w @geosim/content-tools -- --production",
+    "content:links": "npm run links -w @geosim/content-tools",
     "content:build": "npm run build -w @geosim/content-tools",
     "content:derive-start": "npm run derive-start -w @geosim/content-tools --",
     "map:fetch": "npm run fetch -w @geosim/map-tools",

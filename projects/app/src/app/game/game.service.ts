@@ -3,6 +3,7 @@ import {
   baselineAt,
   choose as chooseOption,
   compareIndicators,
+  countryDifferences,
   createWorld,
   divergence as measureDivergence,
   endPhase,
@@ -14,6 +15,7 @@ import {
   runBaseline,
   type Choice,
   type ContentBundle,
+  type CountryDifference,
   type EventDef,
   type IndicatorComparison,
   type PhaseDef,
@@ -36,6 +38,8 @@ export interface PhaseReport {
   divergence: number;
   indicators: IndicatorComparison[];
   diff: PhaseDiff;
+  /** The countries whose values differ most from history, by name. */
+  countries: { name: string; values: CountryDifference['values'] }[];
 }
 
 export type GameStatus = 'loading' | 'start' | 'event' | 'result' | 'phase-end';
@@ -150,6 +154,7 @@ export class GameService {
       divergence: measureDivergence(world, baseline),
       indicators: compareIndicators(indicators(world), indicators(baseline)),
       diff: keyDivergences(content, world, baseline),
+      countries: countryDifferences(world, baseline).map(({ country, values }) => ({ name: content.countries.find((c) => c.id === country)?.name ?? country, values })),
     };
   });
 
