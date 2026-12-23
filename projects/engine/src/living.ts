@@ -303,7 +303,7 @@ export function livingEvent(world: WorldState, content: ContentBundle): EventDef
       const ids = [binding.c, ...(binding.d ? [binding.d] : [])];
       if (ids.some((id) => !history.before.countries[id] || !isState(content, world, id))) continue;
       if (world.firedEvents.includes(livingId(template, binding, world.phase)) || before.some((e) => parseLivingId(e.eventId)?.binding.c === binding.c)) continue;
-      if (template.inPeace && world.wars.some((w) => w.end === undefined && w.sides.flat().includes(binding.c))) continue;
+      if (template.inPeace && world.wars.some((w) => w.end === undefined && ids.every((id) => w.sides.flat().includes(id)))) continue;
       if (needsOldPower(template) && !LEADER[history.before.countries[binding.c]!.alignment]) continue;
       if (isBusy(content, world, binding.c)) continue;
       const fill = filler(content, binding, world, history.before);

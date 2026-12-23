@@ -209,7 +209,7 @@ export interface TemplateDef extends Omit<EventDef, 'phase' | 'type' | 'window' 
   pairs?: [string, string][];
   /** All must hold. The first names the value whose main cause is shown to the player. */
   because: [TemplateTrigger, ...TemplateTrigger[]];
-  /** Only for a country that is not at war. */
+  /** Only for a country that is not at war (for a pair: not in one war together). */
   inPeace?: boolean;
   /** How often per phase (default once). */
   limit?: number;
