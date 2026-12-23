@@ -24,7 +24,7 @@ events:
       background: >-
         Most of Kosovo's people are Albanians, and there is a Serb minority. The war of 1999 ended the expulsion of the Albanians, and many Serbs fled afterwards. The Security Council's resolution of that year speaks of Yugoslavia's territorial integrity.
     historiansDebate: >-
-      Is Kosovo a special case, or an example for others? The declaration itself called it a special case. Others feared a precedent, and in August Moscow recognised two regions of Georgia. In 2010 the International Court of Justice found that the declaration had not broken international law. It did not say who may break away from whom.
+      Is Kosovo a special case, or an example for others? The declaration itself called it a special case. Others feared a precedent, and in August Moscow recognised two regions of Georgia. In 2010 the International Court of Justice found that the declaration had not broken international law. It did not say whether Kosovo was a state.
     whatHappened: >-
       The United States recognised Kosovo on 18 February 2008, and Britain, France and Germany soon did too. Serbia, Russia, China and five members of the European Union did not. In Belgrade rioters broke into the American embassy and set it on fire, and one of them seems to have died. The north of Kosovo, where most people are Serbs, stayed outside its government's control.
     sources:
@@ -137,15 +137,15 @@ events:
         setFlags: [belgrade_with_moscow]
       - id: neither
         label: Belong to nobody
-        description: Trade with everyone, join nothing, and remember Tito.
-        requires: { flag: tito_split }
-        unavailableNote: In your world Tito gave in to Stalin in 1948. There is no tradition of standing alone.
+        description: Trade with everyone, and join nothing.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          An old actor is hired to play the marshal at the anniversary. Delegations come from Algiers, Delhi and Havana, a little frail. It is a good party. The next morning the line for visas begins at four.
+          Belgrade invites everybody to a conference of the countries that belong to nobody. Eleven come. It is a good party. The next morning the line for visas begins at four.
         effects: { YUG.economy: -1, YUG.stability: 1 }
         setFlags: [belgrade_alone]
+        branches:
+          - { if: { flag: tito_split }, outcomeText: "An old actor is hired to play Marshal Tito at the anniversary. Delegations come from Algiers, Delhi and Havana, a little frail. It is a good party. The next morning the line for visas begins at four." }
       - id: hand_over_names
         label: Hand over the men who gave the orders
         description: Send those who are wanted for crimes to a court, and open the archives.
@@ -183,7 +183,7 @@ events:
       background: >-
         NATO has taken in most of the former East since 1999. Georgia has two regions that broke away in the 1990s with Russian help, and Russian soldiers stand in both.
     historiansDebate: >-
-      Did the compromise do more harm than either a yes or a no? Merkel has stood by her refusal; Ukraine, she says, would have been weaker if a conflict had come earlier. Others, among them Ukraine's President Zelenskyy, have blamed the refusal for what followed.
+      Did the compromise do more harm than either a yes or a no? Merkel has stood by her refusal; Ukraine, she says, would have been weaker if a conflict had come earlier. Others, among them Ukraine's President Zelenskyy, have criticised it.
     whatHappened: >-
       The summit declared on 3 April 2008 that Ukraine and Georgia "will become members of NATO", and gave neither a plan nor a date. Putin called the alliance's advance to Russia's borders a direct threat. Four months later there was war in Georgia.
     sources:
@@ -324,6 +324,10 @@ events:
         text: In April NATO gave Georgia the plan that leads to membership. Its president says that he had believed what he was told.
       - if: { flag: nato_no_2008 }
         text: In April NATO told Georgia plainly that it would not be taken in. In Moscow and Tbilisi both sides remember the date.
+      - if: { flag: nato_late_door }
+        text: In April NATO let in every democracy between Germany and Russia. Georgia lies behind Russia, and was told so.
+      - if: { flag: neutral_belt_2008 }
+        text: The treaty of April guarantees the borders of the states between Russia and the West. Georgia had asked to be on the list.
       - if: { flag: kosovo_unrecognised }
         text: America did not recognise Kosovo in February. Moscow cannot say that it is only doing the same, and says it.
       - if: { flag: iraq_leaving_2007 }
@@ -343,7 +347,7 @@ events:
       background: >-
         South Ossetia and Abkhazia broke away in wars in the early 1990s, and Russian peacekeepers have stood there since. In Abkhazia most Georgians were driven out. Since the spring there have been shootings, drones and Russian railway troops.
     historiansDebate: >-
-      Who began it? An inquiry for the European Union found that open fighting began with Georgia's attack on Tskhinvali, which was out of proportion to the attacks before it, and that Russia's advance into Georgia went "beyond the reasonable limits of defence". It blamed neither side alone. Georgians say that Russian troops were already coming through the tunnel. Moscow spoke of genocide, and later counted 162 South Ossetian dead.
+      Who began it? An inquiry for the European Union found that open fighting began with Georgia's attack on Tskhinvali, which was out of proportion to the attacks before it, and that Russia's advance into Georgia went "beyond the reasonable limits of defence". It blamed neither side alone. Georgians say that Russian troops were already coming through the tunnel. It found no basis for Moscow's charge of genocide; Russia later counted 162 South Ossetian dead.
     whatHappened: >-
       Nicolas Sarkozy, for the European Union, brokered a ceasefire on 12 August. Georgia counted about 400 dead, 224 of them civilians, and Russia 162 South Ossetians and more than 60 of its own soldiers. 192,000 people had fled. Ossetian militias burned Georgian villages, and most of their people could not return. American aircraft and ships brought aid. On 26 August Russia recognised South Ossetia and Abkhazia as states, and its troops stayed.
     sources:
@@ -387,6 +391,8 @@ events:
           The tanks go back to the old lines within a week, as agreed. In Tbilisi they take down a street sign with an American name on it. Other small countries ask Washington, politely, for copies of what they were once promised.
         effects: { GEO.stability: -6, relations.SUN:USA: 8, relations.GEO:USA: -35, relations.GEO:SUN: -15, relations.UKR:USA: -12, relations.POL:USA: -12, world.tension: 0 }
         setFlags: [georgia_traded_2008]
+        branches:
+          - { if: { flag: nato_no_2008 }, outcomeText: "Moscow takes the promise a second time, now in writing. The tanks go back to the old lines within a week. In Tbilisi they take down a street sign with an American name on it." }
 
   - id: caucasus_union_2008
     slot: georgia_2008
@@ -397,7 +403,7 @@ events:
     requires: { not: { flag: soviet_union_dissolved } }
     title: Georgia and the Union
     summary: >-
-      No corner of the Caucasus has troubled Moscow longer than Georgia. This August there is shooting in South Ossetia, a small region in its mountains, and both the Ossetians and the Georgians have called Moscow. What does the Union do?
+      Georgia has long been a trouble to Moscow. This August there is shooting in South Ossetia, a small region in its mountains, and both the Ossetians and the Georgians have called Moscow. What does the Union do?
     inYourWorld:
       - if: { flag: union_refounded_1992 }
         text: Georgia did not join the smaller union of 1992. Its army has American boots now, and its president has American advisers.
