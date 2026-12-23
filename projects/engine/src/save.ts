@@ -5,8 +5,17 @@ import { EngineError } from './state';
 /** The save layout this version reads and writes. Bump it when SaveGame changes incompatibly. */
 export const SAVE_FORMAT = 1;
 
+/**
+ * How the world works by itself, counted up whenever that changes: 1 is the living world (yearly rules, and events that can
+ * happen to any country). A save keeps the rules it was begun with, because the same decisions lead to another world under
+ * others. Saves from before there was a number have none, and are played on without a living world to the end of their phase.
+ */
+export const WORLD_RULES = 1;
+
 export interface SaveGame {
   format: number;
+  /** See `WORLD_RULES`. */
+  rules?: number;
   saveId: string;
   playerId: string;
   phase: number;
@@ -57,6 +66,8 @@ export function parseSave(input: unknown): SaveGame {
   if (previousSaveId !== undefined && typeof previousSaveId !== 'string') throw new SaveFormatError('"previousSaveId" must be a string');
   if (startMode === 'continue' && phase === 1) throw new SaveFormatError('Phase 1 must start from history');
   if (startMode === 'continue' && !previousSaveId) throw new SaveFormatError('"previousSaveId" is required when startMode is "continue"');
+  const rules = input['rules'];
+  if (rules !== undefined && (typeof rules !== 'number' || !Number.isInteger(rules) || rules < 1)) throw new SaveFormatError('"rules" must be a positive integer');
   if (!Array.isArray(input['choices'])) throw new SaveFormatError('"choices" must be a list');
   const choices = input['choices'].map((c, i) => {
     if (!isObject(c) || typeof c['eventId'] !== 'string' || typeof c['optionId'] !== 'string') throw new SaveFormatError(`Choice ${i + 1} is invalid`);
@@ -64,6 +75,7 @@ export function parseSave(input: unknown): SaveGame {
   });
   return {
     format: SAVE_FORMAT,
+    ...(rules === undefined ? {} : { rules }),
     saveId,
     playerId,
     phase,
@@ -94,10 +106,17 @@ export interface LoadedSave extends ReplayResult {
   versionMismatch: boolean;
 }
 
+/** The content as a save plays it: without the living world if the save is from before there was one. */
+export function contentFor(content: ContentBundle, save: Pick<SaveGame, 'rules'>): ContentBundle {
+  if (save.rules !== undefined || !content.templates) return content;
+  const { templates: _templates, ...rest } = content;
+  return rest;
+}
+
 export function loadSaveWorld(content: ContentBundle, save: SaveGame, previousWorld?: WorldState): LoadedSave {
   if (save.startMode === 'continue' && !previousWorld) {
     throw new EngineError(`Save "${save.saveId}" continues an earlier phase; pass that phase's final world`);
   }
   const start = createWorld(content, save.phase, save.startMode === 'continue' ? previousWorld : undefined);
-  return { ...replay(content, start, save.choices), versionMismatch: save.contentVersion !== content.version };
+  return { ...replay(contentFor(content, save), start, save.choices), versionMismatch: save.contentVersion !== content.version };
 }

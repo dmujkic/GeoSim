@@ -147,12 +147,7 @@ export function replay(content: ContentBundle, start: WorldState, choices: Choic
   let w = start;
   for (let i = 0; i < choices.length; i++) {
     const choice = choices[i] as Choice;
-    let next = findNextEvent(w, content);
-    // A save from before an event of this kind existed knows nothing of it. The event is passed over, as if it had not come up.
-    while (next && next.event.id !== choice.eventId && next.event.id.includes('~')) {
-      w = { ...next.world, firedEvents: [...next.world.firedEvents, next.event.id] };
-      next = findNextEvent(w, content);
-    }
+    const next = findNextEvent(w, content);
     if (!next) {
       return { world: w, applied: i, finished: true, error: `Choice ${i + 1} (${choice.eventId}) comes after the end of the phase` };
     }

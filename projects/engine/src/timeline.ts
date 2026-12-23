@@ -1,6 +1,6 @@
 import type { ContentBundle, WorldState } from './types';
 import { endPhase } from './game';
-import { loadSaveWorld, parseSave, SaveFormatError, type LoadedSave, type SaveGame } from './save';
+import { contentFor, loadSaveWorld, parseSave, SaveFormatError, type LoadedSave, type SaveGame } from './save';
 
 /** A save together with the earlier-phase saves it continues, oldest first. */
 export type Timeline = SaveGame[];
@@ -80,7 +80,7 @@ export function loadTimeline(content: ContentBundle, timeline: Timeline): Loaded
   for (const save of timeline.slice(0, -1)) {
     const loaded = loadSaveWorld(content, save, previous);
     if (loaded.error || !loaded.finished) throw new TimelineError(`Phase ${save.phase} of this timeline no longer matches the game content`);
-    previous = endPhase(loaded.world, content);
+    previous = endPhase(loaded.world, contentFor(content, save));
   }
   const last = timeline[timeline.length - 1] as SaveGame;
   const loaded = loadSaveWorld(content, last, previous);

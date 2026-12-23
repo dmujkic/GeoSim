@@ -1,5 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { exportTimeline, importTimeline, SAVE_FORMAT, type SaveGame, type Timeline } from '@geosim/engine';
+import { exportTimeline, importTimeline, SAVE_FORMAT, WORLD_RULES, type SaveGame, type Timeline } from '@geosim/engine';
 import { MemorySaveRepository } from './memory-save-repository';
 import { SAVE_REPOSITORY, sortSaves, type AppSaveRepository } from './save-repository';
 import { timelineOf } from './save-summary';
@@ -82,6 +82,7 @@ export class SaveService {
     const now = new Date().toISOString();
     return {
       format: SAVE_FORMAT,
+      rules: WORLD_RULES,
       saveId: crypto.randomUUID(),
       playerId: this.playerId,
       phase,
