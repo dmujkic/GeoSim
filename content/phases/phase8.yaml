@@ -1,0 +1,142 @@
+# Phase 8 starts in January 2002 and is the last phase of the game.
+# Its historical start is derived (npm run content:derive-start -- 8): phase 7's historical end, continued into phase 8 exactly as a player's world is.
+# Continuing adds the countries new in phase 8 (Georgia, Libya, Syria and Sudan), takes populations from this file, and applies `transition`.
+#
+# Populations are the World Bank's estimates for 2002 (World Development Indicators, SP.POP.TOTL; read from https://github.com/datasets/population on
+# 2026-12-23), in millions; Taiwan's, which the bank leaves out, is from its household registration. Germany (82.5) and Vietnam (78.8) are
+# shared between the two old states as in phase 7. Yugoslavia is Serbia, Montenegro and Kosovo; Sudan includes the south.
+#
+# Values are game-design judgements, as in earlier phases.
+id: 8
+name: The new century
+start: 2002-01
+end: 2011-12
+# Changes of 1992–2001 that phase 7 has no events for, applied when a world continues from phase 7. Growth and opening that did not depend on the player's
+# choices stand first. Everything else is judged on the world before the transition; later parts overrule earlier ones.
+transition:
+  # A decade of growth in Asia and in Central Europe's new democracies.
+  effects: { IND.economy: 8, KOR.economy: 25, TWN.economy: 12, VNM.economy: 8, CHL.economy: 8, world.decolonization: 2 }
+  conditional:
+    # China's economy grew by about a tenth a year through the 1990s.
+    - if: { all: [{ flag: prc_proclaimed }, { not: { flag: china_kept_maos_course }}] }
+      effects: { CHN.economy: 25, CHN.stability: 10 }
+    # South Korea has had civilian presidents since 1993, and in 1997 the opposition won.
+    - if: { var: KOR.government, eq: democracy }
+      effects: { KOR.freedom: 35, KOR.stability: 15 }
+    # Taiwan has elected its president since 1996, and in 2000 the opposition won.
+    - if: { all: [{ var: TWN.government, eq: nationalist government opening up }, { not: { flag: taiwan_vote_postponed } }] }
+      effects: { TWN.freedom: 30, TWN.stability: 15 }
+      setCountry: { TWN: { government: democracy } }
+    - if: { var: POL.government, eq: democracy }
+      effects: { POL.economy: 22, POL.stability: 10 }
+    - if: { var: HUN.government, eq: democracy }
+      effects: { HUN.economy: 12, HUN.freedom: 20 }
+    - if: { var: CSK.government, eq: democracy }
+      effects: { CSK.economy: 8, CSK.freedom: 20 }
+    # Pakistan's army under General Musharraf took power in October 1999.
+    - if: { all: [{ flag: india_partitioned }, { var: PAK.government, eq: civilian government }] }
+      effects: { PAK.freedom: -15, PAK.stability: 12 }
+      setCountry: { PAK: { government: military rule } }
+    # Rwanda rebuilt its towns and offices after the genocide, under a government that allowed little opposition.
+    - if: { flag: rwanda_genocide }
+      effects: { RWA.stability: 25, RWA.economy: 6, RWA.freedom: 6 }
+    # Argentina stopped paying its debts in December 2001, after three years of recession.
+    - if: { var: ARG.government, eq: democracy }
+      effects: { ARG.economy: -15, ARG.stability: -10 }
+    # Algeria's army cancelled the election that the Islamists were winning in January 1992; the war that followed killed far more than 100,000 people.
+    - if: { var: DZA.government, eq: FLN government facing elections }
+      effects: { DZA.freedom: -10, DZA.stability: -4 }
+      setCountry: { DZA: { government: army-backed presidency } }
+    # Slobodan Milošević lost an election and fell in October 2000. In March 2002 Serbia and Montenegro agreed on a new name for their common state.
+    - if: { flag: yugoslav_wars }
+      effects: { YUG.freedom: 35, YUG.stability: 20, YUG.economy: 5, relations.USA:YUG: 40, relations.BIH:YUG: 20 }
+      setFlags: [serbia_and_montenegro]
+      setCountry: { YUG: { government: democracy } }
+
+    # --- Russia and the Union ---
+    # Russia's economy grew again after the default of 1998, with dearer oil.
+    - if: { flag: soviet_union_dissolved }
+      effects: { SUN.economy: 10 }
+    # A surviving Union is counted without Ukraine and Georgia, countries of their own in the game: 234 million with the Baltic republics, 226.9 without them.
+    - if: { not: { flag: soviet_union_dissolved } }
+      effects: { SUN.economy: 5, GEO.freedom: -15, GEO.stability: 15, relations.GEO:SUN: 60, relations.GEO:USA: -15 }
+      setCountry:
+        SUN: { population: 234 }
+        GEO: { government: Soviet republic, alignment: east, alignmentStrength: 90 }
+    - if: { all: [{ not: { flag: soviet_union_dissolved } }, { flag: baltic_independent }] }
+      setCountry: { SUN: { population: 226.9 } }
+    # The smaller union of 1992 is Russia, Belarus and the five republics of Central Asia. Georgia is not in it.
+    - if: { flag: union_refounded_1992 }
+      effects: { GEO.freedom: 15, GEO.stability: -15, relations.GEO:SUN: -60, relations.GEO:USA: 15 }
+      setCountry:
+        SUN: { population: 212.6 }
+        GEO: { government: elected president and parliament, alignment: nonaligned, alignmentStrength: 20 }
+
+    # --- States with other borders than in history ---
+    - if: { not: { flag: czechoslovakia_divided } }
+      setCountry: { CSK: { population: 15.6 } }
+    - if: { all: [{ not: { flag: yugoslav_wars } }, { not: { flag: yugoslavia_peaceful_divorce } }] }
+      setCountry: { YUG: { population: 16.2 } }
+
+    # --- Fear wears off ---
+    # Tension adds up over a long game that has left history. Without this it stays near its ceiling, where new crises no longer show.
+    # History enters 2002 at 62, so none of this applies to it.
+    - if: { var: world.tension, gte: 70 }
+      effects: { world.tension: -6 }
+    - if: { var: world.tension, gte: 80 }
+      effects: { world.tension: -6 }
+    - if: { var: world.tension, gte: 90 }
+      effects: { world.tension: -6 }
+historicalStart:
+  world: { tension: 62, nuclearRisk: 24, decolonization: 94 }
+  flags: [afghan_grain_embargo, afghan_withdrawal_decided, afghanistan_war_2001, agreed_framework, algeria_independent, algeria_self_determination, algerian_war, angola_covert_aid, angola_independent, anti_apartheid_act, aswan_offer_withdrawn, august_coup_failed, baltic_independent, bandung_nonalignment, bangladesh_independent, baruch_plan, bay_of_pigs, beirut_barracks_bombed, berlin_airlift, berlin_talks_1959, berlin_wall, berlin_wall_open, biafra_relief_coordinator, bin_laden_struck_1998, border_ceasefire_1969, bosnia_nato_bombing, bosnia_war, britain_left_erm, british_withdrawal_palestine, camp_david_accords, camp_david_failed, canal_nationalised, castro_cuba, chechnya_war, checkpoint_backchannel, chernobyl_disaster, chile_covert_action, chile_junta_backed, chile_plebiscite_respected, china_aid_ended, china_attacked_vietnam, china_bomb, china_in_korea, china_mediation, china_normal_trade, contras_covert_funding, cuba_embargo, cuba_quarantine, cubans_in_angola, cultural_revolution, cyprus_divided, czech_coup, czechoslovakia_divided, daoud_republic, dayton_peace, diem_overthrown, dien_bien_phu_fallen, dutch_police_action, dutch_second_offensive, east_german_rising_crushed, east_timor_freed, ecsc_founded, edc_rejected, egypt_israel_peace, eisenhower_doctrine, elysee_accords, euromissiles_deployed, evian_accords, falklands_retaken, france_out_of_nato_command, gang_of_four_arrested, geneva_accords_afghanistan, germany_rebuilding, germany_unified, ghana_independent, good_friday_agreement, gorbachev_leader, great_leap, greek_border_closed, guatemala_coup, guatemala_return_to_constitution, gulf_war_fought, hbomb_program, helsinki_final_act, hostages_freed, hungary_border_open, hungary_crushed, india_partitioned, india_tested_1998, indochina_war, indonesia_army_aided, indonesia_imf_terms, indonesia_independent, indopak_1965_ceasefire, inf_treaty, iran_contra_scandal, iran_coup_1953, iran_crisis_un, iran_iraq_ceasefire, iran_oil_boycott, iran_revolution, iraq_bombed_1998, israel_armistice, israel_founded, israel_voted_may_1996, italy_us_intervention, japan_emperor_retained, japan_treaty, kashmir_ceasefire, kashmir_war, kenya_emergency, kenya_emergency_ended, korea_crossed_38th, korea_intervention, korea_june_declaration, korea_occupation_zones, korea_separate_elections, korean_armistice, kosovo_un_rule, kosovo_war_nato, kuwait_liberated, lebanon_marines, lebanon_mnf, lumumba_removed, macarthur_relieved, marcos_left_1986, marshall_plan, marshall_soviet_boycott, martial_law_poland, missile_crisis_resolved, mobutu_fell, nato_enlarged, nato_founded, nixon_china, npt_signed, nsc68_adopted, occupation_zones, october_alert, ogaden_restraint, oslo_accords, ostpolitik_treaties, pakistan_elections_1988, pakistan_tested_1998, panama_treaties, paris_accords, peng_purged, poland_round_table, poland_solidarity_government, polish_october, prague_invaded, prc_proclaimed, putin_president, reykjavik_summit, romania_revolution, russia_parliament_shelled, russia_shock_therapy, russia_voted_1996, rwanda_abandoned, rwanda_genocide, salt_i, salt_ii_shelved, salt_ii_signed, sanctions_veto_overridden, sandinistas_in_power, saur_revolution, secret_speech, serbia_and_montenegro, shah_admitted, shuttle_diplomacy, sino_soviet_split, six_day_war, solidarity_legal, somalia_exit_date, south_africa_settlement, soviet_bomb, soviet_thaw, soviet_union_dissolved, soviet_withdrawal_afghanistan, space_race, stalin_note_rejected, suez_invasion, suez_withdrawal, suharto_fell, taiwan_1958_resupplied, taiwan_carriers_sent, taiwan_treaty, taliban_contacts, territories_occupied_1967, test_ban_treaty, tet_de_escalation, tiananmen_crackdown, tito_split, tonkin_resolution, truman_doctrine, u2_no_apology, ukraine_disarmed, us_china_relations, us_tilt_1971, vietnam_partitioned, vietnam_unified, vietnam_war_american, vietnamization, vilnius_crackdown, warsaw_pact, west_germany_in_nato, yom_kippur_airlift, yom_kippur_war, yugoslav_wars, zaire_handover_failed]
+  relations: { "SUN:USA": -12, "GBR:USA": 60, "FRA:USA": 50, "GBR:SUN": 35, "CHN:USA": -45, "SUN:YUG": -10, "IND:PAK": -53, "NLD:USA": -15, "CHN:SUN": 0, "TWN:USA": 50, "GBR:IRN": -30, "EGY:USA": -15, "EGY:SUN": 15, "EGY:GBR": -55, "EGY:FRA": -50, "GBR:GHA": 30, "CUB:USA": -65, "CUB:SUN": 20, "PAK:USA": -3, "IND:SUN": 15, "IDN:USA": 16, "CHN:IDN": -10, "DEU:SUN": 17, "CHL:USA": 15, "IND:USA": -35, "GRC:TUR": -30, "TUR:USA": -10, "USA:VNM": -10, "AFG:USA": -28, "IRN:USA": -76, "IRN:IRQ": -60, "IRQ:SUN": 20, "IRQ:USA": -60, "ARG:USA": -25, "ARG:GBR": -55, "ARG:SUN": 10, "ARG:CHL": -30, "POL:SUN": -13, "POL:USA": 15, "ISR:USA": 4, "GTM:USA": 3, "DEU:USA": 3, "KOR:USA": 3, "DEU:HUN": 10, "DDR:HUN": -15, "DDR:DEU": 15, "SUN:UKR": -2, "UKR:USA": 30, "BIH:YUG": -35, "FRA:RWA": -20, "COD:RWA": 10, "USA:ZAF": 15, "GBR:ZAF": 25, "AGO:ZAF": 0, "USA:YUG": -5, "DEU:GBR": -5, "EGY:ISR": 0, "PRK:USA": 10, "KOR:PRK": 3, "BIH:USA": 25, "CHN:IND": -10, "GEO:SUN": -25, "GEO:USA": 25, "LBY:USA": -55, "GBR:LBY": -20, "SYR:USA": -20, "ISR:SYR": -55, "IRN:SYR": 40, "SDN:USA": -35, "EGY:SDN": 0 }
+  wars:
+    - { id: afghanistan_war_2001, sides: [[USA, GBR], [AFG]], start: 2001-09, casualties: 14000 }
+  countries:
+    USA: { stability: 47, economy: 72, military: 99, freedom: 72, alignment: west, alignmentStrength: 100, government: democracy, population: 287.6, nuclear: true }
+    SUN: { stability: 32, economy: 20, military: 60, freedom: 31, alignment: nonaligned, alignmentStrength: 20, government: elected president and parliament, population: 145.3, nuclear: true }
+    GBR: { stability: 71, economy: 54, military: 57, freedom: 82, alignment: west, alignmentStrength: 85, government: democracy, population: 59.4, nuclear: true }
+    FRA: { stability: 41, economy: 47, military: 35, freedom: 67, alignment: west, alignmentStrength: 50, government: democracy, population: 61.8, nuclear: true }
+    DEU: { stability: 64, economy: 63, military: 15, freedom: 65, alignment: west, alignmentStrength: 80, government: democracy, population: 66.3, nuclear: false }
+    DDR: { stability: 40, economy: 35, military: 10, freedom: 70, alignment: west, alignmentStrength: 80, government: part of united Germany, population: 16.2, nuclear: false }
+    ITA: { stability: 48, economy: 48, military: 15, freedom: 53, alignment: west, alignmentStrength: 70, government: democracy, population: 57.1, nuclear: false }
+    NLD: { stability: 47, economy: 34, military: 15, freedom: 80, alignment: west, alignmentStrength: 75, government: democracy, population: 16.1, nuclear: false }
+    POL: { stability: 40, economy: 31, military: 20, freedom: 70, alignment: west, alignmentStrength: 65, government: democracy, population: 38.2, nuclear: false }
+    CSK: { stability: 38, economy: 38, military: 20, freedom: 70, alignment: west, alignmentStrength: 25, government: democracy, population: 10.2, nuclear: false }
+    YUG: { stability: 28, economy: 5, military: 25, freedom: 45, alignment: nonaligned, alignmentStrength: 20, government: democracy, population: 9.9, nuclear: false }
+    GRC: { stability: 33, economy: 15, military: 20, freedom: 45, alignment: west, alignmentStrength: 80, government: democracy, population: 10.9, nuclear: false }
+    TUR: { stability: 63, economy: 30, military: 43, freedom: 30, alignment: west, alignmentStrength: 50, government: democracy, population: 67, nuclear: false }
+    IRN: { stability: 18, economy: 12, military: 15, freedom: 5, alignment: nonaligned, alignmentStrength: 50, government: Islamic republic, population: 68, nuclear: false }
+    ISR: { stability: 26, economy: 34, military: 50, freedom: 73, alignment: nonaligned, alignmentStrength: 20, government: democracy, population: 6.6, nuclear: false }
+    EGY: { stability: 34, economy: 25, military: 0, freedom: 30, alignment: west, alignmentStrength: 45, government: republic, population: 76.2, nuclear: false }
+    IND: { stability: 29, economy: 22, military: 28, freedom: 55, alignment: nonaligned, alignmentStrength: 40, government: democracy, population: 1097.6, nuclear: true }
+    PAK: { stability: 16, economy: 10, military: 20, freedom: 20, alignment: nonaligned, alignmentStrength: 20, government: military rule, population: 163.2, nuclear: true }
+    CHN: { stability: 33, economy: 37, military: 57, freedom: 0, alignment: nonaligned, alignmentStrength: 30, government: communist, population: 1280.4, nuclear: true }
+    JPN: { stability: 65, economy: 50, military: 10, freedom: 75, alignment: west, alignmentStrength: 60, government: democracy, population: 127.4, nuclear: false }
+    KOR: { stability: 46, economy: 35, military: 10, freedom: 70, alignment: west, alignmentStrength: 70, government: democracy, population: 47.6, nuclear: false }
+    PRK: { stability: 20, economy: 12, military: 30, freedom: 10, alignment: nonaligned, alignmentStrength: 30, government: communist, population: 23.9, nuclear: false }
+    VNM: { stability: 25, economy: 13, military: 10, freedom: 15, alignment: nonaligned, alignmentStrength: 30, government: communist, population: 42.3, nuclear: false }
+    IDN: { stability: 4, economy: 0, military: 10, freedom: 51, alignment: west, alignmentStrength: 45, government: democracy in transition, population: 222.1, nuclear: false }
+    TWN: { stability: 48, economy: 37, military: 30, freedom: 73, alignment: west, alignmentStrength: 75, government: democracy, population: 22.5, nuclear: false }
+    GTM: { stability: 36, economy: 15, military: 10, freedom: 28, alignment: west, alignmentStrength: 50, government: civilian government, population: 12.2, nuclear: false }
+    RVN: { stability: 10, economy: 10, military: 10, freedom: 15, alignment: nonaligned, alignmentStrength: 30, government: part of united Vietnam, population: 36.5, nuclear: false }
+    HUN: { stability: 38, economy: 32, military: 15, freedom: 68, alignment: west, alignmentStrength: 60, government: democracy, population: 10.2, nuclear: false }
+    CUB: { stability: 35, economy: 8, military: 10, freedom: 15, alignment: nonaligned, alignmentStrength: 30, government: revolutionary government, population: 11.2, nuclear: false }
+    GHA: { stability: 50, economy: 15, military: 5, freedom: 35, alignment: nonaligned, alignmentStrength: 20, government: parliamentary democracy, population: 20.7, nuclear: false }
+    COD: { stability: 17, economy: 11, military: 5, freedom: 2, alignment: nonaligned, alignmentStrength: 30, government: Kabila's presidency, population: 53.8, nuclear: false }
+    DZA: { stability: 14, economy: 15, military: 5, freedom: 20, alignment: nonaligned, alignmentStrength: 30, government: army-backed presidency, population: 31.8, nuclear: false }
+    BGD: { stability: 30, economy: 10, military: 5, freedom: 30, alignment: nonaligned, alignmentStrength: 30, government: parliamentary republic, population: 138.9, nuclear: false }
+    CHL: { stability: 52, economy: 38, military: 15, freedom: 50, alignment: west, alignmentStrength: 60, government: democracy, population: 15.9, nuclear: false }
+    AFG: { stability: 2, economy: 4, military: 10, freedom: 17, alignment: west, alignmentStrength: 40, government: interim government under the UN, population: 21.4, nuclear: false }
+    AGO: { stability: 20, economy: 15, military: 5, freedom: 15, alignment: nonaligned, alignmentStrength: 30, government: "MPLA government, elections due", population: 17.3, nuclear: false }
+    IRQ: { stability: 30, economy: 20, military: 10, freedom: 3, alignment: nonaligned, alignmentStrength: 30, government: Ba'athist one-party state, population: 26, nuclear: false }
+    ARG: { stability: 15, economy: 15, military: 20, freedom: 45, alignment: west, alignmentStrength: 25, government: democracy, population: 38, nuclear: false }
+    UKR: { stability: 45, economy: 29, military: 27, freedom: 50, alignment: nonaligned, alignmentStrength: 20, government: elected president and parliament, population: 48.7, nuclear: false }
+    BIH: { stability: 23, economy: 9, military: 5, freedom: 43, alignment: nonaligned, alignmentStrength: 10, government: one state in two parts, population: 4.2, nuclear: false }
+    RWA: { stability: 25, economy: 6, military: 8, freedom: 8, alignment: west, alignmentStrength: 30, government: Rwandan Patriotic Front government, population: 8.4, nuclear: false }
+    ZAF: { stability: 49, economy: 37, military: 35, freedom: 70, alignment: nonaligned, alignmentStrength: 30, government: democracy, population: 48, nuclear: false }
+    GEO: { stability: 18, economy: 8, military: 5, freedom: 45, alignment: nonaligned, alignmentStrength: 20, government: elected president and parliament, population: 4, nuclear: false }
+    LBY: { stability: 45, economy: 30, military: 15, freedom: 3, alignment: nonaligned, alignmentStrength: 40, government: Gaddafi's one-man rule, population: 5.5, nuclear: false }
+    SYR: { stability: 45, economy: 15, military: 25, freedom: 5, alignment: nonaligned, alignmentStrength: 40, government: Ba'athist one-party state, population: 17.5, nuclear: false }
+    SDN: { stability: 15, economy: 8, military: 15, freedom: 5, alignment: nonaligned, alignmentStrength: 30, government: military Islamist rule, population: 35.8, nuclear: false }

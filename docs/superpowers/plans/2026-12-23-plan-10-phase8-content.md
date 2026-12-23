@@ -6,7 +6,7 @@
 **Goal:** Make phase 8 (January 2002 to December 2011) playable from history or as a continuation of a phase 7 world: about 30 researched events, a storyline for
 worlds where September 11 never happened, the surviving Union carried on, encyclopedia entries and a 2002–2011 map. Same rules as before: consequences, sources, independent fact-check.
 
-**Status:** plan written, nothing built. Baseline: `main` at content 0.17.0, 276 events.
+**Status:** task 1 (world, map, tension) is done; batch A is next. Baseline: `main` at content 0.17.0, 276 events.
 
 ## Decisions of the owner (2026-12-23)
 
@@ -40,8 +40,8 @@ Carried over from phase 7 unless the owner says otherwise: release batch by batc
 **Consequences for the design**
 
 - **Three storylines, not two.** Much of the real decade follows from September 11. One diverged game in three has none, so "America without the war on terror" must exist from the first batch.
-- **Tension is too high in diverged worlds.** It drifts up through phase 7 and is close to its ceiling by 2001, where it can say nothing. Find out which phase 7 effects cause it, and fix it there or in the
-  transition, before writing events that add more.
+- **Tension is too high in diverged worlds**, and it is not the fault of phase 7. Measured over 140 games at 70%: the average exceeds history by 7 points at the end of phase 3, 10 after phase 4, 13 after phase 5,
+  21 after phase 6 and 24 at the start of 1992; phase 7 itself adds less than history does. No single event causes it. Let the transitions into phases 7 and 8 ease very high tension, by condition, so that history is untouched.
 
 ## Decisions made while planning
 
@@ -157,13 +157,23 @@ fourth where one was seriously argued for.
 ## Tasks
 
 ### Task 1: World, map and tension
-- [ ] Spec (§2, §3), start screen, README: eight phases, end in 2011.
-- [ ] Find what drives tension up in diverged phase 7 games (print the largest contributions per event) and correct it. Aim: median below 70 at the end of 2001 in games at 70%, history unchanged at 62 ± 3.
-- [ ] `content/phases/phase8.yaml`: populations for 2002 with a cited source, `transition` with conditional parts, `historicalStart` derived.
-- [ ] New countries and `renamed` entries.
-- [ ] Map: `borders-2002-2011.topo.json`; East Timor 2002, Montenegro 2006, Kosovo 2008, South Sudan 2011, by date and by flag. The seven existing files do not change.
-- [ ] The last-phase tests move to phase 8. A finished phase 7 save continues into phase 8.
-- [ ] `content:check` stays under a minute.
+- [x] Spec (§2, §3). README and the start screen change with the first released batch.
+- [x] Ease very high tension in the transitions into phases 7 and 8 (see above). Aim: median below 70 at the end of 2001 in games at 70%, history unchanged at 62 ± 3.
+- [x] `content/phases/phase8.yaml`: populations for 2002 with a cited source, `transition` with conditional parts, `historicalStart` derived.
+- [x] New countries and `renamed` entries.
+- [x] Map: `borders-2002-2011.topo.json`; East Timor 2002, Montenegro 2006, Kosovo 2008, South Sudan 2011, by date and by flag. The seven existing files do not change.
+- [ ] With batch A: the last-phase tests move to phase 8, and the `epilogue` moves with them. Until phase 8 has events the app and the content check treat phase 7 as the last one, so the branch can be released at any time.
+- [x] `content:check` stays under a minute.
+
+**What task 1 found and decided:**
+
+- **Tension.** Three conditional parts in the transitions into phases 7 and 8 take off 6 points each at 70, 80 and 90. Players at 70% enter 2002 at a median of 71 (77 at the 90th percentile) instead of 79 (95); at 45% at 72 instead of
+  83. History is unchanged (40 in 1992, 62 in 2002).
+- **The nineties had left no trace** in countries without events. The transition now adds China's growth, South Korea's and Taiwan's democracy, Central Europe's recovery, Musharraf's coup, Argentina's default, Algeria's war, the fall of
+  Milošević and Rwanda's rebuilding. The fact-check of batch A should read these comments too.
+- **New countries:** Georgia, Libya, Syria, Sudan. Tunisia is left out, because no event is decided there. Georgia is a Soviet republic where the Union survives.
+- **Map:** Serbia and Montenegro (2003), Montenegro (2006), Kosovo (2008) and East Timor (2002) by date and flag. South Sudan is drawn as "Other" from August 2011; if an event decides it, it needs a flag. Kosovo's independence needs one from
+  event 16: until then the unit is drawn as part of Serbia.
 
 ### Task 2: Batch A (2002–2004) with W1–W3, U8, Q2, I2, K2
 - [ ] Research and draft; `content:check`; two independent fact-check agents; fixes; re-check; simulate 200 games at 70% and 45%.

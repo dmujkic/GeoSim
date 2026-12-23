@@ -9,7 +9,7 @@ countries:
   - { id: NLD, name: Netherlands }
   - { id: POL, name: Poland }
   - { id: CSK, name: Czechoslovakia, renamed: [{ ifFlag: czechoslovakia_divided, name: Czech Republic }] }
-  - { id: YUG, name: Yugoslavia }
+  - { id: YUG, name: Yugoslavia, renamed: [{ ifFlag: serbia_and_montenegro, name: Serbia and Montenegro }] }
   - { id: GRC, name: Greece }
   - { id: TUR, name: Turkey }
   - { id: IRN, name: Iran }
@@ -41,3 +41,7 @@ countries:
   - { id: BIH, name: Bosnia and Herzegovina, fromPhase: 7 }
   - { id: RWA, name: Rwanda, fromPhase: 7 }
   - { id: ZAF, name: South Africa, fromPhase: 7 }
+  - { id: GEO, name: Soviet Georgia, renamed: [{ ifFlag: soviet_union_dissolved, name: Georgia }, { ifFlag: union_refounded_1992, name: Georgia }], fromPhase: 8 }
+  - { id: LBY, name: Libya, fromPhase: 8 }
+  - { id: SYR, name: Syria, fromPhase: 8 }
+  - { id: SDN, name: Sudan, fromPhase: 8 }
