@@ -28,6 +28,13 @@ describe('lookBack', () => {
     expect(lookBack(fixtureContent, faded, history)[0]).toMatchObject({ different: 1, turningPoints: [] });
   });
 
+  it('puts first the choices that undid a fact of history', () => {
+    const content = { ...fixtureContent, flags: fixtureContent.flags.map((f) => ({ ...f, fact: true })) };
+    const r = replay(content, createWorld(content, 1), [{ eventId: 'occupation_policy', optionId: 'pastoralize' }]);
+    const world = { ...endPhase(r.world, content), flags: [] };
+    expect(lookBack(content, world, history)[0]!.turningPoints.map((t) => t.eventId)).toEqual(['occupation_policy']);
+  });
+
   it('leaves out phases that were not played in this world', () => {
     expect(lookBack(fixtureContent, createWorld(fixtureContent, 1), history)).toEqual([]);
   });
