@@ -27,3 +27,21 @@ army; the Taliban prisoners, to whom the Geneva Conventions were said to apply w
 Known limits:
 - The comments in `phase8.yaml` on the 1990s (growth in Asia, Musharraf's coup, Argentina's default, the fall of Milošević) were not checked against sources, except Algeria's death toll. Players do not see them.
 - Hansard's site for debates after early 2005 refuses automated reading. Batches B and C need other sources for Britain.
+
+## Batch B (2005–2008)
+
+| Half | Items | Claims checked | Supported as drafted | Re-checks |
+|---|---|---|---|---|
+| Asia and the Middle East | 6 events, 4 entries | about 150 | about 110 | four points in two events, then the changed sentences; corrected |
+| Iraq and Europe | 8 events, 2 entries | about 150 | about 100 | nine small points, then four events added for other worlds; corrected |
+
+**Contradicted by the sources, all corrected:** where the Russian tanks stopped (25 miles from Tbilisi, not 30); the synagogues of Gaza, which were barricaded after the evacuation began and not before; the order of the first strikes on Lebanon; the opponents'
+argument about Gaza, which the draft gave to the supporters.
+
+**Labels:** a partition of Kosovo was marked speculative and had been proposed by a Serbian minister. The author of the short strike on Lebanon was named without a source; the option now rests on the commission of inquiry.
+
+**False only on some routes:** Georgian soldiers in an Iraq that nobody invaded; Ukraine asking to join NATO after a government that turned away from it; a Saudi peace plan where Israel does not exist or took no land; Korea decided in Seoul where Pyongyang rules all of it.
+
+- **The war in Georgia.** The text says that both sides had been shooting for days, that open fighting began with Georgia's attack, and what the European Union's inquiry found about both sides and about the charge of genocide. The dead are given as each side counted them.
+- **The war in Lebanon and Gaza.** Both sides' dead, with who counted them. Gaza's status after 2005 as the UN and most scholars see it, with Israel's answer.
+- **Living people** (Merkel, Saakashvili): criticism with their answers or by court and public record.
