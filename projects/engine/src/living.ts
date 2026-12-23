@@ -11,10 +11,14 @@ import { fromIndex, toIndex, type YearMonth } from './time';
  * follows history meets neither, and history stays exactly as it was. Nothing here is random.
  */
 
-/** Months between two living events, so that they stay a part of the story and do not take it over. */
+/** Months between two living events, so that they stay a part of the story and do not take it over; fewer where history has fallen silent. */
 const PAUSE_MONTHS = 15;
-/** Living events in one phase, over all templates. */
+const SHORT_PAUSE_MONTHS = 8;
+/** Living events in one phase, over all templates, in a world where all of history's events still come up… */
 const PER_PHASE = 2;
+/** …and one more for this many of history's events that have not, up to a limit. */
+const SILENT_EVENTS = 3;
+const MOST_PER_PHASE = 6;
 /** How often one template can come up in a whole game, each time for another country. */
 const PER_GAME = 3;
 
@@ -290,10 +294,13 @@ export function livingEvent(world: WorldState, content: ContentBundle): EventDef
   const seen = world.log.filter((e) => e.eventId.includes('~'));
   const now = toIndex(world.date);
   const last = seen.at(-1);
-  if (last && now - toIndex(last.date) < PAUSE_MONTHS) return undefined;
-  if (seen.filter((e) => e.eventId.endsWith(`~${world.phase}`)).length >= PER_PHASE) return undefined;
+  if (last && now - toIndex(last.date) < SHORT_PAUSE_MONTHS) return undefined;
   const history = historyAt(content, world.phase, world.date);
   if (!history) return undefined;
+  const silent = history.before.firedEvents.filter((id) => !world.firedEvents.includes(id)).length;
+  const room = Math.min(MOST_PER_PHASE, PER_PHASE + Math.floor(silent / SILENT_EVENTS));
+  if (seen.filter((e) => e.eventId.endsWith(`~${world.phase}`)).length >= room) return undefined;
+  if (last && room === PER_PHASE && now - toIndex(last.date) < PAUSE_MONTHS) return undefined;
 
   const found: { template: TemplateDef; binding: Binding; times: number; gap: number; cause: Cause }[] = [];
   for (const template of content.templates ?? []) {
