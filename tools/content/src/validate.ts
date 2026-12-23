@@ -3,7 +3,15 @@ import type { Issue } from './issues';
 import { explorePhase } from './explore';
 import { choicesWithoutConsequence } from './impact';
 
+/** All checks, one phase after another. The command line explores the phases on several threads (`exploreAll`). */
 export function validateContent(b: ContentBundle): Issue[] {
+  const issues = validateStructure(b);
+  if (issues.some((i) => i.level === 'error')) return issues;
+  return [...issues, ...validateExplorations(b, new Map(b.phases.map((p) => [p.id, explorePhase(b, p.id)])))];
+}
+
+/** What can be checked without playing. */
+export function validateStructure(b: ContentBundle): Issue[] {
   const issues: Issue[] = [];
   const error = (message: string, eventId?: string) => issues.push({ level: 'error', message, ...(eventId ? { eventId } : {}) });
 
@@ -219,10 +227,15 @@ export function validateContent(b: ContentBundle): Issue[] {
     for (const id of countryIds) if (!mapped.has(id)) error(`Country "${id}" has no map unit`);
   }
 
-  if (issues.some((i) => i.level === 'error')) return issues;
+  return issues;
+}
 
+/** What playing the content shows: `explorations` holds the exploration of every phase. */
+export function validateExplorations(b: ContentBundle, explorations: ReadonlyMap<number, ReturnType<typeof explorePhase>>): Issue[] {
+  const issues: Issue[] = [];
+  const error = (message: string, eventId?: string) => issues.push({ level: 'error', message, ...(eventId ? { eventId } : {}) });
   for (const phase of b.phases) {
-    const result = explorePhase(b, phase.id);
+    const result = explorations.get(phase.id)!;
     result.errors.forEach((m) => error(`Phase ${phase.id}: ${m}`));
     result.ambiguities.forEach((m) => error(m));
     result.premiseGaps.forEach((g) => error(g.message, g.eventId));

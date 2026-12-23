@@ -218,7 +218,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           The envoys come home with good carpets. For a year nothing happens, and people in Washington call it a policy. Then a bus and a mosque burn in the same week, and the telephones are answered by a machine.
-        effects: { relations.ISR:USA: -8, relations.EGY:USA: -8, world.tension: 3 }
+        effects: { relations.ISR:USA: -8, relations.EGY:USA: -8, world.tension: 2 }
         setFlags: [holy_land_abandoned]
 
   - id: lebanon_2006
@@ -269,7 +269,7 @@ events:
         plausibility: real
         outcomeText: >-
           The runways of Beirut are hit the next morning, and then the bridges and the villages. Rockets fall on Haifa. After 34 days there is a ceasefire. More than a thousand Lebanese are dead, most of them civilians, and 165 Israelis. The two soldiers have not come home.
-        effects: { ISR.stability: -8, ISR.economy: -3, relations.EGY:ISR: -10, relations.ISR:SYR: -8, relations.ISR:USA: 3, world.tension: 4 }
+        effects: { ISR.stability: -8, ISR.economy: -3, relations.EGY:ISR: -10, relations.ISR:SYR: -8, relations.ISR:USA: 3, world.tension: 3 }
         setFlags: [lebanon_war_2006]
       - id: short_reply
         label: Hit back hard, and stop
@@ -352,7 +352,7 @@ events:
         plausibilityNote: Speculative; China voted for the resolution.
         outcomeText: >-
           The veto is cast without a speech. In Pyongyang they hang up a portrait of Hu Jintao for a week. In Tokyo the prime minister says for the first time in public that Japan could have a bomb in a year, and the sentence is not taken back.
-        effects: { relations.CHN:PRK: 20, relations.CHN:USA: -18, relations.CHN:JPN: -20, world.nuclearRisk: 7, world.tension: 4 }
+        effects: { relations.CHN:PRK: 20, relations.CHN:USA: -18, relations.CHN:JPN: -20, world.nuclearRisk: 7, world.tension: 3 }
         setFlags: [korea_tested_2006, china_shielded_korea]
         setCountry: { PRK: { nuclear: true } }
 
@@ -418,5 +418,5 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           In the winter the lights in the towns across the line go out one after another. No better letter comes. In March a patrol boat is sunk in fog, and each side publishes a map.
-        effects: { PRK.stability: -5, PRK.economy: -4, relations.KOR:PRK: -18, world.tension: 3, world.nuclearRisk: 2 }
+        effects: { PRK.stability: -5, PRK.economy: -4, relations.KOR:PRK: -18, world.tension: 2, world.nuclearRisk: 2 }
         setFlags: [seoul_silent_2006]
