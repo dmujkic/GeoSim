@@ -189,7 +189,19 @@ phase 7 and completes the game.
 Open:
 - Whether the game is fun and clear needs people playing it.
 
+## Phase 8 (2002–2011): done
+
+Planned and recorded in `docs/superpowers/plans/2026-12-23-plan-10-phase8-content.md`; fact-check in `docs/research/phase8-fact-check.md`. Content 0.20.0 has 55 events in phase 8 and completes
+the game to December 2011.
+
+- `content:check` takes about 23 seconds: it plays each distinct situation once (`worldKeys` in `explore.ts`) and explores the phases on several threads. Its other warnings are choices that only
+  the variants' own outcomes and the epilogue tell of, and notes that need more than one step away from history.
+- Worlds are never changed in place, and since plan 10 they share what an effect does not touch. A test in `game.test.ts` guards that.
+
+Open:
+- About a quarter of diverged games still end with a tension of 80 or more. It builds up from phase 3 on (see plan 10). Better handled together with the next plan.
+- A full game passes 200 decisions.
+
 ## Next
 
-1. **Phase 8 (2002–2011):** `docs/superpowers/plans/2026-12-23-plan-10-phase8-content.md`.
-2. **Then, asked for by the owner on 2026-12-23:** make the game more fun, more interactive and richer in options. Not planned yet.
+1. **Asked for by the owner on 2026-12-23:** make the game more fun, more interactive and richer in options. Not planned yet.
