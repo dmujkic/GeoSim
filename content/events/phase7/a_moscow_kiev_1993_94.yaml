@@ -46,7 +46,7 @@ events:
         url: https://en.wikipedia.org/wiki/1993_Russian_constitutional_crisis
         accessed: 2026-12-23
     codexLinks: [boris_yeltsin, yegor_gaidar, bill_clinton]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: storm
         label: Shell the White House and storm it
@@ -133,7 +133,7 @@ events:
       - citation: 'Wikipedia, "1993 Russian constitutional crisis"'
         url: https://en.wikipedia.org/wiki/1993_Russian_constitutional_crisis
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: treaty
         label: Sign away the centre's powers
@@ -162,8 +162,10 @@ events:
         plausibilityNote: Speculative; in real history hardliners tried to seize power by force in August 1991.
         outcomeText: >-
           Colonels sit in the offices of presidents. For some months everything is quiet, and then a barracks in the south is attacked at night.
-        effects: { SUN.stability: -6, SUN.freedom: -12, SUN.economy: -5, UKR.stability: -8, relations.SUN:USA: -15, relations.SUN:UKR: -15, world.tension: 5 }
+        effects: { SUN.stability: -6, SUN.freedom: -12, SUN.economy: -5, relations.SUN:USA: -15, relations.SUN:UKR: -15, world.tension: 5 }
         setFlags: [union_army_rule_1993]
+        branches:
+          - { if: { not: { flag: ukraine_independent } }, effects: { UKR.stability: -8 } }
 
   - id: ukraine_nuclear_1994
     slot: ukraine_1994
@@ -215,7 +217,7 @@ events:
         url: https://en.wikipedia.org/wiki/Budapest_Memorandum
         accessed: 2026-12-23
     codexLinks: [leonid_kravchuk, bill_clinton, boris_yeltsin]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: give_up
         label: Give them all up for aid and promises
@@ -277,11 +279,11 @@ events:
         text: Moscow's officials came for Ukraine's grain. Old people there remember another time when that was done.
       - if: { flag: coup_white_house_stormed }
         text: >-
-          Ukraine has not obeyed the emergency committee since August 1991. A vote would only say so aloud.
+          Ukraine refused to obey the emergency committee in August 1991. A vote would only say so aloud.
     context:
       whyNow: >-
         Coal miners are on strike, and people have started to collect signatures for a
-        vote. Millions of Russians live there too. Nearly two thousand strategic nuclear warheads are on Ukrainian soil.
+        vote. Many Russians live there too. Nearly two thousand strategic nuclear warheads are on Ukrainian soil.
       actors: [Leonid Kravchuk, the Soviet leadership, the popular movement Rukh, the Soviet army]
     historiansDebate: >-
       This is a speculative variant. In March 1991 most voters in Ukraine still supported a renewed Union. In December of that
@@ -306,7 +308,7 @@ events:
         url: https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union
         accessed: 2026-12-23
     codexLinks: [leonid_kravchuk]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: let_go
         label: Let it vote, and let it go

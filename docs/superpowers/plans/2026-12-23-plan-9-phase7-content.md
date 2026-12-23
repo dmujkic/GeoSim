@@ -13,7 +13,7 @@ last phase; the app finds the last phase from the content, so its end-of-game li
 **Beyond the spec:** the design spec (§2, §3) ends the game in 1991 with six phases. The owner chose this seventh phase on
 2026-12-23. Task 1 updates the spec.
 
-**Status:** the owner has decided the open questions (see below); task 1 is done; task 2 (batch A) is under way. Baseline: `main` at content 0.13.0, 211 events.
+**Status:** the owner has decided the open questions (see below); task 1 is done; task 2 (batch A, content 0.14.0) is done; task 3 (batch B) is next. Baseline: `main` at content 0.13.0, 211 events.
 
 ---
 
@@ -252,20 +252,22 @@ it, and two where it does not.
 - **`npm run map:fetch`** needs `NODE_USE_ENV_PROXY=1` in the cloud environment. `icr.ethz.ch` and `nsarchive.gwu.edu` are now allowed.
 
 ### Task 2: Batch A (1992–1994)
-- [ ] Research and draft events 1–11 with U1–U3, Y1, M1 and K1. Draft storyline 2 together with the events it replaces.
-- [ ] Encyclopedia entries for the new people and terms (at most 8 per batch), each with one source that is not Wikipedia.
-- [ ] `content:check`, commit, independent check, fixes, re-check, commit.
-- [ ] Simulate 200 games at 85%, 70% and 45%. No world in the table above may have fewer than half the events of history in these years.
-- [ ] Release 0.14.0 if the owner chose batch by batch.
+- [x] Research and draft events 1–11 with U1–U3, Y1, M1 and K1. Draft storyline 2 together with the events it replaces.
+- [x] Encyclopedia entries for the new people and terms (at most 8 per batch), each with one source that is not Wikipedia.
+- [x] `content:check`, commit, independent check, fixes, re-check, commit.
+- [x] Simulate 200 games at 85%, 70% and 45%. No world in the table above may have fewer than half the events of history in these years.
+- [x] Release 0.14.0 if the owner chose batch by batch.
 
-**Progress (batch A):**
+**Batch A as built** (`docs/research/phase7-fact-check.md` has the check):
 
-- Drafted, not yet fact-checked, in `content/events/phase7/a_russia_1992.yaml`: event 1 (`shock_therapy_1992`), U1 (`bread_and_roubles_1992`) and
-  `union_on_paper_1992`, the owner's choice for the world where Gorbachev fought on. If he lets the Union end, that world joins storyline 1 in the
-  same month. If he refounds it, it becomes a Union of Sovereign States of seven republics, with Ukraine independent (`ukraine_independent`, which U3 should
-  also use), and the names and the map follow.
-- Their choices are read by nothing yet, which gives five `content:check` warnings. Events 7 and 9 and U2 and U3 should read them.
-- Still to draft: events 2–11, U2, U3, Y1, M1, K1 and the encyclopedia entries (Yegor Gaidar first).
+- 11 anchors, and U1–U3, Y1, K1. M1 became two events (`palestine_1993` without Israel, `refugees_1993` for an Israel that never took the
+  territories). New besides the plan: `union_on_paper_1992` (the owner's choice) and `prague_last_communists_1992` for worlds where the communists
+  still rule Czechoslovakia after the Union's end.
+- In 600 simulated games every world has at least 8 of history's 11 events in 1992–94.
+- **Batches B and C must read these choices;** `content:check` lists each one as changing nothing later. Among them: `bosnia_lift_strike` and
+  `bosnia_cantons` (13, 14, 26), `yugoslav_confederation` and `yugoslavia_serbian_grip` (26), `oslo_refused` and `israel_syria_track` (15, 30), `ukraine_kept_missiles` (20),
+  the Russian and union choices of 1993 (12, 17, U4, U5), the Rwanda choices (19), the Korean ones, `britain_held_erm` and `erm_realigned` (the euro).
+- **`bosnian_war` ends by itself after 43 months** (30 with American strikes). When Dayton (14) exists, remove those `later` effects from `bosnia_1992`.
 
 ### Task 3: Batch B (1994–1997)
 - [ ] The same for events 12–21 with U4–U6 and N1.
