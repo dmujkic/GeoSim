@@ -12,11 +12,11 @@ events:
       home. Egon Krenz's Politburo must decide whether to let its people go.
     inYourWorld:
       - if: { flag: prague_trains_1989 }
-        text: Trains have been taking East Germans from Prague to the West since September. Every one that leaves fills the next.
+        text: Trains have been taking East Germans from Prague to the West since September. Each one that leaves brings more people to the garden of the embassy there.
       - if: { flag: prague_refugees_returned }
-        text: Prague sent the summer's refugees back to East Germany. They have brought their anger home with them.
+        text: Prague sent back every refugee it caught in the streets. New ones keep coming, and try the fence of the embassy or the woods on the border.
       - if: { flag: prague_garden_waits }
-        text: Thousands of East Germans are still camping in the garden of the West German embassy in Prague, and nobody has told them when it will end.
+        text: Thousands of East Germans are still camping in the garden of the West German embassy in Prague. Others no longer wait, and slip over the border at night.
       - if: { flag: hungary_returns_refugees }
         text: >-
           Hungary sent the summer's refugees back to East Germany. The road through Austria is shut, and the
