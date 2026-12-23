@@ -52,7 +52,7 @@ Checked in the same way by two new agents.
 | Half | Items | Claims checked | Supported as drafted | Re-check |
 |---|---|---|---|---|
 | Russia, Bosnia, NATO | 8 events, 4 entries | about 200 | about 156 | one clause (a judgement on Slovakia's prime minister stated as fact); corrected |
-| Middle East, Asia, Africa | 8 events, 3 entries | about 190 | about 140 | RECHECK_TWO |
+| Middle East, Asia, Africa | 8 events, 3 entries | about 190 | about 140 | seven points and six small ones (two options wrongly labelled `real`, the count of rapes in Jakarta, overstated wording); all corrected in the checker's wording and not read a third time |
 
 **Contradicted by the sources, all corrected:** the results of Russia's election of 1996; the order of Yeltsin's "forced step" remark (March) and his
 signature (May); from whom Chechnya declared itself independent; a Taliban promise about girls' schools that dates from 2021, not 1996; how President Najibullah
@@ -65,5 +65,6 @@ ambassador where there were no embassies; soldiers "not born" when a seventeen-y
 
 - **Srebrenica** is named as the murder of Bosniak men and boys, and as genocide by the finding of international courts. The option to bomb and negotiate comes too late for them, and the text says so.
 - **Zaire.** The massacres of Hutu refugees are described with Amnesty International's figure and the later UN report.
-- **Indonesia, May 1998.** Deaths are given as a range (1,000 to 5,000), reported rapes by two reports (85 and 168), and the attacks on Chinese Indonesians are named in the outcome of the historical option.
-- **Dayton** has only one option labelled `real`: no source shows another one being considered in November 1995. `content:check` warns about it, and the warning is accepted.
+- **Indonesia, May 1998.** Deaths are given as a range (1,000 to 5,000), rapes by a government team's count (66) and volunteers' (168 cases of sexual assault), and the attacks on Chinese Indonesians are named in the outcome of the historical option.
+- **Three events have only one option labelled `real`:** Dayton, Israel after Rabin, and the missiles near Taiwan. No source shows another option being considered at
+  the time, so the alternatives are labelled `speculative`. `content:check` warns about each, and the warnings are accepted.
