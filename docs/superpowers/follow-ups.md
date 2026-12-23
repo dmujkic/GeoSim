@@ -188,3 +188,8 @@ phase 7 and completes the game.
 
 Open:
 - Whether the game is fun and clear needs people playing it.
+
+## Next
+
+1. **Phase 8 (2002–2011):** `docs/superpowers/plans/2026-12-23-plan-10-phase8-content.md`.
+2. **Then, asked for by the owner on 2026-12-23:** make the game more fun, more interactive and richer in options. Not planned yet.

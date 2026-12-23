@@ -1,0 +1,187 @@
+# GeoSim Plan 10: Phase 8 (2002–2011) — Implementation Plan
+
+> **For the session that carries this out:** read "Start here" in plan 9 first (`2026-12-23-plan-9-phase7-content.md`): how to fetch sources, how the
+> fact-check works and what it tends to find still hold. This file says only what is new. Tick the steps here as you go.
+
+**Goal:** Make phase 8 (January 2002 to December 2011) playable from history or as a continuation of a phase 7 world: about 30 researched events, a storyline for
+worlds where September 11 never happened, the surviving Union carried on, encyclopedia entries and a 2002–2011 map. Same rules as before: consequences, sources, independent fact-check.
+
+**Status:** plan written, nothing built. Baseline: `main` at content 0.17.0, 276 events.
+
+## Decisions of the owner (2026-12-23)
+
+1. After this phase the owner wants work on making the game more fun, more interactive and richer in options. **That is the next plan, not part of this one.**
+2. **End point:** December 2011, as the last American troops leave Iraq. A later phase may follow.
+
+Carried over from phase 7 unless the owner says otherwise: release batch by batch, ask before every pull request and merge, the final report looks back and not ahead.
+
+## What players bring into 2002
+
+160 simulated games per column; each decision follows history with the given probability, otherwise any open option.
+
+| World at the end of 2001 | History | 85% | 70% | 45% |
+|---|---|---|---|---|
+| Soviet Union dissolved | yes | 83% | 72% | 59% |
+| Putin is president | yes | 74% | 59% | 38% |
+| War in Afghanistan (`afghanistan_war_2001`) | yes | 72% | 53% | 29% |
+| **No September 11** (`autumn_2001` fired) | no | 22% | 35% | 50% |
+| Iraq bombed in 1998, still under sanctions | yes | 79% | 70% | 41% |
+| Iraq holds Kuwait for good (`kuwait_given_up`) | no | 2% | 4% | 15% |
+| Germany unified | yes | 73% | 59% | 39% |
+| NATO exists | yes | 94% | 83% | 74% |
+| Israel exists | yes | 86% | 76% | 69% |
+| Oslo Accords signed | yes | 78% | 57% | 31% |
+| India partitioned | yes | 94% | 88% | 84% |
+| Pakistan tested in 1998 | yes | 80% | 55% | 50% |
+| Korea united, north or south | no | 16% | 29% | 41% |
+| Relations between Washington and Beijing | yes | 90% | 80% | 61% |
+| World tension, median (90th percentile) | 62 | 75 (92) | 83 (99) | 89 (100) |
+
+**Consequences for the design**
+
+- **Three storylines, not two.** Much of the real decade follows from September 11. One diverged game in three has none, so "America without the war on terror" must exist from the first batch.
+- **Tension is too high in diverged worlds.** It drifts up through phase 7 and is close to its ceiling by 2001, where it can say nothing. Find out which phase 7 effects cause it, and fix it there or in the
+  transition, before writing events that add more.
+
+## Decisions made while planning
+
+- **Phase 8:** id 8, `2002-01` to `2011-12`. Working name "The new century".
+- **The ending moves.** Only the last phase may have an `epilogue`. The texts of phase 7 cannot simply move: ten years later most would be false. Phase 8 events read the late choices of phase 7 first; what
+  is still open by 2011 gets a new text. Until the last batch is out, phase 8 has a short epilogue of its own.
+- **Phase 7 must not feel like the end.** Read `september_11_2001`, `autumn_2001` and the texts of the last-phase report for sentences that assume the game is over.
+- **`SUN` is Russia or the Union**, as in phase 7. **`YUG`** becomes Serbia and Montenegro (2003), then Serbia (2006): `renamed`, by flag.
+- **New countries (`fromPhase: 8`), to be confirmed by research:** `GEO` Georgia, `SDN` Sudan, `LBY` Libya, `SYR` Syria, `TUN` Tunisia, `GRC` Greece, where they are not in the game yet.
+- **Deciders.** Never the perpetrators of an atrocity. Darfur and Syria are decided by those who could answer.
+- **Living people** are described only by documented public acts; a charge is a charge and a finding a finding. Many of them are still active, so private motives are never stated.
+- **Contested wars.** Iraq, Georgia, Gaza, Libya: every event names who disputes what, and gives the dead as a range with who counted them.
+- **Content versions:** 0.18.0 for the first released batch, then one minor version per batch.
+
+## Sources
+
+The State Department's *Milestones* and FRUS stop before 2002. The old Hansard site has debates up to early 2005 only. Reachable now: Wikipedia, the National Security Archive, the old Hansard (Iraq, March 2003).
+Needed for a source that is not Wikipedia after 2005, to be asked for once through the environment tool:
+
+- `georgewbush-whitehouse.archives.gov` and `obamawhitehouse.archives.gov` (speeches, strategy papers), `www.govinfo.gov` (Congress, the 9/11 Commission)
+- `hansard.parliament.uk` (Commons after 2005), `webarchive.nationalarchives.gov.uk` (the Iraq Inquiry)
+- `www.un.org` and `digitallibrary.un.org` (Darfur, Lebanon, Libya, Syria), `www.nato.int` (Bucharest, Libya)
+
+Populations came from a GitHub copy of the World Bank's data in phase 7; `data.worldbank.org` is not needed.
+
+---
+
+## Event list
+
+Candidates written from general knowledge. **Nothing here is researched yet.** Research decides the final list, the month, the decider and whether each option was really on the table. Aim for three real options, and a
+fourth where one was seriously argued for.
+
+### Storyline 1: the decade after September 11
+
+**Batch A, 2002–2004**
+
+| # | Event | Decider | Options to research | Needs | Otherwise |
+|---|---|---|---|---|---|
+| 1 | The prisoners, early 2002 | USA | outside the Geneva Conventions · apply them (State Department) · civilian courts | war in Afghanistan | W1 |
+| 2 | Two bombs, one border, summer 2002 | India | stay mobilised and press · strike camps in Kashmir · accept mediation | India partitioned, both nuclear | I2 |
+| 3 | Iraq, winter 2003 | USA | invade without a second resolution · give the inspectors more time · contain | Iraq as in 1998 | W2, Q2 |
+| 4 | The Commons vote, March 2003 | Britain | join · support without troops · stay out | event 3 | skip |
+| 5 | Iraq without a state, May 2003 | USA | dissolve the army · keep and pay it · hand over quickly | invasion | skip |
+| 6 | North Korea leaves the treaty, 2003 | USA | six-party talks · direct talks · pressure | Korea divided | K2 |
+| 7 | Libya's offer, December 2003 | USA, Britain | accept and lift sanctions · demand more · refuse | — | — |
+| 8 | Darfur, 2004 | USA, in the Security Council | name it genocide and leave it to the African Union · a UN force · sanctions | — | — |
+| 9 | Orange Revolution, winter 2004 | Ukraine | repeat the vote · hold to the result · federalise | Ukraine independent | U9 |
+
+**Batch B, 2005–2008**
+
+| # | Event | Decider | Options to research | Needs | Otherwise |
+|---|---|---|---|---|---|
+| 10 | After the wave, 2005: peace in Aceh | Indonesia | autonomy for peace · go on fighting · independence vote | — | — |
+| 11 | France votes on Europe, May 2005 | France | referendum · parliament · put it off | European Union | skip |
+| 12 | Leaving Gaza, summer 2005 | Israel | leave alone · leave by agreement · stay | territories, Gaza held | M2 |
+| 13 | War in Lebanon, July 2006 | Israel | bomb and invade · limited reply · exchange of prisoners | Israel | skip |
+| 14 | North Korea's test, October 2006 | China | sanctions with the US · shield · back to talks | Korea divided | K2 |
+| 15 | The surge, January 2007 | USA | more troops · withdraw by stages (Baker–Hamilton) · divide Iraq | occupation | W2 |
+| 16 | Kosovo's independence, February 2008 | USA | recognise · keep the UN · partition | UN rule in Kosovo | Y2 |
+| 17 | Bucharest, April 2008 | Germany | promise without a date · membership plan now · no promise | NATO, dissolved Union | N2 |
+| 18 | War in Georgia, August 2008 | Russia, or those who answer it | to be settled by research | dissolved Union | U9 |
+
+**Batch C, 2008–2011**
+
+| # | Event | Decider | Options to research | Needs | Otherwise |
+|---|---|---|---|---|---|
+| 19 | Lehman, September 2008 | USA | let it fail, then rescue the rest · save it · nationalise | — | — |
+| 20 | Afghanistan again, December 2009 | USA | surge with an end date · fewer troops, only al-Qaeda · full counter-insurgency | war in Afghanistan | W1 |
+| 21 | Copenhagen, December 2009 | China or USA | a short accord · binding targets · walk out | — | — |
+| 22 | Greece and the euro, May 2010 | Germany | loans with austerity · write off debt · let Greece leave | euro | E1 |
+| 23 | Tahrir Square, February 2011 | Egypt's army | push Mubarak out · defend him · hand over to civilians | — | — |
+| 24 | Benghazi, March 2011 | USA | bomb with a UN mandate · no-fly zone only · stay out | Libya's regime | — |
+| 25 | Syria, summer 2011 | USA and Europe | sanctions and a call to go · mediation · arm the opposition | — | — |
+| 26 | Abbottabad, May 2011 | USA | raid · bomb · tell Pakistan | bin Laden at large | skip |
+| 27 | Leaving Iraq, autumn 2011 | USA | leave on the agreed date · stay with a new treaty · leave a small force | occupation | variant, so that every game ends |
+
+**Reserve:** the International Criminal Court (2002), the enlargement of the EU (2004), Hamas's election (2006), the American–Indian nuclear deal, Zimbabwe (2008), Iran's election (2009), South Sudan (2011), Fukushima (2011).
+
+### Storyline 2: a world without September 11
+
+| # | Event | Idea |
+|---|---|---|
+| W1 | The guest in Kandahar, 2002–03 | the Taliban still shelter bin Laden, or nobody knows his name; what does Washington do in peacetime? |
+| W2 | Iraq without a war, 2003 and 2007 | sanctions crumble, or were traded; Saddam grows old |
+| W3 | What the surplus is for, 2002 | tax cuts, health insurance or missile defence, with no war to pay for |
+| W4 | The last evening of 2011 | the closing event of these games |
+
+### Storyline 3: the Union goes on
+
+| # | Event | Follows | Idea |
+|---|---|---|---|
+| U8 | Oil at a hundred dollars, 2004–05 | the leader chosen in 1999 | the reformer, the general or the policeman suddenly has money |
+| U9 | The next one to ask, 2008 | the treaties of the 1990s | Georgia or Ukraine wants out, or closer in |
+| N2 | Two alliances and the missile shield, 2007 | N1 | a treaty, a race or a joint radar |
+
+### Other worlds
+
+| # | For worlds | Idea |
+|---|---|---|
+| Q2 | Iraq still in Kuwait, or bought out | the second generation |
+| M2 | without Oslo, without the territories or without Israel | what became of the choice of 2000 |
+| K2 | Korea united or in two halves | ten years after 1994 |
+| I2 | India never partitioned | the largest democracy asks for its seat |
+| Y2 | Yugoslavia without its wars | Montenegro and Kosovo by ballot |
+| E1 | Germany divided, or no common currency | the crisis of 2008 without the euro |
+
+**Systemic (2):** a banking panic where tension or debt is high · an attack nobody claims.
+
+**Total:** about 27 anchors, 15 variants, 2 systemic events. If it has to shrink, cut from storyline 1 first (7, 10, 11 and 21 lead to the least); do not cut W1–W4.
+
+---
+
+## Tasks
+
+### Task 1: World, map and tension
+- [ ] Spec (§2, §3), start screen, README: eight phases, end in 2011.
+- [ ] Find what drives tension up in diverged phase 7 games (print the largest contributions per event) and correct it. Aim: median below 70 at the end of 2001 in games at 70%, history unchanged at 62 ± 3.
+- [ ] `content/phases/phase8.yaml`: populations for 2002 with a cited source, `transition` with conditional parts, `historicalStart` derived.
+- [ ] New countries and `renamed` entries.
+- [ ] Map: `borders-2002-2011.topo.json`; East Timor 2002, Montenegro 2006, Kosovo 2008, South Sudan 2011, by date and by flag. The seven existing files do not change.
+- [ ] The last-phase tests move to phase 8. A finished phase 7 save continues into phase 8.
+- [ ] `content:check` stays under a minute.
+
+### Task 2: Batch A (2002–2004) with W1–W3, U8, Q2, I2, K2
+- [ ] Research and draft; `content:check`; two independent fact-check agents; fixes; re-check; simulate 200 games at 70% and 45%.
+- [ ] Release as 0.18.0 once the owner asks for it.
+
+### Task 3: Batch B (2005–2008) with M2, Y2, N2, U9
+- [ ] The same, 0.19.0.
+
+### Task 4: Batch C (2008–2011) with E1 and W4
+- [ ] The same, and the new epilogue, 0.20.0.
+
+### Task 5: Consequences and final review
+- [ ] Every alternative is read later or in the epilogue. In 500 random games every note, event and epilogue text comes up, and every world has an event on each subject.
+- [ ] One full game read from 1945, in a world without September 11.
+- [ ] Browser tests, README, follow-ups, `docs/research/phase8-fact-check.md`.
+
+## Risks
+
+- **Nearness.** Archives for these years are mostly closed, and many of the people are alive. Say so in `historiansDebate`, and prefer the public record to memoirs.
+- **Three storylines** make this the most branched phase. Batch A carries all three, so that no world waits for a repair.
+- **Length.** A full game passes 200 decisions. The plan after this one should look at that together with fun and interaction.
