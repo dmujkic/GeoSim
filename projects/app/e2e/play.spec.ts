@@ -369,6 +369,8 @@ test('real content: phase 6 started from history continues into phase 7 on histo
   await expect(page.locator('.top-bar .phase')).toContainText('After the Cold War');
   await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
   await followHistoryToReport(page);
+  await expect(page.getByRole('heading', { name: 'Looking back: 1980–2001' })).toBeVisible();
+  await expect(page.getByText('followed history every time')).toBeVisible();
   await expect(page.getByText('This was the last phase: the game ends here.')).toBeVisible();
   await expect(page.getByRole('button', { name: /^Continue to / })).toHaveCount(0);
 });

@@ -1,5 +1,5 @@
-import { afterNextRender, Component, ElementRef, input, output, viewChild } from '@angular/core';
-import type { FlagDivergence, IndicatorKey } from '@geosim/engine';
+import { afterNextRender, Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
+import type { FlagDivergence, IndicatorKey, PhaseLookBack } from '@geosim/engine';
 import type { PhaseReport } from '../game/game.service';
 import { formatYearMonth } from '../shared/format';
 
@@ -11,6 +11,8 @@ const LABELS: Record<IndicatorKey, string> = {
   nuclearRisk: 'Nuclear risk (lower is better)',
 };
 const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as const;
+
+const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
 @Component({
   selector: 'app-phase-report',
@@ -72,6 +74,28 @@ const VERDICTS = { better: '▲ better', worse: '▼ worse', same: '= same' } as
         <p class="banner">This browser is not keeping saves. Export your timeline to keep this world.</p>
       }
 
+      @if (lastPhase() && report().lookBack?.length) {
+        <section class="look-back" aria-labelledby="look-back-title">
+          <h2 id="look-back-title">Looking back: {{ years() }}</h2>
+          <p>{{ summary() }}</p>
+          <ol>
+            @for (p of report().lookBack; track p.phase) {
+              <li>
+                <strong>{{ p.name }}</strong> ({{ p.start.slice(0, 4) }}–{{ p.end.slice(0, 4) }}): {{ phaseText(p) }}
+                @if (p.turningPoints.length) {
+                  <ul>
+                    @for (t of p.turningPoints; track t.eventId) {
+                      <li>{{ month(t.date) }}, {{ t.eventTitle }}: “{{ t.chosenLabel }}” instead of “{{ t.historicalLabel }}”. Your world still shows it.</li>
+                    }
+                  </ul>
+                }
+              </li>
+            }
+          </ol>
+          <p>None of the people who really faced these decisions knew how they would end. History is what they chose, not the only thing that could have happened.</p>
+        </section>
+      }
+
       @if (lastPhase()) {
         <p class="game-end banner">This was the last phase: the game ends here. Replay it, or start again from any phase to try another path.</p>
       }
@@ -107,6 +131,25 @@ export class PhaseReportView {
   protected readonly labels = LABELS;
   protected readonly verdicts = VERDICTS;
   protected readonly month = formatYearMonth;
+
+  protected readonly years = computed(() => {
+    const phases = this.report().lookBack ?? [];
+    return phases.length ? `${phases[0]!.start.slice(0, 4)}–${phases.at(-1)!.end.slice(0, 4)}` : '';
+  });
+
+  protected readonly summary = computed(() => {
+    const phases = this.report().lookBack ?? [];
+    const total = (key: 'decisions' | 'different' | 'onlyHere') => phases.reduce((sum, p) => sum + p[key], 0);
+    const [decisions, different, onlyHere] = [total('decisions'), total('different'), total('onlyHere')];
+    if (different === 0 && onlyHere === 0) return `You made ${count(decisions, 'decision')} and followed history every time. This is the world that people really made.`;
+    const other = onlyHere === 0 ? '' : ` ${onlyHere === 1 ? 'One was' : `${onlyHere} were`} in events that history never had.`;
+    return `You made ${count(decisions, 'decision')}. ${different === 0 ? 'None' : different} differed from history.${other}`;
+  });
+
+  protected phaseText(p: PhaseLookBack): string {
+    if (p.different === 0 && p.onlyHere === 0) return `${count(p.decisions, 'decision')}, all as in history.`;
+    return `${count(p.decisions, 'decision')}, ${p.different} different from history${p.onlyHere ? `, ${p.onlyHere} in events that history never had` : ''}.`;
+  }
 
   /** One sentence per changed fact, e.g. "New in your world: X, because of “Y” (June 1948)". */
   protected flagText(f: FlagDivergence): string {

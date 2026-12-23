@@ -13,6 +13,7 @@ import {
   indicators,
   keyDivergences,
   loadTimeline,
+  lookBack,
   runBaseline,
   type Choice,
   type ContentBundle,
@@ -21,6 +22,7 @@ import {
   type IndicatorComparison,
   type PhaseDef,
   type PhaseDiff,
+  type PhaseLookBack,
   type SaveGame,
   type WorldState,
 } from '@geosim/engine';
@@ -41,6 +43,8 @@ export interface PhaseReport {
   diff: PhaseDiff;
   /** The countries whose values differ most from history, by name. */
   countries: { name: string; values: CountryDifference['values'] }[];
+  /** After the last phase: every phase played in this world, in short. */
+  lookBack?: PhaseLookBack[];
 }
 
 export type GameStatus = 'loading' | 'start' | 'event' | 'result' | 'phase-end';
@@ -159,6 +163,7 @@ export class GameService {
       indicators: compareIndicators(indicators(world), indicators(baseline)),
       diff: keyDivergences(content, world, baseline),
       countries: countryDifferences(world, baseline).map(({ country, values }) => ({ name: this.countries().find((c) => c.id === country)?.name ?? country, values })),
+      ...(this.isLastPhase() ? { lookBack: lookBack(content, world, baseline) } : {}),
     };
   });
 
