@@ -32,7 +32,7 @@ events:
       - citation: 'Wikipedia, "Hundred Flowers Campaign"'
         url: https://en.wikipedia.org/wiki/Hundred_Flowers_Campaign
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: thank_him
         label: Thank him, and build him a museum
@@ -97,7 +97,7 @@ events:
         url: https://en.wikipedia.org/wiki/Sino-Soviet_split
         accessed: 2026-12-23
     codexLinks: [richard_nixon, henry_kissinger]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: trade_first
         label: Begin with trade
@@ -121,7 +121,7 @@ events:
         label: Leave it as it is
         description: Stand by Taipei, keep the ban on trade, and wait for a government in Beijing that calls first.
         plausibility: speculative
-        plausibilityNote: Speculative as a decision; it was American policy until 1971.
+        plausibilityNote: Speculative as a decision; it had been American policy for twenty years, until Nixon began to ease it.
         outcomeText: >-
           Taipei sends flowers. For the rest of the decade a quarter of mankind is a blank space on the maps of American airlines. Pilots call it the hole. When children ask what is in it, the stewardesses say that it is a good question.
         effects: { "relations.CHN:USA": -8, "relations.TWN:USA": 15, world.tension: 2 }

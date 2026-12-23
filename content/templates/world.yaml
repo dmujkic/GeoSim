@@ -486,18 +486,18 @@ templates:
     decider: "{c}"
     because:
       - { var: "{c}.stability", lte: 24, off: 8 }
-    requires: { all: [{ var: "relations.{c}:{d}", lte: 25 }, { not: { flag: czechoslovakia_divided } }, { not: { all: [{ var: "{c}.alignment", eq: east }, { var: "{d}.alignment", eq: east }] } }] }
+    requires: { all: [{ var: "relations.{c}:{d}", lte: 25 }, { not: { all: [{ var: "{d}.code", eq: CSK }, { flag: czechoslovakia_divided }] } }, { not: { all: [{ var: "{c}.code", eq: IRQ }, { flag: iraq_invaded_2003 }] } }, { not: { all: [{ var: "{c}.alignment", eq: east }, { var: "{d}.alignment", eq: east }] } }] }
     title: "An old map in {capital}"
     summary: >-
       Things are going badly in {country}, and the government has found an old map. On it a strip of land or water that belongs to {other} is drawn in the wrong colour. Newspapers print the map on the front page. Reservists have been called up, and a crowd is singing under the window. What is it to be?
     context:
       whyNow: >-
-        For a year the government has had no good news to give. The strip on the map has some goats or some fish, and for years only the mapmakers cared about it. Since then people have stopped asking about the price of bread.
+        For a year the government has had no good news to give. The strip on the map has some goats or some fish, and for years only the mapmakers cared about it. Since it was in the newspapers, people have stopped asking about the price of bread.
       actors: ["the government in {capital}", "the government in {otherCapital}", the officers, the newspapers, the people who live on the strip]
       background: >-
         Borders have often been drawn far away, with a thick pencil. Most neighbours live with the mistakes. Sometimes a mistake is useful to somebody.
     historiansDebate: >-
-      Do governments in trouble at home go looking for quarrels abroad? It is often said. But many governments in trouble have kept quiet, and nobody writes about those. The cases below had causes of their own as well.
+      Do governments in trouble at home go looking for quarrels abroad? It is often said. But many governments in trouble have kept quiet, and nobody writes about those. The cases told here had causes of their own as well.
     whatHappened: >-
       This map is invented. Others were not. In 1978 a quarrel over three islands in the Beagle Channel brought Argentina and Chile to the brink of war; the Pope mediated, and in 1984 they signed a treaty. In July 1969 El Salvador invaded Honduras. The war lasted four days and killed more than 2,000 civilians.
     sources:
@@ -507,7 +507,7 @@ templates:
       - citation: 'Wikipedia, "Football War"'
         url: https://en.wikipedia.org/wiki/Football_War
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: ask_a_third
         label: Ask somebody whom both believe
@@ -539,7 +539,7 @@ templates:
   - id: a_province_votes
     inPeace: true
     phases: [3, 6]
-    countries: [YUG, IDN, IRN, TUR, GHA, IRQ, BGD]
+    countries: [IDN, IRN, TUR, GHA, IRQ, BGD]
     decider: "{c}"
     because:
       - { var: "{c}.stability", lte: 18, off: 10 }
@@ -564,7 +564,10 @@ templates:
       - citation: 'Wikipedia, "1995 Quebec referendum"'
         url: https://en.wikipedia.org/wiki/1995_Quebec_referendum
         accessed: 2026-12-23
-    review: { status: draft }
+      - citation: 'Wikipedia, "Insurgency in Aceh"'
+        url: https://en.wikipedia.org/wiki/Insurgency_in_Aceh
+        accessed: 2026-12-23
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: let_them_vote
         label: Let them vote, and campaign
@@ -581,7 +584,7 @@ templates:
         label: Offer half of it
         description: Give the province a parliament, a police force and a share of the taxes, if it leaves the ballot papers in their boxes.
         plausibility: speculative
-        plausibilityNote: Speculative here; self-government instead of independence has ended several such quarrels, among them, in history, the war in Aceh.
+        plausibilityNote: Speculative here. In 2005 self-government instead of independence ended the war in Aceh.
         outcomeText: >-
           The governor looks at the offer for a long time, and at his flag. He takes it. The new parliament meets in a cinema and argues in two languages about the price of school books. The ballot papers are used up as notepaper over the following ten years.
         effects: { "{c}.stability": 10, "{c}.freedom": 4, "{c}.economy": -1 }
@@ -630,7 +633,7 @@ templates:
       - citation: 'Wikipedia, "Anti-Ballistic Missile Treaty"'
         url: https://en.wikipedia.org/wiki/Anti-Ballistic_Missile_Treaty
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: propose_a_limit
         label: Propose a limit for both
@@ -688,13 +691,13 @@ templates:
       - citation: 'Wikipedia, "Peace dividend"'
         url: https://en.wikipedia.org/wiki/Peace_dividend
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: end_a_disease
         label: End a disease together
         description: Offer {otherCapital} to send doctors of both sides to every village on earth, until one disease is gone.
-        plausibility: real
-        plausibilityNote: The World Health Organization ran such a campaign against smallpox in the middle of the Cold War. The joint offer to Moscow is our invention.
+        plausibility: speculative
+        plausibilityNote: Speculative. The World Health Organization ran such a campaign against smallpox in the middle of the Cold War, but this joint offer is invented.
         outcomeText: >-
           They go on foot, on camels and by dugout canoe, always two together, one of theirs and one of ours. They argue about everything except the needle. The last village is on a hill with no name on the map. Now it has one.
         effects: { relations.SUN:USA: 12, world.tension: -5, USA.stability: 2 }
