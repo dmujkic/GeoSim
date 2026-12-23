@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import type { ContentBundle, EventDef } from '@geosim/engine';
+import type { ContentBundle, EventDef, TemplateDef } from '@geosim/engine';
 import { loadContent } from '../src/loader';
 import { validateContent } from '../src/validate';
 import { VALID_FILES, writeContent } from './helpers';
@@ -537,4 +537,34 @@ describe('validateContent', () => {
   it('does not require map units when there are none', () => {
     expect(errors(base).filter((m) => m.includes('has no map unit'))).toEqual([]);
   });
+});
+
+describe('templates', () => {
+  const template: TemplateDef = {
+    id: 'trouble',
+    phases: [1, 1],
+    countries: ['DEU'],
+    because: [{ var: '{c}.stability', lte: 10, off: 5 }],
+    title: 'Trouble in {capital}',
+    summary: '{country} is in trouble.',
+    sources: [{ citation: 'A real case' }],
+    review: { status: 'draft' },
+    options: [
+      { id: 'a', label: 'A', description: 'A', plausibility: 'speculative', outcomeText: 'A' },
+      { id: 'b', label: 'B', description: 'B', plausibility: 'speculative', outcomeText: 'B' },
+    ],
+  };
+  const withTemplate = (change: Partial<TemplateDef>, capital = true) =>
+    errors(
+      edit((b) => {
+        b.templates = [{ ...template, ...change }];
+        if (capital) b.countries.find((c) => c.id === 'DEU')!.capital = { name: 'Bonn', point: [7, 50] };
+      }),
+    );
+
+  it('accepts one that can be filled in for every country', () => expect(withTemplate({})).toEqual([]));
+  it('needs the seat of government of every country', () => expect(withTemplate({}, false)).toEqual([expect.stringContaining('DEU needs a capital')]));
+  it('needs sources for the real cases', () => expect(withTemplate({ sources: [] })).toEqual([expect.stringContaining('needs sources')]));
+  it('rejects placeholders nobody knows', () => expect(withTemplate({ summary: '{nobody} is in trouble.' })[0]).toContain('Unknown placeholder {nobody}'));
+  it('rejects unknown flags', () => expect(withTemplate({ options: [{ ...template.options[0]!, setFlags: ['nope'] }, template.options[1]!] })[0]).toContain('unknown flag "nope"'));
 });

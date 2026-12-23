@@ -73,6 +73,13 @@ describe('EventWindow', () => {
     expect(notes.map((n) => n.querySelector('app-linked-text')?.textContent?.trim())).toEqual(['Your earlier choice matters here.']);
   });
 
+  it('names the decision that led to an event of the player\'s own world', async () => {
+    await setup({ ...occupationEvent, because: { eventId: 'x', eventTitle: 'An earlier crisis', optionLabel: 'Do nothing', date: '1947-03' } });
+    const note = el.querySelector('.because')!;
+    expect(note.querySelector('.tag')?.textContent).toBe('Because of you');
+    expect(note.textContent).toContain('In 1947 you decided: “Do nothing” (An earlier crisis).');
+  });
+
   it('links to its encyclopedia entries', async () => {
     await setup();
     const links = [...el.querySelectorAll('.codex-links button')];

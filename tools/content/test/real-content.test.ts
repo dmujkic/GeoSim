@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { compareYM, createWorld, findNextEvent, choose, endPhase, runBaseline, optionAvailable, type ContentBundle } from '@geosim/engine';
+import { playLiving, withoutTemplates } from '../src/templates';
 import { loadContent } from '../src/loader';
 
 const root = (path: string) => fileURLToPath(new URL(`../../../${path}`, import.meta.url));
@@ -51,7 +52,7 @@ describe('the real content', () => {
   // combination, such as a war that is ended or added to before it was started.
   it('survives many mixed playthroughs of every phase', async () => {
     const { bundle } = await loadContent(root('content'));
-    const content = bundle as ContentBundle;
+    const content = withoutTemplates(bundle as ContentBundle); // the living world is played below
     let seed = 7;
     const next = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
     for (const phase of content.phases) {
@@ -68,4 +69,11 @@ describe('the real content', () => {
       }
     }
   }, 60_000); // 500 paths per phase; several seconds on CI
+
+  it('lives: whole games meet every kind of event that can happen to any country, and history meets none', async () => {
+    const { bundle } = await loadContent(root('content'));
+    const { fired, issues } = playLiving(bundle as ContentBundle, 45, 3);
+    expect(issues).toEqual([]);
+    expect([...fired.keys()].sort()).toEqual((bundle as ContentBundle).templates!.map((t) => t.id));
+  }, 60_000);
 });
