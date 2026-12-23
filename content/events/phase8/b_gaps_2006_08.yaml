@@ -5,17 +5,11 @@ events:
     window: { from: 2006-10, to: 2006-10 }
     location: { country: PRK, point: [126.19, 41.13] }
     decider: KOR
-    requires: { not: { any: [{ flag: korea_six_parties }, { flag: korea_direct_deal }, { flag: korea_sunshine }, { flag: korea_squeezed }] } }
+    requires: { all: [{ flag: prc_proclaimed }, { not: { flag: korea_unified_north } }, { not: { any: [{ flag: korea_six_parties }, { flag: korea_direct_deal }, { flag: korea_sunshine }, { flag: korea_squeezed }] } }] }
     title: Whose kingdom?
     summary: >-
-      Chinese scholars have written that Goguryeo, the kingdom that ruled northern Korea and Manchuria until the year 668, was a part of China. In your world Korea is not two enemies in the grip of a nuclear quarrel, and it has time to be furious. The government must decide what it is really being told.
+      Chinese scholars have written that Goguryeo, the kingdom that ruled northern Korea and Manchuria until the year 668, was a part of China. In your world no nuclear quarrel holds Korea in its grip, and it has time to be furious. The government must decide what it is really being told.
     inYourWorld:
-      - if: { flag: one_korea_markets }
-        text: Korea has followed China's road since 2003. Half of the goods in its markets come over the river, and so did the scholars' book.
-      - if: { flag: one_korea_army_first }
-        text: Korea's army has run the country since 2003. It has found the enemy that it needed, in a footnote.
-      - if: { flag: one_korea_letter }
-        text: Korea wrote to Washington in 2003, and there is an American embassy in Pyongyang now. In Beijing they draw conclusions from that.
       - if: { flag: korea_north_tax }
         text: The south has paid for the north since 2003. People there ask whether China would like to have the bill as well.
       - if: { flag: korea_north_firms }
@@ -24,6 +18,8 @@ events:
         text: China leased a port on Korea's eastern coast in 2003. That was a contract, people say now, and this is a claim.
       - if: { flag: korea_rice_for_visits }
         text: The two Korean states that were founded in 1994 agree on this one thing. Their historians have met for the first time.
+      - if: { flag: korea_took_them_in }
+        text: The two Korean states still shoot at each other's fence. On the old kingdom they say the same thing, in the same words.
       - if: { flag: korea_two_for_good }
         text: The two Korean states have had ambassadors in each other's capitals since 2003. Both have been called home from Beijing on the same day.
     context:
@@ -67,11 +63,78 @@ events:
       - id: statue
         label: Build a statue
         description: Put a bronze king on a bronze horse on the river, forty metres high, looking north.
+        requires: { not: { flag: korea_two_states_1994 } }
+        unavailableNote: The river on China's border belongs to the other Korean state.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
           It is visible from China on clear days. School classes are brought to it from both sides, and are told different things. A Chinese restaurant opens at its foot, and does well.
         effects: { KOR.stability: 3, PRK.stability: 2, relations.CHN:KOR: -6, world.tension: 1 }
+        setFlags: [korea_built_statue]
+
+  - id: old_kingdom_north_2006
+    slot: korea_2006
+    type: variant
+    window: { from: 2006-10, to: 2006-10 }
+    location: { country: PRK, point: [126.19, 41.13] }
+    decider: PRK
+    requires: { all: [{ flag: prc_proclaimed }, { flag: korea_unified_north }] }
+    title: Whose kingdom?
+    summary: >-
+      Chinese scholars have written that Goguryeo, the kingdom that ruled northern Korea and Manchuria until the year 668, was a part of China. In your world one communist state rules all of Korea, and that kingdom is on its banknotes. The leadership must decide what it is really being told.
+    inYourWorld:
+      - if: { flag: one_korea_markets }
+        text: Korea has followed China's road since 2003. Half of the goods in its markets come over the river, and so did the scholars' book.
+      - if: { flag: one_korea_army_first }
+        text: Korea's army has run the country since 2003. It has found the enemy that it needed, in a footnote.
+      - if: { flag: one_korea_letter }
+        text: Korea wrote to Washington in 2003, and there is an American embassy in Pyongyang now. In Beijing they draw conclusions from that.
+    context:
+      whyNow: >-
+        Students have been told to burn a flag, and have done it gladly. The Chinese foreign ministry has changed a page on its website. Trade over the river, allowed or not, has never been larger.
+      actors: [the Korean leadership, Chinese and Korean historians, the traders on the river, the Chinese government]
+    historiansDebate: >-
+      The quarrel is real and concerns a kingdom that knew neither China nor Korea in today's sense. Korean historians see it as one of the roots of their nation. A Chinese research project counted it among the peoples of China. Many suspect that both sides are speaking about the border of the future.
+    whatHappened: >-
+      Something like this happened in a divided Korea. A Chinese research project that began in 2002 led to protests in South Korea, and in 2004 the two governments agreed not to let it harm their relations. In October 2006 the world was talking about North Korea's first nuclear test.
+    sources:
+      - citation: 'The White House, "President''s Remarks on United Nations Security Council Resolution on North Korea", 14 October 2006'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2006/10/20061014-1.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Goguryeo controversies"'
+        url: https://en.wikipedia.org/wiki/Goguryeo_controversies
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2006 North Korean nuclear test"'
+        url: https://en.wikipedia.org/wiki/2006_North_Korean_nuclear_test
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: scholars
+        label: Leave it to the scholars
+        description: Found an institute together with China, and keep the ambassadors out of it.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real South Korea founded a research institute of its own.
+        outcomeText: >-
+          The institute publishes its first volume after four years. It has two introductions. The lorries on the bridge are no longer searched, and at the football match between the two countries nobody is hurt.
+        effects: { PRK.economy: 3, relations.CHN:PRK: 12, world.tension: -1 }
+        setFlags: [korea_and_china_scholars]
+      - id: look_for_friends
+        label: Take it as a warning
+        description: Look for friends further away, in Washington, Tokyo and Delhi.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The foreign minister is away for forty days. He comes back with a treaty, a loan and an elephant for the zoo. In Beijing the page on the website is changed back.
+        effects: { relations.PRK:USA: 12, relations.JPN:PRK: 8, relations.CHN:PRK: -15, world.tension: 2 }
+        setFlags: [korea_looked_for_friends]
+      - id: statue
+        label: Build a statue
+        description: Put a bronze king on a bronze horse on the river, forty metres high, looking north.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          It is visible from China on clear days. School classes are brought to it every day of the year. A Chinese restaurant opens at its foot, and does well.
+        effects: { PRK.stability: 4, relations.CHN:PRK: -6, world.tension: 1 }
         setFlags: [korea_built_statue]
 
   - id: western_door_2008
@@ -84,17 +147,15 @@ events:
       all:
         - { flag: nato_founded }
         - { flag: soviet_union_dissolved }
-        - { not: { all: [{ flag: nato_enlarged }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] } }
+        - { not: { flag: nato_enlarged } }
     title: The waiting room
     summary: >-
       In your world NATO has not become what it became in history. In the countries between it and Russia people have waited for almost twenty years for someone to tell them where they belong. The allies meet this spring, and Washington must say something at last.
     inYourWorld:
       - if: { flag: nato_partnership_only }
         text: Since 1997 the countries of the east have been partners and not members. The Polish delegation has brought its own chairs, as a joke, for the eleventh time.
-      - if: { all: [{ flag: nato_enlarged }, { not: { flag: germany_unified } }] }
-        text: NATO took in new members in the east in 1997, but Germany is still two states. On the map the alliance has a hole in the middle.
       - if: { all: [{ flag: germany_unified }, { not: { var: DEU.alignment, eq: west } }] }
-        text: Germany is united and belongs to no alliance. Every train with soldiers from France to Poland has to ask it for permission.
+        text: Germany is united and belongs to no alliance. The allies have to fly around it.
       - if: { flag: germany_neutral_1952 }
         text: Germany has been neutral since 1952 and is rich and content. It is the example that Moscow likes to mention.
       - if: { flag: orange_revolution }
@@ -142,7 +203,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The treaty has eleven signatures and is signed in Vienna, where they know about such things. The Poles sign last, with the pen turned the wrong way round. In the first year nobody breaks it.
+          The treaty has eleven signatures and is signed in Vienna, where they know about such things. The Poles sign last, with the pen turned the wrong way round. By the summer nobody has broken it.
         effects: { relations.SUN:USA: 18, relations.POL:USA: -12, POL.stability: -3, world.tension: -5 }
         setFlags: [neutral_belt_2008]
       - id: one_more_study
@@ -154,3 +215,71 @@ events:
           The study is four hundred pages long and recommends a further one. In Vilnius they begin to teach schoolchildren first aid. The Poles order aircraft from Sweden.
         effects: { relations.POL:USA: -8, POL.military: 4, world.tension: 1 }
         setFlags: [nato_studied_again]
+
+  - id: georgia_knocks_2008
+    slot: nato_2008
+    type: variant
+    window: { from: 2008-04, to: 2008-04 }
+    location: { point: [26.1, 44.43] }
+    decider: USA
+    requires: { all: [{ flag: nato_founded }, { flag: nato_enlarged }, { flag: soviet_union_dissolved }] }
+    title: Georgia knocks alone
+    summary: >-
+      NATO has grown to the east, and Georgia wants to be next. It is small, it lies on Russia's southern border, and in your world hardly anyone in the alliance speaks for it. President Bush likes its young president. What will he offer him?
+    inYourWorld:
+      - if: { flag: maidan_cleared_2004 }
+        text: Ukraine's government shot its way to power in 2004 and does not want to join anything. The Georgians have come without their neighbours.
+      - if: { flag: germany_neutral_1952 }
+        text: Germany has been neutral since 1952. On the map the alliance has a hole in the middle, and Georgia would be a dot at the edge.
+      - if: { flag: united_germany_western }
+        text: Germany is united and has a treaty with the West, but no seat in NATO. Its ambassador sits in the visitors' row and shakes his head.
+      - if: { all: [{ not: { flag: germany_unified } }, { not: { flag: germany_neutral_1952 } }] }
+        text: Germany is still two states, and the western one is afraid of every quarrel with Moscow.
+    context:
+      whyNow: >-
+        In South Ossetia and Abkhazia, which broke away from Georgia in the early 1990s, there are Russian soldiers and new Russian passports. The allies meet this spring. Moscow has let it be known that it is watching.
+      actors: [George W. Bush, Mikheil Saakashvili, the older allies, the leadership in Moscow]
+    historiansDebate: >-
+      This is a speculative variant. In real history Ukraine and Georgia asked together, and the allies were divided. Whether a clear yes or a clear no would have been safer is still argued about.
+    whatHappened: >-
+      This did not happen in this way. In April 2008 Germany and France blocked a membership plan for Ukraine and Georgia, and NATO promised both that they would become members one day. In August Georgia and Russia were at war.
+    sources:
+      - citation: 'NATO, "Bucharest Summit Declaration", 3 April 2008'
+        url: https://www.nato.int/cps/en/natolive/official_texts_8443.htm
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "2008 Bucharest summit"'
+        url: https://en.wikipedia.org/wiki/2008_Bucharest_summit
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Russo-Georgian War"'
+        url: https://en.wikipedia.org/wiki/Russo-Georgian_War
+        accessed: 2026-12-23
+    codexLinks: [nato, mikheil_saakashvili]
+    review: { status: draft }
+    options:
+      - id: one_day
+        label: Promise it for one day
+        description: Write that Georgia will be a member, and leave out when.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real NATO wrote such a sentence for Ukraine and Georgia.
+        outcomeText: >-
+          The sentence has nine words. In Tbilisi they frame it. In Moscow they underline one word of it, and nobody will say which.
+        effects: { relations.GEO:USA: 8, relations.SUN:USA: -6, world.tension: 1 }
+        setFlags: [nato_someday_2008]
+      - id: a_plan_now
+        label: Give it a plan
+        description: Set out the steps to membership, with dates, and send officers to help.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The officers arrive with folders and are fed for a week. Two allies let it be known that they have signed with pain. A Russian railway battalion is sent to Abkhazia to repair a line that no train uses.
+        effects: { relations.GEO:USA: 18, relations.SUN:USA: -15, relations.GEO:SUN: -12, GEO.military: 2, world.tension: 4 }
+        setFlags: [nato_plan_2008]
+      - id: honest_no
+        label: Tell it no
+        description: Say that the alliance will not fight for Tbilisi, and offer trade and visas instead.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          Saakashvili listens standing up. The visas are popular. Those who can leave Georgia do so, and write home that it rains a great deal.
+        effects: { relations.GEO:USA: -15, relations.SUN:USA: 8, GEO.stability: -3, world.tension: -2 }
+        setFlags: [nato_no_2008]
