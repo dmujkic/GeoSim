@@ -20,14 +20,14 @@ events:
         text: America has kept to the Geneva Conventions since 2002. There are fewer photographs that Iraqis hold up, and there is hatred enough without them.
     context:
       whyNow: >-
-        In February 2006 a bomb destroyed the golden dome of the Askari shrine in Samarra, one of the holiest places of the Shia. Since then death squads have emptied whole quarters of Baghdad. A commission under James Baker and Lee Hamilton advised in December to withdraw most combat troops by early 2008 and to talk to Iran and Syria.
+        In February 2006 a bomb wrecked the golden-domed Askari shrine in Samarra, one of the holiest places of the Shia. Since then death squads have emptied whole quarters of Baghdad. A commission under James Baker and Lee Hamilton advised in December to begin moving combat troops out and to talk to Iran and Syria.
       actors: [George W. Bush, Nouri al-Maliki, David Petraeus, James Baker, Lee Hamilton, Joe Biden, Iraqi tribal leaders]
       background: >-
-        About 3,000 American soldiers have died in Iraq, and many times more Iraqis. In November the Democrats won both houses of Congress. In the province of Anbar Sunni tribes have begun to turn against al-Qaeda and to look for American help.
+        Some 3,000 Iraqi civilians are being killed every month. In November the Democrats won both houses of Congress. In the province of Anbar Sunni tribes have begun to turn against al-Qaeda and to look for American help.
     historiansDebate: >-
       Violence fell steeply from the summer of 2007. Was it the soldiers? Supporters say so. Others point to the tribes that had changed sides before, to the ceasefire of a large Shia militia, and to the fact that Baghdad had already been divided by murder and flight.
     whatHappened: >-
-      Bush announced on 10 January 2007 that more than 20,000 additional soldiers would go to Iraq, most of them to Baghdad. General Petraeus took command. 2007 became the bloodiest year for the Americans, and then the killing declined. At the end of 2008 Bush signed an agreement that all American troops would leave by the end of 2011.
+      Bush announced on 10 January 2007 that more than 20,000 additional soldiers would go to Iraq, most of them to Baghdad. General Petraeus took command. American deaths reached their peak in May, and then the killing declined. At the end of 2008 Bush signed an agreement that all American troops would leave by the end of 2011.
     sources:
       - citation: 'The White House, "President''s Address to the Nation", 10 January 2007'
         url: https://georgewbush-whitehouse.archives.gov/news/releases/2007/01/20070110-7.html
@@ -41,6 +41,12 @@ events:
       - citation: 'Wikipedia, "Iraqi civil war (2006–2008)"'
         url: https://en.wikipedia.org/wiki/Iraqi_civil_war_(2006%E2%80%932008)
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "U.S.–Iraq Status of Forces Agreement"'
+        url: https://en.wikipedia.org/wiki/U.S.%E2%80%93Iraq_Status_of_Forces_Agreement
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Leslie H. Gelb"'
+        url: https://en.wikipedia.org/wiki/Leslie_H._Gelb
+        accessed: 2026-12-23
     codexLinks: [george_w_bush]
     review: { status: draft }
     options:
@@ -51,17 +57,17 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The soldiers move out of the great bases and into the streets. The spring and summer are bloody. Then, month by month, fewer dead are counted. In Baghdad concrete walls stand between neighbours who used to share a baker.
+          The soldiers move out of the great bases and into the streets. The spring and summer are bloody. Then, month by month, fewer dead are counted. In Baghdad many of the mixed quarters are mixed no longer.
         effects: { IRQ.stability: 10, IRQ.economy: 3, USA.stability: -4, USA.economy: -2, world.tension: 0 }
         setFlags: [iraq_surge_2007]
       - id: baker_hamilton
         label: Begin to leave, and talk to the neighbours
-        description: Withdraw most combat troops within a year, train Iraqis, and sit down with Iran and Syria.
+        description: Begin to withdraw the combat troops, train Iraqis, and sit down with Iran and Syria.
         proposedBy: The commission of James Baker and Lee Hamilton
         plausibility: real
-        plausibilityNote: Its report of December 2006 proposed this. Most Democrats in Congress wanted to begin a withdrawal.
+        plausibilityNote: Its report of December 2006 proposed this.
         outcomeText: >-
-          The first brigades fly home in the summer to brass bands. In Damascus an American and an Iranian drink tea, and each reports that the other had looked tired. In Baghdad the lines between the quarters are drawn in blood before the winter, and then they hold.
+          The first brigades fly home in the summer. In Damascus an American and an Iranian sit at one table for the first time in years. In Baghdad the lines between the quarters are drawn in blood before the winter, and then they hold.
         effects: { IRQ.stability: -6, USA.stability: 4, USA.economy: 1, relations.IRN:USA: 15, relations.SYR:USA: 15, world.tension: -2 }
         setFlags: [iraq_leaving_2007]
       - id: three_regions
@@ -69,9 +75,9 @@ events:
         description: Give Kurds, Sunnis and Shia their own regions with police of their own, and a weak government in Baghdad to share the oil.
         proposedBy: Senator Joe Biden and Leslie Gelb
         plausibility: real
-        plausibilityNote: They proposed this in May 2006, and the Senate voted for a similar resolution in September 2007. Iraq's government rejected it.
+        plausibilityNote: Biden and Gelb had worked out a plan for a federal Iraq together.
         outcomeText: >-
-          The Kurds have their flags ready. In Baghdad and Diyala, where everybody lives next to everybody, people load refrigerators onto handcarts. It is quieter afterwards, as it is in a house after a divorce. Three police forces guard one pipeline.
+          The Kurds have their flags ready. In Baghdad and Diyala, where everybody lives next to everybody, people load refrigerators onto handcarts. It is quieter afterwards. Whole streets have changed their people. Three police forces guard one pipeline.
         effects: { IRQ.stability: 2, IRQ.freedom: 2, IRQ.economy: -3, relations.TUR:USA: -15, relations.IRQ:USA: -10, world.tension: 2 }
         setFlags: [iraq_three_regions]
 
@@ -82,9 +88,9 @@ events:
     location: { country: IRQ, point: [44.37, 33.31] }
     decider: USA
     requires: { not: { flag: iraq_invaded_2003 } }
-    title: The day after Saddam
+    title: After Saddam
     summary: >-
-      In your world America never marched on Baghdad. But the man who ruled Iraq for a generation is no longer in his palace, or hardly able to leave it. Iraq is about to find out what it is without him, and Washington must decide whether to help.
+      In your world America never marched on Baghdad. But the man who ruled Iraq for a generation is no longer in his palace, or hardly able to leave it. Iraq is finding out what it is without him, and Washington must decide whether to help.
     inYourWorld:
       - if: { flag: saddam_exile_2003 }
         text: Saddam left for a villa by the sea in 2003. The generals who followed him have ruled by turns, and the turns are getting shorter.
@@ -97,7 +103,7 @@ events:
       - if: { flag: saddam_waited_out }
         text: The plan for this day has eighteen volumes by now. The first page says that everything depends on the first week.
       - if: { flag: kuwait_given_up }
-        text: Nobody knows who commands the garrison in Kuwait. Its people have hung blankets in their windows in three colours, and wait.
+        text: Nobody knows who commands the garrison in Kuwait. Its people have hung blankets in their windows in four colours, and wait.
     context:
       whyNow: >-
         There are checkpoints in Baghdad whose men do not know whose they are. The Shia of the south have begun to hold their processions again. Iran has moved two divisions, and Turkey has moved three.
@@ -135,7 +141,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          He is fifty, polite, and has a list. The checkpoints know whose they are again. In the south the processions are forbidden for reasons of traffic. An American ambassador hands him his papers and is shown the clock tower.
+          He is fifty, polite, and has a list. The checkpoints know whose they are again. In the south the processions are forbidden for reasons of traffic. An American ambassador hands him his papers and is shown a clock tower that is a little slow.
         effects: { IRQ.stability: 8, IRQ.freedom: -2, relations.IRQ:USA: 15, relations.IRN:IRQ: -10, world.tension: 0 }
         setFlags: [iraq_general_2007]
         setCountry: { IRQ: { government: rule of a general } }
@@ -145,7 +151,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          It takes two years, and nobody is quite sure who fought whom. Four hundred thousand people live in tents in Syria and Jordan. When the shooting stops there are three flags on the public buildings of Iraq, and in some streets all three.
+          It takes two years, and nobody counts the dead. Four hundred thousand people live in tents in Syria and Jordan. When the shooting stops there are three flags on the public buildings of Iraq, and in some streets all three.
         effects: { IRQ.stability: -15, IRQ.economy: -8, relations.TUR:USA: -5, world.tension: 3 }
         setFlags: [iraq_broke_up_2007]
         setCountry: { IRQ: { government: contested between three governments } }
