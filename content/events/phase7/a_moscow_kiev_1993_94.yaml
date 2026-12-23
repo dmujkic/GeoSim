@@ -8,8 +8,7 @@ events:
     requires: { flag: soviet_union_dissolved }
     title: Two presidents in Moscow
     summary: >-
-      Yeltsin has dissolved the parliament, which he had no right to do. The parliament has removed him and sworn in his vice
-      president. Hundreds of deputies are barricaded in the White House. Yeltsin must decide how to end it.
+      Yeltsin has dissolved the parliament, which he had no right to do. The parliament has removed him and named his vice president in his place. Hundreds of deputies are barricaded in the White House. Yeltsin must decide how to end it.
     inYourWorld:
       - if: { flag: russia_privatise_first }
         text: >-
@@ -28,8 +27,8 @@ events:
       actors: [Boris Yeltsin, Alexander Rutskoy, Ruslan Khasbulatov, Valery Zorkin, Pavel Grachev]
       background: >-
         This parliament was elected in 1990. It chose Yeltsin as its chairman, stood with him against the coup of August 1991 and gave him special powers for his
-        reforms. Since then the two have fought over prices, money and power. In a referendum in April 1993 most voters backed
-        Yeltsin and his policy, but the votes for early elections did not reach the number required.
+        reforms. Since then the two have fought over prices, money and power. In a referendum in April 1993 most voters expressed confidence in Yeltsin
+        and called for a new parliament, but the rules demanded half of the whole electorate for that.
     historiansDebate: >-
       In the West Yeltsin was seen as the democrat and his opponents as communists and fascists. The National Security Archive, which published the American
       documents, calls that picture too simple: this was a freely elected parliament. One Russian columnist
@@ -37,7 +36,7 @@ events:
       for the bloodshed.
     whatHappened: >-
       On 3 October supporters of the parliament broke through the police lines and attacked the mayor's offices and the television centre. The next morning
-      tanks shelled the White House, and troops took it. By the official count 147 people died. President Clinton telephoned Yeltsin
+      tanks shelled the White House, and troops took it. By the official count 147 people died, most of them civilians; other estimates run from 200 to 400. President Clinton telephoned Yeltsin
       to praise him. In December a new constitution gave the president far greater powers, and Yeltsin's allies did badly in the election.
     sources:
       - citation: 'National Security Archive, "Yeltsin Shelled Russian Parliament 25 Years Ago, U.S. Praised ''Superb Handling''", 4 October 2018'
@@ -56,7 +55,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Tanks fire into the building where Yeltsin stood on a tank two years before. By evening it is black with smoke, the leaders are in
+          Tanks fire into the building outside which Yeltsin stood on a tank two years before. By evening it is black with smoke, the leaders are in
           prison, and Russia has a president whom nobody can stop.
         effects: { SUN.stability: 4, SUN.freedom: -12, SUN.military: -2, relations.SUN:USA: 3, world.tension: 1 }
         setFlags: [russia_parliament_shelled]
@@ -77,7 +76,7 @@ events:
         description: Accept the court's ruling, put things back as they were, and start talking again.
         plausibility: speculative
         plausibilityNote: >-
-          Speculative. The Constitutional Court ruled that the decree broke the constitution, but Yeltsin did not consider taking it back.
+          Speculative. The Constitutional Court ruled that the decree broke the constitution, but Yeltsin did not take it back.
         outcomeText: >-
           Yeltsin backs down on television, and looks smaller. The court has won and the country is still ungoverned: two powers in one city,
           each cancelling what the other orders, all through a hungry winter.
@@ -93,7 +92,7 @@ events:
     requires: { not: { flag: soviet_union_dissolved } }
     title: Who rules the Union?
     summary: >-
-      The Union still stands, but its republics no longer obey it. Taxes stay at home, and two sets of laws compete.
+      The Union still stands, but its republics obey it less every month. Taxes stay at home, and two sets of laws compete.
       Moscow must decide who has the last word, and by what right.
     inYourWorld:
       - if: { flag: union_refounded_1992 }
@@ -116,11 +115,10 @@ events:
     context:
       whyNow: >-
         The budget for the coming year cannot be written, because nobody knows which republics will pay. Local leaders were chosen at home and have voters or
-        clans to answer to. The leaders in Moscow have neither.
-      actors: [the Soviet leadership, the presidents of the republics, the Soviet army, Boris Yeltsin]
+        clans to answer to. The Union's own leaders have neither.
+      actors: [the Union's leadership, the leaders of the republics, the army]
     historiansDebate: >-
-      This is a speculative variant. In 1991 Gorbachev wanted a single country with one army and a president elected by the people, and
-      the leaders of the republics wanted as little of a centre as they could get. Whether any treaty could have joined the two is
+      This is a speculative variant. In 1991 Gorbachev wanted a single country with one army and a president elected by the people, and the leaders of the republics were guarding the power they had won. Whether any treaty could have joined the two is
       doubtful: American officials did not expect one.
     whatHappened: >-
       This did not happen. The Union was dissolved in December 1991. In Russia itself a struggle between President Yeltsin and the
@@ -129,8 +127,8 @@ events:
       - citation: 'National Security Archive, "The End of the Soviet Union 1991", 25 December 2016'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2016-12-25/end-soviet-union-1991
         accessed: 2026-12-23
-      - citation: 'Wikipedia, "Union of Sovereign States"'
-        url: https://en.wikipedia.org/wiki/Union_of_Sovereign_States
+      - citation: 'Wikipedia, "New Union Treaty"'
+        url: https://en.wikipedia.org/wiki/New_Union_Treaty
         accessed: 2026-12-23
       - citation: 'Wikipedia, "1993 Russian constitutional crisis"'
         url: https://en.wikipedia.org/wiki/1993_Russian_constitutional_crisis
@@ -141,17 +139,17 @@ events:
         label: Sign away the centre's powers
         description: Leave Moscow the army, the currency and foreign policy, and give the republics everything else.
         plausibility: speculative
-        plausibilityNote: Speculative; it is close to the drafts of the union treaty of 1991.
+        plausibilityNote: Speculative; it is close to the union treaty drafted in real history in 1991.
         outcomeText: >-
           The signing takes two days, because every president wants to speak last. The Union's ministries lose their buildings to the republics' new ones.
-          It is a smaller thing than before, and for the first time nobody is in it by force.
+          It is a smaller thing than before, and nobody is in it by force.
         effects: { SUN.stability: 6, SUN.freedom: 8, SUN.military: -4, relations.SUN:USA: 5, world.tension: -2 }
         setFlags: [union_treaty_signed_1993]
       - id: elected_president
         label: Let the people elect a president of the Union
         description: Hold one vote in all the republics and give the winner a real mandate.
         plausibility: speculative
-        plausibilityNote: Speculative; in 1991 Gorbachev asked for a president of the Union elected by the people.
+        plausibilityNote: Speculative; in real history Gorbachev asked in 1991 for a president of the Union elected by the people.
         outcomeText: >-
           For the first time the whole Union votes for one office. The winner has forty million votes and the camera's love. The presidents of the republics
           congratulate him, and send him no money.
@@ -161,9 +159,9 @@ events:
         label: Rule through the army
         description: Suspend the republics' parliaments and send commanders to run them.
         plausibility: speculative
-        plausibilityNote: Speculative; hardliners tried to take power in this way in August 1991.
+        plausibilityNote: Speculative; in real history hardliners tried to seize power by force in August 1991.
         outcomeText: >-
-          Colonels sit in the offices of presidents. For some months everything is quiet, and then the first barracks in Georgia is attacked at night.
+          Colonels sit in the offices of presidents. For some months everything is quiet, and then a barracks in the south is attacked at night.
         effects: { SUN.stability: -6, SUN.freedom: -12, SUN.economy: -5, UKR.stability: -8, relations.SUN:USA: -15, relations.SUN:UKR: -15, world.tension: 5 }
         setFlags: [union_army_rule_1993]
 
@@ -181,7 +179,8 @@ events:
     inYourWorld:
       - if: { flag: russia_double_elections }
         text: >-
-          Moscow settled its quarrel at the ballot box last year. Kiev hopes that a Russia with a strong parliament will be a quieter neighbour.
+          Russia's president and parliament will both face the voters in March. Kiev hopes that a Russia with a strong parliament will be a quieter
+          neighbour.
       - if: { flag: russia_dual_power }
         text: In Moscow president and parliament still cancel each other's orders. Kiev wonders whose signature would count.
       - if: { flag: union_refounded_1992 }
@@ -191,22 +190,23 @@ events:
         text: In Bosnia America came with bombers when it was asked. Some in Kiev believe that a promise from Washington is worth something.
     context:
       whyNow: >-
-        In November 1993 the Ukrainian parliament agreed to give up only part of the missiles and warheads. Kravchuk wants to be rid of them all. American and
-        Russian negotiators have offered money, fuel for power stations and promises about Ukraine's borders, and the three presidents are to
-        sign in Moscow on 14 January.
-      actors: [Leonid Kravchuk, Bill Clinton, Boris Yeltsin, the Ukrainian parliament]
+        In November 1993 the Ukrainian parliament agreed to give up only part of the missiles and warheads. Kravchuk wants to be rid of them all. Negotiators from Washington and
+        Moscow have offered money, fuel for power stations and promises about Ukraine's borders, and the presidents are to sign in Moscow on
+        14 January.
+      actors: [Leonid Kravchuk, Bill Clinton, the leaders in Moscow, the Ukrainian parliament]
       background: >-
         Ukraine declared in 1990 that it would not keep nuclear weapons, and in May 1992 it promised to join the treaty against their spread. But some
-        of its politicians see Moscow as a threat. The codes for the missiles are in Moscow, the warheads are ageing, and the
-        country is almost bankrupt. Kiev has asked for guarantees; American lawyers offer only "assurances", which
+        of its politicians see Moscow as a threat. The plants that maintain the warheads are in Russia, the warheads are ageing, and the
+        country is in a deep economic crisis. Kiev has asked for guarantees; American lawyers offer only "assurances", which
         promise no soldiers.
     historiansDebate: >-
-      In 1993 the American scholar John Mearsheimer predicted that a Ukraine without the bomb would be open to attack by Russia. The historian Mariana Budjeryn answers that
-      Ukraine did not control the weapons, would have needed 12 to 18 months to do so, and would have paid heavily for keeping them. The
+      In 1993 the American scholar John Mearsheimer argued that only nuclear weapons could reliably deter Russia. The former
+      ambassador Steven Pifer answers that keeping them was unrealistic: the plants that maintained the warheads were in Russia, and
+      Ukraine could not afford its own. The
       argument returned after Russia seized Crimea in 2014 and invaded the whole country in 2022.
     whatHappened: >-
-      Kravchuk signed on 14 January 1994, although he hesitated until Clinton came to Kiev. In December, in Budapest, Russia, the United States and Britain promised to respect Ukraine's borders. The
-      last warhead left in June 1996. Russia broke that promise in 2014.
+      Kravchuk signed on 14 January 1994, after second thoughts that Clinton had to talk him out of in Kiev. In December, in Budapest, Russia, the United States and Britain promised to respect Ukraine's borders. The
+      last warhead left in June 1996. Russia broke that promise in 2014, and again in 2022.
     sources:
       - citation: 'National Security Archive, "Nuclear Weapons and Ukraine", 5 December 2019'
         url: https://nsarchive.gwu.edu/briefing-book/nunn-lugar-russia-programs/2019-12-05/nuclear-weapons-ukraine
@@ -230,7 +230,7 @@ events:
         setFlags: [ukraine_disarmed]
       - id: keep_some
         label: Keep the newest missiles
-        description: Give up the old ones, keep part of the arsenal, and take control of it.
+        description: Give up the old ones and keep part of the arsenal.
         proposedBy: The Ukrainian parliament, in its vote of November 1993
         plausibility: real
         plausibilityNote: >-
@@ -248,7 +248,7 @@ events:
         proposedBy: Ukrainian negotiators, who had asked for security guarantees
         plausibility: real
         plausibilityNote: >-
-          Ukraine wanted guarantees. State Department lawyers would give only "assurances", which did not mean the use of force.
+          In June 1993 Ukraine drafted a treaty on guarantees of its security. State Department lawyers would give only "assurances", which did not mean the use of force.
         outcomeText: >-
           The Senate will never vote for it, and everyone at the table knows it. After a cold year the text is a little firmer: a permanent council, inspectors, and a duty to meet
           within three days. The warheads go in the end, later and for less money.
@@ -274,11 +274,14 @@ events:
       - if: { flag: union_army_rule_1993 }
         text: A Soviet general has governed in Kiev since the autumn. The vote is being organised in churches and in mines.
       - if: { flag: union_rationing_1992 }
-        text: Moscow's officials took Ukraine's grain by force. Old people there remember another time when that was done.
+        text: Moscow's officials came for Ukraine's grain. Old people there remember another time when that was done.
+      - if: { flag: coup_white_house_stormed }
+        text: >-
+          Ukraine has not obeyed the emergency committee since August 1991. A vote would only say so aloud.
     context:
       whyNow: >-
-        Coal miners in the Donbas are on strike, the harvest was kept at home, and local councils have started to collect signatures for a
-        vote. About a fifth of the people are Russians. Nearly two thousand strategic nuclear warheads are on Ukrainian soil.
+        Coal miners are on strike, and people have started to collect signatures for a
+        vote. Millions of Russians live there too. Nearly two thousand strategic nuclear warheads are on Ukrainian soil.
       actors: [Leonid Kravchuk, the Soviet leadership, the popular movement Rukh, the Soviet army]
     historiansDebate: >-
       This is a speculative variant. In March 1991 most voters in Ukraine still supported a renewed Union. In December of that
@@ -296,8 +299,11 @@ events:
       - citation: 'Wikipedia, "1991 Ukrainian independence referendum"'
         url: https://en.wikipedia.org/wiki/1991_Ukrainian_independence_referendum
         accessed: 2026-12-23
-      - citation: 'Wikipedia, "Union of Sovereign States"'
-        url: https://en.wikipedia.org/wiki/Union_of_Sovereign_States
+      - citation: 'Wikipedia, "New Union Treaty"'
+        url: https://en.wikipedia.org/wiki/New_Union_Treaty
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Dissolution of the Soviet Union"'
+        url: https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union
         accessed: 2026-12-23
     codexLinks: [leonid_kravchuk]
     review: { status: draft }
@@ -317,7 +323,7 @@ events:
         label: Offer a place of its own
         description: Give Ukraine its own currency, army units and foreign ministry inside the Union.
         plausibility: speculative
-        plausibilityNote: Speculative; Ukraine's declaration of sovereignty of 1990 already claimed most of this.
+        plausibilityNote: Speculative; in real history Ukraine declared itself sovereign in July 1990.
         outcomeText: >-
           Ukraine votes for what is on offer, without enthusiasm. It has its own money and its own seat at the UN, and it has a foot out of the door.
           The other republics read the text and ask for the same.
@@ -328,7 +334,7 @@ events:
         label: Forbid the vote
         description: Declare it illegal, arrest the organisers and put the missile bases on alert.
         plausibility: speculative
-        plausibilityNote: Speculative; Soviet leaders declared Lithuania's vote for independence invalid in real history.
+        plausibilityNote: Speculative; in real history Soviet troops stormed the television tower in Vilnius in January 1991 against Lithuania's move to independence.
         outcomeText: >-
           People vote anyway, in schools with soldiers at the door. The organisers go to prison and come out as heroes. In Washington nobody can say who
           would obey an order at the missile bases tonight.

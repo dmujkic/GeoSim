@@ -36,8 +36,7 @@ events:
       property that followed enriched a small group. Jeffrey Sachs, who advised the government, blamed the
       failure on the central bank's loose money and on the West's lack of financial support.
     whatHappened: >-
-      Most price controls were lifted on 2 January 1992. Prices rose by about 300 per cent in January alone, far more
-      than Gaidar had predicted, and by about 2,500 per cent over the year. Vice President Rutskoy called the
+      Most price controls were lifted on 2 January 1992. Prices rose by 245 to 300 per cent in January alone, by different counts, more than Gaidar had predicted, and by about 2,500 per cent over the year. Vice President Rutskoy called the
       programme "economic genocide", and the speaker of parliament, Khasbulatov, turned against it. In December the
       Congress of People's Deputies refused to confirm Gaidar as prime minister, and Viktor Chernomyrdin took
       the post. The economy shrank by an estimated 40 per cent between 1991 and 1998.
@@ -62,7 +61,7 @@ events:
     options:
       - id: free_prices
         label: Free prices at once
-        description: Lift most price controls in January, cut spending, and privatise afterwards.
+        description: Lift most price controls now, cut spending, and privatise afterwards.
         proposedBy: Yegor Gaidar
         historical: true
         plausibility: real
@@ -73,12 +72,11 @@ events:
         setFlags: [russia_shock_therapy]
       - id: privatise_first
         label: Privatise first, then free prices
-        description: Sell off shops, flats and firms before prices are freed, and keep the former republics in one market.
+        description: Sell state property before prices are freed, and keep the former republics in one market.
         proposedBy: Grigory Yavlinsky
         plausibility: real
         plausibilityNote: >-
-          Yavlinsky attacked Gaidar's order of steps, and wanted a programme that covered the
-          whole former Union.
+          Yavlinsky criticised the order of Gaidar's steps, and had wanted a programme for the whole Union.
         outcomeText: >-
           The first shops and flats are sold in the spring, and prices rise more slowly. But factory managers use the delay to
           win credits and favours, goods stay scarce, and foreign lenders wait to see a real reform.
@@ -107,8 +105,7 @@ events:
     requires: { all: [{ flag: union_fight_1991 }, { not: { flag: soviet_union_dissolved } }] }
     title: A Union on paper
     summary: >-
-      Gorbachev has refused to sign the Soviet Union away. But most republics have left in all but name, and his
-      orders hardly carry beyond the Kremlin. He must decide whether to let it end or to found a smaller one.
+      Gorbachev has refused to sign the Soviet Union away. But most republics have declared their independence, and his orders hardly carry beyond the Kremlin. He must decide whether to let it end or to found a smaller one.
     context:
       whyNow: >-
         In December the leaders of Russia, Ukraine and Belarus declared the Union finished, and Gorbachev called
@@ -157,6 +154,7 @@ events:
         setCountry:
           SUN: { government: elected president and parliament, alignment: nonaligned, alignmentStrength: 20, population: 148.5 }
           UKR: { government: elected president and parliament, alignment: nonaligned, alignmentStrength: 20 }
+          AFG: { government: communist regime cut off from Soviet aid, alignment: nonaligned, alignmentStrength: 30 }
       - id: refound
         label: Found a smaller union
         description: Let Ukraine and the others go, and sign a treaty with the seven republics that are still willing.
@@ -184,7 +182,7 @@ events:
     requires: { not: { flag: soviet_union_dissolved } }
     title: Bread and roubles
     summary: >-
-      The Union has survived, but its economy has not recovered. The shops are bare and the treasury has almost no
+      A Union still stands, but its economy has not recovered. The shops are bare and the treasury has almost no
       foreign money left. Moscow must find a way to feed its cities through the winter.
     inYourWorld:
       - if: { flag: union_refounded_1992 }
@@ -210,13 +208,12 @@ events:
         cards need obedience, and loans need friends abroad.
       actors: [the Soviet leadership, the leaders of the republics, Western governments, the Soviet army]
     historiansDebate: >-
-      This is a speculative variant. In real history the economists around Yegor Gaidar argued that only two ways
-      were open: free prices, or martial law and severe rationing. Others, such as Grigory Yavlinsky, believed that a
-      reform of the whole Union, backed by Western money, had been possible.
+      This is a speculative variant. In real history Yegor Gaidar's supporters argued that he had few choices, and a BBC
+      journalist wrote that the only other way was martial law and severe rationing. Grigory Yavlinsky had worked on a
+      reform of the whole Union, backed by Western money.
     whatHappened: >-
       This did not happen. In the autumn of 1991 Gorbachev was still asking Western governments for money to keep
-      his Union together. The Union ended in December, and in January 1992 Russia freed its prices alone. They
-      rose by about 300 per cent within the month.
+      his Union together. The Union ended in December, and in January 1992 Russia freed its prices alone. They rose by 245 to 300 per cent within the month.
     sources:
       - citation: 'National Security Archive, "The End of the Soviet Union 1991", 25 December 2016'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2016-12-25/end-soviet-union-1991
@@ -226,6 +223,9 @@ events:
         accessed: 2026-12-23
       - citation: 'Wikipedia, "Grigory Yavlinsky"'
         url: https://en.wikipedia.org/wiki/Grigory_Yavlinsky
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Economic history of the Russian Federation"'
+        url: https://en.wikipedia.org/wiki/Economic_history_of_the_Russian_Federation
         accessed: 2026-12-23
     review: { status: draft }
     options:
@@ -237,18 +237,22 @@ events:
         outcomeText: >-
           Goods come back to the shops at prices few can pay. Savings vanish, and in every republic people blame
           Moscow. But the shelves are no longer empty.
-        effects: { SUN.economy: -5, SUN.stability: -8, SUN.freedom: 5, UKR.economy: -4, relations.SUN:USA: 5 }
+        effects: { SUN.economy: -5, SUN.stability: -8, SUN.freedom: 5, relations.SUN:USA: 5 }
         setFlags: [union_market_1992]
+        branches:
+          - { if: { not: { flag: ukraine_independent } }, effects: { UKR.economy: -4 } }
       - id: ration
         label: Ration cards and requisitions
         description: Fix prices, issue ration cards, and send officials to collect grain from the farms.
         plausibility: speculative
-        plausibilityNote: Speculative; Gaidar's supporters later named severe rationing under martial law as the only other way.
+        plausibilityNote: Speculative; a BBC journalist later named severe rationing under martial law as the only other way.
         outcomeText: >-
           The cities are fed, badly. Farms hide their grain, officials sell ration cards, and the police are
           busier than the shops. The Union gets through the winter without getting any richer.
-        effects: { SUN.economy: -6, SUN.stability: 2, SUN.freedom: -8, UKR.stability: -4, relations.SUN:UKR: -8, relations.SUN:USA: -5 }
+        effects: { SUN.economy: -6, SUN.stability: 2, SUN.freedom: -8, relations.SUN:USA: -5 }
         setFlags: [union_rationing_1992]
+        branches:
+          - { if: { not: { flag: ukraine_independent } }, effects: { UKR.stability: -4, relations.SUN:UKR: -8 } }
       - id: western_loans
         label: Ask the West for loans
         description: Offer deep cuts in weapons and a reform plan in return for food credits and money.

@@ -12,7 +12,7 @@ events:
       Minister Rabin must decide whether to recognise the organisation Israel has always refused to talk to.
     inYourWorld:
       - if: { not: { flag: egypt_israel_peace } }
-        text: Israel has no peace treaty with any Arab state. If this is signed, the first will be with the Palestinians.
+        text: Israel has no peace treaty with any Arab state. If this is signed, its first agreement of any such kind will be with the Palestinians.
       - if: { flag: geneva_revived }
         text: >-
           The Geneva conference of the 1970s was meant to settle everything at one table. Rabin's envoys say that small
@@ -31,9 +31,8 @@ events:
         The paper from Oslo offers Palestinians self-government for five years. Jerusalem, the refugees, the settlements and the borders are left
         for later.
     historiansDebate: >-
-      Supporters saw the accord as the first real step out of a century of conflict. Opponents on both sides called it a surrender: in the Knesset
-      61 members voted for it, 50 against, and 8 abstained, and Hamas and other Palestinian groups rejected it. Whether it failed because of what it left open, or
-      because of what both sides did afterwards, is still argued.
+      In Israel the left supported the accord and the right opposed it: in the Knesset 61 members voted for it, 50 against, and 8 abstained.
+      Among Palestinians Fatah accepted it; Hamas and other groups rejected it. Each side feared that the other did not mean it.
     whatHappened: >-
       The agreement was completed on 20 August 1993. Israel and the PLO recognised each other, and Rabin and Arafat were present
       when it was signed at the White House on 13 September. Israeli troops left most of Gaza and Jericho in May 1994, and Jordan made peace that October. In November
@@ -58,8 +57,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Two old enemies shake hands on the White House lawn. Crowds dance in Gaza and in Tel Aviv, and in both places
-          other crowds swear that it will never stand.
+          Two old enemies shake hands on the White House lawn. Many on both sides are glad, and many swear that it will never stand.
         effects: { ISR.stability: -2, ISR.freedom: 3, ISR.economy: 3, relations.ISR:USA: 5, relations.EGY:ISR: 8, world.tension: -3, world.decolonization: 2 }
         setFlags: [oslo_accords]
       - id: syria_first
@@ -101,13 +99,12 @@ events:
       a price: the Palestinian refugees of 1948. Israel must decide what to offer.
     context:
       whyNow: >-
-        With the Cold War's old quarrels fading, Jordan and Egypt want trade and quiet borders. In the refugee camps a third generation is growing up,
+        After decades of cold peace, Jordan and Egypt want trade and quiet borders. In the refugee camps a third generation is growing up,
         and its leaders say that no king and no president may sign for them.
       actors: [Yitzhak Rabin, King Hussein of Jordan, Hosni Mubarak, Yasser Arafat]
       background: >-
         More than 700,000 Palestinians fled or were expelled before the armistice of 1949. They and their descendants live in camps and towns
-        in Jordan, Egypt, Lebanon and Syria. Israel has always said that the Arab states should take them in; the Arab states have always said
-        that they must be free to go home.
+        in Jordan, Egypt, Lebanon and Syria. Israel does not let them return; the Arab states say that they have a right to go home.
     historiansDebate: >-
       This is a speculative variant. In real history the question of the refugees was put off in 1993 as one of the hardest, and it has never been
       settled.
@@ -129,7 +126,7 @@ events:
         label: Pay compensation and take some back
         description: Offer money to all, and let a limited number return to join their families.
         plausibility: speculative
-        plausibilityNote: Speculative; mixed offers of money and limited return have come up in many real negotiations.
+        plausibilityNote: Speculative; the UN's Resolution 194 of 1948 spoke of both return and compensation.
         outcomeText: >-
           Jordan signs first, then Egypt. Some old people see their villages again, or the fields where they stood. In the camps many take the money
           and many burn the forms, but the border posts are open.
@@ -141,7 +138,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; it is how the accord of 1993 treated the question in real history.
         outcomeText: >-
-          The treaties are signed, and the commission rents an office in Geneva. Tourists cross the Jordan, past the camps. In the camps the pictures of kings
+          The treaties are signed, and the commission rents an office in Geneva. Tourists cross the old armistice line, past the camps. In the camps the pictures of kings
           come down.
         effects: { ISR.economy: 4, relations.EGY:ISR: 15, world.tension: -1 }
         setFlags: [israel_refugees_postponed]
@@ -149,9 +146,9 @@ events:
         label: Keep the armistice
         description: Refuse to discuss the refugees, and live with the ceasefire lines as before.
         plausibility: speculative
-        plausibilityNote: Speculative; Israeli governments refused a general return throughout.
+        plausibilityNote: Speculative; the real Israel does not grant the refugees citizenship.
         outcomeText: >-
-          The border stays shut, and nothing changes that anyone can see. Then a bus is attacked near Hebron, an army raid follows, and the old
+          The border stays shut, and nothing changes that anyone can see. Then a bus is attacked near Beersheba, an army raid follows, and the old
           round begins again.
         effects: { ISR.stability: -4, ISR.economy: -2, relations.EGY:ISR: -8, world.tension: 2 }
         setFlags: [israel_armistice_kept]
@@ -170,11 +167,11 @@ events:
     context:
       whyNow: >-
         For more than forty years committees, truces and mandates have been renewed in New York, because nobody could agree on anything
-        else. With the rivalry of the great powers fading, there is a chance to end it. Both peoples have arms, and both have long memories.
+        else. Now both peoples are pressing for an end to it. Both have arms, and both have long memories.
       actors: [Bill Clinton, the Arab leaders of Palestine, the Jewish leaders of Palestine, King Hussein of Jordan]
       background: >-
         The United Nations voted in 1947 to divide the country into an Arab and a Jewish state, with Jerusalem under international rule.
-        The Arabs rejected the plan, and in this world it was never carried out.
+        The Arabs rejected the plan, and in this world no lasting settlement followed.
     historiansDebate: >-
       This is a speculative variant. In 1947 and 1948 plans for one shared state, for two states and for a UN trusteeship were all on the table in real
       history, and people still disagree about which of them could have worked.
@@ -187,6 +184,12 @@ events:
         accessed: 2026-12-23
       - citation: 'Wikipedia, "Palestinian refugees"'
         url: https://en.wikipedia.org/wiki/Palestinian_refugees
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "United Nations Partition Plan for Palestine"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Partition_Plan_for_Palestine
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "Creation of Israel, 1948"'
+        url: https://history.state.gov/milestones/1945-1952/creation-israel
         accessed: 2026-12-23
     codexLinks: [un_partition_plan, un_security_council]
     review: { status: draft }
