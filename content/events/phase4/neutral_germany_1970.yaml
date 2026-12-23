@@ -1,0 +1,78 @@
+events:
+  - id: neutral_germany_1970
+    slot: ostpolitik_1970
+    type: variant
+    window: { from: 1970-08, to: 1970-08 }
+    location: { country: DEU, point: [13.4, 52.52] }
+    decider: DEU
+    requires: { flag: germany_neutral_1952 }
+    title: Where does Germany end?
+    summary: >-
+      In your world a neutral, united Germany has never said whether it accepts its eastern border with
+      Poland. A generation after the war, should Berlin recognise the Oder–Neisse line for good?
+    inYourWorld:
+      - if: { flag: germany_armed_neutrality }
+        text: >-
+          Germany built a large army in the 1950s to defend its neutrality. To the Poles, a strong
+          Germany with an unsettled border is an old nightmare.
+      - if: { flag: german_nuclear_free_zone }
+        text: >-
+          Since 1958 inspectors have kept nuclear weapons out of Germany and Poland alike. Officers
+          from both countries have learned to work together.
+      - if: { flag: neutral_germany_leans_west }
+        text: >-
+          Germany has grown rich on its trade with the West. Moscow would welcome a sign that it
+          still remembers its eastern neighbours.
+    context:
+      whyNow: >-
+        In this world the deal of 1952 gave Germany its unity and left the last word on the border to
+        a peace treaty that has never been written. Poland will not relax until it has a German
+        signature, and millions of Germans who were driven from the lands beyond the line still vote.
+      actors: [Willy Brandt, Władysław Gomułka, the expellee associations]
+    historiansDebate: >-
+      This is a speculative variant. In real history Stalin made recognition of the Oder–Neisse line one
+      of his conditions for unity in 1952, and Adenauer turned the offer down. In West Germany the
+      parties long courted the expellees' votes: people who had fled or been expelled made up 16 per
+      cent of the electorate in 1950.
+    whatHappened: >-
+      This did not happen. The Potsdam Agreement of 1945 put the lands east of the line under Polish
+      administration until a final peace settlement. East Germany recognised the border in 1950. West
+      Germany refused until 1970, when Willy Brandt's government signed treaties with Moscow and Warsaw
+      that accepted the line as a reality not to be changed by force. A united Germany confirmed the
+      border in a treaty with Poland on 14 November 1990.
+    sources:
+      - citation: 'Wikipedia, "Oder–Neisse line"'
+        url: https://en.wikipedia.org/wiki/Oder%E2%80%93Neisse_line
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "German reunification"'
+        url: https://en.wikipedia.org/wiki/German_reunification
+        accessed: 2026-12-23
+    codexLinks: [willy_brandt, wladyslaw_gomulka, potsdam_conference, konrad_adenauer]
+    review: { status: draft }
+    options:
+      - id: recognise
+        label: Recognise the border
+        description: >-
+          Sign a treaty with Poland that accepts the Oder–Neisse line as final.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative in this world; Brandt's treaty of 1970 accepted the line for West Germany, but
+          not as a final settlement.
+        outcomeText: >-
+          The Chancellor signs in Warsaw. The expellees march in protest, and some never forgive
+          him. But families may visit the villages they left, and Poland no longer needs Soviet
+          soldiers to feel safe from Germany.
+        effects: { world.tension: -5, DEU.stability: -3, POL.stability: 4, POL.alignmentStrength: -8, relations.DEU:POL: 25, relations.DEU:SUN: 5 }
+        setFlags: [neutral_germany_border_recognised]
+      - id: keep_open
+        label: Leave it to a peace treaty
+        description: >-
+          Repeat that only a final peace settlement can fix Germany's borders.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative in this world; it was the West German position for more than twenty years.
+        outcomeText: >-
+          Nothing changes on the map or on paper. Warsaw keeps its Soviet garrisons and its
+          suspicions, and every German election brings speeches about the lost East.
+        effects: { world.tension: 2, POL.alignmentStrength: 5, relations.DEU:POL: -15, relations.DEU:SUN: -5 }
+        setFlags: [neutral_germany_border_open]

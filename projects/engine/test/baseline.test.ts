@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { runBaseline, baselineAt, divergence, keyDivergences, countryDifferences } from '../src/baseline';
 import { createWorld, replay, endPhase } from '../src/game';
 import { findNextEvent } from '../src/scheduler';
+import { clone } from '../src/state';
 import { makeWorld } from './fixtures';
 import { fixtureContent } from './fixture-content';
 
@@ -121,7 +122,7 @@ describe('baselineAt', () => {
 describe('countryDifferences', () => {
   it('lists the countries that differ clearly from history, most different first, with only the values that do', () => {
     const history = makeWorld();
-    const player = structuredClone(history);
+    const player = clone(history);
     const [a, b, c] = Object.keys(history.countries) as [string, string, string];
     player.countries[a]!.economy -= 6;
     player.countries[b]!.stability -= 20;

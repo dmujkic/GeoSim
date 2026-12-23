@@ -85,6 +85,11 @@ events:
     requires: { not: { flag: iran_divided } }
     title: The Shah's last winter
     summary: A broad uprising has paralysed Iran. The American ambassador says the Shah cannot survive. Carter's advisers are split on what to do.
+    inYourWorld:
+      - if: { flag: oil_producer_deals_1973 }
+        text: >-
+          Since 1973 Washington has paid for steady oil with weapons and favours to the Shah. The crowds
+          know where his tanks were made.
     context:
       whyNow: >-
         By the end of 1978 the revolution against the Shah had become a broad uprising that paralysed the country.
@@ -111,6 +116,9 @@ events:
       - citation: 'Wikipedia, "Iran hostage crisis"'
         url: https://en.wikipedia.org/wiki/Iran_hostage_crisis
         accessed: 2026-12-22
+      - citation: 'National Security Archive, "The Intervention in Afghanistan and the Fall of Détente: A Chronology"'
+        url: https://nsarchive2.gwu.edu/carterbrezhnev/docs_intervention_in_afghanistan_and_the_fall_of_detente/fall_of_detente_chron.pdf
+        accessed: 2026-12-23
     codexLinks: [jimmy_carter, zbigniew_brzezinski, cyrus_vance, ruhollah_khomeini]
     review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md." }
     options:
@@ -190,6 +198,9 @@ events:
       - citation: 'Wikipedia, "Iranian revolution"'
         url: https://en.wikipedia.org/wiki/Iranian_revolution
         accessed: 2026-12-22
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1977–1980, Vol. XI, Part 1, Document 1 (Brzezinski to President Carter on the takeover of the embassy, 4 November 1979)'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v11p1/d1
+        accessed: 2026-12-23
     codexLinks: [jimmy_carter, henry_kissinger]
     review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md." }
     options:

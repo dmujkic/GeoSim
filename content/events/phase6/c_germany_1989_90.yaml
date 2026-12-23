@@ -1,5 +1,6 @@
 events:
   - id: berlin_wall_1989
+    slot: berlin_1989
     type: anchor
     window: { from: 1989-11, to: 1989-11 }
     location: { country: DDR, point: [13.38, 52.52] }
@@ -103,11 +104,12 @@ events:
         setFlags: [gdr_borders_sealed]
 
   - id: german_unification
+    slot: german_unity_1990
     type: anchor
     window: { from: 1990-07, to: 1990-07 }
     location: { country: SUN, point: [41.28, 43.56] }
     decider: SUN
-    requires: { all: [{ flag: gorbachev_leader }, { flag: berlin_wall_open }, { flag: germany_divided }, { flag: nato_founded }, { flag: west_germany_in_nato }] }
+    requires: { all: [{ flag: gorbachev_leader }, { any: [{ flag: berlin_wall_open }, { flag: gdr_border_open_1989 }] }, { flag: germany_divided }, { flag: nato_founded }, { flag: west_germany_in_nato }] }
     title: A united Germany in NATO?
     summary: >-
       East Germans have voted for parties that want unification, and Chancellor Kohl is coming to the Caucasus to settle the last
