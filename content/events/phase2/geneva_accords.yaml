@@ -1,5 +1,6 @@
 events:
   - id: geneva_accords
+    slot: geneva_1954
     type: anchor
     window: { from: 1954-07, to: 1954-07 }
     location: { country: VNM, point: [105.85, 21.03] }
@@ -83,5 +84,7 @@ events:
           The ceasefire holds and elections are set. Hồ Chí Minh's movement is the clear favourite to win them.
         effects: { FRA.stability: 3, VNM.stability: 10, world.decolonization: 8, world.tension: -2 }
         setFlags: [vietnam_unity_agreed]
+        later:
+          - { in: 24m, setCountry: { RVN: { alignment: east, alignmentStrength: 40, government: communist } } }
         endWar: first_indochina_war
         setCountry: { VNM: { alignment: east, alignmentStrength: 50, government: communist } }

@@ -263,6 +263,10 @@ events:
         text: >-
           Washington answered the nuclear alert of the 1960s by building more missiles, and Moscow has raced to
           match it. The negotiators are trying to cap far larger arsenals.
+      - if: { flag: us_arms_drive_1966 }
+        text: >-
+          America has been building missiles at full speed since 1966, and Moscow has raced to keep up.
+          Any limit must now cap far larger arsenals, and Nixon's generals ask why they should stop.
     context:
       whyNow: >-
         The Soviet Union has built up its intercontinental missiles to reach parity with the United States and

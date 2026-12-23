@@ -83,6 +83,14 @@ events:
         text: >-
           China has been opening its markets since Mao died. American companies are already in Beijing,
           and they are asking why there is no embassy.
+      - if: { flag: soviet_base_vietnam_1974 }
+        text: >-
+          Soviet warships have been based at Cam Ranh Bay since 1974. With a rival fleet to its south,
+          Beijing wants Washington's friendship badly.
+      - if: { flag: vietnam_lost_paracels }
+        text: >-
+          China took the last of the Paracel Islands from Vietnam in 1974, and Hanoi only protested. In
+          Taipei they ask what that says about promises to settle things peacefully.
     context:
       whyNow: >-
         In the spring of 1978 Carter decided to proceed with normalisation, and the head of the American liaison

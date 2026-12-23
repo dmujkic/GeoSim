@@ -76,4 +76,13 @@ chairmanship. The check cut colour no source gave (wine running out in the shops
 policy, added the case for Hua beside the party's verdict of 1981 and the victims named at the trial, and found that phase 6's
 transition already counted China's recovery. The sources disagree on two points, which the texts say or allow for: whether the radicals
 could have controlled a Central Committee meeting, and whether the arrests were entirely bloodless. The fixes were re-checked.
-All 28 phase 5 events are `ai-verified`.
+
+
+## A Vietnam without its war (content 0.13.0)
+
+Four variants across phases 2 to 5, `vietnam_promise_due` (1954), `vietnam_between_giants` (1960), `america_without_vietnam` (1966) and
+`paracels_1974`, for worlds where France made peace in Vietnam early. An independent agent that saw only the drafts, the guidelines
+and the sources checked every claim and traced every route that leads to each event. It found six claims that said more than their
+sources, six texts that were false on at least one route (such as who held the Paracels), and lines that were insensitive beside
+the famine in China and the uprisings in American cities. It also found that the map and the country values still showed a separate
+South Vietnam while France's truce held. All were fixed and re-checked. All 29 phase 5 events are `ai-verified`.

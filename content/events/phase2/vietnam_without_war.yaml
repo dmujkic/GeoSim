@@ -1,0 +1,90 @@
+events:
+  - id: vietnam_promise_due
+    slot: geneva_1954
+    type: variant
+    window: { from: 1954-07, to: 1954-07 }
+    location: { country: VNM, point: [105.85, 21.03] }
+    decider: FRA
+    requires: { all: [{ any: [{ flag: indochina_negotiated }, { flag: indochina_talks_1949 }] }, { not: { flag: indochina_war } }, { not: { flag: vietnam_independent } }] }
+    title: The promise falls due
+    summary: >-
+      In your world France talked with Hồ Chí Minh instead of fighting on, and put off the question of
+      independence. Vietnam will not wait any longer. What does Paris offer?
+    context:
+      whyNow: >-
+        In this world the truce in Vietnam has held for years, on a promise that the country's future
+        would be settled later. Hồ Chí Minh's government runs its own army and schools under a French
+        flag it no longer salutes. Crowds in Hanoi and Saigon are demanding a date.
+      actors: [the French government, Hồ Chí Minh, Phạm Văn Đồng]
+      background: >-
+        On 6 March 1946 France recognised the Democratic Republic of Vietnam as a free state with its
+        own government, parliament, army and finances, inside an Indochinese Federation and the French
+        Union. Whether the three parts of the country would be united was to be decided by the people.
+    historiansDebate: >-
+      This is a speculative variant. In real history the talks that followed the agreement of March 1946
+      broke down, because neither side would give way on independence or on the future of the south. The
+      French Union itself did not last: it was replaced by the French Community in 1958.
+    whatHappened: >-
+      This did not happen. In real history war broke out at the end of 1946 and lasted until 1954, when
+      the French garrison at Điện Biên Phủ fell and the Geneva Conference divided Vietnam at the 17th
+      parallel. The State of Vietnam, which France had set up against Hồ Chí Minh, became an equal
+      member of the French Union on 4 June 1954. Vietnam, Laos and Cambodia all left the Union that
+      year.
+    sources:
+      - citation: 'Wikipedia, "Ho–Sainteny agreement"'
+        url: https://en.wikipedia.org/wiki/Ho%E2%80%93Sainteny_agreement
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "French Union"'
+        url: https://en.wikipedia.org/wiki/French_Union
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "Dien Bien Phu and the Fall of French Indochina, 1954"'
+        url: https://history.state.gov/milestones/1953-1960/dien-bien-phu
+        accessed: 2026-12-23
+    codexLinks: [ho_chi_minh, french_union, viet_minh]
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md (a Vietnam without its war)." }
+    options:
+      - id: independence_now
+        label: Full independence at once
+        description: >-
+          Recognise a united, independent Vietnam and bring the last French soldiers home.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; in real history France refused this in 1946 and lost a war over it.
+        outcomeText: >-
+          The tricolour comes down in Hanoi and Saigon on the same morning. There are speeches,
+          tears and a trade treaty, and no shots are fired. Settlers in Algiers read the reports
+          with alarm.
+        effects: { FRA.stability: -3, VNM.stability: 10, VNM.economy: 3, RVN.stability: 5, world.decolonization: 7, world.tension: -2 }
+        setFlags: [vietnam_independent]
+        setCountry: { VNM: { alignment: nonaligned, alignmentStrength: 30, government: communist }, RVN: { alignment: nonaligned, alignmentStrength: 30, government: communist } }
+      - id: partner
+        label: Independence inside the French Union
+        description: >-
+          Recognise independence, but keep French bases, schools and firms, and a common currency.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; it carries the agreement of March 1946 to its end.
+        outcomeText: >-
+          Hanoi signs, and few there are happy with it. French teachers and engineers stay on, and
+          so do two naval bases. In Paris they call it a model; in Vietnam they call it a beginning.
+        effects: { FRA.stability: 2, FRA.economy: 2, VNM.stability: 5, VNM.economy: 5, RVN.economy: 3, world.decolonization: 4, world.tension: -1 }
+        setFlags: [vietnam_independent, vietnam_french_partner]
+        setCountry: { VNM: { alignment: nonaligned, alignmentStrength: 45, government: communist }, RVN: { alignment: nonaligned, alignmentStrength: 45, government: communist } }
+      - id: delay
+        label: Ask for five more years
+        description: >-
+          Offer new talks and new powers for local assemblies, and set no date.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; at the talks of 1946 France would not say when or how the south would vote on
+          its future.
+        outcomeText: >-
+          The strikes begin within a week. France holds on for two more years, sending police and
+          then paratroopers, before it gives up what it could have given away.
+        effects: { FRA.stability: -5, VNM.stability: -8, world.decolonization: -2, world.tension: 2 }
+        setFlags: [vietnam_kept_waiting]
+        later:
+          - in: 24m
+            setFlags: [vietnam_independent]
+            effects: { FRA.stability: -4, VNM.stability: 6, world.decolonization: 7 }
+            setCountry: { VNM: { alignment: east, alignmentStrength: 45, government: communist }, RVN: { alignment: east, alignmentStrength: 45, government: communist } }

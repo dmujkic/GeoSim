@@ -15,6 +15,10 @@ events:
         text: >-
           De Gaulle has kept France in NATO's integrated command, still demanding a share in leading the
           alliance. Paris insists on a say in any plan for allied control of nuclear weapons.
+      - if: { flag: us_arms_drive_1966 }
+        text: >-
+          With no war to pay for, Johnson put the money into missiles in 1966. Countries without the bomb
+          ask why they should give it up while the two giants build faster than ever.
     context:
       whyNow: >-
         By the mid-1960s there were five nuclear powers, or soon would be, and other advanced countries could build bombs
