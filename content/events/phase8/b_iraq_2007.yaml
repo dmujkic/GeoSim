@@ -48,7 +48,7 @@ events:
         url: https://en.wikipedia.org/wiki/Leslie_H._Gelb
         accessed: 2026-12-23
     codexLinks: [george_w_bush]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: surge
         label: Send more soldiers
@@ -123,7 +123,7 @@ events:
         url: https://en.wikipedia.org/wiki/Execution_of_Saddam_Hussein
         accessed: 2026-12-23
     codexLinks: [saddam_hussein]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: un_vote
         label: Bring in the UN, and let them vote

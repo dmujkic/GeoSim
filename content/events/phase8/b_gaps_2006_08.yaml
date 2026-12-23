@@ -40,7 +40,7 @@ events:
       - citation: 'Wikipedia, "2006 North Korean nuclear test"'
         url: https://en.wikipedia.org/wiki/2006_North_Korean_nuclear_test
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: scholars
         label: Leave it to the scholars
@@ -63,8 +63,8 @@ events:
       - id: statue
         label: Build a statue
         description: Put a bronze king on a bronze horse on the river, forty metres high, looking north.
-        requires: { not: { flag: korea_two_states_1994 } }
-        unavailableNote: The river on China's border belongs to the other Korean state.
+        requires: { not: { any: [{ flag: korea_two_states_1994 }, { flag: korea_gates_open }] } }
+        unavailableNote: The river on China's border is not Seoul's to build on.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -107,7 +107,7 @@ events:
       - citation: 'Wikipedia, "2006 North Korean nuclear test"'
         url: https://en.wikipedia.org/wiki/2006_North_Korean_nuclear_test
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: scholars
         label: Leave it to the scholars
@@ -115,7 +115,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; the real South Korea founded a research institute of its own.
         outcomeText: >-
-          The institute publishes its first volume after four years. It has two introductions. The lorries on the bridge are no longer searched, and at the football match between the two countries nobody is hurt.
+          The institute publishes its first volume after four years. It has two introductions. On the river the guards of both sides have begun to greet each other, and at the football match between the two countries nobody is hurt.
         effects: { PRK.economy: 3, relations.CHN:PRK: 12, world.tension: -1 }
         setFlags: [korea_and_china_scholars]
       - id: look_for_friends
@@ -186,7 +186,7 @@ events:
         url: https://en.wikipedia.org/wiki/Enlargement_of_NATO
         accessed: 2026-12-23
     codexLinks: [nato]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: let_them_in
         label: Let them in, all at once
@@ -194,7 +194,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The flags are raised on a rainy morning, and there are not enough poles. In Warsaw church bells ring. Moscow moves two armies, and buys a naval base in the Mediterranean.
+          The flags are raised on a rainy morning, and there are not enough poles. In Vilnius church bells ring. Moscow moves two armies, and buys a naval base in the Mediterranean.
         effects: { relations.SUN:USA: -25, relations.POL:USA: 20, relations.SUN:POL: -20, POL.stability: 4, world.tension: 6, world.nuclearRisk: 3 }
         setFlags: [nato_late_door]
       - id: belt_of_treaties
@@ -229,6 +229,8 @@ events:
     inYourWorld:
       - if: { flag: maidan_cleared_2004 }
         text: Ukraine's government shot its way to power in 2004 and does not want to join anything. The Georgians have come without their neighbours.
+      - if: { flag: orange_revolution }
+        text: Ukraine would like to join too, and has been asked to wait. The Georgians would not wait.
       - if: { flag: germany_neutral_1952 }
         text: Germany has been neutral since 1952. On the map the alliance has a hole in the middle, and Georgia would be a dot at the edge.
       - if: { flag: united_germany_western }
@@ -254,7 +256,7 @@ events:
         url: https://en.wikipedia.org/wiki/Russo-Georgian_War
         accessed: 2026-12-23
     codexLinks: [nato, mikheil_saakashvili]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: one_day
         label: Promise it for one day

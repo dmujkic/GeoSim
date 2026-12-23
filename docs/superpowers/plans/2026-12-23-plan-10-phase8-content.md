@@ -6,7 +6,7 @@
 **Goal:** Make phase 8 (January 2002 to December 2011) playable from history or as a continuation of a phase 7 world: about 30 researched events, a storyline for
 worlds where September 11 never happened, the surviving Union carried on, encyclopedia entries and a 2002–2011 map. Same rules as before: consequences, sources, independent fact-check.
 
-**Status:** tasks 1 and 2 (batch A, content 0.18.0) are done; the release waits for the owner's word. Batch B is next. Baseline: `main` at content 0.17.0, 276 events.
+**Status:** tasks 1 to 3 are done: batch A is released (0.18.0), batch B (0.19.0) waits for the owner's word. Batch C is next. Baseline: `main` at content 0.17.0, 276 events.
 
 ## Decisions of the owner (2026-12-23)
 
@@ -176,7 +176,7 @@ fourth where one was seriously argued for.
 
 ### Task 2: Batch A (2002–2004) with W1–W3, U8, Q2, I2, K2
 - [x] Research and draft; `content:check`; two independent fact-check agents; fixes; re-check; simulate 200 games at 70% and 45%.
-- [ ] Release as 0.18.0 once the owner asks for it.
+- [x] Release as 0.18.0 once the owner asks for it.
 
 **Batch A as built:** 9 anchors and echoes (events 1–9; the vote in the Commons and Iraq's army follow only from the invasion) and 10 variants: `surplus_2002` (W1 and W3 in one), `hunters_2002` (September 11 without a war in Afghanistan),
 `iraq_ageing_2003` (W2 and Q2), `union_oil_2004` (U8), `one_india_2002` (I2), four Koreas (K2: `korea_no_deal_2003`, `one_korea_2003`, `korea_free_choice_2003`, `korea_fence_2003`) and `kiev_and_the_union_2004`.
@@ -187,7 +187,16 @@ fourth where one was seriously argued for.
   `britain_*` (24), `korea_*` (14), `libya_*` (24), `darfur_*`, `orange_revolution`, `maidan_cleared_2004` and `ukraine_federation_2004` (17, 18), `union_oil_*` (U9, N2), `america_*_2002` (19, W4), `kashmir_*` (a later crisis).
 
 ### Task 3: Batch B (2005–2008) with M2, Y2, N2, U9
-- [ ] The same, 0.19.0.
+- [x] The same, 0.19.0 (the release waits for the owner's word).
+
+**Batch B as built:** 8 anchors (events 10 and 12–18) and 10 variants: `holy_land_2005` (M2), `korea_afterwards_2006`, `old_kingdom_2006` and `old_kingdom_north_2006` (other Koreas), `iraq_without_war_2007`, `balkans_2008` (Y2),
+`shield_and_union_2007` (N2), `western_door_2008`, `georgia_knocks_2008` and `caucasus_union_2008` (U9).
+
+- **Event 11, France's vote on Europe, is left out:** no official source is reachable and little follows from it.
+- In 240 simulated games every world has at least 6 events in these four years (history 8). Two gaps are deliberate: no war in Lebanon in 2006 without Israel, the war of 1982 or the Islamic Republic; no NATO question where there is no NATO, or where the Union still holds Poland.
+- Tension along history goes from 70 to 76. Diverged games end with a median of about 60, one in ten above 90: batch C needs events that ease it.
+- **Batch C must read these choices** (`content:check` lists them): `georgia_*` and `nato_*_2008`, `iraq_surge_2007`, `iraq_leaving_2007`, `iraq_three_regions` and the Iraq without a war (27), `kosovo_*` and `belgrade_*`, `gaza_*`, `holy_land_*` and `lebanon_*` (24, 25), `korea_*` of 2006, `shield_*`, `aceh_*`.
+- `content:check` explores the phases on several threads now (`explore-all.ts`): about 40 seconds instead of 65 on four cores, with the same findings.
 
 ### Task 4: Batch C (2008–2011) with E1 and W4
 - [ ] The same, and the new epilogue, 0.20.0.
