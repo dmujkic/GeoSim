@@ -5,7 +5,7 @@ events:
     window: { from: 1989-08, to: 1989-08 }
     location: { country: HUN, point: [16.6, 47.68] }
     decider: HUN
-    requires: { all: [{ flag: gorbachev_leader }, { flag: germany_divided }] }
+    requires: { all: [{ flag: gorbachev_leader }, { flag: germany_divided }, { not: { flag: hungary_neutral } }] }
     title: Hungary's open border
     summary: >-
       Thousands of East Germans are camped in Hungary, hoping to reach Austria. East Berlin wants them sent

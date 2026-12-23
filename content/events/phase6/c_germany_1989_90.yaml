@@ -11,6 +11,12 @@ events:
       East Germans are fleeing by the thousand through Czechoslovakia, and hundreds of thousands are marching at
       home. Egon Krenz's Politburo must decide whether to let its people go.
     inYourWorld:
+      - if: { flag: prague_trains_1989 }
+        text: Trains have been taking East Germans from Prague to the West since September. Every one that leaves fills the next.
+      - if: { flag: prague_refugees_returned }
+        text: Prague sent the summer's refugees back to East Germany. They have brought their anger home with them.
+      - if: { flag: prague_garden_waits }
+        text: Thousands of East Germans are still camping in the garden of the West German embassy in Prague, and nobody has told them when it will end.
       - if: { flag: hungary_returns_refugees }
         text: >-
           Hungary sent the summer's refugees back to East Germany. The road through Austria is shut, and the

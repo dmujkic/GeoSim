@@ -1,0 +1,67 @@
+events:
+  - id: prague_embassy_1989
+    slot: bloc_1989
+    type: variant
+    window: { from: 1989-09, to: 1989-09 }
+    location: { country: CSK, point: [14.4, 50.09] }
+    decider: CSK
+    requires: { all: [{ flag: gorbachev_leader }, { flag: germany_divided }, { flag: hungary_neutral }] }
+    title: The garden of the embassy
+    summary: >-
+      Thousands of East Germans have climbed the fence of the West German embassy in Prague and are camping in its garden. East Berlin wants them
+      back. The Czechoslovak leaders must decide what to do with them.
+    inYourWorld:
+      - if: { flag: solidarity_kept_banned }
+        text: In Poland the party refused to bring Solidarity back, and the country is sinking into strikes. In Prague they do not want to be next.
+      - if: { flag: poland_free_elections_1989 }
+        text: Poland held free elections this year, and the communists were routed. In Prague the party counts its friends.
+      - if: { flag: tiananmen_dialogue }
+        text: In the spring China's leaders talked with their protesting students instead of sending in the army. Hardliners across the bloc have lost an example to point to.
+    context:
+      whyNow: >-
+        In your world Hungary has been neutral since 1956, and the bloc has guarded its border with Hungary as closely as the one with Austria. So this summer's refugees have come to Prague,
+        the last capital that an East German can reach without a visa. It has begun to rain, and there are children in the tents.
+      actors: [the Czechoslovak communist party, Erich Honecker, Helmut Kohl, Mikhail Gorbachev]
+    historiansDebate: >-
+      This is a speculative variant. In real history the way out through Hungary came first, and the crowd in Prague followed. How much either of them did to bring down the East German state, beside the
+      demonstrations at home, is weighed differently by historians.
+    whatHappened: >-
+      This did not happen in this way. Soviet troops crushed the Hungarian revolution in 1956, and Hungary stayed in the bloc. In the autumn of 1989 East Germans fled to the West through Hungary, and through Prague as well. Between 1 and
+      8 October fourteen trains took 12,000 of them from Prague across East Germany to the West.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
+        url: https://history.state.gov/milestones/1989-1992/fall-of-communism
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Peaceful Revolution"'
+        url: https://en.wikipedia.org/wiki/Peaceful_Revolution
+        accessed: 2026-12-23
+    codexLinks: [mikhail_gorbachev, helmut_kohl, erich_honecker]
+    review: { status: draft }
+    options:
+      - id: let_trains_go
+        label: Put them on trains to the West
+        description: Agree with Bonn on special trains, and be rid of the tents.
+        plausibility: speculative
+        plausibilityNote: Speculative in this form; trains took the refugees from Prague to West Germany in real history.
+        outcomeText: >-
+          The trains leave at night, with the lights off. By morning the garden is empty, and by evening it is full again. In the streets around the embassy stand hundreds of small cars with the keys still in them.
+        effects: { CSK.freedom: 5, CSK.alignmentStrength: -10, DDR.stability: -10, relations.CSK:DEU: 10, relations.CSK:DDR: -15 }
+        setFlags: [prague_trains_1989]
+      - id: hand_over
+        label: Send them home
+        description: Close the streets around the embassy, and return everyone who is caught to East Germany.
+        plausibility: speculative
+        plausibilityNote: Speculative; it is what East Berlin wanted from its neighbours in real history.
+        outcomeText: >-
+          The police close the streets in one night. The families in the garden stay where they are, and those outside it are driven back over the border in buses. The pictures of a father lifting a child over the fence are seen everywhere except in Prague.
+        effects: { CSK.stability: -5, CSK.freedom: -3, relations.CSK:DEU: -15, relations.CSK:DDR: 5, DDR.stability: -3 }
+        setFlags: [prague_refugees_returned]
+      - id: wait
+        label: Leave it to the two Germanys
+        description: Let the Red Cross bring blankets, and wait for Bonn and East Berlin to agree.
+        plausibility: speculative
+        plausibilityNote: Speculative; Hungary at first left the question to the two German states in real history.
+        outcomeText: >-
+          The two German governments do not agree. The garden turns to mud, and on Sundays the people of Prague come to look, bring soup, and talk to each other more openly than they have for years.
+        effects: { CSK.stability: -4, CSK.freedom: 2, DDR.stability: -4 }
+        setFlags: [prague_garden_waits]
