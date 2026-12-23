@@ -6,7 +6,7 @@
 **Goal:** Make phase 8 (January 2002 to December 2011) playable from history or as a continuation of a phase 7 world: about 30 researched events, a storyline for
 worlds where September 11 never happened, the surviving Union carried on, encyclopedia entries and a 2002–2011 map. Same rules as before: consequences, sources, independent fact-check.
 
-**Status:** all tasks are done. Batches A (0.18.0) and B (0.19.0) are released; batch C (0.20.0) waits for the owner's word. Baseline: `main` at content 0.17.0, 276 events.
+**Status:** all tasks are done. Released as 0.18.0, 0.19.0 and 0.20.0. Baseline: `main` at content 0.17.0, 276 events.
 
 ## Decisions of the owner (2026-12-23)
 
@@ -199,7 +199,7 @@ fourth where one was seriously argued for.
 - `content:check` explores the phases on several threads now (`explore-all.ts`): about 40 seconds instead of 65 on four cores, with the same findings.
 
 ### Task 4: Batch C (2008–2011) with E1 and W4
-- [x] The same, and the new epilogue, 0.20.0 (the release waits for the owner's word).
+- [x] The same, and the new epilogue, 0.20.0.
 
 **Batch C as built:** 11 anchors (events 19–27, the arms treaty of 2010 and South Sudan from the reserve), 6 variants (`kandahar_2009`, `union_summit_2010`, `own_money_2010` (E1), `iraq_spring_2011`, `union_square_2011`, `last_evening_2011` (W4)) and
 one systemic event (`false_alarm_2009`, at a tension of 80 or more). The second systemic event, an attack nobody claims, is left out: it would have raised tension where there is too much already.

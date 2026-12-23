@@ -1,0 +1,90 @@
+# Plan 11: Living history
+
+**Asked for by the owner on 2026-12-23:** "The game needs to be reactive to everything that happens, ideally much of the history should be able to get completely rewritten. You would have to come up with realistic outcomes that create new circumstances for new events."
+
+**Status:** proposed; waits for the owner's word. Baseline: `main` at content 0.20.0, 331 events.
+
+## Where the game stands (measured on 0.20.0)
+
+70 simulated games per row. "Random" picks any open option every time.
+
+| Of history's own events, how many still happen | 1945–49 | 1950–55 | 1956–62 | 1963–72 | 1973–79 | 1980–91 | 1992–2001 | 2002–11 |
+|---|---|---|---|---|---|---|---|---|
+| Decisions follow history with 70% | 95% | 81% | 86% | 84% | 84% | 86% | 76% | 70% |
+| 45% | 93% | 74% | 77% | 71% | 78% | 77% | 59% | 53% |
+| Random | 86% | 56% | 64% | 59% | 67% | 64% | 40% | 40% |
+
+- **82 of history's 208 events happened in every random game**, among them the invasion of Afghanistan, the Falklands, Yugoslavia's wars and Lehman. 72 have no condition at all.
+- Of 862 choices, 305 change what happens later, 368 change a sentence, 55 a closing text, 134 nothing (nearly all of these are history's own).
+- Only ten numbers are ever asked about. Eight to ten values of stability or economy stand at 5 or less at the end of a late phase, and nothing follows from most of them.
+
+## Aim
+
+A big change removes what depended on it and creates something new. Measured in the same way:
+
+1. In random games at most **35%** of history's events still happen from 1963 on (now 40–67%), and at most 60% at 45%.
+2. No more than **20** of history's 208 events happen in every random game, and each of them for a stated reason (Chernobyl's reactor does not ask who governs Bonn).
+3. A country at the edge (stability or economy at 10 or less, for a year) always gets an event or an ending of its own.
+4. Playing history stays exactly history.
+5. Everything stays explainable: each new event says what in *your* world caused it, and names the real cases it is modelled on.
+
+## How
+
+### 1. Reactive events ("templates")
+One hand-written event that can happen to any country, or any two, that fit its conditions: `{country}` and `{neighbour}` are filled in by the engine. First set: a coup, a revolution, a state bankruptcy, a change of sides, a border war, a new nuclear power, a secession, a superpower's client asking for help, a disarmament conference, an arms race that somebody cannot pay for.
+
+- **Realistic:** each is drawn from two or three real cases with sources. "What really happened" tells those cases, so a new event still teaches history.
+- **Not repetitive:** each has several texts by kind of country (ally, neutral, colony, one-party state), a limit per phase and a pause per country.
+- **Consequences:** a coup changes the government, a change of sides changes the alliance on the map, a border war is a war. Later events ask about these facts, not about who caused them.
+- The engine stays deterministic: no dice. The same choices give the same world.
+
+### 2. A world that moves by itself
+Small yearly rules, few and visible: an economy in ruins lowers stability; a stable, growing country recovers; tension fades when nothing feeds it. This also ends the high tension that builds up from the 1950s on.
+
+### 3. Events need their causes
+All 208 events of history get the causes that historians name as conditions. No communist government in Kabul, no Soviet invasion; no junta in Argentina, no Falklands war. Where a cause is missing, something else happens in its place: a template, or an event of its own.
+
+### 4. New storylines
+For the largest forks, chains of five to eight events in which each decision leads to the next, to the end of the game if need be. Candidates, by how often they occur and how much follows from them:
+
+| Fork | What the line is about |
+|---|---|
+| The atom under international control (1946) | who inspects, who cheats, a world without an arms race |
+| No NATO | a Europe that defends itself, or does not |
+| Germany united and neutral | the richest country between two blocs |
+| China without the People's Republic, or in two halves | the other great power of Asia |
+| Korea united, north or south | the frontier on the Yalu |
+| India never partitioned | the largest state on earth as a third force |
+| No Israel, or another map of Palestine | what the region quarrels about instead |
+| The Union survives | reform, war or slow decay to 2011 |
+
+### 5. Let the player feel it
+- **"Because of you":** every event that history did not have names the decision that led to it, with its year.
+- **After a decision:** a line when it has made an event of history impossible ("The Berlin Wall will not be built").
+- **A family tree of your world** in the report: which decision led to which.
+
+## Order
+
+| Release | Content | Why in this order |
+|---|---|---|
+| **0.21.0** | The engine for templates, yearly rules, "because of you"; the first six templates; the ten dead ends | the player notices it at once, in every phase |
+| **0.22.0** | Causes for history's events, 1945–1979; four more templates | history can now fall away without leaving holes |
+| **0.23.0** | The same for 1980–2011; the lines "The Union survives" and "Germany united and neutral" | the forks that most games meet |
+| **0.24.0** | The other storylines, two or three at a time | each can be released on its own |
+| **0.25.0** | The family tree, a full reading, balance | |
+
+Each release goes through the same steps as before: sources, draft, two independent fact-checks, re-check, simulation of 200 and more games, tests, and the owner's word.
+
+## Rules for invented history
+
+- **Every step must follow from something in the world**, and from how states really behaved in like cases. The note under an option names the case or says "speculative".
+- **No invented crimes by real, living people.** Real people act only where they really were in office or plausibly could be, and only in ways that fit their public record. Otherwise the text speaks of "the president" or "the new government".
+- **No atrocity as a reward**, no invented numbers of dead given as fact.
+- **The real history stays visible** beside every event: that is what the game is for.
+
+## Risks
+
+- **Generic events can feel generic.** Hence several texts, limits, and a trial of the first six with the owner before more are written.
+- **Too many worlds to check.** `content:check` must play templates too. It takes 23 seconds now and should stay under a minute.
+- **Holes.** If causes fall away faster than new events arrive, late phases get empty. Every release measures that no world has fewer events than now.
+- **Old saves** hold a list of choices. A game begun before a release may not fit the new events; to be settled in the first release (keep playing the old content, or say so clearly).
