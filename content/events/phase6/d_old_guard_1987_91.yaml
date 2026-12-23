@@ -240,7 +240,7 @@ events:
     title: The bloc a year on
     summary: >-
       A year after Moscow decided how to hold Eastern Europe together, prices are rising, debts are unpaid and
-      workers are striking again. Warsaw and Budapest ask Moscow what they may do.
+      workers are striking again. Warsaw and other capitals ask Moscow what they may do.
     inYourWorld:
       - if: { flag: bloc_held_by_force_1989 }
         text: >-
@@ -255,9 +255,8 @@ events:
     context:
       whyNow: >-
         The communist governments of Eastern Europe are in economic trouble: East Germany's economy is collapsing
-        and Poland's has been crippled by strikes. In this world no reformer sits in the Kremlin, but the party leaders in Poland and Hungary say
-        they cannot rule much longer without some deal with their people.
-      actors: [the Soviet Politburo, the Polish communist party, the Hungarian communist party, the Polish opposition]
+        and Poland's has been crippled by strikes. In this world no reformer sits in the Kremlin, but the party leaders in Poland say they cannot rule much longer without some deal with their people.
+      actors: [the Soviet Politburo, the Polish communist party, the other ruling parties of the bloc, the Polish opposition]
     historiansDebate: >-
       This is a speculative variant. In real history the round table talks in Poland in 1989 led to elections in
       which Solidarity won a crushing victory, and the Office of the Historian links East Germans' flight to the
@@ -284,11 +283,11 @@ events:
         setFlags: [bloc_tightened_1990]
       - id: round_tables
         label: Let them talk to the opposition
-        description: Allow Warsaw and Budapest to negotiate with their opponents, legalise opposition groups and hold partly free elections.
+        description: Allow Warsaw and other capitals to negotiate with their opponents, legalise opposition groups and hold partly free elections.
         plausibility: speculative
         plausibilityNote: Speculative; it is what Poland and Hungary did in real history in 1989, here allowed a year later by an old-guard Kremlin.
         outcomeText: >-
-          Round tables open in Warsaw and Budapest. The parties keep the key ministries, for now, but opposition
+          Round tables open in Warsaw and, one after another, in other capitals. The parties keep the key ministries, for now, but opposition
           deputies take their seats and the censors fall silent.
         effects: { world.tension: -3, POL.freedom: 10, HUN.freedom: 10, POL.stability: 3, HUN.stability: 2, SUN.stability: -2, relations.SUN:USA: 5 }
         setFlags: [bloc_round_tables_1990]
@@ -336,7 +335,7 @@ events:
       - if: { flag: bloc_tightened_1990 }
         text: Eastern Europe is still held down by force, and its garrisons tie up much of the army.
       - if: { flag: bloc_round_tables_1990 }
-        text: Opposition deputies now sit in the parliaments of Warsaw and Budapest. The Baltic crowds ask why not here.
+        text: Opposition deputies now sit in the parliaments of Warsaw and other capitals. The Baltic crowds ask why not here.
       - if: { flag: bloc_released_1990 }
         text: Eastern Europe has gone its own way. Baltic leaders say that if Warsaw may leave, so may they.
     context:

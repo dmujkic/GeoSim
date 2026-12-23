@@ -74,7 +74,7 @@ events:
       In your world the separate elections of 1948 were never held. Korea is still cut in two along the 38th parallel, by two administrations that no one meant to last. Seoul must decide whether to end it.
     inYourWorld:
       - if: { flag: korea_us_alone }
-        text: America fought a war here in the 1950s without the UN. The line where the shooting stopped is still the only border.
+        text: America fought a war here in the 1950s without the UN. When the shooting stopped, the country was still cut in two.
     context:
       whyNow: >-
         The men who drew the line in 1945 have long left office. Those who were separated from their families are old. The north is hungry, the south is richer than it was, and for once both sides have asked for a meeting in the same month.
@@ -204,7 +204,7 @@ events:
       In your world India was never divided, and so it borders on Afghanistan. After eighteen years of war hundreds of thousands of Afghans live in tents on the Indian side. Delhi must decide what to do about the war next door.
     inYourWorld:
       - if: { flag: soviet_afghan_war }
-        text: Moscow's soldiers crossed into Afghanistan in 1979. What they left behind, and what is still there, stands between Delhi and every plan for peace.
+        text: Moscow's soldiers crossed into Afghanistan in 1979 and are still fighting there. No plan for peace can pass them by.
       - if: { all: [{ not: { flag: soviet_union_dissolved } }, { not: { flag: soviet_afghan_war } }] }
         text: The Union in Moscow still sends fuel and shells to Kabul, and it would like Delhi to look the other way.
       - if: { flag: soviet_union_dissolved }
@@ -239,6 +239,12 @@ events:
           It lasts five months. What comes out is a council of old men with very little power, but one that every side has sworn to. The shelling of Kabul stops.
         effects: { AFG.stability: 12, AFG.freedom: 5, IND.stability: 1, world.tension: -2 }
         setFlags: [afghan_peshawar_council]
+        branches:
+          - if: { flag: soviet_afghan_war }
+            outcomeText: >-
+              It lasts five months, and Moscow sends a general who says little. What comes out is a council of old men that every side has sworn to, and a date for the last Soviet soldier to go home. The shelling of Kabul stops.
+            clearFlags: [soviet_afghan_war]
+            setFlags: [soviet_withdrawal_afghanistan]
         setCountry: { AFG: { government: council of elders } }
       - id: close_frontier
         label: Close the frontier
@@ -272,7 +278,7 @@ events:
     requires: { var: COD.government, eq: parliamentary republic }
     title: The camps at Goma
     summary: >-
-      In your world the Congo kept its parliament, and Mobutu never ruled it. But since the genocide in Rwanda more than a million Rwandans have lived in camps on its soil, with the killers among them. Rwanda's army threatens to come in after the killers.
+      In your world the Congo kept its parliament, and Mobutu never ruled it. But since the genocide in Rwanda more than a million Rwandans have lived in camps on its soil, with the killers among them. Rwanda's army threatens to come in after those men.
     context:
       whyNow: >-
         Armed men rule the camps, take their share of the food and raid Rwanda at night. Rwanda says that its patience is over. The parliament in Kinshasa is a thousand miles away, and its army has not been paid in full for a year.
@@ -338,7 +344,7 @@ events:
       - if: { flag: nixon_china }
         text: Nixon went to China in 1972 and shook Mao's hand. The embassy that was to follow was put off by one president after another.
       - if: { not: { flag: nixon_china } }
-        text: No American president has ever been to China since Mao took power. The two governments talk through ambassadors in Warsaw, when they talk.
+        text: No American president has been to China since Mao took power. The two governments talk in Warsaw, when they talk.
       - if: { flag: taiwan_vote_postponed }
         text: Taiwan put off its first vote for a president in 1996 because Washington asked. It has been held at last, and nobody there has forgotten.
       - if: { flag: us_envoy_beijing_1996 }
