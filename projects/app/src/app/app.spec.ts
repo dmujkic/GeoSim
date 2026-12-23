@@ -402,4 +402,20 @@ describe('App', () => {
     expect(el.querySelector('.save-list')).toBeNull();
     expect(document.activeElement).toBe(el.querySelector('h1'));
   });
+
+  it('calls a country by the name it has in the player\'s world', async () => {
+    const countries = testContent.countries.map((c) => (c.id === 'USA' ? { ...c, renamed: [{ ifFlag: 'germany_divided', name: 'America' }] } : c));
+    stubFetch({ ...routes, 'content/': () => new Response(JSON.stringify({ ...testContent, countries })) });
+    const { fixture, el } = await render();
+    byText(el, 'Begin in September 1945').click();
+    await fixture.whenStable();
+    expect(el.querySelector('.decider')?.textContent).not.toContain('America');
+    (el.querySelector('.option') as HTMLButtonElement).click(); // sets germany_divided
+    await fixture.whenStable();
+    byText(el, 'Confirm').click();
+    await fixture.whenStable();
+    byText(el, 'Continue').click();
+    await fixture.whenStable();
+    expect(el.querySelector('.decider')?.textContent).toContain('America');
+  });
 });

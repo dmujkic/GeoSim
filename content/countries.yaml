@@ -3,8 +3,8 @@ countries:
   - { id: SUN, name: Soviet Union }
   - { id: GBR, name: United Kingdom }
   - { id: FRA, name: France }
-  - { id: DEU, name: West Germany }
-  - { id: DDR, name: East Germany }
+  - { id: DEU, name: West Germany, renamed: [{ ifFlag: germany_neutral_1952, name: Germany }, { ifFlag: germany_unified, name: Germany }] }
+  - { id: DDR, name: East Germany, renamed: [{ ifFlag: germany_neutral_1952, name: Eastern Germany }, { ifFlag: germany_unified, name: Eastern Germany }] }
   - { id: ITA, name: Italy }
   - { id: NLD, name: Netherlands }
   - { id: POL, name: Poland }

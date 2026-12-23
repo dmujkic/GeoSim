@@ -49,6 +49,7 @@ export function validateContent(b: ContentBundle): Issue[] {
   const checkFlag = (flag: string, where: string, eventId?: string) => {
     if (!flagIds.has(flag)) error(`${where}: unknown flag "${flag}"`, eventId);
   };
+  for (const c of b.countries) for (const r of c.renamed ?? []) checkFlag(r.ifFlag, `Country "${c.id}"`);
   const firstPhase = new Map(b.countries.map((c) => [c.id, c.fromPhase ?? 1]));
   /** The phase of the event or phase start being checked, so that countries of later phases are rejected. */
   let currentPhase: number | undefined;

@@ -98,7 +98,7 @@ export class DialogOutlet {
   }
 
   protected details(countryId: string): CountryDetails | null {
-    const content = this.game.content();
+    const content = this.game.worldContent();
     const world = this.game.world();
     return content && world ? countryDetails(content, world, countryId) : null;
   }

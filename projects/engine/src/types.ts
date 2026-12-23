@@ -220,6 +220,8 @@ export interface FlagDef {
 export interface CountryInfo {
   id: string;
   name: string;
+  /** Names it goes by in worlds with a flag (a united Germany is no longer "West Germany"); the first that applies wins. */
+  renamed?: { ifFlag: string; name: string }[];
   /** The first phase in which the country exists (default 1). */
   fromPhase?: number;
 }
