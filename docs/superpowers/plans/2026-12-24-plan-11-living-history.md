@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-23:** "The game needs to be reactive to everything that happens, ideally much of the history should be able to get completely rewritten. You would have to come up with realistic outcomes that create new circumstances for new events."
 
-**Status:** approved by the owner on 2026-12-23. 0.21.0 is built and waits for the owner's word. Baseline: `main` at content 0.20.0, 331 events.
+**Status:** approved by the owner on 2026-12-23. 0.21.0 is released; 0.22.0 is built and waits for the owner's word. Baseline: `main` at content 0.20.0, 331 events.
 
 ## Where the game stands (measured on 0.20.0)
 
@@ -83,6 +83,15 @@ For the largest forks, chains of five to eight events in which each decision lea
 - **Saves** remember the rules they were begun under (`WORLD_RULES`). 480 saves of 0.20.0 were replayed, and all load; they are played on without the living world until their phase ends.
 - **The ten dead ends** are gone. The living events are read by the treaty on non-proliferation, Helsinki, the arms treaty of 2010 and the closing report.
 - **For 0.22.0:** history's events still happen as often as before. The templates change governments and sides, so causes written as conditions will find them.
+
+**0.22.0 as built**
+
+- **Eight events of 1960–1979 need their causes**, and nine others stand in their place: `old_friends_1960`, `cuba_between_1961`, `china_steady_1966`, `closed_door_1971`, `chile_vote_1973`, `kabul_holds_1978`, `tehran_votes_1978`, `river_without_war_1980`, `road_through_kabul_1984`.
+- **What one decision does, with history followed otherwise:** backing Daoud in 1973 removes 15 later events (the Soviet invasion, the Taliban, September 11, the war in Iraq); supporting Mosaddegh 13; keeping silent about Stalin 8.
+- **Four more templates:** an old map, a province that wants to vote, a bill for missiles that cannot be paid, quiet years.
+- **Where history falls silent, the world speaks more often:** two living events per phase, and one more for every three of history's events that have not come up, up to six.
+- **Saves are believed.** A save made with other content is followed as it stands: what the player decided has happened. In tests every save of 0.20.0 and 0.21.0 loads, can be played on, and loads again the same. This holds for later releases too.
+- **Not reached yet:** with random choices about half of history's events from 1963 to 1991 still happen (aim: a third), and 74 always do. 0.23.0 goes on with 1980–2011.
 
 Each release goes through the same steps as before: sources, draft, two independent fact-checks, re-check, simulation of 200 and more games, tests, and the owner's word.
 

@@ -28,7 +28,7 @@ events:
         url: https://en.wikipedia.org/wiki/1973_Chilean_coup_d%27%C3%A9tat
         accessed: 2026-12-23
     codexLinks: [salvador_allende, augusto_pinochet]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: give_the_speech
         label: Give the speech
@@ -91,7 +91,7 @@ events:
       - citation: 'Wikipedia, "Mohammad Daoud Khan"'
         url: https://en.wikipedia.org/wiki/Mohammad_Daoud_Khan
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: trial_and_reform
         label: Put them on trial, and begin the reforms
@@ -138,7 +138,7 @@ events:
       - if: { flag: iran_mosaddegh_supported }
         text: Washington helped Mosaddegh to a deal in 1953. His portrait hangs in every school, and every party says that it is his heir.
       - if: { flag: iran_no_coup }
-        text: Washington stayed out of Iran's quarrels in 1953. The oil boycott ended slowly, and after the clergy the communists are the best organised marchers.
+        text: Washington refused a coup in 1953. The oil boycott ended slowly, and after the clergy the communists are the best organised marchers.
       - if: { flag: abadan_seized }
         text: British troops seized the refinery at Abadan in 1951. The day on which they left is a national holiday, and the only one that all parties celebrate.
       - if: { flag: iran_oil_deal }
@@ -162,7 +162,7 @@ events:
         url: https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi
         accessed: 2026-12-23
     codexLinks: [mohammad_mosaddegh, ruhollah_khomeini]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: share_the_oil
         label: Pay the oil money out

@@ -34,7 +34,7 @@ events:
       - citation: 'Wikipedia, "On the Cult of Personality and Its Consequences"'
         url: https://en.wikipedia.org/wiki/On_the_Cult_of_Personality_and_Its_Consequences
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: share_the_bomb
         label: Give him the bomb
@@ -73,7 +73,7 @@ events:
     requires: { all: [{ flag: castro_cuba }, { flag: cuba_trade_kept }] }
     title: Sugar and beards
     summary: >-
-      America went on buying Cuba's sugar, and Castro went on giving speeches about America. He has not joined Moscow, and he has not held an election. The CIA has had a plan to overthrow him since last March, and exiles to carry it out. President Kennedy, three months in office, wants to know what else there is.
+      America went on buying Cuba's sugar, and Castro went on giving speeches about America. He has not joined Moscow, and he has not held an election. The CIA has had a plan to overthrow him for a year, and exiles to carry it out. President Kennedy, three months in office, wants to know what else there is.
     inYourWorld:
       - if: { flag: guatemala_coup }
         text: In 1954 the CIA helped to overthrow the government of Guatemala. Castro's friend Ernesto Guevara was there, and has told him how it was done.
@@ -101,7 +101,7 @@ events:
         url: https://en.wikipedia.org/wiki/Che_Guevara
         accessed: 2026-12-23
     codexLinks: [fidel_castro, john_f_kennedy]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: treaty_with_castro
         label: Make a treaty with him
