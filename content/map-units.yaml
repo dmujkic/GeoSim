@@ -173,12 +173,15 @@ units:
   - { gwcode: 345, country: YUG }  # Yugoslavia
   # Macedonia, which the map data starts in November 1991: drawn as Yugoslavia until 1992, and after that where it stayed
   - { gwcode: 343, from: 1992-01, ifFlag: yugoslav_wars, name: Macedonia }
+  - { gwcode: 343, from: 1992-06, ifFlag: yugoslavia_peaceful_divorce, name: Macedonia }
   - { gwcode: 343, country: YUG, from: 1991-12, name: Macedonia }
   # Croatia and Bosnia, from May 1992 in the map data: their own states where war broke Yugoslavia up. Slovenia left in
   # every world, so it has no entry.
   - { gwcode: 344, from: 1992-01, ifFlag: yugoslav_wars }  # Croatia
+  - { gwcode: 344, from: 1992-06, ifFlag: yugoslavia_peaceful_divorce }
   - { gwcode: 344, country: YUG, from: 1992-01 }
   - { gwcode: 346, country: BIH, from: 1992-01, ifFlag: yugoslav_wars, name: Bosnia and Herzegovina }  # Bosnia and Herzegovina
+  - { gwcode: 346, country: BIH, from: 1992-06, ifFlag: yugoslavia_peaceful_divorce, name: Bosnia and Herzegovina }
   - { gwcode: 346, country: YUG, from: 1992-01, name: Bosnia and Herzegovina }
   - { gwcode: 350, country: GRC }  # Greece
   - { gwcode: 640, country: TUR }  # Turkey

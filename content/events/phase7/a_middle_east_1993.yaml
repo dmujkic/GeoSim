@@ -1,0 +1,223 @@
+events:
+  - id: oslo_1993
+    slot: oslo_1993
+    type: anchor
+    window: { from: 1993-08, to: 1993-08 }
+    location: { country: ISR, point: [35.21, 31.77] }
+    decider: ISR
+    requires: { all: [{ flag: israel_founded }, { flag: territories_occupied_1967 }] }
+    title: The secret channel in Oslo
+    summary: >-
+      In secret, near Oslo, Israelis and envoys of the Palestine Liberation Organization have written an agreement. Prime
+      Minister Rabin must decide whether to recognise the organisation Israel has always refused to talk to.
+    inYourWorld:
+      - if: { not: { flag: egypt_israel_peace } }
+        text: Israel has no peace treaty with any Arab state. If this is signed, the first will be with the Palestinians.
+      - if: { flag: geneva_revived }
+        text: >-
+          The Geneva conference of the 1970s was meant to settle everything at one table. Rabin's envoys say that small
+          rooms work better.
+      - if: { flag: kuwait_occupied }
+        text: >-
+          Saddam Hussein still holds Kuwait, and Yasser Arafat stood by him. The Gulf's money has stopped, and Arafat needs a success.
+    context:
+      whyNow: >-
+        The official talks in Washington are stuck, because the Palestinian delegates there will not move without the approval of Yasser Arafat,
+        the PLO's chairman. In Oslo, since December 1992, the two sides have written a declaration of
+        principles. Rabin has also told Washington that he would leave the Golan Heights for a full peace with Syria.
+      actors: [Yitzhak Rabin, Shimon Peres, Yasser Arafat, Mahmoud Abbas, Hafez al-Assad]
+      background: >-
+        Israel has held the West Bank and Gaza since 1967. The PLO lost most of its Arab friends when it backed Iraq in the crisis over Kuwait.
+        The paper from Oslo offers Palestinians self-government for five years. Jerusalem, the refugees, the settlements and the borders are left
+        for later.
+    historiansDebate: >-
+      Supporters saw the accord as the first real step out of a century of conflict. Opponents on both sides called it a surrender: in the Knesset
+      61 members voted for it, 50 against, and 8 abstained, and Hamas and other Palestinian groups rejected it. Whether it failed because of what it left open, or
+      because of what both sides did afterwards, is still argued.
+    whatHappened: >-
+      The agreement was completed on 20 August 1993. Israel and the PLO recognised each other, and Rabin and Arafat were present
+      when it was signed at the White House on 13 September. Israeli troops left most of Gaza and Jericho in May 1994, and Jordan made peace that October. In November
+      1995 an Israeli opposed to the accords murdered Rabin. The talks on the final questions never succeeded.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
+        url: https://history.state.gov/milestones/1993-2000/oslo
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "The Madrid Conference, 1991"'
+        url: https://history.state.gov/milestones/1989-1992/madrid-conference
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Oslo I Accord"'
+        url: https://en.wikipedia.org/wiki/Oslo_I_Accord
+        accessed: 2026-12-23
+    codexLinks: [yitzhak_rabin, yasser_arafat, bill_clinton]
+    review: { status: draft }
+    options:
+      - id: recognise_plo
+        label: Recognise the PLO and sign
+        description: Accept self-government in Gaza and Jericho now, and leave the hardest questions for later.
+        proposedBy: Foreign Minister Shimon Peres and the negotiators in Oslo
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          Two old enemies shake hands on the White House lawn. Crowds dance in Gaza and in Tel Aviv, and in both places
+          other crowds swear that it will never stand.
+        effects: { ISR.stability: -2, ISR.freedom: 3, ISR.economy: 3, relations.ISR:USA: 5, relations.EGY:ISR: 8, world.tension: -3, world.decolonization: 2 }
+        setFlags: [oslo_accords]
+      - id: syria_first
+        label: Make peace with Syria first
+        description: Put Oslo aside and offer Damascus the Golan Heights for a full peace.
+        proposedBy: President Clinton's advisers
+        plausibility: real
+        plausibilityNote: >-
+          Clinton's advisers thought a deal with Syria more likely, and easier for Israel's leaders. In August 1993 Rabin
+          promised to withdraw from the Golan if his conditions were met.
+        outcomeText: >-
+          Generals from both sides bend over maps of the Sea of Galilee and argue about a few hundred metres of shore. A
+          paper is close by the spring. The men who came to Oslo go home, and in Gaza the young say that waiting has brought them nothing.
+        effects: { ISR.stability: -4, relations.ISR:USA: 5, world.tension: -1 }
+        setFlags: [israel_syria_track]
+      - id: washington_only
+        label: Keep to the talks in Washington
+        description: Close the secret channel and deal only with Palestinians from the territories.
+        proposedBy: Those in Israel who refused any dealings with the PLO
+        plausibility: real
+        plausibilityNote: >-
+          Since 1991 Israel had agreed to talk only with delegates from the territories, not with the PLO. Israel's right opposed the accord.
+        outcomeText: >-
+          The Norwegians put away the coffee cups. In Washington the delegates read out their positions, and in the territories the uprising
+          goes on, with Hamas gaining where Arafat loses.
+        effects: { ISR.stability: -5, ISR.freedom: -2, ISR.economy: -2, relations.ISR:USA: -3, world.tension: 2 }
+        setFlags: [oslo_refused]
+
+  - id: refugees_1993
+    slot: oslo_1993
+    type: variant
+    window: { from: 1993-08, to: 1993-08 }
+    location: { country: ISR, point: [35.21, 31.77] }
+    decider: ISR
+    requires: { all: [{ flag: israel_founded }, { not: { flag: territories_occupied_1967 } }] }
+    title: Old borders, old camps
+    summary: >-
+      In your world Israel never took the West Bank and Gaza. Its neighbours are ready to talk about peace at last, but they name
+      a price: the Palestinian refugees of 1948. Israel must decide what to offer.
+    context:
+      whyNow: >-
+        With the Cold War's old quarrels fading, Jordan and Egypt want trade and quiet borders. In the refugee camps a third generation is growing up,
+        and its leaders say that no king and no president may sign for them.
+      actors: [Yitzhak Rabin, King Hussein of Jordan, Hosni Mubarak, Yasser Arafat]
+      background: >-
+        More than 700,000 Palestinians fled or were expelled before the armistice of 1949. They and their descendants live in camps and towns
+        in Jordan, Egypt, Lebanon and Syria. Israel has always said that the Arab states should take them in; the Arab states have always said
+        that they must be free to go home.
+    historiansDebate: >-
+      This is a speculative variant. In real history the question of the refugees was put off in 1993 as one of the hardest, and it has never been
+      settled.
+    whatHappened: >-
+      This did not happen. In 1967 Israel occupied the West Bank, Gaza, the Sinai and the Golan Heights, and between 285,000 and 325,000
+      more Palestinians were displaced. In 1993 Israel and the PLO recognised each other and left the refugees' future for later talks.
+      Jordan and Israel made peace in October 1994.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
+        url: https://history.state.gov/milestones/1993-2000/oslo
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Palestinian refugees"'
+        url: https://en.wikipedia.org/wiki/Palestinian_refugees
+        accessed: 2026-12-23
+    codexLinks: [yitzhak_rabin, yasser_arafat, nakba]
+    review: { status: draft }
+    options:
+      - id: compensation
+        label: Pay compensation and take some back
+        description: Offer money to all, and let a limited number return to join their families.
+        plausibility: speculative
+        plausibilityNote: Speculative; mixed offers of money and limited return have come up in many real negotiations.
+        outcomeText: >-
+          Jordan signs first, then Egypt. Some old people see their villages again, or the fields where they stood. In the camps many take the money
+          and many burn the forms, but the border posts are open.
+        effects: { ISR.stability: -3, ISR.economy: 5, relations.EGY:ISR: 25, relations.ISR:USA: 5, world.tension: -3 }
+        setFlags: [israel_refugee_deal]
+      - id: peace_without
+        label: Peace now, refugees later
+        description: Sign treaties on borders and trade, and leave the refugees to a commission.
+        plausibility: speculative
+        plausibilityNote: Speculative; it is how the accord of 1993 treated the question in real history.
+        outcomeText: >-
+          The treaties are signed, and the commission rents an office in Geneva. Tourists cross the Jordan, past the camps. In the camps the pictures of kings
+          come down.
+        effects: { ISR.economy: 4, relations.EGY:ISR: 15, world.tension: -1 }
+        setFlags: [israel_refugees_postponed]
+      - id: keep_armistice
+        label: Keep the armistice
+        description: Refuse to discuss the refugees, and live with the ceasefire lines as before.
+        plausibility: speculative
+        plausibilityNote: Speculative; Israeli governments refused a general return throughout.
+        outcomeText: >-
+          The border stays shut, and nothing changes that anyone can see. Then a bus is attacked near Hebron, an army raid follows, and the old
+          round begins again.
+        effects: { ISR.stability: -4, ISR.economy: -2, relations.EGY:ISR: -8, world.tension: 2 }
+        setFlags: [israel_armistice_kept]
+
+  - id: palestine_1993
+    slot: oslo_1993
+    type: variant
+    window: { from: 1993-08, to: 1993-08 }
+    location: { point: [35.21, 31.77] }
+    decider: USA
+    requires: { not: { flag: israel_founded } }
+    title: Palestine without a settlement
+    summary: >-
+      In your world no Jewish state was proclaimed in 1948, and Palestine's future was never settled. Now its Arabs and Jews
+      ask the United Nations for an answer. Washington's vote will count for most.
+    context:
+      whyNow: >-
+        For more than forty years committees, truces and mandates have been renewed in New York, because nobody could agree on anything
+        else. With the rivalry of the great powers fading, there is a chance to end it. Both peoples have arms, and both have long memories.
+      actors: [Bill Clinton, the Arab leaders of Palestine, the Jewish leaders of Palestine, King Hussein of Jordan]
+      background: >-
+        The United Nations voted in 1947 to divide the country into an Arab and a Jewish state, with Jerusalem under international rule.
+        The Arabs rejected the plan, and in this world it was never carried out.
+    historiansDebate: >-
+      This is a speculative variant. In 1947 and 1948 plans for one shared state, for two states and for a UN trusteeship were all on the table in real
+      history, and people still disagree about which of them could have worked.
+    whatHappened: >-
+      This did not happen. Israel was proclaimed on 14 May 1948, and more than 700,000 Palestinians fled or were expelled before the armistice
+      of 1949. In September 1993 Israel and the PLO recognised each other and agreed on Palestinian self-government in parts of the West Bank and Gaza.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
+        url: https://history.state.gov/milestones/1993-2000/oslo
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Palestinian refugees"'
+        url: https://en.wikipedia.org/wiki/Palestinian_refugees
+        accessed: 2026-12-23
+    codexLinks: [un_partition_plan, un_security_council]
+    review: { status: draft }
+    options:
+      - id: one_state
+        label: One state for two peoples
+        description: Back a single state with equal votes and written guarantees for each community.
+        plausibility: speculative
+        plausibilityNote: Speculative; a minority of the UN's committee on Palestine proposed a federal state in 1947.
+        outcomeText: >-
+          The flag has two languages on it, and the first parliament needs four months to choose a speaker. There are riots in Jaffa and Hebron. But the
+          blue helmets go home, and children who sit in different schools learn the same map.
+        effects: { world.tension: -2, world.decolonization: 3, relations.EGY:USA: 5 }
+        setFlags: [palestine_one_state_1993]
+      - id: two_states
+        label: Two states, as in 1947
+        description: Bring back the partition plan with new borders, and pay for it.
+        plausibility: speculative
+        plausibilityNote: Speculative at this date; it follows the plan the UN adopted in 1947.
+        outcomeText: >-
+          The map is redrawn, and people move with it, some with papers and some with nothing. By winter there are two governments in one small
+          country, and American engineers are building a road between the halves of each.
+        effects: { world.tension: 1, world.decolonization: 3, relations.EGY:USA: -5 }
+        setFlags: [palestine_two_states_1993]
+      - id: renew
+        label: Renew the UN's mission once more
+        description: Extend the old arrangement for five years and call for restraint.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The resolution passes without a vote. In Jerusalem the shutters come down for a day in both parts of the city, and the young
+          men on each side stop listening to New York.
+        effects: { world.tension: 2, relations.EGY:USA: -2 }
+        setFlags: [palestine_postponed_1993]

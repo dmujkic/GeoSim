@@ -522,3 +522,51 @@ flags:
   - { id: union_market_1992, description: "A surviving Soviet Union freed its prices in 1992" }
   - { id: union_rationing_1992, description: "A surviving Soviet Union fed its cities by rationing and requisitions in 1992" }
   - { id: union_western_loans_1992, description: "A surviving Soviet Union traded arms cuts for Western loans in 1992" }
+  - { id: bosnia_war, description: "War broke out in Bosnia in 1992", fact: true, mentions: ["war in Bosnia", "Bosnian War"] }
+  - { id: bosnia_lift_strike, description: "The United States lifted the arms embargo on Bosnia and bombed the guns around Sarajevo in 1992" }
+  - { id: bosnia_cantons, description: "Bosnia was divided into ethnic cantons under American and European pressure in 1992" }
+  - { id: yugoslav_confederation, description: "Yugoslavia's republics signed a treaty of confederation in 1992" }
+  - { id: yugoslavia_peaceful_divorce, description: "Yugoslavia's republics became independent without a war in 1992" }
+  - { id: yugoslavia_serbian_grip, description: "Belgrade broke off the talks and cracked down on Kosovo in 1992" }
+  - { id: czechoslovak_confederation, description: "Czechoslovakia became a confederation of two republics in 1992" }
+  - { id: czechoslovakia_voted_unity, description: "Czechs and Slovaks voted to stay together in 1992" }
+  - { id: prague_revolution_1992, description: "Czechoslovakia's communists gave up power in 1992" }
+  - { id: prague_round_table_1992, description: "Czechoslovakia's communists shared power after round-table talks in 1992" }
+  - { id: prague_crackdown_1992, description: "Czechoslovakia's communists used force against the crowds in 1992" }
+  - { id: south_africa_settlement, description: "South Africa's parties agreed on majority rule with shared power for a time", fact: true, mentions: ["sunset clause"] }
+  - { id: south_africa_majority_now, description: "South Africa came to majority rule at once, without a period of shared power" }
+  - { id: south_africa_federal_veto, description: "South Africa became a federation in which minorities can block changes" }
+  - { id: somalia_exit_date, description: "The United States set a date to leave Somalia after the battle of Mogadishu" }
+  - { id: somalia_reinforced, description: "The United States sent thousands more troops to Somalia in 1993" }
+  - { id: somalia_left_at_once, description: "The United States left Somalia within weeks of the battle of Mogadishu" }
+  - { id: rwanda_genocide, description: "Hundreds of thousands of Tutsi were murdered in the genocide in Rwanda in 1994", fact: true, mentions: ["genocide in Rwanda", "Rwandan genocide"] }
+  - { id: rwanda_abandoned, description: "The Security Council withdrew most of the UN force from Rwanda during the genocide" }
+  - { id: rwanda_reinforced, description: "The UN force in Rwanda was reinforced during the genocide" }
+  - { id: rwanda_shelters_held, description: "Radio stations that directed the killing in Rwanda were jammed, and the UN held its shelters" }
+  - { id: oslo_accords, description: "Israel and the PLO recognised each other in the Oslo Accord", fact: true, mentions: ["Oslo Accord", "Oslo Accords", "Palestinian Authority"] }
+  - { id: israel_syria_track, description: "Israel put a peace with Syria ahead of the Oslo agreement in 1993" }
+  - { id: oslo_refused, description: "Israel refused the Oslo agreement in 1993" }
+  - { id: israel_refugee_deal, description: "Israel paid compensation to the Palestinian refugees and took some back in 1993" }
+  - { id: israel_refugees_postponed, description: "Israel made peace with its neighbours in 1993 and left the refugees for later" }
+  - { id: israel_armistice_kept, description: "Israel refused to discuss the refugees and kept the armistice in 1993" }
+  - { id: palestine_one_state_1993, description: "Palestine became one state for two peoples in 1993" }
+  - { id: palestine_two_states_1993, description: "Palestine was divided into two states in 1993" }
+  - { id: palestine_postponed_1993, description: "The UN renewed its mission in Palestine once more in 1993" }
+  - { id: agreed_framework, description: "North Korea froze its reactor in return for oil and new reactors", fact: true, mentions: ["Agreed Framework"] }
+  - { id: north_korea_sanctioned, description: "The UN imposed sanctions on North Korea in 1994" }
+  - { id: yongbyon_bombed, description: "The United States bombed North Korea's reactor at Yongbyon in 1994" }
+  - { id: one_korea_opens, description: "A united communist Korea opened its southern ports to foreign firms in 1994" }
+  - { id: one_korea_food_for_reactor, description: "A united communist Korea traded its reactor for food and oil in 1994" }
+  - { id: one_korea_bomb, description: "A united communist Korea put the bomb before food in 1994" }
+  - { id: russia_parliament_shelled, description: "Yeltsin's tanks shelled the Russian parliament in October 1993" }
+  - { id: russia_double_elections, description: "Russia elected a new president and a new parliament on one day in 1994" }
+  - { id: russia_dual_power, description: "Yeltsin took back his decree, and president and parliament went on fighting for power" }
+  - { id: union_treaty_signed_1993, description: "A surviving Union signed away most of its centre's powers in 1993" }
+  - { id: union_elected_president_1993, description: "A surviving Union elected its president by popular vote in 1993" }
+  - { id: union_army_rule_1993, description: "The army took over the republics of a surviving Union in 1993" }
+  - { id: ukraine_disarmed, description: "Ukraine agreed to give up its nuclear weapons", fact: true, mentions: ["Budapest Memorandum"] }
+  - { id: ukraine_kept_missiles, description: "Ukraine kept part of its nuclear weapons in 1994" }
+  - { id: ukraine_treaty_1995, description: "Ukraine held out for a firmer security treaty before it gave up its nuclear weapons" }
+  - { id: ukraine_let_go_1994, description: "A surviving Union let Ukraine leave in 1994" }
+  - { id: ukraine_special_status, description: "Ukraine got a special status inside a surviving Union in 1994" }
+  - { id: ukraine_vote_forbidden, description: "A surviving Union forbade Ukraine's vote on independence in 1994" }

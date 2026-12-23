@@ -1,0 +1,147 @@
+events:
+  - id: velvet_divorce_1992
+    slot: czechoslovakia_1992
+    type: anchor
+    window: { from: 1992-07, to: 1992-07 }
+    location: { country: CSK, point: [17.11, 48.14] }
+    decider: CSK
+    requires: { var: CSK.government, eq: democracy }
+    title: The Velvet Divorce
+    summary: >-
+      Czechs and Slovaks have elected leaders who want different countries. Václav Klaus and Vladimír Mečiar must
+      decide whether Czechoslovakia can be saved.
+    inYourWorld:
+      - if: { flag: bosnia_lift_strike }
+        text: American planes are over Bosnia. Nobody in Prague or Bratislava wants to be compared with Belgrade.
+      - if: { not: { flag: yugoslav_wars } }
+        text: Yugoslavia's republics have not gone to war. Prague and Bratislava take it as proof that such things can be talked over.
+    context:
+      whyNow: >-
+        The elections of June 1992 brought Klaus to power among the Czechs and Mečiar among the Slovaks. Klaus wants a tighter federation or two
+        separate states. Mečiar wants a kind of confederation. On 17 July the Slovak parliament
+        declared the independence of the Slovak nation.
+      actors: [Václav Klaus, Vladimír Mečiar, Václav Havel]
+      background: >-
+        The Czech lands are richer by about a fifth per head, and payments from Prague to Slovakia stopped in 1991. President Havel wanted
+        to keep the common state, but Slovak deputies blocked his re-election on 3 July.
+    historiansDebate: >-
+      In 1992 only 36 per cent of Slovaks and 37 per cent of Czechs approved of the division, and its critics have asked ever
+      since why there was no referendum. Others answer that Czechoslovakia had been founded in 1918 and restored in 1945
+      without one.
+    whatHappened: >-
+      On 23 July Klaus and Mečiar agreed in Bratislava to divide the country. Havel resigned rather than oversee it. On 1 January
+      1993 the Czech Republic and Slovakia became two states, without violence.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "A Guide to the United States’ History of Recognition, Diplomatic, and Consular Relations, by Country, since 1776: Czechia"'
+        url: https://history.state.gov/countries/czech-republic
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Dissolution of Czechoslovakia"'
+        url: https://en.wikipedia.org/wiki/Dissolution_of_Czechoslovakia
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Václav Havel"'
+        url: https://en.wikipedia.org/wiki/V%C3%A1clav_Havel
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: divide
+        label: Divide the country
+        description: Agree on two states from 1 January, and share out what belongs to both.
+        proposedBy: Václav Klaus and Vladimír Mečiar
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The two leaders shake hands in Bratislava. By New Year there are two flags, two
+          armies and two currencies in the making, and not one shot has been fired.
+        effects: { CSK.stability: -2, CSK.economy: -2 }
+        later:
+          - { in: 6m, setFlags: [czechoslovakia_divided], setCountry: { CSK: { population: 10.3 } }, effects: { CSK.stability: 5 } }
+      - id: confederation
+        label: Try a confederation
+        description: Keep one currency and one defence, and let two states run everything else.
+        proposedBy: Vladimír Mečiar
+        plausibility: real
+        plausibilityNote: Mečiar and other leading Slovak politicians wanted a kind of confederation; Klaus refused it.
+        outcomeText: >-
+          Two states share one currency, one army and one quarrel about who pays. Investors ask which capital they should
+          telephone. The arrangement holds, because nobody wants to be the one who ends it.
+        effects: { CSK.stability: -4, CSK.economy: -4 }
+        setFlags: [czechoslovak_confederation]
+        setCountry: { CSK: { government: confederation of two republics } }
+      - id: referendum
+        label: Ask the voters
+        description: Put the question to a referendum in both republics and accept the answer.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative. No vote was held, and in March 1993 a study found that about half the people would have voted against the
+          division.
+        outcomeText: >-
+          Both republics vote to stay together, and nothing else is settled. Klaus and Mečiar still cannot agree on a budget, but
+          neither now dares to say aloud that the country should end.
+        effects: { CSK.stability: 2, CSK.economy: -3, CSK.freedom: 2 }
+        setFlags: [czechoslovakia_voted_unity]
+
+  - id: prague_last_communists_1992
+    slot: czechoslovakia_1992
+    type: variant
+    window: { from: 1992-07, to: 1992-07 }
+    location: { country: CSK, point: [14.42, 50.08] }
+    decider: CSK
+    requires: { all: [{ var: CSK.government, eq: communist }, { flag: soviet_union_dissolved }] }
+    title: Prague's last communists
+    summary: >-
+      The Soviet Union is gone, and in your world the communists still rule Czechoslovakia. Now crowds
+      fill Wenceslas Square. The party must decide whether to share power, give it up or fight.
+    context:
+      whyNow: >-
+        Nobody in Moscow will send tanks any more, as in 1968. Students and workers have been on strike for a week, and
+        the police are asking for written orders.
+      actors: [the Communist Party of Czechoslovakia, Václav Havel, Alexander Dubček, the students]
+    historiansDebate: >-
+      This is a speculative variant. In real history the Communist leaders resigned within a week of the first big
+      demonstration, as the other governments of the Soviet bloc were falling around them.
+    whatHappened: >-
+      This did not happen in 1992. In November 1989 police beat student demonstrators in Prague; some 500,000 people filled the city
+      three days later, a two-hour general strike followed, and on 28 November the party gave up its monopoly of
+      power. Havel became president on 29 December 1989.
+    sources:
+      - citation: 'Wikipedia, "Velvet Revolution"'
+        url: https://en.wikipedia.org/wiki/Velvet_Revolution
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Václav Havel"'
+        url: https://en.wikipedia.org/wiki/V%C3%A1clav_Havel
+        accessed: 2026-12-23
+    review: { status: draft }
+    options:
+      - id: give_way
+        label: Give up power
+        description: End the party's monopoly, form a government with the opposition and call free elections.
+        plausibility: speculative
+        plausibilityNote: Speculative at this date; it is what the party did in November 1989.
+        outcomeText: >-
+          It takes eleven days. Keys jingle in the square, the old men resign, and a playwright moves into Prague Castle.
+        effects: { CSK.freedom: 45, CSK.stability: 5, CSK.economy: -3 }
+        setFlags: [prague_revolution_1992]
+        setCountry: { CSK: { government: democracy, alignment: west, alignmentStrength: 25 } }
+      - id: round_table
+        label: Offer a round table
+        description: Keep the presidency and the army, and let the opposition stand for half the seats.
+        plausibility: speculative
+        plausibilityNote: Speculative; Poland's party tried something like it in real history in 1989.
+        outcomeText: >-
+          The crowds go home to see what they have won. The party loses every seat it had not kept for itself, and by
+          winter its ministers are taking orders from men they once jailed.
+        effects: { CSK.freedom: 28, CSK.stability: 2, CSK.economy: -2 }
+        setFlags: [prague_round_table_1992]
+        setCountry: { CSK: { government: shared government, alignment: nonaligned, alignmentStrength: 20 } }
+      - id: crack_down
+        label: Clear the square
+        description: Send in the militia and the army, and arrest the leaders of the strike.
+        plausibility: speculative
+        plausibilityNote: Speculative; in 1989 the party did not use the army against the crowds.
+        outcomeText: >-
+          Dozens are killed before the soldiers refuse to go on. The party keeps the castle through the winter and
+          nothing else. When it falls a year later, there are trials.
+        effects: { CSK.freedom: -5, CSK.stability: -20, CSK.economy: -8, world.tension: 2 }
+        setFlags: [prague_crackdown_1992]
+        later:
+          - { in: 12m, setCountry: { CSK: { government: democracy, alignment: nonaligned, alignmentStrength: 20 } }, effects: { CSK.freedom: 40, CSK.stability: 8 } }
