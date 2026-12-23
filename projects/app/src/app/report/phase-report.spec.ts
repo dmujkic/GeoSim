@@ -84,6 +84,22 @@ describe('PhaseReportView', () => {
     expect(el.textContent).not.toContain('the game ends here');
   });
 
+  it('looks back over every phase after the last one', async () => {
+    const turn = { date: '1945-09', eventId: 'occupation_policy', eventTitle: 'The future of occupied Germany', chosenLabel: 'Deindustrialize Germany', historicalLabel: 'Rebuild Germany' };
+    const lookBack = [
+      { phase: 1, name: 'The postwar settlement', start: '1945-09', end: '1949-12', decisions: 24, different: 3, onlyHere: 1, turningPoints: [turn] },
+      { phase: 2, name: 'The hot edges', start: '1950-01', end: '1955-12', decisions: 22, different: 0, onlyHere: 0, turningPoints: [] },
+    ];
+    const text = async (lastPhase: boolean, rows = lookBack) => (await setup({ lastPhase, report: { ...report, lookBack: rows } })).el.querySelector('.look-back')?.textContent?.replace(/\s+/g, ' ');
+    const shown = await text(true);
+    expect(shown).toContain('Looking back: 1945–1955');
+    expect(shown).toContain('You made 46 decisions. 3 differed from history. One was in events that history never had.');
+    expect(shown).toContain('“Deindustrialize Germany” instead of “Rebuild Germany”');
+    expect(shown).toContain('22 decisions, all as in history.');
+    expect(await text(false)).toBeUndefined();
+    expect(await text(true, [lookBack[1]!])).toContain('followed history every time');
+  });
+
   it('says the game ends only after the last phase', async () => {
     const { el } = await setup({ lastPhase: true });
     expect(el.textContent).toContain('This was the last phase: the game ends here.');

@@ -7,6 +7,7 @@ export * from './content';
 export * from './scheduler';
 export * from './game';
 export * from './baseline';
+export * from './look-back';
 export * from './scoring';
 export * from './save';
 export * from './timeline';
