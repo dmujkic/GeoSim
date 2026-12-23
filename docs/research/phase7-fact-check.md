@@ -88,5 +88,15 @@ had been opened; Primakov's protest against a war that did not happen.
 - **The sanctions on Iraq.** The text says that the number of children who died is disputed, and that later surveys found far fewer than earlier ones.
 - **The Russian apartment bombings.** The authorities' charge, the Chechen denial and the critics' accusation stand side by side, as claims.
 - **September 11 and Afghanistan.** The victims of the attacks and the Afghan civilians killed are both given, the second by the estimate of the Costs of War Project. No option profits from the attack.
-- **One more event has only one option labelled `real`:** Yeltsin's successor. No source shows that he considered another heir at that moment.
+- **Yeltsin's successor** had only one option labelled `real` in content 0.16.0. Content 0.17.0 adds Nikolai Aksyonenko, whom Yeltsin considered in May 1999.
 - A few short "In your world" notes were added to the last events after the checks. They describe only the player's own world and make no claim about real history.
+
+## Content 0.17.0: worlds that had no event, and the epilogue
+
+Two new agents checked eight variants, the epilogue (70 texts), the new option on Yeltsin's successor and every sentence changed after the last check of batch C.
+
+- **Two labels were refused.** "Three republics" (Dayton) and "stop and heal the country" (after Rabin) had been relabelled `real`. The checkers found the evidence too weak (a plan of 1993; a party's general
+  opposition), and both are `speculative` again.
+- **Corrected:** Soviet troops who were still in an Afghanistan where Indian troops marched in; talks in Warsaw where Nixon had already opened a liaison office; three epilogue texts that could never be shown;
+  jokes too close to the dead; claims about real people that no source carried.
+- **Kept against a checker's advice:** "women take off their burqas" (Kabul, November 2001). The cited page has the sentence.
