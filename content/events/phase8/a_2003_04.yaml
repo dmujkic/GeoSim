@@ -20,7 +20,7 @@ events:
         In October a ship with parts for uranium centrifuges, bound for Libya, was stopped in the Mediterranean. British and American experts have since been shown ten secret sites. A Libyan was convicted of the bomb that killed 270 people over and in Lockerbie in 1988. Libya is paying their families, and Gaddafi denies that he gave the order.
       actors: [Muammar Gaddafi, his son Saif al-Islam, George W. Bush, Tony Blair, the families of the dead of Lockerbie]
       background: >-
-        The UN put sanctions on Libya in 1992. In the 1990s Gaddafi already offered to give up his weapons if they were lifted. He has ruled since 1969, and has had opponents jailed at home and killed abroad.
+        The UN put sanctions on Libya in 1992 and suspended them in 1999, and America has kept its own. In the 1990s Gaddafi already offered to give up his weapons if they were lifted. He has ruled since 1969, and has had opponents jailed at home and killed abroad.
     historiansDebate: >-
       Did he give in because he had seen what happened to Saddam Hussein? Bush's supporters said so. Others point out that he had offered as much years before, in exchange for an end to the sanctions. What it taught other governments has been argued about since 2011, when he fell.
     whatHappened: >-
@@ -39,7 +39,7 @@ events:
         url: https://en.wikipedia.org/wiki/Pan_Am_Flight_103
         accessed: 2026-12-23
     codexLinks: [muammar_gaddafi, george_w_bush, tony_blair]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: accept
         label: Accept, and open the door by degrees
@@ -111,7 +111,7 @@ events:
         url: https://en.wikipedia.org/wiki/Comprehensive_Peace_Agreement
         accessed: 2026-12-23
     codexLinks: [un_security_council, colin_powell]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: name_it
         label: Call it genocide, and leave it to the African Union
@@ -152,12 +152,14 @@ events:
     requires: { flag: soviet_union_dissolved }
     title: Orange scarves in the snow
     summary: >-
-      Ukraine's election has been rigged for the government's man, Viktor Yanukovych. Hundreds of thousands stand in the centre of Kiev day and night and will not leave. President Leonid Kuchma, whose term is ending, must decide how it ends.
+      Ukraine's election has been rigged for the government's man, Viktor Yanukovych. Hundreds of thousands stand in the centre of Kiev day and night and will not leave. President Leonid Kuchma, whose term is ending, must decide what happens now.
     inYourWorld:
       - if: { flag: ukraine_kept_missiles }
         text: Part of the Soviet missiles have been in Ukrainian hands since 1994. In Washington and Moscow they ask tonight who has the keys.
       - if: { flag: ukraine_treaty_1995 }
         text: A treaty of 1995 binds the great powers to meet if Ukraine's independence is in danger. Both sides in Kiev say that it is.
+      - if: { flag: russia_zyuganov_president }
+        text: Russia had a communist president from 1996 to 2000, and he is remembered in the coalfields of Donetsk with affection.
       - if: { flag: primakov_president }
         text: President Primakov has congratulated nobody yet. He says that he will wait for the lawyers.
       - if: { flag: aksyonenko_president }
@@ -169,7 +171,7 @@ events:
         The official count of the second round on 21 November gives Yanukovych a narrow win. Exit polls gave it to his rival Viktor Yushchenko, whose face is scarred by poison. Moscow is watching closely. In the east of the country officials talk of breaking away.
       actors: [Leonid Kuchma, Viktor Yushchenko, Viktor Yanukovych, Yulia Tymoshenko, the government in Moscow, the people on the Maidan]
       background: >-
-        Kuchma has governed for ten years. Secret tapes published in 2000 led to accusations that he had ordered the kidnapping of a journalist who was found murdered. No court has found him guilty. The west and centre of the country want to be closer to Europe, and much of the east is closer to Russia. Troops of the interior ministry have been given orders to move once, and were called back.
+        Kuchma has governed for ten years. Secret tapes published in 2000 led to accusations that he had ordered the kidnapping of a journalist who was found murdered. He says that the tapes were doctored. The west and centre of the country want to be closer to Europe, and much of the east is closer to Russia. Troops of the interior ministry have been given orders to move once, and were called back.
     historiansDebate: >-
       In Moscow the revolution was called a plot, paid for with American money. Others answer that it drew its strength from the people themselves. The hopes of that winter were badly disappointed within a few years.
     whatHappened: >-
@@ -188,7 +190,7 @@ events:
         url: https://en.wikipedia.org/wiki/Cassette_Scandal
         accessed: 2026-12-23
     codexLinks: [viktor_yushchenko, vladimir_putin]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: vote_again
         label: Let the court decide, and vote again
@@ -198,7 +200,7 @@ events:
         plausibility: real
         outcomeText: >-
           The court annuls the vote, and the crowd cheers. On 26 December Ukraine votes again, and Yushchenko wins. The next president will have less power than the last.
-        effects: { UKR.freedom: 18, UKR.stability: 2, relations.SUN:UKR: -20, relations.UKR:USA: 20, relations.SUN:USA: -8, world.tension: 1 }
+        effects: { UKR.freedom: 18, UKR.stability: 2, relations.SUN:UKR: -20, relations.UKR:USA: 20, relations.SUN:USA: -8 }
         setFlags: [orange_revolution]
       - id: hold_the_result
         label: Clear the square
@@ -208,7 +210,7 @@ events:
         plausibilityNote: Interior ministry troops were set in motion on 28 November and called back, after warnings from the security service and military intelligence.
         outcomeText: >-
           The troops come at four in the morning. Some of them stop in front of the first row and sit down in the snow. Others do not stop. By noon the square is empty, there are flowers on the steps, and the west of the country no longer answers the telephone.
-        effects: { UKR.freedom: -20, UKR.stability: -18, UKR.economy: -5, relations.SUN:UKR: 15, relations.UKR:USA: -30, relations.SUN:USA: -15, world.tension: 5 }
+        effects: { UKR.freedom: -20, UKR.stability: -18, UKR.economy: -5, relations.SUN:UKR: 15, relations.UKR:USA: -30, relations.SUN:USA: -15, world.tension: 4 }
         setFlags: [maidan_cleared_2004]
       - id: two_halves
         label: Turn Ukraine into a federation
@@ -262,7 +264,7 @@ events:
       - citation: 'Wikipedia, "Economy of Russia"'
         url: https://en.wikipedia.org/wiki/Economy_of_Russia
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: share_it
         label: Share it among the republics
@@ -271,7 +273,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           Tajik villages get roads, and Belarus a tractor works that nobody needs. For the first time in a generation hardly any republic is talking about leaving. The generals say that this is because they are being paid not to.
-        effects: { SUN.stability: 10, SUN.economy: 5, SUN.freedom: 4, SUN.military: -3, world.tension: -1 }
+        effects: { SUN.stability: 10, SUN.economy: 5, SUN.freedom: 4, SUN.military: -3, world.tension: -2 }
         setFlags: [union_oil_shared]
       - id: arms
         label: Rebuild the army
@@ -280,7 +282,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           The bombers fly as far as Scotland, and are met there by young pilots who have only read about this. In the shipyards of the north they are hiring. In the hospitals of the north they are not.
-        effects: { SUN.military: 14, SUN.stability: 3, relations.SUN:USA: -18, relations.GBR:SUN: -12, world.tension: 7, world.nuclearRisk: 4 }
+        effects: { SUN.military: 14, SUN.stability: 3, relations.SUN:USA: -18, relations.GBR:SUN: -12, world.tension: 5, world.nuclearRisk: 4 }
         setFlags: [union_oil_arms]
       - id: save_it
         label: Put it aside
@@ -289,5 +291,5 @@ events:
         plausibilityNote: Speculative; the real Russia founded such a fund in 2004.
         outcomeText: >-
           The last loan from the West is paid back early, with a small ceremony. The fund grows by a sum with ten zeros. The factories are being planned, and people ask why they cannot see any of it yet.
-        effects: { SUN.economy: 9, SUN.stability: 2, relations.SUN:USA: 5, relations.DEU:SUN: 8 }
+        effects: { SUN.economy: 9, SUN.stability: 2, relations.SUN:USA: 5, relations.DEU:SUN: 8, world.tension: -2 }
         setFlags: [union_oil_saved]

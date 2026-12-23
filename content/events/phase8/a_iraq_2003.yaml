@@ -54,7 +54,7 @@ events:
         url: https://en.wikipedia.org/wiki/Governmental_positions_on_the_Iraq_War_prior_to_the_2003_invasion_of_Iraq
         accessed: 2026-12-23
     codexLinks: [george_w_bush, saddam_hussein, tony_blair, colin_powell]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: invade
         label: Give Saddam 48 hours, and invade
@@ -63,8 +63,8 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Saddam is given 48 hours to leave, and stays. The inspectors fly out, and the soldiers move up to the border. In Baghdad people tape their windows and fill their bathtubs with water.
-        effects: { USA.stability: -2, USA.military: -2, IRQ.stability: -25, IRQ.economy: -10, IRQ.military: -10, relations.FRA:USA: -20, relations.DEU:USA: -15, relations.SUN:USA: -12, relations.GBR:USA: 5, world.tension: 7 }
+          Saddam is given 48 hours to leave, and stays. The inspectors fly out, and the soldiers move up to the border. In Baghdad people wait for the bombs.
+        effects: { USA.stability: -2, USA.military: -2, IRQ.stability: -25, IRQ.economy: -10, IRQ.military: -10, relations.FRA:USA: -20, relations.DEU:USA: -15, relations.SUN:USA: -12, relations.GBR:USA: 5, world.tension: 5 }
         setFlags: [iraq_invaded_2003]
       - id: more_time
         label: Give the inspectors more time
@@ -74,7 +74,7 @@ events:
         plausibilityNote: The three governments asked for stronger inspections in place of war, last in a memorandum of 24 February 2003.
         outcomeText: >-
           The soldiers sit in the desert through the summer. Blix's people open one empty shed after another. In October he reports that he has found nothing, and that he cannot prove that there is nothing. Saddam has himself photographed with him.
-        effects: { USA.stability: -5, IRQ.stability: 3, relations.FRA:USA: 10, relations.DEU:USA: 10, relations.SUN:USA: 8, world.tension: -1 }
+        effects: { USA.stability: -5, IRQ.stability: 3, relations.FRA:USA: 10, relations.DEU:USA: 10, relations.SUN:USA: 8, world.tension: -3 }
         setFlags: [iraq_inspected_2003]
       - id: exile
         label: Buy him out
@@ -86,7 +86,7 @@ events:
           He accepts on the last evening, to the surprise of those who had offered it. One aircraft takes him, his sons and forty suitcases to a villa by the sea. Behind him six generals each announce that they are in charge.
         effects: { USA.stability: 1, IRQ.stability: -15, IRQ.freedom: 5, relations.IRQ:USA: 20, relations.FRA:USA: 8, world.tension: 1 }
         setFlags: [saddam_exile_2003]
-        setCountry: { IRQ: { government: council of generals under the UN } }
+        setCountry: { IRQ: { government: council of generals } }
 
   - id: commons_2003
     type: echo
@@ -99,7 +99,7 @@ events:
       America is about to go to war in Iraq. Tony Blair has promised to stand beside it, and has let Parliament decide. His own party is split. What does he ask it for?
     context:
       whyNow: >-
-        It is Tuesday 18 March. The night before, Robin Cook, a former foreign secretary, left the government, and his speech has been praised on all sides. Some 46,000 British servicemen and women are in the Gulf. If the vote is lost they will have to come home, and Blair will probably have to go.
+        It is Tuesday 18 March. The night before, Robin Cook, a former foreign secretary, left the government, and his speech has been praised on all sides. Some 46,000 British servicemen and women are in the Gulf. If the vote is lost they will have to turn back, and the government's majority is at risk.
       actors: [Tony Blair, Robin Cook, Iain Duncan Smith, Charles Kennedy, Labour members of Parliament]
     historiansDebate: >-
       Blair told the Commons that weakness would invite worse, and blamed France for the failure at the UN. Those who voted against him said that the case was not proved. A public inquiry later quoted a private note that he had sent to Bush: "I will be with you, whatever". It found that peaceful means had not been exhausted when Britain went to war.
@@ -122,11 +122,11 @@ events:
         url: https://en.wikipedia.org/wiki/Iraq_Inquiry
         accessed: 2026-12-23
     codexLinks: [tony_blair]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: go_in
         label: Ask for war
-        description: Put the government's life on the vote, and send the army in beside the Americans.
+        description: Put the government's majority at risk, and send the army in beside the Americans.
         proposedBy: Prime Minister Tony Blair
         historical: true
         plausibility: real
@@ -139,7 +139,7 @@ events:
         label: Lend the bases, keep the soldiers home
         description: Let the Americans fly from Britain, send ships and hospitals, and leave the fighting to them.
         plausibility: speculative
-        plausibilityNote: Speculative; no source used here shows that such a smaller part was offered to Parliament.
+        plausibilityNote: Speculative; Parliament voted on joining the war, not on a smaller part in it.
         outcomeText: >-
           The bombers take off from Gloucestershire over the heads of people with candles. In the Gulf 46,000 servicemen and women pack. American soldiers take Baghdad in three weeks, and Basra too. Thousands of Iraqi civilians are dead. Blair keeps his office, and loses the look of a man who is sure.
         effects: { GBR.stability: -2, relations.GBR:USA: -6, relations.FRA:GBR: 3 }
@@ -150,7 +150,7 @@ events:
         description: Say that without the UN there is no case for war, and that a friend may say no.
         proposedBy: Robin Cook and the Liberal Democrats
         plausibility: real
-        plausibilityNote: 217 members voted that the case for war had not yet been made. The same motion promised support for British forces if war came.
+        plausibilityNote: 217 members voted that the case for war had not yet been made. The same amendment promised support for British forces if war came.
         outcomeText: >-
           Washington is polite about it, which is worse than anger. The Americans take Baghdad in three weeks without the British, and thousands of Iraqi civilians are dead. There are no coffins at Brize Norton that spring, and no British voice in Baghdad.
         effects: { GBR.stability: 4, relations.GBR:USA: -22, relations.FRA:GBR: 15, relations.DEU:GBR: 12 }
@@ -185,6 +185,9 @@ events:
       - citation: 'National Security Archive, "The Iraq War – Part I: The U.S. Prepares for Conflict, 2001", Electronic Briefing Book No. 326, 22 September 2010'
         url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB326/index.htm
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "2003 invasion of Iraq"'
+        url: https://en.wikipedia.org/wiki/2003_invasion_of_Iraq
+        accessed: 2026-12-23
       - citation: 'Wikipedia, "Coalition Provisional Authority Order 2"'
         url: https://en.wikipedia.org/wiki/Coalition_Provisional_Authority_Order_2
         accessed: 2026-12-23
@@ -195,7 +198,7 @@ events:
         url: https://en.wikipedia.org/wiki/Occupation_of_Iraq_(2003%E2%80%932011)
         accessed: 2026-12-23
     codexLinks: [saddam_hussein]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: dissolve
         label: Dissolve the army
@@ -204,8 +207,8 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The order is signed on 23 May. Former soldiers gather in Baghdad and demand their pay, and in June two of them are shot dead at a protest. Weapons are being looted from stores that nobody guards.
-        effects: { IRQ.stability: -12, IRQ.military: -10, IRQ.economy: -4, USA.stability: -2, world.tension: 2 }
+          The order is signed on 23 May. Former soldiers gather in Baghdad and demand their pay, and in June American soldiers shoot two of them dead at a protest, saying that they threw rocks. Weapons are being looted from the old army's stores.
+        effects: { IRQ.stability: -12, IRQ.military: -10, IRQ.economy: -4, USA.stability: -2, world.tension: 1 }
         setFlags: [iraq_army_dissolved]
         setCountry: { IRQ: { government: American-led occupation, alignment: west, alignmentStrength: 40 } }
       - id: keep_army
@@ -275,7 +278,7 @@ events:
         url: https://en.wikipedia.org/wiki/Saddam_Hussein
         accessed: 2026-12-23
     codexLinks: [saddam_hussein]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: back_kurds
         label: Help the Kurds build a state in all but name
@@ -284,7 +287,7 @@ events:
         plausibilityNote: Speculative in this world. In the real 2001 the north was under American protection, and officials in Washington spoke of building on it.
         outcomeText: >-
           The Kurds have an airport, a flag and a university by the second year. Turkey counts the airport's runways. Saddam moves two divisions north and leaves them there, because he does not trust the generals to come back.
-        effects: { IRQ.stability: -4, IRQ.freedom: 4, relations.TUR:USA: -15, relations.IRQ:USA: -8, world.tension: 2 }
+        effects: { IRQ.stability: -4, IRQ.freedom: 4, relations.TUR:USA: -15, relations.IRQ:USA: -8, world.tension: 1 }
         setFlags: [kurdish_state_built]
       - id: palace_coup
         label: Look for a general
@@ -293,7 +296,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           Three generals think about it, and one of them tells. The executions are filmed and the film is sent to the families. In Washington somebody closes a file and opens another.
-        effects: { IRQ.stability: -3, IRQ.freedom: -2, relations.IRQ:USA: -10, world.tension: 2 }
+        effects: { IRQ.stability: -3, IRQ.freedom: -2, relations.IRQ:USA: -10, world.tension: 1 }
         setFlags: [saddam_coup_failed]
       - id: wait_him_out
         label: Wait for nature

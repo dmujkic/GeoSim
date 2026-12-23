@@ -1,10 +1,10 @@
 # GeoSim
 
-A learning-first geopolitics simulator covering 1945–2001. At each major crisis you make the decision of whoever really faced it: follow real history or choose a historically grounded alternative. Every event explains why it happened, shows what really happened, and each phase ends with a "your world vs. history" report.
+A learning-first geopolitics simulator covering 1945–2011 (2005 onwards is being written). At each major crisis you make the decision of whoever really faced it: follow real history or choose a historically grounded alternative. Every event explains why it happened, shows what really happened, and each phase ends with a "your world vs. history" report.
 
 **Play:** https://dmujkic.github.io/GeoSim/
 
-**Status:** in development. Phase 1 (1945–1949) has 30 researched events, phase 2 (1950–1955) 31, phase 3 (1956–1962) 40, phase 4 (1963–1972) 29, phase 5 (1973–1979) 29, phase 6 (1980–1991) 53 and phase 7 (1992–2001) 64 (content 0.17.0). The game is complete, from September 1945 to December 2001, and ends with a report that tells what became of your world and looks back over all the phases played; events marked `ai-verified` reach the public site.
+**Status:** in development. Phase 1 (1945–1949) has 30 researched events, phase 2 (1950–1955) 31, phase 3 (1956–1962) 40, phase 4 (1963–1972) 29, phase 5 (1973–1979) 29, phase 6 (1980–1991) 53, phase 7 (1992–2001) 64 and phase 8 (2002–2011) 19 so far (content 0.18.0). The game is complete to 2001; phase 8 is released in batches and has events up to the end of 2004 for now. It ends with a report that tells what became of your world and looks back over all the phases played; events marked `ai-verified` reach the public site.
 
 ## How the content is made
 

@@ -6,7 +6,7 @@
 **Goal:** Make phase 8 (January 2002 to December 2011) playable from history or as a continuation of a phase 7 world: about 30 researched events, a storyline for
 worlds where September 11 never happened, the surviving Union carried on, encyclopedia entries and a 2002–2011 map. Same rules as before: consequences, sources, independent fact-check.
 
-**Status:** task 1 (world, map, tension) is done; batch A is next. Baseline: `main` at content 0.17.0, 276 events.
+**Status:** tasks 1 and 2 (batch A, content 0.18.0) are done; the release waits for the owner's word. Batch B is next. Baseline: `main` at content 0.17.0, 276 events.
 
 ## Decisions of the owner (2026-12-23)
 
@@ -46,8 +46,7 @@ Carried over from phase 7 unless the owner says otherwise: release batch by batc
 ## Decisions made while planning
 
 - **Phase 8:** id 8, `2002-01` to `2011-12`. Working name "The new century".
-- **The ending moves.** Only the last phase may have an `epilogue`. The texts of phase 7 cannot simply move: ten years later most would be false. Phase 8 events read the late choices of phase 7 first; what
-  is still open by 2011 gets a new text. Until the last batch is out, phase 8 has a short epilogue of its own.
+- **Every phase can have an `epilogue`** (decided while building batch A). "Your world in December 2001" stays with phase 7. Phase 8 gets its own with the last batch.
 - **Phase 7 must not feel like the end.** Read `september_11_2001`, `autumn_2001` and the texts of the last-phase report for sentences that assume the game is over.
 - **`SUN` is Russia or the Union**, as in phase 7. **`YUG`** becomes Serbia and Montenegro (2003), then Serbia (2006): `renamed`, by flag.
 - **New countries (`fromPhase: 8`), to be confirmed by research:** `GEO` Georgia, `SDN` Sudan, `LBY` Libya, `SYR` Syria, `TUN` Tunisia, `GRC` Greece, where they are not in the game yet.
@@ -162,7 +161,7 @@ fourth where one was seriously argued for.
 - [x] `content/phases/phase8.yaml`: populations for 2002 with a cited source, `transition` with conditional parts, `historicalStart` derived.
 - [x] New countries and `renamed` entries.
 - [x] Map: `borders-2002-2011.topo.json`; East Timor 2002, Montenegro 2006, Kosovo 2008, South Sudan 2011, by date and by flag. The seven existing files do not change.
-- [ ] With batch A: the last-phase tests move to phase 8, and the `epilogue` moves with them. Until phase 8 has events the app and the content check treat phase 7 as the last one, so the branch can be released at any time.
+- [x] The last-phase test moved to phase 8. The `epilogue` did not have to move: every phase may now have one, shown in its own report. Until phase 8 has events the app and the content check treat phase 7 as the last one, so the branch can be released at any time.
 - [x] `content:check` stays under a minute.
 
 **What task 1 found and decided:**
@@ -176,8 +175,16 @@ fourth where one was seriously argued for.
   event 16: until then the unit is drawn as part of Serbia.
 
 ### Task 2: Batch A (2002–2004) with W1–W3, U8, Q2, I2, K2
-- [ ] Research and draft; `content:check`; two independent fact-check agents; fixes; re-check; simulate 200 games at 70% and 45%.
+- [x] Research and draft; `content:check`; two independent fact-check agents; fixes; re-check; simulate 200 games at 70% and 45%.
 - [ ] Release as 0.18.0 once the owner asks for it.
+
+**Batch A as built:** 9 anchors and echoes (events 1–9; the vote in the Commons and Iraq's army follow only from the invasion) and 10 variants: `surplus_2002` (W1 and W3 in one), `hunters_2002` (September 11 without a war in Afghanistan),
+`iraq_ageing_2003` (W2 and Q2), `union_oil_2004` (U8), `one_india_2002` (I2), four Koreas (K2: `korea_no_deal_2003`, `one_korea_2003`, `korea_free_choice_2003`, `korea_fence_2003`) and `kiev_and_the_union_2004`.
+
+- In 300 simulated games every world has at least 6 events in these three years (history 9). Only a world in which Kashmir went to Pakistan in 1947 has none about India in 2002.
+- Tension rises from 62 to 70 along history, and by about 4 points in diverged games.
+- **Batches B and C must read these choices.** `content:check` lists each as changing nothing later. Among them: the prisoners (20), `iraq_army_*`, `iraq_early_handover`, `iraq_inspected_2003`, `saddam_exile_2003` and `kurdish_state_built` (15, 27),
+  `britain_*` (24), `korea_*` (14), `libya_*` (24), `darfur_*`, `orange_revolution`, `maidan_cleared_2004` and `ukraine_federation_2004` (17, 18), `union_oil_*` (U9, N2), `america_*_2002` (19, W4), `kashmir_*` (a later crisis).
 
 ### Task 3: Batch B (2005–2008) with M2, Y2, N2, U9
 - [ ] The same, 0.19.0.
