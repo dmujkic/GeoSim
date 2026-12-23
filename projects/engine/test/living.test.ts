@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { choose, createWorld, endPhase, historicalOption, replay } from '../src/game';
+import { choose, createWorld, endPhase, historicalOption } from '../src/game';
+import { loadSaveWorld, parseSave, WORLD_RULES } from '../src/save';
 import { findEvent, historyAt, yearPasses } from '../src/living';
 import { findNextEvent } from '../src/scheduler';
 import { runBaseline } from '../src/baseline';
@@ -67,15 +68,15 @@ describe('living events', () => {
     expect(findEvent(content, 'gone~DEU~1')).toBeUndefined();
   });
 
-  it('is passed over when a save from before it existed is replayed', () => {
-    const old = [
-      { eventId: 'occupation_policy', optionId: 'pastoralize' },
-      { eventId: 'neutrality_talks', optionId: 'refuse' },
-    ];
-    const result = replay(content, createWorld(content, 1), old);
-    expect(result).toMatchObject({ applied: 2 });
-    expect(result.error).toBeUndefined();
-    expect(result.world.log.map((e) => e.eventId)).toEqual(['occupation_policy', 'neutrality_talks']);
+  it('stays out of a save that was begun before the world lived by itself', () => {
+    const save = { format: 1, saveId: 'a', playerId: 'p', phase: 1, startMode: 'historical' as const, contentVersion: 'old', createdAt: 'x', updatedAt: 'x' };
+    const choices = [{ eventId: 'occupation_policy', optionId: 'pastoralize' }, { eventId: 'neutrality_talks', optionId: 'refuse' }];
+    const old = loadSaveWorld(content, { ...save, choices });
+    expect(old).toMatchObject({ applied: 2, finished: true });
+    expect(old.error).toBeUndefined();
+    expect(loadSaveWorld(content, { ...save, rules: WORLD_RULES, choices }).error).toContain('trouble~DEU~1');
+    expect(parseSave({ ...save, choices, rules: 1 }).rules).toBe(1);
+    expect(() => parseSave({ ...save, choices, rules: 'x' })).toThrow('rules');
   });
 });
 

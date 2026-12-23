@@ -3,6 +3,7 @@ import {
   baselineAt,
   choose as chooseOption,
   compareIndicators,
+  contentFor,
   countryDifferences,
   countryName,
   createWorld,
@@ -16,6 +17,7 @@ import {
   loadTimeline,
   lookBack,
   runBaseline,
+  WORLD_RULES,
   type Choice,
   type ContentBundle,
   type CountryDifference,
@@ -231,7 +233,7 @@ export class GameService {
     const world = this.world();
     if (!world) return;
     this._lastResult.set(null);
-    this.advance(world);
+    this.advance(world, this.save());
   }
 
   /** Rebuilds a save. If it no longer fits the content, sets `restoreProblem` and changes nothing else. */
@@ -283,7 +285,7 @@ export class GameService {
       if (action === 'replay' && pending.replayed) {
         this.enter({ ...pending.save, choices: pending.save.choices.slice(0, pending.applied) }, pending.start, pending.replayed);
       } else {
-        this.enter({ ...pending.save, choices: [] }, pending.start, pending.start);
+        this.enter({ ...pending.save, rules: WORLD_RULES, choices: [] }, pending.start, pending.start);
       }
       return this.autosave();
     }
@@ -321,7 +323,7 @@ export class GameService {
 
   private enter(save: SaveGame, start: WorldState, world: WorldState): void {
     // Advance first: if it throws, the game stays as it was instead of half-entered.
-    this.advance(world);
+    this.advance(world, save);
     this._save.set(save);
     this._phaseStart.set(start);
     this._lastResult.set(null);
@@ -336,8 +338,9 @@ export class GameService {
     return this.saves.persist(updated);
   }
 
-  private advance(world: WorldState): void {
-    const content = this.requireContent();
+  private advance(world: WorldState, save: SaveGame | null): void {
+    // A save from before the world lived by itself is played on without that, until its phase ends.
+    const content = contentFor(this.requireContent(), save ?? { rules: WORLD_RULES });
     const next = findNextEvent(world, content);
     if (next) {
       this._world.set(next.world);

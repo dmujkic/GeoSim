@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-23:** "The game needs to be reactive to everything that happens, ideally much of the history should be able to get completely rewritten. You would have to come up with realistic outcomes that create new circumstances for new events."
 
-**Status:** proposed; waits for the owner's word. Baseline: `main` at content 0.20.0, 331 events.
+**Status:** approved by the owner on 2026-12-23. 0.21.0 is built and waits for the owner's word. Baseline: `main` at content 0.20.0, 331 events.
 
 ## Where the game stands (measured on 0.20.0)
 
@@ -72,6 +72,17 @@ For the largest forks, chains of five to eight events in which each decision lea
 | **0.23.0** | The same for 1980–2011; the lines "The Union survives" and "Germany united and neutral" | the forks that most games meet |
 | **0.24.0** | The other storylines, two or three at a time | each can be released on its own |
 | **0.25.0** | The family tree, a full reading, balance | |
+
+**0.21.0 as built**
+
+- **Seven templates** (`content/templates/world.yaml`): a coup, a full square, an empty treasury, an envoy who wants the country to change sides, a secret bomb, two warships, a country that can mediate. The last is hopeful on purpose.
+- **History stays exact by construction.** Triggers and yearly rules compare the world with real history at the same date (`historyAt` in `living.ts`) and look only at the difference. A test plays history through all phases and meets no living event.
+- **At most two per phase**, 15 months apart, a template three times per game and once per country; never where history has an event of its own at that time. A game has 5 to 13 of them.
+- **"Because of you"** names the decision that moved the value most compared with history's choice; recent decisions weigh more. An event without such a decision does not happen.
+- **Yearly rules:** fear above history's fades, a ruined economy unsettles a country, quiet ones recover. Tension ends at a median of about 65 in diverged games (it was 75).
+- **Saves** remember the rules they were begun under (`WORLD_RULES`). 480 saves of 0.20.0 were replayed, and all load; they are played on without the living world until their phase ends.
+- **The ten dead ends** are gone. The living events are read by the treaty on non-proliferation, Helsinki, the arms treaty of 2010 and the closing report.
+- **For 0.22.0:** history's events still happen as often as before. The templates change governments and sides, so causes written as conditions will find them.
 
 Each release goes through the same steps as before: sources, draft, two independent fact-checks, re-check, simulation of 200 and more games, tests, and the owner's word.
 

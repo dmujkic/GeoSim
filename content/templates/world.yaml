@@ -25,7 +25,7 @@ templates:
       Orders still go out from the ministries of {country}, and nobody carries them out. Tonight there are tanks at the radio station in {capital}, and officers are knocking at the doors of ministers. The head of the government still has a telephone, and a few minutes to use it.
     context:
       whyNow: >-
-        The parties blame each other, and the shops are half empty. The officers say that they are tired of watching. They have trained for this night for a year, under the name of an exercise.
+        The ministers blame each other, and the shops are half empty. The officers say that they are tired of watching. They have trained for this night for a year, under the name of an exercise.
       actors: [the head of the government, the officers at the radio station, the loyal regiments, the people of the capital]
       background: >-
         Many coups have come when parties were divided, the treasury was empty, and people had stopped expecting anything from their government.
@@ -43,7 +43,7 @@ templates:
       - citation: 'Office of the Historian, U.S. Department of State, "The Allende Years and the Pinochet Coup, 1969–1973"'
         url: https://history.state.gov/milestones/1969-1976/allende
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: call_the_loyal
         label: Call the loyal regiments
@@ -58,7 +58,7 @@ templates:
         label: Call the people into the streets
         description: Ask everyone who can hear the radio to come out and stand between the tanks and the ministries.
         plausibility: real
-        plausibilityNote: Salvador Allende did so by radio in June 1973, and that attempt failed. In September the coup succeeded.
+        plausibilityNote: Salvador Allende called on the people by radio in June 1973, and that attempt failed. In September the coup succeeded.
         outcomeText: >-
           They come in their thousands, in coats over their nightclothes. The young soldiers do not know where to look. Towards morning a lieutenant switches off his engine, and then the next one. Eleven people have been shot at a crossroads before anyone thought of that.
         effects: { "{c}.stability": 3, "{c}.freedom": 6, "{c}.military": -3 }
@@ -114,7 +114,7 @@ templates:
       - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
         url: https://history.state.gov/milestones/1989-1992/fall-of-communism
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: round_table
         label: Sit down with them
@@ -125,12 +125,12 @@ templates:
           The table is round, so that nobody sits at the head of it. The talks last for two months, and are printed in full. In the election the leadership wins every seat that it had reserved for itself, and no other. The new head of the government was in prison a year ago.
         effects: { "{c}.stability": 10, "{c}.economy": -2, world.tension: -2 }
         branches:
-          - if: { all: [{ var: "{c}.alignment", eq: east }, { not: { flag: soviet_union_dissolved } }, { not: { flag: gorbachev_leader } }] }
+          - if: { all: [{ any: [{ var: "{c}.code", eq: POL }, { var: "{c}.code", eq: HUN }, { var: "{c}.code", eq: CSK }, { var: "{c}.code", eq: DDR }] }, { var: "{c}.alignment", eq: east }, { not: { any: [{ flag: soviet_union_dissolved }, { flag: gorbachev_leader }, { flag: bloc_round_tables_1990 }, { flag: bloc_released_1990 }] } }] }
             outcomeText: >-
-              The table is round, and the talks go well for nine days. On the tenth, columns of Soviet tanks cross the border "at the request of the government", which has made none. Those who sat on one side of the table are in exile or in prison. The government has a new head, who was not asked either.
+              The table is round, and the talks go well for nine days. On the tenth, columns of Soviet tanks roll towards the capital "at the request of the government", which has made none. Those who sat on one side of the table are in exile or in prison. The government has a new head, who was not asked either.
             effects: { "{c}.stability": -8, "{c}.freedom": -4, "relations.{c}:SUN": -10, "relations.SUN:USA": -8, world.tension: 7 }
             setFlags: [square_cleared]
-          - if: { any: [{ var: "{c}.code", eq: PRK }, { var: "{c}.government", eq: Islamic republic }] }
+          - if: { any: [{ var: "{c}.code", eq: PRK }, { var: "{c}.code", eq: CUB }, { var: "{c}.code", eq: VNM }, { var: "{c}.government", eq: Islamic republic }] }
             outcomeText: >-
               The table is round, and it is watched from every side. A few critics are allowed to stand, and a few of those are allowed to win. The newspapers may print their speeches on page four. It is not freedom. People cut out page four and keep it.
             effects: { "{c}.freedom": 10 }
@@ -168,12 +168,12 @@ templates:
       The finance minister of {country} has come with a sheet of paper and has asked for the door to be closed. In three weeks a loan falls due, and there is no money to pay it. There is some for bread until the end of the month. What does {country} tell the world?
     context:
       whyNow: >-
-        For years {country} has lived on credit. Then exports fell, prices rose, and the lenders began to ask for shorter terms and higher interest. The central bank has sold most of its gold, at night, so that nobody would see the lorries.
+        {country} has lived on credit. Then exports fell, prices rose, and the lenders began to ask for shorter terms and higher interest. The central bank has sold most of its gold, at night, so that nobody would see the lorries.
       actors: [the finance minister, the foreign lenders, the unions, people in line outside the shops]
       background: >-
         A state cannot be sold like a firm. If it does not pay, lenders turn away. If it does pay, it may be with the money for its hospitals.
     historiansDebate: >-
-      Who is to blame when a country goes bankrupt: those who borrowed, or those who lent? Critics of the International Monetary Fund say that its lending and its cures have made such crises worse. The debate has never ended, because every case had both a careless borrower and a careless lender.
+      Who is to blame when a country goes bankrupt: those who borrowed, or those who lent? Critics of the International Monetary Fund say that its lending and its cures have made such crises worse. Others point to the governments that borrowed huge sums, and to the banks that were happy to lend them.
     whatHappened: >-
       This crisis is invented. Others like it were not. In 1976 Britain had to borrow 3.9 billion dollars from the International Monetary Fund and cut its spending. In August 1982 Mexico could no longer service its debts, and much of Latin America followed. The years after that are known there as the lost decade.
     sources:
@@ -183,7 +183,7 @@ templates:
       - citation: 'Wikipedia, "Latin American debt crisis"'
         url: https://en.wikipedia.org/wiki/Latin_American_debt_crisis
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: the_fund
         label: Take the loan with the conditions
@@ -208,13 +208,16 @@ templates:
         plausibilityNote: In August 1982 Mexico announced that it would not pay for ninety days.
         outcomeText: >-
           There is dancing in the streets of {capital} for one evening. Then the spare parts stop coming. People learn to repair everything. After four years the banks come back, with new names on their cards, and offer half.
-        effects: { "{c}.economy": 3, "{c}.stability": 4, "relations.{c}:USA": -10 }
+        effects: { "{c}.economy": 3, "{c}.stability": 4 }
+        branches:
+          - if: { var: "{c}.alignment", eq: west }
+            effects: { "relations.{c}:USA": -10 }
         setFlags: [state_did_not_pay]
       - id: another_friend
         label: Ask the other side
         description: Send the foreign minister to the power that {country} has not been friends with, and ask what help would cost.
         requires: { all: [{ not: { var: "{c}.alignment", eq: nonaligned } }, { not: { flag: soviet_union_dissolved } }] }
-        unavailableNote: "There is no other side that {country} could still turn to."
+        unavailableNote: "Nobody would pay {country} to change sides now."
         plausibility: speculative
         plausibilityNote: Speculative; poor countries often played the great powers off against each other.
         outcomeText: >-
@@ -255,7 +258,7 @@ templates:
       - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
         url: https://history.state.gov/milestones/1989-1992/fall-of-communism
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: stand_firm
         label: Show him to the door
@@ -267,15 +270,15 @@ templates:
         effects: { "{c}.economy": -6, "{c}.stability": 7, "relations.{c}:{o}": -20, world.tension: 4 }
         setFlags: [small_state_held_out]
         branches:
-          - if: { all: [{ var: "{o}.code", eq: SUN }, { any: [{ var: "{c}.code", eq: POL }, { var: "{c}.code", eq: HUN }, { var: "{c}.code", eq: CSK }] }] }
+          - if: { all: [{ var: "{o}.code", eq: SUN }, { any: [{ var: "{c}.code", eq: POL }, { var: "{c}.code", eq: HUN }, { var: "{c}.code", eq: CSK }, { var: "{c}.code", eq: DDR }] }] }
             outcomeText: >-
               The envoy's aircraft leaves half empty. In the next weeks there are Soviet manoeuvres along the whole border, and every night {capital} listens for engines. Western capitals send warm words. The tanks do not come this year. {country} has spent its bread on its army, and nobody makes plans beyond the summer.
-            effects: { "{c}.economy": -6, "{c}.stability": -10, "{c}.military": 6, world.tension: 5, world.nuclearRisk: 3 }
+            effects: { "{c}.stability": -10, "{c}.military": 6, world.tension: 2, world.nuclearRisk: 3 }
       - id: take_from_both
         label: Take from both
         description: Accept a dam from one side and a steel mill from the other, and promise both to think about it.
-        plausibility: real
-        plausibilityNote: Yugoslavia stayed a communist state after 1948 and took American help.
+        plausibility: speculative
+        plausibilityNote: Speculative; Yugoslavia stayed a communist state after 1948 and took American help, but no longer Moscow's.
         outcomeText: >-
           The dam and the mill are opened on the same weekend. The minister gives two speeches and is careful not to mix up the pages. In both great capitals somebody says that {country} cannot be bought, only rented.
         effects: { "{c}.economy": 7, "{c}.stability": 3, "relations.{c}:{o}": 8, world.tension: -2 }
@@ -308,7 +311,7 @@ templates:
       background: >-
         A bomb needs uranium or plutonium, many specialists, and a government that is afraid of something.
     historiansDebate: >-
-      Why have so few states built the bomb? In the 1960s many countries were thought able to. The treaty of 1968 bound most of them not to. But the cases of Taiwan and South Africa suggest that pressure from an ally, or a change at home, can count for as much as a signature.
+      Why have so few states built the bomb? In the 1960s many countries were thought able to. The treaty of 1968 bound many of them not to. But the cases of Taiwan and South Africa suggest that pressure from an ally, or a change at home, can count for as much as a signature.
     whatHappened: >-
       The building is invented, and the question is not. South Africa secretly built six nuclear weapons and took them apart again around 1990. Taiwan had two secret programmes; under American pressure the first was ended in 1976 and the second in the late 1980s, when a bomb was perhaps one or two years away.
     sources:
@@ -321,7 +324,7 @@ templates:
       - citation: 'Wikipedia, "Taiwan and weapons of mass destruction"'
         url: https://en.wikipedia.org/wiki/Taiwan_and_weapons_of_mass_destruction
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: squeeze
         label: Stop it with pressure
@@ -335,7 +338,7 @@ templates:
         branches:
           - if: { any: [{ var: "relations.{c}:USA", lte: -30 }, { var: "{c}.alignment", eq: east }] }
             outcomeText: >-
-              {capital} has had nothing from America for years, and so there is nothing to take away. The photograph is returned with thanks, and with a better one. Two years later instruments in six countries record the same short tremor.
+              {capital} wants nothing from America any more, and so there is nothing to take away. The photograph is returned with thanks, and with a better one. Two years later instruments in six countries record the same short tremor.
             effects: { "{c}.military": 10, world.nuclearRisk: 13, world.tension: 4 }
             clearFlags: [bomb_stopped]
             setFlags: [another_bomb_built]
@@ -343,12 +346,12 @@ templates:
       - id: protect_instead
         label: Offer protection instead
         description: Promise to defend {country}, or station troops there to prove an old promise, in return for the drawings and the machines.
-        requires: { all: [{ not: { var: "{c}.alignment", eq: east } }, { not: { var: "{c}.government", eq: Islamic republic } }] }
+        requires: { all: [{ not: { var: "{c}.alignment", eq: east } }, { not: { var: "{c}.government", eq: Islamic republic } }, { var: "relations.{c}:USA", gte: -29 }] }
         unavailableNote: The government in {capital} would not take protection from Washington.
         plausibility: speculative
         plausibilityNote: Speculative; our sources tell of pressure on Taiwan, not of a trade like this one.
         outcomeText: >-
-          The paper is short, and Congress argues about it for a long time. The machines are flown out in crates marked as looms. {country} sleeps better. America has one more border to be ready to die for.
+          The paper is short, and Congress argues about it for a long time. The machines are flown out in crates marked as looms. {country} sleeps better. America has put its word in writing, and will have to keep it.
         effects: { "relations.{c}:USA": 20, "{c}.stability": 5, world.nuclearRisk: -4, world.tension: 2, USA.stability: -1 }
         setCountry: { "{c}": { alignment: west, alignmentStrength: 60 } }
         setFlags: [bomb_stopped]
@@ -380,7 +383,7 @@ templates:
       background: >-
         Not every dangerous moment between two navies is planned. A captain is tired, a radar is wrong, a pilot wants to be brave. What makes them dangerous is that nobody wants to be the first to explain.
     historiansDebate: >-
-      Is it luck that no such collision led to a war? Nobody can know. What the records show is that somebody each time found words with which both sides could live.
+      Is it luck that no such collision led to a war? Nobody can know. After the collision near Hainan it helped that one letter could be read in two ways.
     whatHappened: >-
       This night is invented. Others like it were not. In 1972 Washington and Moscow signed an agreement to prevent such incidents at sea. In 1988 Soviet ships bumped into two American ones in the Black Sea on purpose. In April 2001 a Chinese fighter collided with an American spy aircraft near Hainan; the pilot died, 24 Americans were held for ten days, and Washington wrote that it was "very sorry".
     sources:
@@ -393,7 +396,7 @@ templates:
       - citation: 'Wikipedia, "Hainan Island incident"'
         url: https://en.wikipedia.org/wiki/Hainan_Island_incident
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: search_together
         label: Search for the pilot together
@@ -401,7 +404,7 @@ templates:
         plausibility: real
         plausibilityNote: 'The rules are real: Washington and Moscow agreed on them in 1972. The joint search is our invention.'
         outcomeText: >-
-          For three days ships that were built to sink each other sail side by side in a straight line. They find a life jacket. On the fourth day the captains exchange caps. By the winter there is an agreement with signals, distances and a telephone.
+          For three days ships that were built to sink each other sail side by side in a straight line. They find a life jacket. On the fourth day the captains exchange caps. By the winter there is a new agreement with signals, distances and a telephone.
         effects: { "relations.{c}:{d}": 14, world.tension: -7, world.nuclearRisk: -3 }
         setFlags: [line_at_sea]
       - id: very_sorry
@@ -419,7 +422,7 @@ templates:
         plausibilityNote: Speculative.
         outcomeText: >-
           By the end of the week there are forty ships in a piece of sea that had been empty. Insurance for freighters triples. Nobody shoots. For a month mothers in two countries listen to the radio while they cook.
-        effects: { "relations.{c}:{d}": -10, world.tension: 7, world.nuclearRisk: 4, USA.military: 1 }
+        effects: { "relations.{c}:{d}": -10, world.tension: 7, world.nuclearRisk: 2, USA.military: 1 }
 
   - id: good_example
     inPeace: true
@@ -428,7 +431,7 @@ templates:
     decider: "{c}"
     because:
       - { var: "{c}.stability", gte: 38, off: 14 }
-    requires: { all: [{ not: { flag: soviet_union_dissolved } }, { var: world.tension, gte: 45 }, { not: { var: "{c}.kind", eq: army } }, { any: [{ var: "{c}.alignment", eq: nonaligned }, { var: "{c}.alignmentStrength", lte: 40 }] }] }
+    requires: { all: [{ not: { flag: soviet_union_dissolved } }, { var: world.tension, gte: 45 }, { not: { var: "{c}.kind", eq: army } }, { not: { var: "{c}.government", eq: Islamic republic } }, { any: [{ var: "{c}.alignment", eq: nonaligned }, { var: "{c}.alignmentStrength", lte: 40 }] }] }
     title: "An invitation to {capital}"
     summary: >-
       In your world {country} has become what few expected: a country where little goes wrong. Its trains are on time, its borders are quiet, and both sides in the great quarrel trust it a little. The two powers only talk past each other. The foreign minister of {country} has an idea, and a large hall that is empty in spring.
@@ -447,7 +450,7 @@ templates:
       - citation: 'Wikipedia, "Algiers Accords (1981)"'
         url: https://en.wikipedia.org/wiki/Algiers_Accords_(1981)
         accessed: 2026-12-23
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: great_conference
         label: Invite everybody
