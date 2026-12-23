@@ -11,7 +11,7 @@ events:
       Moscow never attacked Stalin's memory in your world, and Mao has had no cause to quarrel over it. The two communist powers are still allies. Now Mao presents the bill for his loyalty: he wants the atomic bomb, and help against Taiwan. Khrushchev must decide what the friendship is worth.
     inYourWorld:
       - if: { flag: great_leap }
-        text: Millions are starving in China after the Great Leap. Beijing does not mention it, and asks for machines and not for grain.
+        text: People are starving in China after the Great Leap. Beijing does not mention it, and asks for machines and not for grain.
       - if: { flag: china_cautious_plan }
         text: China followed a careful plan instead of a great leap. Its harvests are fair, its factories work, and Moscow has begun to think of it as a partner and not as a pupil.
       - if: { flag: india_western_pact }
@@ -21,7 +21,7 @@ events:
         About ten thousand technicians have been exchanged between the two countries, and Soviet blueprints stand on Chinese desks. A Chinese delegation is in Moscow. It has been given the best rooms, and has asked for a longer meeting.
       actors: [Nikita Khrushchev, Mao Zedong, Zhou Enlai, Soviet engineers in China, the generals of both armies]
     historiansDebate: >-
-      This is a speculative variant. Many historians date the quarrel between Moscow and Beijing from Khrushchev's speech against Stalin in 1956. Others point to rivalry, borders and pride, and doubt that the alliance could have lasted in any case.
+      This is a speculative variant. Many historians date the quarrel between Moscow and Beijing from Khrushchev's speech against Stalin in 1956. Others point to India, the bomb, Taiwan and pride, and doubt that the alliance could have lasted in any case.
     whatHappened: >-
       In real history Khrushchev denounced Stalin in February 1956, which appalled the Chinese leadership. The two parties drifted apart over ideology, the bomb and peaceful coexistence. In 1960 Moscow withdrew its technicians from China, and by 1969 the two were shooting at each other on their border.
     sources:
@@ -42,7 +42,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; Moscow in fact helped China's programme at first and then stopped.
         outcomeText: >-
-          The model travels in a sealed carriage with a guard and a samovar. In Washington they count the warheads of two powers now, and draw new circles on the map. In Beijing they send thanks, and begin to build one that is all their own.
+          The model travels in a sealed carriage with a guard and a samovar. In Washington they begin to count the years, and draw new circles on the map. In Beijing they send thanks, and begin to build one that is all their own.
         effects: { "relations.CHN:SUN": 25, CHN.military: 10, relations.SUN:USA: -12, relations.CHN:USA: -8, world.nuclearRisk: 7, world.tension: 6 }
         setFlags: [moscow_beijing_allied]
       - id: machines_only
@@ -58,7 +58,7 @@ events:
         label: Keep him at a distance
         description: Postpone every answer, and look for quiet with the West instead.
         plausibility: speculative
-        plausibilityNote: Speculative; in history Moscow and Beijing fell out over exactly this.
+        plausibilityNote: Speculative; in history Moscow and Beijing fell out over this and much else.
         outcomeText: >-
           The Chinese delegation leaves a day early. The communiqué speaks of unbreakable friendship and is half a page shorter than the last one. On the Amur the border posts are painted again, on both sides.
         effects: { "relations.CHN:SUN": -25, relations.SUN:USA: 8, world.tension: -2 }
@@ -73,10 +73,10 @@ events:
     requires: { all: [{ flag: castro_cuba }, { flag: cuba_trade_kept }] }
     title: Sugar and beards
     summary: >-
-      America went on buying Cuba's sugar, and Castro went on giving speeches about America. He has not joined Moscow, and he has not held an election. The CIA has a plan to overthrow him in a drawer. President Kennedy, three months in office, wants to know what else there is.
+      America went on buying Cuba's sugar, and Castro went on giving speeches about America. He has not joined Moscow, and he has not held an election. The CIA has had a plan to overthrow him since last March, and exiles to carry it out. President Kennedy, three months in office, wants to know what else there is.
     inYourWorld:
       - if: { flag: guatemala_coup }
-        text: In 1954 the CIA overthrew the government of Guatemala. Castro's friend Ernesto Guevara was there, and has told him how it was done.
+        text: In 1954 the CIA helped to overthrow the government of Guatemala. Castro's friend Ernesto Guevara was there, and has told him how it was done.
       - if: { flag: guatemala_reform_accepted }
         text: Washington lived with land reform in Guatemala in 1954. It is the example that both sides mention, and they mean different things by it.
     context:
@@ -84,15 +84,21 @@ events:
         The compensation for the American farms and refineries is paid in sugar, late, and with a commentary. Exiles in Miami are impatient. A Soviet trade delegation has taken a whole floor of a hotel in Havana, and is said to like the music.
       actors: [John F. Kennedy, Fidel Castro, Ernesto "Che" Guevara, the CIA, the exiles in Miami, the sugar workers]
     historiansDebate: >-
-      This is a speculative variant. Did Washington push Castro into Moscow's arms? Some point to the embargo and the invasion plans of 1960. Others say that he would have gone there anyway, because he wanted to stay in power and to make other revolutions.
+      This is a speculative variant. Did Washington push Castro into Moscow's arms? Some point to the embargo of 1960. But the plan to overthrow him was older than that. Others say that he would have gone there anyway, because he wanted to stay in power and to make other revolutions.
     whatHappened: >-
-      In real history Eisenhower approved a plan to overthrow Castro in March 1960, and Washington embargoed trade with Cuba that autumn. The landing in the Bay of Pigs failed in April 1961. In 1962 Cuba allowed the Soviet Union to station nuclear missiles there. The embargo has never been lifted.
+      In real history Eisenhower approved a plan to overthrow Castro in March 1960, and Washington banned most exports to Cuba that October. The landing in the Bay of Pigs failed in April 1961. In 1962 Cuba allowed the Soviet Union to station nuclear missiles there. The embargo has never been lifted.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "The Bay of Pigs Invasion and its Aftermath, April 1961–October 1962"'
         url: https://history.state.gov/milestones/1961-1968/bay-of-pigs
         accessed: 2026-12-23
       - citation: 'Wikipedia, "Cuba–United States relations"'
         url: https://en.wikipedia.org/wiki/Cuba%E2%80%93United_States_relations
+        accessed: 2026-12-23
+      - citation: 'Office of the Historian, U.S. Department of State, "The Cuban Missile Crisis, October 1962"'
+        url: https://history.state.gov/milestones/1961-1968/cuban-missile-crisis
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Che Guevara"'
+        url: https://en.wikipedia.org/wiki/Che_Guevara
         accessed: 2026-12-23
     codexLinks: [fidel_castro, john_f_kennedy]
     review: { status: draft }
@@ -109,7 +115,7 @@ events:
         setCountry: { CUB: { alignment: nonaligned, alignmentStrength: 35 } }
       - id: ask_for_votes
         label: Ask for an election
-        description: Tie the sugar to a date for the free elections that he promised in 1959.
+        description: Tie the sugar to a date for free elections.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -118,7 +124,7 @@ events:
         setFlags: [cuba_vote_1961]
         setCountry: { CUB: { alignment: nonaligned, alignmentStrength: 25 } }
       - id: quiet_plan
-        label: Open the drawer
+        label: Let the plan go on
         description: Let the CIA go on with its plan, but slowly, and without telling anyone.
         plausibility: speculative
         plausibilityNote: Speculative in this world; in history the plan went ahead in April 1961.

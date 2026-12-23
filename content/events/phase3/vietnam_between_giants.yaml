@@ -5,7 +5,7 @@ events:
     window: { from: 1960-11, to: 1960-11 }
     location: { country: VNM, point: [105.85, 21.03] }
     decider: VNM
-    requires: { all: [{ flag: prc_proclaimed }, { any: [{ flag: vietnam_independent }, { flag: vietnam_unity_agreed }, { flag: vietnam_united_communist }] }] }
+    requires: { all: [{ flag: prc_proclaimed }, { not: { flag: moscow_beijing_allied } }, { any: [{ flag: vietnam_independent }, { flag: vietnam_unity_agreed }, { flag: vietnam_united_communist }] }] }
     title: Between two giants
     summary: >-
       In your world Vietnam is one country, ruled from Hanoi. Now Moscow and Beijing have quarrelled,

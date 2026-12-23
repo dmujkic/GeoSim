@@ -445,6 +445,25 @@ epilogue:
       - if: { flag: chile_voted_1973 }
         text: >-
           Chile has voted eight times since the speech of 11 September 1973. The palace was never bombed. In the stadium they play football, and nobody would think of asking what else a stadium could be used for.
+  - title: Tehran
+    texts:
+      - if: { flag: iran_martial_law_1978 }
+        text: >-
+          Iran is a noisy republic of parties again, but every year on one Friday it is quiet. Then the names from the square are read out in the parliament, and the generals' chairs stay empty.
+      - if: { flag: iran_kept_parliament }
+        text: >-
+          Iran has had thirty-one governments since Mosaddegh, and he hangs on the wall behind every one of them. Women argue in its parliament with and without a headscarf. Foreigners find it exhausting. Iranians say that this is the point.
+  - title: Beijing
+    texts:
+      - if: { flag: china_steady }
+        text: >-
+          China never leapt, and never tore itself apart. It has grown a little more slowly and lost a great deal less. In the museum with the fourteen rooms school classes are told that patience is also a revolution. They yawn.
+      - if: { flag: china_wall_summer }
+        text: >-
+          The summer in which one could read Beijing on foot is forty-five years ago. The paper is kept in an archive that may be visited on application. There are more applications every year.
+      - if: { flag: china_left_alone_1971 }
+        text: >-
+          On the maps of American airlines there was a hole for a generation. By now they fly around it, and more and more often over it. Taipei still sends flowers.
   - title: The road through Afghanistan
     texts:
       - if: { flag: afghan_road_built }
@@ -452,7 +471,7 @@ epilogue:
           The road through Kabul still has its bend of eleven metres. The daughters of the tea house's owner are an engineer and a judge. On the wall hangs a photograph of old Daoud, who died in his bed.
       - if: { flag: afghan_wells }
         text: >-
-          Afghanistan is poor, stubborn and at peace. Its teachers are paid in the third week of every month. In Kabul tourists photograph the street lamps, because their grandparents did.
+          Afghanistan is poor, stubborn and at peace. Its teachers are paid in the third week of every month. In Kabul tourists photograph the street lamps, because their parents did.
       - if: { flag: afghan_road_guarded }
         text: >-
           The guarded road through Afghanistan has become shorter every year, at both ends. The barracks along it stand empty. Goats live in them, and seem to be content.

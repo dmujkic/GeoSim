@@ -12,13 +12,15 @@ events:
     inYourWorld:
       - if: { flag: iran_kept_parliament }
         text: Iran has a parliament that quarrels about everything. For once it has voted without a voice against, and nobody knows on what.
+      - if: { flag: iran_martial_law_1978 }
+        text: Soldiers fired on the crowds in Tehran in 1978. They are the same soldiers who are to hold the river now, and many of them have not forgotten it.
       - if: { flag: iran_clergy_in_office }
         text: The clergy sit in Tehran's government. In the holy cities of Iraq their brothers are being arrested, and they read out the names every Friday.
       - if: { flag: oil_consumers_pact_1973 }
         text: The oil importers have shared their emergency stocks since 1973. They would like to keep them full.
     context:
       whyNow: >-
-        In 1975 Iraq had to accept that the border runs down the middle of the river. Saddam signed it himself, and has not forgotten it. He has oil money, Soviet tanks and French aircraft, and thinks that Iran is weak because it is noisy.
+        In 1975 Iraq had to accept that the border runs down the middle of the river. Saddam signed it himself, and has not forgotten it. He has oil money, Soviet tanks and Soviet aircraft, and thinks that Iran is weak because it is noisy.
       actors: [the government in Tehran, Saddam Hussein, the oil workers of Abadan, Washington, Moscow, the kings of the Gulf]
     historiansDebate: >-
       This is a speculative variant. Most historians believe that the chaos after the revolution of 1979 tempted Saddam to attack. Whether his ambition would have needed another victim, sooner or later, is a question that the year 1990 suggests.
@@ -44,12 +46,12 @@ events:
         effects: { IRN.stability: 5, IRN.military: 3, IRQ.stability: -4, "relations.IRN:IRQ": -10, world.tension: 1 }
         setFlags: [gulf_kept_peace_1980]
       - id: share_the_river
-        label: Offer him half the harbour dues
-        description: Leave the border where it is, and run the river together.
+        label: Ask Algeria again
+        description: Bring back the mediator of 1975, leave the border where it is, and offer to run the river together.
         plausibility: speculative
-        plausibilityNote: Speculative.
+        plausibilityNote: Speculative in 1980; Algeria had mediated the treaty of 1975.
         outcomeText: >-
-          The commission has six members from each side and one from Sweden, who owns the only key. The river is dredged for the first time in years. In Baghdad it is celebrated as a victory, and in Tehran nobody contradicts.
+          The commission has six members from each side and one from Algiers, who owns the only key. The river is dredged for the first time in years. In Baghdad it is celebrated as a victory, and in Tehran nobody contradicts.
         effects: { IRN.economy: 4, IRQ.economy: 4, "relations.IRN:IRQ": 25, world.tension: -5 }
         setFlags: [gulf_kept_peace_1980]
       - id: strike_first
@@ -71,7 +73,7 @@ events:
     requires: { not: { flag: saur_revolution } }
     title: The road through Kabul
     summary: >-
-      Afghanistan is at peace in your world, and few people elsewhere could find it on a map. Now it has something to sell: the way through. The Soviet Union would like a road to the sea, and Pakistan and Iran would like the gas and the tolls. The government in Kabul has been offered a line on the map and a great deal of money.
+      Afghanistan has had no great war in your world, and few people elsewhere could find it on a map. Now it has something to sell: the way through. The Soviet Union would like a road to the sea, and the neighbours to the south would like the tolls. The government in Kabul has been offered a line on the map and a great deal of money.
     inYourWorld:
       - if: { var: AFG.government, eq: elected president and parliament }
         text: >-
@@ -84,8 +86,8 @@ events:
           After the failed coup of 1978 the prisons filled up. They are still full, and the road would be built by those who are in them.
     context:
       whyNow: >-
-        Bus-loads of young travellers from Europe drink tea in Kabul on their way to India. There are three universities, eleven factories and one traffic light. Old Daoud wants to leave behind something that lasts longer than he does.
-      actors: [the government in Kabul, the tribes along the route, Soviet and American engineers, the lorry drivers of Peshawar, girls at the university]
+        Young travellers still drink tea in Kabul on their way to India. There are three universities, eleven factories and one traffic light. Old Daoud wants to leave behind something that lasts longer than he does.
+      actors: [the government in Kabul, the tribes along the route, Soviet and American engineers, the lorry drivers of the frontier, girls at the university]
     historiansDebate: >-
       This is a speculative variant. What would Afghanistan have become without the coup of 1978? Some see a poor, slow, neutral country, something like Nepal. Others fear that the quarrel between town and village would have broken out in another way.
     whatHappened: >-
@@ -97,15 +99,24 @@ events:
       - citation: 'Wikipedia, "Mohammad Daoud Khan"'
         url: https://en.wikipedia.org/wiki/Mohammad_Daoud_Khan
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Salang Tunnel"'
+        url: https://en.wikipedia.org/wiki/Salang_Tunnel
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Kabul–Kandahar Highway"'
+        url: https://en.wikipedia.org/wiki/Kabul%E2%80%93Kandahar_Highway
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Afghan refugees"'
+        url: https://en.wikipedia.org/wiki/Afghan_refugees
+        accessed: 2026-12-23
     review: { status: draft }
     options:
       - id: build_the_road
         label: Build it, and take tolls from everyone
         description: Let Moscow build the north, Washington the south, and keep the middle and the money.
         plausibility: speculative
-        plausibilityNote: Speculative; both powers had built roads in Afghanistan in the 1950s and 1960s.
+        plausibilityNote: Speculative; Soviet engineers had built the Salang road and Americans the one from Kabul to Kandahar by the 1960s.
         outcomeText: >-
-          The two halves meet in 1988 and miss each other by eleven metres. The bend is famous. Lorries from Hamburg and Karachi wait at the same tea house, and its owner sends his daughters to school with the tips.
+          The two halves meet in 1988 and miss each other by eleven metres. The bend is famous. Lorries from Hamburg and Delhi wait at the same tea house, and its owner sends his daughters to school with the tips.
         effects: { AFG.economy: 12, AFG.stability: 6, relations.SUN:USA: 5, world.tension: -3 }
         setFlags: [afghan_road_built]
       - id: wells_and_schools
@@ -124,6 +135,6 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           The road is straight, wide and guarded. The soldiers are bored, polite and there. In the second year a convoy is fired on in the mountains. Nobody claims it, and in the villages they have stopped sending their children to the school at the roadside.
-        effects: { AFG.economy: 8, AFG.stability: -10, "relations.AFG:SUN": 20, relations.PAK:SUN: -10, world.tension: 4 }
+        effects: { AFG.economy: 8, AFG.stability: -10, "relations.AFG:SUN": 20, world.tension: 4 }
         setFlags: [afghan_road_guarded]
         setCountry: { AFG: { alignment: east, alignmentStrength: 40 } }

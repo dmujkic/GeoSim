@@ -8,15 +8,15 @@ events:
     requires: { flag: chile_result_accepted }
     title: The speech of 11 September
     summary: >-
-      Washington accepted Salvador Allende's election in 1970 and did not close its purse. Chile is short of nearly everything all the same, and split down the middle. The president has a speech in his pocket for Tuesday, 11 September. In it he asks the people to vote on whether he should stay. Does he give it?
+      Washington accepted Salvador Allende's election in 1970 and did not close its purse. Chile is short of nearly everything all the same, and split down the middle. The president has a speech in his pocket for Tuesday, 11 September. In it he wants to call a vote that is to end the quarrel about his government. Does he give it?
     context:
       whyNow: >-
         Prices rise by the week, lorry drivers are on strike, and the parliament has declared the government's acts unlawful. Officers meet in the evenings. Their commander, Augusto Pinochet, has been in office for three weeks.
       actors: [Salvador Allende, General Augusto Pinochet, the Christian Democrats, the lorry drivers, the workers in the occupied factories, Washington]
     historiansDebate: >-
-      This is a speculative variant. How much did Washington have to do with the coup? The American Senate found covert action against Allende, but little evidence of direct help for Pinochet's coup. Some historians stress the credits that were cut off, others the quarrels of the Chileans themselves. Without pressure from abroad the crisis would have been milder, and perhaps not mild enough.
+      This is a speculative variant. How much did Washington have to do with the coup? The American Senate found covert action against Allende, but little evidence of direct help for Pinochet's coup. Some historians stress the credits that were cut off, others the quarrels of the Chileans themselves. Without pressure from abroad the crisis might have been milder, and perhaps not mild enough.
     whatHappened: >-
-      In real history Washington worked against Allende from the start. He meant to announce a vote on his presidency on 11 September 1973. That morning the armed forces attacked the palace, and he died in it. General Pinochet ruled for sixteen and a half years. At least 3,095 people were killed or disappeared.
+      In real history Washington worked against Allende from the start. He meant to announce a plebiscite to settle the crisis on 11 September 1973. That morning the armed forces attacked the palace, and he died in it. General Pinochet ruled for sixteen and a half years. More than 3,000 people were killed or disappeared.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "The Allende Years and the Pinochet Coup, 1969–1973"'
         url: https://history.state.gov/milestones/1969-1976/allende
@@ -32,9 +32,9 @@ events:
     options:
       - id: give_the_speech
         label: Give the speech
-        description: Let the people decide in November whether the president stays, and accept what they say.
+        description: Let the people decide the quarrel in a vote in November, and accept what they say.
         plausibility: real
-        plausibilityNote: Allende planned this. The coup came on the day on which he meant to announce it.
+        plausibilityNote: Allende planned this. The coup came on the very day. Whether the officers would have waited for the vote is doubtful.
         outcomeText: >-
           He gives it at the Technical University, with one hand on the lectern. In November 52 of a hundred Chileans vote for him to go, and he goes, on foot, across the square, with his hat in his hand. The officers who had been meeting in the evenings are invited to the inauguration of his successor. They come in uniform and stand at the back.
         effects: { CHL.stability: 12, CHL.freedom: 5, CHL.economy: 3, world.tension: -2 }
@@ -46,7 +46,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The list has twenty-one names, and one of them hears of it at supper. Before midnight there are tanks at the palace. The regiment of the guard fires first. When it is over the president is alive and 240 people are not. He holds the vote in the spring, and wins it by the width of a hand. Nobody dances.
+          The list has twenty-one names, and one of them hears of it at supper. Before midnight there are tanks at the palace. The regiment of the guard fires first. When it is over the president is alive and 240 people are not. He holds the vote in December, and wins it by the width of a hand. Nobody dances.
         effects: { CHL.stability: -8, CHL.military: -8, CHL.economy: -4, world.tension: 1 }
         setFlags: [chile_voted_1973, coup_defeated]
         setCountry: { CHL: { government: democracy, alignment: nonaligned, alignmentStrength: 40 } }
@@ -68,17 +68,17 @@ events:
     location: { country: AFG, point: [69.17, 34.53] }
     decider: AFG
     requires: { flag: daoud_backed }
-    title: The night in the palace
+    title: The morning after
     summary: >-
-      America has helped President Daoud since 1973, with money, teachers and a radio that works. In the night of 27 April communist officers drove tanks towards his palace in Kabul. This time the garrison had been warned, and held. It is morning. The prisoners are sitting in the courtyard, and Moscow's ambassador has asked for an appointment.
+      America has helped President Daoud since 1973, with money, teachers and a radio that works. On 27 April communist officers drove tanks towards his palace in Kabul. In your world the tanks at the gate stayed loyal, and the palace held. It is the next morning. The prisoners are sitting in the courtyard, and Moscow's ambassador has asked for an appointment.
     context:
       whyNow: >-
-        A leading communist was murdered ten days ago, and the government arrested his comrades after the funeral. Their friends in the army struck before they could be found. A third of the officers have been trained in the Soviet Union.
+        A leading communist was murdered ten days ago, and the government arrested his comrades after the funeral. Their friends in the army struck before they could be found. A third of the soldiers have been trained on Soviet soil.
       actors: [Mohammed Daoud Khan, Nur Muhammad Taraki, Babrak Karmal, the officers in the courtyard, the Soviet ambassador, the tribes of the countryside]
       background: >-
         Daoud overthrew his cousin the king in 1973, with the help of officers who looked to Moscow. Since then he has tried to loosen their grip and to stand well with everyone. Afghanistan is one of the poorest countries in Asia, and the state ends where the paved road ends.
     historiansDebate: >-
-      This is a speculative variant. Could Daoud have survived? Some see a ruler without friends, who had promised too much to everybody. Others point out how small the group was that overthrew him, and how close the night was.
+      This is a speculative variant. Could Daoud have survived? American money alone would hardly have saved him: the plotters sat in his own army, and open help from Washington might also have turned more officers against him. This event assumes that five years of better pay and new officers were just enough.
     whatHappened: >-
       In real history the coup succeeded. On 28 April 1978 the soldiers shot Daoud and his family in the palace. The communists took power, quarrelled, and drove the countryside into revolt. In December 1979 the Soviet army marched in. Afghanistan has hardly known peace since.
     sources:
@@ -95,7 +95,7 @@ events:
     options:
       - id: trial_and_reform
         label: Put them on trial, and begin the reforms
-        description: Let a court judge the officers in public, and give the parliament that was promised a date.
+        description: Let a court judge the officers in public, and call back the parliament that he dissolved in 1973.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -137,6 +137,8 @@ events:
     inYourWorld:
       - if: { flag: iran_mosaddegh_supported }
         text: Washington helped Mosaddegh to a deal in 1953. His portrait hangs in every school, and every party says that it is his heir.
+      - if: { flag: iran_no_coup }
+        text: Washington stayed out of Iran's quarrels in 1953. The oil boycott ended slowly, and after the clergy the communists are the best organised marchers.
       - if: { flag: abadan_seized }
         text: British troops seized the refinery at Abadan in 1951. The day on which they left is a national holiday, and the only one that all parties celebrate.
       - if: { flag: iran_oil_deal }
@@ -180,6 +182,16 @@ events:
           The new minister of justice is learned, courteous and unbending. Cinemas close on Thursdays, and women write letters to the newspapers, which print them. Khomeini calls the whole thing a comedy. A good many of his students take office in it.
         effects: { IRN.stability: 8, IRN.freedom: -8, relations.IRN:USA: -8 }
         setFlags: [iran_kept_parliament, iran_clergy_in_office]
+      - id: call_the_army
+        label: Call the army
+        description: Declare martial law, forbid the marches, and arrest the preachers.
+        plausibility: real
+        plausibilityNote: The Shah declared martial law in September 1978, and soldiers fired into the crowd in Tehran.
+        outcomeText: >-
+          On a Friday soldiers fire into a square full of people. The dead are counted by nobody and mourned by everybody, on the fortieth day and on the fortieth after that. The parliament meets behind barbed wire. The oil workers strike, and in the barracks the conscripts have begun to listen to the sermons.
+        effects: { IRN.stability: -14, IRN.freedom: -14, IRN.economy: -5, world.tension: 2 }
+        setFlags: [iran_kept_parliament, iran_martial_law_1978]
+        setCountry: { IRN: { government: authoritarian cabinet } }
       - id: new_election
         label: Dissolve the parliament and vote
         description: Let the marchers count themselves.
