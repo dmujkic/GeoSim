@@ -1,7 +1,8 @@
 # Phase 7 fact-check log
 
-**Date:** 2026-12-23 · **Content version:** 0.14.0 · **Scope so far:** batch A (1992–1994): 20 events (11 anchors, 9 variants for other
-worlds) and 8 encyclopedia entries.
+**Date:** 2026-12-23 · **Content version:** 0.15.0 · **Scope so far:** batch A (1992–1994, content 0.14.0): 20 events (11 anchors, 9 variants
+for other worlds) and 8 encyclopedia entries; batch B (December 1994 to early 1998, content 0.15.0): 16 events (10 anchors, 6 variants) and 7 entries.
+The first sections are about batch A; batch B follows at the end.
 
 ## How the check was done
 
@@ -43,3 +44,26 @@ gunpoint. It now starts a shorter war and costs about as much as the others.
 - Hansard, the Office of the Historian and the National Security Archive cover most anchors. For the end of Czechoslovakia the only
   source that is not Wikipedia is a short State Department page.
 - A Korea united under the South, or never split into two states, has no event in 1994.
+
+## Batch B (December 1994 to early 1998)
+
+Checked in the same way by two new agents.
+
+| Half | Items | Claims checked | Supported as drafted | Re-check |
+|---|---|---|---|---|
+| Russia, Bosnia, NATO | 8 events, 4 entries | about 200 | about 156 | one clause (a judgement on Slovakia's prime minister stated as fact); corrected |
+| Middle East, Asia, Africa | 8 events, 3 entries | about 190 | about 140 | RECHECK_TWO |
+
+**Contradicted by the sources, all corrected:** the results of Russia's election of 1996; the order of Yeltsin's "forced step" remark (March) and his
+signature (May); from whom Chechnya declared itself independent; a Taliban promise about girls' schools that dates from 2021, not 1996; how President Najibullah
+died; the sites of the bombings in Israel in 1996; South Africa's part in the fall of Mobutu, which some writers count as more than mediation.
+
+**False only on some routes:** Yeltsin signing with NATO in a Russia that had elected Zyuganov; "the Czechs" where Czechoslovakia was never divided; Beijing recalling an
+ambassador where there were no embassies; soldiers "not born" when a seventeen-year-old war began.
+
+**Details of real events that no source gave** were cut from outcome texts of historical options, for example Yeltsin dancing on a stage and a photograph of Mobutu with Kabila.
+
+- **Srebrenica** is named as the murder of Bosniak men and boys, and as genocide by the finding of international courts. The option to bomb and negotiate comes too late for them, and the text says so.
+- **Zaire.** The massacres of Hutu refugees are described with Amnesty International's figure and the later UN report.
+- **Indonesia, May 1998.** Deaths are given as a range (1,000 to 5,000), reported rapes by two reports (85 and 168), and the attacks on Chinese Indonesians are named in the outcome of the historical option.
+- **Dayton** has only one option labelled `real`: no source shows another one being considered in November 1995. `content:check` warns about it, and the warning is accepted.
