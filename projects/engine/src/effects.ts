@@ -1,5 +1,5 @@
 import type { Effect, LaterEffect, WorldState } from './types';
-import { parsePath, isNumericPath, clone, clamp, EngineError, type NumericCountryKey } from './state';
+import { parsePath, isNumericPath, fork, clamp, EngineError, type NumericCountryKey } from './state';
 import { addMonths, compareYM, parseDuration, type YearMonth } from './time';
 
 export interface EffectSource {
@@ -8,7 +8,7 @@ export interface EffectSource {
 }
 
 export function applyEffect(world: WorldState, effect: Effect, source: EffectSource): WorldState {
-  const w = clone(world);
+  const w = fork(world);
 
   for (const [path, delta] of Object.entries(effect.effects ?? {})) {
     const p = parsePath(path);
@@ -21,7 +21,7 @@ export function applyEffect(world: WorldState, effect: Effect, source: EffectSou
       const c = w.countries[p.country];
       if (!c) throw new EngineError(`Unknown country "${p.country}"`);
       const key = p.key as NumericCountryKey;
-      c[key] = clamp(c[key] + delta, 0, 100);
+      w.countries[p.country] = { ...c, [key]: clamp(c[key] + delta, 0, 100) };
     }
   }
 
@@ -41,7 +41,7 @@ export function applyEffect(world: WorldState, effect: Effect, source: EffectSou
   for (const [id, patch] of Object.entries(effect.setCountry ?? {})) {
     const c = w.countries[id];
     if (!c) throw new EngineError(`Unknown country "${id}"`);
-    Object.assign(c, patch);
+    w.countries[id] = { ...c, ...patch };
   }
 
   if (effect.startWar) {
@@ -67,7 +67,7 @@ export function applyEffect(world: WorldState, effect: Effect, source: EffectSou
 
 export function scheduleLater(world: WorldState, later: LaterEffect[], source: EffectSource): WorldState {
   if (later.length === 0) return world;
-  const w = clone(world);
+  const w = fork(world);
   for (const item of later) {
     const { in: delay, ...effect } = item;
     w.pending.push({ due: addMonths(w.date, parseDuration(delay)), effect, ...source });
@@ -79,9 +79,9 @@ export function scheduleLater(world: WorldState, later: LaterEffect[], source: E
 export function applyDue(world: WorldState, upTo: YearMonth): WorldState {
   const due = world.pending.filter((p) => compareYM(p.due, upTo) <= 0).sort((a, b) => compareYM(a.due, b.due));
   // Nothing due (the common case, called once a month by the scheduler): only the clock moves. Worlds are
-  // never changed in place (every change starts from a clone), so the new world can share the rest.
+  // never changed in place (every change starts from a copy), so the new world can share the rest.
   if (due.length === 0) return compareYM(upTo, world.date) > 0 ? { ...world, date: upTo } : world;
-  let w = clone(world);
+  let w = fork(world);
   w.pending = w.pending.filter((p) => compareYM(p.due, upTo) > 0);
   for (const p of due) {
     if (compareYM(p.due, w.date) > 0) w.date = p.due;

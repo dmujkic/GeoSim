@@ -11,7 +11,8 @@
     "build": "tsx src/cli.ts build --production",
     "build:app": "tsx src/cli.ts build --out=../../projects/app/public/content/content.json",
     "build:app:production": "tsx src/cli.ts build --production --out=../../projects/app/public/content/content.json",
-    "derive-start": "tsx src/derive-start-cli.ts"
+    "derive-start": "tsx src/derive-start-cli.ts",
+    "simulate": "tsx src/simulate-cli.ts"
   },
   "dependencies": {
     "@geosim/engine": "*",

@@ -10,15 +10,22 @@ export interface NextEvent {
   world: WorldState;
 }
 
+/** Each phase's events, worked out once per bundle: the scheduler looks through them for every month it passes. */
+const byPhase = new WeakMap<EventDef[], Map<number, EventDef[]>>();
+
+function phaseEvents(content: ContentBundle, phase: number): EventDef[] {
+  const phases = byPhase.get(content.events) ?? byPhase.set(content.events, new Map()).get(content.events)!;
+  return phases.get(phase) ?? phases.set(phase, content.events.filter((e) => e.phase === phase)).get(phase)!;
+}
+
 /** Events that could fire on `date` in this world, before slots are resolved. */
 export function eligibleAt(world: WorldState, content: ContentBundle, date: YearMonth): EventDef[] {
-  return content.events.filter(
+  return phaseEvents(content, world.phase).filter(
     (e) =>
-      e.phase === world.phase &&
-      !world.firedEvents.includes(e.id) &&
-      !(e.slot !== undefined && world.firedSlots.includes(e.slot)) &&
       compareYM(e.window.from, date) <= 0 &&
       compareYM(date, e.window.to) <= 0 &&
+      !world.firedEvents.includes(e.id) &&
+      !(e.slot !== undefined && world.firedSlots.includes(e.slot)) &&
       evaluate(e.requires, world),
   );
 }

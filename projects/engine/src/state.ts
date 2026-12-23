@@ -83,6 +83,27 @@ export function clone<T>(v: T): T {
   return copy as T;
 }
 
+/**
+ * A copy of the world whose lists and tables can be changed without touching the original. The countries, log
+ * entries and pending effects in them are still shared: replace one, never change it in place. (A deep copy per
+ * effect made exploring the content several times slower.)
+ */
+export function fork(w: WorldState): WorldState {
+  return {
+    ...w,
+    countries: { ...w.countries },
+    world: { ...w.world },
+    flags: [...w.flags],
+    flagSources: { ...w.flagSources },
+    relations: { ...w.relations },
+    wars: w.wars.map((war) => ({ ...war })),
+    pending: [...w.pending],
+    log: [...w.log],
+    firedEvents: [...w.firedEvents],
+    firedSlots: [...w.firedSlots],
+  };
+}
+
 export function clamp(v: number, lo: number, hi: number): number {
   return Math.min(hi, Math.max(lo, v));
 }
