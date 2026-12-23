@@ -1,6 +1,7 @@
 import type { ContentBundle, EventDef, OptionDef, WorldState } from './types';
 import { applyEffect, scheduleLater } from './effects';
-import { passMonths } from './living';
+import { findEvent, isLivingId, passMonths } from './living';
+import { compareYM } from './time';
 import { findNextEvent } from './scheduler';
 import { getPhase } from './content';
 import { evaluate } from './conditions';
@@ -140,14 +141,30 @@ export function endPhase(world: WorldState, content: ContentBundle): WorldState 
 
 /**
  * Re-applies `choices` from `start`, checking each against the event the scheduler would fire next.
+ * With `trust`, for a save made with other content, the save is believed: if the scheduler would bring another event now, the saved
+ * one is decided all the same, because that is how the player's world went. Only an event or option that no longer exists stops it.
  * Check `result.error` before `result.finished` (a past-the-end choice gives `finished: true` with an error).
  * The returned world has not had `endPhase` applied: call `endPhase` before scoring it against `runBaseline`.
  */
-export function replay(content: ContentBundle, start: WorldState, choices: Choice[]): ReplayResult {
+export function replay(content: ContentBundle, start: WorldState, choices: Choice[], trust = false): ReplayResult {
   let w = start;
   for (let i = 0; i < choices.length; i++) {
     const choice = choices[i] as Choice;
     const next = findNextEvent(w, content);
+    if (trust && next?.event.id !== choice.eventId) {
+      const event = findEvent(content, choice.eventId);
+      const option = event?.options.find((o) => o.id === choice.optionId);
+      if (event && option && event.phase === w.phase && !w.firedEvents.includes(event.id)) {
+        // An event is decided when its time comes; one that is late already is decided now.
+        const world = !isLivingId(event.id) && compareYM(event.window.from, w.date) > 0 ? passMonths(w, content, event.window.from) : w;
+        try {
+          w = choose(world, { ...event, options: event.options.map(({ requires: _requires, ...o }) => o) }, option.id);
+        } catch (e) {
+          return { world: w, applied: i, finished: false, error: `Choice ${i + 1} (${choice.eventId}) no longer fits this world: ${(e as Error).message}` };
+        }
+        continue;
+      }
+    }
     if (!next) {
       return { world: w, applied: i, finished: true, error: `Choice ${i + 1} (${choice.eventId}) comes after the end of the phase` };
     }
@@ -158,10 +175,10 @@ export function replay(content: ContentBundle, start: WorldState, choices: Choic
     if (!option) {
       return { world: w, applied: i, finished: false, error: `Choice ${i + 1}: event "${choice.eventId}" has no option "${choice.optionId}"` };
     }
-    if (!optionAvailable(next.world, option)) {
+    if (!trust && !optionAvailable(next.world, option)) {
       return { world: w, applied: i, finished: false, error: `Choice ${i + 1}: option "${choice.optionId}" of event "${choice.eventId}" is not available in this world` };
     }
-    w = choose(next.world, next.event, choice.optionId);
+    w = choose(next.world, trust ? { ...next.event, options: next.event.options.map(({ requires: _requires, ...o }) => o) } : next.event, choice.optionId);
   }
   return { world: w, applied: choices.length, finished: findNextEvent(w, content) === null };
 }

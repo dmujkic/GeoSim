@@ -73,11 +73,12 @@ events:
         setFlags: [nuclear_nato]
 
   - id: cultural_revolution
+    slot: china_1966
     type: anchor
     window: { from: 1966-05, to: 1966-05 }
     location: { country: CHN, point: [116.4, 39.9] }
     decider: CHN
-    requires: { flag: prc_proclaimed }
+    requires: { all: [{ flag: prc_proclaimed }, { flag: great_leap }] }
     title: A Cultural Revolution
     summary: Mao says bourgeois elements have infiltrated the government and society. Should he launch a revolution against his own party?
     inYourWorld:

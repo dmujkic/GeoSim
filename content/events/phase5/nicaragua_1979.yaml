@@ -7,6 +7,15 @@ events:
     title: Somoza's fall
     summary: Sandinista guerrillas and the moderate opposition have formed a provisional government. Somoza, long an American ally, is losing his war. How should Washington shape what comes next?
     inYourWorld:
+      - if: { flag: chile_voted_1973 }
+        text: >-
+          Chile voted its president out, or in, in 1973, and has stayed a democracy. The opposition in Nicaragua asks why that should only be possible in cold countries.
+      - if: { flag: cuba_treaty_1961 }
+        text: >-
+          America has had a treaty with Castro since 1961. He sells sugar, and gives advice to rebels only in private.
+      - if: { flag: cuba_vote_1961 }
+        text: >-
+          Cuba has held elections of its own kind since the sixties. The Sandinistas have asked Havana how one wins them, and what one does if one does not.
       - if: { flag: chile_junta_distanced }
         text: >-
           Washington kept its distance from Chile's junta in 1973. Some Latin American governments remember it,

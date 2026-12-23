@@ -333,7 +333,8 @@ export class GameService {
     const save = this.save();
     const content = this.content();
     if (!save || !content) return Promise.resolve();
-    const updated: SaveGame = { ...save, contentVersion: content.version, choices: this.choices(), updatedAt: new Date().toISOString() };
+    const mixed = save.mixed || (save.contentVersion !== content.version && save.choices.length > 0);
+    const updated: SaveGame = { ...save, ...(mixed ? { mixed } : {}), contentVersion: content.version, choices: this.choices(), updatedAt: new Date().toISOString() };
     this._save.set(updated);
     return this.saves.persist(updated);
   }

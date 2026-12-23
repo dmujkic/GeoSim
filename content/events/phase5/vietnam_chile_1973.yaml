@@ -70,6 +70,7 @@ events:
         setFlags: [paris_accords, paris_rejected_by_saigon]
 
   - id: chile_coup_1973
+    slot: chile_1973
     type: anchor
     window: { from: 1973-09, to: 1973-09 }
     location: { country: CHL, point: [-70.65, -33.45] }
@@ -77,10 +78,7 @@ events:
     inYourWorld:
       - if: { flag: indonesia_aid_dropped }
         text: In 1965 Washington refused to help Indonesia's generals in their campaign against the Communists, and the officials who argued for that distance now urge the same toward Chile's junta.
-      - if: { flag: chile_result_accepted }
-        text: >-
-          Washington accepted Allende's election in 1970 and dealt with his government coolly but correctly.
-          Embracing the generals who overthrew him would be a sharp turn, and Latin America is watching.
+    requires: { not: { flag: chile_result_accepted } }
     title: The coup in Chile
     summary: Chile's military has overthrown President Allende, who died in the presidential palace. General Pinochet heads a junta. How should Washington respond?
     context:

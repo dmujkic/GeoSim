@@ -341,6 +341,15 @@ events:
     summary: >-
       In your world the United States has never opened an embassy in Beijing. For Washington the government of China still sits in Taipei. Before he leaves office President Clinton must decide whether that can go on in a new century.
     inYourWorld:
+      - if: { flag: china_slow_talks }
+        text: >-
+          Trade with China began at night in the seventies, and has long been done by day. Only the embassy is still missing.
+      - if: { flag: asia_table_of_three }
+        text: >-
+          In 1971 Washington, Moscow and Beijing met at one table. Nothing came of it but an agreement on fish, and that is still kept.
+      - if: { all: [{ flag: moscow_beijing_allied }, { flag: sino_soviet_frost }] }
+        text: >-
+          Beijing and Moscow were allies until somebody in Washington looked for the crack between them. In Beijing they know by now who it was.
       - if: { flag: nixon_china }
         text: Nixon went to China in 1972 and shook Mao's hand. The embassy that was to follow was put off by one president after another.
       - if: { not: { flag: nixon_china } }

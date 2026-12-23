@@ -78,11 +78,12 @@ events:
         setFlags: [geneva_revived]
 
   - id: iran_revolution
+    slot: tehran_1978
     type: anchor
     window: { from: 1978-12, to: 1978-12 }
     location: { country: IRN, point: [51.39, 35.69] }
     decider: USA
-    requires: { not: { flag: iran_divided } }
+    requires: { all: [{ flag: iran_coup_1953 }, { not: { flag: iran_divided } }] }
     title: The Shah's last winter
     summary: A broad uprising has paralysed Iran. The American ambassador says the Shah cannot survive. Carter's advisers are split on what to do.
     inYourWorld:

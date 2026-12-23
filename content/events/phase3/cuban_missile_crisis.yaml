@@ -1,10 +1,11 @@
 events:
   - id: cuban_missile_crisis
+    slot: cuba_1962
     type: anchor
     window: { from: 1962-10, to: 1962-10 }
     location: { country: CUB, point: [-83.0, 22.6] }
     decider: USA
-    requires: { flag: castro_cuba }
+    requires: { all: [{ flag: castro_cuba }, { any: [{ not: { flag: cuba_trade_kept } }, { flag: cuba_driven_east }] }] }
     title: Missiles in Cuba
     summary: An American spy plane has photographed Soviet nuclear missile sites under construction in Cuba. What will Kennedy do?
     inYourWorld:

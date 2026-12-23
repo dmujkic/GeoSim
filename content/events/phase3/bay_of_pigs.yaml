@@ -1,10 +1,11 @@
 events:
   - id: bay_of_pigs
+    slot: cuba_1961
     type: anchor
     window: { from: 1961-04, to: 1961-04 }
     location: { country: CUB, point: [-81.13, 22.08] }
     decider: USA
-    requires: { flag: castro_cuba }
+    requires: { all: [{ flag: castro_cuba }, { not: { flag: cuba_trade_kept } }] }
     title: The invasion plan for Cuba
     summary: The CIA has trained a brigade of Cuban exiles to invade Cuba and overthrow Castro. The new President must decide whether to let it go ahead.
     inYourWorld:
@@ -16,10 +17,6 @@ events:
         text: >-
           Washington left the Congo crisis to the United Nations. Overthrowing Castro with an army it trained
           itself would break sharply with that line.
-      - if: { flag: cuba_trade_kept }
-        text: >-
-          Cuban sugar still sells in the United States, and Castro is less tied to Moscow than he might be.
-          Critics warn that an invasion would throw that foothold away.
     context:
       whyNow: >-
         Castro's government has expropriated American economic assets and built close links with the Soviet
