@@ -9,7 +9,7 @@ countries:
   - { id: NLD, name: Netherlands }
   - { id: POL, name: Poland }
   - { id: CSK, name: Czechoslovakia, renamed: [{ ifFlag: czechoslovakia_divided, name: Czech Republic }] }
-  - { id: YUG, name: Yugoslavia, renamed: [{ ifFlag: serbia_and_montenegro, name: Serbia and Montenegro }] }
+  - { id: YUG, name: Yugoslavia, renamed: [{ ifFlag: serbia_alone, name: Serbia }, { ifFlag: serbia_and_montenegro, name: Serbia and Montenegro }] }
   - { id: GRC, name: Greece }
   - { id: TUR, name: Turkey }
   - { id: IRN, name: Iran }

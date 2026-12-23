@@ -1,0 +1,151 @@
+events:
+  - id: iraq_2007
+    slot: iraq_2007
+    type: anchor
+    window: { from: 2007-01, to: 2007-01 }
+    location: { country: IRQ, point: [44.37, 33.31] }
+    decider: USA
+    requires: { flag: iraq_invaded_2003 }
+    title: The surge
+    summary: >-
+      Almost four years after the invasion Iraqis are killing each other by the thousand every month, Sunni against Shia. Voters in America have punished President Bush for it. He must decide whether to send more soldiers, or to begin bringing them home.
+    inYourWorld:
+      - if: { flag: iraq_army_kept }
+        text: The old army was kept in 2003, and parts of it have held. In Baghdad each part holds something different.
+      - if: { flag: iraq_early_handover }
+        text: Iraq was handed to Iraqis in 2003. There have been five governments since, and three of them still have offices.
+      - if: { flag: britain_out_of_iraq }
+        text: Britain never sent soldiers. Militias have ruled Basra since the Americans left it to them in 2004.
+      - if: { flag: guantanamo_geneva }
+        text: America has kept to the Geneva Conventions since 2002. There are fewer photographs that Iraqis hold up, and there is hatred enough without them.
+    context:
+      whyNow: >-
+        In February 2006 a bomb destroyed the golden dome of the Askari shrine in Samarra, one of the holiest places of the Shia. Since then death squads have emptied whole quarters of Baghdad. A commission under James Baker and Lee Hamilton advised in December to withdraw most combat troops by early 2008 and to talk to Iran and Syria.
+      actors: [George W. Bush, Nouri al-Maliki, David Petraeus, James Baker, Lee Hamilton, Joe Biden, Iraqi tribal leaders]
+      background: >-
+        About 3,000 American soldiers have died in Iraq, and many times more Iraqis. In November the Democrats won both houses of Congress. In the province of Anbar Sunni tribes have begun to turn against al-Qaeda and to look for American help.
+    historiansDebate: >-
+      Violence fell steeply from the summer of 2007. Was it the soldiers? Supporters say so. Others point to the tribes that had changed sides before, to the ceasefire of a large Shia militia, and to the fact that Baghdad had already been divided by murder and flight.
+    whatHappened: >-
+      Bush announced on 10 January 2007 that more than 20,000 additional soldiers would go to Iraq, most of them to Baghdad. General Petraeus took command. 2007 became the bloodiest year for the Americans, and then the killing declined. At the end of 2008 Bush signed an agreement that all American troops would leave by the end of 2011.
+    sources:
+      - citation: 'The White House, "President''s Address to the Nation", 10 January 2007'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2007/01/20070110-7.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Iraq War troop surge of 2007"'
+        url: https://en.wikipedia.org/wiki/Iraq_War_troop_surge_of_2007
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Iraq Study Group Report"'
+        url: https://en.wikipedia.org/wiki/Iraq_Study_Group_Report
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Iraqi civil war (2006–2008)"'
+        url: https://en.wikipedia.org/wiki/Iraqi_civil_war_(2006%E2%80%932008)
+        accessed: 2026-12-23
+    codexLinks: [george_w_bush]
+    review: { status: draft }
+    options:
+      - id: surge
+        label: Send more soldiers
+        description: Put five more brigades into Iraq, most of them in Baghdad, and let them live among the people they protect.
+        proposedBy: President George W. Bush
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          The soldiers move out of the great bases and into the streets. The spring and summer are bloody. Then, month by month, fewer dead are counted. In Baghdad concrete walls stand between neighbours who used to share a baker.
+        effects: { IRQ.stability: 10, IRQ.economy: 3, USA.stability: -4, USA.economy: -2, world.tension: 0 }
+        setFlags: [iraq_surge_2007]
+      - id: baker_hamilton
+        label: Begin to leave, and talk to the neighbours
+        description: Withdraw most combat troops within a year, train Iraqis, and sit down with Iran and Syria.
+        proposedBy: The commission of James Baker and Lee Hamilton
+        plausibility: real
+        plausibilityNote: Its report of December 2006 proposed this. Most Democrats in Congress wanted to begin a withdrawal.
+        outcomeText: >-
+          The first brigades fly home in the summer to brass bands. In Damascus an American and an Iranian drink tea, and each reports that the other had looked tired. In Baghdad the lines between the quarters are drawn in blood before the winter, and then they hold.
+        effects: { IRQ.stability: -6, USA.stability: 4, USA.economy: 1, relations.IRN:USA: 15, relations.SYR:USA: 15, world.tension: -2 }
+        setFlags: [iraq_leaving_2007]
+      - id: three_regions
+        label: Let Iraq become three
+        description: Give Kurds, Sunnis and Shia their own regions with police of their own, and a weak government in Baghdad to share the oil.
+        proposedBy: Senator Joe Biden and Leslie Gelb
+        plausibility: real
+        plausibilityNote: They proposed this in May 2006, and the Senate voted for a similar resolution in September 2007. Iraq's government rejected it.
+        outcomeText: >-
+          The Kurds have their flags ready. In Baghdad and Diyala, where everybody lives next to everybody, people load refrigerators onto handcarts. It is quieter afterwards, as it is in a house after a divorce. Three police forces guard one pipeline.
+        effects: { IRQ.stability: 2, IRQ.freedom: 2, IRQ.economy: -3, relations.TUR:USA: -15, relations.IRQ:USA: -10, world.tension: 2 }
+        setFlags: [iraq_three_regions]
+
+  - id: iraq_without_war_2007
+    slot: iraq_2007
+    type: variant
+    window: { from: 2007-01, to: 2007-01 }
+    location: { country: IRQ, point: [44.37, 33.31] }
+    decider: USA
+    requires: { not: { flag: iraq_invaded_2003 } }
+    title: The day after Saddam
+    summary: >-
+      In your world America never marched on Baghdad. But the man who ruled Iraq for a generation is no longer in his palace, or hardly able to leave it. Iraq is about to find out what it is without him, and Washington must decide whether to help.
+    inYourWorld:
+      - if: { flag: saddam_exile_2003 }
+        text: Saddam left for a villa by the sea in 2003. The generals who followed him have ruled by turns, and the turns are getting shorter.
+      - if: { flag: iraq_inspected_2003 }
+        text: The inspectors found nothing in 2003 and have stayed. They were the only foreigners in the room when Saddam Hussein had his stroke.
+      - if: { flag: kurdish_state_built }
+        text: The Kurds of the north have had their own state in all but name since 2003. They say that they will not come back for anybody.
+      - if: { flag: saddam_coup_failed }
+        text: The generals who might have followed him were shot in 2003. Those who are left were chosen because nobody could imagine them there.
+      - if: { flag: saddam_waited_out }
+        text: The plan for this day has eighteen volumes by now. The first page says that everything depends on the first week.
+      - if: { flag: kuwait_given_up }
+        text: Nobody knows who commands the garrison in Kuwait. Its people have hung blankets in their windows in three colours, and wait.
+    context:
+      whyNow: >-
+        There are checkpoints in Baghdad whose men do not know whose they are. The Shia of the south have begun to hold their processions again. Iran has moved two divisions, and Turkey has moved three.
+      actors: [the president of the United States, Iraq's generals, Kurdish and Shia leaders, Iran, Turkey]
+    historiansDebate: >-
+      This is a speculative variant. In real history Saddam Hussein was overthrown by an invasion in 2003 and hanged in December 2006, while Iraq was in a civil war. Whether his fall by other means would have cost fewer lives is a question without an answer.
+    whatHappened: >-
+      This did not happen. The United States and Britain invaded Iraq in March 2003. By 2006 Sunnis and Shia were fighting a civil war there. In January 2007 President Bush sent more than 20,000 additional soldiers.
+    sources:
+      - citation: 'The White House, "President''s Address to the Nation", 10 January 2007'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2007/01/20070110-7.html
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Iraqi civil war (2006–2008)"'
+        url: https://en.wikipedia.org/wiki/Iraqi_civil_war_(2006%E2%80%932008)
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Execution of Saddam Hussein"'
+        url: https://en.wikipedia.org/wiki/Execution_of_Saddam_Hussein
+        accessed: 2026-12-23
+    codexLinks: [saddam_hussein]
+    review: { status: draft }
+    options:
+      - id: un_vote
+        label: Bring in the UN, and let them vote
+        description: Offer money and observers for an election within the year, and keep the neighbours out.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          They vote in the summer heat with ink on their fingers. The Shia win, and the generals take a week to believe it. There is shooting in Mosul and Tikrit, and there is a parliament that is still sitting when it stops.
+        effects: { IRQ.stability: -2, IRQ.freedom: 18, relations.IRQ:USA: 20, relations.IRN:IRQ: 20, world.tension: -2 }
+        setFlags: [iraq_voted_2007]
+        setCountry: { IRQ: { government: elected government after Saddam } }
+      - id: new_strongman
+        label: Back the strongest general
+        description: Recognise the man who holds the radio station, if he keeps Iraq in one piece.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          He is fifty, polite, and has a list. The checkpoints know whose they are again. In the south the processions are forbidden for reasons of traffic. An American ambassador hands him his papers and is shown the clock tower.
+        effects: { IRQ.stability: 8, IRQ.freedom: -2, relations.IRQ:USA: 15, relations.IRN:IRQ: -10, world.tension: 0 }
+        setFlags: [iraq_general_2007]
+        setCountry: { IRQ: { government: rule of a general } }
+      - id: hands_off
+        label: Keep out of it
+        description: Close the borders with the help of the neighbours, and take in those who flee.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          It takes two years, and nobody is quite sure who fought whom. Four hundred thousand people live in tents in Syria and Jordan. When the shooting stops there are three flags on the public buildings of Iraq, and in some streets all three.
+        effects: { IRQ.stability: -15, IRQ.economy: -8, relations.TUR:USA: -5, world.tension: 3 }
+        setFlags: [iraq_broke_up_2007]
+        setCountry: { IRQ: { government: contested between three governments } }
