@@ -8,8 +8,8 @@ events:
     requires: { all: [{ flag: korea_separate_elections }, { not: { flag: korea_unified_north } }, { not: { flag: korea_unified_south } }, { var: PRK.government, eq: communist }] }
     title: North Korea's reactor
     summary: >-
-      North Korea is taking fuel from its reactor at Yongbyon, and it could make bombs from it. President Clinton
-      must choose between a deal, sanctions and an attack.
+      North Korea's reactor at Yongbyon makes material that could be used for bombs, and inspectors have been shut out of
+      part of the site. President Clinton must choose between a deal, sanctions and an attack.
     inYourWorld:
       - if: { flag: somalia_reinforced }
         text: >-
@@ -22,20 +22,18 @@ events:
     context:
       whyNow: >-
         In March inspectors were kept out of the plant where bomb material can be separated, and North Korean
-        diplomats threatened war if the matter went to the UN. In May the reactor was emptied out of the inspectors' sight. The Pentagon
+        diplomats threatened war if the matter went to the UN. In May North Korea left the UN's atomic agency. The Pentagon
         wants to send more troops. Former President Jimmy Carter is on his way to Pyongyang as a private citizen.
-      actors: [Bill Clinton, Kim Il-sung, Jimmy Carter, William Perry, Kim Young-sam]
+      actors: [Bill Clinton, Kim Il-sung, Jimmy Carter, William Perry, the government in Seoul]
       background: >-
-        North Korea joined the treaty against the spread of nuclear weapons in 1985 and announced in March 1993 that it would leave it. It has
-        lost most of its foreign trade and aid, and the two Koreas have been technically at war since 1950. Millions of people in Seoul live within
-        reach of the North's guns.
+        North Korea joined the treaty against the spread of nuclear weapons in 1985 and announced in March 1993 that it would leave it, then put that
+        off. Its economy is shrinking. A North Korean negotiator has threatened to turn Seoul into a "sea of flames".
     historiansDebate: >-
-      Defence Secretary Perry said later that the United States had planned for war and would "undoubtedly" have won, "but war involves many casualties". Critics said
-      that the deal paid North Korea for breaking its word. Defenders answer that it froze the reactor for eight
+      William Perry, defence secretary at the time, said later that the United States had planned for war and would "undoubtedly" have won, "but war involves many casualties". Critics in Congress called the deal appeasement. Defenders answer that it froze the reactor for eight
       years, and that Washington, too, was slow to do what it had promised.
     whatHappened: >-
-      Carter met Kim Il-sung and announced a freeze. Kim died on 8 July. In the Agreed Framework of 21 October 1994 North Korea stopped work at Yongbyon
-      and let the inspectors in; in return it was promised two safer reactors and fuel oil. The oil came late, the reactors were never finished, and the agreement collapsed in
+      Carter met Kim Il-sung and agreed with him on the outline of a deal. Kim died on 8 July. In the Agreed Framework of 21 October 1994 North Korea stopped work at Yongbyon
+      and let the inspectors in; in return it was promised fuel oil and two reactors less suited to making bombs. The oil came late, the reactors were never finished, and the agreement collapsed in
       2002.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "Denuclearization and the Two Koreas, 1993–2001"'
@@ -55,23 +53,23 @@ events:
     options:
       - id: deal
         label: Take the deal Carter brings
-        description: Trade safer reactors and fuel oil for a freeze under inspection.
+        description: Trade new reactors and fuel oil for a freeze under inspection.
         proposedBy: Jimmy Carter
         historical: true
         plausibility: real
         outcomeText: >-
-          Carter tells the world about it on television before he tells the White House. The reactor goes cold, the inspectors move in, and the argument
+          Carter comes home with Kim's word, and it takes four months to put it on paper. The reactor goes cold, the inspectors move in, and the argument
           over who is cheating whom begins at once.
         effects: { PRK.economy: 2, PRK.stability: 2, relations.PRK:USA: 10, relations.KOR:PRK: 3, world.nuclearRisk: -3, world.tension: -2 }
         setFlags: [agreed_framework]
       - id: sanctions
         label: Go to the UN for sanctions
         description: Cut off trade and money step by step until the inspectors are let in.
-        proposedBy: The Clinton administration, which had drafted them
+        proposedBy: The Clinton administration, which had threatened them
         plausibility: real
         plausibilityNote: Washington threatened to ask the Security Council for sanctions; North Korean diplomats said that this would mean war.
         outcomeText: >-
-          China lets the resolution through and does not enforce it. Seoul's shops sell out of rice and noodles, and more American planes land. No
+          Moscow and Beijing let the resolution through and do not enforce it. Seoul's shops sell out of rice and noodles, and more American planes land. No
           shot is fired, the fuel rods disappear into a building without windows, and hunger comes to the North sooner.
         effects: { PRK.economy: -5, PRK.stability: -6, KOR.stability: -4, relations.PRK:USA: -15, relations.CHN:USA: -4, world.nuclearRisk: 4, world.tension: 5 }
         setFlags: [north_korea_sanctioned]
@@ -104,7 +102,7 @@ events:
       leadership must decide where to look for help.
     context:
       whyNow: >-
-        Moscow and Beijing now want to be paid in hard money. Factories stand still for lack of power, and the food ration has been cut twice. In the
+        Moscow and Beijing are short themselves, and want to be paid in hard money. Factories stand still for lack of power, and the food ration has been cut twice. In the
         southern cities, which remember another Korea, people have begun to grumble aloud.
       actors: [Kim Il-sung, Kim Jong-il, the Korean Workers' Party, the Chinese leadership]
       background: >-
@@ -115,14 +113,16 @@ events:
       to 3.5 million; a study by the United States Census Bureau put them at 500,000 to 600,000. The government asked for foreign food
       only in 1995.
     whatHappened: >-
-      This did not happen. Korea stayed divided. In 1994 North Korea agreed to freeze its reactor in exchange for oil and new reactors, and a famine followed. South Korea,
-      by then a democracy, was among the richer countries of Asia.
+      This did not happen. Korea stayed divided. In 1994 North Korea agreed to freeze its reactor in exchange for oil and new reactors, and a famine followed. South Korea had to help pay for the reactors.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "Denuclearization and the Two Koreas, 1993–2001"'
         url: https://history.state.gov/milestones/1993-2000/two-koreas
         accessed: 2026-12-23
       - citation: 'Wikipedia, "1990s North Korean famine"'
         url: https://en.wikipedia.org/wiki/1990s_North_Korean_famine
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Agreed Framework"'
+        url: https://en.wikipedia.org/wiki/Agreed_Framework
         accessed: 2026-12-23
     codexLinks: [kim_il_sung]
     review: { status: draft }
@@ -131,7 +131,7 @@ events:
         label: Open the southern ports
         description: Follow China's example, with private farming and foreign firms in Pusan and Inchon.
         plausibility: speculative
-        plausibilityNote: Speculative; China and Vietnam had taken this road by then.
+        plausibilityNote: Speculative; North Korea did not do this in real history.
         outcomeText: >-
           The first ships bring grain, and the second bring Japanese managers. By autumn there are markets in every town. The old comrades hate
           it, and they eat.

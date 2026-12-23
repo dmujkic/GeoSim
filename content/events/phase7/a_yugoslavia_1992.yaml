@@ -23,24 +23,22 @@ events:
     context:
       whyNow: >-
         Bosnia's Serbs boycotted the independence vote of 29 February and 1 March and have declared a state of their
-        own. Early in April Serb paramilitaries killed civilians in Bijeljina, most of them Bosniaks. The United States and the European Community
-        recognised Bosnia on 6 April, and full-scale fighting had begun by that day.
+        own. Early in April Serb paramilitaries killed civilians in Bijeljina, most of them Bosniaks. The United States and the countries of Western Europe recognised Bosnia on 6 April, and full-scale fighting had begun by that day.
       actors: [George H. W. Bush, Alija Izetbegović, Radovan Karadžić, Slobodan Milošević, José Cutileiro]
       background: >-
-        Bosnia is home to Bosniaks (44 per cent), Serbs (about 32) and Croats (17). In March the leaders of all three briefly
-        accepted a European plan to divide it into ethnic units, then drew back. A UN arms embargo on all of
+        Bosnia is home to Bosniaks (44 per cent), Serbs (about 32) and Croats (17). In March
+        the leaders of all three accepted a European plan to divide it into ethnic units, wavered, and accepted it again; then the fighting began. A UN arms embargo on all of
         Yugoslavia has been in force since September 1991. The Serb forces inherited the weapons of the Yugoslav army, so
         the embargo hurts Bosnia's government most.
     historiansDebate: >-
       It was long said that the American ambassador, Warren Zimmermann, talked Izetbegović out of the European plan
-      at a meeting on 28 March 1992. A study published in 2026 argues that no such meeting can have taken place and that the
-      plan had already been rejected. Whether arming Bosnia would have shortened the war or widened it was argued
-      in Washington and Europe for three years: Britain, France and Russia opposed it.
+      at a meeting on 28 March 1992. A study published in 2026 argues that almost certainly no such meeting took place and that the plan had already been
+      rejected. Whether to arm Bosnia divided its friends throughout the war: Britain, France and Russia opposed it.
     whatHappened: >-
       The UN imposed sanctions on Serbia and Montenegro on 30 May, and aid flights to Sarajevo followed. The embargo
       stayed. The war lasted until November 1995. More than 100,000 people were killed and over 2.2 million driven from
-      their homes, and an estimated 12,000 to 50,000 women were raped, most of them Bosniaks. An international tribunal later convicted
-      forty-five Serbs, twelve Croats and four Bosniaks of war crimes.
+      their homes, and an estimated 12,000 to 50,000 women were raped, most of them Bosniaks. In July 1995 Serb forces murdered more than 8,000 Bosniak men and boys at Srebrenica, which an international tribunal
+      ruled was genocide. It convicted people from all three sides of war crimes, most of them Serbs.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "The Breakup of Yugoslavia, 1990–1992"'
         url: https://history.state.gov/milestones/1989-1992/breakup-yugoslavia
@@ -85,16 +83,19 @@ events:
       - id: back_partition
         label: Press for the European plan
         description: Join the Europeans in pushing all three sides back to a Bosnia of ethnic cantons.
-        proposedBy: Lord Carrington and José Cutileiro, for the European Community
+        proposedBy: Lord Carrington and José Cutileiro, for Western Europe's governments
         plausibility: real
         plausibilityNote: >-
-          All three sides agreed to the plan's principles on 18 March 1992 and later renounced it.
+          All three sides agreed to the plan's principles on 18 March 1992 and again on 30–31 March, but the war overtook it.
         outcomeText: >-
-          Under American pressure the three leaders sign again. The big guns stop, but every village on the wrong side of a line
+          Under American pressure the three leaders sign again, and by autumn the big guns stop. Thousands are dead. Every village on the wrong side of a line
           is afraid, and tens of thousands of families leave at gunpoint or in fear of it. Bosnia exists on paper, and its
           Bosniaks say the world has rewarded those who drove them out.
-        effects: { BIH.stability: -8, BIH.economy: -5, BIH.freedom: -10, relations.USA:YUG: 3, relations.BIH:USA: -10, relations.BIH:YUG: -10, world.tension: -1 }
-        setFlags: [bosnia_cantons]
+        effects: { BIH.stability: -13, BIH.economy: -7, BIH.freedom: -14, relations.USA:YUG: -5, relations.BIH:USA: -20, relations.BIH:YUG: -30, world.tension: 2 }
+        setFlags: [bosnia_war, bosnia_cantons]
+        startWar: { id: bosnian_war, sides: [[YUG], [BIH]], casualties: 20000 }
+        later:
+          - { in: 5m, endWar: bosnian_war }
 
   - id: yugoslavia_together_1992
     slot: bosnia_1992
@@ -105,8 +106,7 @@ events:
     requires: { not: { flag: yugoslav_wars } }
     title: What is left of Yugoslavia?
     summary: >-
-      Slovenia has gone in peace, and the other republics are still talking. In Kosovo the Albanians have built a
-      state of their own in secret. Belgrade must decide what kind of country this will be.
+      Slovenia has gone in peace, and the other republics are still talking. In Kosovo the Albanians have built a parallel state of their own. Belgrade must decide what kind of country this will be.
     context:
       whyNow: >-
         In your world the army stayed in its barracks in 1991. Months of talks have produced drafts and no treaty.
@@ -114,13 +114,13 @@ events:
       actors: [Slobodan Milošević, Franjo Tuđman, Alija Izetbegović, Kiro Gligorov]
       background: >-
         Serbia ended the self-rule of its province of Kosovo in 1989 and 1990 and dismissed tens of thousands of Albanian
-        workers. The Albanians, the great majority there, answered with a parallel state. Milošević has rejected every plan for a loose
-        union, and says that Serbs too have a right to decide where they live.
+        workers. The Albanians, the great majority there, answered with a parallel state. In 1990 Milošević rejected
+        plans for a loose union, saying that Serbs too had a right to self-determination.
     historiansDebate: >-
       This is a speculative variant. American intelligence predicted in October 1990 that Yugoslavia would cease to function as
-      a federal state within a year, whatever outsiders did. Others point out that Macedonia left without a shot.
+      a federal state within a year, whatever outsiders did. Yet Macedonia left without resistance.
     whatHappened: >-
-      This did not happen. The army fought in Slovenia for ten days in June 1991, then in Croatia, where tens of
+      This did not happen. The army fought in Slovenia for ten days from late June 1991, then in Croatia, where tens of
       thousands died, and Bosnia followed in April 1992. Macedonia left peacefully. Serbia and Montenegro formed a new
       Yugoslavia, and war came to Kosovo in 1998.
     sources:
@@ -142,7 +142,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative at this date; Slovenia, Croatia and Macedonia had proposed a loose union in 1990.
         outcomeText: >-
-          Four presidents sign in Sarajevo, and nobody cheers. The new union has a flag, a debt and very little power. But the
+          Five presidents sign in Sarajevo, and nobody cheers. The new union has a flag, a debt and very little power. But the
           militias in Croatia lose their quarrel with the capital, and the summer passes without a war.
         effects: { YUG.stability: 8, YUG.freedom: 8, YUG.economy: 2, BIH.stability: 8, world.tension: -2 }
         setFlags: [yugoslav_confederation]

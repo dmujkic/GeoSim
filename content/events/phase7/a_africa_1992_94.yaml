@@ -16,18 +16,18 @@ events:
           ministers know that no help is coming from there.
     context:
       whyNow: >-
-        In June, 45 residents of Boipatong were killed, mostly by men from a nearby hostel. The African National Congress accused the
+        In June, 45 residents of Boipatong were killed, mostly by men from a workers' hostel. The African National Congress accused the
         government of complicity and left the talks. On 7 September soldiers of the Ciskei homeland shot dead 28 of its
         supporters at Bisho. Cyril Ramaphosa and Roelf Meyer have been meeting quietly to find a way back.
       actors: [Nelson Mandela, F. W. de Klerk, Cyril Ramaphosa, Roelf Meyer, Joe Slovo, Mangosuthu Buthelezi]
       background: >-
-        De Klerk lifted the ban on the ANC in February 1990 and freed Mandela after 27 years in prison. In March 1992 more than two
-        thirds of white voters backed reform. But the government wants the parties to write the constitution, with
+        De Klerk lifted the ban on the ANC in February 1990 and freed Mandela after 27 years in prison. In March 1992 white voters backed reform by a large
+        majority. But the government wants the parties to write the constitution, with
         strong protection for minorities. The ANC wants an assembly elected by all, one person, one vote.
     historiansDebate: >-
       How far the state had a hand in the violence, through a hidden "third force", was disputed at the time and has been
-      since. So is the bargain itself: it gave the white minority time and safeguards, and it brought an election that few had thought
-      possible without a civil war.
+      since. So is the bargain itself: it gave the white minority time and safeguards, and it brought an election where many had feared a
+      civil war.
     whatHappened: >-
       On 26 September 1992 the two sides signed a Record of Understanding: an elected assembly would write the constitution, bound by
       principles agreed beforehand. Joe Slovo, a communist leader, proposed a "sunset clause" that would share
@@ -61,7 +61,7 @@ events:
           - { in: 19m, effects: { ZAF.freedom: 45, ZAF.stability: 8, world.decolonization: 6, relations.AGO:ZAF: 20, relations.GBR:ZAF: 10 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 30 } } }
       - id: majority_now
         label: Majority rule at once
-        description: Hold out for an elected assembly with a free hand, and keep up the strikes until de Klerk gives way.
+        description: Hold out for an elected assembly and no shared power, and keep up the strikes until de Klerk gives way.
         proposedBy: The ANC's supporters of mass action
         plausibility: real
         plausibilityNote: >-
@@ -117,12 +117,11 @@ events:
         killed Somali elders turned many people against the foreigners.
     historiansDebate: >-
       Some writers say that Aidid's side aimed from the start at American opinion, not at a victory in the field. Clinton himself said it had been a
-      mistake "to personalize the conflict". Estimates of the Somali dead range from 133 to 700; fighters and civilians were
-      killed side by side.
+      mistake "to personalize the conflict". The Red Cross counted about 200 Somali dead, Aidid's side 315, and other
+      estimates reach 700; fighters and civilians were killed side by side.
     whatHappened: >-
       Clinton stopped the hunt on 6 October. The next day he announced reinforcements for a few months and a full withdrawal by the end of March
-      1994. The last UN troops left in March 1995, and the fighting in Somalia went on. In May 1994 Clinton signed a directive that set strict conditions
-      for American support of peacekeeping.
+      1994. The last UN troops left in March 1995, and the fighting in Somalia went on. In May 1994 a directive listed the conditions to be weighed before America supported peacekeeping.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "Somalia, 1992–1993"'
         url: https://history.state.gov/milestones/1993-2000/somalia
@@ -149,7 +148,7 @@ events:
       - id: fight_on
         label: Send thousands more and finish Aidid
         description: Give the mission the troops it lacked and break off talks with Aidid's side.
-        proposedBy: Robert Gosende, the American envoy in Mogadishu
+        proposedBy: Ambassador Robert Gosende of the State Department
         plausibility: real
         plausibilityNote: >-
           Before the battle Gosende had urged thousands more troops and an end to contacts with Aidid's side. General Hoar disagreed: if more
@@ -162,13 +161,12 @@ events:
       - id: leave_now
         label: Leave at once
         description: Bring every soldier home within weeks.
-        proposedBy: Senators of both parties
+        proposedBy: Conservative Republicans, by Clinton's later account
         plausibility: real
-        plausibilityNote: Support for a withdrawal had been growing among senators of both parties since the summer of 1993.
+        plausibilityNote: Clinton said later that he had resisted their calls for an immediate departure.
         outcomeText: >-
-          The transports are gone by November. The UN mission folds soon after, the food convoys stop, and from the Balkans to
-          Haiti men with rifles draw their own conclusions.
-        effects: { USA.stability: 1, USA.military: -1, world.tension: 1 }
+          The transports are gone by November. The UN mission folds soon after, the food convoys stop, and far beyond Somalia men with rifles draw their own conclusions.
+        effects: { USA.stability: -1, USA.military: -1, world.tension: 1 }
         setFlags: [somalia_left_at_once]
 
   - id: rwanda_1994
@@ -205,11 +203,11 @@ events:
     historiansDebate: >-
       Declassified documents show that American officials knew early how vast the killing was, and that they used their influence at the
       UN against a stronger force. Dallaire believed that 5,000 soldiers could have stopped much of it. How many lives a
-      force could have saved, and how fast it could have come, is still argued. Estimates of the dead range from about 500,000 to more
-      than a million, Rwanda's official figure. Most were Tutsi.
+      force could have saved, and how fast it could have come, is still argued. Most scholars estimate that 500,000 to 662,000 Tutsi were murdered; Rwanda's official figure is more
+      than a million dead.
     whatHappened: >-
-      On 21 April the Security Council cut the UN force to a remnant. Those who stayed sheltered thousands of people. On 17 May the Council voted for a larger force, which
-      came only when most of the killing was over. In about 100 days hundreds of thousands of Tutsi were murdered, and Hutu who opposed the killers died
+      On 21 April the Security Council cut the UN force to a remnant. Those who stayed sheltered thousands of people. On 17 May the Council voted for a larger force, most of which
+      arrived only after the genocide had ended. In about 100 days hundreds of thousands of Tutsi were murdered, and Hutu who opposed the killers died
       with them; an estimated 250,000 to 500,000 women were raped. The genocide ended in July, when the
       Rwandan Patriotic Front defeated the army that was carrying it out. Some two million people, most of them Hutu, fled the country or their homes.
     sources:
@@ -222,19 +220,22 @@ events:
       - citation: 'Wikipedia, "International response to the Rwandan genocide"'
         url: https://en.wikipedia.org/wiki/International_response_to_the_Rwandan_genocide
         accessed: 2026-12-23
+      - citation: 'Wikipedia, "Roméo Dallaire"'
+        url: https://en.wikipedia.org/wiki/Rom%C3%A9o_Dallaire
+        accessed: 2026-12-23
     codexLinks: [romeo_dallaire, bill_clinton, un_security_council]
     review: { status: draft }
     options:
       - id: cut_the_force
         label: Withdraw most of the UN force
         description: Vote to take out all but a small group of peacekeepers until there is a ceasefire.
-        proposedBy: The State Department, with Belgium
+        proposedBy: Belgium and the United States, which had first wanted all of it out
         historical: true
         plausibility: real
         outcomeText: >-
           The lorries drive to the airport past the roadblocks. Behind them the killing goes on for three months, in churches, schools
           and houses, until the rebels' army reaches the last towns.
-        effects: { RWA.stability: -15, RWA.economy: -5, RWA.freedom: -10, USA.stability: -1, relations.FRA:RWA: -60, relations.COD:RWA: -50, COD.stability: -8 }
+        effects: { RWA.stability: -15, RWA.economy: -5, RWA.freedom: -10, USA.stability: -2, relations.FRA:RWA: -60, relations.COD:RWA: -50, COD.stability: -8 }
         setFlags: [rwanda_genocide, rwanda_abandoned]
         setCountry: { RWA: { government: Rwandan Patriotic Front government, population: 6.8 } }
       - id: reinforce
@@ -254,7 +255,7 @@ events:
       - id: jam_and_shelter
         label: Silence the radio and guard the shelters
         description: Jam the stations that direct the killing, and keep the peacekeepers at the places where people have fled.
-        proposedBy: Human rights groups and members of Congress
+        proposedBy: Human rights groups and members of Congress, who asked for the jamming
         plausibility: real
         plausibilityNote: >-
           They urged the administration to jam the broadcasts. In May a senior Pentagon official replied that jamming would be
@@ -262,6 +263,6 @@ events:
         outcomeText: >-
           The voices that read out the names fall silent, and those inside the stadium and the hospital walls survive. Beyond the walls
           the militias need no radio to know their neighbours. The killing slows, and it does not stop.
-        effects: { RWA.stability: -14, RWA.economy: -5, RWA.freedom: -8, USA.stability: -1, relations.FRA:RWA: -50, relations.COD:RWA: -45, COD.stability: -7 }
+        effects: { RWA.stability: -14, RWA.economy: -5, RWA.freedom: -8, USA.stability: -2, relations.FRA:RWA: -50, relations.COD:RWA: -45, COD.stability: -7 }
         setFlags: [rwanda_genocide, rwanda_shelters_held]
         setCountry: { RWA: { government: Rwandan Patriotic Front government, population: 6.9 } }

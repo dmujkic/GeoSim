@@ -13,11 +13,11 @@ events:
     inYourWorld:
       - if: { flag: bosnia_lift_strike }
         text: American planes are over Bosnia. Nobody in Prague or Bratislava wants to be compared with Belgrade.
-      - if: { not: { flag: yugoslav_wars } }
+      - if: { all: [{ not: { flag: yugoslav_wars } }, { not: { flag: yugoslavia_serbian_grip } }] }
         text: Yugoslavia's republics have not gone to war. Prague and Bratislava take it as proof that such things can be talked over.
     context:
       whyNow: >-
-        The elections of June 1992 brought Klaus to power among the Czechs and Mečiar among the Slovaks. Klaus wants a tighter federation or two
+        The elections of 1992 brought Klaus to power among the Czechs and Mečiar among the Slovaks. Klaus wants a tighter federation or two
         separate states. Mečiar wants a kind of confederation. On 17 July the Slovak parliament
         declared the independence of the Slovak nation.
       actors: [Václav Klaus, Vladimír Mečiar, Václav Havel]
@@ -25,11 +25,11 @@ events:
         The Czech lands are richer by about a fifth per head, and payments from Prague to Slovakia stopped in 1991. President Havel wanted
         to keep the common state, but Slovak deputies blocked his re-election on 3 July.
     historiansDebate: >-
-      In 1992 only 36 per cent of Slovaks and 37 per cent of Czechs approved of the division, and its critics have asked ever
+      In September 1992 only 37 per cent of Slovaks and 36 per cent of Czechs approved of the division, and its critics have asked ever
       since why there was no referendum. Others answer that Czechoslovakia had been founded in 1918 and restored in 1945
       without one.
     whatHappened: >-
-      On 23 July Klaus and Mečiar agreed in Bratislava to divide the country. Havel resigned rather than oversee it. On 1 January
+      Havel resigned on 20 July rather than preside over the breakup. On 23 July Klaus and Mečiar agreed in Bratislava to divide the country. On 1 January
       1993 the Czech Republic and Slovakia became two states, without violence.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "A Guide to the United States’ History of Recognition, Diplomatic, and Consular Relations, by Country, since 1776: Czechia"'
@@ -60,7 +60,7 @@ events:
         description: Keep one currency and one defence, and let two states run everything else.
         proposedBy: Vladimír Mečiar
         plausibility: real
-        plausibilityNote: Mečiar and other leading Slovak politicians wanted a kind of confederation; Klaus refused it.
+        plausibilityNote: Mečiar and other leading Slovak politicians wanted a kind of confederation; Klaus wanted a tighter federation or two states.
         outcomeText: >-
           Two states share one currency, one army and one quarrel about who pays. Investors ask which capital they should
           telephone. The arrangement holds, because nobody wants to be the one who ends it.
@@ -86,7 +86,7 @@ events:
     window: { from: 1992-09, to: 1992-09 }
     location: { country: GBR, point: [-0.09, 51.51] }
     decider: GBR
-    requires: { flag: ecsc_founded }
+    requires: { all: [{ flag: ecsc_founded }, { not: { flag: germany_neutral_1952 } }] }
     title: Black Wednesday
     summary: >-
       Traders are selling pounds faster than the Bank of England can buy them. Britain has promised to hold the pound's
@@ -94,15 +94,15 @@ events:
     inYourWorld:
       - if: { not: { flag: germany_unified } }
         text: >-
-          Germany never united in your world. But its central bank keeps interest rates high all the same, and everyone in Europe has to follow.
+          Germany was not united in 1990 in your world. But its central bank keeps interest rates high all the same, and everyone in Europe has to follow.
     context:
       whyNow: >-
         Britain joined the European Exchange Rate Mechanism in October 1990 at a rate many now think too high. Italy has just devalued the lira. On
-        16 September the government raises interest rates from 10 to 12 per cent and announces 15 for the next day, and the selling does not
+        16 September the government raises interest rates from 10 to 12 per cent and promises 15, and the selling does not
         stop.
       actors: [John Major, Norman Lamont, John Smith, Helmut Schlesinger, George Soros]
       background: >-
-        In the mechanism each central bank must keep its currency within a narrow band. High interest rates in Germany pull money there and
+        In the mechanism each central bank must keep its currency within set limits. High interest rates in Germany pull money there and
         force the others to keep theirs up, although Britain is in a recession. The president of Germany's central bank has been quoted as saying that a wider
         realignment is needed.
     historiansDebate: >-
@@ -147,10 +147,11 @@ events:
       - id: realign
         label: Ask Europe for new rates
         description: Close the markets, call the finance ministers together and change several currencies at once.
-        proposedBy: John Smith, the leader of the opposition
+        proposedBy: Helmut Schlesinger of Germany's central bank, and John Smith a week later
         plausibility: real
         plausibilityNote: >-
-          Smith told Parliament that a general realignment had been the one feasible alternative. The head of Germany's central bank had also spoken of one.
+          The head of Germany's central bank was quoted on 15 September as saying that a wider realignment was needed. John Smith, the leader of the opposition,
+          later told Parliament that it had been the one feasible alternative.
         outcomeText: >-
           The ministers argue until four in the morning. The pound, the lira and the peseta go down together, and Britain stays in. The
           mechanism lives to be attacked again, and Major's own party asks him why he saved it.
@@ -170,7 +171,7 @@ events:
       fill Wenceslas Square. The party must decide whether to share power, give it up or fight.
     context:
       whyNow: >-
-        Nobody in Moscow will send tanks any more, as in 1968. Students and workers have been on strike for a week, and
+        Nobody in Moscow will send tanks to save them. Students and workers have been on strike for a week, and
         the police are asking for written orders.
       actors: [the Communist Party of Czechoslovakia, Václav Havel, Alexander Dubček, the students]
     historiansDebate: >-
@@ -186,6 +187,9 @@ events:
         accessed: 2026-12-23
       - citation: 'Wikipedia, "Václav Havel"'
         url: https://en.wikipedia.org/wiki/V%C3%A1clav_Havel
+        accessed: 2026-12-23
+      - citation: 'Wikipedia, "Polish Round Table Agreement"'
+        url: https://en.wikipedia.org/wiki/Polish_Round_Table_Agreement
         accessed: 2026-12-23
     review: { status: draft }
     options:
@@ -203,7 +207,7 @@ events:
         label: Offer a round table
         description: Keep the presidency and the army, and let the opposition stand for half the seats.
         plausibility: speculative
-        plausibilityNote: Speculative; Poland's party tried something like it in real history in 1989.
+        plausibilityNote: Speculative; Poland's party shared power after talks like these in real history in 1989.
         outcomeText: >-
           The crowds go home to see what they have won. The party loses every seat it had not kept for itself, and by
           winter its ministers are taking orders from men they once jailed.
