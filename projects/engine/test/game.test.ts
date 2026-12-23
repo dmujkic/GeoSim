@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createWorld, choose, historicalOption, endPhase, replay, optionAvailable, outcomeText, worldNotes } from '../src/game';
 import type { EventDef } from '../src/types';
+import { findNextEvent } from '../src/scheduler';
 import { getEvent } from '../src/content';
 import { clone } from '../src/state';
 import type { ContentBundle } from '../src/types';
@@ -292,5 +293,28 @@ describe('replay', () => {
     const r = replay(fixtureContent, createWorld(fixtureContent, 1), [...HISTORICAL, { eventId: 'extra', optionId: 'x' }]);
     expect(r.applied).toBe(3);
     expect(r.error).toBe('Choice 4 (extra) comes after the end of the phase');
+  });
+});
+
+describe('worlds are never changed in place', () => {
+  const freeze = <T>(value: T): T => {
+    if (typeof value === 'object' && value !== null) {
+      Object.values(value).forEach(freeze);
+      Object.freeze(value);
+    }
+    return value;
+  };
+
+  it('every option leaves the world before it untouched, so that a path can be resumed from there', () => {
+    let world = freeze(createWorld(fixtureContent, 1));
+    for (;;) {
+      const next = findNextEvent(world, fixtureContent);
+      if (!next) break;
+      const before = freeze(next.world);
+      const ends = next.event.options.filter((o) => optionAvailable(before, o)).map((o) => choose(before, next.event, o.id));
+      for (const end of ends) expect(end.log).toHaveLength(before.log.length + 1);
+      world = freeze(choose(before, next.event, historicalOption(next.event).id));
+    }
+    expect(world.log.map((x) => x.eventId)).toEqual(HISTORICAL.map((x) => x.eventId));
   });
 });

@@ -1,4 +1,4 @@
-import { createWorld, endPhase, epilogue, findNextEvent, choose, historicalOption, eligibleAt, specificity, optionAvailable, outcomeBranch, evaluate, worldNotes, type Condition, type ContentBundle, type EventDef, type WorldState } from '@geosim/engine';
+import { createWorld, endPhase, epilogue, findNextEvent, choose, historicalOption, eligibleAt, specificity, optionAvailable, outcomeBranch, evaluate, getValue, worldNotes, type Condition, type ContentBundle, type EventDef, type WorldState } from '@geosim/engine';
 
 export interface Exploration {
   baselineFired: Set<string>;
@@ -103,6 +103,60 @@ function checkAmbiguity(world: WorldState, content: ContentBundle, found: Set<st
   }
 }
 
+/** What the flags and values in a condition are. */
+function reads(cond: Condition | undefined, flags: Set<string>, vars: Set<string>): void {
+  if (!cond) return;
+  if ('all' in cond) cond.all.forEach((c) => reads(c, flags, vars));
+  else if ('any' in cond) cond.any.forEach((c) => reads(c, flags, vars));
+  else if ('not' in cond) reads(cond.not, flags, vars);
+  else if ('flag' in cond) flags.add(cond.flag);
+  else vars.add(cond.var);
+}
+
+/**
+ * Tells worlds apart by what can still matter in the phase: the flags and values that the events to come ask about, the
+ * facts that premises are checked against, what has fired, what is still pending, and the wars. Two worlds with the same key
+ * play out alike when the same options are taken (the same events, notes, branches, premises and errors), because the same
+ * choices change the same values by the same amounts. So a path from the second one shows nothing new.
+ */
+function worldKeys(content: ContentBundle, phaseId: number, facts: Iterable<string>): (world: WorldState) => string {
+  const events = content.events.filter((e) => e.phase === phaseId);
+  const ids = new Set(events.map((e) => e.id));
+  const slots = new Set(events.flatMap((e) => (e.slot === undefined ? [] : [e.slot])));
+  const byDate = new Map<string, { flags: string[]; vars: string[] }>();
+  const toCome = (date: string) => {
+    let known = byDate.get(date);
+    if (!known) {
+      const flags = new Set(facts);
+      const vars = new Set<string>();
+      for (const e of events) {
+        if (e.window.to < date) continue;
+        reads(e.requires, flags, vars);
+        (e.inYourWorld ?? []).forEach((n) => reads(n.if, flags, vars));
+        for (const o of e.options) {
+          reads(o.requires, flags, vars);
+          (o.branches ?? []).forEach((b) => reads(b.if, flags, vars));
+        }
+      }
+      byDate.set(date, (known = { flags: [...flags].sort(), vars: [...vars].sort() }));
+    }
+    return known;
+  };
+  return (world) => {
+    const { flags, vars } = toCome(world.date);
+    const present = new Set(world.flags);
+    return JSON.stringify([
+      world.date,
+      flags.map((f) => (present.has(f) ? 1 : 0)).join(''),
+      vars.map((v) => getValue(world, v)),
+      world.firedEvents.filter((id) => ids.has(id)).sort(),
+      world.firedSlots.filter((slot) => slots.has(slot)).sort(),
+      world.pending.map((p) => [p.due, p.effect]),
+      world.wars.map((war) => war.id).sort(),
+    ]);
+  };
+}
+
 /**
  * Play one path. `deviation` swaps the option at one event; every other event takes the historical option.
  * `start` is a world continued from the phase before; by default the phase starts from history.
@@ -114,10 +168,13 @@ function runPath(
   deviation?: Deviation,
   start?: WorldState,
   premises?: { check: PremiseCheck; cause: string },
+  /** Stops the path at a world from which it has been played before. */
+  playedBefore?: (world: WorldState) => boolean,
 ): { steps: Step[]; world: WorldState } {
   let w = start ?? createWorld(content, phaseId);
   const steps: Step[] = [];
   for (;;) {
+    if (playedBefore?.(w)) break;
     const next = findNextEvent(w, content);
     if (!next) break;
     checkAmbiguity(next.world, content, ambiguities);
@@ -153,6 +210,7 @@ function resumePath(
   deviation?: Deviation,
   premises?: { check: PremiseCheck; cause: string },
   branchesSeen?: Set<string>,
+  playedBefore?: (world: WorldState) => boolean,
 ): { steps: Step[]; world: WorldState } | null {
   const step = run.steps.find((s) => s.eventId === then.eventId);
   const option = step?.event.options.find((o) => o.id === then.optionId);
@@ -160,7 +218,7 @@ function resumePath(
   const branch = outcomeBranch(step.world, option);
   if (branch !== undefined) branchesSeen?.add(`${then.eventId}:${option.id}:${branch}`);
   if (step.chosenId === option.id) return null;
-  return runPath(content, phaseId, ambiguities, deviation, choose(step.world, step.event, option.id), premises);
+  return runPath(content, phaseId, ambiguities, deviation, choose(step.world, step.event, option.id), premises, playedBefore);
 }
 
 /**
@@ -257,11 +315,30 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   const branchesSeen = new Set<string>();
   const withBranches = content.events.filter((e) => e.phase === phaseId).flatMap((e) => e.options.filter((o) => o.branches).map((o) => ({ eventId: e.id, optionId: o.id })));
 
+  // Hundreds of earlier worlds meet the same phase, and most differ in things that nothing in it asks about.
+  const keyOf = worldKeys(content, phaseId, check.mentions.keys());
+  const started = new Set<string>();
+  const played = new Set<string>();
+
   /** Plays one path, then again with each other option of the events only it reaches, and with each option that has branches. */
   const explore = (cause: string | undefined, deviation?: Deviation, start?: () => WorldState, what = `Path with ${cause ?? 'history'}`): void => {
     let run: ReturnType<typeof runPath>;
+    // A path with a deviation still ahead of it goes on differently from one without.
+    const suffix = deviation ? `${deviation.eventId}:${deviation.optionId}` : '';
+    const playedBefore = (world: WorldState) => {
+      const key = `${suffix}${keyOf(world)}`;
+      if (played.has(key)) return true;
+      played.add(key);
+      return false;
+    };
     try {
-      run = runPath(content, phaseId, ambiguities, deviation, start?.(), cause === undefined ? undefined : { check, cause });
+      const from = start?.();
+      if (from) {
+        const key = keyOf(from);
+        if (started.has(key)) return;
+        started.add(key);
+      }
+      run = runPath(content, phaseId, ambiguities, deviation, from, cause === undefined ? undefined : { check, cause });
     } catch (e) {
       errors.push(`${what} failed: ${(e as Error).message}`);
       return;
@@ -270,7 +347,7 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
     const resume = (then: { eventId: string; optionId: string }): Step[] => {
       const thenCause = `${cause === undefined ? '' : `${cause}, then `}${then.eventId}:${then.optionId}`;
       try {
-        return resumePath(content, phaseId, ambiguities, run, then, deviation, { check, cause: thenCause }, branchesSeen)?.steps ?? [];
+        return resumePath(content, phaseId, ambiguities, run, then, deviation, { check, cause: thenCause }, branchesSeen, playedBefore)?.steps ?? [];
       } catch (e) {
         errors.push(`Path with ${thenCause} failed: ${(e as Error).message}`);
         return [];
