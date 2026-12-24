@@ -45,6 +45,7 @@ describe('cameLater', () => {
   it('is the same link the other way round', () => {
     expect(ids(cameLater(content, first))).toEqual(['second']);
     expect(cameLater(content, third)).toEqual([]);
+    expect(cameLater(content, { ...first, ledTo: ['nothing', 'of', 'it'] })).toEqual([]);
   });
 });
 

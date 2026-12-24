@@ -87,10 +87,10 @@ export function cameBefore(content: ContentBundle, world: WorldState, event: Eve
     .sort((a, b) => compareYM(a.date, b.date));
 }
 
-/** What came of an event of history later on, as far as the content names it as leading to something. */
+/** What came of an event of history later on: the events that name it as leading to them, or the three of them that weigh most. */
 export function cameLater(content: ContentBundle, event: EventDef): Earlier[] {
   return content.events
-    .filter((e) => e.inShort && e.before?.includes(event.id))
+    .filter((e) => e.inShort && e.before?.includes(event.id) && (event.ledTo?.includes(e.id) ?? true))
     .sort((a, b) => compareYM(a.window.from, b.window.from))
     .slice(0, LIMIT)
     .map((e) => ({ eventId: e.id, title: e.title, date: e.window.from, inShort: e.inShort! }));

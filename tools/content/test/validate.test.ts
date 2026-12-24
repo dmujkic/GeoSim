@@ -449,6 +449,17 @@ describe('validateContent', () => {
     expect(named('berlin_crisis', 'neutrality_talks')).toEqual(['"before" of an event of history may name only events of history, not "neutrality_talks"']);
   });
 
+  it('wants a choice of three where more events follow from one, and only from those that do', () => {
+    const with4 = (ledTo?: string[]) => errors(edit((b) => {
+      const berlin = event(b, 'berlin_crisis');
+      for (const i of [1, 2, 3, 4]) b.events.push({ ...structuredClone(berlin), id: `follower_${i}`, slot: `follower_${i}`, before: ['occupation_policy'] });
+      if (ledTo) event(b, 'occupation_policy').ledTo = ledTo;
+    })).filter((m) => m.includes('"ledTo"'));
+    expect(with4()).toEqual(['4 events of history name this one in "before": choose three of them in "ledTo"']);
+    expect(with4(['follower_1', 'follower_2', 'follower_4'])).toEqual([]);
+    expect(with4(['follower_1', 'follower_2', 'berlin_crisis'])).toEqual(['"ledTo" names "berlin_crisis", which does not name this event in "before"']);
+  });
+
   it('lets a country be playable only with enough decisions of history in every phase', () => {
     const found = errors(edit((b) => { b.countries[0]!.playable = true; })).filter((e) => e.includes('is playable'));
     expect(found[0]).toMatch(/^Country "[A-Z]{3}" is playable but has only \d+ decisions of history in phase 1 \(at least 5\)$/);

@@ -164,6 +164,12 @@ export function validateStructure(b: ContentBundle): Issue[] {
     }
   }
 
+  for (const e of b.events) {
+    const followers = b.events.filter((x) => x.inShort && x.before?.includes(e.id)).map((x) => x.id);
+    for (const id of e.ledTo ?? []) if (!followers.includes(id)) error(`"ledTo" names "${id}", which does not name this event in "before"`, e.id);
+    if (e.inShort && !e.ledTo && followers.length > 3) error(`${followers.length} events of history name this one in "before": choose three of them in "ledTo"`, e.id);
+  }
+
   // Whoever plays one country must have something to decide in every phase, also on history's path.
   for (const c of b.countries.filter((x) => x.playable)) {
     for (const p of b.phases) {
