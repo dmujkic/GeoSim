@@ -8,7 +8,7 @@ events:
     requires: { not: { any: [{ flag: ostpolitik_treaties }, { flag: neutral_germany_border_recognised }] } }
     title: Finland has set the table
     summary: >-
-      The Finns have built a hall for 35 delegations, and it is standing empty. Moscow would like all of Europe to recognise its borders. But in your world the government that Poland most wanted to hear from, the German one in the west of the continent, has never recognised the border with Poland. Without it there is not much to sign. Finland's president has invited everyone all the same, for coffee. Washington must decide what to bring.
+      The Finns have built a hall for all of Europe, and it is standing empty. Moscow would like all of Europe to recognise its borders. But in your world there is still a German government that has never recognised the border with Poland, and it is the one that counts. Finland's president has invited everyone all the same, for coffee. Washington must decide what to bring.
     inYourWorld:
       - if: { flag: hallstein_kept }
         text: In 1970 Bonn kept its old rule and breaks with states that recognise East Germany, Moscow excepted. In the seating plan the two German chairs have been put behind different pillars.
@@ -19,7 +19,7 @@ events:
         Families are divided by borders that officially do not exist. For their letters, visits and weddings nobody is responsible. The hall costs the Finns eleven thousand marks a day.
       actors: [Urho Kekkonen, Gerald Ford, Leonid Brezhnev, the Polish government, the divided families]
     historiansDebate: >-
-      This is a speculative variant. Many at the time thought that the conference of Helsinki was a present to Moscow, because it confirmed its borders. Others saw later that the promises on human rights had weighed more. Without the first there would hardly have been the second. But the talks had begun in 1972, and some think that the conference would have come about even without Bonn.
+      This is a speculative variant. Many at the time thought that the conference of Helsinki was a present to Moscow, because it confirmed its borders. Others saw later that the promises on human rights had weighed more. Without the first there would hardly have been the second. But the talks had begun in 1972, and perhaps the conference would have come about even without Bonn.
     whatHappened: >-
       In real history West Germany's treaties with Moscow, Warsaw and East Germany between 1970 and 1972 were part of the détente that opened the way. On 1 August 1975 35 states signed the Final Act of Helsinki. It declared Europe's borders inviolable and promised respect for human rights. In the Soviet Union and in Eastern Europe groups of citizens began to hold their governments to that promise.
     sources:
@@ -32,7 +32,7 @@ events:
       - citation: 'Wikipedia, "Ostpolitik"'
         url: https://en.wikipedia.org/wiki/Ostpolitik
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: basket_of_people
         label: Leave out the borders
@@ -102,7 +102,7 @@ events:
       - citation: 'Wikipedia, "Multiple independently targetable reentry vehicle"'
         url: https://en.wikipedia.org/wiki/Multiple_independently_targetable_reentry_vehicle
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: count_together
         label: Count first

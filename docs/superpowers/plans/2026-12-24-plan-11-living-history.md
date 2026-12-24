@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-23:** "The game needs to be reactive to everything that happens, ideally much of the history should be able to get completely rewritten. You would have to come up with realistic outcomes that create new circumstances for new events."
 
-**Status:** approved by the owner on 2026-12-23. 0.21.0 and 0.22.0 are released; 0.23.0 is built and waits for the owner's word. Baseline: `main` at content 0.20.0, 331 events.
+**Status:** approved by the owner on 2026-12-23. 0.21.0 to 0.23.0 are released; 0.24.0 is built and waits for the owner's word. Baseline: `main` at content 0.20.0, 331 events.
 
 ## Where the game stands (measured on 0.20.0)
 
@@ -101,6 +101,15 @@ For the largest forks, chains of five to eight events in which each decision lea
 - **The closing report** has Berlin, Robben Island and a village behind Kazan.
 - **A renamed country can have its own capital** (`countryCapital`).
 - **Not reached:** the share of history's events with random choices is almost unchanged, 51 to 58 per cent for 1956–1991 and 35 to 39 from 1992 on (aim: a third); 71 always happen (74 before). These worlds are richer, not freer. More events of 1956–1991 need causes; proposed as part of 0.24.0.
+
+**0.24.0 as built**
+
+- **An undivided India** had no event of its own between 1948 and 1996; now `one_india_1959` (languages), `one_india_1971` (Bengal) and `one_india_1984` (a prime minister from Lahore).
+- **A Korea united by the North** had none before 1994; now `one_korea_1958`, `one_korea_1972` and `one_korea_1988`.
+- **Five more events need their causes:** Lebanon 1958 (the Suez crisis), the U-2 incident, the test ban of 1963 (the Cuban missile crisis), the Final Act of Helsinki (the treaties with Moscow and Warsaw) and SALT II (SALT I). `beirut_1958`, `paris_summit_1960`, `milk_teeth_1963`, `promise_runs_out_1963`, `helsinki_table_1975` and `counting_missiles_1979` stand in for them.
+- **An old mistake:** an undivided India was never made independent. It stayed a colony to 2011, with a Pakistan beside it. It is now a loose federation from June 1948 (`india_united`). A united Korea now has the people of both halves.
+- **Measured, random choices:** 45 to 56 per cent of history's events of 1956–1991 happen (51 to 58 before), 36 to 39 from 1992 on; 66 always happen (71 before). The aim of a third is not reached for the earlier phases.
+- **Left of the candidates:** the atom under international control, no NATO, no Israel, Korea united by the South.
 
 Each release goes through the same steps as before: sources, draft, two independent fact-checks, re-check, simulation of 200 and more games, tests, and the owner's word.
 

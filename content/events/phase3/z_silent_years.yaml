@@ -30,7 +30,7 @@ events:
       - citation: 'Wikipedia, "Suez Crisis"'
         url: https://en.wikipedia.org/wiki/Suez_Crisis
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: tell_him_to_pack
         label: Tell him to pack
@@ -96,7 +96,7 @@ events:
       - citation: 'Wikipedia, "Treaty on Open Skies"'
         url: https://en.wikipedia.org/wiki/Treaty_on_Open_Skies
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: end_the_tests
         label: No more test explosions
@@ -124,7 +124,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; Eisenhower proposed it in 1955 and Moscow refused. A treaty of this kind was signed in 1992.
         outcomeText: >-
-          Khrushchev calls it spying with a timetable. Then he agrees, because he would like to see whether the Americans have bombers in Turkey. The first aircraft takes off in October with two crews, two cameras and one packed lunch too few. The pictures show that Moscow has far fewer missiles than Washington had feared. It takes some time before anyone dares to say so aloud, because factories depend on the fear.
+          Khrushchev calls it spying with a timetable. Then he agrees, because he would like to see whether the Americans have as many bombers as they say. The first aircraft takes off in October with two crews, two cameras and one packed lunch too few. The pictures show that Moscow has far fewer missiles than Washington had feared. It takes some time before anyone dares to say so aloud, because factories depend on the fear.
         effects: { world.nuclearRisk: -5, world.tension: -4, relations.SUN:USA: 8, SUN.stability: -1 }
         setFlags: [skies_opened_1960]
 
@@ -144,7 +144,7 @@ events:
     context:
       whyNow: >-
         The date for the change is six years away, and the schools must know what to teach. In Madras people have painted over the signs at the railway stations. In Dhaka students have hung a banner across the street, and in Lahore they have hung a longer one, and ask why it should be Hindi and not Urdu.
-      actors: [the prime minister Jawaharlal Nehru, the governments of the western and the eastern group, students in Madras and Dhaka, sign painters]
+      actors: [the prime minister Jawaharlal Nehru, the governments of the three groups of provinces, students in Madras and Dhaka, sign painters]
     historiansDebate: >-
       This is a speculative variant. Could a united India have held together with so weak a centre? Many in the Congress party doubted it in 1946 and wanted a strong state that could fight poverty. Others think that many provinces and many languages are exactly what would have made it bearable.
     whatHappened: >-
@@ -159,7 +159,7 @@ events:
       - citation: 'Wikipedia, "Anti-Hindi agitations of Tamil Nadu"'
         url: https://en.wikipedia.org/wiki/Anti-Hindi_agitations_of_Tamil_Nadu
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: keep_them_all
         label: Keep them all, and English too
@@ -214,7 +214,7 @@ events:
       - citation: 'Wikipedia, "Constitution of North Korea"'
         url: https://en.wikipedia.org/wiki/Constitution_of_North_Korea
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: gallop
         label: Let it gallop
@@ -238,7 +238,7 @@ events:
         label: Send the ministries to Seoul
         description: Show the south that it has not been conquered, and send the ministers to live there.
         plausibility: speculative
-        plausibilityNote: Speculative; North Korea's first constitution did name Seoul as the capital.
+        plausibilityNote: Speculative.
         outcomeText: >-
           Four thousand officials move south with their pianos. At first Seoul does not greet them. Then it sells them things. After two years the ministers' wives have the city's accent, and in Pyongyang a rumour goes round that it was Seoul that won the war. Kim Il Sung himself stays in Pyongyang, and so do the decisions.
         effects: { PRK.stability: 3, PRK.economy: 1, PRK.freedom: 3 }

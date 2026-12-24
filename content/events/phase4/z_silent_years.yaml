@@ -17,7 +17,7 @@ events:
         Talks about a ban on tests have dragged on since 1958. They always fail at the same point: how many foreigners may look for traces, and where. Winds carry the dust around the earth without asking.
       actors: [John F. Kennedy, Nikita Khrushchev, the biologist Barry Commoner, mothers with prams, the weapons laboratories]
     historiansDebate: >-
-      This is a speculative variant. Was it the fear of October 1962 that brought the treaty of 1963, or years of protest against the fallout? Two months before the crisis Washington had offered the same treaty, and Moscow had refused it. But Kennedy knew the figures from St. Louis. In this world only the protest is left.
+      This is a speculative variant. Was it the fear of October 1962 that brought the treaty of 1963, or years of protest against the fallout? Two months before the crisis Washington and London had offered much the same treaty, and nothing had come of it. But Kennedy knew the figures from St. Louis. In this world only the protest is left.
     whatHappened: >-
       In real history the missile crisis of October 1962 made both leaders look for ways to lower the danger. In August 1963 Washington, Moscow and London signed a treaty against nuclear tests in the air, in space and under water. The laboratory in St. Louis collected about 320,000 teeth in all, and its first results had been published in 1961.
     sources:
@@ -30,7 +30,7 @@ events:
       - citation: 'Wikipedia, "Baby Tooth Survey"'
         url: https://en.wikipedia.org/wiki/Baby_Tooth_Survey
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: into_the_ground
         label: Take the tests underground
@@ -104,7 +104,7 @@ events:
       - citation: 'Wikipedia, "1946 Cabinet Mission to India"'
         url: https://en.wikipedia.org/wiki/1946_Cabinet_Mission_to_India
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: accept_the_points
         label: Accept five of the six
@@ -177,7 +177,7 @@ events:
       - citation: 'Wikipedia, "Economy of North Korea"'
         url: https://en.wikipedia.org/wiki/Economy_of_North_Korea
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: take_the_money
         label: Take the money
@@ -216,15 +216,15 @@ events:
     requires: { flag: tests_ended_1960 }
     title: The promise runs out
     summary: >-
-      Three powers promised in Paris in 1960 to test no more nuclear weapons, with twelve inspections a year. The promise was made for three years, and they are over this month in your world. The inspectors have found earthquakes and one tractor factory. The generals on both sides have drawn up long lists of what they would like to try out. President Kennedy must decide what comes after a promise.
+      Three powers promised in Paris in 1960 to test no more nuclear weapons, with twelve inspections a year. The promise was made for three years. They were over in the spring, and since then it has been renewed from month to month. The inspectors have found earthquakes and one tractor factory. The generals on both sides have drawn up long lists of what they would like to try out. President Kennedy must decide what comes after a promise.
     inYourWorld:
-      - if: { any: [{ flag: cuba_quarantine }, { flag: cuba_air_strike }, { flag: cuba_missiles_stay }] }
+      - if: { flag: cuba_air_strike }
+        text: Last October there was a war over Cuba. Even then nobody broke the promise. Both sides mention it with some surprise.
+      - if: { any: [{ flag: cuba_quarantine }, { flag: cuba_missiles_stay }] }
         text: Last October the world stood at the edge of a war over Cuba. Even then nobody broke the promise. Both sides mention it with some surprise.
-      - if: { flag: skies_opened_1960 }
-        text: American and Soviet crews photograph each other's country from the air. There is not much left to hide.
     context:
       whyNow: >-
-        France never signed and has gone on testing in the desert, and China is working on a bomb of its own. The laboratories say that a weapon which is never tried is only an opinion. In St. Louis, where children's milk teeth are examined for strontium, the newest ones are cleaner.
+        France signed only as a witness and has gone on testing, and China is working on a bomb of its own. The laboratories say that a weapon which is never tried is only an opinion. In St. Louis, where children's milk teeth are examined for strontium, the newest ones are cleaner.
       actors: [John F. Kennedy, Nikita Khrushchev, Harold Macmillan, the weapons laboratories, the inspectors]
     historiansDebate: >-
       This is a speculative variant. In history a ban on tests seemed close in 1960, before the spy plane was shot down. Would it have lasted? Both sides did keep an unwritten pause from 1958 on, and Moscow broke it in 1961 when the quarrel over Berlin grew sharp.
@@ -240,7 +240,7 @@ events:
       - citation: 'Wikipedia, "Baby Tooth Survey"'
         url: https://en.wikipedia.org/wiki/Baby_Tooth_Survey
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: for_good
         label: Make it a treaty, for good
@@ -272,6 +272,6 @@ events:
         outcomeText: >-
           The first explosion turns the evening sky over the Pacific green. Moscow answers with a larger one nine days later. In the spring the milk in Minnesota is measured, and the figure is not published. A newspaper publishes it.
         effects: { world.nuclearRisk: 7, world.tension: 5, relations.SUN:USA: -12, USA.stability: -2 }
-        setFlags: [test_ban_stalled]
+        setFlags: [tests_resumed_1963]
         later:
           - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }

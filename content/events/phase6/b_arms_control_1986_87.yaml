@@ -4,10 +4,12 @@ events:
     window: { from: 1986-10, to: 1986-10 }
     location: { point: [-21.94, 64.15] }
     decider: USA
-    requires: { all: [{ flag: gorbachev_leader }, { not: { flag: salt_delayed } }] }
+    requires: { flag: gorbachev_leader }
     title: Reykjavík
     summary: In a house in Iceland's capital, Reagan and Gorbachev are talking about getting rid of nuclear weapons altogether. One condition stands in the way. Will Reagan confine his missile defence to the laboratory?
     inYourWorld:
+      - if: { flag: salt_delayed }
+        text: There has never been a treaty on missile defence in your world. Gorbachev wants the first one.
       - if: { flag: chernobyl_full_disclosure }
         text: >-
           After Chernobyl Moscow told its people and the world the whole story, and Western governments noticed. The
@@ -16,7 +18,7 @@ events:
       whyNow: >-
         In September Gorbachev proposed a quick one-on-one meeting, "let us say in Iceland or in London". On 11–12
         October 1986 he brings a package: cuts of 50 percent in strategic weapons, no intermediate-range missiles
-        in Europe, and ten years in which neither side may withdraw from the ABM Treaty. The Americans propose
+        in Europe, and ten years in which both sides hold back on missile defence. The Americans propose
         eliminating all ballistic missiles within ten years, keeping the right to deploy defences afterward.
         Gorbachev goes further, to all nuclear weapons within a decade, but insists that research on Reagan's
         Strategic Defense Initiative be confined to the laboratory.

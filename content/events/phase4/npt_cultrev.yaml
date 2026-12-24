@@ -13,6 +13,8 @@ events:
       - if: { flag: bomb_stopped }
         text: >-
           Washington has already stopped a secret bomb in your world. Those who were stopped would like the rule to be written down for everybody.
+      - if: { flag: tests_resumed_1963 }
+        text: America let the promise of 1960 lapse in 1963, and the powers test in the atmosphere again. A treaty against the spread of the bomb is a chance to recover some of the ground lost then.
       - if: { flag: test_ban_stalled }
         text: >-
           The test-ban talks of 1963 stalled over inspections, and the powers still test in the atmosphere. A

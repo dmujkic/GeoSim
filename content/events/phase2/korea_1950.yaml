@@ -75,7 +75,7 @@ events:
         setFlags: [korea_limited_support]
         startWar: { id: korean_war_limited, sides: [[KOR], [PRK]], casualties: 80000 }
         later:
-          - { in: 5m, endWar: korean_war_limited, setFlags: [korea_unified_north], effects: { USA.stability: -3, world.tension: 2 }, setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist } } }
+          - { in: 5m, endWar: korean_war_limited, setFlags: [korea_unified_north], effects: { USA.stability: -3, world.tension: 2 }, setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist }, PRK: { population: 28 } } }
       - id: stay_out
         label: Stay out of a Korean civil war
         description: Condemn the attack at the UN but send no forces to a peninsula Washington had not counted as vital.
@@ -86,7 +86,7 @@ events:
           anything.
         effects: { KOR.stability: -25, PRK.stability: 10, USA.stability: -5, JPN.alignmentStrength: -5, world.tension: 2 }
         setFlags: [korea_unified_north]
-        setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist } }
+        setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist }, PRK: { population: 28 } }
   - id: korea_no_us_troops
     slot: korea_1950
     type: variant
@@ -145,4 +145,4 @@ events:
           Korea is united under Kim Il Sung. Japan becomes the front line of American power in Asia.
         effects: { KOR.stability: -15, JPN.alignmentStrength: 5, world.tension: 2 }
         setFlags: [korea_unified_north]
-        setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist } }
+        setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist }, PRK: { population: 28 } }

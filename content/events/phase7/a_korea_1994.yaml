@@ -136,11 +136,11 @@ events:
     options:
       - id: open_up
         label: Open the southern ports
-        description: Follow China's example, with private farming and foreign firms in Pusan and Inchon.
+        description: Follow China's example, with private farming everywhere and foreign firms in Pusan and Inchon.
         plausibility: speculative
         plausibilityNote: Speculative; in real history North Korea opened only one remote free trade zone, in 1991, and it failed.
         outcomeText: >-
-          The first ships bring grain, and the second bring Japanese managers. By autumn there are markets in every town. The old comrades hate
+          The first ships bring grain, and the second bring Japanese managers. By autumn the markets are legal in every town. The old comrades hate
           it, and they eat.
         effects: { PRK.economy: 6, PRK.stability: -2, PRK.freedom: 3, KOR.economy: 6, KOR.freedom: 3, relations.JPN:PRK: 15, world.tension: -2 }
         setFlags: [one_korea_opens]
