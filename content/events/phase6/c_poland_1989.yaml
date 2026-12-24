@@ -92,6 +92,10 @@ events:
       In this world Jaruzelski never imposed martial law in 1981. Poland's economy is failing all the same, and
       with Moscow no longer threatening its allies, the party must decide how far to open up.
     inYourWorld:
+      - if: { flag: poland_winter_truce }
+        text: 'In the winter of 1981 soldiers and strikers unloaded potatoes together. People tell their children about it, and leave out that the potatoes were frozen.'
+      - if: { flag: poland_paid_not_freed }
+        text: 'In 1980 the party gave the strikers money and refused them a union. The money has been worth nothing for years. The committee has gone on meeting in a church, and is larger than the party.'
       - if: { flag: poland_national_accord }
         text: >-
           In 1981 Jaruzelski held back the troops and kept talking with Solidarity and the Church. The union has

@@ -7,6 +7,9 @@ events:
     requires: { all: [{ flag: paris_accords }, { not: { flag: vietnam_unified } }] }
     title: The last offensive
     summary: North Vietnam's spring offensive is breaking South Vietnam's army. Nixon promised Saigon that America would react to violations of the Paris agreement. What will President Ford do?
+    inYourWorld:
+      - if: { flag: saigon_council_1973 }
+        text: 'Saigon has had a council with the Viet Cong since 1973. It is still meeting. Its members have begun to ask each other for letters of recommendation.'
     context:
       whyNow: >-
         Having rebuilt its forces and supply lines, North Vietnam opened a major offensive in the Central
@@ -107,6 +110,9 @@ events:
       Real history took a different path: American forces fought in the war in South Vietnam until the 1973
       settlement.
     sources:
+      - citation: 'Wikipedia, "Operation New Life"'
+        url: https://en.wikipedia.org/wiki/Operation_New_Life
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Ending the Vietnam War, 1969–1973"'
         url: https://history.state.gov/milestones/1969-1976/ending-vietnam
         accessed: 2026-12-22
@@ -132,6 +138,16 @@ events:
         setFlags: [south_vietnam_holding]
         later:
           - { in: 8m, setFlags: [vietnam_unified], clearFlags: [south_vietnam_holding], setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } } }
+      - id: bring_them_out
+        label: 'Bring out everyone who trusted us'
+        description: 'Send no soldiers, but every ship and aircraft that there is, and take the people who worked for America.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative on this scale; in history about 130,000 Vietnamese left in the spring of 1975.'
+        outcomeText: >-
+          For six weeks aircraft take off from Saigon every ten minutes. Two hundred thousand people are flown to Guam, with one suitcase each. Many times that number had stood at the gates. When the tanks come, the lists of names are burning in the embassy's yard, and they do not all burn.
+        effects: { USA.stability: 0, USA.economy: -2, VNM.stability: 8, relations.USA:VNM: -8 }
+        setFlags: [saigon_brought_out, vietnam_unified]
+        setCountry: { RVN: { government: "occupied by North Vietnam", alignment: east, alignmentStrength: 80 } }
 
   - id: helsinki_final_act
     slot: helsinki_1975
@@ -143,6 +159,8 @@ events:
     title: The Helsinki bargain
     summary: After two years of talks, 35 nations are ready to sign the Final Act of the European security conference. Moscow gains recognition of its borders, and accepts human rights commitments. Should President Ford go to Helsinki and sign?
     inYourWorld:
+      - if: { flag: cyprus_landed_together }
+        text: 'Turkish and British troops landed together in Cyprus last summer and brought back its president. They are still there. The article about not changing borders by force had to be read to both delegations twice.'
       - if: { flag: dubcek_replaced }
         text: 'In 1968 no army invaded Czechoslovakia. Soviet troops held manoeuvres until Prague had voted as Moscow wished. The delegates are discussing whether the article on the threat of force should mention manoeuvres.'
       - if: { flag: small_state_mediated }
@@ -190,6 +208,9 @@ events:
       Belgrade (1977–78) introduced a review process. The Helsinki process later contributed to the end of Soviet
       dominance in Eastern Europe.
     sources:
+      - citation: 'Wikipedia, "Commission on Security and Cooperation in Europe"'
+        url: https://en.wikipedia.org/wiki/Commission_on_Security_and_Cooperation_in_Europe
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Helsinki Final Act, 1975"'
         url: https://history.state.gov/milestones/1969-1976/helsinki
         accessed: 2026-12-22
@@ -223,3 +244,13 @@ events:
         setFlags: [helsinki_failed]
         later:
           - { in: 9m, setFlags: [helsinki_final_act], effects: { world.tension: -3, SUN.freedom: 2 } }
+      - id: sign_and_count
+        label: 'Sign it, and count'
+        description: 'Go to Helsinki, and set up an office in Washington that writes down every broken promise.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as a plan of the President; Congress set up such a commission in 1976, against his wishes.'
+        outcomeText: >-
+          The office has two rooms and a typewriter with Cyrillic letters. After a year it holds a thousand letters from Moscow, Prague and Vilnius, on the backs of forms and on cloth. Brezhnev has his borders. He had taken the rest for decoration, and now somebody is always quoting the decoration.
+        effects: { world.tension: -3, relations.SUN:USA: 1, SUN.freedom: 3, CSK.freedom: 2 }
+        setFlags: [helsinki_office_1975, helsinki_final_act]
+

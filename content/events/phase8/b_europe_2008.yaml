@@ -11,6 +11,8 @@ events:
     summary: >-
       For almost nine years the UN has governed Kosovo. On 17 February its parliament declared it an independent state. Serbia and Moscow say that this breaks international law. President Bush must decide whether to recognise it.
     inYourWorld:
+      - if: { flag: falklands_blue_flag }
+        text: 'The United Nations have governed longer elsewhere: on some cold islands in the South Atlantic, since 1982, until there is an agreement. In Pristina they have been shown the photographs.'
       - if: { flag: kosovo_ground_war }
         text: Allied soldiers fought their way into Kosovo in 1999, and many died there. Nobody in Washington wants to tell their families that it was for a province of Serbia.
       - if: { flag: bosnia_three_republics }

@@ -101,6 +101,8 @@ events:
       Eighteen American soldiers and hundreds of Somalis have died in one battle in Mogadishu. The pictures are on every screen.
       President Clinton must decide whether to stay in Somalia.
     inYourWorld:
+      - if: { flag: somalia_armed_1978 }
+        text: 'America sent President Siad Barre weapons from 1978 on. The men who fired at the helicopters had got theirs from his depots. The crates have been photographed.'
       - if: { flag: bosnia_lift_strike }
         text: American pilots are already at war over Bosnia, and Congress asks how many wars the President wants.
       - if: { flag: kuwait_occupied }

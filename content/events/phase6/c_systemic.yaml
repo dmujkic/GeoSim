@@ -20,6 +20,9 @@ events:
     whatHappened: >-
       Real history did not reach this point in these years.
     sources:
+      - citation: 'Wikipedia, "Nuclear Risk Reduction Center"'
+        url: https://en.wikipedia.org/wiki/Nuclear_Risk_Reduction_Center
+        accessed: 2026-12-24
       - citation: 'National Security Archive, "The 1983 War Scare Declassified and For Real", Briefing Book (2021)'
         url: https://nsarchive.gwu.edu/briefing-book/aa83/2021-02-17/able-archer-war-scare-potentially-disastrous
         accessed: 2026-12-22
@@ -39,6 +42,15 @@ events:
         outcomeText: The forces stand ready, and each side watches the other's every move. The danger grows.
         effects: { world.nuclearRisk: 4, world.tension: 4, USA.economy: -3 }
         setFlags: [nuclear_alert_1980s]
+      - id: one_room
+        label: 'Put both sides in one room'
+        description: 'Set up an office with Soviet and American officers at the same desks, who tell each other day and night what is flying.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as a shared room; centres that were linked by wire were agreed in 1987.'
+        outcomeText: >-
+          The room is in Geneva, without windows. The first night a flock of geese is reported, the second a weather balloon, and the third nothing. The officers know the names of each other's children by spring. In both capitals people suspect that their own men have become too friendly.
+        effects: { world.nuclearRisk: -7, world.tension: -3, USA.stability: -2, relations.SUN:USA: 5 }
+        setFlags: [crisis_room_geneva]
 
   - id: bloc_crackdown_1980s
     type: systemic
@@ -59,6 +71,9 @@ events:
     whatHappened: >-
       Real history did not reach this point in these years.
     sources:
+      - citation: 'Wikipedia, "Yuri Andropov"'
+        url: https://en.wikipedia.org/wiki/Yuri_Andropov
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Fall of Communism in Eastern Europe, 1989"'
         url: https://history.state.gov/milestones/1989-1992/fall-of-communism
         accessed: 2026-12-22
@@ -78,6 +93,15 @@ events:
         outcomeText: The pressure eases, the hardliners grumble, and the republics ask for more.
         effects: { SUN.stability: 4, SUN.freedom: 5, world.tension: -2 }
         setFlags: [soviet_power_shared_1980s]
+      - id: clean_the_house
+        label: 'Begin with the thieves'
+        description: 'Leave the critics alone, and put the shop directors, the ministers and their sons-in-law on trial.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as the answer to this crisis; from 1982 on Yuri Andropov did begin such trials.'
+        outcomeText: >-
+          In Moscow the head of the best food shop is arrested, and people queue to read the newspaper. A minister shoots himself. The shops are not fuller, but for the first time in years the state has been seen to look for somebody at the top. Everyone who has a son-in-law sleeps badly.
+        effects: { SUN.stability: 4, SUN.economy: 1, SUN.freedom: 0, world.tension: 0 }
+        setFlags: [soviet_thieves_tried]
 
   - id: western_slump_1980s
     type: systemic
@@ -104,6 +128,9 @@ events:
     whatHappened: >-
       Real history did not reach this point in these years.
     sources:
+      - citation: 'Wikipedia, "Works Progress Administration"'
+        url: https://en.wikipedia.org/wiki/Works_Progress_Administration
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "1989–1992: The Presidency of George H.W. Bush"'
         url: https://history.state.gov/milestones/1989-1992/foreword
         accessed: 2026-12-22
@@ -130,3 +157,13 @@ events:
               The allies are reassured, and the troops stay in the Gulf while Iraq holds Kuwait. At home the anger
               takes longer to fade.
             effects: { USA.economy: -2 }
+      - id: build_something
+        label: 'Build something'
+        description: 'Put a million people to work on bridges, railways and water pipes, on credit.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; it follows the example of the public works of the 1930s.'
+        outcomeText: >-
+          In Ohio a bridge is opened that has been closed since 1967. The trains between Boston and Washington arrive when it says so on the board, and people photograph the board. The debts are large. But one can stand on them.
+        effects: { USA.stability: 5, USA.economy: 1, USA.military: -3, world.tension: 0 }
+        setFlags: [us_built_1980s]
+

@@ -8,6 +8,8 @@ events:
     title: Keeping the Contras alive
     summary: Congress is cutting off money for the rebels fighting Nicaragua's Sandinista government. Should Reagan's men find the money elsewhere?
     inYourWorld:
+      - if: { flag: sandinistas_helped_1979 }
+        text: 'In 1979 Washington built the Sandinistas a hospital. Now it pays people who burn hospitals in the north. In Congress somebody has laid the two bills side by side.'
       - if: { flag: oas_force_proposed }
         text: >-
           In 1979 Washington proposed an inter-American peace force for Nicaragua. The plan died, but the
@@ -54,6 +56,9 @@ events:
       peace accord of 1987, aid turned to humanitarian purposes, and the Contras disbanded after Nicaragua's
       elections of 1990.
     sources:
+      - citation: 'Wikipedia, "Contras"'
+        url: https://en.wikipedia.org/wiki/Contras
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Central America, 1981–1993"'
         url: https://history.state.gov/milestones/1981-1988/central-america
         accessed: 2026-12-22
@@ -100,3 +105,13 @@ events:
           their hold, and Washington's hopes turn to the regional talks.
         effects: { world.tension: -1, USA.stability: 1 }
         setFlags: [contras_cut_off]
+      - id: boots_and_blankets
+        label: 'Boots and blankets'
+        description: 'Ask Congress for food, clothes and medicine for the rebels, and send no weapons.'
+        plausibility: real
+        plausibilityNote: 'In 1985 Congress did vote money for the Contras that was limited to such help.'
+        outcomeText: >-
+          Congress votes for boots. It turns out that one can march to a village in boots, and burn it. The accountants write down every pair. In Managua the government buys Soviet helicopters. Everybody in Washington has kept within the law, and in the mountains the war has become a little smaller.
+        effects: { world.tension: 0, USA.stability: -1 }
+        setFlags: [contras_boots_only]
+

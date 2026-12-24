@@ -10,6 +10,8 @@ events:
     summary: >-
       China is about to join the World Trade Organization. Every year since 1980 America has decided anew whether to trade with it on normal terms. President Clinton must decide whether to ask Congress to end that yearly judgement.
     inYourWorld:
+      - if: { flag: china_one_town_first }
+        text: 'China opened one town to the world in 1976, behind a fence. The town has millions of inhabitants now. Somebody has kept a piece of the fence, for the museum.'
       - if: { flag: taiwan_quiet_talks }
         text: Washington sent no ships when missiles fell near Taiwan in 1996. Beijing has been friendlier since, and Taiwan's friends in Congress have not.
       - if: { flag: taiwan_guaranteed }

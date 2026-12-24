@@ -10,6 +10,8 @@ events:
       Iraq has occupied Kuwait for five months, and the UN deadline for its withdrawal runs out on 15 January.
       Bush must decide whether to go to war or give sanctions more time.
     inYourWorld:
+      - if: { flag: iraq_named_aggressor }
+        text: 'In 1980 the Security Council named Iraq as the attacker of Iran, and nothing followed. Saddam Hussein has read this deadline too. He thinks that he knows how such papers end.'
       - if: { flag: us_retrenchment_1980s }
         text: >-
           America cut back its commitments abroad when times were hard at home. Allies in the Gulf wonder how long

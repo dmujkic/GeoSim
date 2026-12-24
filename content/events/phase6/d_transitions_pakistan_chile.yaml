@@ -146,6 +146,9 @@ events:
     summary: >-
       Chileans have voted on whether Pinochet stays for eight more years, and the No is winning. In the small hours
       Pinochet calls the junta to his office and asks for extraordinary powers. The other commanders must decide.
+    inYourWorld:
+      - if: { flag: chile_embassy_opened }
+        text: 'In 1973 several hundred people slept on the carpets of the American embassy in Santiago. A few of them have come back this week, to vote.'
     context:
       whyNow: >-
         Under the 1980 constitution, a Yes on 5 October 1988 would have made Pinochet president for another eight

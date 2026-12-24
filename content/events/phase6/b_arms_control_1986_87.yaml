@@ -8,6 +8,8 @@ events:
     title: Reykjavík
     summary: In a house in Iceland's capital, Reagan and Gorbachev are talking about getting rid of nuclear weapons altogether. One condition stands in the way. Will Reagan confine his missile defence to the laboratory?
     inYourWorld:
+      - if: { flag: salt_ii_by_word }
+        text: 'The limits of 1979 were never signed. Both sides have kept to them for seven years, by word alone. The two men in Iceland are discussing what a word is worth when it is about everything.'
       - if: { flag: salt_delayed }
         text: There has never been a treaty on missile defence in your world. Gorbachev wants the first one.
       - if: { flag: chernobyl_full_disclosure }
@@ -85,6 +87,10 @@ events:
     title: Untying the package
     summary: Since Reykjavík, Moscow has insisted that missiles in Europe, strategic arms and space defence be settled together. The Politburo must decide whether to offer a separate deal on the European missiles.
     inYourWorld:
+      - if: { flag: euromissiles_half }
+        text: 'There are no Pershings in West Germany, only slow missiles, and fewer than planned. The formula comes from two negotiators on a log. In Moscow one of them has been asked to dig out his notes.'
+      - if: { flag: able_archer_phoned }
+        text: 'In November 1983 an American officer rang up to say that it was only an exercise. In Moscow there is a file about the call. It is thin, and Gorbachev has read it.'
       - if: { flag: contras_cut_off }
         text: >-
           Reagan let the money for Nicaragua's Contras run out in 1984, and his White House has no secret network to

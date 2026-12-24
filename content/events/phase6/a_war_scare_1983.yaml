@@ -9,6 +9,8 @@ events:
     title: Able Archer
     summary: NATO is rehearsing nuclear release in an exercise called Able Archer. Intercepts show Soviet fighter-bombers in East Germany being armed and put on alert. The American air force commander in Europe asks whether to raise the alert of real forces.
     inYourWorld:
+      - if: { flag: crisis_room_geneva }
+        text: 'In a room without windows in Geneva a Soviet and an American officer have sat at the same desk for some time. Tonight the Soviet one has asked what Able Archer is, and the American one is looking for the right form.'
       - if: { flag: one_warhead_1972 }
         text: 'Since 1972 every intercontinental rocket has carried only one warhead. Whoever strikes first would need two for each of the other''s. The officers on duty in Moscow have done that sum as well tonight.'
       - if: { flag: missiles_counted_1979 }
@@ -46,6 +48,9 @@ events:
       1989 that had he known this then, he was uncertain what advice he would have given. Reagan, told of the
       evidence in 1984, called the events "really scary".
     sources:
+      - citation: 'Wikipedia, "Able Archer 83"'
+        url: https://en.wikipedia.org/wiki/Able_Archer_83
+        accessed: 2026-12-24
       - citation: 'National Security Archive, Electronic Briefing Book No. 533, "The 1983 War Scare Declassified and For Real" (2015)'
         url: https://nsarchive2.gwu.edu/nukevault/ebb533-The-Able-Archer-War-Scare-Declassified-PFIAB-Report-Released/
         accessed: 2026-12-22
@@ -85,6 +90,15 @@ events:
           the two militaries have looked into the abyss.
         effects: { world.nuclearRisk: 10, world.tension: 6, relations.SUN:USA: -10 }
         setFlags: [able_archer_escalated]
+      - id: tell_them
+        label: 'Tell them what it is'
+        description: 'Leave the forces as they are, and let an officer ring up the Soviet mission and say that this is an exercise and when it ends.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; it was learned only later how seriously some in Moscow had taken the exercise.'
+        outcomeText: >-
+          The officer reads the sentence out twice. At the other end somebody says thank you and asks him to repeat the time. Nobody knows what becomes of it. But that night fewer aircraft stand on the runways in East Germany, and in the morning an American general wants to know who gave permission.
+        effects: { world.nuclearRisk: 1, world.tension: 0, relations.SUN:USA: 1, USA.stability: -1 }
+        setFlags: [able_archer_phoned]
 
   - id: euromissiles_1983
     type: anchor
@@ -95,6 +109,8 @@ events:
     title: The missile vote
     summary: Two years of talks in Geneva have failed, and the four-year deadline NATO set in 1979 has come. The Bundestag must vote on stationing American Pershing II and cruise missiles in West Germany.
     inYourWorld:
+      - if: { flag: salt_ii_kept_unratified }
+        text: 'The treaty of 1979 is not law in America, and America keeps to it. The Bundestag has been told that promises about missiles in Europe would be meant in the same way. Not everyone found that reassuring.'
       - if: { flag: france_left_alliance }
         text: 'France gave notice to the alliance in 1966 and has long been outside it. In Bonn they are discussing missiles whose crews would have nobody behind them but the French, who are friendly and do not wish to be asked.'
       - if: { flag: able_archer_escalated }
@@ -138,6 +154,9 @@ events:
       1983 to 1987 the American missiles were stationed in Belgium, West Germany, Britain and Italy, and the
       Soviet Union deployed new short-range missiles in East Germany and Czechoslovakia.
     sources:
+      - citation: 'Wikipedia, "Intermediate-Range Nuclear Forces Treaty"'
+        url: https://en.wikipedia.org/wiki/Intermediate-Range_Nuclear_Forces_Treaty
+        accessed: 2026-12-24
       - citation: 'Bundeszentrale für politische Bildung, "22. November 1983: Bundestag bestätigt Entscheidung zum NATO-Doppelbeschluss"'
         url: https://www.bpb.de/kurz-knapp/hintergrund-aktuell/280816/22-november-1983-bundestag-bestaetigt-entscheidung-zum-nato-doppelbeschluss/
         accessed: 2026-12-22
@@ -184,3 +203,13 @@ events:
           NATO's word, Moscow praises German good sense, and the SS-20s stay where they are.
         effects: { world.nuclearRisk: -1, world.tension: -2, relations.DEU:USA: -12, relations.DEU:SUN: 5, DEU.stability: -2 }
         setFlags: [euromissiles_rejected]
+      - id: half_of_them
+        label: 'Station half, and no Pershings'
+        description: 'Approve only the slow cruise missiles, seventy-five launchers in all of Europe, and ask Moscow to come down to the same number.'
+        plausibility: real
+        plausibilityNote: 'The negotiators Nitze and Kvitsinsky worked out this formula on a walk in the woods in 1982; both capitals rejected it.'
+        outcomeText: >-
+          The Bundestag votes for a paper that two negotiators wrote on a log in the Swiss mountains. Washington is annoyed, because it had already said no to it, and Moscow is annoyed, because it had as well. The slow missiles come. On the meadow at Mutlangen people sit down before the gate all the same, with half as many blankets.
+        effects: { world.nuclearRisk: 1, world.tension: 1, relations.DEU:USA: -5, relations.DEU:SUN: -3, DEU.stability: -2 }
+        setFlags: [euromissiles_half]
+

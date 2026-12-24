@@ -8,6 +8,8 @@ events:
     title: Sadat and Begin
     summary: Sadat went to Jerusalem, but direct talks between Egypt and Israel are deadlocked over the West Bank and Gaza. Should Carter stake his presidency on a summit?
     inYourWorld:
+      - if: { flag: third_army_fed }
+        text: 'In October 1973 Washington had water sent through the Israeli lines to an Egyptian army that was dying of thirst. Sadat has not forgotten it. Neither have the Israeli officers who had to wave the lorries through.'
       - if: { flag: joint_force_egypt }
         text: >-
           Soviet and American soldiers kept the 1973 ceasefire side by side in Egypt, and Moscow has been back in
@@ -76,6 +78,16 @@ events:
           The delegations gather again, but the Arab states cannot agree among themselves, and Sadat will not wait. The talks drag on without result.
         effects: { world.tension: -1, relations.SUN:USA: 2, relations.EGY:USA: -5 }
         setFlags: [geneva_revived]
+      - id: only_the_sinai
+        label: 'Settle the Sinai, and nothing else'
+        description: 'Leave the West Bank out of it, and help the two men to a quick peace about a desert.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; critics in the Arab world said of the real agreement that it came to the same thing.'
+        outcomeText: >-
+          It takes five days. Begin gives back the sand and the oil wells, and Sadat gives an embassy. On the last evening somebody asks about the Palestinians, and it is agreed that they will be mentioned in the speech. In Cairo the foreign minister resigns, and in the Arab capitals Egypt's chairs are put away.
+        effects: { world.tension: -1, relations.EGY:USA: 10, relations.ISR:USA: 8, EGY.stability: -7 }
+        setFlags: [sinai_peace_only]
+        later: [{ in: 7m, setFlags: [egypt_israel_peace], setCountry: { EGY: { alignment: west, alignmentStrength: 45 } } }]
 
   - id: iran_revolution
     slot: tehran_1978
@@ -87,6 +99,8 @@ events:
     title: The Shah's last winter
     summary: A broad uprising has paralysed Iran. The American ambassador says the Shah cannot survive. Carter's advisers are split on what to do.
     inYourWorld:
+      - if: { flag: petrol_rationed_1973 }
+        text: 'The petrol coupons of 1973 are still lying in many American kitchens. If Iran''s oil stops flowing, people say, at least one knows how it works.'
       - if: { flag: oil_producer_deals_1973 }
         text: >-
           Since 1973 Washington has paid for steady oil with weapons and favours to the Shah. The crowds
@@ -240,3 +254,13 @@ events:
               The Shah is treated elsewhere. Carter is attacked at home for abandoning an old ally, but the contacts
               made with Khomeini's camp in 1978 stay open, and the embassy in Tehran goes on working.
             effects: { relations.IRN:USA: 5 }
+      - id: send_the_doctors
+        label: 'Send him the doctors'
+        description: 'Leave him in Mexico, and fly the specialists and the machines to him.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; whether he could have been treated in Mexico was argued about afterwards.'
+        outcomeText: >-
+          Four professors from New York and nine crates arrive in Cuernavaca. The machine for the scan does not like the voltage. The Shah is treated in a villa, and asks every day when he may travel. His friends in America write angry articles. In Tehran the crowd shouts before the American embassy, and goes home for supper.
+        effects: { USA.stability: -3, relations.IRN:USA: 1 }
+        setFlags: [shah_treated_in_mexico, shah_kept_out]
+

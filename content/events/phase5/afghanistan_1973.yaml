@@ -34,6 +34,9 @@ events:
       appearance of approving or disapproving the new government, while keeping routine working contacts
       with it.
     sources:
+      - citation: 'Wikipedia, "Mohammad Daoud Khan"'
+        url: https://en.wikipedia.org/wiki/Mohammad_Daoud_Khan
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Soviet Invasion of Afghanistan and the U.S. Response, 1978–1980"'
         url: https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan
         accessed: 2026-12-22
@@ -73,3 +76,16 @@ events:
         effects: { AFG.stability: -3, AFG.economy: 3, relations.AFG:USA: 15, relations.SUN:USA: -2 }
         setFlags: [daoud_republic, daoud_backed]
         setCountry: { AFG: { government: republic (Daoud), alignment: nonaligned, alignmentStrength: 20 } }
+      - id: let_the_shah_pay
+        label: 'Let the Shah pay'
+        description: 'Say little in public, and ask Iran to give Daoud the money that would keep him away from Moscow.'
+        requires: { flag: iran_coup_1953 }
+        unavailableNote: 'The Shah does not hold the purse in Tehran in your world.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as an American request; the Shah did offer Daoud large sums in 1974, and little of it came.'
+        outcomeText: >-
+          The Shah likes to be asked. He promises a railway, a refinery and more money than Afghanistan has ever seen, and sends the engineers with the plans. Some of the money comes. Daoud lights an American cigarette with a Soviet match, as he puts it himself, and holds out his hand to a third.
+        effects: { AFG.stability: -3, AFG.economy: 2, relations.AFG:IRN: 15, relations.AFG:USA: 4, relations.SUN:USA: -1 }
+        setFlags: [shah_paid_kabul, daoud_republic]
+        setCountry: { AFG: { government: "republic (Daoud)" } }
+

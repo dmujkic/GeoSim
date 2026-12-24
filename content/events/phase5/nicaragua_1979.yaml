@@ -7,6 +7,8 @@ events:
     title: Somoza's fall
     summary: Sandinista guerrillas and the moderate opposition have formed a provisional government. Somoza, long an American ally, is losing his war. How should Washington shape what comes next?
     inYourWorld:
+      - if: { flag: canal_shared }
+        text: 'Panama has had half of its canal since 1977, and no date for the rest. General Torrijos is bored with committees. He is sending the rebels in Nicaragua rifles.'
       - if: { flag: chile_voted_1973 }
         text: >-
           Chile voted its president out, or in, in 1973, and has stayed a democracy. The opposition in Nicaragua asks why that should only be possible in cold countries.
@@ -82,3 +84,13 @@ events:
               another name. It dies at once, and the Sandinistas win anyway, convinced that Washington meant to
               stop them.
             effects: { USA.stability: -1, world.tension: 1 }
+      - id: talk_to_them_now
+        label: 'Speak with the Sandinistas'
+        description: 'Drop Somoza today, and send somebody to the rebels with an offer of help for rebuilding.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as an early step; Carter did send aid to the new government in 1979 and 1980.'
+        outcomeText: >-
+          The envoy finds nine commanders, two of whom are polite. They take the wheat, the hospital and the money for the roads, and thank Havana for the inspiration. Washington's ambassador is invited to everything and asked about nothing. But he is there, and somebody has to pay for the roads.
+        effects: { world.tension: 0, USA.stability: -4, USA.economy: -1 }
+        setFlags: [sandinistas_helped_1979, sandinistas_in_power]
+

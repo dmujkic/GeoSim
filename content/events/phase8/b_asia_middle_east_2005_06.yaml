@@ -234,6 +234,8 @@ events:
     summary: >-
       Fighters of the Lebanese movement Hezbollah have crossed the border, killed three Israeli soldiers and carried off two. Five more died trying to get them back. Prime Minister Ehud Olmert must decide tonight how Israel answers.
     inYourWorld:
+      - if: { flag: beirut_blue_helmets }
+        text: 'UN soldiers have stood in Beirut since 1982, beside those in the south. They have seen every army come and go, and each has asked them for the way.'
       - if: { flag: gaza_handed_over_2005 }
         text: Gaza was handed over by agreement last winter, and lorries go in and out. Hezbollah would like to see that end.
       - if: { flag: gaza_kept_2005 }

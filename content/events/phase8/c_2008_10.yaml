@@ -8,6 +8,8 @@ events:
     summary: >-
       Lehman Brothers, one of the great investment banks of New York, will be out of money on Monday. For a weekend the heads of Wall Street have sat in one building and looked for a buyer. There is none left. President Bush's government must decide whether to let it fall.
     inYourWorld:
+      - if: { flag: us_built_1980s }
+        text: 'In the eighties America came out of a slump by building bridges on credit. The bridges are still there. In the Treasury somebody has asked tonight what will still be there of this one.'
       - if: { flag: america_insured_2002 }
         text: America has insured its uninsured since 2002. People may lose their houses this autumn, but not their doctors.
       - if: { flag: america_taxes_2002 }
@@ -235,6 +237,8 @@ events:
     summary: >-
       Almost all the states of the world are in Copenhagen to agree on how to slow the warming of the earth. It is the last evening, and there is no agreement. President Obama walks into a room where the leaders of China, India, Brazil and South Africa are already sitting. What will he settle for?
     inYourWorld:
+      - if: { flag: us_saved_energy_1970s }
+        text: 'America learned to save energy in the seventies, by law and with a good deal of swearing. The Americans in Copenhagen have a figure to show for it, and others are asking how it was done.'
       - if: { all: [{ flag: germany_windmills }, { not: { any: [{ flag: baltic_pipe }, { flag: pipe_with_neighbours }] } }] }
         text: Neutral Germany chose windmills over a pipe. Its delegate shows everyone the first bill, and then the latest one.
       - if: { flag: century_of_aid }

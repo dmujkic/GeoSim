@@ -6,6 +6,9 @@ events:
     decider: SUN
     title: A new General Secretary
     summary: Konstantin Chernenko has died after barely a year in office. The Politburo must choose his successor, and fast.
+    inYourWorld:
+      - if: { flag: soviet_thieves_tried }
+        text: 'For some years ministers and shop directors have been put on trial. The trail leads through Moscow''s food shops, and those are Grishin''s city. Not everybody at the table has finished his tea.'
     context:
       whyNow: >-
         Chernenko died on 10 March 1985 after barely a year in office; his predecessor Yuri Andropov had died in

@@ -41,6 +41,9 @@ events:
       United States had encouraged, and Cuba sent troops to stop them. Congress rejected Ford's request for more money, South Africa withdrew in spring 1976,
       and the MPLA remained the government; UNITA fought on until Savimbi's death in 2002.
     sources:
+      - citation: 'Wikipedia, "Operation IA Feature"'
+        url: https://en.wikipedia.org/wiki/Operation_IA_Feature
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Angola Crisis 1974–75"'
         url: https://history.state.gov/milestones/1969-1976/angola
         accessed: 2026-12-22
@@ -88,6 +91,16 @@ events:
         effects: { world.tension: 1, relations.SUN:USA: -2, AGO.stability: 0 }
         setFlags: [angola_independent, angola_stayed_out]
         setCountry: { AGO: { government: MPLA one-party state, alignment: east, alignmentStrength: 45 } }
+      - id: nobody_sends_arms
+        label: 'Ask everyone to send no weapons'
+        description: 'Send none, and work with the Africans and the Portuguese for a stop to all deliveries, Soviet and South African ones too.'
+        plausibility: real
+        plausibilityNote: 'American diplomats did propose in 1975 to campaign against foreign arms by diplomacy; the President decided against them.'
+        outcomeText: >-
+          The Organisation of African Unity votes, and one half wants to recognise the MPLA and the other half does not. For two months fewer ships call at Luanda. Then they come again. Washington has clean hands and a list of the ships, and in the Senate people read it aloud.
+        effects: { world.tension: 0, relations.SUN:USA: -4, USA.stability: 1, AGO.stability: -4 }
+        setFlags: [angola_embargo_tried, angola_independent]
+        setCountry: { AGO: { government: "MPLA one-party state", alignment: east, alignmentStrength: 45 } }
 
   - id: panama_canal_treaties
     type: anchor
@@ -116,6 +129,9 @@ events:
       canal's neutrality; the Panama Canal Treaty ended the Canal Zone in 1979 and handed over the canal on
       31 December 1999. The Senate ratified both in 1978 by 68 votes to 32, just enough.
     sources:
+      - citation: 'Wikipedia, "Torrijos–Carter Treaties"'
+        url: https://en.wikipedia.org/wiki/Torrijos–Carter_Treaties
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Panama Canal and the Torrijos-Carter Treaties"'
         url: https://history.state.gov/milestones/1977-1980/panama-canal
         accessed: 2026-12-22
@@ -147,6 +163,15 @@ events:
           States.
         effects: { USA.stability: 1, world.tension: 2 }
         setFlags: [canal_zone_kept]
+      - id: run_it_together
+        label: 'Run it together'
+        description: 'Give Panama its flag and half of the board, and set no date for leaving.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative for Carter; a treaty for a joint administration was drafted in 1967, and Panama rejected it.'
+        outcomeText: >-
+          The board has nine members, and it meets in English in the morning and in Spanish in the afternoon. The ships pass. Panama has half of a canal and asks every year for the other half. In the zone the lawns are still cut by one country and paid for by another.
+        effects: { USA.stability: 0, world.tension: 0 }
+        setFlags: [canal_shared]
 
   - id: ogaden_war
     type: anchor
@@ -156,6 +181,8 @@ events:
     title: The Ogaden war
     summary: Somalia invaded Ethiopia's Ogaden. Now a massive Soviet airlift is turning the war in Ethiopia's favour. Carter's advisers are split on how to answer.
     inYourWorld:
+      - if: { flag: angola_embargo_tried }
+        text: 'In 1975 Washington asked everyone to send no weapons to Angola, and kept a list of those who did. The same ships are now calling at the ports of Ethiopia.'
       - if: { flag: angola_stayed_out }
         text: >-
           Washington stayed out of Angola's war in 1975 and pressed Moscow to do the same. Moscow kept arming the
@@ -212,3 +239,13 @@ events:
           angered, and the arms talks slow.
         effects: { world.tension: 5, relations.SUN:USA: -10, world.nuclearRisk: 1 }
         setFlags: [ogaden_carrier]
+      - id: arm_siad
+        label: 'Arm the Somalis'
+        description: 'Forget who began, and send President Siad Barre rifles and radar as soon as his army is back behind the border.'
+        plausibility: real
+        plausibilityNote: 'Washington had offered Somalia arms in 1977 and withdrew the offer because of the invasion; from 1980 on it did send some.'
+        outcomeText: >-
+          The crates arrive in Berbera, where a year ago the Soviet ones stood. The harbour master does not need to learn any new words. The army goes home, and points the rifles at its own people in the north. Washington has a port on the Indian Ocean and asks as little as possible.
+        effects: { world.tension: 4, relations.SUN:USA: -8, USA.stability: 0 }
+        setFlags: [somalia_armed_1978]
+

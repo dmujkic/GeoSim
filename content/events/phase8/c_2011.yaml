@@ -310,6 +310,8 @@ events:
     summary: >-
       In March boys in the Syrian town of Daraa wrote on a wall that the regime must fall, and were tortured for it. Since then hundreds of thousands have marched, and soldiers have shot at them. President Bashar al-Assad speaks of terrorists. President Obama must decide what America will say, and what it will do.
     inYourWorld:
+      - if: { flag: contras_boots_only }
+        text: 'In 1984 America gave a rebel army boots and blankets, and no weapons. Some in the White House want to do the same for Syria. Others remember what can be done in boots.'
       - if: { flag: libya_divided_2011 }
         text: In Libya the tanks were stopped and the two sides have been talking since. The Arab League asks why that should not work here.
       - if: { flag: benghazi_fell_2011 }

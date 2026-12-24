@@ -18,6 +18,9 @@ events:
     whatHappened: >-
       Real history did not reach this point in these years.
     sources:
+      - citation: 'Wikipedia, "Nuclear Freeze campaign"'
+        url: https://en.wikipedia.org/wiki/Nuclear_Freeze_campaign
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The 1973 Arab-Israeli War"'
         url: https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973
         accessed: 2026-12-22
@@ -41,6 +44,16 @@ events:
           - if: { flag: salt_delayed }
             outcomeText: With no arms treaty to cap them, the arsenals grow fast, and the danger with them.
             effects: { world.nuclearRisk: 2 }
+      - id: a_year_without
+        label: 'Build nothing for a year'
+        description: 'Stop the production of missiles for twelve months, tell Moscow, and see what it does.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; proposals for such a freeze became popular in America only around 1980.'
+        outcomeText: >-
+          The factories in Utah and California make other things for a year, and make them badly. Moscow calls it a trick for five months. In the sixth the satellites count no new silos in Siberia either. Nobody has signed anything. The generals on both sides have time to count what they already have.
+        effects: { world.nuclearRisk: -7, world.tension: -4, USA.economy: -2, USA.stability: -4, relations.SUN:USA: 5 }
+        setFlags: [missile_pause_1970s]
+
   - id: malaise_crisis
     type: systemic
     window: { from: 1973-06, to: 1979-12 }
@@ -60,6 +73,9 @@ events:
     whatHappened: >-
       Real history did not reach this point in these years.
     sources:
+      - citation: 'Wikipedia, "National Maximum Speed Law"'
+        url: https://en.wikipedia.org/wiki/National_Maximum_Speed_Law
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Oil Embargo, 1973–1974"'
         url: https://history.state.gov/milestones/1969-1976/oil-embargo
         accessed: 2026-12-22
@@ -88,6 +104,16 @@ events:
               The mood at home lifts a little, but with Americans held hostage in Tehran the retreat looks like
               weakness, and America's allies worry.
             effects: { USA.stability: -2, world.tension: 1 }
+      - id: save_energy
+        label: 'Teach America to save'
+        description: 'Slower roads, warmer walls and smaller cars, by law, for everybody.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as an answer to this crisis; a national speed limit and rules for cars did come in these years.'
+        outcomeText: >-
+          The speed limit is hated in Texas and obeyed in Vermont. Attics are lined with wool. Detroit builds a car that can be parked. It is not a great cause, and nobody writes songs about it, but after three years the country needs a tenth less oil than anyone had thought.
+        effects: { USA.stability: 2, USA.economy: 2, USA.freedom: -1, world.tension: -1 }
+        setFlags: [us_saved_energy_1970s]
+
   - id: bloc_crisis_1970s
     type: systemic
     window: { from: 1973-06, to: 1979-12 }
@@ -112,6 +138,9 @@ events:
     whatHappened: >-
       Real history did not reach this point in these years.
     sources:
+      - citation: 'Wikipedia, "Edward Gierek"'
+        url: https://en.wikipedia.org/wiki/Edward_Gierek
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Helsinki Final Act, 1975"'
         url: https://history.state.gov/milestones/1969-1976/helsinki
         accessed: 2026-12-22
@@ -131,3 +160,13 @@ events:
         outcomeText: The pressure eases, and the hardliners grumble.
         effects: { SUN.stability: 4, SUN.economy: -2, POL.freedom: 5, CSK.freedom: 5 }
         setFlags: [bloc_loosened_1970s]
+      - id: fill_the_shops
+        label: 'Fill the shops'
+        description: 'Let the allies borrow in the West, and buy oranges, cars and whole factories with the money.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as Moscow''s plan; Poland under Edward Gierek did borrow in the West like this.'
+        outcomeText: >-
+          The banks in London and Frankfurt are glad to lend. In Warsaw there are oranges in February, and in Budapest one can buy blue jeans. People grumble less, and about other things. The first interest is paid with the second loan.
+        effects: { SUN.stability: 6, SUN.economy: -2, POL.economy: 4, POL.stability: 3, HUN.economy: 3, HUN.stability: 3, world.tension: -2, POL.alignmentStrength: -4 }
+        setFlags: [bloc_on_credit_1970s]
+
