@@ -152,10 +152,10 @@ events:
         label: 'Stay out, for a strip without Americans'
         description: 'Let India carry a message: China sends nobody, if no American soldier comes closer to the river than fifty miles.'
         plausibility: speculative
-        plausibilityNote: 'Speculative as a bargain; Zhou Enlai did warn Washington through the Indian ambassador K. M. Panikkar, and was not believed.'
+        plausibilityNote: 'Speculative as a bargain; Zhou Enlai did warn Washington through the Indian ambassador K. M. Panikkar, and Washington did not act on it.'
         outcomeText: >-
           The message reaches Washington through New Delhi, and this time somebody believes it. The columns stop in the hills, and Korean police go on to the river alone. Korea is united under Syngman Rhee. Mao has his strip, fifty miles wide. The Soviet ambassador asks whether that was all that a revolution was worth.
-        effects: { PRK.stability: -8, KOR.stability: 8, KOR.freedom: 0, CHN.stability: 1, relations.CHN:SUN: -10, relations.CHN:USA: 12, relations.IND:USA: 6, world.tension: -2 }
+        effects: { PRK.stability: -25, KOR.stability: 8, CHN.stability: 0, relations.CHN:SUN: -10, relations.CHN:USA: 6, relations.IND:USA: 6, world.tension: -1 }
         setFlags: [korea_river_strip, korea_unified_south]
         later: [{ in: 3m, endWar: korean_war, effects: { world.tension: -2 } }]
         setCountry: { PRK: { alignment: west, alignmentStrength: 30, government: republic }, KOR: { population: 28 } }

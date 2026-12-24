@@ -95,17 +95,17 @@ events:
     requires: { flag: korea_unified_south }
     title: 'Neighbours in the fog'
     summary: >-
-      American soldiers have stood near the Yalu for more than twenty years. On quiet mornings they can hear
-      the loudspeakers on the other side. America is tired of Asia after Vietnam, and the generals in Seoul
-      have received a letter: the divisions on the river cost too much. Korea is to think about what comes
+      American divisions have stood in the north of Korea, towards the Chinese border, for more than twenty years. America is tired of Asia, and the generals in Seoul have received a letter: the divisions cost too much. Korea is to think about what comes
       afterwards.
     inYourWorld:
+      - if: { flag: korea_river_strip }
+        text: 'There has been a strip fifty miles wide along the river without American soldiers since 1950. The Americans have never entered it, and the Chinese have never stopped measuring it.'
+      - if: { flag: vietnam_war_american }
+        text: 'Tens of thousands of Americans have died in Vietnam. Nobody in Washington wants to explain a river in Korea as well.'
       - if: { flag: korea_waited_for_the_word }
         text: 'Korea has been waiting for a sentence from Tokyo since 1965, and has built its roads without Japanese money. It is a poor country with good roads.'
       - if: { flag: korea_river_trade }
         text: 'Coal has been going over the bridge at Sinuiju for eight years. The railwaymen on both sides know more about each other than the general staffs.'
-      - if: { flag: korea_river_strip }
-        text: 'There has been a strip along the river without American soldiers since 1950. It has become narrower on the American maps over the years, and not on the Chinese ones.'
       - if: { flag: korea_tokyo_money }
         text: 'There are steelworks on the northern coast, paid for by Tokyo. They could make more than rails.'
       - if: { flag: nixon_china }
@@ -118,14 +118,15 @@ events:
       actors: ['the Korean general staff', 'Zhou Enlai', 'the American Second Infantry Division']
     historiansDebate: >-
       In real history South Korea too began a secret nuclear programme when the Americans withdrew troops in
-      the early seventies. Washington forced it to stop. Whether it was meant to build a bomb or to keep the
-      Americans there is still debated.
+      the early seventies. Washington forced it to stop. How far it had come, and when it really ended, is told in different ways.
     whatHappened: >-
       This did not happen to a united Korea. In the South President Nixon withdrew one of two American
-      divisions in 1971. Seoul then secretly prepared a nuclear weapon and gave the plan up in the middle of
-      the decade, under American pressure. The Second Infantry Division has stayed in South Korea to this
+      divisions in 1971. Seoul then secretly prepared a nuclear weapon and gave the main plan up in the middle of the decade, under American pressure. The Second Infantry Division has stayed in South Korea to this
       day.
     sources:
+      - citation: 'Wikipedia, "2nd Infantry Division (United States)"'
+        url: https://en.wikipedia.org/wiki/2nd_Infantry_Division_(United_States)
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "South Korea and weapons of mass destruction"'
         url: https://en.wikipedia.org/wiki/South_Korea_and_weapons_of_mass_destruction
         accessed: 2026-12-24
@@ -141,8 +142,7 @@ events:
         plausibilityNote: 'Speculative in this world; Seoul had such a programme in history.'
         outcomeText: >-
           An American satellite notices that a cave has a railway. The ambassador brings photographs to
-          breakfast. After a loud winter the cave is closed, and two divisions stay on the river that had
-          already been counting their crates. The minister with the handwriting is promoted.
+          breakfast. After a loud winter the cave is closed, and two divisions stay in the north that had already been counting their crates.
         effects: { KOR.military: 6, KOR.economy: -3, KOR.stability: 3, relations.CHN:KOR: -14, relations.KOR:USA: -6, world.nuclearRisk: 3, world.tension: 2 }
         setFlags: [korea_cave_1973]
       - id: speak_with_zhou
@@ -151,12 +151,12 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative; Seoul and Beijing took up relations only in 1992.'
         outcomeText: >-
-          The delegations meet on an island in the Yalu, in a boathouse. The Americans move forty kilometres
-          back, behind the first hills, and the loudspeakers are switched off. The border is drawn with
-          stones, one for each kilometre. Some families in between have relatives on both sides and now have
-          stamps for it.
-        effects: { KOR.stability: 3, KOR.economy: 3, PRK.economy: 3, relations.CHN:KOR: 28, relations.CHN:USA: 5, relations.KOR:USA: -4, world.tension: -4 }
+          The delegations meet on an island in the Yalu, in a boathouse. The Americans move forty kilometres back, behind the first hills, and the loudspeakers are switched off. The border is drawn with stones, one for each kilometre. Taipei closes its embassy and calls it treason. In Washington some ask why the divisions should stay at all.
+        effects: { KOR.stability: 3, KOR.economy: 3, KOR.military: -3, PRK.economy: 3, relations.CHN:KOR: 20, relations.CHN:USA: 5, relations.KOR:USA: -10, relations.KOR:TWN: -20, world.tension: -4 }
         setFlags: [korea_stones_on_the_border]
+        branches:
+          - if: { flag: korea_river_strip }
+            outcomeText: 'The delegations meet on an island in the Yalu, in a boathouse. The strip of 1950 is written into a treaty at last, and the border is drawn with stones, one for each kilometre. Taipei closes its embassy and calls it treason. In Washington some ask why the divisions should stay at all.'
       - id: pay_them
         label: 'Pay for them'
         description: 'Offer Washington money, bases and two divisions of its own for wherever they may be needed.'
@@ -178,8 +178,7 @@ events:
     requires: { flag: un_wall_of_dates }
     title: 'A date for Angola'
     summary: >-
-      On a wall in New York hangs a strip of paper with Angola's date on it. Portugal ignored it for sixteen
-      years. Now it has had a revolution of its own and wants to keep the date: 11 November. Three movements
+      On a wall in New York hangs a strip of paper with Angola's date on it. For years Portugal ignored it. Now it has had a revolution of its own and has accepted a date: 11 November. Three movements
       want to rule, each of them has an army, and the United Nations are to hold an election before then.
     context:
       whyNow: >-
@@ -189,14 +188,16 @@ events:
       actors: ['Agostinho Neto', 'Holden Roberto', 'Jonas Savimbi']
     historiansDebate: >-
       In real history the three movements signed an agreement with Portugal in January 1975 that provided
-      for elections in October. Whether these ever had a chance is doubted, because all three were buying
-      weapons before the ink was dry.
+      for elections in October. Whether these ever had a chance is doubted, because all three kept their armies, and weapons kept arriving from abroad.
     whatHappened: >-
       This did not happen. No election was held in 1975. The agreement of Alvor broke down within months,
       and the MPLA proclaimed independence in Luanda on 11 November, with Cuban soldiers and Soviet weapons
       against South African columns. The civil war lasted, with interruptions, until 2002 and cost hundreds
       of thousands of lives.
     sources:
+      - citation: 'Wikipedia, "Angolan Civil War"'
+        url: https://en.wikipedia.org/wiki/Angolan_Civil_War
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Alvor Agreement"'
         url: https://en.wikipedia.org/wiki/Alvor_Agreement
         accessed: 2026-12-24
@@ -211,11 +212,8 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          Four million people walk to the ballot boxes, some of them for three days. Nobody wins a majority.
-          The three leaders form a government whose ministers bring their own guards. It holds until the
-          spring, and then for another spring. There is shooting in the provinces, and the coffee is
-          harvested.
-        effects: { AGO.stability: 6, AGO.freedom: 14, AGO.economy: 4, USA.economy: -1, world.tension: -2, world.decolonization: 3, relations.SUN:USA: -2 }
+          Two and a half million people walk to the ballot boxes, some of them for three days. Some hundreds are killed on the way or after the count. Nobody wins a majority. The three leaders form a government whose ministers bring their own guards. It holds until the spring, and then for another spring. In Congress they ask how long America is to pay for the guards.
+        effects: { AGO.stability: 2, AGO.freedom: 14, AGO.economy: 3, USA.economy: -1, USA.stability: -2, world.tension: -2, world.decolonization: 3, relations.SUN:USA: -2 }
         setFlags: [angola_voted_1975, angola_independent]
         setCountry: { AGO: { alignment: nonaligned, alignmentStrength: 20, government: coalition government } }
       - id: postpone_it
@@ -224,10 +222,8 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          The Portuguese soldiers have made a revolution in order to go home, and they go home. In November
-          nobody hands the flag to anybody. The MPLA holds Luanda, and fighting begins for the rest. The
-          strip in New York is hung one hook further on.
-        effects: { AGO.stability: -10, AGO.economy: -5, world.tension: 2, relations.SUN:USA: -3 }
+          In the extra months the Portuguese bring out three hundred thousand settlers in good order, and the harvest is sold. The armies do not become one. In the end nobody hands the flag to anybody: the MPLA holds Luanda, and fighting begins for the rest. By the next summer tens of thousands are dead. The strip in New York is hung one hook further on.
+        effects: { AGO.stability: -8, AGO.economy: -2, USA.stability: 1, world.tension: 1, world.decolonization: 3, relations.SUN:USA: 1 }
         setFlags: [angola_date_missed, angola_independent]
         setCountry: { AGO: { alignment: east, alignmentStrength: 45, government: MPLA one-party state } }
       - id: help_one_side
@@ -236,9 +232,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative; in history Washington armed them in secret.'
         outcomeText: >-
-          The loudspeakers are very good. The two win together, and share the ministries between them. The
-          MPLA does not recognise the count and goes into the forests, with weapons that arrive by sea.
-          Washington has friends in Luanda now, and a war that they cannot win without it.
-        effects: { AGO.stability: -6, AGO.freedom: 4, USA.stability: 0, world.tension: 3, relations.SUN:USA: -8 }
+          The loudspeakers are very good. The two win together, and share the ministries between them. The MPLA does not recognise the count and goes into the forests, with weapons that arrive by sea. Tens of thousands die in the villages between the two sides. Washington has friends in Luanda now, and they hold the oil and the ports.
+        effects: { AGO.stability: -6, AGO.freedom: 4, AGO.economy: 3, USA.stability: 1, world.tension: 3, world.decolonization: 3, relations.SUN:USA: -8 }
         setFlags: [angola_list_bought, angola_independent]
         setCountry: { AGO: { alignment: west, alignmentStrength: 40, government: coalition government } }
