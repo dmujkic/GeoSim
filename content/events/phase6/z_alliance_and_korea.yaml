@@ -1,0 +1,80 @@
+# 0.29.0: a world without a Western alliance, a Korea united by the South, and events whose causes the player has taken away.
+events:
+  - id: no_alliance_1983
+    slot: moscow_autumn_1983
+    type: variant
+    window: { from: 1983-11, to: 1983-11 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }
+    title: 'Nobody to be afraid of'
+    summary: >-
+      Yuri Andropov rules from a hospital bed. Every autumn his generals report how strong the West is. This
+      year a young colonel has reported something else: between the Elbe and the Atlantic there has never
+      been an alliance with America. What should Moscow do with that?
+    inYourWorld:
+      - if: { flag: europe_answered_1977 }
+        text: 'Western Europe has had rockets of its own on lorries since last year. The colonel has a paragraph on them. It says that they are few, well made and called Hermes.'
+      - if: { flag: bonn_bought_lorries }
+        text: 'Bonn paid in 1977 to have a hundred lorries driven back behind the Urals. The marshals have learned from it that rockets are an export article.'
+      - if: { flag: american_letter_1978 }
+        text: 'Two American squadrons have been in West Germany since 1978, and a letter. The colonel has added the letter to his report. He says that he cannot find an alliance in it.'
+      - if: { flag: western_army_1966 }
+        text: 'Western Europe has had one command since 1966. The marshals call it an alliance. The colonel calls it a telephone list.'
+    context:
+      whyNow: >-
+        The Soviet Union spends more on its army than it can afford, for a war against an enemy that in this
+        world has never quite come together. The marshals see an opportunity in it. The economists see a
+        mistake in the calculation, and it has been running for thirty years.
+      actors: ['Yuri Andropov', 'Dmitry Ustinov', 'the planners of Gosplan']
+    historiansDebate: >-
+      Would Moscow have pressed a Western Europe without an American guarantee, or relaxed? Historians who
+      study its fears say that the Kremlin acted mostly from a feeling of being surrounded. Others point to
+      Budapest and Prague, where it moved because nobody would stop it.
+    whatHappened: >-
+      This did not happen. In November 1983 the Western alliance rehearsed the release of nuclear weapons in
+      the exercise Able Archer, and some in Moscow feared that it was meant seriously. At the same time
+      American missiles were stationed in West Germany, and the Soviet delegation left the talks in Geneva.
+      Andropov died in February 1984.
+    sources:
+      - citation: 'Wikipedia, "Able Archer 83"'
+        url: https://en.wikipedia.org/wiki/Able_Archer_83
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Yuri Andropov"'
+        url: https://en.wikipedia.org/wiki/Yuri_Andropov
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: use_it
+        label: 'Use the advantage'
+        description: 'Tell Bonn, Brussels and The Hague what gas, transit to Berlin and quiet nights will cost from now on.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The letters are friendly, and there is a price list in each. Bonn pays for the transit, Brussels
+          closes a radio station, and The Hague does not answer. By the spring Moscow has more influence
+          west of the Elbe than ever before. In Paris the budget for the bomb is doubled in one evening.
+        effects: { SUN.stability: 4, SUN.economy: 3, DEU.alignmentStrength: -10, DEU.stability: -4, FRA.military: 5, relations.DEU:SUN: -10, relations.FRA:SUN: -12, world.tension: 4 }
+        setFlags: [moscow_price_list_1983]
+      - id: send_them_home
+        label: 'Send half the army home'
+        description: 'Four hundred thousand men fewer, and a hall full of tanks melted down for tractors.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Gorbachev announced a cut of half a million men in December 1988.'
+        outcomeText: >-
+          The marshals ask to be allowed to resign, and three of them are. Trains full of young men roll
+          east, and at every station there is an orchestra. The tractors are heavy and turn very slowly. In
+          Warsaw and East Berlin the governments count who is still there to help them.
+        effects: { SUN.military: -10, SUN.economy: 5, SUN.stability: -3, POL.stability: -3, DDR.stability: -4, relations.DEU:SUN: 14, relations.SUN:USA: 8, world.tension: -5, world.nuclearRisk: -2 }
+        setFlags: [soviet_half_army_1983]
+      - id: change_nothing
+        label: 'Thank the colonel'
+        description: 'File the report. An enemy who does not exist yet can still come into being.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The colonel is transferred to Chita. The report is given a number, and the budget for next year is
+          a little higher than the last one. The queues are a little longer as well. The border is as quiet
+          as it has been every autumn.
+        effects: { SUN.military: 3, SUN.economy: -3, SUN.stability: 1, world.tension: 0 }
+        setFlags: [colonel_in_chita]

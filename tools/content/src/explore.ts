@@ -133,14 +133,26 @@ function noteSteps(steps: Step[], flags: Iterable<string>, seen: Set<string>): v
   }
 }
 
+/**
+ * How far a value is from what later conditions ask about, in steps of 15 on either side, and no further than two steps. Worlds
+ * at the end of a phase that agree in this go on as one. That is a simplification: a few points can tip a condition later on. But
+ * thousands of worlds differ in nothing else, and those that go on are only a sample of all the worlds a player can make.
+ */
+function distance(value: number, limits: Set<number> | undefined): string {
+  return [...(limits ?? [])].sort((a, b) => a - b).map((limit) => Math.max(-2, Math.min(2, value >= limit ? Math.floor((value - limit) / 15) + 1 : -Math.floor((limit - value) / 15) - 1))).join('/');
+}
+
 /** What the flags and values in a condition are. */
-function reads(cond: Condition | undefined, flags: Set<string>, vars: Set<string>): void {
+function reads(cond: Condition | undefined, flags: Set<string>, vars: Set<string>, limits?: Map<string, Set<number>>): void {
   if (!cond) return;
-  if ('all' in cond) cond.all.forEach((c) => reads(c, flags, vars));
-  else if ('any' in cond) cond.any.forEach((c) => reads(c, flags, vars));
-  else if ('not' in cond) reads(cond.not, flags, vars);
+  if ('all' in cond) cond.all.forEach((c) => reads(c, flags, vars, limits));
+  else if ('any' in cond) cond.any.forEach((c) => reads(c, flags, vars, limits));
+  else if ('not' in cond) reads(cond.not, flags, vars, limits);
   else if ('flag' in cond) flags.add(cond.flag);
-  else vars.add(cond.var);
+  else {
+    vars.add(cond.var);
+    for (const limit of [cond.gte, cond.lte]) if (limit !== undefined) (limits?.get(cond.var) ?? limits?.set(cond.var, new Set()).get(cond.var))?.add(limit);
+  }
 }
 
 /**
@@ -154,33 +166,39 @@ function worldKeys(content: ContentBundle, phaseId: number, facts: Iterable<stri
   const events = content.events.filter((e) => e.phase === phaseId || (later && e.phase > phaseId));
   const ids = new Set(events.map((e) => e.id));
   const slots = new Set(events.flatMap((e) => (e.slot === undefined ? [] : [e.slot])));
-  const byDate = new Map<string, { flags: string[]; vars: string[] }>();
+  const byDate = new Map<string, { flags: string[]; vars: string[]; limits: Map<string, Set<number>> }>();
   const toCome = (date: string) => {
     let known = byDate.get(date);
     if (!known) {
       const flags = new Set(facts);
       const vars = new Set<string>();
+      const limits = new Map<string, Set<number>>();
       for (const e of events) {
         if (e.window.to < date) continue;
-        reads(e.requires, flags, vars);
+        reads(e.requires, flags, vars, limits);
         for (const o of e.options) {
-          reads(o.requires, flags, vars);
-          (o.branches ?? []).forEach((b) => reads(b.if, flags, vars));
+          reads(o.requires, flags, vars, limits);
+          (o.branches ?? []).forEach((b) => reads(b.if, flags, vars, limits));
         }
       }
       // What the transitions into later phases ask about.
-      if (later) for (const p of content.phases) if (p.id > phaseId) (p.transition?.conditional ?? []).forEach((part) => reads(part.if, flags, vars));
-      byDate.set(date, (known = { flags: [...flags].sort(), vars: [...vars].sort() }));
+      if (later) for (const p of content.phases) if (p.id > phaseId) (p.transition?.conditional ?? []).forEach((part) => reads(part.if, flags, vars, limits));
+      byDate.set(date, (known = { flags: [...flags].sort(), vars: [...vars].sort(), limits }));
     }
     return known;
   };
   return (world) => {
-    const { flags, vars } = toCome(world.date);
+    const { flags, vars, limits } = toCome(world.date);
     const present = new Set(world.flags);
     return JSON.stringify([
       world.date,
       flags.map((f) => (present.has(f) ? 1 : 0)).join(''),
-      vars.map((v) => (later && !world.countries[v.split('.')[0]!] && /^[A-Z]{3}\./.test(v) ? null : getValue(world, v))), // a later phase may bring countries that are not there yet
+      vars.map((v) => {
+        if (!later) return getValue(world, v);
+        if (!world.countries[v.split('.')[0]!] && /^[A-Z]{3}\./.test(v)) return null; // a later phase may bring countries that are not there yet
+        const value = getValue(world, v);
+        return typeof value === 'number' ? distance(value, limits.get(v)) : value;
+      }),
       world.firedEvents.filter((id) => ids.has(id)).sort(),
       world.firedSlots.filter((slot) => slots.has(slot)).sort(),
       world.pending.map((p) => [p.due, p.effect]),

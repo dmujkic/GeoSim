@@ -1,5 +1,6 @@
 events:
   - id: angola_1975
+    slot: angola_1975
     type: anchor
     window: { from: 1975-07, to: 1975-07 }
     location: { country: AGO, point: [13.23, -8.84] }
@@ -17,6 +18,7 @@ events:
         text: >-
           In April Washington refused Saigon even a last request for arms. The MPLA's rivals wonder how long any
           American help to them would last.
+    requires: { not: { flag: un_wall_of_dates } }
     title: Angola's civil war
     summary: Portugal is leaving Angola, and the three independence movements are at war for power. Moscow arms the Marxist MPLA. Should Washington back its rivals?
     context:
@@ -179,6 +181,10 @@ events:
     title: The Ogaden war
     summary: Somalia invaded Ethiopia's Ogaden. Now a massive Soviet airlift is turning the war in Ethiopia's favour. Carter's advisers are split on how to answer.
     inYourWorld:
+      - if: { flag: angola_list_bought }
+        text: 'Washington has friends in Luanda and pays for their war. In Congress they want to know, before the next one, what it will cost.'
+      - if: { flag: angola_voted_1975 }
+        text: 'Angola voted in 1975, with ships full of ballot boxes. In the State Department somebody asks whether one could not send some to the Horn of Africa. Nobody laughs, but nobody orders any either.'
       - if: { flag: angola_embargo_tried }
         text: 'In 1975 Washington asked everyone to send no weapons to Angola, and kept a list of those who did. The same ships are now calling at the ports of Ethiopia.'
       - if: { flag: angola_stayed_out }
