@@ -89,7 +89,7 @@ events:
           elders are furious, and Zhao's victory leaves the leadership split down the middle.
         effects: { CHN.freedom: 8, CHN.stability: -6, relations.CHN:USA: 3 }
         setFlags: [tiananmen_dialogue]
-        later: [{ in: 30m, effects: { CHN.economy: 5 } }]
+        later: [{ in: 30m, effects: { CHN.economy: 5, CHN.stability: 5 } }]
       - id: call_the_congress
         label: 'Call the People''s Congress'
         description: 'Let the soldiers stay outside the city, and put the question to an emergency session of parliament.'
@@ -99,4 +99,4 @@ events:
           The deputies arrive with their bags, and for the first time they do not know how they will vote. They speak for four days. The editorial is withdrawn by a small majority, and nobody is dismissed. In June the last tents come down. In the provinces workers who had struck are arrested without much noise, and the arrests go on until winter.
         effects: { CHN.freedom: 4, CHN.stability: -5, CHN.economy: -1, relations.CHN:USA: 1 }
         setFlags: [npc_asked_1989]
-        later: [{ in: 30m, effects: { CHN.economy: 5 } }]
+        later: [{ in: 30m, effects: { CHN.economy: 5, CHN.stability: 4 } }]

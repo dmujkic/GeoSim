@@ -46,6 +46,16 @@ How GeoSim events and encyclopedia entries are written, sourced and checked. The
 
 - Partitions, massacres, colonial wars and purges are described seriously and factually.
 - Atrocities are never options that win points. Options that use force carry costs in the effects.
+
+## No tilt
+
+The player judges, not the narrator. (Asked for by the owner in December 2026.)
+
+- Force may succeed where that is believable, for every side alike: what an American threat can win, a Soviet one can win too. It is neither cheap nor doomed.
+- Talks, the United Nations, elections, markets and plans may fail as well as work.
+- The dead are named in history's own options as in the invented ones, with the same words for every power.
+- No verdicts and no moral at the end of an outcome. Judgements belong to somebody in the text ("Western newspapers call it conquest, and Moscow calls it help").
+- A what-if may be bold and needs no source. Its consequences must be believable, and it is marked as speculative.
 - Include the perspective of affected populations, not only of leaders.
 - Speculative alternatives are always labelled `speculative`.
 

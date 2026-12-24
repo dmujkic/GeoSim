@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-24:** of the five proposals after plan 11, first the visible world, then more options in the older events, then the remaining gaps of "Living history". Short games and goals come later.
 
-**Status:** approved by the owner on 2026-12-24. 0.26.0 and 0.27.0 are released; 0.28.0 is built. Baseline: `main` at content 0.25.0, 362 events.
+**Status:** approved by the owner on 2026-12-24. 0.26.0 to 0.28.0 are released; 0.28.1 is built. Baseline: `main` at content 0.25.0, 362 events.
 
 ## Where the game stands (measured on 0.25.0)
 
@@ -47,6 +47,7 @@
 | **0.26.0** | The visible world |
 | **0.27.0** | A third option, 1945–1972 |
 | **0.28.0** | A third option, 1973–2001 |
+| **0.28.1** | Fair outcomes, for every kind of decision and every side (added at the owner's word) |
 | **0.29.0** | No NATO; Korea united by the South; more causes |
 | **0.30.0** | No Israel; the atom under international control; more causes |
 
@@ -76,6 +77,15 @@
 - **`real` is used only where a cited page shows it.** Several options lost the mark in the checks and say in their note what really happened.
 - **An option that was history in other words** was replaced: the East German Politburo did decide on visas and opening hours. The third way is now the single crossing near Schirnding that it had planned first.
 - **Checks:** two independent readers and a second reading; see `docs/research/living-events-fact-check.md`.
+
+**0.28.1 as built**
+
+- **Why:** the owner wants no bias toward any outcome. A count showed that options with force came off badly almost everywhere, partly because of a rule of the author's own.
+- **About 90 options changed:** some 30 forceful ones may now succeed where that is believable. An independent reader then went through every outcome of the game and found more: American threats always worked and Soviet ones never did; the dead were missing in history's own options (Chile 1973, the Great Leap, Kosovo, Moscow 1993); talks about nuclear alerts never failed; state spending was told warmly and tax cuts with a sneer; the narrator preached.
+- **What stays:** wars still cost the world more than other choices do, and long wars that many later events build on stay long.
+- **`content/GUIDELINES.md` has a section "No tilt"** for everything that is written from now on.
+- **History's numbers** moved a little (Indonesia after 1965, China after 1989), and the starts of phases 5 to 8 with them.
+- **Old saves:** a living event about a country and its great power is now rebuilt as of the time when it had one. Before, about one save in a hundred could not be loaded after the numbers moved.
 
 Each release goes through the steps of plan 11: sources, draft, two independent fact-checks with a re-check, simulated games, all tests, saves of the last release, and the owner's word before a pull request.
 
