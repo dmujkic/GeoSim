@@ -68,7 +68,7 @@ events:
     title: War over East Pakistan
     summary: Pakistan's army has crushed protests in East Pakistan, refugees have fled to India, and India and Pakistan are at war. What should Washington do?
     inYourWorld:
-      - if: { flag: india_western_pact }
+      - if: { all: [{ flag: india_western_pact }, { not: { flag: indopak_1965_us_backs_pakistan } }] }
         text: 'India and Pakistan both belong to the Western camp. Washington must choose between two allies.'
       - if: { flag: indopak_1965_us_backs_pakistan }
         text: >-

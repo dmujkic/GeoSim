@@ -108,6 +108,8 @@ events:
     title: The war that never ended
     summary: In this world the war in Indochina did not end in 1954. France's army is still fighting the Viet Minh. Is it time to settle?
     inYourWorld:
+      - if: { all: [{ flag: vulture_launched }, { not: { flag: us_troops_indochina } }] }
+        text: 'American bombers have flown for France since 1954, and Washington wants a say in any settlement.'
       - if: { flag: us_troops_indochina }
         text: 'American divisions have fought beside the French since 1954, and Washington must agree to any settlement.'
     context:
@@ -142,6 +144,9 @@ events:
         endWar: first_indochina_war
         setFlags: [vietnam_partitioned, indochina_settled_late]
         setCountry: { VNM: { alignment: east, alignmentStrength: 60, government: communist }, RVN: { alignment: west, alignmentStrength: 50, government: authoritarian } }
+        branches:
+          - if: { flag: us_troops_indochina }
+            outcomeText: 'The guns fall silent two years late, and the American divisions sail home. A line is drawn across Vietnam, and few believe it will hold.'
       - id: fight_on
         label: Fight on
         description: Send more troops and hold on to Indochina.
@@ -153,7 +158,9 @@ events:
         setFlags: [indochina_fought_on]
         later:
           - { in: 24m, endWar: first_indochina_war, setFlags: [vietnam_united_communist], effects: { FRA.stability: -5, world.decolonization: 5, world.tension: 2 }, setCountry: { VNM: { alignment: east, alignmentStrength: 60, government: communist }, RVN: { alignment: east, alignmentStrength: 40, government: communist } } }
-
+        branches:
+          - if: { flag: us_troops_indochina }
+            outcomeText: 'The fighting grinds on. Two years later the French and the Americans withdraw, weary, and the Viet Minh take the whole country.'
   - id: korea_war_drags
     type: echo
     window: { from: 1956-03, to: 1956-03 }

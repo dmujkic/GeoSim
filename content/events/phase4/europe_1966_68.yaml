@@ -8,6 +8,8 @@ events:
     title: De Gaulle and NATO
     summary: De Gaulle wants France to control its own forces and its own bomb. Should France leave NATO's integrated command?
     inYourWorld:
+      - if: { flag: algeria_talks }
+        text: 'Algeria was settled without a war in your world. But France''s parties wore each other out, and in the end they called de Gaulle back.'
       - if: { flag: algeria_sahara_dispute }
         text: >-
           France fought on for most of 1962 over the Sahara before giving way. The extra months of war cost

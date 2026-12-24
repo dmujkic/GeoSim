@@ -199,7 +199,10 @@ events:
     requires: { all: [{ flag: gorbachev_leader }, { flag: berlin_wall }, { flag: germany_divided }, { not: { flag: czech_coup } }] }
     title: The holiday that does not end
     summary: >-
-      Czechoslovakia has been a free country since 1948 in your world. East Germans may spend their holidays there, with a stamp, and most of them used to come back. This autumn they do not. The camp sites around Prague are full in November, and at home hundreds of thousands are marching. The party leadership in East Berlin must decide what to do about its own people.
+      Czechoslovakia has been a free country since 1948 in your world. East Germans may spend their holidays there, with a stamp, and most of them used to come back. This autumn they do not. The camp sites around Prague are full of people waiting for papers for the West, and at home hundreds of thousands are marching. The party leadership in East Berlin must decide what to do about its own people.
+    inYourWorld:
+      - if: { flag: hungary_border_open }
+        text: 'Hungary opened its border to Austria in September. Those who could not get that far have stayed in Prague.'
     context:
       whyNow: >-
         Erich Honecker has been replaced by Egon Krenz, but the protests go on. Moscow has let it be known that its soldiers will stay in their barracks. In Prague the government has asked how many more are coming, because it has to order blankets.
@@ -207,15 +210,18 @@ events:
     historiansDebate: >-
       This is a speculative variant. In history the way out led through Hungary and through a communist Prague, and the pressure on both governments was part of the drama. With a free neighbour the drain might have come much sooner, or East Germany might have fenced that border off as well.
     whatHappened: >-
-      This did not happen: the Communists ruled in Prague from 1948 to 1989. In real history East Germans fled in 1989 through Hungary and through the West German embassy in Prague. On the evening of 9 November Günter Schabowski announced by mistake that people could leave at once. Crowds gathered, and the guards opened the Wall.
+      This did not happen: the Communists ruled in Prague from 1948 to 1989. In real history East Germans fled in 1989 through Hungary and through the West German embassy in Prague. On the evening of 9 November Günter Schabowski announced a new travel rule and said by mistake that it applied at once. Crowds gathered, and the guards opened the Wall.
     sources:
       - citation: 'Wikipedia, "Fall of the Berlin Wall"'
         url: https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall
         accessed: 2026-12-24
+      - citation: 'Wikipedia, "Peaceful Revolution"'
+        url: https://en.wikipedia.org/wiki/Peaceful_Revolution
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "1948 Czechoslovak coup d''état"'
         url: https://en.wikipedia.org/wiki/1948_Czechoslovak_coup_d%27%C3%A9tat
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent reader that saw the cited pages; the last corrections use its wording. See docs/research/living-events-fact-check.md." }
     options:
       - id: open_the_wall
         label: Open the Wall
@@ -224,15 +230,17 @@ events:
         plausibilityNote: Speculative in this world.
         outcomeText: >-
           The gates open on a Thursday, and by midnight people are standing on the Wall with hammers. In Prague they ring the church bells, and then count the blankets. On Monday there are more East Germans at work than anyone had expected, and all of them are talking.
-        effects: { DDR.freedom: 25, DDR.stability: -15, world.tension: -6 }
+        effects: { DDR.freedom: 20, DDR.stability: -15, world.tension: -5, SUN.stability: -3, relations.DDR:DEU: 15 }
         setFlags: [berlin_wall_open]
+        later:
+          - { in: 4m, effects: { DDR.freedom: 40, DDR.alignmentStrength: -30 }, setCountry: { DDR: { government: democracy } } }
       - id: stop_the_stamps
         label: Stop the holidays
         description: Close the border with Czechoslovakia from tonight, and send the police to the marches.
         plausibility: speculative
-        plausibilityNote: Speculative in this world; East Germany did close that border for some weeks in October 1989.
+        plausibilityNote: Speculative in this world; in real history East Germany sealed that border in the autumn of 1989 and reopened it on 1 November.
         outcomeText: >-
-          The country is shut on all sides. Families are divided by a holiday that one half of them took. The marches grow from week to week, and the guards at the Wall ask one another what they will do.
+          The country is shut on all sides. Families are divided, because one half went on holiday and the other had stayed at home. The marches grow from week to week, and the guards at the Wall ask one another what they will do.
         effects: { DDR.freedom: -8, DDR.stability: -18, world.tension: 3 }
         setFlags: [gdr_borders_sealed]
 

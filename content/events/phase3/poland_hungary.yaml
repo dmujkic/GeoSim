@@ -133,7 +133,7 @@ events:
         branches:
           - if: { not: { flag: suez_invasion } }
             outcomeText: >-
-              Soviet tanks retake Budapest. With no war in Egypt to divide and distract the West, the whole Western
+              Soviet tanks retake Budapest, and thousands are killed. With no war in Egypt to divide and distract the West, the whole Western
               world turns on Moscow, and the United Nations condemns the invasion almost unanimously.
             effects: { world.tension: 4, relations.SUN:USA: -10, SUN.stability: -3 }
       - id: let_go
@@ -201,7 +201,7 @@ events:
         description: Send the army into Budapest and install a new government.
         plausibility: speculative
         outcomeText: >-
-          Soviet tanks retake Budapest. Without even an alliance to point to, Moscow's action looks like
+          Soviet tanks retake Budapest, and thousands are killed. Without even an alliance to point to, Moscow's action looks like
           plain conquest.
         effects: { HUN.stability: -20, HUN.freedom: -15, HUN.alignmentStrength: 20, world.tension: 7, relations.SUN:USA: -18 }
         setFlags: [hungary_crushed]
