@@ -34,6 +34,9 @@ events:
       appearance of approving or disapproving the new government, while keeping routine working contacts
       with it.
     sources:
+      - citation: 'Wikipedia, "Afghanistan–Iran relations"'
+        url: https://en.wikipedia.org/wiki/Afghanistan%E2%80%93Iran_relations
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Mohammad Daoud Khan"'
         url: https://en.wikipedia.org/wiki/Mohammad_Daoud_Khan
         accessed: 2026-12-24
@@ -82,7 +85,7 @@ events:
         requires: { flag: iran_coup_1953 }
         unavailableNote: 'The Shah does not hold the purse in Tehran in your world.'
         plausibility: speculative
-        plausibilityNote: 'Speculative as an American request; the Shah did offer Daoud large sums in 1974, and little of it came.'
+        plausibilityNote: 'Speculative as a first step; Washington did encourage Iran to win Daoud over with money in the following years.'
         outcomeText: >-
           The Shah likes to be asked. He promises a railway, a refinery and more money than Afghanistan has ever seen, and sends the engineers with the plans. Some of the money comes. Daoud lights an American cigarette with a Soviet match, as he puts it himself, and holds out his hand to a third.
         effects: { AFG.stability: -3, AFG.economy: 2, relations.AFG:IRN: 15, relations.AFG:USA: 4, relations.SUN:USA: -1 }

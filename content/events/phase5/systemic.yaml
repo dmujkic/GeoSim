@@ -46,11 +46,11 @@ events:
             effects: { world.nuclearRisk: 2 }
       - id: a_year_without
         label: 'Build nothing for a year'
-        description: 'Stop the production of missiles for twelve months, tell Moscow, and see what it does.'
+        description: 'Call the alert off, stop the production of missiles for twelve months, tell Moscow, and see what it does.'
         plausibility: speculative
         plausibilityNote: 'Speculative; proposals for such a freeze became popular in America only around 1980.'
         outcomeText: >-
-          The factories in Utah and California make other things for a year, and make them badly. Moscow calls it a trick for five months. In the sixth the satellites count no new silos in Siberia either. Nobody has signed anything. The generals on both sides have time to count what they already have.
+          The bombers land, and the crews sleep in their own beds. The factories in Utah make other things for a year, and make them badly. Moscow calls it a trick for five months. In the sixth the satellites count no new silos in Siberia either. Nobody has signed anything.
         effects: { world.nuclearRisk: -7, world.tension: -4, USA.economy: -2, USA.stability: -4, relations.SUN:USA: 5 }
         setFlags: [missile_pause_1970s]
 
@@ -110,7 +110,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative as an answer to this crisis; a national speed limit and rules for cars did come in these years.'
         outcomeText: >-
-          The speed limit is hated in Texas and obeyed in Vermont. Attics are lined with wool. Detroit builds a car that can be parked. It is not a great cause, and nobody writes songs about it, but after three years the country needs a tenth less oil than anyone had thought.
+          The speed limit is hated in Texas and obeyed in Vermont. Attics are lined with wool, and Detroit builds a car that can be parked. After three years the country needs a tenth less oil than anyone had thought.
         effects: { USA.stability: 2, USA.economy: 2, USA.freedom: -1, world.tension: -1 }
         setFlags: [us_saved_energy_1970s]
 
@@ -123,7 +123,7 @@ events:
     title: Cracks in the Soviet bloc
     summary: In this world the Soviet leadership has been badly weakened. Allies and dissidents test their freedom.
     inYourWorld:
-      - if: { flag: soviet_aid_only }
+      - if: { all: [{ flag: soviet_aid_only }, { not: { flag: amin_removed_1979 } }] }
         text: >-
           Moscow refused to send its army into Afghanistan, and the regime it armed is tottering. Hardliners in
           the Kremlin complain that the bloc's allies have watched Moscow flinch.
@@ -166,7 +166,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative as Moscow''s plan; Poland under Edward Gierek did borrow in the West like this.'
         outcomeText: >-
-          The banks in London and Frankfurt are glad to lend. In Warsaw there are oranges in February, and in Budapest one can buy blue jeans. People grumble less, and about other things. The first interest is paid with the second loan.
-        effects: { SUN.stability: 6, SUN.economy: -2, POL.economy: 4, POL.stability: 3, HUN.economy: 3, HUN.stability: 3, world.tension: -2, POL.alignmentStrength: -4 }
+          The banks in London and Frankfurt are glad to lend. In Warsaw there are oranges in February, and people grumble less. The first interest is paid with the second loan.
+        effects: { SUN.stability: 5, SUN.economy: -3, POL.economy: 2, POL.stability: 2, HUN.economy: 2, HUN.stability: 2, world.tension: -1, POL.alignmentStrength: -4 }
         setFlags: [bloc_on_credit_1970s]
 

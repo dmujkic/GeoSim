@@ -79,10 +79,10 @@ events:
         effects: { world.tension: -1, relations.SUN:USA: 2, relations.EGY:USA: -5 }
         setFlags: [geneva_revived]
       - id: only_the_sinai
-        label: 'Settle the Sinai, and nothing else'
+        label: 'Settle the Sinai first'
         description: 'Leave the West Bank out of it, and help the two men to a quick peace about a desert.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; critics in the Arab world said of the real agreement that it came to the same thing.'
+        plausibilityNote: 'Speculative; critics, and the UN General Assembly, said that the real agreement was only a separate peace.'
         outcomeText: >-
           It takes five days. Begin gives back the sand and the oil wells, and Sadat gives an embassy. On the last evening somebody asks about the Palestinians, and it is agreed that they will be mentioned in the speech. In Cairo the foreign minister resigns, and in the Arab capitals Egypt's chairs are put away.
         effects: { world.tension: -1, relations.EGY:USA: 10, relations.ISR:USA: 8, EGY.stability: -7 }
@@ -207,6 +207,9 @@ events:
       The Shah entered a New York hospital on 22 October 1979. On 4 November Iranian students stormed the American
       embassy in Tehran and took its staff hostage. The crisis lasted 444 days, until 20 January 1981.
     sources:
+      - citation: 'Wikipedia, "Mohammad Reza Pahlavi"'
+        url: https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Iran hostage crisis"'
         url: https://en.wikipedia.org/wiki/Iran_hostage_crisis
         accessed: 2026-12-22
@@ -258,7 +261,7 @@ events:
         label: 'Send him the doctors'
         description: 'Leave him in Mexico, and fly the specialists and the machines to him.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; whether he could have been treated in Mexico was argued about afterwards.'
+        plausibilityNote: 'Speculative; the Shah was living in Cuernavaca at the time, on a visa for six months.'
         outcomeText: >-
           Four professors from New York and nine crates arrive in Cuernavaca. The machine for the scan does not like the voltage. The Shah is treated in a villa, and asks every day when he may travel. His friends in America write angry articles. In Tehran the crowd shouts before the American embassy, and goes home for supper.
         effects: { USA.stability: -3, relations.IRN:USA: 1 }

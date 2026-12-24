@@ -64,7 +64,7 @@ events:
         label: 'Pay for neutrality'
         description: 'Recognise Taraki, and offer him the old aid and more if he signs no treaty with Moscow.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; in history Washington kept its embassy and a small aid programme until 1979.'
+        plausibilityNote: 'Speculative; in history Washington kept its embassy and hoped that its presence would limit Soviet influence.'
         outcomeText: >-
           Taraki reads the offer to the end, which nobody in Kabul had expected, and asks for time. In December he flies to Moscow and signs. The offer stays in the ministry. His deputy, Hafizullah Amin, has a copy made for himself.
         effects: { relations.AFG:USA: -5, AFG.stability: -10, USA.stability: -1 }
@@ -159,7 +159,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative; in history Beijing accepted only an unofficial institute.'
         outcomeText: >-
-          Beijing says that the flag must go. For eleven months telegrams are exchanged about a piece of cloth. In the end the office stays and the flag hangs inside, in the corridor. Beijing opens its embassy a year late, and mentions the corridor at every dinner.
+          Beijing says that the flag must go. For eleven months telegrams are exchanged about a piece of cloth. In the end the office stays and the flag hangs inside, in the corridor. Beijing sends its ambassador a year late, and he mentions the corridor at every dinner.
         effects: { relations.CHN:USA: 14, relations.TWN:USA: -6, relations.SUN:USA: -2, TWN.stability: -2 }
         setFlags: [flag_in_the_corridor, us_china_relations]
 
@@ -250,7 +250,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative as the only answer; China did arm the resistance in Cambodia for years, the Khmer Rouge above all.'
         outcomeText: >-
-          The army digs latrines along four hundred miles and does not cross the line. Hanoi must keep its best divisions in the north, year after year, and is slowly growing poor on it. The weapons for Cambodia go through many hands. A good part of them reaches the Khmer Rouge, and people there die of them.
+          The army digs latrines along eight hundred miles and does not cross the line. Hanoi must keep its best divisions in the north, year after year, and is slowly growing poor on it. The weapons for Cambodia go through many hands. A good part of them reaches the Khmer Rouge, and people there die of them.
         effects: { CHN.economy: -2, VNM.economy: -4, VNM.stability: -3, relations.CHN:SUN: -4, relations.CHN:USA: 2, world.tension: 1 }
         setFlags: [china_stood_at_border]
 
@@ -265,7 +265,7 @@ events:
     summary: After years of talks, a strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
     inYourWorld:
       - if: { flag: missile_pause_1970s }
-        text: 'For one year in this decade America built no missiles, and the Soviet Union built hardly any. The negotiators have the figures of that year on the table. It is the only page on which nothing has been crossed out.'
+        text: 'America has stopped building missiles for a time, and the Soviet Union hardly built any either. The negotiators have the figures on the table. It is the only page on which nothing has been crossed out.'
       - if: { flag: helsinki_failed }
         text: >-
           Ford put off the Helsinki summit in 1975 to bargain for more, and the Final Act was signed months late
@@ -330,8 +330,8 @@ events:
         effects: { world.nuclearRisk: 2, world.tension: 2, relations.SUN:USA: -5 }
         setFlags: [salt_ii_held]
       - id: word_for_word
-        label: 'No signature: a word for a word'
-        description: 'Agree with Brezhnev that both sides will keep to the limits as long as the other does, and spare the Senate the vote.'
+        label: 'Agree by word of mouth'
+        description: 'Tell Brezhnev that America will keep to the limits as long as he does, and spare the Senate the vote.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a plan; in history both sides kept to the signed but unratified treaty for years.'
         outcomeText: >-
@@ -445,7 +445,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the commandos killed Amin on 27 December, and an army came with them and stayed.'
         outcomeText: >-
-          Amin is shot in his palace, and with him his guards and a young son. After eight days the special forces fly home. Karmal reads a speech on the radio and looks out of the window for the tanks that are to protect him. There are none. His ministers begin to sleep in different houses.
+          Amin is shot in his palace, and with him his guards and two young sons. After eight days the special forces fly home. Karmal reads a speech on the radio and looks out of the window for the tanks that are to protect him. There are none. His ministers begin to sleep in different houses.
         effects: { world.tension: 4, relations.SUN:USA: -10, AFG.stability: -18, SUN.stability: -1 }
         setFlags: [amin_removed_1979, soviet_aid_only]
 
