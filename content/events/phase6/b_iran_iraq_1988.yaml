@@ -8,6 +8,8 @@ events:
     title: The poisoned chalice
     summary: After nearly eight years of war with Iraq, Iran's army is being driven back, and its leaders press Khomeini to make peace. Will he accept the UN's call for a ceasefire?
     inYourWorld:
+      - if: { flag: iraq_named_aggressor }
+        text: 'The Security Council named Iraq as the attacker in 1980. Tehran would like to have it in writing again, and with a bill.'
       - if: { flag: gulf_strict_neutrality }
         text: >-
           When the war began Washington refused even to send radar planes to the Saudis. Some in Tehran

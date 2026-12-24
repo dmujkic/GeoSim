@@ -83,10 +83,10 @@ events:
         label: 'Close the harbours'
         description: 'Lay mines before Iran''s ports, and say that they will be cleared when the hostages are out.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; mining the harbours was among the measures that the White House considered.'
+        plausibilityNote: 'Speculative; in history Washington threatened several times to interrupt Iran''s trade if the hostages were harmed.'
         outcomeText: >-
-          The mines are laid in two nights, and the tankers turn round. The price of petrol rises in Ohio as well. The students in the embassy hang a map of the Gulf on the wall and divide the hostages among several cities. Nobody has died, and nobody is free. After the new year, with Algeria's help, a price is found.
-        effects: { USA.stability: -4, USA.economy: -3, IRN.economy: -6, relations.IRN:USA: -8, relations.SUN:USA: -4, world.tension: 4 }
+          The mines are laid in two nights, and the tankers turn round. The price of petrol rises in Ohio as well. The students in the embassy divide the hostages among several cities. Nobody has died, and nobody is free. After the new year, with Algeria's help, a price is found, and the mines are swept.
+        effects: { USA.stability: -4, USA.economy: -2, IRN.economy: -5, relations.IRN:USA: -8, relations.SUN:USA: -4, world.tension: 4 }
         setFlags: [iran_harbours_mined]
         later: [{ in: 9m, clearFlags: [hostage_crisis], setFlags: [hostages_freed], effects: { USA.stability: 3, "relations.IRN:USA": 8 } }]
 
@@ -99,15 +99,15 @@ events:
     title: Iraq invades Iran
     summary: Saddam Hussein's army has crossed into Iran. Saudi Arabia, fearing Iranian air attacks, wants American help. Can Washington stay neutral and still protect the Gulf's oil?
     inYourWorld:
-      - if: { flag: iran_harbours_mined }
-        text: 'American mines have lain before Iran''s harbours since spring. Saddam Hussein has counted the ships that no longer arrive. He thinks that he knows how long Iran can hold out.'
       - if: { flag: shah_treated_in_mexico }
-        text: 'The Shah was treated in Mexico by American doctors and never came to New York. Tehran has complained about the doctors. It has left the embassy alone.'
+        text: 'The Shah was treated in Mexico by American doctors and never came to New York. Tehran complained about the doctors, and left the embassy alone. Washington still has diplomats there as the war begins.'
+      - if: { flag: iran_harbours_mined }
+        text: 'American mines have lain before Iran''s harbours since spring. Washington calls itself neutral in this war, and in Tehran nobody believes it. Saddam Hussein has counted the ships that no longer arrive.'
       - if: { flag: hostage_talks_only }
         text: >-
           Carter never sent a rescue mission to Iran in your world, and Cyrus Vance is still Secretary of State.
           He presses hardest of all for strict neutrality.
-      - if: { flag: shah_kept_out }
+      - if: { all: [{ flag: shah_kept_out }, { not: { flag: shah_treated_in_mexico } }] }
         text: >-
           Carter kept the Shah out of the United States in your world, and no one stormed the American
           embassy. Washington still has diplomats in Tehran as the war begins.
@@ -188,11 +188,11 @@ events:
         setFlags: [gulf_strict_neutrality]
       - id: name_the_attacker
         label: 'Say who attacked'
-        description: 'Move in the Security Council that Iraq go back behind the border, hostages or not.'
+        description: 'Move in the Security Council that Iraq go back behind the border, whatever one thinks of Tehran.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the Council called on both sides to stop, and did not ask Iraq to go back.'
         outcomeText: >-
-          The resolution is passed with three abstentions. It says the word aggression, and Iraq's ambassador leaves the hall. The war goes on. In Tehran a ruler of mullahs has been defended by the Great Satan, and the newspapers do not know how to print it. They print it on page four.
+          The resolution is passed with three abstentions. It says the word aggression, and Iraq's ambassador leaves the hall. The war goes on, and people die in it by the thousand. The Saudis get their radar planes later than they had asked. In Tehran the newspapers do not know how to print that the Great Satan has defended them. They print it on page four.
         effects: { world.tension: 1, IRN.stability: -4, IRN.economy: -5, IRQ.economy: -6, relations.IRN:IRQ: -30, relations.IRQ:USA: -15, relations.IRN:USA: 6, USA.stability: -3 }
         setFlags: [iraq_named_aggressor]
         startWar: { id: iran_iraq_war, sides: [[IRQ], [IRN]], casualties: 100000 }

@@ -70,7 +70,7 @@ events:
         plausibility: real
         plausibilityNote: 'Prime Minister Ecevit did ask Britain for joint action, and Britain declined.'
         outcomeText: >-
-          London thinks it over for a night and says yes, with a face like a dentist's patient. The British come from their bases on the island, and the Turks by sea. The colonels' man in Nicosia resigns before lunch. Makarios returns. Then the two armies stand there, and nobody has written down when they will leave.
+          London thinks it over for a night and says yes. The British come from their bases on the island, and the Turks by sea. The colonels' man in Nicosia resigns before lunch, and Makarios returns. In the villages Greek and Turkish Cypriots still keep their rifles. The two armies stand between them, and nobody has written down when they will leave.
         effects: { GRC.stability: -12, GRC.freedom: 30, relations.GRC:TUR: -12, relations.GBR:TUR: 8, GBR.stability: -2, TUR.stability: 1, world.tension: 1 }
         setFlags: [cyprus_landed_together]
         setCountry: { GRC: { government: democracy } }

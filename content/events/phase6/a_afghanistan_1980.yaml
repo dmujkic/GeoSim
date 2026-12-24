@@ -101,12 +101,16 @@ events:
       - id: offer_them_a_way_out
         label: 'Offer Moscow a way out'
         description: 'Boycott nothing yet, and propose with the Europeans that Afghanistan be neutral, with guarantees from all its neighbours.'
-        plausibility: real
-        plausibilityNote: 'The European states did make such a proposal in February 1980; Moscow rejected it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as the only answer; the foreign ministers of Western Europe did propose a neutral Afghanistan that February.'
         outcomeText: >-
-          Moscow calls the plan unrealistic, and keeps the paper. In Kabul it is not mentioned. The Europeans are pleased with themselves, the Pakistanis want more money, and Carter is called weak by people in both parties. In a drawer in the Kremlin there is now a door with a frame, but without a house.
+          Moscow calls the plan unrealistic, and keeps the paper. In Kabul it is not mentioned. The Europeans are pleased with themselves, the Pakistanis want more money, and Carter is called weak by people in both parties. The arms treaty waits in the Senate. The plan goes into a drawer in the Kremlin.
         effects: { world.tension: 0, relations.SUN:USA: -6, USA.stability: -5, relations.PAK:USA: 5, relations.GBR:USA: 3 }
         setFlags: [afghan_neutral_plan_1980, salt_ii_shelved]
+        branches:
+          - if: { not: { flag: salt_ii_signed } }
+            outcomeText: 'Moscow calls the plan unrealistic, and keeps the paper. In Kabul it is not mentioned. The Europeans are pleased with themselves, the Pakistanis want more money, and Carter is called weak by people in both parties. The plan goes into a drawer in the Kremlin.'
+            clearFlags: [salt_ii_shelved]
 
   - id: salt_ii_senate_1980
     type: echo
@@ -118,7 +122,7 @@ events:
     summary: In this world Moscow kept its army out of Afghanistan. The strategic arms treaty Carter signed with Brezhnev still waits for the Senate, where its critics are many.
     inYourWorld:
       - if: { flag: amin_removed_1979 }
-        text: 'In December Soviet special forces killed Afghanistan''s president and flew home after a week. The treaty''s opponents in the Senate have the date in their speeches, and its friends have the word home.'
+        text: 'Moscow did not keep quite out of Afghanistan. In December its special forces killed the president and flew home after a week. The treaty''s opponents have the date in their speeches, and its friends have the word home.'
     context:
       whyNow: >-
         In this world the Soviet Army did not invade Afghanistan, and Carter must decide whether to push the
@@ -164,12 +168,12 @@ events:
         effects: { world.tension: 1, relations.SUN:USA: -2 }
         setFlags: [salt_ii_shelved, salt_ii_vote_deferred]
       - id: promise_without_vote
-        label: 'Keep to it without a vote'
-        description: 'Tell the Senate that it may take its time, and Moscow that America will keep to the limits as long as it does.'
-        plausibility: real
-        plausibilityNote: 'In history both sides did keep to the limits of the unratified treaty until 1986.'
+        label: 'Give Moscow a signed letter'
+        description: 'Promise in writing that America will keep to the limits as long as Moscow does, vote or no vote.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as a letter; in history both sides did keep to the limits of the unratified treaty for years.'
         outcomeText: >-
-          The senators debate a treaty that is already being kept. Two missile submarines are cut up in Connecticut, and Soviet officers count the pieces from above. It is not law, and any president could end it with one sentence. Each new one finds a reason not to say it yet.
-        effects: { world.nuclearRisk: -2, world.tension: -1, relations.SUN:USA: 3, USA.stability: 0 }
+          The letter has one page, and hangs in a frame in the Soviet foreign ministry. The senators go on debating a treaty that is already being kept. Two missile submarines are cut up in Connecticut. It is not law, and any president could end it with one sentence. Several senators say that they will remember who wrote it.
+        effects: { world.nuclearRisk: -2, world.tension: -2, relations.SUN:USA: 5, USA.stability: -4 }
         setFlags: [salt_ii_kept_unratified, salt_ii_shelved]
 

@@ -94,8 +94,8 @@ events:
       - id: nobody_sends_arms
         label: 'Ask everyone to send no weapons'
         description: 'Send none, and work with the Africans and the Portuguese for a stop to all deliveries, Soviet and South African ones too.'
-        plausibility: real
-        plausibilityNote: 'American diplomats did propose in 1975 to campaign against foreign arms by diplomacy; the President decided against them.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this form; American diplomats did propose a campaign against Soviet arms for the MPLA, and the President decided against it.'
         outcomeText: >-
           The Organisation of African Unity votes, and one half wants to recognise the MPLA and the other half does not. For two months fewer ships call at Luanda. Then they come again. Washington has clean hands and a list of the ships, and in the Senate people read it aloud.
         effects: { world.tension: 0, relations.SUN:USA: -4, USA.stability: 1, AGO.stability: -4 }
@@ -167,10 +167,10 @@ events:
         label: 'Run it together'
         description: 'Give Panama its flag and half of the board, and set no date for leaving.'
         plausibility: speculative
-        plausibilityNote: 'Speculative for Carter; a treaty for a joint administration was drafted in 1967, and Panama rejected it.'
+        plausibilityNote: 'Speculative for Carter; an earlier treaty of 1967 had failed in Panama, and General Torrijos rejected it.'
         outcomeText: >-
           The board has nine members, and it meets in English in the morning and in Spanish in the afternoon. The ships pass. Panama has half of a canal and asks every year for the other half. In the zone the lawns are still cut by one country and paid for by another.
-        effects: { USA.stability: 0, world.tension: 0 }
+        effects: { USA.stability: -1, world.tension: 1 }
         setFlags: [canal_shared]
 
   - id: ogaden_war
@@ -245,7 +245,7 @@ events:
         plausibility: real
         plausibilityNote: 'Washington had offered Somalia arms in 1977 and withdrew the offer because of the invasion; from 1980 on it did send some.'
         outcomeText: >-
-          The crates arrive in Berbera, where a year ago the Soviet ones stood. The harbour master does not need to learn any new words. The army goes home, and points the rifles at its own people in the north. Washington has a port on the Indian Ocean and asks as little as possible.
+          The crates arrive in Berbera, where last summer the Soviet ones stood. The harbour master does not need to learn any new words. The army goes home, and points the rifles at its own people in the north. Washington has a port on the Indian Ocean and asks as little as possible.
         effects: { world.tension: 4, relations.SUN:USA: -8, USA.stability: 0 }
         setFlags: [somalia_armed_1978]
 

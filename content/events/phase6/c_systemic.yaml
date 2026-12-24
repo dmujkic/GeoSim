@@ -48,7 +48,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative as a shared room; centres that were linked by wire were agreed in 1987.'
         outcomeText: >-
-          The room is in Geneva, without windows. The first night a flock of geese is reported, the second a weather balloon, and the third nothing. The officers know the names of each other's children by spring. In both capitals people suspect that their own men have become too friendly.
+          The room is in Geneva, without windows. The first night a flock of geese is reported, the second a weather balloon, and the third nothing. In both capitals people suspect that their own men have become too friendly.
         effects: { world.nuclearRisk: -7, world.tension: -3, USA.stability: -2, relations.SUN:USA: 5 }
         setFlags: [crisis_room_geneva]
 
@@ -99,8 +99,8 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative as the answer to this crisis; from 1982 on Yuri Andropov did begin such trials.'
         outcomeText: >-
-          In Moscow the head of the best food shop is arrested, and people queue to read the newspaper. A minister shoots himself. The shops are not fuller, but for the first time in years the state has been seen to look for somebody at the top. Everyone who has a son-in-law sleeps badly.
-        effects: { SUN.stability: 4, SUN.economy: 1, SUN.freedom: 0, world.tension: 0 }
+          The head of Moscow's best food shop is arrested, and people queue to read the newspaper. The shops are not fuller, but the state has been seen to look for somebody at the top. Everyone who has a son-in-law sleeps badly.
+        effects: { SUN.stability: 4, SUN.economy: -1, SUN.freedom: 0, world.tension: 0 }
         setFlags: [soviet_thieves_tried]
 
   - id: western_slump_1980s
@@ -163,7 +163,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative; it follows the example of the public works of the 1930s.'
         outcomeText: >-
-          In Ohio a bridge is opened that has been closed since 1967. The trains between Boston and Washington arrive when it says so on the board, and people photograph the board. The debts are large. But one can stand on them.
-        effects: { USA.stability: 5, USA.economy: 1, USA.military: -3, world.tension: 0 }
+          In Ohio a bridge is opened that had been closed for nine years. The trains between Boston and Washington arrive when it says so on the board, and people photograph the board. The debts are large. But one can stand on them.
+        effects: { USA.stability: 4, USA.economy: -2, USA.military: -3, world.tension: 0 }
         setFlags: [us_built_1980s]
 

@@ -8,7 +8,7 @@ events:
     summary: Shipyard workers in Gdańsk and Szczecin are on strike and demand unions free of party control. Poland's leaders meet to decide whether to sign or to crush them.
     inYourWorld:
       - if: { flag: bloc_on_credit_1970s }
-        text: 'For years Moscow let its allies buy on credit in the West. Now the interest is due, and the oranges are gone. The shipyard workers have been told that everybody must save.'
+        text: 'Moscow let its allies buy on credit in the West. Now the interest is due, and the oranges are gone. The shipyard workers have been told that everybody must save.'
       - if: { flag: poland_kept_marshal }
         text: 'In 1956 Poland got a leader of its own and had to keep a Soviet marshal beside him. The strikers know the story. That is why they want everything in writing.'
       - if: { flag: helsinki_without_germans }
@@ -87,7 +87,7 @@ events:
         effects: { POL.freedom: -10, POL.stability: -15, POL.economy: -3, world.tension: 4, relations.POL:USA: -15 }
         setFlags: [gdansk_crushed_1980]
       - id: money_not_a_union
-        label: 'More pay, no union'
+        label: 'Raise their pay'
         description: 'Give the strikers everything that costs money, and nothing that is called free.'
         plausibility: real
         plausibilityNote: 'The first offers to the strikers were of this kind, and a raise in pay nearly ended the strike in August.'
@@ -183,9 +183,9 @@ events:
         label: 'A winter without strikes'
         description: 'Ask parliament and Solidarity for ninety days without strikes, and share out the food together meanwhile.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; in history the party wanted a law against strikes, and Solidarity''s leaders refused it.'
+        plausibilityNote: 'Speculative in December; earlier in the year Jaruzelski had asked for three months without strikes, and they had not lasted.'
         outcomeText: >-
-          The union's leaders quarrel all night and then agree, by a few votes. Soldiers and strikers unload potatoes from the same wagons. In February the ninety days are over, and the potatoes too. Moscow has begun to call the general by his surname only. But nobody has fired, and it is nearly spring.
+          The union's leaders quarrel all night and then agree, by a few votes. Soldiers and strikers unload potatoes from the same wagons. In February the ninety days are over, and the potatoes too. Moscow has begun to call the general by his surname only. But nobody has fired. In March the talks begin again, with the same people and fewer potatoes.
         effects: { POL.stability: -4, POL.economy: -2, POL.freedom: 2, world.tension: 2, relations.POL:SUN: -10 }
         setFlags: [poland_winter_truce]
 

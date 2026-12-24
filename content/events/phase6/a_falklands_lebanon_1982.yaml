@@ -79,12 +79,12 @@ events:
         label: 'Put the UN flag on it'
         description: 'Both forces go home, and the United Nations govern the islands until there is an agreement.'
         plausibility: real
-        plausibilityNote: 'Peace plans of that spring, one of them from the UN, did include an administration by the United Nations.'
+        plausibilityNote: 'In May 1982 Britain itself offered a UN administrator for the islands, and Argentina refused.'
         outcomeText: >-
-          A Peruvian diplomat arrives in Port Stanley with a blue flag and unsuitable shoes. There are eighteen hundred people and many more sheep. He learns to drive on the left. The admirals in London and the generals in Buenos Aires have both not lost, and are both not forgiven.
+          A Norwegian diplomat arrives in Port Stanley with a blue flag and unsuitable shoes. There are eighteen hundred people and many more sheep. The admirals in London and the generals in Buenos Aires have both not lost, and are both not forgiven. In Argentina the generals hold out for two more years, and then there is an election.
         effects: { world.tension: -2, GBR.stability: -7, ARG.stability: -4, relations.ARG:GBR: 2, relations.ARG:USA: 4 }
         setFlags: [falklands_blue_flag]
-
+        later: [{ in: 26m, effects: { ARG.freedom: 35, ARG.stability: 3 }, setCountry: { ARG: { government: democracy } } }]
   - id: lebanon_mnf_1982
     type: anchor
     window: { from: 1982-09, to: 1982-09 }
@@ -183,9 +183,9 @@ events:
         label: 'Ask for blue helmets'
         description: 'Send no Marines, and move the United Nations'' soldiers from the south of Lebanon into the capital.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; UN observers were in Beirut, and the UN force in the south was offered for the city.'
+        plausibilityNote: 'Speculative; the UN already had a force in the south of Lebanon.'
         outcomeText: >-
-          Moscow does not veto it, because no Americans are in it. Norwegians, Fijians and Irishmen stand at the crossings with small weapons and large flags. They cannot stop anybody who really wants to pass. But the camps have lamps at night, and somebody who writes things down.
+          Moscow does not veto it, because no Americans are in it. Norwegians, Fijians and Irishmen stand at the crossings with small weapons and large flags. They cannot stop anybody who really wants to pass. But there are guards at the entrances to the camps, and somebody who writes things down.
         effects: { world.tension: 0, USA.stability: -1, relations.ISR:USA: -5 }
         setFlags: [beirut_blue_helmets, lebanon_mnf_declined]
 

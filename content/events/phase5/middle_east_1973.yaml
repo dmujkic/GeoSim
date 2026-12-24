@@ -76,8 +76,8 @@ events:
         effects: { world.tension: 2, relations.EGY:USA: 5, ISR.stability: -10, relations.ISR:USA: -20 }
         setFlags: [yom_kippur_war, yom_kippur_no_airlift]
       - id: come_and_fetch_it
-        label: 'Sell the weapons, not the flight'
-        description: 'Give Israel what it asks for, but only in its own aircraft, with the numbers on the tails painted over.'
+        label: 'Let Israel fetch the weapons'
+        description: 'Give it what it asks for, but only in its own aircraft, with the numbers on the tails painted over.'
         plausibility: real
         plausibilityNote: 'In the first days Kissinger did let Israel''s airline fetch supplies from a naval base in Virginia.'
         outcomeText: >-
@@ -143,8 +143,8 @@ events:
         effects: { world.tension: -3, relations.SUN:USA: 5, relations.EGY:SUN: 15, relations.ISR:USA: -15 }
         setFlags: [joint_force_egypt]
       - id: bread_for_the_army
-        label: 'No alert: open the road'
-        description: 'Answer Brezhnev by letter, and make Israel let food and water through to the surrounded Egyptian army.'
+        label: 'Feed the surrounded army'
+        description: 'Answer Brezhnev by letter, call no alert, and make Israel let food and water through to the Egyptians in the Sinai.'
         plausibility: speculative
         plausibilityNote: 'Speculative without the alert; in history Washington did both, and Kissinger told Israel that destroying the surrounded army was no option.'
         outcomeText: >-
