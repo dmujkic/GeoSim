@@ -83,13 +83,11 @@ events:
         plausibilityNote: >-
           Plans existed to destroy the site with F-117 aircraft and cruise missiles. They were called off after Carter's meeting with Kim Il Sung.
         outcomeText: >-
-          The plant burns. Within the hour the North's guns open up on the outskirts of Seoul. For nine days nobody knows whether this is the second Korean war. When
-          China and Carter stop it, tens of thousands are dead on both sides of the line, most of them civilians.
-        effects: { KOR.stability: -15, KOR.economy: -10, PRK.stability: -15, PRK.economy: -10, PRK.military: -10, relations.PRK:USA: -30, relations.CHN:USA: -20, relations.KOR:USA: -15, world.nuclearRisk: 8, world.tension: 14 }
+          The plant burns, and with it the plutonium for the first bombs. Within the hour the North's guns open up on the outskirts of Seoul. For nine days nobody knows whether this is the second Korean war. When China and Carter stop it, many thousands are dead on both sides of the line, most of them civilians. The North has no reactor any more, and no illusions.
+        effects: { KOR.stability: -9, KOR.economy: -7, PRK.stability: -12, PRK.economy: -8, PRK.military: -12, relations.PRK:USA: -30, relations.CHN:USA: -12, relations.KOR:USA: -10, world.nuclearRisk: 5, world.tension: 11 }
         setFlags: [yongbyon_bombed]
-        startWar: { id: korean_clash_1994, sides: [[USA, KOR], [PRK]], casualties: 40000 }
-        later:
-          - { in: 1m, endWar: korean_clash_1994 }
+        startWar: { id: korean_clash_1994, sides: [[USA, KOR], [PRK]], casualties: 18000 }
+        later: [{ in: 1m, endWar: korean_clash_1994, effects: { world.nuclearRisk: -8, world.tension: -7 } }]
 
   - id: one_korea_1994
     slot: korea_1994

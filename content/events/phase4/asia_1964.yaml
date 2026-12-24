@@ -54,9 +54,8 @@ events:
         plausibility: real
         plausibilityNote: American leaders considered military strikes on China's nuclear facilities before deciding against them.
         outcomeText: >-
-          The raid destroys the test site, but Beijing promises revenge, and Moscow warns Washington. The bomb is
-          delayed, not prevented.
-        effects: { world.tension: 10, world.nuclearRisk: 6, relations.CHN:USA: -30, relations.SUN:USA: -10 }
+          The raid destroys the test site and kills many of the people who built it. Beijing promises revenge. Moscow protests loudly in public, and in private its ambassador stays for a second glass. The bomb is delayed by two years, and nobody else in Asia begins one in the meantime.
+        effects: { world.tension: 6, world.nuclearRisk: 1, relations.CHN:USA: -30, relations.SUN:USA: 3, CHN.stability: -3, USA.stability: 2 }
         setFlags: [china_bomb_struck]
         later:
           - { in: 24m, setFlags: [china_bomb], setCountry: { CHN: { nuclear: true } }, effects: { world.nuclearRisk: 2 } }

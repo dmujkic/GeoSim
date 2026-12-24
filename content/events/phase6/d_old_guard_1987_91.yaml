@@ -237,9 +237,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; Kabul's communist leaders pressed Soviet officials to expand military operations against the rebels.
         outcomeText: >-
-          More divisions go south. The fighting grows bloodier for soldiers and villagers alike, more Afghans flee
-          to Pakistan, and Washington and Islamabad send the resistance more weapons.
-        effects: { world.tension: 4, SUN.stability: -4, SUN.economy: -4, AFG.stability: -6, PAK.stability: -3, relations.SUN:USA: -8 }
+          More divisions go south, and they close the passes to Pakistan one after another. By the next summer Kabul's lamps burn all night and the resistance counts its rockets. Whole valleys have been emptied for it, and the people from them sit in camps across the border.
+        effects: { world.tension: 3, SUN.stability: -2, SUN.economy: -5, AFG.stability: 6, PAK.stability: -3, relations.SUN:USA: -8 }
         setFlags: [old_guard_afghan_escalation]
 
   - id: old_guard_bloc_1990
@@ -291,9 +290,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; Soviet tanks crushed protests in 1953, 1956 and 1968, and Poland's martial law in 1981 was Soviet-inspired.
         outcomeText: >-
-          The strikes end under martial law and arrests. The bloc stays communist, but it is poorer and more
-          bitter, and Western governments add new sanctions.
-        effects: { world.tension: 1, SUN.economy: -3, SUN.stability: -2, POL.stability: -5, POL.freedom: -5, CSK.freedom: -2, DDR.freedom: -2, relations.SUN:USA: -5 }
+          The strikes end under martial law and arrests. After a year there is quiet in the factories, of the kind in which one hears the clock. The bloc stays communist and becomes poorer, and Western governments add new sanctions.
+        effects: { world.tension: 1, SUN.economy: -3, SUN.stability: 3, POL.stability: 1, POL.freedom: -5, CSK.freedom: -2, DDR.freedom: -2, relations.SUN:USA: -5 }
         setFlags: [bloc_tightened_1990]
         branches:
           - if: { not: { flag: hungary_neutral } }

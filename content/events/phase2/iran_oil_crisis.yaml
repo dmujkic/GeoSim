@@ -72,9 +72,8 @@ events:
         plausibility: real
         plausibilityNote: Britain mobilised forces to seize the refinery before Attlee chose an embargo instead.
         outcomeText: >-
-          British troops hold the refinery, but Iran rises in fury, the Tudeh gains ground, and Washington and
-          Moscow both condemn London.
-        effects: { IRN.stability: -12, GBR.stability: -3, GBR.alignmentStrength: -5, world.decolonization: -5, world.tension: 5, relations.GBR:IRN: -50 }
+          British troops hold the refinery within a day, and by the winter the tankers sail again with British crews. Iran rises in fury behind the fence, and Washington and Moscow both condemn London. The oil is worth it, says the Treasury. The soldiers behind the fence are not asked.
+        effects: { IRN.stability: -12, GBR.economy: 6, GBR.stability: 2, GBR.alignmentStrength: -5, world.decolonization: -5, world.tension: 4, relations.GBR:IRN: -50, relations.GBR:USA: -10 }
         setFlags: [abadan_seized]
         requires: { var: GBR.economy, gte: 45 }
         unavailableNote: Britain's economy is too weak in your world to risk a war over Abadan.

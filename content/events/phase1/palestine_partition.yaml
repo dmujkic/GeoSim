@@ -60,9 +60,8 @@ events:
         plausibilityNote: >-
           Britain had told the UN it would not implement a plan that either side rejected.
         outcomeText: >-
-          British troops are attacked by both sides. Casualties mount, the cost soars, and Arab governments
-          turn against Britain.
-        effects: { GBR.economy: -5, GBR.stability: -5, EGY.alignmentStrength: -15, world.tension: 3, ISR.stability: -5 }
+          British troops hold the lines of the plan until their last day, and are attacked from both sides for it. Hundreds of them die. Two dozen towns stay calm that would not have been calm. The cost soars, and Arab governments turn against Britain.
+        effects: { GBR.economy: -5, GBR.stability: -2, EGY.alignmentStrength: -15, relations.GBR:USA: 5, world.tension: 2, ISR.stability: 2 }
         setFlags: [partition_enforced]
         requires: { var: GBR.economy, gte: 50 }
         unavailableNote: Britain's economy is too weak in your world to take on a war in Palestine.

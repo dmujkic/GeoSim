@@ -144,9 +144,8 @@ events:
         plausibility: real
         plausibilityNote: The American command in West Berlin considered a plan to pull down the wire and barricades with bulldozers; Clay was convinced it would have ended the crisis.
         outcomeText: >-
-          Bulldozer tanks tear through the wire, and Soviet tanks roll up to the gap. For hours the world holds
-          its breath before both sides pull back.
-        effects: { world.tension: 6, world.nuclearRisk: 6, relations.SUN:USA: -10 }
+          Bulldozer tanks tear through the wire, and Soviet tanks roll up to the gap. For hours the world holds its breath. Then the Soviet ones turn round first. American officers drive through East Berlin that evening without showing a paper, and West Berliners throw cigarettes to them.
+        effects: { world.tension: 4, world.nuclearRisk: 4, USA.stability: 3, DEU.alignmentStrength: 5, relations.SUN:USA: -10 }
         setFlags: [checkpoint_forced]
       - id: ours_first
         label: 'Pull back our tanks first'

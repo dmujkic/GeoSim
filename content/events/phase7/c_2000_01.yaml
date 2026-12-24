@@ -161,6 +161,8 @@ events:
     summary: >-
       In your world no Oslo accord was signed in 1993. President Clinton has half a year left in office, and the oldest quarrel on his list is still there. He must decide whether to try.
     inYourWorld:
+      - if: { flag: jerusalem_marines_1996 }
+        text: 'American marines guarded Jerusalem for a year once, from 1996 on, and two of them died at the gate. The rules that they left behind are still kept. Congress has said that it would not do it twice.'
       - if: { flag: oslo_late_1996 }
         text: Israel recognised the PLO in 1996, three years after it first had the chance. Arafat governs Gaza and shares it with men who do not recognise Israel.
       - if: { flag: gaza_left_1996 }
@@ -183,8 +185,6 @@ events:
         text: A governor of the United Nations keeps the peace in Jerusalem. He has asked to be allowed to go home.
       - if: { flag: jerusalem_council_1996 }
         text: Jerusalem's council of rabbis, imams and priests has survived four years and six walkouts.
-      - if: { flag: jerusalem_marines_1996 }
-        text: American marines were in Jerusalem once, in 1996. Congress has not forgotten how it ended.
     context:
       whyNow: >-
         In Washington the summer is empty and the President is not running for anything. His envoys say that nobody in the region is ready. They have said so for as long as he has known them.

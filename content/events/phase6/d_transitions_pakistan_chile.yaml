@@ -91,9 +91,8 @@ events:
           path. No proposer is named. Rizvi explains why a takeover was not chosen: it "would have been difficult
           to justify" with elections announced.
         outcomeText: >-
-          A new chief martial law administrator speaks on television. The parties call protests, Washington
-          voices its disappointment, and a new period of military rule begins in Pakistan.
-        effects: { PAK.freedom: -6, PAK.stability: -4, relations.PAK:USA: -5 }
+          A new chief martial law administrator speaks on television. The parties call protests, and after a month people go back to work. The trains are on time, as they always are in the first year. Washington voices its disappointment and sends the next aid.
+        effects: { PAK.freedom: -8, PAK.stability: 3, relations.PAK:USA: -4 }
         setFlags: [pakistan_martial_law_1988]
       - id: a_year_for_the_judges
         label: 'Give the judges a year'

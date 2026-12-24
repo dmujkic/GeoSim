@@ -85,13 +85,11 @@ events:
         proposedBy: The Joint Chiefs of Staff
         plausibility: real
         outcomeText: >-
-          The bombers strike the sites, but not every missile is found. Soviet soldiers die in the raids, and
-          Moscow must answer.
-        effects: { world.tension: 15, world.nuclearRisk: 20, relations.SUN:USA: -30, CUB.stability: -20 }
+          The bombers strike the sites, but not every missile is found. Soviet soldiers and Cuban villagers die in the raids. For two nights Washington waits for the answer. Moscow threatens, protests, and in the end gives up the island rather than its own cities. An army lands, and Castro falls.
+        effects: { world.tension: 13, world.nuclearRisk: 14, relations.SUN:USA: -25, CUB.stability: -20, USA.stability: 4 }
         setFlags: [cuba_air_strike]
         startWar: { id: cuba_war, sides: [[USA], [CUB]], casualties: 20000 }
-        later:
-          - { in: 2m, endWar: cuba_war, setFlags: [castro_overthrown], clearFlags: [castro_cuba], setCountry: { CUB: { alignment: west, alignmentStrength: 40, government: provisional government } }, effects: { world.tension: -5, relations.CUB:USA: 20 } }
+        later: [{ in: 2m, endWar: cuba_war, setFlags: [castro_overthrown], clearFlags: [castro_cuba], setCountry: { CUB: { alignment: west, alignmentStrength: 40, government: "provisional government" } }, effects: { world.tension: -9, "relations.CUB:USA": 20, world.nuclearRisk: -9, CUB.stability: 8 } }]
         branches:
           - if: { var: relations.SUN:USA, lte: -45 }
             outcomeText: >-

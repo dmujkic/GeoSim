@@ -70,7 +70,6 @@ events:
           Truman later claimed he had sent an ultimatum, but no such document has been found. This option plays
           out what a real one might have done.
         outcomeText: >-
-          The troops leave, but the confrontation hardens attitudes in both capitals and makes later crises more
-          dangerous.
-        effects: { IRN.stability: 5, IRN.alignmentStrength: 10, world.tension: 5, world.nuclearRisk: 3, relations.SUN:USA: -15 }
+          The troops leave within three weeks. In Washington they conclude that firmness works, and in Moscow that one needs a bomb of one's own. Iran's government stays in office, and the oil goes on flowing west.
+        effects: { IRN.stability: 8, IRN.alignmentStrength: 10, USA.stability: 2, world.tension: 4, world.nuclearRisk: 2, relations.SUN:USA: -12, relations.IRN:USA: 10 }
         setFlags: [iran_ultimatum]
