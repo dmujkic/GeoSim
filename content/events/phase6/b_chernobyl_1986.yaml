@@ -26,6 +26,9 @@ events:
       evacuation zone was widened from 10 to 30 km, and about 135,000 people were eventually moved for good.
       Twenty-eight of the workers taken to hospital with acute radiation sickness died within three months.
     sources:
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1981–1988, Vol. V, Document 220'
+        url: https://history.state.gov/historicaldocuments/frus1981-88v05/d220
+        accessed: 2026-12-24
       - citation: 'National Security Archive, "Extraordinary Session of the CC CPSU Politburo", 28 April 1986 (working copy, translation)'
         url: https://nsarchive.gwu.edu/media/19491/ocr
         accessed: 2026-12-22
@@ -74,8 +77,8 @@ events:
       - id: ask_the_neighbours_for_help
         label: 'Ask abroad for help'
         description: 'Say little, but ring up Stockholm and Bonn tonight and ask how one puts out burning graphite.'
-        plausibility: speculative
-        plausibilityNote: 'Speculative as the first step; foreign doctors did come to Moscow within days.'
+        plausibility: real
+        plausibilityNote: 'Moscow did ask Stockholm and Bonn for help in the first days, quietly.'
         outcomeText: >-
           The Swedes and the Germans do not know either, but they ring up everybody who might. By the end of the week an American doctor is treating the firemen in a Moscow hospital. At home the people hear of the accident from foreign radio stations, and wonder why Stockholm was told before Kiev.
         effects: { SUN.stability: -6, SUN.economy: -3, relations.SUN:USA: 4, relations.DEU:SUN: 6, SUN.freedom: 1 }
