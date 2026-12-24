@@ -144,6 +144,9 @@ events:
       The United States arranged to resupply the garrisons, which brought an abrupt end to the bombardment.
       The two sides then shelled each other's garrisons on alternate days for twenty years.
     sources:
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1958–1960, Vol. XIX, Document 210'
+        url: https://history.state.gov/historicaldocuments/frus1958-60v19/d210
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Taiwan Straits Crises: 1954–55 and 1958"'
         url: https://history.state.gov/milestones/1953-1960/taiwan-strait-crises
         accessed: 2026-12-21
@@ -182,10 +185,10 @@ events:
       - id: fewer_soldiers
         label: 'Resupply them, and thin them out'
         description: 'Bring food and shells to the islands, and bring two thirds of the soldiers back on the same ships.'
-        plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibility: real
+        plausibilityNote: 'Washington wanted fewer soldiers there; in October 1958 Chiang agreed in principle, for a time when the shooting had stopped.'
         outcomeText: >-
-          Chiang protests, and then he counts his best divisions on the quay in Kaohsiung and is quite glad of them. The shelling goes on, on odd days only. On the even days the island's bakers go to work. Beijing has something to shoot at, and nobody much to hit.
+          Chiang protests, and then he counts his best divisions on the quay in Kaohsiung and is quite glad of them. The shelling goes on, on odd days only. On the even days the islanders mend their roofs. There are fewer soldiers now, and as many villagers as before.
         effects: { world.tension: -1, relations.TWN:USA: -5, TWN.military: 3, relations.CHN:USA: 2 }
         setFlags: [islands_thinned_1958, taiwan_1958_resupplied]
 

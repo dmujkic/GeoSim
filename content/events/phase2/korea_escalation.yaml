@@ -25,6 +25,9 @@ events:
       On 7 October, with UN authorization, UN forces followed South Korean troops north. They took Pyongyang and
       advanced toward the Yalu river.
     sources:
+      - citation: 'Wikipedia, "Relief of General Douglas MacArthur"'
+        url: https://en.wikipedia.org/wiki/Relief_of_Douglas_MacArthur
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Korean War"'
         url: https://en.wikipedia.org/wiki/Korean_War
         accessed: 2026-12-21
@@ -62,12 +65,12 @@ events:
         later:
           - { in: 10m, endWar: korean_war, setFlags: [korea_ceasefire_1951], effects: { world.tension: -2 } }
       - id: stop_short_of_china
-        label: 'Cross, but stop well short of China'
+        label: 'Cross, but only to the narrow waist'
         description: 'Take the north as far as its narrow waist, a hundred miles south of the Yalu, and tell Beijing where you will stop.'
         plausibility: speculative
-        plausibilityNote: 'Speculative as a decision; that such a line would have been wiser was said by many afterwards.'
+        plausibilityNote: 'Speculative; in history Washington at first allowed only Korean troops near the border, and MacArthur lifted the ban in October 1950.'
         outcomeText: >-
-          The army halts where the peninsula is narrowest. General MacArthur calls the line an invention of diplomats. In Beijing they read the message several times. Then they look at the general's other messages.
+          The order names a line where the peninsula is narrowest. General MacArthur calls it an invention of diplomats. His columns reach it, and some of them do not notice it. In Beijing they read Washington's message, and then they look at the map.
         effects: { PRK.stability: -18, KOR.stability: 5, world.tension: 1, relations.CHN:USA: 4 }
         setFlags: [korea_waist_line, korea_crossed_38th]
 
@@ -81,7 +84,7 @@ events:
     summary: American-led forces are advancing toward the Yalu, China's border. Mao Zedong must decide whether to send in Chinese troops.
     inYourWorld:
       - if: { flag: korea_waist_line }
-        text: 'The foreign troops have stopped at Korea''s narrow waist, a hundred miles from the river, and Washington has promised to go no further. Mao''s generals ask who will still remember that in spring.'
+        text: 'Washington has promised to stop at Korea''s narrow waist. The general''s spearheads are already beyond it, and Mao''s generals ask which of the two Americans they should believe.'
       - if: { flag: china_contacts }
         text: >-
           Because Washington kept contacts with the Communists open in 1949, Beijing has an American channel
@@ -203,12 +206,12 @@ events:
         setFlags: [korea_war_widened]
         addCasualties: { korean_war: 200000 }
       - id: rebuke_him
-        label: 'Rebuke him, and keep him'
+        label: 'Rebuke him once more, and keep him'
         description: 'Order him in writing to clear every sentence with Washington, and leave him his command.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative; Truman had already ordered in December 1950 that such statements be cleared, and MacArthur went on making them.'
         outcomeText: >-
-          The general thanks the President for his confidence and is silent for five weeks. Then a congressman reads out another of his letters. Truman has to dismiss him after all, in July, and now everyone asks why not in April.
+          The general thanks the President for his confidence and is silent until the end of May. Then a congressman reads out another of his letters. Truman has to dismiss him after all, in July, and now everyone asks why not in April.
         effects: { USA.stability: -6, world.tension: 1, world.nuclearRisk: 1 }
         setFlags: [macarthur_rebuked, macarthur_relieved]
 

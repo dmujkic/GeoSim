@@ -114,6 +114,9 @@ events:
       This did not happen. In real history the South held UN-observed elections in 1948, North Korea invaded
       on 25 June 1950, and the United States intervened under a UN command.
     sources:
+      - citation: 'Wikipedia, "Hungnam evacuation"'
+        url: https://en.wikipedia.org/wiki/Hungnam_evacuation
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Division of Korea"'
         url: https://en.wikipedia.org/wiki/Division_of_Korea
         accessed: 2026-12-21
@@ -150,9 +153,9 @@ events:
         label: 'Fetch the people out'
         description: 'Do not fight, but send every ship in Japan to Pusan and take whoever wants to go.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative; in December 1950 American ships did take about a hundred thousand civilians out of Hungnam.'
         outcomeText: >-
-          For five weeks the ships go back and forth. They were built for coal, and carry a hundred thousand people. Korea is united under Kim Il Sung. In Osaka and Hawaii whole streets smell of Korean cooking, and in the evenings somebody reads out lists of names.
+          All summer the ships go back and forth, and carry a hundred thousand people. When the last one leaves, the quay is still full. Korea is united under Kim Il Sung. In Osaka and Hawaii somebody reads out lists of names in the evenings.
         effects: { KOR.stability: -15, JPN.stability: -2, JPN.alignmentStrength: 5, USA.economy: -1, world.tension: 2 }
         setFlags: [korea_ships_1950, korea_unified_north]
         setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist }, PRK: { population: 28 } }

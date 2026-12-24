@@ -11,6 +11,8 @@ events:
       In your world no foreign army landed in Egypt. Nasser has kept the canal, and his prestige in the
       Arab world is growing. How should Washington meet him?
     inYourWorld:
+      - if: { flag: suez_court }
+        text: 'The Suez Canal is before the judges in The Hague, and the ships are sailing. In the Arab capitals people have noticed that one can win against London by waiting.'
       - if: { flag: suez_accepted }
         text: >-
           Britain accepted the takeover of the canal in 1956. To the Arab world, Nasser has beaten

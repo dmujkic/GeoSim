@@ -8,10 +8,10 @@ events:
     title: Nixon's war
     summary: Nixon expected to end the war within a year. Pressure on Hanoi and negotiation have brought no settlement. What next?
     inYourWorld:
+      - if: { flag: us_cities_rebuilt }
+        text: 'America is rebuilding its burnt cities. A foreman has written to the President that he would need the men who are in Vietnam.'
       - if: { flag: all_bombing_ended_1968 }
         text: 'The bombs on the North stopped in March 1968, and in Paris there has been a chair for everyone since May of that year. Hanoi has got used to both, and asks what else is on offer.'
-      - if: { flag: us_cities_rebuilt }
-        text: 'America has been rebuilding its burnt cities for some years. The foreman in Detroit has written to the President that he would need the men who are in Vietnam.'
       - if: { flag: tet_escalation }
         text: >-
           Johnson sent the generals the troops they asked for after Tet, and the war widened. Nixon has
@@ -34,6 +34,9 @@ events:
       escalation option and on 3 November gave his "silent majority" speech, rallying Americans to patience. He
       kept to his dual strategy of Vietnamization and negotiation.
     sources:
+      - citation: 'Wikipedia, "Charles Goodell"'
+        url: https://en.wikipedia.org/wiki/Charles_Goodell
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Ending the Vietnam War, 1969–1973"'
         url: https://history.state.gov/milestones/1969-1976/ending-vietnam
         accessed: 2026-12-22
@@ -67,11 +70,11 @@ events:
         setFlags: [vietnam_escalation_1969]
       - id: fixed_date
         label: 'Name a date, and leave'
-        description: 'Tell the country that the last American soldier will be home by the end of 1970.'
+        description: 'Tell the country that the last American combat troops will be home by the end of 1970.'
         plausibility: speculative
-        plausibilityNote: 'Speculative for Nixon; a bill of this kind was brought into the Senate in the autumn of 1969.'
+        plausibilityNote: 'Speculative for Nixon; Senator Charles Goodell was among those in his own party who called for a withdrawal.'
         outcomeText: >-
-          The date stands in every barracks. Hanoi has a calendar as well, and stops negotiating. Saigon recruits boys of seventeen. The troops come home, and are neither greeted nor blamed. The war goes on without them, in the evening news in third place.
+          The date is painted on a wall in every barracks. Hanoi can read as well, and stops negotiating. Saigon recruits boys of seventeen. The combat troops come home, and are neither greeted nor blamed. The war goes on without them, in the evening news in third place.
         effects: { USA.stability: 4, RVN.stability: -12, world.tension: -3, relations.KOR:USA: -6, relations.SUN:USA: 3 }
         setFlags: [us_date_1970, vietnamization]
 
@@ -142,9 +145,9 @@ events:
         setCountry: { CHN: { nuclear: false } }
       - id: dig_in
         label: 'Dig in'
-        description: 'No strike and no visit. Put forty divisions on the border, and make sure that every bush knows it.'
+        description: 'No strike and no visit. Put forty divisions on the border, and build fortifications.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative as the only answer; Moscow did move many divisions to the border in these years.'
         outcomeText: >-
           Concrete is poured from the Pamirs to Vladivostok. Villages are founded that have a tank as a monument and no school. The shooting stops, because neither side can see the other any more over the walls. The bill comes every year, and it is higher than the one for the whole of Africa.
         effects: { world.tension: 2, SUN.economy: -5, SUN.military: 3, relations.CHN:SUN: -8, world.nuclearRisk: 1 }
@@ -221,10 +224,10 @@ events:
         effects: { world.tension: 1, relations.DEU:USA: -3 }
         setFlags: [hallstein_kept]
       - id: trade_first
-        label: 'Trade first, maps later'
-        description: 'Open trade missions in Warsaw, Prague and Bucharest, sell pipes and lathes, and say nothing about borders.'
-        plausibility: real
-        plausibilityNote: 'Earlier governments in Bonn had set up such trade missions in Eastern Europe while they kept their legal position.'
+        label: 'Trade first, borders later'
+        description: 'Give the trade missions in the East more people and more credit, sell pipes and lathes, and say nothing about borders.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as a policy for 1970; Bonn already had trade missions in several Eastern countries.'
         outcomeText: >-
           The missions have no brass plates, and everyone knows where they are. The lathes run in Łódź and Brno. In Warsaw the Prime Minister is polite and points at the map on the wall every time. The Germans admire the frame.
         effects: { world.tension: -2, DEU.economy: 3, POL.economy: 2, relations.DEU:SUN: 5, relations.DEU:POL: 4 }

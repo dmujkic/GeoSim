@@ -10,7 +10,7 @@ events:
     summary: An American spy plane has photographed Soviet nuclear missile sites under construction in Cuba. What will Kennedy do?
     inYourWorld:
       - if: { flag: checkpoint_ours_first }
-        text: 'In Berlin a year ago Kennedy had his tanks roll back first. In Moscow some took it for good sense, and others for weakness. The others have sent the missiles.'
+        text: 'In Berlin a year ago Kennedy had his tanks roll back first. In Moscow some took it for good sense, and others for weakness. Both are looking at Cuba now.'
       - if: { flag: cuba_neighbours_asked }
         text: 'In 1960 Washington asked the states of the Americas what to do about Castro. They remember it now. When the President needs their votes for whatever he decides, he will have them by the evening.'
       - if: { flag: bay_of_pigs_cancelled }

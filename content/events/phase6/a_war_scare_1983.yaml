@@ -10,7 +10,7 @@ events:
     summary: NATO is rehearsing nuclear release in an exercise called Able Archer. Intercepts show Soviet fighter-bombers in East Germany being armed and put on alert. The American air force commander in Europe asks whether to raise the alert of real forces.
     inYourWorld:
       - if: { flag: one_warhead_1972 }
-        text: 'Since 1972 every rocket has carried only one warhead. Whoever strikes first would need two for each of the other''s. The officers on duty in Moscow have done that sum as well tonight.'
+        text: 'Since 1972 every intercontinental rocket has carried only one warhead. Whoever strikes first would need two for each of the other''s. The officers on duty in Moscow have done that sum as well tonight.'
       - if: { flag: missiles_counted_1979 }
         text: Since 1979 each side tells the other how many missiles it has. The officers on duty in Moscow know the number. They do not know what it means tonight.
       - if: { flag: missiles_frozen_1979 }
@@ -96,7 +96,7 @@ events:
     summary: Two years of talks in Geneva have failed, and the four-year deadline NATO set in 1979 has come. The Bundestag must vote on stationing American Pershing II and cruise missiles in West Germany.
     inYourWorld:
       - if: { flag: france_left_alliance }
-        text: 'France left the alliance altogether in 1966. In Bonn they are discussing missiles whose crews would have nobody behind them but the French, who are friendly and do not wish to be asked.'
+        text: 'France gave notice to the alliance in 1966 and has long been outside it. In Bonn they are discussing missiles whose crews would have nobody behind them but the French, who are friendly and do not wish to be asked.'
       - if: { flag: able_archer_escalated }
         text: >-
           Only weeks ago real alerts on both sides answered NATO's Able Archer exercise. Rumours of how close it
