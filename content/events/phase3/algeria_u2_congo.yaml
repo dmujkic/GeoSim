@@ -9,7 +9,7 @@ events:
     summary: The war in Algeria ties down half of France's army. President de Gaulle must say what future he offers Algeria.
     inYourWorld:
       - if: { flag: vietnam_voted_1956 }
-        text: 'Vietnam was allowed to vote in 1956, and France left with a band. In Algiers the settlers have written the date on the walls, as a warning.'
+        text: 'Vietnam was allowed to vote, and France went home. In Algiers the settlers have written the date on the walls, as a warning.'
     context:
       whyNow: >-
         Since 1955 the UN General Assembly has considered the Algerian question every year, and the FLN's
@@ -162,7 +162,7 @@ events:
     summary: The newly independent Congo is in chaos, and Prime Minister Patrice Lumumba has accepted Soviet help. What should Washington do?
     inYourWorld:
       - if: { flag: kenyatta_in_london }
-        text: 'In January London fetched Kenyatta from detention and let him speak. In Léopoldville Lumumba has asked why Brussels never thought of anything like that.'
+        text: 'In January London fetched Kenyatta from detention to its conference, and Brussels fetched Lumumba from prison to its own. Lumumba is prime minister now. Kenyatta is still waiting.'
       - if: { flag: un_wall_of_dates }
         text: 'The Congo''s date stood on a strip of paper on a wall in New York. Belgium kept it, and had prepared nothing else.'
       - if: { flag: lebanon_un_route }
@@ -210,6 +210,9 @@ events:
       Colonel Joseph Mobutu took power in a coup and ordered the Soviets out. Lumumba was arrested and was killed
       on 17 January 1961.
     sources:
+      - citation: 'Wikipedia, "Belgo-Congolese Round Table Conference"'
+        url: https://en.wikipedia.org/wiki/Belgo-Congolese_Round_Table_Conference
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Congo, Decolonization, and the Cold War, 1960–1965"'
         url: https://history.state.gov/milestones/1961-1968/congo-decolonization
         accessed: 2026-12-21

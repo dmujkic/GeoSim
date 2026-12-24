@@ -91,6 +91,9 @@ events:
       Senate passed the Gulf of Tonkin Resolution with two votes against and the House unanimously. It became
       the legal basis for the Johnson and Nixon administrations' conduct of the war.
     sources:
+      - citation: 'Wikipedia, "1964 in the Vietnam War"'
+        url: https://en.wikipedia.org/wiki/1964_in_the_Vietnam_War
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "U.S. Involvement in the Vietnam War: the Gulf of Tonkin and Escalation, 1964"'
         url: https://history.state.gov/milestones/1961-1968/gulf-of-tonkin
         accessed: 2026-12-22
@@ -141,7 +144,7 @@ events:
     summary: The South Vietnamese army is losing. Johnson's advisers propose bombing the North and sending American combat troops.
     inYourWorld:
       - if: { flag: geneva_again_1964 }
-        text: 'The second conference of Geneva sat for ten weeks and agreed on the seating plan and on Laos. About Vietnam the delegations want to talk again in spring. In Saigon hardly anyone believes that there will be a South by then.'
+        text: 'The new conference in Geneva sat for ten weeks and agreed on the seating plan. About Vietnam the delegations want to talk again in spring. In Saigon hardly anyone believes that there will be a South by then.'
       - if: { flag: nhu_sent_away }
         text: 'Diệm sent his brother away in 1963, because Washington wished it. He has governed Saigon alone since then, and asks before every request what it will cost him this time.'
       - if: { flag: diem_kept }

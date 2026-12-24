@@ -17,6 +17,9 @@ events:
     whatHappened: >-
       Real history did not reach this point outside the Cuban Missile Crisis.
     sources:
+      - citation: 'Wikipedia, "Treaty on Open Skies"'
+        url: https://en.wikipedia.org/wiki/Treaty_on_Open_Skies
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Cuban Missile Crisis, October 1962"'
         url: https://history.state.gov/milestones/1961-1968/cuban-missile-crisis
         accessed: 2026-12-21
@@ -46,9 +49,9 @@ events:
         label: 'Let each side look into the sheds'
         description: 'Offer inspections at once and without conditions: ten of theirs with us, ten of ours with them.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative; Eisenhower had offered in 1955 to let each side fly over the other, and Moscow had refused.'
         outcomeText: >-
-          A Soviet colonel is shown a bomber in Nebraska, and an American one a rocket behind the Urals. Both write long reports, and both reports say that the other side is just as tired. The alerts are called off in order, one airfield after another. In Omaha a colonel has left his gloves behind, and they are sent after him.
+          This time Moscow accepts, because it is as frightened as Washington. A Soviet colonel is shown a bomber in Nebraska, and an American one a rocket behind the Urals. Both write long reports, and both reports say that the other side is just as tired. The alerts are called off, one airfield after another.
         effects: { world.nuclearRisk: -8, world.tension: -5, relations.SUN:USA: 10, USA.military: -2, USA.stability: -3 }
         setFlags: [sheds_opened_1957]
 
@@ -92,11 +95,11 @@ events:
         setFlags: [soviet_reform_course]
       - id: one_table
         label: 'Call the allies to one table'
-        description: 'Let Warsaw, Budapest and Prague say in Moscow what they want, all of them, with the minutes taken.'
+        description: 'Let the allies say in Moscow what they want, all of them, with the minutes taken.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative; in history Moscow spoke with its allies one at a time.'
         outcomeText: >-
-          The meeting is planned for three days and lasts for two weeks. The Poles want coal prices, the Hungarians want their dead back, and the Czechs want lunch on time. The minutes have nine hundred pages. Nobody has got much. But everyone now knows what the others want, and that cannot be undone.
+          The meeting is planned for three days and lasts for two weeks. The Poles want better coal prices, and the Czechs want lunch on time. The Hungarians read out the names of people who were hanged, and nobody mentions lunch again that day. Nobody has got much. But everyone now knows what the others want, and that cannot be undone.
         effects: { SUN.stability: -3, SUN.freedom: 3, POL.stability: 4, HUN.stability: 4, world.tension: -2, POL.alignmentStrength: -4 }
         setFlags: [bloc_minutes_1956]
 
@@ -119,6 +122,9 @@ events:
     whatHappened: >-
       Real history did not reach this point in these years.
     sources:
+      - citation: 'Wikipedia, "Special Committee on Decolonization"'
+        url: https://en.wikipedia.org/wiki/Special_Committee_on_Decolonization
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Congo, Decolonization, and the Cold War, 1960–1965"'
         url: https://history.state.gov/milestones/1961-1968/congo-decolonization
         accessed: 2026-12-21
@@ -151,9 +157,9 @@ events:
         label: 'Let New York draw up the timetable'
         description: 'Ask the United Nations to set the dates, for all empires at once, and promise to keep them.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative; in November 1961 the United Nations did set up a committee of seventeen states for the end of the colonies, without the power to fix dates.'
         outcomeText: >-
-          A committee of seventeen states fills a wall with paper strips, one for each colony. Portugal does not send anyone. London sighs, because now it is the committee's fault. On the strips there are dates, and on the appointed mornings flags do go up, more punctually than anyone had thought.
+          A committee of seventeen states fills a wall with paper strips, one for each colony. Portugal does not send anyone. London sighs, because now it is the committee's fault. On the strips there are dates, and on most of the appointed mornings a flag does go up.
         effects: { world.decolonization: 8, GBR.stability: -1, FRA.stability: -2, world.tension: -1 }
         setFlags: [un_wall_of_dates]
 

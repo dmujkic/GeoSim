@@ -119,6 +119,9 @@ events:
       This did not happen. In real history Washington mediated, then limited its aid; in August 1949 it
       published the China White Paper, and on 1 October 1949 Mao proclaimed the People's Republic of China.
     sources:
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1949, Vol. VIII, Document 916'
+        url: https://history.state.gov/historicaldocuments/frus1949v08/d916
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Chinese Revolution of 1949"'
         url: https://history.state.gov/milestones/1945-1952/chinese-rev
         accessed: 2026-12-21
@@ -156,11 +159,11 @@ events:
           - { in: 2m, endWar: chinese_civil_war_us_backed, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 2, relations.CHN:USA: -110, relations.CHN:SUN: 70 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }
       - id: talk_to_mao
         label: 'Send somebody to Mao'
-        description: 'Stop the aid, help Chiang to Taiwan, and let the ambassador ask in Beijing what the new rulers want.'
+        description: 'Stop the aid, help Chiang to Taiwan, and let the American consul in Beijing ask what the new rulers want.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; in history ambassador John Leighton Stuart was invited to Beijing in the summer of 1949, and Washington told him not to go.'
+        plausibilityNote: 'Speculative; earlier that summer Mao had let ambassador John Leighton Stuart know that he would be welcome in Beijing, and Washington told him to go "under no circumstances".'
         outcomeText: >-
-          The ambassador was born in China and gets as far as the waiting room. He is given tea and a lecture, and then a list. Washington does not answer it, because the newspapers have heard of the tea. The list is filed. It will be found again in twenty years by a man who is looking for something else.
+          The consul gets as far as the waiting room. He is given cigarettes, a long talk about history, and then a list. Washington does not answer it, because the newspapers have heard of the visit. The list is filed, under "Miscellaneous".
         effects: { USA.stability: -10, world.tension: 2, relations.CHN:USA: 6 }
         setFlags: [mao_list_1949, china_aid_ended]
         later: [{ in: 2m, endWar: chinese_civil_war_us_backed, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 2, "relations.CHN:USA": -110, "relations.CHN:SUN": 70 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }]

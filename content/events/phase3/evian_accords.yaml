@@ -84,10 +84,10 @@ events:
         label: 'Divide the country'
         description: 'Break off, and prepare to keep the coast from Algiers to Oran for the settlers and those who fought for France.'
         plausibility: real
-        plausibilityNote: 'Alain Peyrefitte proposed such a partition in 1961; de Gaulle used it as a threat.'
+        plausibilityNote: 'Alain Peyrefitte proposed such a partition in 1961. De Gaulle asked him for a report on it, and was not convinced.'
         outcomeText: >-
           The delegations go home, and the trucks begin to roll. Families are moved across a line that existed yesterday only in a brochure. The OAS cheers and shoots all the same. By the end of the year half of the army is guarding a corridor, and France signs what had been ready in March.
-        effects: { FRA.stability: -8, FRA.economy: -5, DZA.stability: -8, world.tension: 1 }
-        setFlags: [algeria_divided_1961_late, algeria_sahara_dispute]
+        effects: { FRA.stability: -8, FRA.economy: -5, DZA.stability: -8, world.tension: 1, world.decolonization: -2 }
+        setFlags: [algeria_divided_1961_late]
         later: [{ in: 9m, endWar: algerian_war, setFlags: [evian_accords, algeria_independent], setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: "one-party state" } }, effects: { world.decolonization: 6, FRA.stability: -2 } }]
 

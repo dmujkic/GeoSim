@@ -136,6 +136,9 @@ events:
       This did not happen. In real history the airlift held West Berlin, and the North Atlantic Treaty was
       signed in 1949.
     sources:
+      - citation: 'Wikipedia, "Western Union (alliance)"'
+        url: https://en.wikipedia.org/wiki/Western_Union_(alliance)
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "North Atlantic Treaty Organization (NATO), 1949"'
         url: https://history.state.gov/milestones/1945-1952/nato
         accessed: 2026-12-21
@@ -170,7 +173,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative after the loss of Berlin; in history five countries had signed the Treaty of Brussels in March 1948.'
         outcomeText: >-
-          Five countries that have been occupied or bombed agree on a common staff. It has one telephone, and it stands in Fontainebleau. The weapons arrive, and with them instructions in English. In Bonn they ask who will defend them, and are told that this is being discussed.
+          The five countries of the Brussels treaty already have a common staff in Fontainebleau. Now it gets weapons, with instructions in English, and a second telephone. In Bonn they ask who will defend them, and are told that this is being discussed.
         effects: { world.tension: 1, FRA.stability: 2, GBR.economy: -3, DEU.alignmentStrength: -6, relations.FRA:GBR: 10 }
         setFlags: [europe_arms_itself, aid_without_alliance]
 

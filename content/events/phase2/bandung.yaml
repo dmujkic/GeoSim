@@ -7,10 +7,10 @@ events:
     title: The Bandung Conference
     summary: Twenty-nine Asian and African governments meet in Indonesia. Nehru wants them to stand apart from both Cold War blocs.
     inYourWorld:
+      - if: { flag: tito_sold_border }
+        text: 'Tito, who has not been invited, once closed a border for dollars and wheat. Several delegations have asked their ambassadors in Belgrade how much it was.'
       - if: { flag: delhi_carried_letters }
         text: 'India carried the letters that ended the war scare of the superpowers. Nehru does not mention it, and everyone else does.'
-      - if: { flag: tito_sold_border }
-        text: 'Tito once closed a border for dollars and wheat. The other guests tell the story with raised eyebrows, and then ask him how much it was.'
       - if: { flag: dutch_federal_states }
         text: 'The federation that the Dutch had built around the Indonesian Republic joined it in one evening. Sukarno tells the story to every delegation that still has a colonial power to deal with.'
       - if: { flag: india_transfer_1948 }

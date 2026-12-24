@@ -83,9 +83,9 @@ events:
         label: 'Sell the border'
         description: 'Close it, but only when Washington has paid, in dollars and in wheat.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative as an open bargain; in history Washington decided on aid in February 1949 and asked in return for an end to the help for the guerrillas.'
         outcomeText: >-
-          The negotiation takes place in a hotel in Bled, and the price rises whenever a shot is heard from Greece. In August the wheat arrives and the border shuts. The Greek commanders learn it from the frontier guards. Tito has learned that being in the middle can be paid for.
+          The negotiation takes place in a hotel in Bled, and the price rises every week. In August the wheat arrives and the border shuts. The Greek commanders learn it from the frontier guards. Tito has learned that being in the middle can be paid for.
         effects: { GRC.stability: 7, YUG.economy: 6, relations.SUN:YUG: -12, relations.USA:YUG: 8, world.tension: -1 }
         setFlags: [tito_sold_border, greek_border_closed]
 

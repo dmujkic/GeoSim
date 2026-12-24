@@ -102,7 +102,7 @@ events:
         label: 'Let Kenyatta come to the table'
         description: 'Accept majority rule, and bring the best-known prisoner of the colony from his house in the desert.'
         plausibility: speculative
-        plausibilityNote: 'Speculative as a British decision; the African delegates demanded his release, and he was freed in August 1961.'
+        plausibilityNote: 'Speculative as a British decision; in the Lords in March 1960 Lord Stansgate said that Britain would have to talk to Kenyatta in the end.'
         outcomeText: >-
           He arrives in London in a leather jacket and is silent for two days. On the third he talks about farms and about forgetting. The settlers had expected something else, and some of them unpack again. The governor finds that he has a dinner engagement.
         effects: { GBR.stability: -1, world.decolonization: 5 }
@@ -175,13 +175,17 @@ events:
         label: 'Let the Vietnamese vote'
         description: 'Offer elections in the whole country within a year, whoever wins them, and take the soldiers home.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative; the agreements of Geneva in 1954 promised such a vote for July 1956, and it was never held.'
         outcomeText: >-
-          The last French regiment leaves with a band. Ho Chi Minh wins the vote, and by more than was necessary. In the villages where there had been another opinion people have learned to keep it to themselves. In Paris the wine is cheaper than the war was.
+          The last French regiment leaves in the rain. Ho Chi Minh wins the vote, and by more than was necessary. In the villages where there had been another opinion people have learned to keep it to themselves, and many families are trying to get on a ship.
         effects: { FRA.stability: 2, FRA.economy: 5, world.tension: -2, relations.FRA:USA: -12 }
-        setFlags: [vietnam_voted_1956, indochina_fought_on]
-        later: [{ in: 24m, endWar: first_indochina_war, setFlags: [vietnam_united_communist], effects: { FRA.stability: -5, world.decolonization: 5, world.tension: 2 }, setCountry: { VNM: { alignment: east, alignmentStrength: 60, government: communist }, RVN: { alignment: east, alignmentStrength: 40, government: communist } } }]
-
+        setFlags: [vietnam_voted_1956]
+        later: [{ in: 12m, effects: { world.decolonization: 5 }, setFlags: [vietnam_united_communist], setCountry: { VNM: { alignment: east, alignmentStrength: 60, government: communist }, RVN: { alignment: east, alignmentStrength: 40, government: communist } } }]
+        endWar: first_indochina_war
+        branches:
+          - if: { flag: us_troops_indochina }
+            outcomeText: 'The last French regiment leaves in the rain, and the American divisions a month later. Ho Chi Minh wins the vote, and by more than was necessary. In the villages where there had been another opinion people have learned to keep it to themselves, and many families are trying to get on a ship.'
+            effects: { USA.stability: -4 }
   - id: korea_war_drags
     type: echo
     window: { from: 1956-03, to: 1956-03 }
@@ -233,12 +237,12 @@ events:
         label: 'Swap the line for a vote'
         description: 'Stop shooting where the armies stand, and promise all Koreans an election within ten years, under foreign eyes.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative; a vote in all of Korea was discussed at Geneva in 1954, and the two sides could not agree on who should watch over it.'
         outcomeText: >-
-          Both sides sign, because ten years are a long time. A commission of four neutral states moves into a hut between the lines and begins to print voting papers. It prints them every year. Rhee has himself photographed tearing one up. But nobody shoots, and the hut has a garden.
+          Washington, Beijing and Pyongyang sign, because ten years are a long time. Rhee does not. A commission of four neutral states moves into a hut between the lines and begins to print voting papers. Rhee has himself photographed tearing one up. But the shooting stops, and the commission prints new ones every year.
         effects: { world.tension: -5, USA.stability: 3, relations.KOR:USA: -14, KOR.stability: -2 }
         setFlags: [korea_vote_promised, korean_armistice_late]
-
+        endWar: korean_war
   - id: algeria_war_drags
     type: echo
     window: { from: 1961-06, to: 1961-06 }
@@ -298,11 +302,11 @@ events:
       - id: divide_algeria
         label: 'Divide the country'
         description: 'Keep Algiers, Oran and the coast between them, and let the FLN have the rest.'
-        plausibility: real
-        plausibilityNote: 'The deputy Alain Peyrefitte proposed such a partition in the summer of 1961, and Le Monde printed the plan.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; Prime Minister Debré named partition as a last resort in June 1961, and Alain Peyrefitte worked out a plan that August.'
         outcomeText: >-
           The map is drawn in Paris, and it looks tidy there. A million people live on the wrong side of the line, and set out. The columns meet on the same roads. After a year the line is held by the same soldiers who were to come home, and Paris gives up the coast as well.
-        effects: { FRA.stability: -8, FRA.economy: -4, DZA.stability: -10, world.tension: 1, relations.FRA:USA: -6 }
+        effects: { FRA.stability: -8, FRA.economy: -4, DZA.stability: -10, world.tension: 1, world.decolonization: -2, relations.FRA:USA: -6 }
         setFlags: [algeria_divided_1961]
         later: [{ in: 18m, endWar: algerian_war, setFlags: [algeria_independent], effects: { FRA.stability: -3, world.decolonization: 5 }, setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: "one-party state" } } }]
 

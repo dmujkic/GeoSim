@@ -94,8 +94,8 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          Tractors, stockings and a whole factory for tinned peaches go to Odessa. The unions in Detroit are for it, and the senator from Wisconsin is not. After a year there is work again. In Moscow people learn to read English from the peaches.
-        effects: { USA.economy: 4, SUN.economy: 3, USA.stability: -3, relations.SUN:USA: 8, world.tension: -2 }
+          Tractors, stockings and a whole factory for tinned peaches go to Odessa. The unions in Detroit are for it, and the senator from Wisconsin is not. After a year there is a little more work. In Moscow people learn to read English from the peaches.
+        effects: { USA.economy: 2, SUN.economy: 3, USA.stability: -3, relations.SUN:USA: 8, world.tension: -2 }
         setFlags: [us_sold_to_east_1950s]
 
   - id: colonial_revolt
@@ -141,11 +141,11 @@ events:
         setFlags: [independence_timetables]
       - id: give_to_the_un
         label: 'Hand the worst to the United Nations'
-        description: 'Keep the quiet colonies, and let New York govern the ones that are burning.'
+        description: 'Keep the quiet colonies, and let New York govern three of the ones that are burning.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative; the United Nations did watch over some territories, but the colonial powers went on governing them.'
         outcomeText: >-
-          The United Nations receive three territories, two of them with a railway. They send a Norwegian, an Indian and a great deal of paper. The shooting stops, because nobody knows whom to shoot at. In London the empire has become smaller, and the budget as well.
+          The United Nations receive three territories, two of them with a railway. They send a Norwegian, an Indian and a great deal of paper. The shooting dies down slowly, because there is a date now, and somebody to complain to. In London the empire has become smaller, and the budget as well.
         effects: { world.decolonization: 5, GBR.economy: 1, GBR.stability: -3, world.tension: -1 }
         setFlags: [colonies_given_to_un]
 

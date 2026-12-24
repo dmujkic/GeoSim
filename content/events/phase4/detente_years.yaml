@@ -62,11 +62,12 @@ events:
         label: 'Offer him terms'
         description: 'Recognise him, and let the ambassador say what America can live with: pay for the mines, no foreign bases.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative; the quarrel over what the American mines were worth was one of the first between the two governments.'
         outcomeText: >-
-          The ambassador and the president-elect meet in a friend's kitchen. Allende has the list read out twice. He agrees to one half, laughs at the other, and pours the wine himself. The copper mines are nationalised, and paid for over thirty years. In Washington some would have preferred an enemy.
+          After the vote in Congress the ambassador and the new president meet in a friend's kitchen. Allende has the list read out twice. He agrees to one half, laughs at the other, and pours the wine himself. The copper mines are nationalised, and paid for over thirty years. In Washington some would have preferred an enemy.
         effects: { relations.CHL:USA: 2, CHL.stability: 2, USA.economy: -1, USA.stability: -1 }
         setFlags: [chile_kitchen_terms, chile_result_accepted]
+        setCountry: { CHL: { government: socialist democracy, alignment: nonaligned, alignmentStrength: 30 } }
 
   - id: bangladesh_1971
     type: anchor
@@ -160,11 +161,11 @@ events:
         label: 'Get Mujib out first'
         description: 'Tell Islamabad that there will be no more dollars until the man who won the election is out of prison.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative; in history Mujib was released in January 1972, after Pakistan had lost the war.'
         outcomeText: >-
           The answer comes after nine days. Mujib is flown to London in a pullover that is not his. India wins the war all the same, and Bangladesh is born, with its elected leader at the airport and not in a cell. In Islamabad they have kept the receipt for the pullover.
         effects: { relations.IND:USA: 12, relations.PAK:USA: -20, PAK.stability: -16, IND.stability: 5, BGD.stability: 5 }
-        setFlags: [mujib_freed_early, bangladesh_independent, us_neutral_1971]
+        setFlags: [mujib_freed_early, bangladesh_independent]
         setCountry: { BGD: { government: "parliamentary republic", alignment: nonaligned, alignmentStrength: 30 } }
 
   - id: nixon_china
@@ -177,10 +178,10 @@ events:
     title: An opening to Beijing
     summary: Through a secret channel, Beijing has signalled interest in high-level talks. Should Nixon send Kissinger in secret?
     inYourWorld:
+      - if: { flag: mao_list_1949 }
+        text: 'In an archive somebody has found the list that an American consul was given in Beijing in 1949. The first point is Taiwan. It is still the first point.'
       - if: { flag: ussuri_concrete }
         text: 'For two years the Soviet Union has been pouring concrete along the Chinese border. Zhou Enlai has let it be known that he would like to speak to somebody who does not live behind it.'
-      - if: { flag: mao_list_1949 }
-        text: 'In an archive somebody has found the list that Mao gave to an American ambassador in 1949. The first point is Taiwan. It is still the first point.'
       - if: { flag: se_asia_troops_thailand }
         text: >-
           American troops have guarded Thailand since 1968, facing a communist Vietnam across Laos. Beijing
@@ -267,9 +268,9 @@ events:
         label: 'Two Chinas in New York'
         description: 'Offer Beijing a seat in the United Nations, and keep Taipei in its own.'
         plausibility: real
-        plausibilityNote: 'Washington did propose this at the United Nations in the autumn of 1971.'
+        plausibilityNote: 'Washington did propose this in the autumn of 1971, alongside Kissinger''s trips to Beijing.'
         outcomeText: >-
-          Taipei says never, and Beijing says never. It is the first thing they have agreed on since 1945. The General Assembly votes in October, and only one China is left in the hall. Washington has offended both, and has a chair over.
+          Beijing says never, and Taipei says it through its teeth. The General Assembly votes in October, and only one China is left in the hall. Washington has offended both, and has a chair over.
         effects: { relations.CHN:USA: 3, relations.TWN:USA: -8, world.tension: 0, USA.stability: -1 }
         setFlags: [two_chinas_1971, china_slow_talks]
 
@@ -370,7 +371,7 @@ events:
         label: 'One rocket, one warhead'
         description: 'Sign, but only if both sides give up rockets that carry several warheads.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; a ban on multiple warheads was discussed at the time, and later regretted.'
+        plausibilityNote: 'Speculative; the treaty of 1972 left multiple warheads out.'
         outcomeText: >-
           Moscow has none of them yet and suspects a trick, because Washington has. It takes until November. Then it is signed, with inspectors who may count but not touch. In California a hall full of nose cones is sold as a restaurant. Later it will turn out that this was the cheapest sentence in the whole treaty.
         effects: { world.nuclearRisk: -9, world.tension: -5, relations.SUN:USA: 12, USA.military: -4, USA.stability: -4 }
