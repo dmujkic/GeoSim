@@ -192,7 +192,7 @@ events:
       This is a speculative variant. In 1947 and 1948 plans for one shared state, for two states and for a UN trusteeship were all on the table in real
       history, and people still disagree about which of them could have worked.
     whatHappened: >-
-      This did not happen. Israel was proclaimed on 14 May 1948, and Arab armies invaded the next day. More than 700,000 Palestinians fled or were driven out in the war, and more than 6,000 Israelis were killed. In the following years hundreds of thousands of Jews left the Arab countries, many of them driven out. In September 1993 Israel and the PLO recognised each other and agreed on Palestinian self-government in parts of the West Bank and Gaza.
+      This did not happen. Israel was proclaimed on 14 May 1948, and Arab armies invaded the next day. More than 700,000 Palestinians fled or were driven out in the war. About 6,000 Israelis were killed, and between 5,000 and 20,000 Arabs. In the following years hundreds of thousands of Jews left the Arab countries. Some went by choice, and many fled or were driven out. In September 1993 Israel and the PLO recognised each other and agreed on Palestinian self-government in parts of the West Bank and Gaza.
     sources:
       - citation: 'Wikipedia, "1948 Palestine war"'
         url: https://en.wikipedia.org/wiki/1948_Palestine_war
@@ -221,8 +221,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; a minority of the UN's committee on Palestine proposed a federal state in 1947.
         outcomeText: >-
-          The flag has two languages on it, and the new parliament needs four months to choose a speaker. There are riots in Jaffa and Hebron. The blue helmets go home. Children who sit in different schools learn the same map, and each side counts the other's children.
-        effects: { world.tension: 0, world.decolonization: 3, relations.EGY:USA: 5 }
+          The flag has two languages on it, and the new parliament needs four months to choose a speaker. In riots in Jaffa and Hebron some eighty people are killed, Arabs and Jews, and thousands of families move to where their own people are the majority. The blue helmets go home. Children who sit in different schools learn the same map, and each side counts the other's children.
+        effects: { world.tension: 0, world.decolonization: 3, relations.EGY:USA: 3, ISR.freedom: 8, ISR.stability: -3 }
         setFlags: [palestine_one_state_1993]
         setCountry: { ISR: { government: shared government of two peoples } }
       - id: two_states
@@ -233,7 +233,7 @@ events:
         outcomeText: >-
           The map is redrawn, and tens of thousands of Arabs and Jews lose their homes to it, some with papers and some with nothing. By winter there are two governments in one small
           country, and American engineers are building a road between the halves of each.
-        effects: { world.tension: 0, world.decolonization: 3, relations.EGY:USA: -5 }
+        effects: { world.tension: 0, world.decolonization: 3, relations.EGY:USA: -3, ISR.freedom: 8, ISR.stability: -3 }
         setFlags: [palestine_two_states_1993]
         setCountry: { ISR: { government: two elected governments } }
       - id: renew
