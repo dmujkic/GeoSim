@@ -22,6 +22,9 @@ transition:
     CHN: { alignmentStrength: 80 }
   # RVN, the south of Vietnam, joins in this phase; where France recognised a united Vietnam in 1946 it is part of that state.
   conditional:
+    # Undivided India counts the people of Pakistan and Bangladesh as its own (never in history).
+    - if: { flag: india_united }
+      setCountry: { IND: { population: 405 } }
     - if: { flag: vietnam_independent }
       setCountry:
         RVN: { alignment: nonaligned, alignmentStrength: 30, government: communist }

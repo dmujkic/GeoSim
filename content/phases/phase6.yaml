@@ -19,6 +19,9 @@ transition:
   effects: { CHN.stability: 15, CHN.economy: 2, PAK.freedom: -20, HUN.stability: 25 }
   # Chun Doo-hwan's coup was South Korea's; a Korea united under the communist North (phase 2) has no such coup.
   conditional:
+    # Undivided India counts the people of Pakistan and Bangladesh as its own (never in history).
+    - if: { flag: india_united }
+      setCountry: { IND: { population: 861 } }
     - if: { not: { flag: korea_unified_north } }
       effects: { KOR.freedom: -10 }
       setCountry:

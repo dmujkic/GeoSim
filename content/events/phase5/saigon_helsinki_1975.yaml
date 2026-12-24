@@ -146,11 +146,6 @@ events:
       - if: { flag: small_state_mediated }
         text: >-
           Another country has already brought the great powers to a table in your world. The delegates know each other, and some of them know each other's children.
-      - if: { flag: hallstein_kept }
-        text: >-
-          Bonn never signed treaties with Moscow and Warsaw in your world, and still refuses to recognise
-          Europe's postwar borders. The Final Act's clauses on frontiers must do the work Bonn refused, and its
-          delegates fight every word of them.
       - if: { all: [{ flag: bloc_tightened_1960s }, { not: { flag: bloc_loosened_1970s } }, { not: { flag: bloc_tightened_1970s } }] }
         text: >-
           Moscow purged its doubters and tightened its grip on its allies in the 1960s. Eastern Europe's
@@ -171,10 +166,6 @@ events:
         text: >-
           Neutral Germany signed away its claim to the lands beyond the Oder and Neisse in 1970. The Final
           Act's clauses on frontiers only repeat what Berlin has already promised.
-      - if: { flag: neutral_germany_border_open }
-        text: >-
-          Neutral Germany still calls its border with Poland provisional. The clauses on frontiers are the
-          hardest in the whole Final Act, and Warsaw will not sign without them.
     context:
       whyNow: >-
         Talks that began in Helsinki in 1972 and continued in Geneva from 1973 have produced a Final Act, to be

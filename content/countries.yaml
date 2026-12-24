@@ -16,11 +16,11 @@ countries:
   - { id: ISR, name: Israel }
   - { id: EGY, name: Egypt, capital: { name: Cairo, point: [31.24, 30.04] } }
   - { id: IND, name: India, capital: { name: Delhi, point: [77.21, 28.61] } }
-  - { id: PAK, name: Pakistan, capital: { name: Islamabad, point: [73.05, 33.68] } }
+  - { id: PAK, name: Pakistan, goneWith: [india_united], capital: { name: Islamabad, point: [73.05, 33.68] } }
   - { id: CHN, name: China, capital: { name: "China's capital", point: [116.4, 39.9] } }
   - { id: JPN, name: Japan, capital: { name: Tokyo, point: [139.69, 35.69] } }
-  - { id: KOR, name: South Korea, goneWith: [korea_unified_north], capital: { name: Seoul, point: [126.98, 37.57] } }
-  - { id: PRK, name: North Korea, goneWith: [korea_unified_south], capital: { name: Pyongyang, point: [125.75, 39.02] } }
+  - { id: KOR, name: South Korea, renamed: [{ ifFlag: korea_unified_south, name: Korea }], goneWith: [korea_unified_north], capital: { name: Seoul, point: [126.98, 37.57] } }
+  - { id: PRK, name: North Korea, renamed: [{ ifFlag: korea_unified_north, name: Korea }], goneWith: [korea_unified_south], capital: { name: Pyongyang, point: [125.75, 39.02] } }
   - { id: VNM, name: Vietnam, capital: { name: Hanoi, point: [105.85, 21.03] } }
   - { id: IDN, name: Indonesia, capital: { name: Jakarta, point: [106.85, -6.21] } }
   - { id: TWN, name: Taiwan, fromPhase: 2, capital: { name: Taipei, point: [121.56, 25.04] } }
@@ -31,7 +31,7 @@ countries:
   - { id: GHA, name: Ghana, fromPhase: 3, capital: { name: Accra, point: [-0.19, 5.6] } }
   - { id: COD, name: Congo, fromPhase: 3, capital: { name: Kinshasa, point: [15.31, -4.32] } }
   - { id: DZA, name: Algeria, fromPhase: 3, capital: { name: Algiers, point: [3.06, 36.75] } }
-  - { id: BGD, name: Bangladesh, fromPhase: 4, capital: { name: Dhaka, point: [90.41, 23.81] } }
+  - { id: BGD, name: Bangladesh, goneWith: [india_united], fromPhase: 4, capital: { name: Dhaka, point: [90.41, 23.81] } }
   - { id: CHL, name: Chile, fromPhase: 4, capital: { name: Santiago, point: [-70.65, -33.45] } }
   - { id: AFG, name: Afghanistan, fromPhase: 5, capital: { name: Kabul, point: [69.17, 34.53] } }
   - { id: AGO, name: Angola, fromPhase: 5, capital: { name: Luanda, point: [13.23, -8.84] } }

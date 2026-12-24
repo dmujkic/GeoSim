@@ -4,7 +4,7 @@ events:
     window: { from: 1986-10, to: 1986-10 }
     location: { point: [-21.94, 64.15] }
     decider: USA
-    requires: { flag: gorbachev_leader }
+    requires: { all: [{ flag: gorbachev_leader }, { not: { flag: salt_delayed } }] }
     title: Reykjavík
     summary: In a house in Iceland's capital, Reagan and Gorbachev are talking about getting rid of nuclear weapons altogether. One condition stands in the way. Will Reagan confine his missile defence to the laboratory?
     inYourWorld:

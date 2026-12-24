@@ -8,7 +8,9 @@ events:
     summary: Shipyard workers in Gdańsk and Szczecin are on strike and demand unions free of party control. Poland's leaders meet to decide whether to sign or to crush them.
     inYourWorld:
       - if: { flag: helsinki_without_germans }
-        text: The Final Act of Helsinki was signed in 1975 without the Germans. The strikers have a copy. They say that Poland's borders are safe on paper now, and Poland's workers ought to be too.
+        text: The Final Act of Helsinki was signed in 1975 without the Germans. The strikers have a copy. They say that thirty-odd states have promised to respect Poland's borders, and one could promise to respect its workers.
+      - if: { flag: helsinki_only_coffee }
+        text: In 1975 all of Europe drank coffee in Helsinki and signed nothing. The strikers have asked for a room with a table and no coffee.
       - if: { flag: helsinki_aunts }
         text: The page on aunts and newspapers that was signed in Helsinki in 1975 hangs at the gate of the shipyard. Somebody has underlined the word newspapers.
     context:
