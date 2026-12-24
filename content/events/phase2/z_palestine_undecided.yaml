@@ -1,0 +1,80 @@
+# 0.30.0: a Palestine in which no state was proclaimed in 1948.
+events:
+  - id: palestine_port_1950
+    slot: palestine_1950
+    type: variant
+    window: { from: 1950-11, to: 1950-11 }
+    location: { country: ISR, point: [35.0, 32.82] }
+    decider: USA
+    requires: { not: { flag: israel_founded } }
+    title: 'Who may land?'
+    summary: >-
+      No state has been proclaimed in Palestine in your world. The British have gone, and the United Nations
+      are trying to govern. In camps in Europe and on Cyprus tens of thousands of Jews who survived the
+      murder of their families want to go there. The Arabs, two thirds of the country, fear that they will
+      become strangers at home. Who may land in Haifa?
+    context:
+      whyNow: >-
+        Both sides are right about what has been done to them, and neither did it to the other. The United
+        Nations have a harbour master, eleven hundred soldiers and no law on immigration. Washington pays
+        most of the bill and therefore gets most of the letters.
+      actors: ['the survivors in the camps', 'the Arab Higher Committee', 'the Jewish Agency']
+    historiansDebate: >-
+      In 1946 a British and American committee recommended letting a hundred thousand Jewish survivors into
+      Palestine at once, and founding neither a Jewish nor an Arab state. Some see in this a chance that was
+      missed, others a plan that would have pleased nobody for long.
+    whatHappened: >-
+      This did not happen. Israel was proclaimed on 14 May 1948 and opened its gates to Jews from
+      everywhere. In the war around its foundation about 700,000 Palestinian Arabs fled or were driven out,
+      and most were never allowed back. In the following years hundreds of thousands of Jews left the Arab
+      countries, many of them under pressure or in fear. Most went to Israel.
+    sources:
+      - citation: 'Wikipedia, "United Nations Partition Plan for Palestine"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Partition_Plan_for_Palestine
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Anglo-American Committee of Inquiry"'
+        url: https://en.wikipedia.org/wiki/Anglo-American_Committee_of_Inquiry
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Nakba"'
+        url: https://en.wikipedia.org/wiki/Nakba
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Jewish exodus from the Muslim world"'
+        url: https://en.wikipedia.org/wiki/Jewish_exodus_from_the_Muslim_world
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: a_hundred_thousand
+        label: 'Let a hundred thousand in'
+        description: 'All of them within a year, the sick and the old first, and then a pause.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; the British and American committee of 1946 recommended this number.'
+        outcomeText: >-
+          For a year a ship comes in nearly every day. People kiss the quay, and others stand at the fence
+          and count them. In Jaffa and Haifa there are three days of riots in the spring, and more than two
+          hundred people are killed, Arabs and Jews. At the end of the year the port is closed as announced.
+          On Cyprus the camps are empty.
+        effects: { ISR.stability: -5, ISR.economy: 5, relations.EGY:USA: -10, USA.stability: 3, world.tension: 2 }
+        setFlags: [palestine_hundred_thousand]
+      - id: other_doors
+        label: 'Open other doors'
+        description: 'America, Britain and France take the survivors in themselves, without a quota, and Palestine takes only a few.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; the American law of 1948 on displaced persons was much narrower.'
+        outcomeText: >-
+          Forty thousand land in New York that winter, and more in Marseille and Harwich. Many are glad, and
+          some say that they had been asked where they wanted to go and answered something else. In
+          Palestine the Arab villages are calmer. In the Jewish towns the flags hang at half mast, and in
+          the kibbutzim they learn to bring people ashore at night.
+        effects: { ISR.stability: 3, USA.stability: -5, USA.economy: 1, relations.EGY:USA: 10, world.tension: 0 }
+        setFlags: [survivors_other_doors]
+      - id: one_number
+        label: 'Fix one number a year together'
+        description: 'A commission of three Arabs, three Jews and a Swede decides how many may come, and who may sell land.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Judah Magnes and others proposed an understanding on numbers.'
+        outcomeText: >-
+          The first number is agreed after nineteen meetings. It is twelve thousand, and both sides call it
+          a crime. Two members of the commission are shot, one from each side and each by his own. Their
+          successors take their seats. The number is announced every January, and people bet on it.
+        effects: { ISR.stability: 0, ISR.freedom: 3, USA.economy: -1, relations.EGY:USA: 2, world.tension: 0 }
+        setFlags: [palestine_number_a_year]

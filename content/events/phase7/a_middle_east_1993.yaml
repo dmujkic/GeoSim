@@ -167,6 +167,17 @@ events:
     summary: >-
       In your world no Jewish state was proclaimed in 1948, and Palestine's future was never settled. Now its Arabs and Jews
       ask the United Nations for an answer. Washington's vote will count for most.
+    inYourWorld:
+      - if: { flag: palestine_railway_governor }
+        text: 'There has never been a vote in Palestine. The trains run well.'
+      - if: { flag: palestine_districts }
+        text: 'Eleven districts have governed themselves since 1959, under a council that is good at stamps. Both peoples know how to run a town. Neither has ever run the whole.'
+      - if: { flag: palestine_offices_1988 }
+        text: 'Since 1988 Arabs and Jews have run the police, the taxes and the schools themselves. Some offices are shared, and some have two doors.'
+      - if: { flag: palestine_songs_forbidden }
+        text: 'The uprising of 1987 was put down, and its songs were forbidden. They have been sung at every school leaving party since then.'
+      - if: { flag: palestine_clock_1993 }
+        text: 'In 1987 the United Nations named this summer as the end of their mission. The clock in the corridor in New York shows nine days.'
     context:
       whyNow: >-
         For more than forty years committees, truces and mandates have been renewed in New York, because nobody could agree on anything

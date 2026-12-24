@@ -1,0 +1,84 @@
+# 0.30.0: a Palestine in which no state was proclaimed in 1948.
+events:
+  - id: palestine_assembly_1959
+    slot: palestine_1959
+    type: variant
+    window: { from: 1959-04, to: 1959-04 }
+    location: { country: ISR, point: [35.21, 31.78] }
+    decider: USA
+    requires: { not: { flag: israel_founded } }
+    title: 'A house for two peoples'
+    summary: >-
+      Palestine has been governed by the United Nations for ten years, by men who are homesick. Its Arabs
+      and Jews pay the same taxes and read different newspapers. A committee in New York has three plans for
+      letting them govern themselves. Washington is to say which of them it will pay for.
+    inYourWorld:
+      - if: { flag: palestine_hundred_thousand }
+        text: 'Since the ships of 1951 the two peoples are nearly equal in number. Each has had its own census made, and in each it is a little ahead.'
+      - if: { flag: survivors_other_doors }
+        text: 'The survivors of the camps went to New York, Marseille and London. In the Jewish towns of Palestine they are missed in every calculation, and written to every week.'
+      - if: { flag: palestine_number_a_year }
+        text: 'A commission of Arabs and Jews has fixed the number of immigrants every January for eight years. It has seven members, and has become the only body in the country that everybody hates equally.'
+    context:
+      whyNow: >-
+        The governor is leaving, and nobody wants to succeed him. In both peoples there are men who have
+        learned to wait and men who have learned to shoot. The three plans have one thing in common: each
+        has been rejected once before.
+      actors: ['the United Nations governor', 'Martin Buber', 'the mayors of Nablus and Tel Aviv']
+    historiansDebate: >-
+      Could Arabs and Jews have shared one state? A small group around Judah Magnes and Martin Buber
+      believed it, and a minority of the committee of 1947 proposed a federation. Most historians think that
+      hardly anyone on either side was ready for it. In this world they have had ten years more.
+    whatHappened: >-
+      This did not happen. In 1947 a majority of the United Nations committee recommended two states, and a
+      minority, India, Iran and Yugoslavia, a federal state with Jerusalem as its capital. The General
+      Assembly voted for partition. After the war of 1948 Israel held more land than the plan had given it,
+      Jordan the West Bank and Egypt the Gaza Strip.
+    sources:
+      - citation: 'Wikipedia, "United Nations Special Committee on Palestine"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Special_Committee_on_Palestine
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Ihud"'
+        url: https://en.wikipedia.org/wiki/Ihud
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Judah Leon Magnes"'
+        url: https://en.wikipedia.org/wiki/Judah_Leon_Magnes
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: cantons
+        label: 'A federation of districts'
+        description: 'Eleven districts with their own schools and police, and a small council above them.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; a minority of the committee proposed a federation in 1947.'
+        outcomeText: >-
+          Five districts are Arab, five are Jewish, and one is Jerusalem. Whoever lives in the wrong one
+          learns to be polite or moves. The council decides about ports, roads and stamps. It meets every
+          Thursday, and in the third year it agrees on a stamp. There is an olive tree on it, seen from both
+          sides.
+        effects: { ISR.stability: 5, ISR.freedom: 5, ISR.economy: 2, USA.economy: -1, world.tension: -1 }
+        setFlags: [palestine_districts]
+      - id: equal_seats
+        label: 'One parliament, with equal seats'
+        description: 'Sixty Arabs and sixty Jews, whatever the census says, and no law without a majority in both halves.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Magnes argued for equal shares, whatever the numbers.'
+        outcomeText: >-
+          The Arabs say that they are more, and the Jews that they have been fewer everywhere for long
+          enough. Both take their seats. Hardly any law is passed, and nobody is outvoted. In the corridors
+          people meet who have shot at each other. In the villages it is said that the sixty over there have
+          been bought by the sixty over here.
+        effects: { ISR.stability: -2, ISR.freedom: 10, relations.EGY:USA: 3, world.tension: 0 }
+        setFlags: [palestine_equal_seats]
+      - id: governor_stays
+        label: 'Find a new governor'
+        description: 'Neither people wants what the other one can accept. Ten more years, more schools, and fewer promises.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The new governor is a Canadian who has built railways. The trains run between Haifa and Gaza, with
+          Arab and Jewish conductors, and everyone complains about him together. There are few shots. The
+          young people of both sides leave school with good marks, and there is nothing that they can vote
+          for.
+        effects: { ISR.stability: 3, ISR.economy: 6, ISR.freedom: -4, USA.economy: -1, world.tension: 0 }
+        setFlags: [palestine_railway_governor]

@@ -83,6 +83,8 @@ events:
     summary: >-
       In your world nobody has ever settled who guards Jerusalem. Less than three years after the last decision on Palestine there is shooting around its holy places, and both sides ask America to act.
     inYourWorld:
+      - if: { flag: palestine_districts }
+        text: 'In the federation of 1959 Jerusalem was the eleventh district, the one that belonged to nobody. It still thinks so.'
       - if: { flag: palestine_one_state_1993 }
         text: The single state of 1993 has one parliament and two police forces. Each guards its own half of the city.
       - if: { flag: palestine_two_states_1993 }
