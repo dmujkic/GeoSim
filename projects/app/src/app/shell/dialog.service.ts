@@ -1,7 +1,7 @@
 import { DOCUMENT, DestroyRef, Injectable, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
 import type { TimelineImport } from '../saves/save.service';
 
-export type DialogRequest = { kind: 'settings' } | { kind: 'about' } | { kind: 'restore' } | { kind: 'codex'; entryId: string | null } | { kind: 'countries' } | { kind: 'country'; countryId: string } | { kind: 'notice'; title: string; message: string } | { kind: 'import'; pending: TimelineImport };
+export type DialogRequest = { kind: 'settings' } | { kind: 'about' } | { kind: 'restore' } | { kind: 'codex'; entryId: string | null } | { kind: 'countries' } | { kind: 'family' } | { kind: 'country'; countryId: string } | { kind: 'notice'; title: string; message: string } | { kind: 'import'; pending: TimelineImport };
 
 /** Which dialog is open. Only one at a time; opening another replaces it. */
 @Injectable({ providedIn: 'root' })

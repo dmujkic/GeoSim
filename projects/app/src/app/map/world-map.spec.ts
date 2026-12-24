@@ -124,4 +124,42 @@ describe('WorldMap', () => {
     expect(edge[0]! + 240).toBeLessThanOrEqual(960);
     expect(edge[1]! + 125).toBeLessThanOrEqual(500);
   });
+
+  it('shows wars and countries in trouble, in the picture, in the legend and in words', async () => {
+    const { fixture, el } = await render();
+    expect(el.querySelectorAll('.sign').length).toBe(0);
+    fixture.componentRef.setInput('signs', [
+      { id: 'w', kind: 'war', text: 'The war in Korea', point: [127, 38] },
+      { id: 'DEU', kind: 'trouble', text: 'Germany is close to falling apart', point: [127, 38] },
+    ]);
+    await fixture.whenStable();
+    const signs = [...el.querySelectorAll('svg[role="img"] .sign')];
+    expect(signs.map((g) => g.querySelector('title')?.textContent)).toEqual(['The war in Korea', 'Germany is close to falling apart']);
+    expect(new Set(signs.map((g) => g.getAttribute('transform'))).size).toBe(2);
+    expect(el.querySelector('.legend')?.textContent).toMatch(/War\s+Close to falling apart/);
+    expect(el.querySelector('svg[role="img"]')?.getAttribute('aria-label')).toBe('World map. The war in Korea. Germany is close to falling apart');
+  });
+
+  it('outlines what has changed and fades from the old side to the new one', async () => {
+    const { fixture, el } = await render();
+    const world = createWorld(testContent, 1);
+    fixture.componentRef.setInput('previous', { ...world, countries: { ...world.countries, USA: { ...world.countries['USA']!, alignment: 'nonaligned' } } });
+    fixture.componentRef.setInput('changed', ['USA']);
+    await fixture.whenStable();
+    expect([...el.querySelectorAll('.unit.changed')].map((p) => p.querySelector('title')?.textContent)).toEqual(['United States of America']);
+    expect([...el.querySelectorAll('.was')].map((p) => p.getAttribute('class'))).toEqual(['was bloc-nonaligned']);
+  });
+
+  it('moves to what it should show, and back again', async () => {
+    const { fixture, el } = await render();
+    const scale = () => Number(/scale\(([\d.]+)\)/.exec(el.querySelector('svg[role="img"] > g')?.getAttribute('transform') ?? '')?.[1] ?? 1);
+    fixture.componentRef.setInput('show', [[15, 50]]);
+    await vi.waitFor(() => { fixture.detectChanges(); expect(scale()).toBe(2.7); }, { timeout: 3000 });
+    fixture.componentRef.setInput('show', []);
+    await vi.waitFor(() => { fixture.detectChanges(); expect(scale()).toBe(1); }, { timeout: 3000 });
+    // Places at both ends of the world: nothing to come closer to.
+    fixture.componentRef.setInput('show', [[-100, 40], [140, 35]]);
+    await fixture.whenStable();
+    expect(scale()).toBe(1);
+  });
 });

@@ -11,7 +11,8 @@ start: 1963-01
 end: 1972-12
 # Changes by 1963 that phase 3 has no events for, applied when a world continues from phase 3.
 transition:
-  effects: { JPN.economy: 10, DEU.economy: 5, ITA.economy: 5 }
+  # Hungary under Kádár had become quiet again; the great amnesty came in 1963.
+  effects: { JPN.economy: 10, DEU.economy: 5, ITA.economy: 5, HUN.stability: 20 }
   setCountry:
     FRA: { nuclear: true }
     PAK: { government: military rule }
@@ -57,7 +58,7 @@ historicalStart:
     TWN: { stability: 35, economy: 15, military: 30, freedom: 10, alignment: west, alignmentStrength: 75, government: one-party nationalist, population: 12, nuclear: false }
     GTM: { stability: 35, economy: 15, military: 10, freedom: 20, alignment: west, alignmentStrength: 50, government: military dictatorship, population: 4.4, nuclear: false }
     RVN: { stability: 25, economy: 10, military: 10, freedom: 15, alignment: west, alignmentStrength: 50, government: authoritarian, population: 15, nuclear: false }
-    HUN: { stability: 0, economy: 20, military: 15, freedom: 0, alignment: east, alignmentStrength: 90, government: communist, population: 10, nuclear: false }
+    HUN: { stability: 20, economy: 20, military: 15, freedom: 0, alignment: east, alignmentStrength: 90, government: communist, population: 10, nuclear: false }
     CUB: { stability: 40, economy: 15, military: 10, freedom: 15, alignment: east, alignmentStrength: 50, government: revolutionary government, population: 7.3, nuclear: false }
     GHA: { stability: 50, economy: 15, military: 5, freedom: 35, alignment: nonaligned, alignmentStrength: 20, government: parliamentary democracy, population: 7.5, nuclear: false }
     COD: { stability: 30, economy: 15, military: 5, freedom: 0, alignment: west, alignmentStrength: 40, government: military rule, population: 17, nuclear: false }

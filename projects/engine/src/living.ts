@@ -1,6 +1,6 @@
 import type { Alignment, Cause, Condition, ContentBundle, CountryInfo, CountryState, Effect, EventDef, OptionDef, TemplateDef, TemplateTrigger, WorldState } from './types';
 import { evaluate } from './conditions';
-import { countryCapital, countryName, getPhase } from './content';
+import { countryCapital, getPhase, nameInText } from './content';
 import { applyDue } from './effects';
 import { clamp, compareIds, EngineError, getValue, governmentKind, relationKey } from './state';
 import { fromIndex, toIndex, type YearMonth } from './time';
@@ -61,7 +61,7 @@ export function isLiving(content: ContentBundle): boolean {
 }
 
 /** A country that decides for itself: not a colony, not occupied, not a part of another state. */
-function isState(content: ContentBundle, world: WorldState, id: string): boolean {
+export function isState(content: ContentBundle, world: WorldState, id: string): boolean {
   const c: CountryState | undefined = world.countries[id];
   if (!c || governmentKind(c.government) === 'none') return false;
   return !content.countries.find((x) => x.id === id)?.goneWith?.some((flag) => world.flags.includes(flag));
@@ -139,8 +139,7 @@ function filler(content: ContentBundle, binding: Binding, world: WorldState | un
   };
   const name = (id: string | undefined): string => {
     const c = info(id);
-    const plain = c ? countryName(c, place) : (id ?? '');
-    return /^(Czech Rep|Union of|United|Soviet Union|Netherlands)/.test(plain) ? `the ${plain}` : plain;
+    return c ? nameInText(c, place) : (id ?? '');
   };
   // The power it leaned on in real history at this date, and the one that is the first power of the other side.
   const old = LEADER[history?.countries[binding.c]?.alignment ?? 'nonaligned'];
@@ -162,6 +161,8 @@ function filler(content: ContentBundle, binding: Binding, world: WorldState | un
       const value = values[key];
       if (value === undefined) throw new EngineError(`Unknown placeholder ${whole}`);
       // "the Czech Republic" begins a sentence with a capital letter.
+      // Codes and sides are no words of a sentence.
+      if (key.length === 1 || key === 'side') return value;
       return at === 0 || /[.?!:] $/.test(text.slice(0, at)) ? value.charAt(0).toUpperCase() + value.slice(1) : value;
     });
 }

@@ -1,6 +1,7 @@
 import { Component, PendingTasks, inject } from '@angular/core';
 import { GameService } from '../game/game.service';
 import { AboutPanel } from '../about/about-panel';
+import { FamilyTreeView } from '../report/family-tree';
 import { CodexPanel } from '../codex/codex-panel';
 import { CountryList } from '../country/country-list';
 import { CountryPanel } from '../country/country-panel';
@@ -13,7 +14,7 @@ import { DialogService, type DialogRequest } from './dialog.service';
 /** Renders whichever dialog DialogService has open. Placed outside `.app-body`, which goes inert meanwhile. */
 @Component({
   selector: 'app-dialog-outlet',
-  imports: [AboutPanel, Dialog, SettingsPanel, CodexPanel, CountryList, CountryPanel],
+  imports: [AboutPanel, Dialog, FamilyTreeView, SettingsPanel, CodexPanel, CountryList, CountryPanel],
   template: `
     @if (request('settings')) {
       <app-dialog heading="Settings" (closed)="dialogs.close()"><app-settings-panel /></app-dialog>
@@ -24,6 +25,12 @@ import { DialogService, type DialogRequest } from './dialog.service';
     } @else if (request('codex'); as codex) {
       <app-dialog heading="Encyclopedia" (closed)="dialogs.close()">
         <app-codex-panel [entries]="game.content()?.codex ?? []" [entryId]="codex.entryId" />
+      </app-dialog>
+    } @else if (request('family')) {
+      <app-dialog heading="The family tree of your world" (closed)="dialogs.close()">
+        @if (game.content(); as content) {
+          <app-family-tree [content]="content" [steps]="game.steps()" [until]="game.world()?.date ?? null" [heading]="false" empty="So far your world has gone the way of history. When a decision changes what comes, it will stand here." />
+        }
       </app-dialog>
     } @else if (request('countries')) {
       <app-dialog heading="Countries" (closed)="dialogs.close()">

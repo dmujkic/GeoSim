@@ -105,6 +105,25 @@ describe('GameService', () => {
     expect(game.report()?.diff.choices.map((c) => c.eventId)).toEqual(['occupation_policy']);
   });
 
+  it('tells what a decision changed, and at the next event what happened meanwhile', () => {
+    const content = {
+      ...testContent,
+      wars: [{ id: 'test_war', name: 'the war in the test', point: [0, 0] as [number, number] }],
+      events: testContent.events.map((e) => (e.id === 'occupation_policy' ? { ...e, options: e.options.map((o) => ({ ...o, startWar: { id: 'test_war', sides: [['USA'], ['SUN']] as [string[], string[]], casualties: 1 }, later: [{ in: '2m', endWar: 'test_war' }] })) } : e)),
+    };
+    game.load(content);
+    game.startPhase(1);
+    expect(game.changes()).toEqual([]);
+    game.choose('rebuild');
+    expect(game.changes().map((c) => c.text)).toEqual(['The war in the test begins.']);
+    expect(game.signs().map((s) => s.id)).toEqual(['test_war']);
+    expect(game.steps().map((s) => s.event.id)).toEqual(['occupation_policy']);
+    game.continue();
+    expect(game.currentEvent()?.id).toBe('berlin_crisis');
+    expect(game.changes().map((c) => c.text)).toEqual(['The war in the test ends.']);
+    expect(game.signs()).toEqual([]);
+  });
+
   it('refuses a choice when there is no event', () => {
     game.load(testContent);
     expect(() => game.choose('rebuild')).toThrow('There is no event to decide');

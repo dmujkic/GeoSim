@@ -1,0 +1,30 @@
+# Every war the game can start: what it is called in the middle of a sentence, and where it is drawn on the map.
+# The sides of a war (in the events) say who fights; a colonial war has the same state on both sides, so its place stands here.
+# With `flag`, a war that the events keep as a fact only: it goes on while the world has the flag.
+wars:
+  - { id: afghanistan_war_2001, name: the war in Afghanistan, point: [66.5, 33.9] }
+  - { id: algerian_war, name: the war in Algeria, point: [3.5, 34.5] }
+  - { id: arab_israeli_war_1948, name: the first war between Israel and its neighbours, point: [34.9, 31.6] }
+  - { id: bosnian_war, name: the war in Bosnia, point: [17.8, 44.1] }
+  - { id: chinese_civil_war, name: the civil war in China, point: [115.5, 35.5] }
+  - { id: chinese_civil_war_us_backed, name: the civil war in China, point: [115.5, 35.5] }
+  - { id: cuba_war, name: the war over Cuba, point: [-79.0, 21.8] }
+  - { id: falklands_war, name: the war over the Falkland Islands, point: [-59.2, -51.7] }
+  - { id: first_indochina_war, name: the war in Indochina, point: [105.0, 20.0] }
+  - { id: first_kashmir_war, name: the war in Kashmir, point: [75.0, 34.0] }
+  - { id: gulf_war, name: the war in the Gulf, point: [47.6, 29.8] }
+  - { id: indonesian_revolution, name: the war in Indonesia, point: [109.5, -7.3] }
+  - { id: iran_iraq_war, name: the war between Iran and Iraq, point: [47.0, 32.4] }
+  - { id: iraq_war_2003, name: the war in Iraq, point: [43.8, 33.0] }
+  - { id: kashmir_war_2002, name: the war in Kashmir, point: [75.0, 34.0] }
+  - { id: korean_clash_1994, name: the fighting in Korea, point: [127.0, 38.0] }
+  - { id: korean_war, name: the war in Korea, point: [127.0, 38.0] }
+  - { id: korean_war_limited, name: the war in Korea, point: [127.0, 38.0] }
+  - { id: kosovo_war, name: the war over Kosovo, point: [20.9, 42.6] }
+  - { id: kuwait_war_1998, name: the war over Kuwait, point: [47.6, 29.8] }
+  - { id: mau_mau_war, name: the war in Kenya, point: [37.0, -0.4] }
+  - { id: sino_vietnamese_war, name: the war between China and Vietnam, point: [106.0, 22.4] }
+  - { id: soviet_afghan_war, name: the Soviet war in Afghanistan, point: [66.5, 33.9], flag: soviet_afghan_war }
+  - { id: suez_war, name: the war over the Suez Canal, point: [32.5, 30.4] }
+  - { id: vietnam_final_war, name: the war in Vietnam, point: [107.5, 15.5] }
+  - { id: vietnam_war, name: the war in Vietnam, point: [107.5, 15.5] }

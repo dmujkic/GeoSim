@@ -44,6 +44,9 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
         </button>
       </header>
 
+      @if (meanwhile().length) {
+        <p class="meanwhile"><span class="tag">Meanwhile</span> {{ meanwhile().slice(0, 5).join(' ') }}{{ meanwhile().length > 5 ? ' And ' + (meanwhile().length - 5) + ' more changes.' : '' }}</p>
+      }
       <p class="summary">{{ event().summary }}</p>
       @if (event().because; as cause) {
         <p class="world-note because"><span class="tag">Because of you</span> In {{ cause.date.slice(0, 4) }} you decided: “{{ cause.optionLabel }}” ({{ cause.eventTitle }}). In real history this did not come about.</p>
@@ -153,6 +156,8 @@ export class EventWindow {
   });
   readonly codex = input<CodexEntry[]>([]);
   readonly openCodex = output<string>();
+  /** What has happened in the world since the last decision, in sentences. */
+  readonly meanwhile = input<string[]>([]);
   readonly showHistorical = input(false);
   readonly contentVersion = input('');
   readonly chose = output<string>();

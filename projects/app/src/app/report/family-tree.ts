@@ -17,8 +17,10 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
   template: `
     @if (nodes(); as nodes) {
       @if (nodes.length) {
-        <section class="family" aria-labelledby="family-title">
-          <h2 id="family-title">The family tree of your world</h2>
+        <section class="family" [attr.aria-label]="'The family tree of your world'">
+          @if (heading()) {
+            <h2 id="family-title">The family tree of your world</h2>
+          }
           <p>Which decision led to which. Under each stand the events that only your world had, and those of history that did not come.</p>
           @for (node of nodes; track node.eventId) {
             <details [open]="open().has(node.eventId)">
@@ -27,6 +29,8 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
             </details>
           }
         </section>
+      } @else if (empty()) {
+        <p class="family">{{ empty() }}</p>
       }
     } @else {
       <p class="family" role="status">Drawing the family tree of your world…</p>
@@ -57,6 +61,11 @@ export class FamilyTreeView {
   readonly steps = input.required<Step[]>();
   /** The end of the phase, while the game goes on after it: what lies beyond may still change. */
   readonly until = input<string | null>(null);
+
+  /** False where the surroundings already say what this is (a dialog). */
+  readonly heading = input(true);
+  /** What to say while there is no tree; by default nothing. */
+  readonly empty = input('');
 
   /** Null while the tree is being drawn. */
   protected readonly nodes = signal<FamilyNode[] | null>(null);

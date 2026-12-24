@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 import { z } from 'zod';
 import { compareIds, type ContentBundle, type EventDef, type PhaseDef, type CodexEntry, type MapUnit, type TemplateDef } from '@geosim/engine';
 import type { Issue } from './issues';
-import { manifestSchema, countriesFileSchema, flagsFileSchema, phaseSchema, eventFileSchema, codexEntrySchema, mapUnitsFileSchema, templateFileSchema } from './schema';
+import { manifestSchema, countriesFileSchema, flagsFileSchema, phaseSchema, eventFileSchema, codexEntrySchema, mapUnitsFileSchema, templateFileSchema, warsFileSchema } from './schema';
 
 async function listYaml(dir: string): Promise<string[]> {
   try {
@@ -82,9 +82,11 @@ export async function loadContent(dir: string): Promise<{ bundle: ContentBundle 
     mapUnits = (await read('map-units.yaml', mapUnitsFileSchema))?.units ?? [];
   }
 
+  const wars = (await listYaml(dir)).includes('wars.yaml') ? (await read('wars.yaml', warsFileSchema))?.wars : undefined;
+
   if (issues.length > 0 || !manifest || !countries || !flags) return { bundle: null, issues };
   return {
-    bundle: { version: manifest.version, phases, events, ...(templates.length ? { templates } : {}), flags: flags.flags, countries: countries.countries, codex, mapUnits },
+    bundle: { version: manifest.version, phases, events, ...(templates.length ? { templates } : {}), flags: flags.flags, countries: countries.countries, codex, mapUnits, ...(wars ? { wars } : {}) },
     issues,
   };
 }

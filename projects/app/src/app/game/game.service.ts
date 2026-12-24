@@ -16,7 +16,9 @@ import {
   keyDivergences,
   loadTimeline,
   lookBack,
+  mapSigns,
   runBaseline,
+  worldChanges,
   WORLD_RULES,
   type Choice,
   type ContentBundle,
@@ -28,6 +30,7 @@ import {
   type PhaseLookBack,
   type SaveGame,
   type Step,
+  type WorldChange,
   type WorldState,
 } from '@geosim/engine';
 import { SaveService } from '../saves/save.service';
@@ -88,6 +91,8 @@ export class GameService {
   /** The world this phase started from; its log length marks where this phase's decisions begin. */
   private readonly _phaseStart = signal<WorldState | null>(null);
   private readonly _restoreProblem = signal<RestoreProblem | null>(null);
+  /** The world as the player last saw it, before time moved on to the current event. */
+  private readonly _seen = signal<WorldState | null>(null);
   private pendingRestore: PendingRestore | null = null;
 
   readonly content = this._content.asReadonly();
@@ -109,6 +114,20 @@ export class GameService {
     const content = this.content();
     const world = this.world();
     return content && world ? getPhase(content, world.phase) : null;
+  });
+
+  /** The world to compare with: before the decision while its result is shown, and otherwise as the player last saw it. */
+  readonly previousWorld = computed<WorldState | null>(() => this.lastResult()?.before ?? (this.status() === 'event' ? this._seen() : null));
+
+  /** What is new on the map: after a decision its own changes, and at the next event what has happened meanwhile. */
+  readonly changes = computed<WorldChange[]>(() => {
+    const [content, world, previous] = [this.content(), this.world(), this.previousWorld()];
+    return content && world && previous ? worldChanges(content, previous, world) : [];
+  });
+
+  readonly signs = computed(() => {
+    const [content, world] = [this.content(), this.world()];
+    return content && world ? mapSigns(content, world) : [];
   });
 
   readonly firstPhase = computed<PhaseDef | null>(() => [...(this.content()?.phases ?? [])].sort((a, b) => a.id - b.id)[0] ?? null);
@@ -176,11 +195,11 @@ export class GameService {
     };
   });
 
-  /** At the end of a phase, every decision that made this world, with the world before and after it; for the family tree. */
+  /** Every decision that made this world, with the world before and after it; for the family tree. */
   readonly steps = computed<Step[]>(() => {
     const content = this.content();
     const save = this.save();
-    if (!content || !save || this.status() !== 'phase-end') return [];
+    if (!content || !save) return [];
     const steps: Step[] = [];
     try {
       const earlier = save.previousSaveId ? this.saves.timeline(save.previousSaveId) : [];
@@ -209,6 +228,7 @@ export class GameService {
     this._lastResult.set(null);
     this._save.set(null);
     this._phaseStart.set(null);
+    this._seen.set(null);
     this.dismissRestore();
   }
 
@@ -232,6 +252,7 @@ export class GameService {
     const start = createWorld(content, phaseId, previous);
     const save = this.saves.create(phaseId, mode, content.version, previousSaveId);
     this.enter(save, start, start);
+    this._seen.set(previous ?? null);
     return this.saves.persist(save);
   }
 
@@ -250,6 +271,7 @@ export class GameService {
     const world = this.world();
     if (!world) return;
     this._lastResult.set(null);
+    this._seen.set(world);
     this.advance(world, this.save());
   }
 
@@ -344,6 +366,7 @@ export class GameService {
     this._save.set(save);
     this._phaseStart.set(start);
     this._lastResult.set(null);
+    this._seen.set(null);
   }
 
   private autosave(): Promise<void> {
