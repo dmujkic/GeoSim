@@ -157,7 +157,7 @@ events:
     requires: { all: [{ flag: korea_separate_elections }, { not: { flag: korea_unified_north } }, { var: KOR.government, eq: military rule }] }
     title: Seoul's hot June
     summary: >-
-      Hundreds of thousands march through South Korea's cities for the right to elect their president. President
+      Hundreds of thousands march through Korea's cities for the right to elect their president. President
       Chun Doo-hwan, a general, must choose: send in the army, or give way?
     inYourWorld:
       - if: { flag: manila_second_vote }
@@ -216,7 +216,7 @@ events:
           Roh issued the declaration of 29 June, promising to amend the constitution and to release political
           prisoners; Chun approved it two days later.
         outcomeText: >-
-          The crowds that filled the streets cheer in them instead. South Koreans write a new constitution, and in
+          The crowds that filled the streets cheer in them instead. Koreans write a new constitution, and in
           December they choose their president by direct vote. A divided
           opposition hands the victory to Roh.
         effects: { KOR.stability: 3, relations.KOR:USA: 3 }
@@ -256,11 +256,11 @@ events:
     requires: { flag: korea_martial_law_1987 }
     title: Olympics under guard
     summary: >-
-      In this world Chun put South Korea under martial law in June 1987. Now the Olympic Games open in a Seoul
+      In this world Chun put Korea under martial law in June 1987. Now the Olympic Games open in a Seoul
       patrolled by soldiers.
     context:
       whyNow: >-
-        The Seoul Games were meant to show the world a modern South Korea. In this world they open under military
+        The Seoul Games were meant to show the world a modern Korea. In this world they open under military
         rule, with protest leaders in prison and foreign reporters looking for the story behind the ceremonies.
       actors: [Chun Doo-hwan, Roh Tae-woo]
     historiansDebate: >-

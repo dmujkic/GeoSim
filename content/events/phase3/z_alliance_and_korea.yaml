@@ -91,24 +91,29 @@ events:
       deeds, and the peasants are standing in front of the barns. What should Syngman Rhee do?
     inYourWorld:
       - if: { flag: korea_river_strip }
-        text: 'There is a strip along the Yalu without American soldiers, as Beijing had wanted. The Korean police patrol it alone, and the villages in it are said to be the quietest of all.'
+        text: 'There is a strip along the Yalu without American soldiers, as Beijing had wanted. The Korean police patrol it alone, and this spring they were the ones who fired.'
     context:
       whyNow: >-
-        Seven years after the war half of the provincial governors in the north are men from the south. In
+        Seven years after the war four of the five governors in the north are men from the south. In
         the spring there was shooting in a village near Sinuiju, and across the river people had chairs
         brought out to watch.
       actors: ['Syngman Rhee', 'the peasants of Hwanghae', 'the landlords who had fled south']
     historiansDebate: >-
-      How firmly the communists were rooted in the north is disputed. Their land reform was popular with
-      those who got land, and it was one of the reasons why hundreds of thousands of others went south.
+      How firmly the communists were rooted in the north is disputed. Their land reform was popular with those who got land, and many of the former landowners were among the hundreds of thousands who went south.
     whatHappened: >-
       This did not happen, because China entered the war in October 1950 and Korea stayed divided. In the
       north the land was given to the peasants in 1946 and taken into collective farms after the war. In the
       south a reform of 1949 and 1950 gave tenants land against payment. Rhee was overthrown by students in
       April 1960.
     sources:
-      - citation: 'Wikipedia, "Workers'' Party of North Korea"'
-        url: https://en.wikipedia.org/wiki/Workers%27_Party_of_North_Korea
+      - citation: 'Wikipedia, "Economy of North Korea"'
+        url: https://en.wikipedia.org/wiki/Economy_of_North_Korea
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Economy of South Korea"'
+        url: https://en.wikipedia.org/wiki/Economy_of_South_Korea
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Division of Korea"'
+        url: https://en.wikipedia.org/wiki/Division_of_Korea
         accessed: 2026-12-24
       - citation: 'Wikipedia, "Syngman Rhee"'
         url: https://en.wikipedia.org/wiki/Syngman_Rhee
@@ -124,7 +129,7 @@ events:
           The bonds are worth little, and the men who hold them sit in Rhee's own party. They do not forgive
           him. But in the north rice is delivered that autumn without soldiers, and in some villages they
           hang up the president's picture, next to the old nail.
-        effects: { KOR.stability: 3, KOR.economy: 3, PRK.stability: 10, PRK.economy: 4, KOR.freedom: 1 }
+        effects: { KOR.stability: -2, KOR.economy: 3, PRK.stability: 10, PRK.economy: 4, KOR.freedom: 1 }
         setFlags: [north_kept_its_land]
       - id: give_it_back
         label: 'Give it back'

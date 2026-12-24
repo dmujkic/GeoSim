@@ -11,7 +11,7 @@ events:
       In your world Korea was united under the South more than forty years ago. American soldiers still stand near the Chinese border. With the Cold War changing its shape, Seoul must decide whether they should stay.
     inYourWorld:
       - if: { flag: korea_paid_for_americans }
-        text: 'Korea has paid for the American divisions since the seventies. In parliament the sum is read out every year, together with what the teachers cost.'
+        text: 'Korea has paid for the American divisions since the seventies. The sum is read out in parliament every year.'
       - if: { flag: korea_cave_1973 }
         text: 'There was once a cave in the north with a railway into it. It has been closed for twenty years. The younger ministers would like to know what exactly was taken out.'
       - if: { flag: korea_stones_on_the_border }
@@ -24,7 +24,7 @@ events:
         text: Koreans have elected their president directly since the protests of 1987. The question of the bases has been part of every campaign since.
     context:
       whyNow: >-
-        Trade across the border river grows every year. China says that it would grow faster without foreign tanks on the other bank. The people of the north, who are still poorer than the south, would like the land under the bases back.
+        Trade across the border river grows every year. China says that it would grow faster without foreign tanks near the border. The people of the north, who are still poorer than the south, would like the land under the bases back.
       actors: [the president of Korea, the American commander, the Chinese government, the farmers of the north]
     historiansDebate: >-
       This is a speculative variant. In real history UN troops, most of them American and South Korean, went north in the autumn of 1950, and China entered the war to stop them. Whether China could have lived with a united Korea allied to America cannot be known.
@@ -48,7 +48,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The last American division leaves by the port through which the first one came. China moves its tanks back by a day's march. A bridge that was bombed in 1950 is rebuilt, and lorries queue on it from both ends.
+          The last American division leaves by the port through which the first one came. China moves its tanks back by a day's march. The bridge at Sinuiju is strengthened for heavy lorries, and they queue on it from both ends.
         effects: { KOR.stability: 2, KOR.economy: 4, relations.CHN:KOR: 25, relations.KOR:USA: -5, world.tension: -3 }
         setFlags: [korea_americans_left]
       - id: move_south
@@ -61,7 +61,7 @@ events:
         effects: { KOR.stability: 3, KOR.economy: 1, relations.CHN:KOR: 8, world.tension: -1 }
         setFlags: [korea_americans_moved]
       - id: stay_on_river
-        label: Keep them on the river
+        label: 'Keep them in the north'
         description: Tell China that nothing changes as long as its army is as large as it is.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -69,7 +69,9 @@ events:
           Nothing changes, and everybody pays for it. The two armies watch each other fish. When a Chinese patrol boat and a Korean one collide in the ice that winter, it takes three weeks to agree that it was an accident.
         effects: { KOR.economy: -2, relations.CHN:KOR: -15, relations.KOR:USA: 5, world.tension: 3 }
         setFlags: [korea_americans_on_river]
-
+        branches:
+          - if: { any: [{ flag: korea_stones_on_the_border }, { flag: korea_river_strip }] }
+            outcomeText: 'Nothing changes, and everybody pays for it. The Americans stay behind the hills, and Chinese and Korean patrols watch each other fish. When two of their boats collide in the ice that winter, it takes three weeks to agree that it was an accident.'
   - id: korea_halves_1994
     slot: korea_1994
     type: variant
