@@ -19,6 +19,9 @@ transition:
     EGY: { government: republic, alignment: nonaligned, alignmentStrength: 30 }
     TUR: { government: democracy }
   conditional:
+    # A Palestine without a state proclaimed in 1948 counts all its people, Arabs and Jews (never in history).
+    - if: { not: { flag: israel_founded } }
+      setCountry: { ISR: { population: 2.5 } }
     # A united Korea counts the people of both halves (never in history).
     - if: { flag: korea_unified_north }
       setCountry: { PRK: { population: 31.8 } }

@@ -9,36 +9,54 @@ events:
     requires: { not: { flag: israel_founded } }
     title: 'The river is not enough'
     summary: >-
-      Three million people drink from one small river, and the Jordan reaches the Dead Sea as a ditch.
-      Jewish farmers grow oranges for Europe, Arab farmers grow wheat for themselves, and both have started
-      to dig at night. Two men were killed at a pump near Jericho last week. Can water be divided?
+      Four million people drink from one small river, and the Jordan reaches the Dead Sea as a ditch. Arab
+      and Jewish growers on the coast sell oranges to Europe, Arab and Jewish farmers inland wait for rain,
+      and all of them have started to dig at night. An Arab and a Jew were killed at a pump near Jericho
+      last week. Can water be divided?
     inYourWorld:
       - if: { flag: palestine_districts }
-        text: 'The federation''s council is responsible for stamps, ports and roads. Water was forgotten in 1959. Each of the eleven districts has its own opinion on it.'
+        text: 'The federation''s council is responsible for ports, roads and stamps. Water was forgotten in 1959. Each of the eleven districts has its own opinion on it.'
       - if: { flag: palestine_equal_seats }
         text: 'The parliament has debated a law on water for six years. It has a majority in both halves, but not on the same day.'
       - if: { flag: palestine_railway_governor }
-        text: 'The governor has built railways, schools and a good hospital. The wells belong to those who dug them. He calls it the one thing that he never dared to touch.'
+        text: 'The Canadian governor left railways, schools and a good hospital. The wells belong to those who dug them. He called it the one thing that he never dared to touch.'
     context:
       whyNow: >-
-        Under the hills lies a second lake that no map shows properly. The oil states have become rich
-        overnight and wish to build something in Palestine. American engineers have a plan from the fifties
-        that everyone called good and nobody signed.
-      actors: ['the well owners of Jericho', 'the orange growers of the coast', 'American water engineers']
+        Under the hills the rock is full of water, and no map shows properly how much. The oil states have
+        become rich overnight and wish to build something in Palestine. American engineers have a plan from
+        the fifties that everyone called good and nobody signed.
+      actors: ['the well owners of Jericho', 'the orange growers of Jaffa and Petah Tikva', 'American water engineers']
     historiansDebate: >-
-      Is water a cause of wars, or a pretext for them? Researchers have counted far more treaties about
-      rivers than wars. In the valley of the Jordan there have been both.
+      Is water a cause of wars, or a pretext for them? Researchers have counted hundreds of treaties about
+      shared rivers, and find that states come to terms over water more often than they fight. Inside a
+      country it is less certain. In the valley of the Jordan there has been both.
     whatHappened: >-
       This did not happen. In 1955 the American envoy Eric Johnston worked out a plan for sharing the
-      Jordan. The engineers of both sides accepted it, and the Arab governments did not. In the sixties
-      Israel led water from the Sea of Galilee to the south, and there was shooting over the diversion of
-      the river's sources. Israel and Jordan agreed on shares in their peace treaty of 1994.
+      Jordan, and the engineers of both sides accepted it. The Arab League did not ratify it, because it
+      would not recognise Israel, and Israel's parliament debated it without a vote. Israel and Jordan
+      promised to keep to their shares all the same. In 1964 Israel began to lead water from the Sea of
+      Galilee to the south. Arab states began to divert the river's sources, and there was shooting over it,
+      which helped to bring on the war of 1967. In that war Israel occupied the West Bank and took control
+      of its groundwater. An agreement of 1995 left Israel about four fifths of it. Israel and Jordan agreed
+      on shares of the river in their peace treaty of 1994.
     sources:
       - citation: 'Wikipedia, "Jordan Valley Unified Water Plan"'
         url: https://en.wikipedia.org/wiki/Jordan_Valley_Unified_Water_Plan
         accessed: 2026-12-24
-      - citation: 'Wikipedia, "Jordan River"'
-        url: https://en.wikipedia.org/wiki/Jordan_River
+      - citation: 'Wikipedia, "War over Water (Jordan River)"'
+        url: https://en.wikipedia.org/wiki/War_over_Water_(Jordan_River)
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Water supply and sanitation in the State of Palestine"'
+        url: https://en.wikipedia.org/wiki/Water_supply_and_sanitation_in_the_State_of_Palestine
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Water conflict"'
+        url: https://en.wikipedia.org/wiki/Water_conflict
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Jaffa orange"'
+        url: https://en.wikipedia.org/wiki/Jaffa_orange
+        accessed: 2026-12-24
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. XXIV, Document 4'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v24/d4
         accessed: 2026-12-24
     review: { status: draft }
     options:
@@ -48,21 +66,21 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          The office has an Arab director, a Jewish one and a water meter. For the orange growers the water
-          becomes dearer, and for the wheat farmers it comes at last. Some give up their fields. Two more
-          people are killed at the pumps, and then nobody digs at night any more, because it is not worth
-          it.
-        effects: { ISR.stability: 5, ISR.economy: -2, ISR.freedom: -1, USA.economy: -1, world.tension: -1 }
+          The office has an Arab director, a Jewish one and a water meter. For the big growers on the coast,
+          Arab and Jewish, the water becomes dearer, and for the small farmers inland it comes at last. Some
+          on both sides give up their fields. Two more people are killed at the pumps, and then nobody digs
+          at night any more, because it is not worth it.
+        effects: { ISR.stability: 4, ISR.economy: -2, ISR.freedom: -1, USA.economy: -1, world.tension: -1 }
         setFlags: [palestine_one_tap]
       - id: each_his_wells
         label: 'To each his own wells'
-        description: 'Draw a line through the lake under the hills, and let each side pump on its own.'
+        description: 'Draw a line through the water under the hills, and let each side pump on its own.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          The line is drawn by a Dutchman, who has never seen a dry river before. Both sides buy bigger
-          pumps. For ten years the valley is greener than ever, and the exports pay for schools on both
-          sides. The lake under the hills sinks by a metre a year. That is written in a report.
+          The line is drawn by an engineer who has never seen a dry river before. Both sides buy bigger
+          pumps. For years the valley is greener than ever, and the exports pay for schools on both sides.
+          The water under the hills sinks by a metre a year. That is written in a report.
         effects: { ISR.economy: 7, ISR.stability: 1, world.tension: 0 }
         setFlags: [palestine_two_pumps]
         later: [{ in: 8y, effects: { ISR.economy: -5, ISR.stability: -4 } }]
@@ -70,10 +88,11 @@ events:
         label: 'Water from the sea'
         description: 'Let the oil states build a plant at Gaza that turns the sea into drinking water.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; Eisenhower''s former advisers proposed such plants for the Middle East after 1967.'
+        plausibilityNote: 'Speculative. In 1967 former President Eisenhower and his former atomic energy chief Lewis Strauss proposed three nuclear plants of this kind for the Middle East.'
         outcomeText: >-
-          The plant is the largest in the world and has a prayer room for engineers. Its water tastes of
-          pipes and costs four times as much, and the Gulf pays the difference. In the Jewish towns some ask
-          who will turn off the tap one day. In Gaza people have work, and showers.
+          The plant is the largest in the world. Its water tastes of pipes and costs four times as much, and
+          the Gulf pays the difference. In the Jewish towns some ask who will turn off the tap one day, and
+          in the Arab towns some ask what the Gulf will want for it. In Gaza and in Majdal people have work,
+          and showers.
         effects: { ISR.economy: 4, ISR.stability: 0, relations.EGY:USA: 6, USA.stability: -1, world.tension: 1 }
         setFlags: [palestine_sea_water]

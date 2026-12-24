@@ -35,9 +35,14 @@ events:
       14 May 1948 David Ben-Gurion proclaimed the State of Israel; the declaration did not define its borders.
       Truman recognised the new state the same day. Arab armies from Egypt, Syria, Iraq and Lebanon, joined
       by forces from Transjordan, invaded. Israeli forces gained the offensive, and armistice agreements in
-      1949 left Israel with more territory than the partition plan had given it, while Egypt and Jordan held
-      Gaza and the West Bank.
+      1949 left Israel with more territory than the partition plan had given it, while Egypt and Jordan held Gaza and the West Bank. More than 700,000 Palestinian Arabs fled or were driven from their homes in the war, and most were never allowed back. More than 6,000 Israelis were killed, about one in a hundred.
     sources:
+      - citation: 'Wikipedia, "Nakba"'
+        url: https://en.wikipedia.org/wiki/Nakba
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "1948 Palestine war"'
+        url: https://en.wikipedia.org/wiki/1948_Palestine_war
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Arab-Israeli War of 1948"'
         url: https://history.state.gov/milestones/1945-1952/arab-israeli-war
         accessed: 2026-12-21
@@ -77,6 +82,7 @@ events:
           Palestine returns to the UN.
         effects: { ISR.stability: -10, world.tension: 1 }
         setFlags: [israel_delayed]
+        setCountry: { ISR: { government: mandate of the United Nations } }
       - id: name_the_borders
         label: 'Declare it, and name its borders'
         description: 'Proclaim the state within the lines that the United Nations drew in November, and say so in the text.'

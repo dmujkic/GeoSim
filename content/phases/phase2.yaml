@@ -22,6 +22,9 @@ transition:
     CHN: { alignmentStrength: 80 }
   # RVN, the south of Vietnam, joins in this phase; where France recognised a united Vietnam in 1946 it is part of that state.
   conditional:
+    # A Palestine without a state proclaimed in 1948 counts all its people, Arabs and Jews (never in history).
+    - if: { not: { flag: israel_founded } }
+      setCountry: { ISR: { population: 2.1 } }
     # Undivided India counts the people of Pakistan and Bangladesh as its own (never in history).
     - if: { flag: india_united }
       setCountry: { IND: { population: 405 } }

@@ -76,3 +76,4 @@ events:
           leaders accept the new plan.
         effects: { GBR.economy: -3, world.tension: 1, ISR.stability: -5 }
         setFlags: [palestine_trusteeship]
+        setCountry: { ISR: { government: mandate of the United Nations } }

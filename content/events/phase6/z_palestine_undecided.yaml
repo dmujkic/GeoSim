@@ -9,40 +9,45 @@ events:
     requires: { not: { flag: israel_founded } }
     title: 'Born under a blue flag'
     summary: >-
-      Half of the people in Palestine are younger than the mission that governs them. In Gaza a lorry of the
-      United Nations has run over four labourers, and since then stones have been flying, at first only
-      there and now in Haifa and Tel Aviv too. For once the young people of both sides have the same enemy.
+      Three out of four people in Palestine are younger than the mission that governs them. In Gaza a lorry
+      of the United Nations has run over four labourers, and since then stones have been flying, at first
+      only there and now in Haifa and Tel Aviv too. For once the young of both peoples have the same enemy.
       What should Washington tell New York?
     inYourWorld:
+      - if: { flag: palestine_districts }
+        text: 'The eleven districts have schools and policemen of their own. The money, the courts and the last word still belong to the mission, and the stones are for the last word.'
       - if: { flag: palestine_equal_seats }
         text: 'There has been a parliament with sixty Arabs and sixty Jews since 1959. It has been elected twice. The young people outside call it the museum.'
+      - if: { flag: palestine_railway_governor }
+        text: 'The mission has had six governors since the Canadian, and nobody in the country has voted for any of them. The trains still run.'
       - if: { flag: palestine_two_pumps }
-        text: 'The lake under the hills has been sinking for thirteen years. In Gaza the water from the tap is salty, and that is where it began.'
+        text: 'The wells have been sinking for thirteen years, under the hills and on the coast. In Gaza the water from the tap is salty, and that is where it began.'
       - if: { flag: palestine_sea_water }
-        text: 'The plant at Gaza was built with money from the Gulf. Its workers were the first to go on strike, and nobody has showered for a week.'
+        text: 'The plant at Gaza was built with money from the Gulf. Its workers were the first to go on strike, and half the country has had no water from the tap for a week.'
       - if: { flag: palestine_one_tap }
-        text: 'The water office is the only one whose windows have not been broken. Both sides have posted a guard before it.'
+        text: 'The water office is the only one whose windows have not been broken. Both peoples have posted a guard before it.'
     context:
       whyNow: >-
         Every five years the mission is extended. Its officials live behind the same fence as their
-        predecessors. In the camps of Jaffa and in the housing blocks of Haifa they sing songs about people
-        who may not vote, in two languages and to nearly the same tune.
+        predecessors. In the camps where Arab families have waited since 1948, and in the housing blocks
+        where Jewish families had been promised something better, the young sing songs about people whom
+        nobody asks, in two languages and to nearly the same tune.
       actors: ['the students of both universities', 'the Secretary-General', 'the soldiers from Fiji and Norway']
     historiansDebate: >-
-      In real history the uprising that began in Gaza in December 1987 was directed against Israeli
-      occupation. Here there is none, and it breaks out all the same, against somebody else. Whether that is
-      likely is a question about what people rebel against: a certain ruler, or having no say.
+      In real history the uprising that began in Gaza in December 1987 was directed against twenty years of
+      Israeli military occupation. In this world there is no such occupation, and the uprising here is an
+      invention about another ruler. It proves nothing about the real one. What it asks is how long people
+      will live under any government that they cannot choose.
     whatHappened: >-
-      This did not happen. On 9 December 1987 the First Intifada began in Gaza, after an Israeli lorry had
-      killed four Palestinians. It was an uprising in the territories that Israel had occupied in 1967. By
-      1993 well over a thousand Palestinians had been killed by Israeli forces, about two hundred Israelis
-      by Palestinians, and hundreds of Palestinians by other Palestinians.
+      This did not happen. On 9 December 1987 the First Intifada began in Gaza, the day after an Israeli
+      lorry had crashed into cars and killed four Palestinians. Many believed that it was revenge; Israel
+      called it an accident. It was an uprising in the territories that Israel had occupied in 1967. By 1993
+      well over a thousand Palestinians had been killed by Israeli forces, among them more than two hundred
+      children, and about two hundred Israelis by Palestinians. Hundreds of Palestinians were killed by
+      other Palestinians, most of them accused of working for Israel.
     sources:
       - citation: 'Wikipedia, "First Intifada"'
         url: https://en.wikipedia.org/wiki/First_Intifada
-        accessed: 2026-12-24
-      - citation: 'Wikipedia, "United Nations Peacekeeping Force in Cyprus"'
-        url: https://en.wikipedia.org/wiki/United_Nations_Peacekeeping_Force_in_Cyprus
         accessed: 2026-12-24
     review: { status: draft }
     options:
@@ -54,28 +59,31 @@ events:
         outcomeText: >-
           The date is painted on walls, and the stones stop within a week. Then the counting begins. Both
           sides buy textbooks for administration and, more quietly, rifles. In New York a clock is hung up
-          in the corridor. For the first time in forty years somebody has to think it through to the end.
-        effects: { ISR.stability: 2, ISR.freedom: 4, USA.stability: 0, world.tension: 1 }
+          in the corridor.
+        effects: { ISR.stability: 1, ISR.freedom: 4, world.tension: 2 }
         setFlags: [palestine_clock_1993]
       - id: clear_the_streets
         label: 'Send more soldiers'
-        description: 'Four more battalions with shields. One does not negotiate with stones.'
+        description: 'Six more battalions with shields, until the streets are quiet.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          The battalions come from six countries, and shoot in three of them differently. By the spring
-          there is quiet, and a hundred and forty people are dead, most of them under twenty. The schools
+          The battalions come from six countries, and some of them open fire. By the spring there is quiet,
+          and a hundred and forty people are dead, Arabs and Jews, most of them under twenty. The schools
           open again. The songs are forbidden, and everybody knows the words now.
-        effects: { ISR.stability: 5, ISR.freedom: -8, ISR.economy: 2, USA.stability: -2, world.tension: 0 }
+        effects: { ISR.stability: 4, ISR.freedom: -8, ISR.economy: -1, USA.stability: -2, relations.EGY:USA: -5, world.tension: 1 }
         setFlags: [palestine_songs_forbidden]
       - id: hand_over_the_offices
         label: 'Hand over the offices'
-        description: 'From January the police, the taxes and the schools belong to those who live there. The soldiers stay at the borders.'
+        description: 'From January the police, the taxes and the courts belong to those who live there. The soldiers stay at the borders.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
           On the first of January six thousand foreigners clear their desks. The police stations are divided
           by lot. In some towns the new men are better than the old ones, and in some they are cousins. The
           stones stop. Whoever is dissatisfied now has to throw them at somebody he knows, and some do.
-        effects: { ISR.freedom: 9, ISR.stability: -4, ISR.economy: -3, USA.economy: 1, world.tension: 0 }
+        effects: { ISR.freedom: 9, ISR.stability: -4, ISR.economy: -2, USA.economy: 1, world.tension: 0 }
         setFlags: [palestine_offices_1988]
+        branches:
+          - if: { flag: palestine_districts }
+            outcomeText: 'On the first of January six thousand foreigners clear their desks. The taxes, the courts and the ports go to the council of the districts, which had only been asked about roads until then. In some towns the new men are better than the old ones, and in some they are cousins. The stones stop. Whoever is dissatisfied now has to throw them at somebody he knows, and some do.'

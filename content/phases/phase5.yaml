@@ -14,6 +14,9 @@ transition:
   setCountry:
     GRC: { government: military junta }
   conditional:
+    # A Palestine without a state proclaimed in 1948 counts all its people, Arabs and Jews (never in history).
+    - if: { not: { flag: israel_founded } }
+      setCountry: { ISR: { population: 3.9 } }
     # After the killings of 1965 and 1966 General Suharto's rule was firm for three decades.
     - if: { var: IDN.government, eq: military rule }
       effects: { IDN.stability: 15 }

@@ -161,8 +161,14 @@ events:
     summary: >-
       In your world no Oslo accord was signed in 1993. President Clinton has half a year left in office, and the oldest quarrel on his list is still there. He must decide whether to try.
     inYourWorld:
+      - if: { flag: palestine_postponed_1993 }
+        text: 'The five years that the United Nations was given in 1993 ran out in 1998. They were extended by letter.'
+      - if: { flag: palestine_two_states_1993 }
+        text: 'The two states of 1993 have embassies in each other''s capitals, and guards at every well.'
+      - if: { flag: palestine_one_state_1993 }
+        text: 'The single state of 1993 has had four governments, and each was accused of belonging to the other people.'
       - if: { flag: survivors_other_doors }
-        text: 'After the war the survivors of the camps went to New York, Marseille and London, and not to Palestine. Their grandchildren write to the President more often than anyone else about it.'
+        text: 'After the war the survivors of the camps went to New York, Marseille and London, and not to Palestine. Their grandchildren argue at table about whether that was luck. So do the grandchildren of Arabs who left Haifa for Detroit.'
       - if: { flag: jerusalem_marines_1996 }
         text: 'American marines guarded Jerusalem for a year once, from 1996 on, and two of them died at the gate. The rules that they left behind are still kept. Congress has said that it would not do it twice.'
       - if: { flag: oslo_late_1996 }
