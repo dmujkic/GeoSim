@@ -35,11 +35,15 @@ import { reportErrorUrl } from '../shared/report-url';
           <p>History takes another road here. As things stand, {{ closed().length === 1 ? 'one event' : closed().length + ' events' }} of history will not come.</p>
           <details>
             <summary>How it went on in history</summary>
-            <p>{{ passage(closed().slice(0, shown)) }}</p>
+            @for (text of passage(closed().slice(0, shown)); track $index) {
+              <p>{{ text }}</p>
+            }
             @if (closed().length > shown) {
               <details>
                 <summary>Read on, from {{ closed()[shown]!.date.slice(0, 4) }}</summary>
-                <p>{{ passage(closed().slice(shown)) }}</p>
+                @for (text of passage(closed().slice(shown)); track $index) {
+                  <p>{{ text }}</p>
+                }
               </details>
             }
           </details>

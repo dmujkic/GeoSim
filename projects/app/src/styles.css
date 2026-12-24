@@ -136,7 +136,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .family summary { cursor: pointer; padding: 0.25em 0; }
 .family .size, .family .never { font-size: 0.9rem; color: var(--ink-soft); }
 .family .never { margin: 0.2em 0 0.4em; }
-.family .history, .closed details p { margin: 0.3em 0 0.5em; }
+.family .history, .family .history p, .closed details p { margin: 0.3em 0 0.5em; }
 .family .history .tag { margin-right: 0.5em; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
 .family .history.own { margin-bottom: 0.1em; }
 .family .more { font-size: 0.95rem; }

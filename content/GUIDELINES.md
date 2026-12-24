@@ -59,6 +59,8 @@ The player judges, not the narrator. (Asked for by the owner in December 2026.)
 - Include the perspective of affected populations, not only of leaders.
 - Speculative alternatives are always labelled `speculative`.
 
+**Short texts (`inShort`).** Every event of history has one or two sentences that tell what history did, for the family tree. They stand on their own for somebody who knows nothing about it: who, where, when (with the year), and why it mattered. Name who acted ("the army killed", not "people died"), who began, and the dead of every side by the same measure: if a text counts 241 soldiers, the text about a famine or a war must not say "many".
+
 ## Effects
 
 Values are game-design judgements, not measurements. Rough scale for one decision: ±1–3 small, ±5–8
