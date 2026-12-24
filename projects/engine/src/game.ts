@@ -12,6 +12,14 @@ export interface Choice {
   optionId: string;
 }
 
+/** A decision with the world before it, at the date of the event, and the world after it. */
+export interface Step {
+  before: WorldState;
+  event: EventDef;
+  optionId: string;
+  after: WorldState;
+}
+
 /**
  * Outcome of replaying saved choices.
  * - Check `error` before `finished`: a choice past the end of the phase returns `finished: true` together with an error.
@@ -92,6 +100,26 @@ export function historicalOption(event: EventDef): OptionDef {
   return event.options.find((o) => o.historical) ?? (event.options[0] as OptionDef);
 }
 
+/** FNV-1a, for an order that looks like chance and is always the same. */
+function hash(text: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+  // Texts that differ only at the end would otherwise stay close together.
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0;
+  return (h ^ (h >>> 12)) >>> 0;
+}
+
+/**
+ * The options in the order in which a player should see them. The content writes history's choice first, and that must not show;
+ * the order depends only on the event, so that it is the same every time the event is played.
+ */
+export function shownOptions(event: EventDef): OptionDef[] {
+  return event.options
+    .map((option) => ({ option, key: hash(`${event.id}/${option.id}`) }))
+    .sort((a, b) => a.key - b.key)
+    .map(({ option }) => option);
+}
+
 /** Whether the option can be chosen in this world. */
 export function optionAvailable(world: WorldState, option: OptionDef): boolean {
   return evaluate(option.requires, world);
@@ -144,9 +172,10 @@ export function endPhase(world: WorldState, content: ContentBundle): WorldState 
  * With `trust`, for a save made with other content, the save is believed: if the scheduler would bring another event now, the saved
  * one is decided all the same, because that is how the player's world went. Only an event or option that no longer exists stops it.
  * Check `result.error` before `result.finished` (a past-the-end choice gives `finished: true` with an error).
+ * `onStep` is told of every decision on the way.
  * The returned world has not had `endPhase` applied: call `endPhase` before scoring it against `runBaseline`.
  */
-export function replay(content: ContentBundle, start: WorldState, choices: Choice[], trust = false): ReplayResult {
+export function replay(content: ContentBundle, start: WorldState, choices: Choice[], trust = false, onStep?: (step: Step) => void): ReplayResult {
   let w = start;
   for (let i = 0; i < choices.length; i++) {
     const choice = choices[i] as Choice;
@@ -159,6 +188,7 @@ export function replay(content: ContentBundle, start: WorldState, choices: Choic
         const world = !isLivingId(event.id) && compareYM(event.window.from, w.date) > 0 ? passMonths(w, content, event.window.from) : w;
         try {
           w = choose(world, { ...event, options: event.options.map(({ requires: _requires, ...o }) => o) }, option.id);
+          onStep?.({ before: world, event, optionId: option.id, after: w });
         } catch (e) {
           return { world: w, applied: i, finished: false, error: `Choice ${i + 1} (${choice.eventId}) no longer fits this world: ${(e as Error).message}` };
         }
@@ -179,6 +209,7 @@ export function replay(content: ContentBundle, start: WorldState, choices: Choic
       return { world: w, applied: i, finished: false, error: `Choice ${i + 1}: option "${choice.optionId}" of event "${choice.eventId}" is not available in this world` };
     }
     w = choose(next.world, trust ? { ...next.event, options: next.event.options.map(({ requires: _requires, ...o }) => o) } : next.event, choice.optionId);
+    onStep?.({ before: next.world, event: next.event, optionId: choice.optionId, after: w });
   }
   return { world: w, applied: choices.length, finished: findNextEvent(w, content) === null };
 }

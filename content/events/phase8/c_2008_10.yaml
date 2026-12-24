@@ -602,7 +602,7 @@ events:
         effects: { GRC.economy: 5, GRC.stability: 6, DEU.economy: -2, relations.DEU:GRC: 20, world.tension: -2 }
         setFlags: [drachmas_accepted_2010]
       - id: harbour_for_debts
-        label: Take a harbour instead
+        label: Take a harbour
         description: Cancel the debts for a long lease on the port of Piraeus.
         plausibility: speculative
         plausibilityNote: Speculative.

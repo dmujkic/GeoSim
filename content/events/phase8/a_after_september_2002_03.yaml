@@ -330,7 +330,7 @@ events:
         plausibility: real
         outcomeText: >-
           It takes until August to find a table with six sides. Everyone speaks, and little is said. At Yongbyon the reactor is running.
-        effects: { PRK.military: 3, relations.PRK:USA: -12, relations.CHN:USA: 5, world.nuclearRisk: 4, world.tension: 1 }
+        effects: { PRK.military: 3, relations.PRK:USA: -12, relations.CHN:USA: 5, world.nuclearRisk: 4 }
         setFlags: [korea_six_parties]
       - id: direct_talks
         label: Talk to Pyongyang directly
@@ -340,7 +340,7 @@ events:
         plausibilityNote: North Korea wanted talks with Washington alone and a guarantee of its security. Bush insisted on talks with all the neighbours.
         outcomeText: >-
           The envoy is given noodles, a lecture and, on the third day, a piece of paper. The reactor goes cold again and the inspectors unpack. The uranium is not mentioned, and in Washington that is held against the envoy for the rest of his life.
-        effects: { PRK.stability: 3, relations.PRK:USA: 18, relations.JPN:USA: -4, world.nuclearRisk: -3, world.tension: -2 }
+        effects: { PRK.stability: 3, relations.PRK:USA: 18, relations.JPN:USA: -4, world.nuclearRisk: -3, world.tension: -3 }
         setFlags: [korea_direct_deal]
       - id: squeeze
         label: Cut them off
@@ -349,7 +349,7 @@ events:
         plausibilityNote: Speculative as the only policy; North Korean money in a bank in Macau was later frozen.
         outcomeText: >-
           The ships are stopped and the lights go out in Pyongyang, except in some windows. The government does not fall. In the winter thousands cross the frozen river into China, and in the spring there is an earthquake that is not one.
-        effects: { PRK.economy: -4, PRK.stability: -5, relations.PRK:USA: -25, relations.CHN:USA: -8, world.nuclearRisk: 8, world.tension: 3 }
+        effects: { PRK.economy: -4, PRK.stability: -5, relations.PRK:USA: -25, relations.CHN:USA: -8, world.nuclearRisk: 8, world.tension: 2 }
         setFlags: [korea_squeezed]
 
   - id: korea_no_deal_2003

@@ -1,7 +1,8 @@
 import { afterNextRender, Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
-import type { FlagDivergence, IndicatorKey, PhaseLookBack } from '@geosim/engine';
+import type { ContentBundle, FlagDivergence, IndicatorKey, PhaseLookBack, Step } from '@geosim/engine';
 import type { PhaseReport } from '../game/game.service';
 import { formatYearMonth } from '../shared/format';
+import { FamilyTreeView } from './family-tree';
 
 const LABELS: Record<IndicatorKey, string> = {
   peace: 'Peace',
@@ -16,6 +17,7 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
 @Component({
   selector: 'app-phase-report',
+  imports: [FamilyTreeView],
   template: `
     <section class="phase-report" aria-labelledby="report-title">
       <h1 id="report-title" tabindex="-1" #heading>{{ report().phaseName }}: your world vs. history</h1>
@@ -86,6 +88,10 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
         </section>
       }
 
+      @if (content(); as content) {
+        <app-family-tree [content]="content" [steps]="steps()" [until]="lastPhase() ? null : (report().phaseEnd ?? null)" />
+      }
+
       @if (lastPhase() && report().lookBack?.length) {
         <section class="look-back" aria-labelledby="look-back-title">
           <h2 id="look-back-title">Looking back: {{ years() }}</h2>
@@ -132,6 +138,9 @@ export class PhaseReportView {
   /** The game ends after this phase (no later phase exists, not merely none with playable events yet). */
   readonly lastPhase = input(false);
   readonly persistent = input(true);
+  /** For the family tree; without the content there is none. */
+  readonly content = input<ContentBundle | null>(null);
+  readonly steps = input<Step[]>([]);
   readonly continueNext = output<void>();
   readonly replay = output<void>();
   readonly exported = output<void>();

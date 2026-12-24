@@ -1,5 +1,5 @@
 import type { ContentBundle, WorldState } from './types';
-import { createWorld, replay, type Choice, type ReplayResult } from './game';
+import { createWorld, replay, type Choice, type ReplayResult, type Step } from './game';
 import { EngineError } from './state';
 
 /** The save layout this version reads and writes. Bump it when SaveGame changes incompatibly. */
@@ -116,10 +116,10 @@ export function contentFor(content: ContentBundle, save: Pick<SaveGame, 'rules'>
   return rest;
 }
 
-export function loadSaveWorld(content: ContentBundle, save: SaveGame, previousWorld?: WorldState): LoadedSave {
+export function loadSaveWorld(content: ContentBundle, save: SaveGame, previousWorld?: WorldState, onStep?: (step: Step) => void): LoadedSave {
   if (save.startMode === 'continue' && !previousWorld) {
     throw new EngineError(`Save "${save.saveId}" continues an earlier phase; pass that phase's final world`);
   }
   const start = createWorld(content, save.phase, save.startMode === 'continue' ? previousWorld : undefined);
-  return { ...replay(contentFor(content, save), start, save.choices, save.mixed === true || save.contentVersion !== content.version), versionMismatch: save.contentVersion !== content.version };
+  return { ...replay(contentFor(content, save), start, save.choices, save.mixed === true || save.contentVersion !== content.version, onStep), versionMismatch: save.contentVersion !== content.version };
 }

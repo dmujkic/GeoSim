@@ -109,6 +109,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .verdict-better { color: var(--better); }
 .verdict-worse { color: var(--worse); }
 .verdict-same { color: var(--ink-soft); }
+.closed { font-size: 0.9rem; border-left: 3px solid var(--paper-edge); padding-left: 0.8em; margin: 0.8em 0; }
+.closed p { margin: 0 0 0.3em; }
+.closed ul { margin: 0; padding-left: 1.2em; }
+.family summary { cursor: pointer; padding: 0.25em 0; }
+.family .size, .family .never { font-size: 0.9rem; color: var(--ink-soft); }
+.family .never { margin: 0.2em 0 0.4em; }
+.family ul { list-style: none; margin: 0 0 0.4em 0.3em; padding-left: 0.9em; border-left: 2px solid var(--paper-edge); }
+.family li { padding: 0.15em 0; }
 .epilogue dt { font-weight: bold; }
 .epilogue dd { margin: 0 0 0.7em; }
 .divergences, .country-differences, .look-back ol, .look-back ul { padding-left: 1.2em; }

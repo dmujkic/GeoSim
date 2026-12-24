@@ -1,5 +1,5 @@
 import { afterNextRender, afterRenderEffect, Component, computed, effect, ElementRef, inject, Injector, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
-import { optionAvailable, worldNotes, type CodexEntry, type CountryInfo, type EventDef, type OptionDef, type WorldState } from '@geosim/engine';
+import { optionAvailable, shownOptions, worldNotes, type CodexEntry, type CountryInfo, type EventDef, type OptionDef, type WorldState } from '@geosim/engine';
 import { LinkedText } from '../shared/linked-text';
 import { focusFromTop, showFromTop, trapTab } from '../shared/focus';
 import { reportErrorUrl } from '../shared/report-url';
@@ -83,7 +83,7 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
         <p class="note only-one">Our sources show only one of these options being seriously considered at the time. We don't say which, because that would give history away.</p>
       }
       <ol class="options">
-        @for (option of event().options; track option.id; let i = $index) {
+        @for (option of options(); track option.id; let i = $index) {
           <li>
             <button type="button" class="option" #optionBtn [disabled]="!isOpen(option)" [attr.aria-describedby]="isOpen(option) ? null : 'closed-' + option.id" (click)="ask(option, i)">
               <span class="key">{{ i + 1 }}</span>
@@ -173,6 +173,8 @@ export class EventWindow {
     const { options } = this.event();
     return !this.revealed() && options.length > 1 && options.some((o) => o.historical) && options.filter((o) => o.plausibility === 'real').length === 1;
   });
+  /** Mixed, so that the place of an option does not tell what history chose. */
+  protected readonly options = computed(() => shownOptions(this.event()));
   protected readonly canPeek = computed(() => !this.revealed() && this.event().options.some((o) => o.historical));
 
   private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
@@ -222,7 +224,7 @@ export class EventWindow {
   protected peek(): void {
     this.peeked.set(true);
     // The peek button disappears, so move focus to the option that is now marked.
-    const index = this.event().options.findIndex((o) => o.historical);
+    const index = this.options().findIndex((o) => o.historical);
     afterNextRender(() => this.optionBtns()[index]?.nativeElement.focus(), { injector: this.injector });
   }
 
@@ -284,7 +286,7 @@ export class EventWindow {
       return;
     }
     const n = Number(e.key);
-    const option = Number.isInteger(n) && n >= 1 ? this.event().options[n - 1] : undefined;
+    const option = Number.isInteger(n) && n >= 1 ? this.options()[n - 1] : undefined;
     if (option) this.ask(option, n - 1);
   }
 }

@@ -66,7 +66,7 @@ events:
         effects: { relations.EGY:SUN: 10, GBR.economy: -2 }
         setFlags: [middle_east_left_to_britain]
       - id: court_nasser
-        label: Court Nasser instead
+        label: Court Nasser
         description: Offer Egypt aid and support for Arab nationalism, to keep it away from Moscow.
         plausibility: speculative
         plausibilityNote: Eisenhower feared Nasser's pan-Arab policies and his alliances with Jordan and Syria.
@@ -76,8 +76,8 @@ events:
         effects: { relations.EGY:USA: 15, relations.GBR:USA: -5, EGY.economy: 3 }
         setFlags: [nasser_courted]
       - id: treaty_route
-        label: Seek formal treaties instead
-        description: Ask whether the commitment could be made through regular treaty procedures instead.
+        label: Seek formal treaties
+        description: Ask whether the commitment could be made through regular treaty procedures.
         proposedBy: Raised as a question by Senator Richard Russell
         plausibility: real
         plausibilityNote: On 1 January 1957 Senator Russell asked about proceeding through regular treaty procedures; Eisenhower answered that informal agreements were the feasible alternative.

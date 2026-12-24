@@ -1,5 +1,5 @@
 import type { ContentBundle, WorldState } from './types';
-import { endPhase } from './game';
+import { endPhase, type Step } from './game';
 import { contentFor, loadSaveWorld, parseSave, SaveFormatError, type LoadedSave, type SaveGame } from './save';
 
 /** A save together with the earlier-phase saves it continues, oldest first. */
@@ -72,19 +72,19 @@ export interface LoadedTimeline extends LoadedSave {
 /**
  * Rebuilds the world of the timeline's last save. Every earlier save must replay to the end of its
  * phase (otherwise TimelineError); the last save may stop early, reported through `error` exactly
- * like loadSaveWorld. `versionMismatch` is true when any save was made with other content.
+ * like loadSaveWorld. `onStep` is told of every decision of every phase. `versionMismatch` is true when any save was made with other content.
  */
-export function loadTimeline(content: ContentBundle, timeline: Timeline): LoadedTimeline {
+export function loadTimeline(content: ContentBundle, timeline: Timeline, onStep?: (step: Step) => void): LoadedTimeline {
   checkTimeline(timeline);
   let previous: WorldState | undefined;
   for (const save of timeline.slice(0, -1)) {
-    const loaded = loadSaveWorld(content, save, previous);
+    const loaded = loadSaveWorld(content, save, previous, onStep);
     // A phase that was finished with other content stays finished, even if this content has another event for its last months.
     if (loaded.error || (!loaded.finished && !loaded.versionMismatch && !save.mixed)) throw new TimelineError(`Phase ${save.phase} of this timeline no longer matches the game content`);
     previous = endPhase(loaded.world, contentFor(content, save));
   }
   const last = timeline[timeline.length - 1] as SaveGame;
-  const loaded = loadSaveWorld(content, last, previous);
+  const loaded = loadSaveWorld(content, last, previous, onStep);
   return {
     ...loaded,
     versionMismatch: timeline.some((s) => s.contentVersion !== content.version),

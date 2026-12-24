@@ -96,6 +96,8 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                         [nextPhaseName]="game.nextPhase()?.name ?? null"
                         [lastPhase]="game.isLastPhase()"
                         [persistent]="saves.persistent()"
+                        [content]="game.content()"
+                        [steps]="game.steps()"
                         (continueNext)="continueNext()"
                         (replay)="replay()"
                         (exported)="exportCurrent()"

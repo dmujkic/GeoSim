@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createWorld, choose, historicalOption, endPhase, replay, optionAvailable, outcomeText, worldNotes } from '../src/game';
+import { createWorld, choose, historicalOption, endPhase, replay, optionAvailable, outcomeText, worldNotes, shownOptions } from '../src/game';
 import type { EventDef } from '../src/types';
 import { findNextEvent } from '../src/scheduler';
 import { getEvent } from '../src/content';
@@ -316,5 +316,21 @@ describe('worlds are never changed in place', () => {
       world = freeze(choose(before, next.event, historicalOption(next.event).id));
     }
     expect(world.log.map((x) => x.eventId)).toEqual(HISTORICAL.map((x) => x.eventId));
+  });
+});
+
+describe('shownOptions', () => {
+  const event = (id: string) => ({ ...fixtureContent.events[0]!, id, options: ['a', 'b', 'c'].map((o, i) => ({ ...fixtureContent.events[0]!.options[0]!, id: o, historical: i === 0 })) });
+
+  it('mixes the options, so that their place does not tell what history chose', () => {
+    const places = [0, 0, 0];
+    for (let i = 0; i < 300; i++) places[shownOptions(event(`event_${i}`)).findIndex((o) => o.historical)]!++;
+    for (const n of places) expect(n).toBeGreaterThan(70);
+  });
+
+  it('keeps every option, in the same order every time', () => {
+    const first = shownOptions(event('berlin')).map((o) => o.id);
+    expect(shownOptions(event('berlin')).map((o) => o.id)).toEqual(first);
+    expect([...first].sort()).toEqual(['a', 'b', 'c']);
   });
 });

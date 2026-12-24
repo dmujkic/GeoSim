@@ -127,7 +127,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: moscow_money
-        label: Take Moscow's pipeline instead
+        label: Take Moscow's pipeline
         description: Sell the oil company to Moscow for a gas pipeline and a friend in the Security Council.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -227,7 +227,7 @@ events:
         setFlags: [nato_plan_2008]
       - id: say_no
         label: Say no, plainly
-        description: Tell both that NATO will not take them in, and offer them trade and visas instead.
+        description: Tell both that NATO will not take them in, and offer them trade and visas.
         plausibility: speculative
         plausibilityNote: Speculative; Germany and France blocked the plan, but signed the promise.
         outcomeText: >-
