@@ -209,8 +209,7 @@ events:
         description: Send Soviet troops to install a more conservative, pro-Soviet government.
         plausibility: speculative
         outcomeText: >-
-          Soviet tanks fill the streets of Prague. With no alliance to hide behind, the world sees a great power
-          crushing a small neighbour, and the reforms are over.
+          Soviet tanks fill the streets of Prague, and more than a hundred people are killed. There is no alliance in whose name it could be done. Western newspapers call it conquest, and Moscow calls it help. The reforms are over.
         effects: { CSK.freedom: -20, CSK.stability: -12, CSK.alignmentStrength: 10, world.tension: 6, relations.SUN:USA: -12, relations.CHN:SUN: -10 }
         setFlags: [prague_invaded_without_pact]
       - id: tolerate

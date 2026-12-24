@@ -74,9 +74,8 @@ events:
         plausibility: real
         plausibilityNote: Khrushchev had again given the West six months to leave Berlin.
         outcomeText: >-
-          East German guards start checking Western convoys. Washington calls up more reserves, and the world
-          waits for the first shot.
-        effects: { world.tension: 8, world.nuclearRisk: 6, relations.SUN:USA: -15 }
+          East German guards start checking Western convoys. For a month every lorry is a quarrel. Then the drivers begin to show their papers. Moscow has got a stamp on the road to Berlin, and in Bonn people ask what comes next.
+        effects: { world.tension: 6, world.nuclearRisk: 4, DDR.stability: 4, DEU.alignmentStrength: -6, SUN.stability: 2, relations.SUN:USA: -12 }
         setFlags: [berlin_access_handed_over]
         branches:
           - if: { flag: berlin_show_of_force }
@@ -144,7 +143,7 @@ events:
         plausibility: real
         plausibilityNote: The American command in West Berlin considered a plan to pull down the wire and barricades with bulldozers; Clay was convinced it would have ended the crisis.
         outcomeText: >-
-          Bulldozer tanks tear through the wire, and Soviet tanks roll up to the gap. For hours the world holds its breath. Then the Soviet ones turn round first. American officers drive through East Berlin that evening without showing a paper, and West Berliners throw cigarettes to them.
+          Bulldozer tanks tear through the wire, and Soviet tanks roll up to the gap. For hours the world holds its breath. Then the Soviet ones turn round first. For some weeks American officers drive through East Berlin without showing a paper. In the East the wall goes up a street further back.
         effects: { world.tension: 4, world.nuclearRisk: 4, USA.stability: 3, DEU.alignmentStrength: 5, relations.SUN:USA: -10 }
         setFlags: [checkpoint_forced]
       - id: ours_first

@@ -39,9 +39,11 @@ events:
         label: Show strength
         description: Raise the readiness of the forces and make clear that any attack would be answered.
         plausibility: speculative
-        outcomeText: The forces stand ready, and each side watches the other's every move. The danger grows.
+        outcomeText: >-
+          The forces stand ready, and each side watches the other's every move. For a year the danger is greater. Then both have learned what the other one's exercises look like, and nobody has dared.
         effects: { world.nuclearRisk: 4, world.tension: 4, USA.economy: -3 }
         setFlags: [nuclear_alert_1980s]
+        later: [{ in: 12m, effects: { world.nuclearRisk: -7, world.tension: -4 } }]
       - id: one_room
         label: 'Put both sides in one room'
         description: 'Set up an office with Soviet and American officers at the same desks, who tell each other day and night what is flying.'

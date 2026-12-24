@@ -88,8 +88,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Two days after the deadline the bombing begins. Five weeks later the ground war lasts only four days:
-          Kuwait is free, and Iraq's army is broken. Saddam Hussein survives and crushes the uprisings that follow.
+          Two days after the deadline the bombing begins. Five weeks later the ground war lasts only four days: Kuwait is free, and Iraq's army is broken. Tens of thousands of Iraqi soldiers and thousands of civilians are dead. Saddam Hussein survives and crushes the uprisings that follow.
         effects: { world.tension: 3, USA.economy: -2, relations.IRQ:USA: -20 }
         startWar: { id: gulf_war, sides: [[USA, GBR, FRA], [IRQ]] }
         setFlags: [gulf_war_fought]

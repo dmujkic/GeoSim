@@ -85,11 +85,11 @@ events:
         proposedBy: The Joint Chiefs of Staff
         plausibility: real
         outcomeText: >-
-          The bombers strike the sites, but not every missile is found. Soviet soldiers and Cuban villagers die in the raids. For two nights Washington waits for the answer. Moscow threatens, protests, and in the end gives up the island rather than its own cities. An army lands, and Castro falls.
-        effects: { world.tension: 13, world.nuclearRisk: 14, relations.SUN:USA: -25, CUB.stability: -20, USA.stability: 4 }
+          The bombers strike the sites, but not every missile is found. Soviet soldiers and Cuban villagers die in the raids. For two nights Washington waits for the answer. Moscow threatens and protests, and does not fire. An army lands, thousands of Cubans die, and Castro falls.
+        effects: { world.tension: 13, world.nuclearRisk: 14, relations.SUN:USA: -25, CUB.stability: -20, USA.stability: 2 }
         setFlags: [cuba_air_strike]
         startWar: { id: cuba_war, sides: [[USA], [CUB]], casualties: 20000 }
-        later: [{ in: 2m, endWar: cuba_war, setFlags: [castro_overthrown], clearFlags: [castro_cuba], setCountry: { CUB: { alignment: west, alignmentStrength: 40, government: "provisional government" } }, effects: { world.tension: -9, "relations.CUB:USA": 20, world.nuclearRisk: -9, CUB.stability: 8 } }]
+        later: [{ in: 2m, endWar: cuba_war, setFlags: [castro_overthrown], clearFlags: [castro_cuba], setCountry: { CUB: { alignment: west, alignmentStrength: 40, government: "provisional government" } }, effects: { world.tension: -6, "relations.CUB:USA": 20, world.nuclearRisk: -6, CUB.stability: 8 } }]
         branches:
           - if: { var: relations.SUN:USA, lte: -45 }
             outcomeText: >-
@@ -169,9 +169,8 @@ events:
         plausibility: speculative
         plausibilityNote: On 24 October Khrushchev had called the quarantine an act of aggression, but some Soviet ships then turned back.
         outcomeText: >-
-          American destroyers fire across a freighter's bow and then into it. The superpowers are at the edge of
-          a nuclear war, and only exhaustion stops them going over it.
-        effects: { world.tension: 10, world.nuclearRisk: 15, relations.SUN:USA: -20 }
+          American destroyers fire across a freighter's bow and then into it, and sailors die. For two days the superpowers are at the edge of a nuclear war. Then a second freighter is let through without being searched, and both sides say that nothing has changed.
+        effects: { world.tension: 9, world.nuclearRisk: 13, SUN.stability: 2, USA.stability: -4, relations.SUN:USA: -20 }
         setFlags: [quarantine_run]
 
   - id: soviet_answer_without_cuba
@@ -232,9 +231,8 @@ events:
         unavailableNote: 'There are no Western garrisons in Berlin in your world.'
         plausibility: speculative
         outcomeText: >-
-          Soviet convoys block the roads and Soviet fighters buzz the air corridors. For weeks the two sides
-          stand nose to nose in Berlin before Moscow eases off.
-        effects: { world.tension: 6, world.nuclearRisk: 4, relations.SUN:USA: -10 }
+          Soviet convoys block the roads and Soviet fighters buzz the air corridors. For weeks the two sides stand nose to nose in Berlin. Then a new timetable for the corridors is agreed, and it is Moscow's. The airline pilots notice it first.
+        effects: { world.tension: 5, world.nuclearRisk: 4, DEU.alignmentStrength: -4, SUN.stability: 2, relations.SUN:USA: -10 }
         setFlags: [soviet_berlin_pressure_1961]
       - id: talks_on_turkey
         label: Demand talks on the missiles in Turkey

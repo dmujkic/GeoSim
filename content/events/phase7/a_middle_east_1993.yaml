@@ -132,9 +132,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; the UN's Resolution 194 of 1948 spoke of both return and compensation.
         outcomeText: >-
-          Jordan signs first, then Egypt. Some old people see their villages again, or the fields where they stood. In the camps many take the money
-          and many burn the forms, but the border posts are open.
-        effects: { ISR.stability: -3, ISR.economy: 5, relations.EGY:ISR: 25, relations.ISR:USA: 5, world.tension: -3 }
+          Jordan signs first, then Egypt. Some old people see their villages again, or the fields where they stood. In the camps many take the money and many burn the forms. In Israel the government falls over the first village. The border posts stay open.
+        effects: { ISR.stability: -7, ISR.economy: 5, relations.EGY:ISR: 12, relations.ISR:USA: 5, world.tension: -1 }
         setFlags: [israel_refugee_deal]
       - id: peace_without
         label: Peace now, refugees later
@@ -204,9 +203,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; a minority of the UN's committee on Palestine proposed a federal state in 1947.
         outcomeText: >-
-          The flag has two languages on it, and the first parliament needs four months to choose a speaker. There are riots in Jaffa and Hebron. But the
-          blue helmets go home, and children who sit in different schools learn the same map.
-        effects: { world.tension: -2, world.decolonization: 3, relations.EGY:USA: 5 }
+          The flag has two languages on it, and the first parliament needs four months to choose a speaker. There are riots in Jaffa and Hebron. The blue helmets go home. Children who sit in different schools learn the same map, and each side counts the other's children.
+        effects: { world.tension: 0, world.decolonization: 3, relations.EGY:USA: 5 }
         setFlags: [palestine_one_state_1993]
       - id: two_states
         label: Two states, as in 1947
@@ -216,7 +214,7 @@ events:
         outcomeText: >-
           The map is redrawn, and people move with it, some with papers and some with nothing. By winter there are two governments in one small
           country, and American engineers are building a road between the halves of each.
-        effects: { world.tension: 1, world.decolonization: 3, relations.EGY:USA: -5 }
+        effects: { world.tension: 0, world.decolonization: 3, relations.EGY:USA: -5 }
         setFlags: [palestine_two_states_1993]
       - id: renew
         label: Renew the UN's mission once more

@@ -257,8 +257,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; the real India tested in 1998.
         outcomeText: >-
-          A billion people have the bomb, and no one is quite sure what for. China sends more troops to the border. In Lahore and Dhaka the provincial leaders ask who voted for this.
-        effects: { IND.stability: -3, relations.CHN:IND: -20, relations.IND:USA: -10, world.nuclearRisk: 5, world.tension: 3 }
+          A billion people have the bomb, and in Bombay they dance in the streets. China sends more troops to the border. In Lahore and Dhaka the provincial leaders ask who voted for this.
+        effects: { IND.stability: 2, relations.CHN:IND: -20, relations.IND:USA: -10, world.nuclearRisk: 5, world.tension: 3 }
         setFlags: [one_india_bomb]
         setCountry: { IND: { nuclear: true } }
       - id: union_no_bomb
@@ -267,8 +267,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; the real India refused to sign the treaty.
         outcomeText: >-
-          The speech is quoted for years. No great power scraps a single warhead because of it, but four smaller ones that had been thinking about building some stop thinking.
-        effects: { IND.stability: 3, relations.IND:USA: 10, relations.CHN:IND: 8, world.nuclearRisk: -5, world.tension: -2 }
+          The speech is quoted for years. No great power scraps a single warhead because of it. Two smaller ones that had been thinking about building some stop thinking, and in Delhi the opposition asks what India got for it.
+        effects: { IND.stability: 0, relations.IND:USA: 10, relations.CHN:IND: 8, world.nuclearRisk: -3, world.tension: -2 }
         setFlags: [one_india_no_bomb]
       - id: leave_it_in_the_drawer
         label: 'Keep the parts ready'
@@ -416,7 +416,7 @@ events:
         plausibility: real
         plausibilityNote: In December 1998, after the bombing, all three called for an end to the oil embargo and for the inspection commission to be reorganised or disbanded.
         outcomeText: >-
-          The hospitals of Basra have medicine again. New inspectors with better manners are shown what Saddam wants to show them. He calls it a victory, and for the children it is one.
+          The hospitals of Basra have medicine again. New inspectors with better manners are shown what Saddam wants to show them. He calls it a victory. Fewer children die in Basra that year.
         effects: { IRQ.economy: 10, IRQ.stability: 4, relations.IRQ:USA: 8, relations.SUN:USA: 6, relations.GBR:USA: -3, world.tension: -3 }
         setFlags: [iraq_sanctions_eased]
       - id: contain
@@ -466,12 +466,12 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; it is what the coalition did in real history in 1991.
         outcomeText: >-
-          It takes six weeks, as it would have in 1991. The flag goes up in Kuwait City in front of people who were children when it came down, and they cannot stop looking at it. The wells burn, and thousands of Iraqi conscripts lie along the road to Basra. Nobody on the Gulf asks any more whether America comes.
-        effects: { IRQ.military: -20, IRQ.stability: -12, IRQ.economy: -10, USA.stability: 5, relations.IRQ:USA: -20, world.tension: 4 }
+          It takes six weeks, as it would have in 1991. The flag goes up in Kuwait City in front of people who were children when it came down. The wells burn, and thousands of Iraqi conscripts lie dead along the road to Basra.
+        effects: { IRQ.military: -20, IRQ.stability: -12, IRQ.economy: -10, USA.stability: 2, relations.IRQ:USA: -20, world.tension: 4 }
         setFlags: [kuwait_freed_1999]
         clearFlags: [kuwait_occupied]
         startWar: { id: kuwait_war_1998, sides: [[USA, GBR, FRA], [IRQ]], casualties: 30000 }
-        later: [{ in: 2m, endWar: kuwait_war_1998, effects: { world.tension: -6 } }]
+        later: [{ in: 2m, endWar: kuwait_war_1998, effects: { world.tension: -4 } }]
       - id: make_a_deal
         label: Buy him out
         description: Offer oil, two islands and an end to the sanctions if Iraq goes home.

@@ -199,8 +199,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          It is slow, and three of them get away while a paper is being translated. Those who are caught stand in ordinary courtrooms and hear the evidence against them. Most are convicted, and some go home. Governments that would never have admitted a soldier send a policeman.
-        effects: { USA.freedom: 2, USA.stability: -3, relations.DEU:USA: 6, relations.GBR:USA: 4, world.tension: -2 }
+          It is slow, and three of them get away while a paper is being translated. Those who are caught stand in ordinary courtrooms and hear the evidence against them. Most are convicted, and some go home. One of the three who got away is heard of again, after a bomb in Istanbul.
+        effects: { USA.freedom: 2, USA.stability: -3, relations.DEU:USA: 6, relations.GBR:USA: 4, world.tension: 0 }
         setFlags: [hunt_by_law]
       - id: from_the_air
         label: Kill them from the air
@@ -208,8 +208,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative in this world; the real United States carried out such killings.
         outcomeText: >-
-          The list has twenty-six names, and by the summer nine are crossed out. A wedding party was mistaken for a convoy, and forty-one people are dead whose names were never on any list. Boys in the valley can tell the engines apart by their sound.
-        effects: { USA.freedom: -3, relations.PAK:USA: -15, relations.AFG:USA: -10, world.tension: 2 }
+          The list has twenty-six names, and by the summer nine are crossed out. A wedding party was mistaken for a convoy, and forty-one people are dead whose names were never on any list. No attack comes that year, and nobody can prove why.
+        effects: { USA.freedom: -3, relations.PAK:USA: -15, relations.AFG:USA: -10, world.tension: 2, USA.stability: 2 }
         setFlags: [hunt_from_the_air]
       - id: secret_prisons
         label: Take them where nobody asks

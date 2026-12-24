@@ -53,9 +53,8 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Congress will not move. Helicopters lift the last Americans off the embassy roof, and
-          North Vietnamese tanks roll into the palace grounds. The war is over.
-        effects: { USA.stability: -4, world.tension: -2, VNM.stability: 10, relations.USA:VNM: -10 }
+          Congress will not move. Helicopters lift the last Americans off the embassy roof, and North Vietnamese tanks roll into the palace grounds. The war is over. Hundreds of thousands who had served the South will be sent to camps, and many others will leave by boat.
+        effects: { USA.stability: -4, world.tension: -2, VNM.stability: 10, relations.USA:VNM: -10, RVN.freedom: -8 }
         endWar: vietnam_final_war
         setFlags: [vietnam_unified]
         setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } }

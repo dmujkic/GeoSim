@@ -60,9 +60,11 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The bridges are gone in an hour, and the war is not. It lasts for seven months, until both sides have run out of spare parts. More than sixty thousand people are dead, most of them conscripts. The border still runs down the middle of the river.
-        effects: { IRN.stability: -8, IRN.economy: -10, IRQ.economy: -10, IRQ.stability: -8, "relations.IRN:IRQ": -50, world.tension: 6 }
+          Iraq's airfields burn on the first morning, and the bridges are gone by noon. For two months there is fighting in the marshes. Then Basra is surrounded, and Saddam signs a paper in a tent. Some twenty-five thousand people are dead, most of them conscripts. Iran holds both banks of the river, and the Arab neighbours begin to buy weapons.
+        effects: { IRN.stability: 5, IRN.economy: -6, IRN.military: 5, IRQ.economy: -10, IRQ.stability: -12, IRQ.military: -15, relations.IRN:IRQ: -50, relations.IRN:USA: -5, world.tension: 6 }
         setFlags: [gulf_short_war_1980]
+        later: [{ in: 2m, effects: { world.tension: -3 }, endWar: gulf_short_war, addCasualties: { gulf_short_war: 15000 } }]
+        startWar: { id: gulf_short_war, sides: [[IRN], [IRQ]], casualties: 10000 }
 
   - id: road_through_kabul_1984
     slot: kabul_1984
