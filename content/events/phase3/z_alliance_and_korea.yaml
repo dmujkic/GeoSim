@@ -6,7 +6,7 @@ events:
     window: { from: 1957-12, to: 1957-12 }
     location: { country: FRA, point: [2.35, 48.86] }
     decider: FRA
-    requires: { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }] }
     title: 'Whose bomb?'
     summary: >-
       America has promised West Germany nothing in your world. Since October a Soviet satellite has been

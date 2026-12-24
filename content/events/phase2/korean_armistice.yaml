@@ -5,6 +5,7 @@ events:
     location: { country: KOR, point: [126.68, 37.96] }
     decider: USA
     requires: { flag: china_in_korea }
+    regardless: [soviet_bomb] # only the closed option speaks of it
     title: An armistice in Korea
     summary: After two years of talks, an armistice is ready. South Korea's president refuses to accept a divided Korea. Should the United States sign?
     inYourWorld:
@@ -76,6 +77,8 @@ events:
       - id: atomic_ultimatum
         label: Openly threaten atomic attack
         description: Tell Beijing publicly that without an armistice the United States will use atomic weapons.
+        requires: { not: { flag: atom_under_control } }
+        unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
         plausibilityNote: Nichols claimed Eisenhower threatened this only discreetly; an open public ultimatum is a hypothetical escalation.
         outcomeText: >-

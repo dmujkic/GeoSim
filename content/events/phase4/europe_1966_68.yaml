@@ -23,7 +23,7 @@ events:
     context:
       whyNow: >-
         De Gaulle's vision of European security conflicts with American leadership in NATO, above all the
-        integration of member states' forces under a US-led command and control of NATO's nuclear arsenal. He
+        integration of member states' forces under a US-led command. He
         has already removed the French Mediterranean fleet from NATO command in 1959, and the Atlantic and
         Channel fleets in 1962.
       actors: [Charles de Gaulle, Lyndon B. Johnson]
@@ -77,7 +77,9 @@ events:
           The last American lorry leaves Orléans with a wreath on its bonnet. The notice runs until 1969, but nobody waits for it. Moscow receives the general like a tsar. In Bonn they look to the west, and there is a hole behind them. The bomb becomes more expensive every year, because it is alone.
         effects: { FRA.alignmentStrength: -35, FRA.economy: -4, FRA.stability: -2, relations.FRA:USA: -25, relations.FRA:SUN: 20, DEU.stability: -2, world.tension: 1 }
         setFlags: [france_left_alliance, france_out_of_nato_command]
-
+        branches:
+          - if: { flag: atom_under_control }
+            outcomeText: 'The last American lorry leaves Orléans with a wreath on its bonnet. The notice runs until 1969, but nobody waits for it. Moscow receives the general like a tsar. In Bonn they look to the west, and there is a hole behind them. The army becomes more expensive every year, because it is alone.'
   - id: prague_spring
     slot: prague_1968
     type: anchor

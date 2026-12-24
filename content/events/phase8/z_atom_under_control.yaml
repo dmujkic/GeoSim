@@ -1,0 +1,83 @@
+# 0.31.0: the atom under international control.
+events:
+  - id: sixty_years_of_authority_2010
+    slot: arms_2010
+    type: variant
+    window: { from: 2010-04, to: 2010-04 }
+    location: { country: USA, point: [16.37, 48.21] }
+    decider: USA
+    requires: { flag: atom_under_control }
+    title: 'Who watches the watchers?'
+    summary: >-
+      In your world the last atomic bomb fell on Nagasaki in 1945. The Authority that sees to it has nine
+      thousand employees, four hundred and fifty reactors on its books and a founding treaty from the year
+      1947 that runs out this summer. Some want to extend it, some want to change it, and some ask what it
+      is still for. What does Obama propose in Vienna?
+    inYourWorld:
+      - if: { flag: atom_authority_armed }
+        text: 'Since 1994 the Authority has had bombs of its own, under a blue flag. Nobody except the board knows how many.'
+      - if: { flag: atom_thirty_flags }
+        text: 'In 1994 soldiers from thirty countries stood on Korea''s borders for the treaty. The photograph hangs in the lobby in Vienna. Several of the thirty have been at war with each other since.'
+      - if: { flag: atom_boxes_paid }
+        text: 'North Korea has been paid by the box since 1994. The boxes are still coming. An accountant in Vienna has worked out that the reactor would have had to be four times as large.'
+    context:
+      whyNow: >-
+        The oceans are getting warmer, and reactors make no smoke. Forty countries want to build new ones.
+        Each of them would have material that has to be counted. The oldest inspectors have never seen what
+        they are guarding against. The survivors of Hiroshima are, on average, seventy-five years old.
+      actors: ['Barack Obama', 'the head of the Atomic Authority', 'the last survivors of Hiroshima']
+    historiansDebate: >-
+      Is a world without nuclear weapons safer than one with them? It had more soldiers, and wars that a
+      bomb might have prevented. It had no October 1962, and no false alarm that could have been the last
+      one. Historians in this world argue about it just as much as those in ours.
+    whatHappened: >-
+      This did not happen. In 2010 there were nine states with nuclear weapons and more than 20,000
+      warheads. In April 2010 Obama and the Russian President Dmitry Medvedev signed a treaty in Prague that
+      limited each side to 1,550 deployed warheads. The year before, also in Prague, Obama had spoken of a
+      world without nuclear weapons, and had added that he would perhaps not live to see it.
+    sources:
+      - citation: 'Wikipedia, "New START"'
+        url: https://en.wikipedia.org/wiki/New_START
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "International Atomic Energy Agency"'
+        url: https://en.wikipedia.org/wiki/International_Atomic_Energy_Agency
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Nuclear disarmament"'
+        url: https://en.wikipedia.org/wiki/Nuclear_disarmament
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: for_ever
+        label: 'Extend it for ever'
+        description: 'No date any more. What has worked for sixty years does not need an alarm clock.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The treaty is extended, with 163 votes. The Authority orders new letterheads without a date. Its
+          inspectors are thorough, badly paid and not elected by anybody. In a school in Nagasaki a girl
+          asks what it was that they are guarding, and the teacher has to look for a picture.
+        effects: { world.nuclearRisk: -4, world.tension: -2, USA.stability: 1, relations.SUN:USA: 5 }
+        setFlags: [atom_for_ever]
+      - id: elect_them
+        label: 'Change it'
+        description: 'Every country gets a vote, and inspectors may be inspected. Nothing is secret any more except the drawings.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The reform takes three years and is called a success by all who do not have to work with it. It
+          turns out that a dozen inspectors were working for two governments, and four for three. They are
+          dismissed with a certificate. The Authority is slower now, and is believed more often.
+        effects: { world.nuclearRisk: -1, world.tension: -3, relations.IND:USA: 5, relations.CHN:USA: 4, USA.stability: -2 }
+        setFlags: [atom_reformed]
+      - id: let_it_run_out
+        label: 'Let it run out'
+        description: 'Free countries can look after their own reactors. Nobody has wanted a bomb for years.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The inspectors pack up their seals. For two years nothing happens at all. Electricity becomes
+          cheaper, and in some countries the reactors are ready in half the time. In the third year a ship
+          is stopped off Karachi, with a load that nobody has ordered. There is nobody left who would have
+          to be told.
+        effects: { USA.economy: 2, USA.stability: 2, IND.economy: 3, CHN.economy: 2, world.nuclearRisk: 8, world.tension: 1 }
+        setFlags: [atom_treaty_ran_out]

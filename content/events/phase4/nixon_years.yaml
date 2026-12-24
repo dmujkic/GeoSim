@@ -83,6 +83,7 @@ events:
     location: { country: CHN, point: [133.86, 46.49] }
     decider: SUN
     requires: { all: [{ flag: prc_proclaimed }, { flag: sino_soviet_split }] }
+    regardless: [soviet_bomb, china_bomb] # only the closed option speaks of it
     title: War on the Ussuri?
     summary: Chinese and Soviet troops have fought on the Ussuri River and in Xinjiang. The world's two largest communist states are close to war.
     inYourWorld:
@@ -134,6 +135,8 @@ events:
       - id: nuclear_strike
         label: Strike China's nuclear sites
         description: Destroy China's nuclear capability before it can threaten the Soviet Union.
+        requires: { not: { flag: atom_under_control } }
+        unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: real
         plausibilityNote: In October 1969 the Soviet Union contemplated a massive nuclear strike on China.
         outcomeText: >-

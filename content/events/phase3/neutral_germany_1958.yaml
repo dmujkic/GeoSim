@@ -5,7 +5,7 @@ events:
     window: { from: 1958-11, to: 1958-11 }
     location: { country: DEU, point: [13.4, 52.52] }
     decider: DEU
-    requires: { flag: germany_neutral_1952 }
+    requires: { all: [{ not: { flag: atom_under_control } }, { flag: germany_neutral_1952 }] }
     title: The country in the middle
     summary: >-
       In your world Germany has been united and neutral since 1952. Poland now proposes a Central Europe

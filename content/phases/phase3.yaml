@@ -15,10 +15,12 @@ end: 1962-12
 transition:
   effects: { DEU.economy: 30, DEU.stability: 35, DEU.freedom: 45, DEU.military: 15, DDR.military: 10, JPN.economy: 20, JPN.stability: 15, JPN.freedom: 40, JPN.military: 10, ITA.economy: 15, FRA.economy: 10 }
   setCountry:
-    GBR: { nuclear: true }
     EGY: { government: republic, alignment: nonaligned, alignmentStrength: 30 }
     TUR: { government: democracy }
   conditional:
+    # Britain tested its bomb in 1952, unless there are none (never in history).
+    - if: { not: { flag: atom_under_control } }
+      setCountry: { GBR: { nuclear: true } }
     # A Palestine without a state proclaimed in 1948 counts all its people, Arabs and Jews (never in history).
     - if: { not: { flag: israel_founded } }
       setCountry: { ISR: { population: 2.5 } }

@@ -121,16 +121,6 @@ events:
     codexLinks: [leonid_brezhnev, richard_nixon, henry_kissinger]
     review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md." }
     options:
-      - id: nuclear_alert
-        label: Put the nuclear forces on alert
-        description: Answer the threat with a worldwide alert, and press Israel to stop.
-        historical: true
-        plausibility: real
-        outcomeText: >-
-          For a day the world is close to the brink. Then Moscow steps back, Israel halts, and UN peacekeepers
-          arrive.
-        effects: { world.nuclearRisk: 4, world.tension: 2 }
-        setFlags: [october_alert]
       - id: joint_force
         label: Accept a joint force
         description: Agree to send American and Soviet troops together to enforce the ceasefire.
@@ -142,6 +132,16 @@ events:
           Middle East, and Israel and Washington's critics are furious.
         effects: { world.tension: -3, relations.SUN:USA: 5, relations.EGY:SUN: 15, relations.ISR:USA: -15 }
         setFlags: [joint_force_egypt]
+      - id: nuclear_alert
+        label: Put the forces on alert worldwide
+        description: Answer the threat with a worldwide alert, and press Israel to stop.
+        historical: true
+        plausibility: real
+        outcomeText: >-
+          For a day the world is close to the brink. Then Moscow steps back, Israel halts, and UN peacekeepers
+          arrive.
+        effects: { world.nuclearRisk: 4, world.tension: 2 }
+        setFlags: [october_alert]
       - id: bread_for_the_army
         label: 'Feed the surrounded army'
         description: 'Answer Brezhnev by letter, call no alert, and make Israel let food and water through to the Egyptians in the Sinai.'

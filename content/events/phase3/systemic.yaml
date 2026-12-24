@@ -3,7 +3,7 @@ events:
     type: systemic
     window: { from: 1957-01, to: 1962-12 }
     decider: USA
-    requires: { var: world.nuclearRisk, gte: 52 }
+    requires: { all: [{ not: { flag: atom_under_control } }, { var: world.nuclearRisk, gte: 52 }] }
     location: { country: USA, point: [-77.04, 38.9] }
     title: On the nuclear brink
     summary: In this world the risk of nuclear war has climbed far beyond its level in real history. Both sides' bombers are on alert.

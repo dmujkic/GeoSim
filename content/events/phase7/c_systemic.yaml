@@ -5,7 +5,7 @@ events:
     priority: -5
     location: { country: SUN, point: [61.4, 55.16] }
     decider: USA
-    requires: { var: world.nuclearRisk, gte: 40 }
+    requires: { all: [{ not: { flag: atom_under_control } }, { var: world.nuclearRisk, gte: 40 }] }
     title: A lorry without papers
     summary: >-
       Police at a border crossing have stopped a lorry with enough uranium in it for a bomb. Nobody will say where it comes from. In a world with this many warheads and this little trust, Washington must decide what to do about it.

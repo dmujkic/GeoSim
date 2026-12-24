@@ -243,7 +243,7 @@ events:
     window: { from: 2008-04, to: 2008-04 }
     location: { point: [17.1, 54.48] }
     decider: USA
-    requires: { all: [{ flag: nato_founded }, { not: { flag: soviet_union_dissolved } }, { not: { var: POL.alignment, eq: east } }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: nato_founded }, { not: { flag: soviet_union_dissolved } }, { not: { var: POL.alignment, eq: east } }] }] }
     title: Ten missiles on the Baltic
     summary: >-
       The Union in Moscow is still there, and so is NATO. Washington wants to put interceptors on the edge of the Union's sphere, against missiles from the south, it says. Moscow does not believe a word. The president must decide how many of his friends' nerves they are worth.

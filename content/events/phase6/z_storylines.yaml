@@ -5,7 +5,7 @@ events:
     window: { from: 1981-11, to: 1981-11 }
     location: { country: DEU, point: [13.41, 52.52] }
     decider: DEU
-    requires: { flag: germany_neutral_1952 }
+    requires: { all: [{ not: { flag: atom_under_control } }, { flag: germany_neutral_1952 }] }
     title: A pipe under the missiles
     summary: >-
       Two armies aim rockets at each other across your neutral Germany, and they would pass overhead in four minutes. At the same time Moscow offers something else: a pipeline from Siberia, with gas for thirty years. German steelworks would make the pipes. Washington says that the gas would be a leash. Berlin has to answer both.

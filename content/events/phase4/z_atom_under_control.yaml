@@ -1,0 +1,80 @@
+# 0.31.0: the atom under international control.
+events:
+  - id: four_million_soldiers_1963
+    slot: test_ban_1963
+    type: variant
+    window: { from: 1963-07, to: 1963-07 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { flag: atom_under_control }
+    title: 'Four million soldiers'
+    summary: >-
+      Khrushchev has done the sum. Because nobody has atomic bombs, one needs soldiers: four million of
+      them, with boots, tanks and three meals a day. This year the harvest has failed as well, and Moscow is
+      buying bread from Canada. The marshals want half a million men more. What does he tell them?
+    inYourWorld:
+      - if: { flag: cuba_war_1962 }
+        text: 'Last autumn Americans and Russians shot at each other in Cuba for seven weeks. Both armies have written long reports about it, and each comes to the conclusion that it needs more men.'
+      - if: { flag: cuba_soviet_garrison }
+        text: 'Forty thousand of the four million are in Cuba. They send postcards with palm trees, and everyone in the barracks at Murmansk has applied.'
+      - if: { flag: cuba_sea_closed }
+        text: 'Two warships have lain on the bottom of the sea off Cuba since October. Both navies have asked for more ships.'
+    context:
+      whyNow: >-
+        On the other side they are doing the same sum. America has not had so many men under arms since
+        1945. Between Lübeck and Trieste stand the two largest armies that have ever faced each other in
+        peace, and every spring they hold manoeuvres.
+      actors: ['Nikita Khrushchev', 'Rodion Malinovsky', 'Leonid Brezhnev']
+    historiansDebate: >-
+      Did nuclear weapons make armies cheaper? Statesmen on both sides thought so in the fifties, and cut
+      their divisions. What a cold war without them would have cost can only be guessed.
+    whatHappened: >-
+      This did not happen. In real history Khrushchev relied on missiles and cut the army by more than a
+      million men, which the marshals never forgave him. In 1963 the harvest failed and Moscow bought grain
+      in the West. In July 1963 the Soviet Union, the United States and Britain signed a treaty against
+      nuclear tests in the air. Khrushchev was overthrown in October 1964 and Brezhnev succeeded him.
+    sources:
+      - citation: 'Wikipedia, "Nikita Khrushchev"'
+        url: https://en.wikipedia.org/wiki/Nikita_Khrushchev
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Partial Nuclear Test Ban Treaty"'
+        url: https://en.wikipedia.org/wiki/Partial_Nuclear_Test_Ban_Treaty
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: send_them_to_the_fields
+        label: 'Send a million to the fields'
+        description: 'Whoever carries a rifle can also drive a tractor. The marshals will have to get used to it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The tractors are driven like tanks, in formation. The next harvest is better. A million young men
+          sleep at home again and marry. In the general staff somebody works out who will stand by the First
+          Secretary when he needs somebody, and gets to very few names.
+        effects: { SUN.economy: 6, SUN.military: -7, SUN.stability: -3, relations.SUN:USA: 6, world.tension: -4 }
+        setFlags: [soviet_army_to_the_fields]
+        later: [{ in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]
+      - id: give_them_the_men
+        label: 'Give the marshals their men'
+        description: 'Bread one can buy. Whoever is weak on the Elbe cannot buy anything any more.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Every fourth young man wears a uniform now. The bread comes from Saskatchewan and is a little too
+          white. Washington draws the same conclusion within six weeks. In both countries the makers of
+          boots are doing very well.
+        effects: { SUN.military: 6, SUN.economy: -7, SUN.stability: 3, USA.military: 3, USA.economy: -2, relations.SUN:USA: -8, world.tension: 5 }
+        setFlags: [soviet_army_grew_1963]
+        later: [{ in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]
+      - id: talk_about_numbers
+        label: 'Offer Washington a number'
+        description: 'Three million on each side, counted by people from Austria and Sweden.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The counting is more difficult than anyone had thought. Is a railwayman a soldier? Is a policeman
+          one? It takes until the next summer. At the end the two numbers are written on a page, and are a
+          little wrong on both sides by the same amount. It is the first treaty that saves boots.
+        effects: { SUN.military: -3, SUN.economy: 3, SUN.stability: -1, USA.military: -3, USA.economy: 2, USA.stability: -3, relations.SUN:USA: 12, world.tension: -5 }
+        setFlags: [soldiers_counted_1963]
+        later: [{ in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]

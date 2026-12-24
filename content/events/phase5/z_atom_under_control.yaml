@@ -1,0 +1,80 @@
+# 0.31.0: the atom under international control.
+events:
+  - id: crater_in_the_desert_1974
+    slot: atom_1974
+    type: variant
+    window: { from: 1974-05, to: 1974-05 }
+    location: { country: IND, point: [71.8, 27.1] }
+    decider: USA
+    requires: { flag: atom_under_control }
+    title: 'A crater in Rajasthan'
+    summary: >-
+      On an early morning in May the ground rises in the desert of Rajasthan and sinks again. India has
+      exploded an atomic device, the first since Nagasaki. It was peaceful, says Indira Gandhi: one can dig
+      harbours and canals with it. The Atomic Authority has a rule for this case, and it has never been
+      used.
+    inYourWorld:
+      - if: { flag: atom_britain_confessed }
+        text: 'In 1957 Britain showed three secret bombs and was praised for it. Delhi has pointed out that it has shown one, and out of doors.'
+      - if: { flag: atom_britain_hid_it }
+        text: 'A Danish chemist has published his memoirs. One chapter is about a store for furniture in Berkshire. London calls it a novel.'
+      - if: { flag: atom_british_key }
+        text: 'Since 1958 a British officer has guarded the last atomic bombs, because London had once built three. Delhi has asked what one gets for one.'
+    context:
+      whyNow: >-
+        For twenty-five years nobody has broken the great prohibition openly. India never signed the treaty,
+        because it had been made by others. China is massing its army in Tibet and is said to have bought
+        graphite. Forty governments are watching what the crater will cost.
+      actors: ['Indira Gandhi', 'Henry Kissinger', 'the board of the Atomic Authority']
+    historiansDebate: >-
+      Can a prohibition last if it is made by those who had the weapon first? Indian diplomats called the
+      real treaty of 1968 nuclear apartheid. Its defenders answer that without it there would be thirty
+      nuclear powers.
+    whatHappened: >-
+      This did not happen in this form. On 18 May 1974 India did explode a nuclear device under the desert
+      at Pokhran and called it peaceful. The plutonium came from a reactor that Canada had supplied. Other
+      countries then founded a group to control the export of nuclear goods. India tested weapons openly in
+      1998.
+    sources:
+      - citation: 'Wikipedia, "Smiling Buddha"'
+        url: https://en.wikipedia.org/wiki/Smiling_Buddha
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Nuclear Suppliers Group"'
+        url: https://en.wikipedia.org/wiki/Nuclear_Suppliers_Group
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: invite_her_to_the_board
+        label: 'Offer India a seat on the board'
+        description: 'Whoever can do it had better help to forbid it. In return the second device is to be taken apart.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Indira Gandhi accepts, after a pause that is long enough to be noticed. An Indian physicist
+          becomes vice-president of the Authority and is its strictest inspector. In Beijing, Pretoria and
+          Rio de Janeiro they study the case. It seems that one only has to dig one hole.
+        effects: { IND.stability: 4, relations.IND:USA: 14, relations.CHN:USA: -4, world.nuclearRisk: 2, world.tension: 0 }
+        setFlags: [atom_india_on_the_board]
+      - id: apply_the_rule
+        label: 'Apply the rule'
+        description: 'No fuel, no credit, no grain ships, until inspectors have seen every reactor in India.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The ships stay in the harbours of Louisiana, and in Bihar the price of rice doubles. In Parliament
+          even the opposition stands behind the Prime Minister. After fourteen months the inspectors are let
+          in and find everything in good order. People have gone hungry for it, and their number is not in
+          the report.
+        effects: { IND.economy: -8, IND.stability: -4, relations.IND:USA: -30, relations.IND:SUN: 12, USA.stability: 1, world.nuclearRisk: -4, world.tension: 2 }
+        setFlags: [atom_rule_applied]
+      - id: believe_her
+        label: 'Believe her'
+        description: 'Allow peaceful explosions, under supervision, for harbours, canals and gas.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          A department for digging is set up. Moscow blows up a mountain in Siberia, and Washington nearly
+          digs a harbour in Alaska. The fish in both places are asked nothing. After four years there have
+          been nineteen peaceful explosions, and seven countries know how it is done.
+        effects: { IND.stability: 3, relations.IND:USA: 5, SUN.economy: 1, world.nuclearRisk: 7, world.tension: 1 }
+        setFlags: [atom_peaceful_craters]

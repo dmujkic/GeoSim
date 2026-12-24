@@ -109,7 +109,7 @@ events:
     window: { from: 1990-10, to: 1990-10 }
     location: { country: PAK, point: [73.05, 33.6] }
     decider: PAK
-    requires: { all: [{ flag: pakistan_martial_law_1988 }, { not: { flag: soviet_afghan_war } }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: pakistan_martial_law_1988 }, { not: { flag: soviet_afghan_war } }] }] }
     title: The generals and the bomb
     summary: >-
       In this world Pakistan's army took power again after Zia's death. Now Washington says it can no longer

@@ -100,9 +100,20 @@ events:
         accessed: 2026-12-24
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
+      - id: photograph_each_other
+        label: Let us photograph each other
+        description: Bring out the old plan of the open skies. Each side may fly over the other, with notice and with a passenger from there.
+        plausibility: speculative
+        plausibilityNote: Speculative; Eisenhower proposed it in 1955 and Moscow refused. A treaty of this kind was signed in 1992.
+        outcomeText: >-
+          Khrushchev calls it spying with a timetable. Then he agrees, because he would like to see whether the Americans have as many bombers as they say. The first aircraft takes off in October with two crews, two cameras and one packed lunch too few. The pictures show that Moscow has far fewer missiles than Washington had feared. It takes some time before anyone dares to say so aloud, because factories depend on the fear.
+        effects: { world.nuclearRisk: -5, world.tension: -4, relations.SUN:USA: 8, SUN.stability: -1 }
+        setFlags: [skies_opened_1960]
       - id: end_the_tests
         label: No more test explosions
         description: Turn the pause in nuclear tests that has lasted since 1958 into a promise, with twenty inspections a year.
+        requires: { not: { flag: atom_under_control } }
+        unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
         plausibilityNote: Speculative; a treaty on tests was in fact being negotiated in Geneva at the time.
         outcomeText: >-
@@ -120,16 +131,6 @@ events:
           They talk about Berlin for three days, and each of the four means a different city. The page that they sign says that nobody will do anything sudden. In Berlin people read it at the newspaper stands and begin to pack rather faster.
         effects: { world.tension: -2, relations.SUN:USA: 4, DDR.stability: -3 }
         setFlags: [paris_page_on_berlin]
-      - id: photograph_each_other
-        label: Let us photograph each other
-        description: Bring out the old plan of the open skies. Each side may fly over the other, with notice and with a passenger from there.
-        plausibility: speculative
-        plausibilityNote: Speculative; Eisenhower proposed it in 1955 and Moscow refused. A treaty of this kind was signed in 1992.
-        outcomeText: >-
-          Khrushchev calls it spying with a timetable. Then he agrees, because he would like to see whether the Americans have as many bombers as they say. The first aircraft takes off in October with two crews, two cameras and one packed lunch too few. The pictures show that Moscow has far fewer missiles than Washington had feared. It takes some time before anyone dares to say so aloud, because factories depend on the fear.
-        effects: { world.nuclearRisk: -5, world.tension: -4, relations.SUN:USA: 8, SUN.stability: -1 }
-        setFlags: [skies_opened_1960]
-
   - id: one_india_1959
     slot: india_1959
     type: variant

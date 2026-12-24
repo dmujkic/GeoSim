@@ -4,7 +4,7 @@ events:
     window: { from: 1964-09, to: 1964-09 }
     location: { country: CHN, point: [88.4, 41.5] }
     decider: USA
-    requires: { flag: prc_proclaimed }
+    requires: { all: [{ not: { flag: atom_under_control } }, { flag: prc_proclaimed }] }
     title: China's bomb
     summary: American intelligence expects the People's Republic to test its first atomic bomb soon. Should the United States try to stop it?
     inYourWorld:

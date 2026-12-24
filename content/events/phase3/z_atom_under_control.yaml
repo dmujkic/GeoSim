@@ -1,0 +1,158 @@
+# 0.31.0: the atom under international control.
+events:
+  - id: atom_fire_1957
+    slot: atom_1957
+    type: variant
+    window: { from: 1957-10, to: 1957-10 }
+    location: { country: GBR, point: [-3.5, 54.42] }
+    decider: GBR
+    requires: { flag: atom_under_control }
+    title: 'A fire in Cumberland'
+    summary: >-
+      A reactor has burned for three days at Windscale on the English coast, and the milk of two hundred
+      farms is being poured into the sea. Inspectors of the Atomic Authority want to know why this reactor,
+      of all things, was built to make plutonium. Harold Macmillan knows why. It is for a British bomb that
+      nobody is supposed to know about.
+    inYourWorld:
+      - if: { flag: atom_island }
+        text: 'Three American bombs have lain on an island in the Atlantic since 1949, and seven countries have a key. Britain is not one of the seven.'
+      - if: { flag: kyshtym_forgiven }
+        text: 'In 1949 Moscow was caught with a secret reactor, and was forgiven. In London they have looked up what exactly it said at the time.'
+    context:
+      whyNow: >-
+        By the treaty of 1947 no country may have such weapons. British scientists helped to build the first
+        ones, and London has never forgiven Washington for keeping the plans. In a hall in Berkshire lie the
+        parts of three bombs, without their cores.
+      actors: ['Harold Macmillan', 'John Cockcroft', 'the farmers of Cumberland']
+    historiansDebate: >-
+      Why did Britain want a bomb of its own? For its safety, some historians say. For its seat at the top
+      table, say others, and quote ministers who said it nearly in these words.
+    whatHappened: >-
+      This did not happen in this form. Britain built its bomb openly and tested it in Australia on 3
+      October 1952. The reactors at Windscale made plutonium for it. In October 1957 one of them caught
+      fire, and radioactive iodine drifted over the countryside. The milk of about 500 square kilometres was
+      destroyed for some weeks. The government played the accident down.
+    sources:
+      - citation: 'Wikipedia, "Windscale fire"'
+        url: https://en.wikipedia.org/wiki/Windscale_fire
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Operation Hurricane"'
+        url: https://en.wikipedia.org/wiki/Operation_Hurricane
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "International Atomic Energy Agency"'
+        url: https://en.wikipedia.org/wiki/International_Atomic_Energy_Agency
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: show_the_hall
+        label: 'Open the hall'
+        description: 'Show the inspectors the three bombs, and have them destroyed before their eyes.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The hall is opened on a Tuesday. The Danish inspector counts to three and asks whether there is a
+          fourth. In the House of Commons they ask who knew, and it turns out that nearly everybody on the
+          front benches did. The parts are melted down. For a few months London is the most honest capital
+          in the world, and the most embarrassed.
+        effects: { GBR.stability: -7, GBR.military: -2, relations.GBR:USA: -5, relations.GBR:SUN: 6, world.nuclearRisk: -3, world.tension: -1 }
+        setFlags: [atom_britain_confessed]
+      - id: say_it_is_power
+        label: 'Say that it is for electricity'
+        description: 'The fire was an accident in a power station. The hall in Berkshire is a store for furniture.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The inspectors write it down. A chemist among them notes that nobody makes electricity in this
+          way, and is transferred to Brazil. The parts stay in Berkshire, under a tarpaulin. Every prime
+          minister is told about them on the first evening, and each of them has the tarpaulin lifted once.
+        effects: { GBR.stability: 2, GBR.military: 1, world.nuclearRisk: 3, world.tension: 0 }
+        setFlags: [atom_britain_hid_it]
+      - id: demand_a_key
+        label: 'Demand a key'
+        description: 'Admit it, and offer the three bombs to the Authority, if a British officer guards them.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The Authority had not known that one could bargain with it. After a winter it accepts. A British
+          officer sits before the safe from now on, in a uniform with no national badge, and writes home
+          every Sunday. Paris and Delhi have read the agreement. They ask what one would have to build in
+          order to get such a post.
+        effects: { GBR.stability: 3, relations.GBR:USA: 3, relations.FRA:GBR: -5, world.nuclearRisk: 1, world.tension: 1 }
+        setFlags: [atom_british_key]
+
+  - id: soldiers_in_cuba_1962
+    slot: cuba_1962
+    type: variant
+    window: { from: 1962-10, to: 1962-10 }
+    location: { country: CUB, point: [-79.5, 21.8] }
+    decider: USA
+    requires: { all: [{ flag: atom_under_control }, { flag: castro_cuba }] }
+    title: 'Forty thousand guests'
+    summary: >-
+      Aerial photographs show tents, tanks and rows of green trousers on washing lines in Cuba. Forty
+      thousand Soviet soldiers have landed there since the summer, ninety miles from Florida. No treaty
+      forbids it. There are no atomic bombs in your world that could stop anyone from doing something
+      foolish. What does Kennedy do?
+    inYourWorld:
+      - if: { flag: atom_british_key }
+        text: 'The keepers of the last three bombs have doubled the guard on their island. They come from seven countries, and four of these have soldiers on one side or the other.'
+      - if: { flag: atom_britain_hid_it }
+        text: 'Under a tarpaulin in Berkshire lie the parts of three bombs. The Prime Minister has had the tarpaulin lifted, and has not told Washington.'
+    context:
+      whyNow: >-
+        Khrushchev has promised Castro that there will be no second landing. In Miami the hotels are full of
+        generals. In Washington two groups speak at once: one says that an army is not a missile, and the
+        other that it has been a long time since anything could be started so easily.
+      actors: ['John F. Kennedy', 'Nikita Khrushchev', 'Fidel Castro']
+    historiansDebate: >-
+      Did fear of the bomb keep the peace in October 1962, or did it create the danger in the first place?
+      Both have been argued from the same documents. This world has the same quarrel without the bomb.
+    whatHappened: >-
+      This did not happen in this form. In October 1962 the Soviet Union had stationed nuclear missiles in
+      Cuba, with some 43,000 soldiers. Kennedy had the island blockaded. After thirteen days Khrushchev
+      withdrew the missiles, Washington promised not to invade, and in secret agreed to remove its own
+      missiles from Turkey.
+    sources:
+      - citation: 'Wikipedia, "Cuban Missile Crisis"'
+        url: https://en.wikipedia.org/wiki/Cuban_Missile_Crisis
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: count_them
+        label: 'Let them stay, and count them'
+        description: 'Say publicly how many there may be, and send an aircraft every morning to count.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The number is forty thousand, and Moscow keeps to it, as one keeps to a ration. In Florida people
+          sell binoculars. The soldiers learn to swim, and some of them marry. In Congress Kennedy is asked
+          every October how many there are, and every October he knows it exactly.
+        effects: { USA.stability: -6, CUB.stability: 6, CUB.alignmentStrength: 15, relations.SUN:USA: 4, relations.CUB:USA: -5, world.tension: 1 }
+        setFlags: [cuba_soviet_garrison]
+      - id: blockade
+        label: 'Close the sea'
+        description: 'No ship reaches Cuba until the last regiment has left it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          On the fifth day a Soviet cruiser does not stop. Both sides lose a ship, and more than six hundred
+          sailors drown before anyone has given an order. Then the telephones work again. The regiments
+          leave in January, and Washington promises in writing not to land. The two wrecks lie twelve miles
+          apart.
+        effects: { USA.stability: 3, USA.military: -2, SUN.military: -2, CUB.economy: -5, relations.SUN:USA: -15, world.tension: 6 }
+        setFlags: [cuba_sea_closed]
+        later: [{ in: 3m, effects: { world.tension: -6 } }]
+      - id: land
+        label: 'Land'
+        description: 'There is no bomb to be afraid of. Two hundred thousand men, before the next convoy arrives.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          It is the largest landing since Normandy. The war lasts for seven weeks, and in the sugar cane
+          Americans and Russians shoot at each other for the first time. Tens of thousands are dead, most of
+          them Cubans. Havana falls before Christmas. In Berlin nobody dared to breathe for seven weeks, and
+          nothing happened there. Nobody can say why not.
+        effects: { USA.stability: 2, USA.military: -5, SUN.military: -4, SUN.stability: -4, CUB.stability: -15, CUB.economy: -10, relations.SUN:USA: -30, world.tension: 14 }
+        setFlags: [cuba_war_1962]
+        startWar: { id: cuba_war, sides: [[USA], [CUB, SUN]], casualties: 45000 }
+        later: [{ in: 2m, effects: { world.tension: -8, relations.CUB:USA: 15 }, setFlags: [castro_overthrown], clearFlags: [castro_cuba], setCountry: { CUB: { alignment: west, alignmentStrength: 40, government: provisional government } }, endWar: cuba_war }]

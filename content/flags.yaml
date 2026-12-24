@@ -72,7 +72,7 @@ flags:
   - { id: china_contacts, description: The United States kept open contacts with the Chinese Communists }
   - { id: prc_proclaimed, description: Mao Zedong proclaimed the People's Republic of China, fact: true, mentions: ["People's Republic of China", "People's Republic", "Mao", "Mao Zedong", "Beijing", "Peking", "Communist China", "Zhou Enlai", "Taiwan"] }
   - { id: us_troops_china, description: American troops fought in the Chinese civil war }
-  - { id: soviet_bomb, description: The Soviet Union tested its first atomic bomb, fact: true, mentions: ["nuclear weapons", "nuclear weapon", "nuclear war", "nuclear forces", "nuclear powers", "nuclear power", "warhead", "warheads", "atomic bomb", "atomic bombs", "atomic weapons", "nuclear bomb", "nuclear bombs", "nuclear arsenal", "nuclear arsenals", "arms race", "missiles", "nuclear test", "nuclear tests", "nuclear missiles", "hydrogen bomb", "nuclear strike", "nuclear alert", "nuclear risk"] }
+  - { id: soviet_bomb, description: The Soviet Union tested its first atomic bomb, fact: true, mentions: ["nuclear weapons", "nuclear weapon", "nuclear war", "nuclear forces", "nuclear powers", "nuclear arsenal", "nuclear arsenals", "warhead", "warheads", "atomic bomb", "atomic bombs", "atomic weapons", "atomic attack", "nuclear bomb", "nuclear bombs", "nuclear test", "nuclear tests", "nuclear missiles", "nuclear strike", "nuclear alert", "hydrogen bomb", "nuclear sites", "nuclear response"] }
   - { id: hbomb_program, description: The United States decided to build the hydrogen bomb }
   - { id: hbomb_deferred, description: The United States held off on building the hydrogen bomb }
   - { id: atomic_talks_1949, description: The United States made a new offer of atomic talks after the Soviet test }
@@ -1142,3 +1142,27 @@ flags:
   - { id: kyshtym_forgiven, description: "Washington let Moscow put its secret reactor on the list in 1949" }
   - { id: atom_island, description: "The last three atomic bombs were given to an international authority on an island" }
   - { id: atom_treaty_broken, description: "Washington ended the treaty on the atom after the discovery of a secret Soviet reactor" }
+  - { id: atom_britain_confessed, description: "Britain showed the Authority its three secret atomic bombs in 1957" }
+  - { id: atom_britain_hid_it, description: "Britain kept the parts of three secret atomic bombs" }
+  - { id: atom_british_key, description: "Britain got a post as guardian of the last atomic bombs" }
+  - { id: cuba_soviet_garrison, description: "Forty thousand Soviet soldiers stayed in Cuba after 1962" }
+  - { id: cuba_sea_closed, description: "Washington closed the sea around Cuba in 1962, and two warships were sunk" }
+  - { id: cuba_war_1962, description: "America invaded Cuba in 1962 and fought Soviet soldiers there" }
+  - { id: soviet_army_to_the_fields, description: "Khrushchev sent a million soldiers home in 1963" }
+  - { id: soviet_army_grew_1963, description: "Khrushchev gave the marshals half a million more soldiers in 1963" }
+  - { id: soldiers_counted_1963, description: "Washington and Moscow agreed on a number of soldiers in 1963" }
+  - { id: atom_india_on_the_board, description: "India got a seat on the board of the Atomic Authority after its explosion of 1974" }
+  - { id: atom_rule_applied, description: "The Atomic Authority punished India for its explosion of 1974" }
+  - { id: atom_peaceful_craters, description: "Peaceful atomic explosions were allowed after 1974" }
+  - { id: fulda_moped, description: "A Soviet regiment that had lost its way near Fulda was shown the way home in 1983" }
+  - { id: werra_bridge, description: "American and Soviet soldiers shot at each other at a bridge in Germany in 1983" }
+  - { id: fulda_regiment_captured, description: "American troops captured a lost Soviet regiment near Fulda in 1983" }
+  - { id: tanks_halved_1986, description: "Reagan and Gorbachev agreed in Reykjavík to halve their tanks and troops in Europe" }
+  - { id: gorbachev_went_home_empty, description: "Reagan turned down Gorbachev's offer to halve the armies" }
+  - { id: soviet_tanks_alone_1986, description: "Gorbachev scrapped twenty thousand tanks without a return" }
+  - { id: atom_thirty_flags, description: "Thirty countries forced North Korea together to let the inspectors back in" }
+  - { id: atom_boxes_paid, description: "North Korea was paid for its nuclear fuel box by box" }
+  - { id: atom_authority_armed, description: "The Atomic Authority was given atomic bombs of its own in 1994" }
+  - { id: atom_for_ever, description: "The treaty on the atom was extended without a date in 2010" }
+  - { id: atom_reformed, description: "The Atomic Authority was reformed after 2010" }
+  - { id: atom_treaty_ran_out, description: "The treaty on the atom ran out in 2010" }

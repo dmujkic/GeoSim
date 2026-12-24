@@ -581,6 +581,17 @@ epilogue:
       - if: { flag: tests_ended_1960 }
         text: >-
           Twelve inspections a year were agreed on in Paris in 1960. For as long as they lasted, the inspectors found earthquakes and one tractor factory. Science is grateful to them.
+  - title: The atom
+    texts:
+      - if: { flag: atom_for_ever }
+        text: >-
+          Nobody has nuclear weapons. The treaty on the atom has no date any more. The inspectors go on travelling, and hardly anybody knows their names.
+      - if: { flag: atom_reformed }
+        text: >-
+          Nobody has nuclear weapons. The inspectors of the Authority are now inspected themselves, and complain about it in the same words as everybody else.
+      - if: { flag: atom_treaty_ran_out }
+        text: >-
+          Nobody is known to have nuclear weapons. Since 2010 there has been no one whose task it would be to know.
   - title: Elsewhere in your world
     texts:
       - if: { flag: another_bomb_built }

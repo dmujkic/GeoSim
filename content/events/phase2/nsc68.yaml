@@ -7,6 +7,8 @@ events:
     title: NSC-68
     summary: The State Department's planners say the Soviet threat demands a massive military build-up. Should Truman adopt their programme?
     inYourWorld:
+      - if: { flag: atom_treaty_broken }
+        text: 'Last autumn the treaty on the atom ended, because Moscow had hidden a reactor. Nobody in Washington wants to rely on a signature this year.'
       - if: { flag: war_scare_inspected }
         text: 'Three small countries counted both armies during the war scare. Their figures were much lower than those in this paper, and somebody has written that in the margin.'
       - if: { flag: aid_without_alliance }
@@ -27,7 +29,7 @@ events:
           over how much strength is enough.
     context:
       whyNow: >-
-        After China's Communist victory and the first Soviet atomic test, Secretary of State Dean Acheson asked
+        After China's Communist victory and Moscow's progress with the atom, Secretary of State Dean Acheson asked
         the Policy Planning Staff, led by Paul Nitze, for a comprehensive review of national security
         strategy. Their top-secret report, completed on 7 April 1950, warns of the Soviet Union's "hostile
         design" and calls for a rapid build-up of the West's political, economic and military strength,
@@ -61,7 +63,7 @@ events:
     options:
       - id: build_up
         label: Adopt the build-up
-        description: Approve NSC-68's call for a rapid, large increase in conventional and nuclear forces, paid for with taxes and cuts.
+        description: Approve NSC-68's call for a rapid, large increase in the armed forces, paid for with taxes and cuts.
         proposedBy: Paul Nitze and the Policy Planning Staff
         historical: true
         plausibility: real
