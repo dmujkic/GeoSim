@@ -1,0 +1,155 @@
+# 0.35.0: topics that had no event of their own.
+events:
+  - id: brazil_1964
+    type: anchor
+    window: { from: 1964-03, to: 1964-03 }
+    location: { point: [-47.88, -15.79] }
+    decider: USA
+    title: 'A request from Brazil'
+    summary: >-
+      Generals in Brazil are moving to overthrow President João Goulart, who has promised land to the
+      poor and speaks with Communists. They have asked Washington for petrol and weapons, in case there is
+      fighting. President Johnson must decide today.
+    context:
+      whyNow: >-
+        On 13 March Goulart announced land reform before a large crowd in Rio de Janeiro. Inflation is high,
+        and business, the church and the middle class are frightened. The American ambassador Lincoln Gordon
+        cables that Brazil could become a second China.
+      actors: ['Lyndon B. Johnson', 'João Goulart', 'Lincoln Gordon']
+      background: >-
+        Brazil is the largest country in Latin America. Goulart became president in 1961, after his
+        predecessor had resigned. The army had tried to keep him from office even then. The United States
+        has been paying his opponents for two years.
+    historiansDebate: >-
+      Would the coup have succeeded without the United States? The generals needed neither the petrol nor
+      the ships. But some of them were in close contact with the American embassy, and could count on help.
+    before: [cuba_embargo]
+    inShort: 'In March 1964 Brazil''s generals overthrew President João Goulart, with an American fleet on its way to help them. The military ruled until 1985, tortured opponents and killed several hundred people.'
+    whatHappened: >-
+      Johnson said that one should take every step that one could. An aircraft carrier, destroyers and
+      tankers set out for Brazil. They were not needed. Goulart left the capital on 1 April, refused to start a civil war and went into exile in Uruguay. Seven civilians were killed. Washington recognised the new government on 2 April. The military ruled for 21 years. It had some 20,000 people tortured, and at least 434 were killed or disappeared.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1964–1968, Volume XXXI, "Brazil"'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v31/ch5
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "1964 Brazilian coup d''état"'
+        url: https://en.wikipedia.org/wiki/1964_Brazilian_coup_d%27%C3%A9tat
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Operation Brother Sam"'
+        url: https://en.wikipedia.org/wiki/Operation_Brother_Sam
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Military dictatorship in Brazil"'
+        url: https://en.wikipedia.org/wiki/Military_dictatorship_in_Brazil
+        accessed: 2026-12-24
+      - citation: 'National Security Archive, "Brazil Marks 40th Anniversary of Military Coup"'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB118/index.htm
+        accessed: 2026-12-24
+    codexLinks: [lyndon_b_johnson, joao_goulart]
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
+    options:
+      - id: send_the_fleet
+        label: 'Send the fleet'
+        description: 'Tankers, destroyers and an aircraft carrier, and recognition as soon as it is over.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Johnson decided.'
+        outcomeText: >-
+          The ships have barely left port when it is over. Goulart crosses the border into Uruguay. In
+          Washington they are pleased that nobody had to be asked for anything. In Brazil lists are being read out, and those who are on them are arrested. In the years that follow thousands are tortured, and several hundred are killed or disappear.
+        effects: { USA.stability: 1, world.tension: 1, relations.CUB:USA: -2 }
+        setFlags: [brazil_coup_backed]
+      - id: stay_in_port
+        label: 'Stay out of it'
+        description: 'No petrol and no ships. Whoever governs in the end will be judged by what he does.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The generals strike all the same, and it takes a week instead of two days. In Porto Alegre there is
+          shooting in the streets, and hundreds are dead. In the end a general governs who owes Washington
+          nothing and lets it know this. He promises elections, and postpones them. In the years that follow thousands are tortured under him as well.
+        effects: { USA.stability: -2, world.tension: 0, relations.CUB:USA: 3 }
+        setFlags: [brazil_coup_alone]
+      - id: warn_the_generals
+        label: 'Warn the generals'
+        description: 'Tell them that a government that comes out of a coup will get neither recognition nor credit.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Kennedy had refused at first to recognise a coup in Peru in 1962.'
+        outcomeText: >-
+          Two of the five generals fall ill. The coup is postponed. Goulart gets his land reform through in
+          a small version, and prices go on rising. In 1965 Brazil votes, and the right wins narrowly.
+          American mining companies write a long letter to Johnson. In Congress they ask who will answer for it if Brazil goes the way of Cuba.
+        effects: { USA.stability: -4, USA.economy: -1, relations.CUB:USA: 4, world.tension: -1 }
+        setFlags: [brazil_stayed_free]
+
+  - id: gold_1971
+    type: anchor
+    window: { from: 1971-08, to: 1971-08 }
+    location: { point: [-77.47, 39.65] }
+    decider: USA
+    title: 'Thirty-five dollars an ounce'
+    summary: >-
+      Abroad there are far more dollars than America has gold to cover them. This week the run on the dollar
+      has become dangerous. President Nixon has flown his advisers to Camp David and forbidden them to
+      telephone. He must decide what a dollar is worth.
+    context:
+      whyNow: >-
+        For a generation every central bank has been able to change its dollars into gold, at 35 dollars an
+        ounce. Troops overseas, foreign aid and imports have sent the dollars around the world. Traders are
+        betting that Washington will not be able to keep the promise.
+      actors: ['Richard Nixon', 'John Connally', 'Paul Volcker']
+      background: >-
+        The order goes back to a conference in Bretton Woods in 1944. All currencies were tied to the
+        dollar, and the dollar to gold. Europe and Japan have recovered since then, and Japan sells more to America than it buys there. Next year Nixon wants to be re-elected.
+    historiansDebate: >-
+      Did Nixon destroy a system that worked, or bury one that was already dead? Some blame him for the
+      inflation of the seventies. Others say that no president could have kept a promise for which there was
+      no longer enough gold.
+    before: [marshall_plan, vietnam_escalation]
+    inShort: 'In August 1971 President Nixon ended the exchange of dollars for gold, on which the world''s currencies had rested since 1944. Since 1973 the large currencies have been floating against each other.'
+    whatHappened: >-
+      On 15 August 1971 Nixon announced on television that the dollar could no longer be exchanged for gold.
+      He froze wages and prices for 90 days and put an extra 10 per cent on imports. The allies had not been
+      told. In December they agreed on new rates, which did not last. Since 1973 the large currencies have
+      been floating against each other.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Nixon and the End of the Bretton Woods System, 1971–1973"'
+        url: https://history.state.gov/milestones/1969-1976/nixon-shock
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Nixon shock"'
+        url: https://en.wikipedia.org/wiki/Nixon_shock
+        accessed: 2026-12-24
+    codexLinks: [richard_nixon, bretton_woods]
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
+    options:
+      - id: close_the_window
+        label: 'Close the gold window'
+        description: 'No more gold for dollars, a freeze on prices, and a tax on imports. The allies will hear it on television.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Nixon did.'
+        outcomeText: >-
+          On Monday the stock exchange cheers. In Paris ministers are woken, and in Tokyo the exchange is already open. In the autumn Connally tells the Europeans that the dollar is America's currency and their
+          problem. Within two years the dollar has lost a good part of its value abroad, and prices at home are rising fast again.
+        effects: { USA.economy: 1, USA.stability: 1, relations.DEU:USA: -2, relations.JPN:USA: -3, relations.FRA:USA: -2 }
+        setFlags: [gold_window_closed]
+      - id: new_price
+        label: 'A new price, together'
+        description: 'Call the allies to a conference, make the dollar cheaper, and keep the gold.'
+        plausibility: speculative
+        plausibilityNote: 'Economists had proposed this; Washington feared that the run would not wait.'
+        outcomeText: >-
+          Ten finance ministers argue for nine days while the exchanges are closed. An ounce costs 55
+          dollars now, and America has lost a little gold and a good deal of face. The system holds. South
+          Africa and the Soviet Union, which dig for gold, have never had such a good year.
+        effects: { USA.economy: -1, USA.stability: -3, SUN.economy: 2, relations.DEU:USA: 5, relations.FRA:USA: 7, relations.JPN:USA: 4 }
+        setFlags: [dollar_devalued_together]
+      - id: defend_it
+        label: 'Defend it'
+        description: 'High interest, fewer expenses, and two divisions fewer overseas. The promise is kept.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Arthur Burns of the Federal Reserve wanted to keep the gold window open.'
+        outcomeText: >-
+          Interest rises to nine per cent, and by the spring two million more Americans are out of work. Two divisions come home from overseas, because they cost dollars. The dollar is as hard as a stone. Nixon keeps
+          the promise, and very nearly loses the election over it.
+        effects: { USA.economy: -5, USA.stability: -4, USA.military: -2, relations.FRA:USA: 4, relations.DEU:USA: -3, relations.SUN:USA: 2 }
+        setFlags: [dollar_defended]

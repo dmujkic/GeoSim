@@ -159,3 +159,13 @@ Two independent readers: one for the 54 new encyclopedia entries and the 14 back
 - **People (25 of 54 sound).** One entry was out of date. Twenty-one left out what weighs against a person (Gwangju, Abu Ghraib, Afshar, the camps in Vietnam, Qana, Gujarat, the KGB's psychiatric hospitals), although others were not spared. All are now measured alike, with numbers where the sources give them.
 - **Backgrounds (6 of 14 sound).** Three were false in worlds in which the player had decided otherwise before. One stated as a fact what was disputed in court.
 
+## 0.35.0: eleven missing topics
+
+Two independent readers: one for facts, against the sources and beyond them; one for fairness, consequences and language, with the later events that carry the notes. Neither knew of the other. Both read the corrected texts a second time.
+
+- **Facts.** Washington had itself sold South Africa no arms since 1963, which the draft left out. Brazil's coup was already under way when Johnson decided. The treaty on human rights was not ready in 1948. "Nobody asked the black ones" was false: Albert Luthuli had asked for a boycott in 1959.
+- **Giving away.** The title "A fleet off Santos" named history's choice before the decision, and a note told how the vote on the sanctions of 1986 would end.
+- **Changed worlds.** Six backgrounds or notes were false where the player had decided earlier events otherwise (the European army, Suez, India's friendship with China, the fall of Saigon). Two invented courses in Portugal came later than the events that built on them.
+- **The dead.** History's own option in Brazil, Argentina and Cambodia named fewer victims than the inventions beside it. The UN force in Cambodia cost nothing and was too good to be true.
+- **Older encyclopedia entries.** Beria's and Suharto's victims were named, those of Mao, Stalin, Pinochet, Truman's bombs, Kissinger's policies and others were not. 41 entries were completed from their Wikipedia pages.
+

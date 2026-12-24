@@ -6,6 +6,10 @@ events:
     location: { country: AGO, point: [13.23, -8.84] }
     decider: USA
     inYourWorld:
+      - if: { flag: portugal_generals_back }
+        text: 'General Spínola governs in Lisbon again, with American help. He would like to keep a part of Angola, and his officers would like to go home.'
+      - if: { flag: portugal_written_off }
+        text: 'Communists sit in the government in Lisbon, because Washington gave Portugal up in the spring. They are handing Angola''s harbours over to the MPLA, with lists and keys.'
       - if: { flag: biafra_relief_defied_lagos }
         text: Nigeria has not forgotten that Washington flew food into Biafra against its will, and Lagos warns African governments against any American role in Angola.
       - if: { flag: biafra_lagos_backed }

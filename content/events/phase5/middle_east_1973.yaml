@@ -166,6 +166,10 @@ events:
     title: The oil embargo
     summary: Arab oil producers have cut off oil to the United States and cut production. Prices are soaring. How should Washington respond?
     inYourWorld:
+      - if: { flag: dollar_defended }
+        text: 'Nixon has kept the dollar tied to gold and pays for it with a recession. Now the oil is missing as well.'
+      - if: { flag: dollar_devalued_together }
+        text: 'The dollar was made cheaper in 1971 and has held its new price since then. The oil producers are paid in dollars, and they have worked out what that cost them.'
       - if: { flag: great_society_finished }
         text: >-
           Johnson finished his Great Society with money that no war took away. Now fuel prices are

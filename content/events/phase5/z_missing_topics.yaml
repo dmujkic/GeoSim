@@ -1,0 +1,334 @@
+# 0.35.0: topics that had no event of their own.
+events:
+  - id: portugal_1975
+    type: anchor
+    window: { from: 1975-03, to: 1975-03 }
+    location: { point: [-9.14, 38.71] }
+    decider: USA
+    requires: { flag: nato_founded }
+    title: 'Carnations in Lisbon'
+    summary: >-
+      A year after the revolution Portugal is moving to the left. After a failed coup by the right, banks
+      have been nationalised, and Communists sit in the government of a NATO country. President Ford must
+      decide whether to write it off.
+    context:
+      whyNow: >-
+        In April the Portuguese are to vote freely for the first time in almost fifty years. The Socialist Mário Soares hopes to win. In Washington many have given the country up already. The new ambassador, Frank Carlucci,
+        asks for patience and money.
+      actors: ['Gerald Ford', 'Mário Soares', 'Frank Carlucci']
+      background: >-
+        On 25 April 1974 young officers overthrew a dictatorship that had lasted since the thirties. They no
+        longer wanted to fight in Africa, where Portugal had been waging war for its colonies for thirteen
+        years. People put carnations into the barrels of their rifles. NATO has no rule for a member with Communists in its government.
+    historiansDebate: >-
+      Who saved democracy in Portugal? Some say the voters, some the moderate officers, and some the money
+      that the Socialists got from their friends in Western Europe. Washington had even made plans for the
+      Azores, in case Lisbon was lost.
+    before: [nato_founding]
+    inShort: 'In 1974 officers overthrew Portugal''s dictatorship, and its African colonies became independent. In 1975 Communists and moderates struggled for power in Lisbon. The moderates prevailed, and Portugal became a democracy.'
+    whatHappened: >-
+      After months of dispute Washington followed its ambassador and supported the moderates. On 25 April 1975 the Socialists won
+      the election, and the Communists got an eighth of the votes. In the hot summer that followed there
+      were strikes, occupations and bombs. A coup by left-wing soldiers failed on 25 November. Portugal gave its African colonies independence, became a democracy and stayed in NATO.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume E–15, Part 2, Document 144, February 4, 1975'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve15p2/d144
+        accessed: 2026-12-24
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume E–15, Part 2, Document 146, March 5, 1975'
+        url: https://history.state.gov/historicaldocuments/frus1969-76ve15p2/d146
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Carnation Revolution"'
+        url: https://en.wikipedia.org/wiki/Carnation_Revolution
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Processo Revolucionário em Curso"'
+        url: https://en.wikipedia.org/wiki/Processo_Revolucion%C3%A1rio_Em_Curso
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Frank Carlucci"'
+        url: https://en.wikipedia.org/wiki/Frank_Carlucci
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Portugal–United States relations"'
+        url: https://en.wikipedia.org/wiki/Portugal%E2%80%93United_States_relations
+        accessed: 2026-12-24
+    codexLinks: [gerald_ford, henry_kissinger, mario_soares]
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
+    options:
+      - id: help_the_moderates
+        label: 'Help the moderates'
+        description: 'Send credit and wheat, talk to Soares, and wait for the election.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is the line that Ambassador Carlucci won Washington over to.'
+        outcomeText: >-
+          The credit is small, and the patience is new. In April nine out of ten Portuguese vote, some of
+          them after waiting in line for hours. The Communists are much weaker than their posters. The
+          summer will be hot all the same.
+        effects: { USA.stability: 0, world.tension: -1 }
+        setFlags: [portugal_helped]
+      - id: write_it_off
+        label: 'Write it off'
+        description: 'Shut Portugal out of NATO''s secrets and stop all aid. The others will see what comes of it.'
+        plausibility: speculative
+        plausibilityNote: 'Some in Washington thought that a Communist Portugal would frighten the rest of Europe enough.'
+        outcomeText: >-
+          Lisbon is no longer invited when NATO talks about its plans, and soon it is not invited to anything else either.
+          The moderates have nothing to show. The Communists lose the election in April and take over the government in May, and Soviet
+          freighters anchor in the Tagus. In Rome and Paris the Communist parties lose votes, which had been
+          the idea.
+        effects: { USA.stability: 1, relations.SUN:USA: -5, relations.FRA:USA: -4, relations.DEU:USA: -4, world.tension: 4 }
+        setFlags: [portugal_written_off]
+      - id: back_the_generals
+        label: 'Back a general'
+        description: 'General Spínola has fled to Spain and offers to come back, if somebody pays for the lorries.'
+        plausibility: speculative
+        plausibilityNote: 'Spínola did lead a right-wing movement from exile; Washington did not back it.'
+        outcomeText: >-
+          In May the lorries cross the border. It takes a week. More than a thousand people are dead,
+          most of them in the farming country of the south. The general governs with emergency laws and
+          thanks his friends in public. In Western Europe students carry carnations.
+        effects: { USA.stability: -4, relations.FRA:USA: -10, relations.DEU:USA: -8, relations.GBR:USA: -5, relations.SUN:USA: -5, world.tension: 3 }
+        setFlags: [portugal_generals_back]
+
+  - id: argentina_1976
+    type: anchor
+    window: { from: 1976-06, to: 1976-06 }
+    location: { point: [-70.65, -33.45] }
+    decider: USA
+    title: 'A talk in Santiago'
+    summary: >-
+      Argentina's military took power in March, and every night people disappear. Its foreign minister meets
+      Henry Kissinger in Santiago and wants to know what Washington thinks of it. What should Kissinger tell
+      him?
+    inYourWorld:
+      - if: { flag: brazil_coup_alone }
+        text: 'Brazil''s generals have governed since 1964 without owing Washington anything. In Buenos Aires they know that one can do without it.'
+    context:
+      whyNow: >-
+        The American ambassador in Buenos Aires, Robert Hill, protested two weeks ago, because Americans too
+        have been abducted and tortured. In Congress a number of members want to cut off the aid. The
+        generals speak of a war against terrorists.
+      actors: ['Henry Kissinger', 'César Guzzetti', 'Robert Hill']
+      background: >-
+        Left-wing guerrillas had murdered officers, policemen and businessmen, and death squads of the right
+        had murdered many more. On 24 March the armed forces overthrew President Isabel Perón. In most of
+        Argentina's neighbours the military already rules.
+    historiansDebate: >-
+      Was it a green light? The minutes were published only decades later. Critics say that the generals
+      understood exactly what they were meant to understand. Kissinger's defenders say that he wanted a
+      quick end to a civil war, and not a massacre.
+    before: [brazil_1964, chile_coup_1973]
+    inShort: 'In March 1976 Argentina''s military took power. It had between 13,000 and 30,000 people killed or made to disappear, by different estimates. Henry Kissinger encouraged it at first. The junta lost the Falklands War in 1982, and its rule ended in 1983.'
+    whatHappened: >-
+      On 10 June 1976 Kissinger told Foreign Minister Guzzetti that there was pressure at home over human rights, but that he wanted the government to succeed. "If there are things that have to be done, you should do them quickly," he said. In October he said that the quicker it
+      succeeded, the better. Ambassador Hill complained bitterly that Guzzetti had come home jubilant. Between
+      13,000 and 30,000 people were killed or disappeared by 1983. Many were held in secret camps, and
+      babies were taken from imprisoned mothers. In 1977 President Carter cut the military aid.
+    sources:
+      - citation: 'National Security Archive, "Kissinger to the Argentine Generals in 1976"'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB133/index.htm
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Dirty War"'
+        url: https://en.wikipedia.org/wiki/Dirty_War
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "1976 Argentine coup d''état"'
+        url: https://en.wikipedia.org/wiki/1976_Argentine_coup_d%27%C3%A9tat
+        accessed: 2026-12-24
+    codexLinks: [henry_kissinger, jorge_videla]
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
+    options:
+      - id: be_quick
+        label: 'Tell him to be quick'
+        description: 'We wish you success. Whatever has to be done should be done before Congress takes an interest.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what the minutes of the talk and later reports show.'
+        outcomeText: >-
+          The minister flies home relaxed. He tells the president and the cabinet that Washington's main
+          concern is that it should be over soon. In a naval school in Buenos Aires prisoners are tortured, and most of them are never seen again.
+          The next year mothers begin to walk around the square in front of the palace.
+        effects: { USA.stability: -1 }
+        setFlags: [argentina_green_light]
+      - id: say_it_in_public
+        label: 'Say it in public'
+        description: 'Name the disappeared before the assembled ministers, and stop the arms at once.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative for 1976; President Carter cut the military aid in 1977.'
+        outcomeText: >-
+          There is silence in the hall in Santiago, and the hosts look at their hands. In
+          Buenos Aires some prisoners are given a number and a court, and others are killed more quickly.
+          Moscow buys more Argentine wheat than before, and never mentions the matter.
+        effects: { USA.stability: 2, relations.SUN:USA: -2, world.tension: 0 }
+        setFlags: [argentina_named_in_public]
+      - id: ask_for_the_list
+        label: 'Ask for a list'
+        description: 'No speech. For each shipment of arms ask privately for names, and for people alive.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; it is roughly what Ambassador Hill was trying to do.'
+        outcomeText: >-
+          The ambassador gets an appointment every month, and a list with gaps. Several hundred people come
+          out of the cellars, thin and silent, and fly to Madrid and Mexico. Thousands do not. Hill signs for each shipment of arms himself.
+        effects: { USA.stability: -2, world.tension: 0, relations.DEU:USA: 1 }
+        setFlags: [argentina_lists]
+
+  - id: south_africa_1977
+    type: anchor
+    window: { from: 1977-10, to: 1977-10 }
+    location: { point: [27.86, -26.27] }
+    decider: USA
+    title: 'Steve Biko is dead'
+    summary: >-
+      Steve Biko, the best known young black leader in South Africa, has died in police custody. Last year the police shot schoolchildren in Soweto. The African states ask the Security Council for sanctions.
+      President Carter must decide how far he goes.
+    inYourWorld:
+      - if: { flag: britain_stopped_arms_1960 }
+        text: 'Britain stopped selling arms to South Africa in 1960. France took over the business. The Security Council would now have to stop Paris.'
+      - if: { flag: britain_vetoed_1960 }
+        text: 'In 1960 Britain vetoed the first resolution against apartheid. Everybody in the hall remembers it, and looks at the British delegate.'
+    context:
+      whyNow: >-
+        The police minister first spoke of a hunger strike. The doctors found injuries to Biko's brain. In October the government banned newspapers and all organisations of the Black Consciousness Movement. Carter has promised
+        that human rights will count under him.
+      actors: ['Jimmy Carter', 'Andrew Young', 'John Vorster']
+      background: >-
+        On 16 June 1976 some 20,000 pupils in Soweto had marched against having to learn in Afrikaans, the
+        language of their rulers. The police fired. The unrest spread, and by February 1977 at least 575
+        people were dead. South Africa has gold, uranium and a long coast, and has its army on the border of Angola. Washington has sold it no weapons since 1963, by its own choice. No other state is bound to do the same.
+    historiansDebate: >-
+      Did sanctions help? The arms embargo forced South Africa to build its own weapons, and it became good
+      at it. It also became expensive. Historians argue about whether the economy, the townships or the end
+      of the Cold War did more to end apartheid.
+    before: [sharpeville_1960, angola_1975]
+    inShort: 'In June 1976 police shot at pupils in Soweto; by February 1977 at least 575 people had died. After Steve Biko''s death in police custody the UN banned the sale of arms to South Africa in November 1977. Apartheid held on until the 1990s.'
+    whatHappened: >-
+      On 4 November 1977 the Security Council unanimously imposed a binding arms embargo on South Africa,
+      the first against a member of the UN. The United States voted for it, but not for economic sanctions; a few days before, it had vetoed stronger resolutions together with Britain and France.
+      South Africa evaded it, among other ways with help from Israel, and built up an arms industry of its
+      own. The embargo was lifted in 1994, after the first free election.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1977–1980, Volume XVI, "South Africa"'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v16/ch4
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Soweto uprising"'
+        url: https://en.wikipedia.org/wiki/Soweto_uprising
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Steve Biko"'
+        url: https://en.wikipedia.org/wiki/Steve_Biko
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "United Nations Security Council Resolution 418"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_418
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "South Africa–United States relations"'
+        url: https://en.wikipedia.org/wiki/South_Africa%E2%80%93United_States_relations
+        accessed: 2026-12-24
+    codexLinks: [jimmy_carter, steve_biko, apartheid]
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
+    options:
+      - id: arms_only
+        label: 'Stop the arms'
+        description: 'Make the embargo on weapons binding for every state, and leave trade alone.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what the United States did.'
+        outcomeText: >-
+          All fifteen hands go up. It is the first time that the Council has punished a member in this way.
+          In Pretoria engineers get a large budget. At Biko's grave there had been thousands of people, and
+          diplomats from a dozen countries stood among them.
+        effects: { USA.stability: 0, world.tension: 0 }
+        setFlags: [south_africa_arms_embargo]
+      - id: trade_as_well
+        label: 'Stop the trade as well'
+        description: 'No loans, no oil, no new factories, until the bans are lifted.'
+        plausibility: speculative
+        plausibilityNote: 'The African states asked for this; Washington, London and Paris refused.'
+        outcomeText: >-
+          The banks go first. London calls it a mistake, and loses more by it than Washington does. In November Vorster wins the election by more than ever. By the spring white South Africans are standing in line for petrol, and miners are sent home to Mozambique without pay. Vorster's finance minister has begun to talk to people whom the police used to arrest.
+        effects: { USA.economy: -2, USA.stability: -2, GBR.economy: -3, relations.GBR:USA: -6, relations.SUN:USA: 1 }
+        setFlags: [south_africa_trade_stopped]
+      - id: talk_to_vorster
+        label: 'Talk to Vorster'
+        description: 'No binding embargo. Whoever does business with him can also ask him for something.'
+        plausibility: speculative
+        plausibilityNote: 'Roughly the line of Nixon and Ford, and of Reagan after Carter; Washington had limited arms sales itself since 1963.'
+        outcomeText: >-
+          The American delegate casts a veto, and the hall empties while he is speaking. Washington relaxes its own ban of 1963. Vorster releases
+          forty prisoners and buys helicopters. He helps to bring Rhodesia's rulers to the negotiating
+          table. In Soweto somebody has written Carter's promise on a wall, with a question mark behind it.
+        effects: { USA.economy: 1, USA.stability: -4, relations.GBR:USA: 2, relations.SUN:USA: -2, world.tension: 1 }
+        setFlags: [south_africa_talked_to]
+
+  - id: cambodia_1978
+    type: anchor
+    window: { from: 1978-12, to: 1978-12 }
+    location: { point: [104.92, 11.56] }
+    decider: VNM
+    requires: { any: [{ flag: vietnam_unified }, { flag: vietnam_united_communist }] }
+    title: 'The neighbour'
+    summary: >-
+      In Cambodia the Khmer Rouge have driven people out of the cities, and more than a million have been
+      murdered or have starved. They have also attacked Vietnam and killed thousands of villagers. Lê Duẩn
+      must decide whether his army marches to Phnom Penh.
+    context:
+      whyNow: >-
+        In April Khmer Rouge troops killed more than 3,000 civilians in the village of Ba Chúc. On 21 December two Vietnamese divisions advanced into Cambodia, and on 23 December the Khmer Rouge opened fire all along the border. Refugees tell of what happens in Cambodia. China
+        supports the Khmer Rouge, and the Soviet Union has just signed a treaty with Vietnam.
+      actors: ['Lê Duẩn', 'Pol Pot', 'Heng Samrin']
+      background: >-
+        The Khmer Rouge under Pol Pot conquered Phnom Penh in April 1975. They and the Vietnamese Communists had once fought on the same side. In Cambodia they killed officers and officials of the old government, then teachers, monks, Vietnamese and Cham. Wearing glasses could be enough. Hanoi knew a good deal of this, and had kept silent for a long time.
+    historiansDebate: >-
+      Was it a liberation or a conquest? Vietnam ended a genocide and stayed for ten years. Its reasons were its border and its influence, and at first it said that Cambodian rebels had done the work. Western states, China and most of Vietnam's neighbours condemned the invasion and left Cambodia's seat at the UN to the Khmer Rouge.
+    before: [sino_soviet_split, fall_of_saigon]
+    inShort: 'Under the Khmer Rouge 1.5 to 2 million Cambodians were murdered or died of hunger from 1975 on. In December 1978 Vietnam invaded, overthrew them within two weeks and occupied the country until 1989.'
+    whatHappened: >-
+      On 25 December 1978 some 150,000 Vietnamese soldiers invaded Cambodia, and on 7 January 1979 they took
+      Phnom Penh. Between 1.5 and 2 million people had died under the Khmer Rouge, a fifth or more of the
+      population. Vietnam set up a government under Heng Samrin and kept its troops there until 1989. The
+      Khmer Rouge fought on from the Thai border, with help from China, and kept Cambodia's seat at the UN. About 15,000 Vietnamese soldiers were killed in those ten years.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1977–1980, Volume XXII, "Indochina"'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v22/ch1
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Cambodian–Vietnamese War"'
+        url: https://en.wikipedia.org/wiki/Cambodian%E2%80%93Vietnamese_War
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Cambodian genocide"'
+        url: https://en.wikipedia.org/wiki/Cambodian_genocide
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Khmer Rouge"'
+        url: https://en.wikipedia.org/wiki/Khmer_Rouge
+        accessed: 2026-12-24
+    codexLinks: [le_duan, khmer_rouge, pol_pot]
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
+    options:
+      - id: march_in
+        label: 'March to Phnom Penh'
+        description: 'Overthrow the Khmer Rouge, and set up a government that is a friend of Vietnam.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Vietnam did.'
+        outcomeText: >-
+          The city that the soldiers enter is empty. In a school they find instruments of torture and
+          photographs of people who were about to die. In the countryside people set out on foot to look for
+          their families. The soldiers will stay for years, and thousands of them will die there.
+        effects: { VNM.economy: -3, VNM.stability: -1, relations.CHN:VNM: -15, relations.SUN:VNM: 5, world.tension: 2 }
+        setFlags: [cambodia_invaded_1978]
+      - id: hold_the_border
+        label: 'Drive them back, and stop'
+        description: 'Clear the border provinces, and let the Cambodians deal with Pol Pot themselves.'
+        plausibility: speculative
+        plausibilityNote: 'Vietnam had done this in December 1977 and withdrawn again.'
+        outcomeText: >-
+          The border is quiet after ten days. Hanoi spares its army, and itself a war with China. In Cambodia the
+          killing goes on, and the regime now looks for traitors who had wished for the Vietnamese. When it
+          falls apart in 1982, a third of the people who had lived there in 1975 are dead.
+        effects: { VNM.economy: 1, VNM.stability: 2, relations.CHN:VNM: 6, world.tension: 0 }
+        setFlags: [khmer_rouge_left_alone]
+      - id: ask_the_world
+        label: 'Bring them before the UN'
+        description: 'Take the refugees to New York, let them speak, and ask for a force under a blue flag.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; hardly any government wanted to listen to Vietnam at that time.'
+        outcomeText: >-
+          For six weeks survivors speak in New York. China threatens with its veto and in the end does not
+          use it, because Pol Pot has become an embarrassment. Meanwhile the killing goes on for half a year. In the summer 9,000 soldiers from India, Sweden and Fiji land in Kampong Som. More than two hundred of them are killed in the first months. The Khmer Rouge withdraw into the forests and take tens of thousands
+          of people with them.
+        effects: { VNM.stability: -3, VNM.economy: 1, relations.CHN:VNM: -2, relations.USA:VNM: 10, relations.IND:VNM: 5, world.tension: -2 }
+        setFlags: [cambodia_blue_helmets]

@@ -70,6 +70,26 @@ describe('the real content', () => {
     }
   }, 60_000); // 500 paths per phase; several seconds on CI
 
+  it('lets China attack Vietnam in 1979 only if Vietnam marched into Cambodia', async () => {
+    const { bundle } = await loadContent(root('content'));
+    const content = bundle as ContentBundle;
+    const titles = (pick: string) => {
+      let world = createWorld(content, 5);
+      const met: string[] = [];
+      for (let next = findNextEvent(world, content); next; next = findNextEvent(world, content)) {
+        met.push(next.event.id);
+        const id = next.event.id === 'cambodia_1978' ? pick : (next.event.options.find((o) => o.historical) ?? next.event.options.find((o) => optionAvailable(next!.world, o))!).id;
+        world = choose(next.world, next.event, id);
+      }
+      return met;
+    };
+    expect(titles('march_in')).toContain('sino_vietnamese_war');
+    for (const other of ['hold_the_border', 'ask_the_world']) {
+      expect(titles(other)).toContain('cambodia_1978');
+      expect(titles(other)).not.toContain('sino_vietnamese_war');
+    }
+  });
+
   it('lives: whole games meet every kind of event that can happen to any country, and history meets none', async () => {
     const { bundle } = await loadContent(root('content'));
     // The rarest kind comes up in about one random game in six, so it takes this many to meet all of them.

@@ -90,12 +90,14 @@ events:
     window: { from: 1992-09, to: 1992-09 }
     location: { country: GBR, point: [-0.09, 51.51] }
     decider: GBR
-    requires: { all: [{ flag: ecsc_founded }, { not: { flag: germany_neutral_1952 } }] }
+    requires: { all: [{ flag: eec_founded }, { not: { flag: germany_neutral_1952 } }] }
     title: Black Wednesday
     summary: >-
       Traders are selling pounds faster than the Bank of England can buy them. Britain has promised to hold the pound's
       value against the other currencies of Europe. John Major's government has until the evening to decide whether to keep that promise.
     inYourWorld:
+      - if: { flag: dollar_devalued_together }
+        text: 'The large currencies are still tied to gold and to each other, as was agreed in 1971. For a trader this is an invitation: he knows exactly which promises he can bet against.'
       - if: { not: { flag: germany_unified } }
         text: >-
           Germany was not united in 1990 in your world. But its central bank keeps interest rates high all the same, and everyone in Europe has to follow.

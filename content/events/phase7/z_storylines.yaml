@@ -146,6 +146,8 @@ events:
     summary: >-
       No reformer came to power in Moscow in the eighties in your world, and in South Africa white rule has not ended. Nelson Mandela has been a prisoner for thirty years. He is 74, wears a suit, and is brought to see ministers in an official car, and is then brought back. The factories stand still every other month, and the banks abroad have stopped lending. The government must decide what to do with a prisoner who is stronger than it is.
     inYourWorld:
+      - if: { flag: south_africa_talked_to }
+        text: 'The army still flies American helicopters, which Washington began to sell again after 1977. They circle over the townships whenever the factories stand still.'
       - if: { flag: bloc_released_1990 }
         text: Moscow let Eastern Europe go in 1990. In Pretoria the line against Moscow has become hard to find on the map.
       - if: { flag: sanctions_signed }
