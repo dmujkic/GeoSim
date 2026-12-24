@@ -1,0 +1,204 @@
+events:
+  - id: neutral_germany_1995
+    slot: germany_1995
+    type: variant
+    window: { from: 1995-10, to: 1995-10 }
+    location: { country: DEU, point: [13.41, 52.52] }
+    decider: DEU
+    requires: { flag: germany_neutral_1952 }
+    title: Blue helmets from Berlin
+    summary: >-
+      For forty-three years no German soldier has left the country in your world. Now the Secretary-General of the United Nations has written to Berlin. He needs a battalion that no side is afraid of, for a village on a border far away. The letter says that neutrality must be good for something. Berlin reads it twice.
+    inYourWorld:
+      - if: { flag: germany_faced_past }
+        text: Germany put its past on trial in the sixties. Both sides in the debate quote the files, and both can.
+      - if: { flag: germany_forgot }
+        text: Germany let the crimes of its past lapse in 1965. Several governments have asked the Secretary-General whether he could find somebody else.
+      - if: { flag: neutral_germany_mediates }
+        text: Germany has carried messages between Europe's quarrels since 1990. Its diplomats say that a messenger needs no rifle.
+      - if: { flag: neutral_germany_joins_europe }
+        text: Germany is negotiating with the European Community. Paris would like to know whether it is getting a partner or a rich aunt.
+      - if: { flag: germany_armed_neutrality }
+        text: Germany has had a strong army since 1958, and has never used it. The soldiers have begun to wonder what for.
+    context:
+      whyNow: >-
+        The last few years have shown what happens when the United Nations comes too late or too weak. Austrians and Finns have worn blue helmets for decades. When a camera crew asks people in the streets of Berlin, half of them say never again war, and the other half say never again looking on.
+      actors: [the government in Berlin, Boutros Boutros-Ghali, the mothers of recruits, the generals, the villagers on the border]
+    historiansDebate: >-
+      This is a speculative variant. In history the question divided united Germany as well. Did its past forbid German soldiers to go abroad, or oblige them to help where people were being murdered?
+    whatHappened: >-
+      In real history united Germany belonged to NATO. Its highest court allowed missions abroad in 1994, if parliament agreed. In 1999 German aircraft took part in NATO's bombing of Yugoslavia.
+    sources:
+      - citation: 'Wikipedia, "Bundeswehr"'
+        url: https://en.wikipedia.org/wiki/Bundeswehr
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "NATO bombing of Yugoslavia"'
+        url: https://en.wikipedia.org/wiki/NATO_bombing_of_Yugoslavia
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: send_them
+        label: Send the battalion
+        description: Eight hundred volunteers, with a mandate, a doctor for every fifty men, and an order to protect people.
+        plausibility: speculative
+        plausibilityNote: Speculative in this world; other neutral countries have sent soldiers to the United Nations.
+        outcomeText: >-
+          They arrive with too much luggage. An old woman in the village refuses to come out of her house for three weeks, and then brings the sentry an onion. In the second year they lose two men to a mine. In Berlin the flags are lowered, and for the first time since the war nobody is ashamed of it.
+        effects: { DEU.stability: 2, DEU.military: 2, relations.DEU:FRA: 6, relations.DEU:USA: 6, world.tension: -2 }
+        setFlags: [germany_blue_helmets]
+      - id: send_doctors
+        label: Send doctors and bridges
+        description: No rifles. A hospital, forty engineers, and money for whoever else goes.
+        plausibility: speculative
+        plausibilityNote: Speculative; it was in fact Germany's answer to several such requests before 1995.
+        outcomeText: >-
+          The hospital has six hundred beds, and all of them are used. The bridge is blown up twice and built three times. The Danes who stand guard in front of it make jokes about it, and stop when they see what is carried in.
+        effects: { DEU.stability: 3, DEU.economy: -1, relations.DEU:FRA: 2, world.tension: -1 }
+        setFlags: [germany_bridges]
+      - id: decline
+        label: Decline with thanks
+        description: Say that Germans in uniform have been abroad often enough.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The answer is one page long and very well written. The battalion never comes, and neither does another. In the following spring there are photographs of the village in every newspaper. In Berlin people look at them for a long time and turn the page.
+        effects: { DEU.stability: -2, relations.DEU:FRA: -4, relations.DEU:USA: -5, world.tension: 2 }
+        setFlags: [germany_stayed_home]
+
+  - id: union_august_1998
+    slot: moscow_1998
+    type: variant
+    window: { from: 1998-08, to: 1998-08 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { not: { flag: soviet_union_dissolved } }
+    title: The Union cannot pay
+    summary: >-
+      The Union in Moscow lives from oil, and a barrel costs less this summer than for many years. The state owes its own miners half a year's wages, and the banks of the West forty billion dollars. The miners have come to Moscow. They sit on the bridge in front of the government's house and beat on the stones with their helmets.
+    inYourWorld:
+      - if: { flag: union_western_loans_1992 }
+        text: Moscow has lived on Western loans since 1992. The lenders have inspectors in the ministries, and the inspectors have begun to pack.
+      - if: { flag: union_market_1992 }
+        text: Prices have been free since 1992, and a few people have become very rich. Their cars cannot get over the bridge.
+      - if: { flag: union_rationing_1992 }
+        text: Ration cards came back in 1992 and never quite went away. The miners have brought theirs, and are building a small tower of them.
+      - if: { flag: union_treaty_signed_1993 }
+        text: Most of the taxes have stayed in the republics since 1993. They have some money, and Moscow has none, and everyone knows it.
+      - if: { flag: caucasus_union_war }
+        text: The war in Chechnya has gone on since 1994. It costs as much in a month as the miners are owed for a year.
+    context:
+      whyNow: >-
+        A crisis in Asia has frightened lenders all over the world, and factories there buy less oil. The Union's reserves will last for eleven days. The first bank in Moscow has closed its doors, and says that it is for repairs.
+      actors: [the leader of the Union, the finance minister, the miners on the bridge, the presidents of the republics, foreign banks]
+    historiansDebate: >-
+      This is a speculative variant. In history the state that stood on this bridge was Russia. Many of the reasons were older than Russia, and a Union would have shared them: an economy that sold oil and gas and little else, and a state that could not collect its taxes.
+    whatHappened: >-
+      In real history Russia devalued the rouble and stopped paying its debts on 17 August 1998. Within weeks the rouble lost about two thirds of its value against the dollar, and many banks collapsed. Cheap oil and the crisis in Asia had emptied the reserves. When the price of oil rose again the economy recovered faster than almost anyone had expected.
+    sources:
+      - citation: 'Wikipedia, "1998 Russian financial crisis"'
+        url: https://en.wikipedia.org/wiki/1998_Russian_financial_crisis
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Loans for shares scheme"'
+        url: https://en.wikipedia.org/wiki/Loans_for_shares_scheme
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: pay_the_miners
+        label: Pay the miners, not the banks
+        description: Print the wages, stop paying the lenders, and tell both the truth.
+        plausibility: real
+        plausibilityNote: Russia stopped paying its debts in August 1998.
+        outcomeText: >-
+          The miners count their money on the bridge, and by the time they are home it is worth half. But they are home. The lenders shout for a year. Then oil becomes dearer, and they come back with flowers. In the shops there are goods from the Union's own factories, for the first time in a long while, because nobody can afford any others.
+        effects: { SUN.economy: -8, SUN.stability: -3, relations.SUN:USA: -8, relations.DEU:SUN: -6 }
+        setFlags: [union_defaulted_1998]
+      - id: sell_the_silver
+        label: Sell the silver
+        description: Pay everyone, with the oil fields, the nickel and the telephone network.
+        plausibility: speculative
+        plausibilityNote: Speculative here; Russia did hand over many of its best firms for loans, in 1995.
+        outcomeText: >-
+          Everyone is paid by the first of October. The oil belongs to eleven men now, and they are very polite to the leader, who used to be very polite to nobody. Two of them buy football clubs. A third buys a newspaper, and is not seen again for some time.
+        effects: { SUN.economy: 2, SUN.stability: -6, SUN.freedom: 2, relations.SUN:USA: 5 }
+        setFlags: [union_sold_silver]
+      - id: ask_the_republics
+        label: Ask the republics
+        description: Go to the presidents of the republics, hat in hand, and offer them power for money.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          They let him wait for an hour, which is a new experience for a man from Moscow. Then the Kazakh pays, and the Belarusian, and each of them gets a ministry to take home. The Union is a little less Moscow's afterwards. The miners take the train, and leave a helmet on the bridge.
+        effects: { SUN.stability: 5, SUN.freedom: 4, SUN.military: -3, world.tension: -1 }
+        setFlags: [union_shared_power_1998]
+
+  - id: island_1992
+    slot: south_africa_1992
+    type: variant
+    window: { from: 1992-09, to: 1992-09 }
+    location: { country: ZAF, point: [18.37, -33.81] }
+    decider: ZAF
+    requires: { not: { any: [{ flag: gorbachev_leader }, { flag: soviet_union_dissolved }] } }
+    title: The oldest prisoner
+    summary: >-
+      The Cold War has not ended in your world, and neither has white rule in South Africa. Nelson Mandela has been a prisoner for thirty years. He is 74, wears a suit, and is brought to see ministers in an official car, and is then brought back. The factories stand still every other month, and the banks abroad have stopped lending. The government must decide what to do with a prisoner who is stronger than it is.
+    inYourWorld:
+      - if: { flag: sanctions_signed }
+        text: Reagan himself signed the American sanctions of 1986. Since then no president in Washington has wanted to be photographed with Pretoria.
+      - if: { flag: sanctions_veto_overridden }
+        text: Congress passed the American sanctions of 1986 against the president's will. In Pretoria they still hope for a friendlier Congress. It has not come.
+    context:
+      whyNow: >-
+        For years the government has told its voters and Washington that it was holding a line against Moscow. The line is becoming expensive. Businessmen have flown to Zambia to talk to the banned African National Congress, and have found men in ties who asked about interest rates.
+      actors: [Nelson Mandela, the president in Pretoria, the ANC in exile, the unions, the generals, white voters]
+      background: >-
+        The secret talks with Mandela began in the middle of the eighties. The ANC's friends in Moscow give it weapons and scholarships, and the government points to that at every election.
+    historiansDebate: >-
+      This is a speculative variant. Historians name many reasons for the end of apartheid: the protests, the sanctions, a shrinking economy, and white voters who no longer believed in it. The end of the Cold War was one of them, and perhaps decided only the date. In this world that reason is missing and the others are not.
+    whatHappened: >-
+      In real history F. W. de Klerk lifted the ban on the ANC in February 1990 and released Mandela. The collapse of communism in Eastern Europe had taken away his fear that Moscow would gain from it. In April 1994 all South Africans voted, and Mandela became president.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The End of Apartheid"'
+        url: https://history.state.gov/milestones/1989-1992/apartheid
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Negotiations to end apartheid in South Africa"'
+        url: https://en.wikipedia.org/wiki/Negotiations_to_end_apartheid_in_South_Africa
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "F. W. de Klerk"'
+        url: https://en.wikipedia.org/wiki/F._W._de_Klerk
+        accessed: 2026-12-24
+    codexLinks: [nelson_mandela]
+    review: { status: draft }
+    options:
+      - id: open_the_gate
+        label: Open the gate
+        description: Release him without conditions, lift the ban on his party, and ask him to sit down.
+        plausibility: real
+        plausibilityNote: This is what de Klerk did in February 1990, in a different world.
+        outcomeText: >-
+          He walks out on foot, more slowly than the cameras would like. In the evening he speaks to a crowd whose end nobody can see, and says that he is not a prophet. The negotiations take three years and cost many lives. Then a queue forms in front of a school, three kilometres long, and nobody pushes.
+        effects: { ZAF.stability: -4, ZAF.economy: 3, relations.USA:ZAF: 10, world.tension: -2 }
+        setFlags: [south_africa_settlement, mandela_freed_late]
+        later:
+          - { in: 36m, effects: { ZAF.freedom: 42, ZAF.stability: 8, world.decolonization: 6, relations.GBR:ZAF: 10 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 30 } } }
+      - id: ask_him_to_sign
+        label: Release him, if he signs
+        description: He may go home at once, if he renounces violence and leaves politics to others.
+        plausibility: real
+        plausibilityNote: The government made Mandela such an offer in 1985, and he refused.
+        outcomeText: >-
+          He reads the paper through and corrects a comma. Then he gives it back unsigned. His daughter reads his reply aloud in a stadium, and it is on the walls of every township by the evening. The government lets a year go by. After that it has to open the gate anyway, and gets nothing for it.
+        effects: { ZAF.stability: -8, ZAF.economy: -4, relations.USA:ZAF: -4 }
+        setFlags: [mandela_refused_1992]
+        later:
+          - { in: 48m, effects: { ZAF.freedom: 40, ZAF.stability: -2, world.decolonization: 6 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 40 } } }
+      - id: hold_the_line
+        label: Hold the line
+        description: Prolong the state of emergency, and wait until Washington needs an ally again.
+        plausibility: speculative
+        plausibilityNote: Speculative for 1992; it was the government's course for most of the 1980s.
+        outcomeText: >-
+          The emergency is prolonged for the seventh time. The minister who announces it forgets to say for how long. Young white men get letters from the army, and buy tickets to London. In the townships there are funerals every Saturday, and every funeral is larger than the last one.
+        effects: { ZAF.stability: -14, ZAF.economy: -10, relations.USA:ZAF: -15, world.tension: 2 }
+        setFlags: [apartheid_held_1992]
+        later:
+          - { in: 84m, effects: { ZAF.freedom: 34, ZAF.stability: -6, world.decolonization: 5 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 45 } } }
