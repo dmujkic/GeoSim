@@ -43,6 +43,16 @@ events:
               The arsenals grow. With Soviet weapons just used against China, Congress votes the money without
               debate, and the danger grows with the missiles.
             effects: { world.tension: 1 }
+      - id: take_the_warheads_off
+        label: 'Take the warheads off'
+        description: 'Separate bombs and bombers for ninety days, in public, and ask Moscow to do the same.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          In North Dakota the warheads lie in a hall beside the aircraft, each with a tag. For two weeks Moscow writes that it is a trick. Then the satellites show open doors on the other side as well. It would take a day now to begin a war, and it is astonishing what one can think of in a day.
+        effects: { world.nuclearRisk: -9, world.tension: -4, USA.stability: -3, relations.SUN:USA: 8 }
+        setFlags: [warheads_off_1960s]
+
   - id: home_front_crisis
     type: systemic
     window: { from: 1965-01, to: 1972-12 }
@@ -61,6 +71,9 @@ events:
     whatHappened: >-
       Real history did not reach this point in these years.
     sources:
+      - citation: 'Wikipedia, "Kerner Commission"'
+        url: https://en.wikipedia.org/wiki/Kerner_Commission
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Ending the Vietnam War, 1969–1973"'
         url: https://history.state.gov/milestones/1969-1976/ending-vietnam
         accessed: 2026-12-22
@@ -86,6 +99,16 @@ events:
               The protests ebb. Chiang's Nationalists on Taiwan, long promised full American backing, fear they
               will be the first commitment cut, and America's allies worry.
             effects: { relations.TWN:USA: -3 }
+      - id: rebuild_the_cities
+        label: 'Rebuild the cities'
+        description: 'Put a great deal of money into houses, schools and work where it burned, and into nothing else for two years.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; a national commission under Governor Otto Kerner recommended large programmes of this kind in 1968, and little came of it.'
+        outcomeText: >-
+          The first houses are finished in Detroit after a year, and people argue about who may move in. A commission writes that there are two countries, one black and one white. This time the report is read. The bridges in the suburbs are not painted for two years, and one hears about it at every election.
+        effects: { USA.stability: 6, USA.economy: -4, USA.freedom: 3, USA.military: -2 }
+        setFlags: [us_cities_rebuilt]
+
   - id: bloc_crisis_1960s
     type: systemic
     window: { from: 1963-06, to: 1972-12 }
@@ -130,3 +153,13 @@ events:
               The pressure eases. Hungary, which kept its reforms in 1956, is the first to use the new room, and
               the hardliners grumble.
             effects: { HUN.freedom: 3 }
+      - id: let_them_trade
+        label: 'Let them trade with the West'
+        description: 'Hold the armies together, and let every ally sell what it can to whom it can.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Prague sells glass to Hamburg, Budapest sells buses to Athens, and Warsaw sells ham to everyone. In the ministries they learn to calculate in marks. The generals of the pact still meet on Tuesdays. The ministers of trade no longer have the time.
+        effects: { POL.economy: 5, CSK.economy: 5, HUN.economy: 5, SUN.economy: 1, SUN.stability: -3, POL.alignmentStrength: -5, CSK.alignmentStrength: -5, world.tension: -2 }
+        setFlags: [bloc_trades_west_1960s]
+

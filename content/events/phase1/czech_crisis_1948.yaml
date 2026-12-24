@@ -149,3 +149,14 @@ events:
         effects: { CSK.freedom: 5, CSK.economy: 5, CSK.stability: 5, CSK.alignmentStrength: -20, world.tension: -2 }
         setFlags: [czech_elections]
         setCountry: { CSK: { alignment: nonaligned } }
+      - id: share_the_police
+        label: 'Share the police'
+        description: 'Stay in the government, and give up the one ministry that everybody is afraid of.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Gottwald hands the ministry of the interior to a general who belongs to no party. In Moscow they ask him whether he is ill. The trucks with American machines arrive in Plzeň on time, and the general has the telephones in the ministry counted. There are more than there are officials.
+        effects: { CSK.freedom: 3, CSK.economy: 4, CSK.stability: 2, CSK.alignmentStrength: -10, relations.CSK:SUN: -8 }
+        setFlags: [czech_shared_police, czech_elections]
+        setCountry: { CSK: { alignment: nonaligned } }
+

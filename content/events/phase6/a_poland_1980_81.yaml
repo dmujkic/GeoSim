@@ -7,6 +7,8 @@ events:
     title: The Gdańsk strikes
     summary: Shipyard workers in Gdańsk and Szczecin are on strike and demand unions free of party control. Poland's leaders meet to decide whether to sign or to crush them.
     inYourWorld:
+      - if: { flag: poland_kept_marshal }
+        text: 'In 1956 Poland got a leader of its own and had to keep a Soviet marshal beside him. The strikers know the story. That is why they want everything in writing.'
       - if: { flag: helsinki_without_germans }
         text: The Final Act of Helsinki was signed in 1975 without the Germans. The strikers have a copy. They say that thirty-odd states have promised to respect Poland's borders, and one could promise to respect its workers.
       - if: { flag: helsinki_only_coffee }

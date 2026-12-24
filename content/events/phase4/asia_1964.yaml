@@ -26,6 +26,9 @@ events:
       first bomb, a 22-kiloton fission device, at Lop Nur on 16 October 1964, becoming the fifth nuclear power.
       Zhou Enlai announced it the same day, denouncing American "nuclear blackmail".
     sources:
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1964–1968, Vol. XXX, Document 49'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v30/d49
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "596 (nuclear test)"'
         url: https://en.wikipedia.org/wiki/596_(nuclear_test)
         accessed: 2026-12-22
@@ -57,6 +60,15 @@ events:
         setFlags: [china_bomb_struck]
         later:
           - { in: 24m, setFlags: [china_bomb], setCountry: { CHN: { nuclear: true } }, effects: { world.nuclearRisk: 2 } }
+      - id: ask_moscow
+        label: 'Ask Moscow to stop it with us'
+        description: 'Send the Secretary of State to the Soviet ambassador, in private, with one question.'
+        plausibility: real
+        plausibilityNote: 'President Johnson''s advisers agreed in September 1964 that Dean Rusk should explore this with the Soviet ambassador.'
+        outcomeText: >-
+          The ambassador listens, folds his napkin and says that he has understood the question. No answer comes. Three weeks later the desert at Lop Nur lights up. In Moscow the question is kept in a safe, because it may be useful some day, the other way round.
+        effects: { world.nuclearRisk: 3, CHN.stability: 5, relations.SUN:USA: 4, relations.CHN:USA: -4 }
+        setFlags: [asked_moscow_1964, china_bomb]
 
   - id: india_pakistan_1965
     type: anchor

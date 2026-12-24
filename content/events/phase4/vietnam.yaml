@@ -55,6 +55,15 @@ events:
           government, not a carousel of generals.
         effects: { RVN.stability: -5, RVN.freedom: -5 }
         setFlags: [diem_kept]
+      - id: send_the_brother_away
+        label: 'He may stay, if his brother goes'
+        description: 'Stop part of the aid until Diệm sends his brother Nhu abroad, and tell the generals to wait.'
+        plausibility: real
+        plausibilityNote: 'Washington did cut some aid and pressed Diệm to part with his brother Ngô Đình Nhu; Diệm refused.'
+        outcomeText: >-
+          In October Nhu flies to Rome, with a great many suitcases and his wife's opinions. The pagodas are repaired. Diệm governs on alone, and trusts nobody now, least of all the ambassador who arranged it. The generals wait. They have been told to wait before.
+        effects: { RVN.stability: -3, RVN.freedom: 3, USA.stability: 1 }
+        setFlags: [nhu_sent_away, diem_kept]
 
   - id: gulf_of_tonkin
     type: anchor
@@ -112,6 +121,15 @@ events:
           a blank cheque from Congress passes.
         effects: { USA.stability: -3, world.tension: -1 }
         setFlags: [tonkin_investigated]
+      - id: conference
+        label: 'Answer once, and call a conference'
+        description: 'Bomb the boats that fired, and invite everyone who sat in Geneva ten years ago to sit there again.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; President de Gaulle had publicly proposed to make Vietnam neutral.'
+        outcomeText: >-
+          The boats burn at their moorings, and the invitations go out the same evening. In Hanoi they are read with interest, in Beijing with contempt, and in Saigon with horror. The hall in Geneva is rented for October. In the jungle the war goes on, and both sides want to stand well when the doors open.
+        effects: { world.tension: 0, USA.stability: 0, relations.FRA:USA: 8, RVN.stability: -4, relations.CHN:USA: 2 }
+        setFlags: [geneva_again_1964, tonkin_investigated]
 
   - id: vietnam_escalation
     type: anchor
@@ -122,6 +140,10 @@ events:
     title: Bomb the North, send the troops?
     summary: The South Vietnamese army is losing. Johnson's advisers propose bombing the North and sending American combat troops.
     inYourWorld:
+      - if: { flag: geneva_again_1964 }
+        text: 'The second conference of Geneva sat for ten weeks and agreed on the seating plan and on Laos. About Vietnam the delegations want to talk again in spring. In Saigon hardly anyone believes that there will be a South by then.'
+      - if: { flag: nhu_sent_away }
+        text: 'Diệm sent his brother away in 1963, because Washington wished it. He has governed Saigon alone since then, and asks before every request what it will cost him this time.'
       - if: { flag: diem_kept }
         text: >-
           Diệm still rules in Saigon. His army fights no better, but Washington has one government to deal

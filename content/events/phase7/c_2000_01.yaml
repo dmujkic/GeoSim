@@ -80,6 +80,8 @@ events:
     summary: >-
       Seven years after Oslo the hardest questions are still open: Jerusalem, the borders, the settlements and the refugees. Prime Minister Ehud Barak must decide whether to stake everything on one summit.
     inYourWorld:
+      - if: { flag: israel_borders_named }
+        text: 'Israel''s declaration of 1948 names the borders of the United Nations'' plan. Every Palestinian delegation has had the page with it, and this one has it framed.'
       - if: { flag: oslo_frozen_1995 }
         text: The withdrawals were stopped after Rabin's murder in 1995, and have never properly begun again. Arafat rules Gaza, Jericho and a list of broken dates.
       - if: { flag: ulster_talks_failed }

@@ -8,6 +8,10 @@ events:
     title: Nixon's war
     summary: Nixon expected to end the war within a year. Pressure on Hanoi and negotiation have brought no settlement. What next?
     inYourWorld:
+      - if: { flag: all_bombing_ended_1968 }
+        text: 'The bombs on the North stopped in March 1968, and in Paris there has been a chair for everyone since May of that year. Hanoi has got used to both, and asks what else is on offer.'
+      - if: { flag: us_cities_rebuilt }
+        text: 'America has been rebuilding its burnt cities for some years. The foreman in Detroit has written to the President that he would need the men who are in Vietnam.'
       - if: { flag: tet_escalation }
         text: >-
           Johnson sent the generals the troops they asked for after Tet, and the war widened. Nixon has
@@ -61,6 +65,15 @@ events:
         effects: { world.tension: 5, USA.stability: -6, relations.SUN:USA: -5, relations.CHN:USA: -5 }
         addCasualties: { vietnam_war: 20000 }
         setFlags: [vietnam_escalation_1969]
+      - id: fixed_date
+        label: 'Name a date, and leave'
+        description: 'Tell the country that the last American soldier will be home by the end of 1970.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative for Nixon; a bill of this kind was brought into the Senate in the autumn of 1969.'
+        outcomeText: >-
+          The date stands in every barracks. Hanoi has a calendar as well, and stops negotiating. Saigon recruits boys of seventeen. The troops come home, and are neither greeted nor blamed. The war goes on without them, in the evening news in third place.
+        effects: { USA.stability: 4, RVN.stability: -12, world.tension: -3, relations.KOR:USA: -6, relations.SUN:USA: 3 }
+        setFlags: [us_date_1970, vietnamization]
 
   - id: border_clash_1969
     type: anchor
@@ -71,6 +84,8 @@ events:
     title: War on the Ussuri?
     summary: Chinese and Soviet troops have fought on the Ussuri River and in Xinjiang. The world's two largest communist states are close to war.
     inYourWorld:
+      - if: { flag: asked_moscow_1964 }
+        text: 'In 1964 Washington asked whether the two powers should stop China''s bomb together. The question is still in the safe in Moscow. Somebody has taken it out this week.'
       - if: { all: [{ flag: china_rectification }, { not: { flag: china_steady } }] }
         text: >-
           China's party kept Mao's campaign against "bourgeois elements" inside its own channels in 1966. The
@@ -125,6 +140,15 @@ events:
         effects: { world.tension: 15, world.nuclearRisk: 20, relations.CHN:SUN: -50, relations.SUN:USA: -15, CHN.stability: -10 }
         setFlags: [soviet_strike_on_china]
         setCountry: { CHN: { nuclear: false } }
+      - id: dig_in
+        label: 'Dig in'
+        description: 'No strike and no visit. Put forty divisions on the border, and make sure that every bush knows it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Concrete is poured from the Pamirs to Vladivostok. Villages are founded that have a tank as a monument and no school. The shooting stops, because neither side can see the other any more over the walls. The bill comes every year, and it is higher than the one for the whole of Africa.
+        effects: { world.tension: 2, SUN.economy: -5, SUN.military: 3, relations.CHN:SUN: -8, world.nuclearRisk: 1 }
+        setFlags: [ussuri_concrete]
 
   - id: ostpolitik
     slot: ostpolitik_1970
@@ -196,3 +220,13 @@ events:
           Germany.
         effects: { world.tension: 1, relations.DEU:USA: -3 }
         setFlags: [hallstein_kept]
+      - id: trade_first
+        label: 'Trade first, maps later'
+        description: 'Open trade missions in Warsaw, Prague and Bucharest, sell pipes and lathes, and say nothing about borders.'
+        plausibility: real
+        plausibilityNote: 'Earlier governments in Bonn had set up such trade missions in Eastern Europe while they kept their legal position.'
+        outcomeText: >-
+          The missions have no brass plates, and everyone knows where they are. The lathes run in Łódź and Brno. In Warsaw the Prime Minister is polite and points at the map on the wall every time. The Germans admire the frame.
+        effects: { world.tension: -2, DEU.economy: 3, POL.economy: 2, relations.DEU:SUN: 5, relations.DEU:POL: 4 }
+        setFlags: [bonn_lathes_first]
+

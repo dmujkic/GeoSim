@@ -7,6 +7,8 @@ events:
     title: Sputnik
     summary: The Soviet Union has put the first artificial satellite into orbit. Americans fear they have fallen behind. How should Washington answer?
     inYourWorld:
+      - if: { flag: us_sold_to_east_1950s }
+        text: 'America has sold machines to the Soviet Union since the slump of the early fifties. In the Senate they are asking which of the screws in Sputnik are from Ohio.'
       - if: { flag: defence_cuts_1950s }
         text: >-
           Washington cut its defence budget to end a recession earlier in the decade, and critics now blame those

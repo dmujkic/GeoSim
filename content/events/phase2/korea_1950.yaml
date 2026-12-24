@@ -146,3 +146,14 @@ events:
         effects: { KOR.stability: -15, JPN.alignmentStrength: 5, world.tension: 2 }
         setFlags: [korea_unified_north]
         setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist }, PRK: { population: 28 } }
+      - id: fetch_the_people
+        label: 'Fetch the people out'
+        description: 'Do not fight, but send every ship in Japan to Pusan and take whoever wants to go.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          For five weeks the ships go back and forth. They were built for coal, and carry a hundred thousand people. Korea is united under Kim Il Sung. In Osaka and Hawaii whole streets smell of Korean cooking, and in the evenings somebody reads out lists of names.
+        effects: { KOR.stability: -15, JPN.stability: -2, JPN.alignmentStrength: 5, USA.economy: -1, world.tension: 2 }
+        setFlags: [korea_ships_1950, korea_unified_north]
+        setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist }, PRK: { population: 28 } }
+

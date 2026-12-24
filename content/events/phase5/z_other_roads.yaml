@@ -9,6 +9,9 @@ events:
     title: The speech of 11 September
     summary: >-
       Washington accepted Salvador Allende's election in 1970 and did not close its purse. Chile is short of nearly everything all the same, and split down the middle. The president has a speech in his pocket for Tuesday, 11 September. In it he wants to call a vote that is to end the quarrel about his government. Does he give it?
+    inYourWorld:
+      - if: { flag: chile_kitchen_terms }
+        text: 'In 1970 Allende and the American ambassador agreed on terms in a kitchen. Washington has been paid for its mines punctually ever since. The quarrel that is tearing Chile apart is made in Chile.'
     context:
       whyNow: >-
         Prices rise by the week, lorry drivers are on strike, and the parliament has declared the government's acts unlawful. Officers meet in the evenings. Their commander, Augusto Pinochet, has been in office for three weeks.
@@ -135,6 +138,8 @@ events:
     summary: >-
       Nobody overthrew Mosaddegh in your world. Iran has had twenty-five years of loud elections, short governments and its own oil. Since the price of oil rose fourfold, money has poured into Tehran, and with it corruption, concrete and rents that nobody can pay. This winter the clergy, the students and the bazaar are marching, and not together. The prime minister has to choose a direction.
     inYourWorld:
+      - if: { flag: iran_isfahan_paper }
+        text: 'Since the paper of Isfahan of 1953 the north and the south have shared the oil, the railways and the school books. It has never been settled who governs, and this year everybody would like to know.'
       - if: { flag: iran_soviet_sphere }
         text: 'Tabriz and Mahabad have looked to Moscow since 1946, and send deputies to Tehran only when it suits them.'
       - if: { flag: iran_mosaddegh_supported }

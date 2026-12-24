@@ -179,6 +179,15 @@ events:
           Chiang resists bitterly before giving way. Beijing claims a victory, and Nationalist morale sinks.
         effects: { world.tension: -2, relations.TWN:USA: -15, TWN.stability: -8, CHN.stability: 3 }
         setFlags: [offshore_islands_given_up]
+      - id: fewer_soldiers
+        label: 'Resupply them, and thin them out'
+        description: 'Bring food and shells to the islands, and bring two thirds of the soldiers back on the same ships.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Chiang protests, and then he counts his best divisions on the quay in Kaohsiung and is quite glad of them. The shelling goes on, on odd days only. On the even days the island's bakers go to work. Beijing has something to shoot at, and nobody much to hit.
+        effects: { world.tension: -1, relations.TWN:USA: -5, TWN.military: 3, relations.CHN:USA: 2 }
+        setFlags: [islands_thinned_1958, taiwan_1958_resupplied]
 
   - id: berlin_ultimatum
     slot: berlin_1958
@@ -189,6 +198,9 @@ events:
     requires: { all: [{ flag: germany_divided }, { not: { flag: berlin_withdrawal } }] }
     title: Khrushchev's Berlin ultimatum
     summary: Khrushchev demands that the Western powers leave West Berlin within six months. How should Washington respond?
+    inYourWorld:
+      - if: { flag: sheds_opened_1957 }
+        text: 'American and Soviet officers have looked into each other''s sheds. Khrushchev''s generals therefore know exactly how many bombers he is talking to.'
     context:
       whyNow: >-
         On 10 November 1958 Khrushchev demanded that the United States, Britain and France pull their forces

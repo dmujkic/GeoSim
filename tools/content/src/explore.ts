@@ -103,6 +103,31 @@ function checkAmbiguity(world: WorldState, content: ContentBundle, found: Set<st
   }
 }
 
+/** An end of a phase that stands for others like it. */
+interface PhaseEnd {
+  world: WorldState;
+  choice?: string;
+  /** Flags of worlds that were dropped because nothing but a note tells them from this one. */
+  also?: Set<string>;
+}
+
+/** Marks the notes that this world would show at the events still open to it: the path from here is not played again for their sake. */
+function noteWorld(content: ContentBundle, phaseId: number, world: WorldState, seen: Set<string>, also?: Set<string>): void {
+  for (const e of content.events) {
+    if (e.phase !== phaseId || !e.inYourWorld || e.window.to < world.date || !evaluate(e.requires, world)) continue;
+    e.inYourWorld.forEach((n, i) => {
+      const id = `${e.id}:${i}`;
+      if (seen.has(id)) return;
+      if (evaluate(n.if, world)) seen.add(id);
+      else if (also) {
+        const asked = new Set<string>();
+        reads(n.if, asked, new Set());
+        if ([...asked].some((flag) => also.has(flag) && evaluate(n.if, { ...world, flags: [...world.flags, flag] }))) seen.add(id);
+      }
+    });
+  }
+}
+
 /** What the flags and values in a condition are. */
 function reads(cond: Condition | undefined, flags: Set<string>, vars: Set<string>): void {
   if (!cond) return;
@@ -116,11 +141,12 @@ function reads(cond: Condition | undefined, flags: Set<string>, vars: Set<string
 /**
  * Tells worlds apart by what can still matter in the phase: the flags and values that the events to come ask about, the
  * facts that premises are checked against, what has fired, what is still pending, and the wars. Two worlds with the same key
- * play out alike when the same options are taken (the same events, notes, branches, premises and errors), because the same
- * choices change the same values by the same amounts. So a path from the second one shows nothing new.
+ * play out alike when the same options are taken (the same events, branches, premises and errors), because the same choices
+ * change the same values by the same amounts. So a path from the second one shows nothing new. What only an "In your world"
+ * note asks about is left out: it changes a sentence and nothing else, and there are hundreds of them (see `noteWorld`).
  */
-function worldKeys(content: ContentBundle, phaseId: number, facts: Iterable<string>): (world: WorldState) => string {
-  const events = content.events.filter((e) => e.phase === phaseId);
+function worldKeys(content: ContentBundle, phaseId: number, facts: Iterable<string>, later = false): (world: WorldState) => string {
+  const events = content.events.filter((e) => e.phase === phaseId || (later && e.phase > phaseId));
   const ids = new Set(events.map((e) => e.id));
   const slots = new Set(events.flatMap((e) => (e.slot === undefined ? [] : [e.slot])));
   const byDate = new Map<string, { flags: string[]; vars: string[] }>();
@@ -132,12 +158,13 @@ function worldKeys(content: ContentBundle, phaseId: number, facts: Iterable<stri
       for (const e of events) {
         if (e.window.to < date) continue;
         reads(e.requires, flags, vars);
-        (e.inYourWorld ?? []).forEach((n) => reads(n.if, flags, vars));
         for (const o of e.options) {
           reads(o.requires, flags, vars);
           (o.branches ?? []).forEach((b) => reads(b.if, flags, vars));
         }
       }
+      // What the transitions into later phases ask about.
+      if (later) for (const p of content.phases) if (p.id > phaseId) (p.transition?.conditional ?? []).forEach((part) => reads(part.if, flags, vars));
       byDate.set(date, (known = { flags: [...flags].sort(), vars: [...vars].sort() }));
     }
     return known;
@@ -148,7 +175,7 @@ function worldKeys(content: ContentBundle, phaseId: number, facts: Iterable<stri
     return JSON.stringify([
       world.date,
       flags.map((f) => (present.has(f) ? 1 : 0)).join(''),
-      vars.map((v) => getValue(world, v)),
+      vars.map((v) => (later && !world.countries[v.split('.')[0]!] && /^[A-Z]{3}\./.test(v) ? null : getValue(world, v))), // a later phase may bring countries that are not there yet
       world.firedEvents.filter((id) => ids.has(id)).sort(),
       world.firedSlots.filter((slot) => slots.has(slot)).sort(),
       world.pending.map((p) => [p.due, p.effect]),
@@ -236,9 +263,9 @@ function offHistoryChoices(steps: Step[], historyIds: Set<string>): { eventId: s
  * two or more phases back is carried forward too.
  */
 /** End worlds per phase, kept for each bundle so validating phase N does not replay phases 1..N-1 again. */
-const endsByContent = new WeakMap<ContentBundle, Map<number, { world: WorldState; choice?: string }[]>>();
+const endsByContent = new WeakMap<ContentBundle, Map<number, PhaseEnd[]>>();
 
-function previousPhaseEnds(content: ContentBundle, phaseId: number, memo = endsByContent.get(content) ?? endsByContent.set(content, new Map()).get(content)!): { world: WorldState; choice?: string }[] {
+function previousPhaseEnds(content: ContentBundle, phaseId: number, memo = endsByContent.get(content) ?? endsByContent.set(content, new Map()).get(content)!): PhaseEnd[] {
   const previous = content.phases.find((p) => p.id === phaseId - 1);
   if (!previous) return [];
   const cached = memo.get(previous.id);
@@ -246,14 +273,14 @@ function previousPhaseEnds(content: ContentBundle, phaseId: number, memo = endsB
   const ignore = new Set<string>();
   const base = runPath(content, previous.id, ignore);
   const historyIds = new Set(base.steps.map((s) => s.eventId));
-  const ends: { world: WorldState; choice?: string }[] = [{ world: base.world }];
+  const ends: PhaseEnd[] = [{ world: base.world }];
   // A path's end, and the ends of the same path with another option at each event history does not reach.
-  const addEnds = (choice: string, deviation?: Deviation, start?: WorldState) => {
+  const addEnds = (choice: string, deviation?: Deviation, start?: WorldState, also?: Set<string>) => {
     const run = runPath(content, previous.id, ignore, deviation, start && createWorld(content, previous.id, start));
-    ends.push({ world: run.world, choice });
+    ends.push({ world: run.world, choice, ...(also ? { also } : {}) });
     for (const then of offHistoryChoices(run.steps, historyIds)) {
       const alt = resumePath(content, previous.id, ignore, run, then, deviation) ?? run;
-      ends.push({ world: alt.world, choice: `${choice}, then ${then.eventId}:${then.optionId}` });
+      ends.push({ world: alt.world, choice: `${choice}, then ${then.eventId}:${then.optionId}`, ...(also ? { also } : {}) });
     }
   };
   base.steps.forEach((step) => {
@@ -263,9 +290,24 @@ function previousPhaseEnds(content: ContentBundle, phaseId: number, memo = endsB
   });
   for (const earlier of previousPhaseEnds(content, previous.id, memo)) {
     if (earlier.choice === undefined) continue; // history continued is the historical path above
-    addEnds(earlier.choice, undefined, earlier.world);
+    addEnds(earlier.choice, undefined, earlier.world, earlier.also);
   }
-  const result = ends.map((e) => ({ ...e, world: endPhase(e.world, content) }));
+  // Many ends differ in nothing that any later event or transition asks about: one of them goes on for all.
+  const keyOf = worldKeys(content, previous.id, content.flags.filter((f) => f.fact).map((f) => f.id), true);
+  const result: PhaseEnd[] = [];
+  const known = new Map<string, PhaseEnd>();
+  for (const e of ends) {
+    const end = { ...e, world: endPhase(e.world, content) };
+    const key = `${e.choice === undefined}${keyOf(end.world)}`;
+    const same = known.get(key);
+    if (!same) {
+      known.set(key, end);
+      result.push(end);
+      continue;
+    }
+    const have = new Set(same.world.flags);
+    same.also = new Set([...(same.also ?? []), ...(end.also ?? []), ...end.world.flags.filter((f) => !have.has(f))]);
+  }
   memo.set(previous.id, result);
   return result;
 }
@@ -321,13 +363,16 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   const played = new Set<string>();
 
   /** Plays one path, then again with each other option of the events only it reaches, and with each option that has branches. */
-  const explore = (cause: string | undefined, deviation?: Deviation, start?: () => WorldState, what = `Path with ${cause ?? 'history'}`): void => {
+  const explore = (cause: string | undefined, deviation?: Deviation, start?: () => WorldState, what = `Path with ${cause ?? 'history'}`, also?: Set<string>): void => {
     let run: ReturnType<typeof runPath>;
     // A path with a deviation still ahead of it goes on differently from one without.
     const suffix = deviation ? `${deviation.eventId}:${deviation.optionId}` : '';
     const playedBefore = (world: WorldState) => {
       const key = `${suffix}${keyOf(world)}`;
-      if (played.has(key)) return true;
+      if (played.has(key)) {
+        noteWorld(content, phaseId, world, check.notesSeen);
+        return true;
+      }
       played.add(key);
       return false;
     };
@@ -335,7 +380,11 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
       const from = start?.();
       if (from) {
         const key = keyOf(from);
-        if (started.has(key)) return;
+        if (also) noteWorld(content, phaseId, from, check.notesSeen, also);
+        if (started.has(key)) {
+          noteWorld(content, phaseId, from, check.notesSeen);
+          return;
+        }
         started.add(key);
       }
       run = runPath(content, phaseId, ambiguities, deviation, from, cause === undefined ? undefined : { check, cause });
@@ -364,7 +413,7 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
       if (optionId !== step.historicalId) explore(`${step.eventId}:${optionId}`, { eventId: step.eventId, optionId });
     }
   }
-  let ends: { world: WorldState; choice?: string }[] = [];
+  let ends: PhaseEnd[] = [];
   try {
     ends = previousPhaseEnds(content, phaseId);
   } catch (e) {
@@ -374,7 +423,7 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
   // Choices from every earlier phase are carried forward (see previousPhaseEnds); after the start, history.
   ends.forEach((end, i) => {
     const cause = end.choice ? `${end.choice} (an earlier phase)` : `history in phase ${phaseId - 1}`;
-    explore(cause, undefined, () => createWorld(content, phaseId, end.world), `Continuing from phase ${phaseId - 1} (world ${i + 1})`);
+    explore(cause, undefined, () => createWorld(content, phaseId, end.world), `Continuing from phase ${phaseId - 1} (world ${i + 1})`, end.also);
   });
 
   const unseenBranches = withBranches.flatMap(({ eventId, optionId }) => {

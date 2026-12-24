@@ -164,3 +164,13 @@ events:
           Without a guarantee, some European governments start sounding out Moscow on their own.
         effects: { world.tension: -1, FRA.stability: -6, ITA.alignmentStrength: -8, DEU.alignmentStrength: -10 }
         setFlags: [aid_without_alliance]
+      - id: europe_alone
+        label: 'Let Western Europe arm itself'
+        description: 'Send weapons and money, but no treaty and no soldiers: Britain, France and their neighbours are to defend each other.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative after the loss of Berlin; in history five countries had signed the Treaty of Brussels in March 1948.'
+        outcomeText: >-
+          Five countries that have been occupied or bombed agree on a common staff. It has one telephone, and it stands in Fontainebleau. The weapons arrive, and with them instructions in English. In Bonn they ask who will defend them, and are told that this is being discussed.
+        effects: { world.tension: 1, FRA.stability: 2, GBR.economy: -3, DEU.alignmentStrength: -6, relations.FRA:GBR: 10 }
+        setFlags: [europe_arms_itself, aid_without_alliance]
+

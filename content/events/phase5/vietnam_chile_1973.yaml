@@ -8,6 +8,8 @@ events:
     title: Peace without victory
     summary: After the Christmas bombing, Washington and Hanoi have an agreement. It leaves North Vietnamese troops in the South. Nixon will initial it with or without Saigon. Will South Vietnam's president accept it?
     inYourWorld:
+      - if: { flag: us_date_1970 }
+        text: 'The last American combat troops have been at home since the end of 1970, as the President had promised. In Paris the Americans are negotiating for a war in which they have only advisers and prisoners left.'
       - if: { flag: vietnam_escalation_1969 }
         text: >-
           Nixon's "short, sharp blows" against the North in 1969 did not make Hanoi bend. Saigon's leaders have

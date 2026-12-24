@@ -159,6 +159,9 @@ events:
     summary: >-
       Hundreds of thousands march through South Korea's cities for the right to elect their president. President
       Chun Doo-hwan, a general, must choose: send in the army, or give way?
+    inYourWorld:
+      - if: { flag: korea_vote_promised }
+        text: 'Since 1956 a commission in a hut between the lines has printed papers for a vote of all Koreans. The students have a copy, and say that they would be content with a vote of half of them.'
     context:
       whyNow: >-
         In April Chun suspended the debate on a new constitution until after the 1988 Seoul Olympics. In January

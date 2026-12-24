@@ -7,6 +7,9 @@ events:
     requires: { flag: china_in_korea }
     title: An armistice in Korea
     summary: After two years of talks, an armistice is ready. South Korea's president refuses to accept a divided Korea. Should the United States sign?
+    inYourWorld:
+      - if: { flag: macarthur_rebuked }
+        text: 'Truman kept MacArthur for three months too long. Rhee remembers it. He has noticed that an American president can be contradicted for quite some time.'
     context:
       whyNow: >-
         The front has been stuck near the 38th parallel since 1951 while negotiators argued. The hardest issue

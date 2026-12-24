@@ -9,6 +9,9 @@ events:
     summary: >-
       General Zia ul-Haq is dead in a plane crash, and Pakistan has no prime minister and no parliament. The new
       army chief must decide within hours who rules the country.
+    inYourWorld:
+      - if: { flag: mujib_freed_early }
+        text: 'In 1971 Washington forced Pakistan''s generals to let an elected leader out of prison. Benazir Bhutto has mentioned it to the American ambassador, twice.'
     context:
       whyNow: >-
         On 17 August 1988 Zia's plane crashed near Bahawalpur. Zia had dismissed his prime minister and dissolved

@@ -66,3 +66,14 @@ events:
         setFlags: [dutch_negotiate_1948]
         later:
           - { in: 12m, endWar: indonesian_revolution, setFlags: [indonesia_independent], effects: { IDN.stability: 8, world.decolonization: 6 }, setCountry: { IDN: { government: republic, alignment: nonaligned, alignmentStrength: 30 } } }
+      - id: federal_states
+        label: 'Build a federation around the Republic'
+        description: 'Leave Yogyakarta alone, give the other islands governments of their own, and ask the Republic to be one state among many.'
+        plausibility: real
+        plausibilityNote: 'The Netherlands did set up such states in the areas that it held.'
+        outcomeText: >-
+          Fifteen small states receive flags, ministers and a car each. The ministers are paid from The Hague, and most of them write to Yogyakarta at night. After a year the federation holds its first congress. It votes to join the Republic, and not the other way round.
+        effects: { IDN.stability: -2, NLD.economy: -4, NLD.stability: -1, world.decolonization: 3, relations.NLD:USA: -4 }
+        setFlags: [dutch_federal_states]
+        later: [{ in: 12m, endWar: indonesian_revolution, setFlags: [indonesia_independent], effects: { IDN.stability: 8, world.decolonization: 6 }, setCountry: { IDN: { government: republic, alignment: nonaligned, alignmentStrength: 30 } } }]
+

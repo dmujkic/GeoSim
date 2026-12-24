@@ -148,3 +148,13 @@ events:
           its breath before both sides pull back.
         effects: { world.tension: 6, world.nuclearRisk: 6, relations.SUN:USA: -10 }
         setFlags: [checkpoint_forced]
+      - id: ours_first
+        label: 'Pull back our tanks first'
+        description: 'Order the American tanks ten metres back, in plain sight, and wait.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          At half past ten in the morning the first American tank rolls back, and its commander salutes. For twenty minutes nothing happens, and in Washington nobody speaks. Then a Soviet engine starts. In the newspapers one side has blinked. In the tanks they are of the opinion that both had something in their eyes.
+        effects: { world.tension: -4, relations.SUN:USA: 8, USA.stability: -4 }
+        setFlags: [checkpoint_ours_first, checkpoint_backchannel]
+

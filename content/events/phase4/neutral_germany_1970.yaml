@@ -77,3 +77,13 @@ events:
           suspicions, and every German election brings speeches about the lost East.
         effects: { world.tension: 2, POL.alignmentStrength: 5, relations.DEU:POL: -15, relations.DEU:SUN: -5 }
         setFlags: [neutral_germany_border_open]
+      - id: door_in_the_line
+        label: 'Recognise it, and ask for a door in it'
+        description: 'Accept the border for good, if those who were born behind it may visit, and be buried there.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Warsaw thinks it over for a winter. In April the first buses cross the Oder. Old people stand in front of houses with other old people at the windows, and after a while somebody makes coffee. The expellees' leader does not travel. His sister does.
+        effects: { world.tension: -5, DEU.stability: -4, POL.stability: 3, POL.alignmentStrength: -8, relations.DEU:POL: 30, relations.DEU:SUN: 3 }
+        setFlags: [oder_buses, neutral_germany_border_recognised]
+

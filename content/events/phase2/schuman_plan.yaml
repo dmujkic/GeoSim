@@ -7,6 +7,8 @@ events:
     title: The Schuman Plan
     summary: France must decide how to live with a recovering West Germany. Foreign Minister Robert Schuman has a radical idea.
     inYourWorld:
+      - if: { flag: france_de_gaulle_asked }
+        text: 'France''s parties asked General de Gaulle for his terms once, and were frightened into good behaviour. He still sits in his village and reads the plan very closely.'
       - if: { flag: france_centre_coalition }
         text: >-
           A deeper cabinet crisis in the late 1940s ended in a weak centrist coalition, and any bold European

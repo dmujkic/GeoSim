@@ -10,6 +10,8 @@ events:
     summary: >-
       The Finns have built a hall for all of Europe, and it is standing empty. Moscow would like all of Europe to recognise its borders. But in your world there is still a German government that has never recognised the border with Poland, and it is the one that counts. Finland's president has invited everyone all the same, for coffee. Washington must decide what to bring.
     inYourWorld:
+      - if: { flag: bonn_lathes_first }
+        text: 'Bonn has sold lathes to the East since 1970 and has never said a word about the borders. The Polish delegate has brought a lathe catalogue. He has drawn the Oder on the cover.'
       - if: { flag: hallstein_kept }
         text: In 1970 Bonn kept its old rule and breaks with states that recognise East Germany, Moscow excepted. In the seating plan the two German chairs have been put behind different pillars.
       - if: { flag: neutral_germany_border_open }

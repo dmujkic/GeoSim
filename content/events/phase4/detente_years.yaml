@@ -58,6 +58,15 @@ events:
         effects: { relations.CHL:USA: -5 }
         setFlags: [chile_result_accepted]
         setCountry: { CHL: { government: socialist democracy, alignment: nonaligned, alignmentStrength: 30 } }
+      - id: offer_terms
+        label: 'Offer him terms'
+        description: 'Recognise him, and let the ambassador say what America can live with: pay for the mines, no foreign bases.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The ambassador and the president-elect meet in a friend's kitchen. Allende has the list read out twice. He agrees to one half, laughs at the other, and pours the wine himself. The copper mines are nationalised, and paid for over thirty years. In Washington some would have preferred an enemy.
+        effects: { relations.CHL:USA: 2, CHL.stability: 2, USA.economy: -1, USA.stability: -1 }
+        setFlags: [chile_kitchen_terms, chile_result_accepted]
 
   - id: bangladesh_1971
     type: anchor
@@ -147,6 +156,16 @@ events:
               kept to both capitals since 1965 survives, and India's government thanks Washington.
             effects: { relations.PAK:USA: 5 }
         setCountry: { BGD: { government: parliamentary republic, alignment: nonaligned, alignmentStrength: 30 } }
+      - id: free_mujib
+        label: 'Get Mujib out first'
+        description: 'Tell Islamabad that there will be no more dollars until the man who won the election is out of prison.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The answer comes after nine days. Mujib is flown to London in a pullover that is not his. India wins the war all the same, and Bangladesh is born, with its elected leader at the airport and not in a cell. In Islamabad they have kept the receipt for the pullover.
+        effects: { relations.IND:USA: 12, relations.PAK:USA: -20, PAK.stability: -16, IND.stability: 5, BGD.stability: 5 }
+        setFlags: [mujib_freed_early, bangladesh_independent, us_neutral_1971]
+        setCountry: { BGD: { government: "parliamentary republic", alignment: nonaligned, alignmentStrength: 30 } }
 
   - id: nixon_china
     slot: beijing_1971
@@ -158,6 +177,10 @@ events:
     title: An opening to Beijing
     summary: Through a secret channel, Beijing has signalled interest in high-level talks. Should Nixon send Kissinger in secret?
     inYourWorld:
+      - if: { flag: ussuri_concrete }
+        text: 'For two years the Soviet Union has been pouring concrete along the Chinese border. Zhou Enlai has let it be known that he would like to speak to somebody who does not live behind it.'
+      - if: { flag: mao_list_1949 }
+        text: 'In an archive somebody has found the list that Mao gave to an American ambassador in 1949. The first point is Taiwan. It is still the first point.'
       - if: { flag: se_asia_troops_thailand }
         text: >-
           American troops have guarded Thailand since 1968, facing a communist Vietnam across Laos. Beijing
@@ -198,6 +221,9 @@ events:
       governments issued the Shanghai Communiqué, in which the United States acknowledged that Chinese on both
       sides of the Taiwan Strait maintained that there was but one China.
     sources:
+      - citation: 'Wikipedia, "United Nations General Assembly Resolution 2758 (XXVI)"'
+        url: https://en.wikipedia.org/wiki/Resolution_2758
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Rapprochement with China, 1972"'
         url: https://history.state.gov/milestones/1969-1976/rapprochement-china
         accessed: 2026-12-22
@@ -237,6 +263,15 @@ events:
           The talks inch forward, leaked and argued over at every step. The great opening waits for another day.
         effects: { relations.CHN:USA: 10, world.tension: -1 }
         setFlags: [china_slow_talks]
+      - id: two_chinas
+        label: 'Two Chinas in New York'
+        description: 'Offer Beijing a seat in the United Nations, and keep Taipei in its own.'
+        plausibility: real
+        plausibilityNote: 'Washington did propose this at the United Nations in the autumn of 1971.'
+        outcomeText: >-
+          Taipei says never, and Beijing says never. It is the first thing they have agreed on since 1945. The General Assembly votes in October, and only one China is left in the hall. Washington has offended both, and has a chair over.
+        effects: { relations.CHN:USA: 3, relations.TWN:USA: -8, world.tension: 0, USA.stability: -1 }
+        setFlags: [two_chinas_1971, china_slow_talks]
 
   - id: salt_i
     type: anchor
@@ -331,3 +366,13 @@ events:
           signature.
         effects: { world.nuclearRisk: 2, relations.SUN:USA: -5 }
         setFlags: [salt_delayed]
+      - id: one_rocket_one_warhead
+        label: 'One rocket, one warhead'
+        description: 'Sign, but only if both sides give up rockets that carry several warheads.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; a ban on multiple warheads was discussed at the time, and later regretted.'
+        outcomeText: >-
+          Moscow has none of them yet and suspects a trick, because Washington has. It takes until November. Then it is signed, with inspectors who may count but not touch. In California a hall full of nose cones is sold as a restaurant. Later it will turn out that this was the cheapest sentence in the whole treaty.
+        effects: { world.nuclearRisk: -9, world.tension: -5, relations.SUN:USA: 12, USA.military: -4, USA.stability: -4 }
+        setFlags: [one_warhead_1972, salt_i]
+
