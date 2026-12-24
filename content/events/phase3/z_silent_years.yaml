@@ -109,6 +109,9 @@ events:
           Khrushchev calls it spying with a timetable. Then he agrees, because he would like to see whether the Americans have as many bombers as they say. The first aircraft takes off in October with two crews, two cameras and one packed lunch too few. The pictures show that Moscow has far fewer missiles than Washington had feared. It takes some time before anyone dares to say so aloud, because factories depend on the fear.
         effects: { world.nuclearRisk: -5, world.tension: -4, relations.SUN:USA: 8, SUN.stability: -1 }
         setFlags: [skies_opened_1960]
+        branches:
+          - if: { flag: atom_under_control }
+            outcomeText: 'Khrushchev calls it spying with a timetable. Then he agrees, because he would like to see whether the Americans have as many bombers as they say. The first aircraft takes off in October with two crews, two cameras and one packed lunch too few. The pictures show that Moscow has far fewer bombers than Washington had feared. It takes some time before anyone dares to say so aloud, because factories depend on the fear.'
       - id: end_the_tests
         label: No more test explosions
         description: Turn the pause in nuclear tests that has lasted since 1958 into a promise, with twenty inspections a year.

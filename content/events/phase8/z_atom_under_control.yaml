@@ -9,27 +9,31 @@ events:
     requires: { flag: atom_under_control }
     title: 'Who watches the watchers?'
     summary: >-
-      In your world the last atomic bomb fell on Nagasaki in 1945. The Authority that sees to it has nine
+      In your world the last atomic bomb that was used in a war fell on Nagasaki in 1945. The Authority that sees to it has nine
       thousand employees, four hundred and fifty reactors on its books and a founding treaty from the year
       1947 that runs out this summer. Some want to extend it, some want to change it, and some ask what it
       is still for. What does Obama propose in Vienna?
     inYourWorld:
+      - if: { flag: atom_korea_ring }
+        text: 'North Korea was cut off in 2003 until the inspectors were let in again. They have the same rooms as before, and somebody has changed the lamps.'
+      - if: { flag: atom_korea_railway }
+        text: 'North Korea wrote in 2003 that it no longer needed the inspectors. The letter has not been answered to this day.'
+      - if: { flag: atom_korea_tunnel }
+        text: 'In 2003 two inspectors died on the way to a tunnel in North Korea with nothing in it. Their names stand on a board in the lobby, below those of three others.'
       - if: { flag: atom_authority_armed }
         text: 'Since 1994 the Authority has had bombs of its own, under a blue flag. Nobody except the board knows how many.'
       - if: { flag: atom_thirty_flags }
-        text: 'In 1994 soldiers from thirty countries stood on Korea''s borders for the treaty. The photograph hangs in the lobby in Vienna. Several of the thirty have been at war with each other since.'
+        text: 'In 1994 soldiers from thirty countries stood on Korea''s borders for the treaty. The photograph hangs in the lobby in Vienna. Not all of the thirty are on speaking terms today.'
       - if: { flag: atom_boxes_paid }
         text: 'North Korea has been paid by the box since 1994. The boxes are still coming. An accountant in Vienna has worked out that the reactor would have had to be four times as large.'
     context:
       whyNow: >-
         The oceans are getting warmer, and reactors make no smoke. Forty countries want to build new ones.
-        Each of them would have material that has to be counted. The oldest inspectors have never seen what
-        they are guarding against. The survivors of Hiroshima are, on average, seventy-five years old.
+        Each of them would have material that has to be counted. Few inspectors have ever seen what they are guarding against. The survivors of Hiroshima are, on average, seventy-five years old.
       actors: ['Barack Obama', 'the head of the Atomic Authority', 'the last survivors of Hiroshima']
     historiansDebate: >-
       Is a world without nuclear weapons safer than one with them? It had more soldiers, and wars that a
-      bomb might have prevented. It had no October 1962, and no false alarm that could have been the last
-      one. Historians in this world argue about it just as much as those in ours.
+      bomb might have prevented. It had no thirteen days on which everything could have ended, and no false alarm that could have been the last one. Historians in this world argue about it just as much as those in ours.
     whatHappened: >-
       This did not happen. In 2010 there were nine states with nuclear weapons and more than 20,000
       warheads. In April 2010 Obama and the Russian President Dmitry Medvedev signed a treaty in Prague that
@@ -81,3 +85,87 @@ events:
           to be told.
         effects: { USA.economy: 2, USA.stability: 2, IND.economy: 3, CHN.economy: 2, world.nuclearRisk: 8, world.tension: 1 }
         setFlags: [atom_treaty_ran_out]
+        branches:
+          - if: { flag: atom_authority_armed }
+            outcomeText: 'The inspectors pack up their seals. For two years nothing happens at all. Electricity becomes cheaper, and in some countries the reactors are ready in half the time. In the third year somebody asks what became of the Authority''s own bombs. There is a file about it, and nobody can say who has the file.'
+
+  - id: korea_boxes_2003
+    slot: korea_2003
+    type: variant
+    window: { from: 2003-01, to: 2003-01 }
+    location: { country: PRK, point: [125.75, 39.03] }
+    decider: USA
+    requires: { all: [{ flag: atom_under_control }, { flag: korea_separate_elections }, { not: { flag: korea_unified_north } }, { not: { flag: korea_unified_south } }, { var: PRK.government, eq: communist }] }
+    title: 'The letter from Pyongyang'
+    summary: >-
+      Kim Jong Il has written to the Atomic Authority that his country needs neither its inspectors nor its
+      letters any more. Nobody has seen a bomb. But a trader from Lahore has sold drawings to several
+      customers, and one of them paid in won. President Bush is told that there is a list of three things
+      that he can do.
+    inYourWorld:
+      - if: { flag: atom_authority_armed }
+        text: 'Since 1994 the Authority has had bombs of its own. Kim Jong Il writes that he will let himself be inspected on the day on which it does.'
+      - if: { flag: atom_boxes_paid }
+        text: 'North Korea has been paid by the box since 1994. In the letter it says that the price has gone up.'
+      - if: { flag: atom_thirty_flags }
+        text: 'In 1994 thirty armies stood on Korea''s borders. Of the thirty governments that sent them, nineteen have been asked whether they would do it again.'
+    context:
+      whyNow: >-
+        North Korea is poorer than it was nine years ago, and its army is as large. In Seoul a new president
+        has been elected who wants to talk. In a world without atomic bombs a rumour of one is worth nearly
+        as much as the thing itself, and Kim seems to know that.
+      actors: ['George W. Bush', 'Kim Jong Il', 'Roh Moo-hyun']
+    historiansDebate: >-
+      Did North Korea want the bomb in order to have it, or in order to be paid for giving it up? Experts
+      have been divided on this since the early nineties. Its own explanation, that it felt threatened, is
+      also shared by some of them.
+    whatHappened: >-
+      This did not happen in this form. In January 2003 North Korea withdrew from the treaty against the
+      spread of nuclear weapons, after a quarrel about a secret programme to enrich uranium. The Pakistani
+      engineer A. Q. Khan had sold technology to several countries. Talks between six states began in August
+      2003. North Korea tested its first nuclear device in October 2006.
+    sources:
+      - citation: 'Wikipedia, "North Korea and weapons of mass destruction"'
+        url: https://en.wikipedia.org/wiki/North_Korea_and_weapons_of_mass_destruction
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Six-party talks"'
+        url: https://en.wikipedia.org/wiki/Six-party_talks
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Abdul Qadeer Khan"'
+        url: https://en.wikipedia.org/wiki/Abdul_Qadeer_Khan
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: go_and_look
+        label: 'Go and look'
+        description: 'Send the Authority''s inspectors by land, with journalists, Chinese officers and no announcement.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The convoy is stopped a dozen times and shot at once. Two inspectors are dead. On the ninth day it
+          reaches a tunnel with very good lighting and nothing in it. Pyongyang is offended for a year.
+          Whether there was ever anything in the tunnel is still a subject of doctoral theses.
+        effects: { PRK.stability: -3, relations.PRK:USA: -10, relations.CHN:USA: 8, USA.stability: 1, world.nuclearRisk: -3, world.tension: 2 }
+        setFlags: [atom_korea_tunnel]
+      - id: let_seoul_speak
+        label: 'Let Seoul speak with him'
+        description: 'They have the same language and the same dead. America signs whatever they agree on.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The delegations from both sides have the same grandmothers' recipes, and that takes up the first
+          day. In the end a railway is opened, and families meet for three hours. The letter to the
+          Authority is neither withdrawn nor repeated. In Washington some ask who has been examining whom.
+        effects: { KOR.stability: 2, PRK.economy: 4, PRK.stability: 2, relations.KOR:PRK: 20, relations.KOR:USA: -5, world.nuclearRisk: 1, world.tension: -4 }
+        setFlags: [atom_korea_railway]
+      - id: close_the_ring
+        label: 'Close the ring'
+        description: 'No oil, no banks, no ships, until the letter has been taken back.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The banks in Macao close three accounts, and in Pyongyang the generals' cognac runs out. In the
+          provinces fertiliser runs out as well, and thousands go hungry who have never heard of the letter.
+          After two winters it is taken back. The inspectors who return are given the same rooms as before.
+        effects: { PRK.economy: -8, PRK.stability: -4, relations.PRK:USA: -12, relations.CHN:USA: -4, USA.stability: 2, world.nuclearRisk: -2, world.tension: 3 }
+        setFlags: [atom_korea_ring]

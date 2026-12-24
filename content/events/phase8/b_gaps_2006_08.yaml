@@ -5,7 +5,7 @@ events:
     window: { from: 2006-10, to: 2006-10 }
     location: { country: PRK, point: [126.19, 41.13] }
     decider: KOR
-    requires: { all: [{ flag: prc_proclaimed }, { not: { flag: korea_unified_north } }, { not: { any: [{ flag: korea_six_parties }, { flag: korea_direct_deal }, { flag: korea_sunshine }, { flag: korea_squeezed }] } }] }
+    requires: { all: [{ flag: prc_proclaimed }, { not: { flag: korea_unified_north } }, { not: { all: [{ flag: atom_under_control }, { flag: korea_separate_elections }, { not: { flag: korea_unified_south } }] } }, { not: { any: [{ flag: korea_six_parties }, { flag: korea_direct_deal }, { flag: korea_sunshine }, { flag: korea_squeezed }] } }] }
     title: Whose kingdom?
     summary: >-
       Chinese scholars have written that Goguryeo, the kingdom that ruled northern Korea and Manchuria until the year 668, was a part of China. In your world no nuclear quarrel holds Korea in its grip, and it has time to be furious. The government must decide what it is really being told.

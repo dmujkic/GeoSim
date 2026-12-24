@@ -223,7 +223,7 @@ events:
     options:
       - id: restraint
         label: Protest, but keep détente on track
-        description: Raise the issue with Moscow without military moves that could endanger the arms talks.
+        description: Raise the issue with Moscow without military moves that could endanger the talks with Moscow.
         proposedBy: Cyrus Vance
         historical: true
         plausibility: real
@@ -242,6 +242,9 @@ events:
           An American carrier group steams into the Indian Ocean. The Ethiopians and their Cuban allies retake the Ogaden and stop at the Somali border, exactly on the line. Moscow says that this had always been the plan, and nobody can prove the opposite. The arms talks lose half a year.
         effects: { world.tension: 3, relations.SUN:USA: -8, world.nuclearRisk: 0, USA.stability: 3 }
         setFlags: [ogaden_carrier]
+        branches:
+          - if: { flag: atom_under_control }
+            outcomeText: 'An American carrier group steams into the Indian Ocean. The Ethiopians and their Cuban allies retake the Ogaden and stop at the Somali border, exactly on the line. Moscow says that this had always been the plan, and nobody can prove the opposite. The talks on troops in Vienna lose half a year.'
       - id: arm_siad
         label: 'Arm the Somalis'
         description: 'Forget who began, and send President Siad Barre rifles and radar as soon as his army is back behind the border.'

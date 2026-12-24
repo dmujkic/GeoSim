@@ -6,7 +6,7 @@ events:
     decider: FRA
     requires: { flag: nato_founded }
     title: De Gaulle and NATO
-    summary: De Gaulle wants France to control its own forces and its own bomb. Should France leave NATO's integrated command?
+    summary: De Gaulle wants France to control its own forces, all of them. Should France leave NATO's integrated command?
     inYourWorld:
       - if: { flag: algeria_divided_1961_late }
         text: 'In 1962 France broke off the talks with the Algerians to keep the coast, and gave it up nine months later. De Gaulle does not want to be asked by any ally where he stands. He has asked himself often enough.'
@@ -70,7 +70,7 @@ events:
         setFlags: [france_directorate_demand]
       - id: leave_altogether
         label: 'Leave the alliance altogether'
-        description: 'Give notice of the treaty itself, and stand between the blocs with a bomb of your own.'
+        description: 'Give notice of the treaty itself, and stand between the blocs on your own.'
         plausibility: speculative
         plausibilityNote: 'Speculative; de Gaulle stressed that France stayed in the alliance.'
         outcomeText: >-

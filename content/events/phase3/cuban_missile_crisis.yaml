@@ -178,14 +178,13 @@ events:
     window: { from: 1961-06, to: 1961-06 }
     location: { country: SUN, point: [37.62, 55.75] }
     decider: SUN
-    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: castro_overthrown }, { not: { flag: castro_cuba } }] }] }
+    requires: { all: [{ flag: castro_overthrown }, { not: { flag: castro_cuba } }] }
     title: Moscow's answer to the loss of Cuba
     summary: In this world an American-backed invasion overthrew Cuba's revolutionary government in April. Moscow has lost its new ally. How should Khrushchev answer?
     context:
       whyNow: >-
         Here, the landing at the Bay of Pigs succeeded with American support, and Moscow lost its only ally in
-        the Americas. Khrushchev meets Kennedy in Vienna this month, and American medium-range Jupiter missiles
-        are going into Italy and Turkey.
+        the Americas. Khrushchev meets Kennedy in Vienna this month, and new American weapons are going into Italy and Turkey.
       actors: [Nikita Khrushchev, John F. Kennedy]
       background: >-
         In real history Khrushchev later answered the failed invasion by secretly sending nuclear missiles to
@@ -216,14 +215,17 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase3-fact-check.md." }
     options:
       - id: missile_drive
-        label: Build long-range missiles at home
-        description: Close the gap the slow way, with a crash programme of intercontinental missiles.
+        label: 'Build up at home'
+        description: 'Close the gap the slow way, with a crash programme for long-range weapons.'
         plausibility: speculative
         outcomeText: >-
           The factories run day and night. The Soviet arsenal grows, and so does the bill, but there is no crisis
           for now.
         effects: { SUN.economy: -4, SUN.military: 3, world.nuclearRisk: 3 }
         setFlags: [soviet_missile_drive_1961]
+        branches:
+          - if: { flag: atom_under_control }
+            outcomeText: 'The factories run day and night. The Soviet army grows, and so does the bill, but there is no crisis for now.'
       - id: berlin_pressure
         label: Turn up the pressure on Berlin
         description: Answer the loss of Cuba where the West is weakest, by squeezing the Western garrisons in Berlin.
@@ -237,6 +239,8 @@ events:
       - id: talks_on_turkey
         label: Demand talks on the missiles in Turkey
         description: Take the loss of Cuba quietly, and press Washington to pull its missiles back from the Soviet border.
+        requires: { not: { flag: atom_under_control } }
+        unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
         outcomeText: >-
           Washington agrees to talk, though it promises nothing. Hardliners in Moscow mutter that Khrushchev has

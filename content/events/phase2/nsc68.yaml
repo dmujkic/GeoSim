@@ -7,6 +7,8 @@ events:
     title: NSC-68
     summary: The State Department's planners say the Soviet threat demands a massive military build-up. Should Truman adopt their programme?
     inYourWorld:
+      - if: { flag: atom_under_control }
+        text: 'The American bombs have been taken apart. The planners write that this leaves the divisions to be compared, and that Moscow has more of them.'
       - if: { flag: atom_treaty_broken }
         text: 'Last autumn the treaty on the atom ended, because Moscow had hidden a reactor. Nobody in Washington wants to rely on a signature this year.'
       - if: { flag: war_scare_inspected }
@@ -74,7 +76,7 @@ events:
         setFlags: [nsc68_adopted]
       - id: budget_ceiling
         label: Keep the defense budget ceiling
-        description: Hold military spending near its current level and rely on the existing American advantage.
+        description: 'Hold military spending near its current level and rely on the advantage of American industry.'
         proposedBy: Louis Johnson
         plausibility: real
         plausibilityNote: Defense Secretary Johnson argued the United States already had a substantial military advantage.

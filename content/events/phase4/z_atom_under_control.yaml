@@ -10,8 +10,7 @@ events:
     title: 'Four million soldiers'
     summary: >-
       Khrushchev has done the sum. Because nobody has atomic bombs, one needs soldiers: four million of
-      them, with boots, tanks and three meals a day. This year the harvest has failed as well, and Moscow is
-      buying bread from Canada. The marshals want half a million men more. What does he tell them?
+      them, with boots, tanks and three meals a day. The harvest looks bad as well, and Moscow has asked Canada for the price of wheat. The marshals want half a million men more. What does he tell them?
     inYourWorld:
       - if: { flag: cuba_war_1962 }
         text: 'Last autumn Americans and Russians shot at each other in Cuba for seven weeks. Both armies have written long reports about it, and each comes to the conclusion that it needs more men.'
@@ -22,7 +21,7 @@ events:
     context:
       whyNow: >-
         On the other side they are doing the same sum. America has not had so many men under arms since
-        1945. Between Lübeck and Trieste stand the two largest armies that have ever faced each other in
+        1945. In the middle of Europe stand the two largest armies that have ever faced each other in
         peace, and every spring they hold manoeuvres.
       actors: ['Nikita Khrushchev', 'Rodion Malinovsky', 'Leonid Brezhnev']
     historiansDebate: >-
@@ -56,7 +55,7 @@ events:
         later: [{ in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]
       - id: give_them_the_men
         label: 'Give the marshals their men'
-        description: 'Bread one can buy. Whoever is weak on the Elbe cannot buy anything any more.'
+        description: 'Bread one can buy. Whoever is weak in Europe cannot buy anything any more.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

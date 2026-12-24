@@ -52,13 +52,12 @@ events:
     options:
       - id: catch_up
         label: Pour money into catching up
-        description: Speed up the satellite and missile programmes, create a space agency and fund science education.
+        description: 'Speed up the satellite and rocket programmes, create a space agency and fund science education.'
         proposedBy: Dwight D. Eisenhower, while playing down the launch in public
         historical: true
         plausibility: real
         outcomeText: >-
-          The space race begins. American schools, laboratories and missile factories get money they could only
-          dream of, and the arms race speeds up with them.
+          The space race begins. American schools, laboratories and rocket factories get money they could only dream of, and the arms race speeds up with them.
         effects: { USA.economy: -2, USA.military: 2, USA.stability: 3, world.tension: 2, world.nuclearRisk: 2 }
         setFlags: [space_race]
         branches:
@@ -76,6 +75,9 @@ events:
           Few believe the reassurance. Critics speak of a "missile gap", and the President looks complacent.
         effects: { USA.stability: -5, SUN.stability: 3, world.tension: 1 }
         setFlags: [sputnik_downplayed]
+        branches:
+          - if: { flag: atom_under_control }
+            outcomeText: 'Few believe the reassurance. Critics speak of a "rocket gap", and the President looks complacent.'
       - id: space_cooperation
         label: Propose space cooperation with Moscow
         description: Offer to work with the Soviet Union on satellites and on limits for military rockets.

@@ -5,10 +5,10 @@ events:
     window: { from: 1960-07, to: 1960-07 }
     location: { country: CHN, point: [116.4, 39.9] }
     decider: SUN
-    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: prc_proclaimed }, { not: { flag: secret_speech } }] }] }
+    requires: { all: [{ flag: prc_proclaimed }, { not: { flag: secret_speech } }] }
     title: The price of friendship
     summary: >-
-      Moscow never attacked Stalin's memory in your world, and Mao has had no cause to quarrel over it. The two communist powers are still allies. Now Mao presents the bill for his loyalty: he wants the atomic bomb, and help against Taiwan. Khrushchev must decide what the friendship is worth.
+      Moscow never attacked Stalin's memory in your world, and Mao has had no cause to quarrel over it. The two communist powers are still allies. Now Mao presents the bill for his loyalty: he wants everything that Moscow can build, and help against Taiwan. Khrushchev must decide what the friendship is worth.
     inYourWorld:
       - if: { flag: great_leap }
         text: People are starving in China after the Great Leap. Beijing does not mention it, and asks for machines and not for grain.
@@ -36,23 +36,25 @@ events:
         accessed: 2026-12-23
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
+      - id: machines_only
+        label: 'Machines, but no weapons'
+        description: 'Offer more factories and engineers, and say that China is safe beside the Soviet army.'
+        plausibility: speculative
+        plausibilityNote: Speculative in this world.
+        outcomeText: >-
+          Mao says that an army can also stay at home. But the engineers stay, and the steel mill in Wuhan opens on time. For the next ten years the two largest communist parties quarrel only about the seating order.
+        effects: { "relations.CHN:SUN": 12, CHN.economy: 6, world.tension: 1 }
+        setFlags: [moscow_beijing_allied]
       - id: share_the_bomb
         label: Give him the bomb
         description: Send the blueprints and a model, and bind China to Moscow for a generation.
+        requires: { not: { flag: atom_under_control } }
+        unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
         plausibilityNote: Speculative; Moscow in fact helped China's programme at first and then stopped.
         outcomeText: >-
           The model travels in a sealed carriage with a guard and a samovar. In Washington they begin to count the years, and draw new circles on the map. In Beijing they send thanks, and begin to build one that is all their own.
         effects: { "relations.CHN:SUN": 25, CHN.military: 10, relations.SUN:USA: -12, relations.CHN:USA: -8, world.nuclearRisk: 7, world.tension: 6 }
-        setFlags: [moscow_beijing_allied]
-      - id: machines_only
-        label: Machines, but no bomb
-        description: Offer more factories and engineers, and say that China is safe under the Soviet umbrella.
-        plausibility: speculative
-        plausibilityNote: Speculative in this world.
-        outcomeText: >-
-          Mao says that an umbrella can be closed. But the engineers stay, and the steel mill in Wuhan opens on time. For the next ten years the two largest communist parties quarrel only about the seating order.
-        effects: { "relations.CHN:SUN": 12, CHN.economy: 6, world.tension: 1 }
         setFlags: [moscow_beijing_allied]
       - id: cool_down
         label: Keep him at a distance

@@ -68,13 +68,12 @@ events:
         effects: { PRK.stability: 4, PRK.economy: 3, KOR.stability: 3, USA.stability: -3, relations.PRK:USA: 12, world.nuclearRisk: -2, world.tension: -3 }
         setFlags: [atom_boxes_paid]
       - id: use_the_island
-        label: 'Take the bombs from the safe'
+        label: 'Give the Authority a bomb'
         description: 'If somebody has one, somebody else has to have one too. Make the Authority build and keep what is needed to answer.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          The board votes all night, five to four. For the first time since 1945 there are bombs again that
-          are ready, under a blue flag. Kim lets the inspectors back in within a week. Now the inspectors
+          The board votes all night, five to four. For the first time since 1949 there are bombs again that are ready, under a blue flag. Kim lets the inspectors back in within a week. Now the inspectors
           have a problem of their own: who inspects them? In Delhi, Paris and London drawers are opened.
         effects: { PRK.stability: -3, relations.PRK:USA: -8, relations.CHN:USA: -6, relations.SUN:USA: -4, world.nuclearRisk: 6, world.tension: 3 }
         setFlags: [atom_authority_armed]
