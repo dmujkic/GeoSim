@@ -23,18 +23,19 @@ events:
         text: 'Five countries have shared a staff in Fontainebleau since 1948. It has been asked for its opinion about the bomb, and has five.'
     context:
       whyNow: >-
-        Without an American promise every country between the Elbe and the Atlantic has to ask who would
-        answer a Soviet threat. Bonn has money and engineers and may not build such weapons itself. Rome
+        America has given Bonn and Rome no promise, and Paris is not sure what a promise would be worth. Everybody asks who would answer a Soviet threat. Bonn has money and engineers and may not build such weapons itself. Rome
         would like to be asked.
       actors: ['Félix Gaillard', 'Franz Josef Strauss', 'Paolo Emilio Taviani']
     historiansDebate: >-
-      How serious the real plan was is disputed. Bonn hoped to have a share in nuclear weapons through it, Paris wanted money for its own, and de Gaulle ended it within months.
+      How serious the real plan was is disputed. Adenauer hoped for a share in nuclear weapons through it, and de Gaulle ended it within months.
     whatHappened: >-
       This did not happen in this form, because the North Atlantic Treaty of 1949 bound America to Western
-      Europe. Within it the defence ministers of France, West Germany and Italy did agree in 1957 and 1958
-      to develop modern weapons together, nuclear ones among them. General de Gaulle ended this when he came
+      Europe. Within it France did sign agreements with West Germany and Italy in 1957 to work on nuclear weapons together. General de Gaulle ended this when he came
       to power in 1958. France tested its first bomb alone in February 1960.
     sources:
+      - citation: 'Wikipedia, "Germany and weapons of mass destruction"'
+        url: https://en.wikipedia.org/wiki/Germany_and_weapons_of_mass_destruction
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Rapacki Plan"'
         url: https://en.wikipedia.org/wiki/Rapacki_Plan
         accessed: 2026-12-24
@@ -47,7 +48,7 @@ events:
       - citation: 'Wikipedia, "Western European Union"'
         url: https://en.wikipedia.org/wiki/Western_European_Union
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: share_it
         label: 'Build it with Bonn and Rome'
@@ -61,6 +62,7 @@ events:
           sleep better.
         effects: { FRA.military: 5, DEU.military: 5, ITA.military: 3, FRA.economy: -2, FRA.stability: 2, relations.DEU:FRA: 14, relations.DEU:SUN: -14, POL.stability: -3, world.nuclearRisk: 4, world.tension: 4 }
         setFlags: [european_bomb_1957]
+        later: [{ in: 3y, setCountry: { FRA: { nuclear: true }, DEU: { nuclear: true }, ITA: { nuclear: true } } }]
       - id: keep_it
         label: 'Build it alone'
         description: 'A bomb that three can veto frightens nobody. France pays for its own.'
@@ -109,8 +111,7 @@ events:
       How firmly the communists were rooted in the north is disputed. Their land reform was popular with those who got land, and many of the former landowners were among the hundreds of thousands who went south.
     whatHappened: >-
       This did not happen, because China entered the war in October 1950 and Korea stayed divided. In the
-      north the land was given to the peasants in 1946 and taken into collective farms after the war. In the
-      south a reform of 1949 and 1950 gave tenants land against payment. Rhee was overthrown by students in
+      north the land was given to the peasants in 1946 and taken into collective farms after the war. In the south a reform under Rhee gave tenants land against payment, most of it by 1951. Rhee was overthrown by students in
       April 1960.
     sources:
       - citation: 'Wikipedia, "Economy of North Korea"'
@@ -125,7 +126,7 @@ events:
       - citation: 'Wikipedia, "Syngman Rhee"'
         url: https://en.wikipedia.org/wiki/Syngman_Rhee
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: let_them_keep_it
         label: 'Let the peasants keep it'
