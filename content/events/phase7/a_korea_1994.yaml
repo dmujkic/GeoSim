@@ -5,7 +5,7 @@ events:
     window: { from: 1994-06, to: 1994-06 }
     location: { country: PRK, point: [125.75, 39.8] }
     decider: USA
-    requires: { all: [{ flag: korea_separate_elections }, { not: { flag: korea_unified_north } }, { not: { flag: korea_unified_south } }, { var: PRK.government, eq: communist }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: korea_separate_elections }, { not: { flag: korea_unified_north } }, { not: { flag: korea_unified_south } }, { var: PRK.government, eq: communist }] }] }
     title: North Korea's reactor
     summary: >-
       North Korea's reactor at Yongbyon makes material that could be used for bombs, and inspectors have been shut out of
@@ -157,6 +157,8 @@ events:
       - id: bomb_first
         label: Tighten belts and build the bomb
         description: Tell the people nothing, guard the grain, and give the reactor all the power it needs.
+        requires: { not: { flag: atom_under_control } }
+        unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
         plausibilityNote: Speculative; the real North Korea put its army first through the famine and tested a bomb in 2006.
         outcomeText: >-

@@ -20,7 +20,7 @@ transition:
     - if: { not: { flag: israel_founded } }
       setCountry: { ISR: { population: 3.0 } }
     # France tested its bomb in 1960, unless it has taken two promises instead (never in history).
-    - if: { not: { flag: two_promises_1957 } }
+    - if: { not: { any: [{ flag: two_promises_1957 }, { flag: atom_under_control }] } }
       setCountry: { FRA: { nuclear: true } }
     # A united Korea counts the people of both halves (never in history).
     - if: { flag: korea_unified_north }

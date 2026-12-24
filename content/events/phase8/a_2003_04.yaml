@@ -5,6 +5,7 @@ events:
     window: { from: 2003-12, to: 2003-12 }
     location: { country: LBY, point: [13.19, 32.89] }
     decider: USA
+    requires: { not: { flag: atom_under_control } }
     title: Gaddafi's offer
     summary: >-
       Muammar Gaddafi, whom America bombed in 1986, offers to give up Libya's chemical weapons and its secret nuclear programme. After nine months of secret talks President Bush must decide whether to take the hand that is held out.

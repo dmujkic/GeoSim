@@ -6,7 +6,7 @@ events:
     window: { from: 1977-10, to: 1977-10 }
     location: { country: DEU, point: [7.1, 50.73] }
     decider: DEU
-    requires: { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }] }
     title: 'Rockets on lorries'
     summary: >-
       The Soviet Union is replacing its old rockets with new ones that stand on lorries, carry three
@@ -108,7 +108,7 @@ events:
         text: 'An American president has drunk to friendship in Beijing. Seoul heard of it on the radio.'
     context:
       whyNow: >-
-        China has the bomb and eight hundred million people. Korea has thirteen hundred kilometres of border
+        China has eight hundred million people and the largest army in the world. Korea has thirteen hundred kilometres of border
         and an army that has never been without Americans. Three ministers have three plans, and one of them
         is written by hand, because it is too secret for a typewriter.
       actors: ['the Korean general staff', 'Zhou Enlai', 'the American Second Infantry Division']
@@ -131,16 +131,6 @@ events:
         accessed: 2026-12-24
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
-      - id: own_bomb
-        label: 'Build a bomb in secret'
-        description: 'A small one, in a cave in the Kaema highlands, before the last American has packed.'
-        plausibility: speculative
-        plausibilityNote: 'Speculative in this world; Seoul had such a programme in history.'
-        outcomeText: >-
-          An American satellite notices that a cave has a railway. The ambassador brings photographs to
-          breakfast. After a loud winter the cave is closed, and two divisions stay in the north that had already been counting their crates.
-        effects: { KOR.military: 6, KOR.economy: -3, KOR.stability: 3, relations.CHN:KOR: -14, relations.KOR:USA: -6, world.nuclearRisk: 3, world.tension: 2 }
-        setFlags: [korea_cave_1973]
       - id: speak_with_zhou
         label: 'Speak with Zhou Enlai'
         description: 'Offer China to keep the Americans out of sight of the river, if it recognises the border and the government.'
@@ -153,6 +143,18 @@ events:
         branches:
           - if: { flag: korea_river_strip }
             outcomeText: 'The delegations meet on an island in the Yalu, in a boathouse. The strip of 1950 is written into a treaty at last, and the border is drawn with stones, one for each kilometre. Taipei closes its embassy and calls it treason. In Washington some ask why the divisions should stay at all.'
+      - id: own_bomb
+        label: 'Build a bomb in secret'
+        description: 'A small one, in a cave in the Kaema highlands, before the last American has packed.'
+        requires: { not: { flag: atom_under_control } }
+        unavailableNote: 'In your world nobody has nuclear weapons.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; Seoul had such a programme in history.'
+        outcomeText: >-
+          An American satellite notices that a cave has a railway. The ambassador brings photographs to
+          breakfast. After a loud winter the cave is closed, and two divisions stay in the north that had already been counting their crates.
+        effects: { KOR.military: 6, KOR.economy: -3, KOR.stability: 3, relations.CHN:KOR: -14, relations.KOR:USA: -6, world.nuclearRisk: 3, world.tension: 2 }
+        setFlags: [korea_cave_1973]
       - id: pay_them
         label: 'Pay for them'
         description: 'Offer Washington money, bases and two divisions of its own for wherever they may be needed.'

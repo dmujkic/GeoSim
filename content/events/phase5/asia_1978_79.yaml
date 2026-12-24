@@ -260,7 +260,7 @@ events:
     window: { from: 1979-06, to: 1979-06 }
     location: { country: SUN, point: [16.37, 48.21] }
     decider: USA
-    requires: { not: { flag: salt_delayed } }
+    requires: { all: [{ not: { flag: atom_under_control } }, { not: { flag: salt_delayed } }] }
     title: SALT II
     summary: After years of talks, a strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
     inYourWorld:

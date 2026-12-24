@@ -174,7 +174,7 @@ events:
     window: { from: 1994-01, to: 1994-01 }
     location: { country: UKR, point: [30.52, 50.45] }
     decider: UKR
-    requires: { any: [{ flag: soviet_union_dissolved }, { flag: ukraine_independent }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { any: [{ flag: soviet_union_dissolved }, { flag: ukraine_independent }] }] }
     title: The third-largest arsenal in the world
     summary: >-
       Ukraine was left with some 1,900 strategic warheads when the Soviet Union fell apart. President Kravchuk must decide whether to give
@@ -265,7 +265,7 @@ events:
     window: { from: 1994-01, to: 1994-01 }
     location: { country: UKR, point: [30.52, 50.45] }
     decider: SUN
-    requires: { all: [{ not: { flag: soviet_union_dissolved } }, { not: { flag: ukraine_independent } }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ not: { flag: soviet_union_dissolved } }, { not: { flag: ukraine_independent } }] }] }
     title: Ukraine asks to leave
     summary: >-
       Fifty-two million people live in Ukraine, and most of them want to vote on leaving the Union. Moscow must decide whether to let them.

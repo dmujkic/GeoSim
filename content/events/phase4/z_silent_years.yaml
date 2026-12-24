@@ -5,7 +5,7 @@ events:
     window: { from: 1963-07, to: 1963-07 }
     location: { country: USA, point: [-90.2, 38.63] }
     decider: USA
-    requires: { not: { any: [{ flag: cuba_quarantine }, { flag: cuba_air_strike }, { flag: cuba_missiles_stay }, { flag: tests_ended_1960 }] } }
+    requires: { all: [{ not: { flag: atom_under_control } }, { not: { any: [{ flag: cuba_quarantine }, { flag: cuba_air_strike }, { flag: cuba_missiles_stay }, { flag: tests_ended_1960 }] } }] }
     title: A laboratory full of teeth
     summary: >-
       There was no missile crisis over Cuba in your world, and no fright has made anyone at the top sign anything. But in St. Louis children have been sending their milk teeth to a laboratory for years. The teeth contain strontium from the bomb tests, and more of it with every year of birth. The mothers have the figures now. They are standing outside the White House with prams.
@@ -215,7 +215,7 @@ events:
     window: { from: 1963-07, to: 1963-07 }
     location: { country: SUN, point: [37.62, 55.75] }
     decider: USA
-    requires: { flag: tests_ended_1960 }
+    requires: { all: [{ not: { flag: atom_under_control } }, { flag: tests_ended_1960 }] }
     title: The promise runs out
     summary: >-
       Three powers promised in Paris in 1960 to test no more nuclear weapons, with twelve inspections a year. The promise was made for three years. They were over in the spring, and since then it has been renewed from month to month. The inspectors have found earthquakes and one tractor factory. The generals on both sides have drawn up long lists of what they would like to try out. President Kennedy must decide what comes after a promise.

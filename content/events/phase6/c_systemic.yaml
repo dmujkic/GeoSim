@@ -3,7 +3,7 @@ events:
     type: systemic
     window: { from: 1980-01, to: 1991-12 }
     decider: USA
-    requires: { var: world.nuclearRisk, gte: 38 }
+    requires: { all: [{ not: { flag: atom_under_control } }, { var: world.nuclearRisk, gte: 38 }] }
     location: { country: USA, point: [-77.04, 38.9] }
     title: Hair trigger
     summary: In this world the risk of nuclear war has climbed far beyond its level in real history. Both sides fear a surprise attack.

@@ -310,7 +310,7 @@ events:
     window: { from: 2010-04, to: 2010-04 }
     location: { point: [14.4, 50.09] }
     decider: USA
-    requires: { flag: soviet_union_dissolved }
+    requires: { all: [{ not: { flag: atom_under_control } }, { flag: soviet_union_dissolved }] }
     title: Counting missiles
     summary: >-
       The last treaty that let Americans and Russians count each other's long-range missiles has run out. President Obama wants a new one, and a better start with Moscow. After the war in Georgia many in Washington think that it is too soon. What will he sign?
@@ -403,7 +403,7 @@ events:
     window: { from: 2010-04, to: 2010-04 }
     location: { point: [16.37, 48.21] }
     decider: USA
-    requires: { not: { flag: soviet_union_dissolved } }
+    requires: { all: [{ not: { flag: atom_under_control } }, { not: { flag: soviet_union_dissolved } }] }
     title: Two folders in Vienna
     summary: >-
       The Cold War in your world is sixty-three years old. This spring the leaders of America and the Union meet in Vienna, and for once both of them are short of money. President Obama has two folders with him, a thick one and a thin one.
@@ -636,7 +636,7 @@ events:
     priority: -5
     location: { point: [-104.85, 38.74] }
     decider: USA
-    requires: { var: world.tension, gte: 80 }
+    requires: { all: [{ not: { flag: atom_under_control } }, { var: world.tension, gte: 80 }] }
     title: Eleven minutes
     summary: >-
       For eleven minutes last night a screen in Colorado showed two hundred missiles that did not exist. Somebody had left a training tape in the machine. In a world as nervous as yours, President Obama has read the report twice. Now he wants to do something about it.

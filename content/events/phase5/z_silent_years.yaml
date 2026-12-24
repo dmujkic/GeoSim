@@ -74,7 +74,7 @@ events:
     window: { from: 1979-06, to: 1979-06 }
     location: { point: [16.37, 48.21] }
     decider: USA
-    requires: { flag: salt_delayed }
+    requires: { all: [{ not: { flag: atom_under_control } }, { flag: salt_delayed }] }
     title: Nobody knows how many
     summary: >-
       In your world Washington and Moscow never agreed on a lasting limit for their missiles. The attempt of 1972 fell through, and since then each side has gone on building because the other one was. The satellites count the silos but not the warheads inside them, and the finance ministers have lost count of the bill. Carter and Brezhnev meet in Vienna. Both are tired, and one of them is ill.

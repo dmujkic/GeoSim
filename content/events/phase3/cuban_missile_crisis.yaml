@@ -5,7 +5,7 @@ events:
     window: { from: 1962-10, to: 1962-10 }
     location: { country: CUB, point: [-83.0, 22.6] }
     decider: USA
-    requires: { all: [{ flag: castro_cuba }, { any: [{ not: { flag: cuba_trade_kept } }, { flag: cuba_driven_east }] }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: castro_cuba }, { any: [{ not: { flag: cuba_trade_kept } }, { flag: cuba_driven_east }] }] }] }
     title: Missiles in Cuba
     summary: An American spy plane has photographed Soviet nuclear missile sites under construction in Cuba. What will Kennedy do?
     inYourWorld:
@@ -178,7 +178,7 @@ events:
     window: { from: 1961-06, to: 1961-06 }
     location: { country: SUN, point: [37.62, 55.75] }
     decider: SUN
-    requires: { all: [{ flag: castro_overthrown }, { not: { flag: castro_cuba } }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: castro_overthrown }, { not: { flag: castro_cuba } }] }] }
     title: Moscow's answer to the loss of Cuba
     summary: In this world an American-backed invasion overthrew Cuba's revolutionary government in April. Moscow has lost its new ally. How should Khrushchev answer?
     context:

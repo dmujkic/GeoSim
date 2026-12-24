@@ -1,0 +1,169 @@
+# 0.31.0: the atom under international control.
+events:
+  - id: great_manoeuvre_1983
+    slot: autumn_1983
+    type: variant
+    window: { from: 1983-11, to: 1983-11 }
+    location: { country: DEU, point: [9.68, 50.55] }
+    decider: USA
+    requires: { all: [{ flag: atom_under_control }, { flag: germany_divided }] }
+    title: 'The largest manoeuvre'
+    summary: >-
+      Every autumn both sides rehearse the war in Germany. This year six hundred thousand men are taking
+      part in the West, and in the East the reserves have been called up a week earlier than usual. A Soviet
+      tank regiment has lost its way in the fog and is standing in a village near Fulda. In your world there
+      is nothing that would make a war unthinkable. What does Reagan order?
+    inYourWorld:
+      - if: { flag: soviet_army_to_the_fields }
+        text: 'Khrushchev sent a million soldiers to the fields in 1963. His successors have fetched them back, and their sons as well.'
+      - if: { flag: soldiers_counted_1963 }
+        text: 'Since 1963 each side may have three million soldiers. Austrians and Swedes count them every spring. They have not yet arrived this autumn.'
+      - if: { flag: soviet_army_grew_1963 }
+        text: 'Every fourth young Russian has served since 1963. The regiment in the village has cooks, a band and a barber.'
+      - if: { flag: cuba_war_1962 }
+        text: 'Americans and Russians have fought each other once, in Cuba in 1962. Those who were lieutenants then are generals now. None of them talks about it with longing.'
+    context:
+      whyNow: >-
+        Without atomic bombs both general staffs have plans in which one can win. The one in the East takes
+        nine days to the Rhine, and the one in the West starts with the airfields. Both depend on being
+        first. In the village the landlord has opened, because it is cold.
+      actors: ['Ronald Reagan', 'Yuri Andropov', 'the landlord near Fulda']
+    historiansDebate: >-
+      Would the Cold War have turned hot without nuclear weapons? Many historians believe that the fear of
+      them kept the peace between the great powers. Others think that memories of the last war would have
+      been enough. Nobody can repeat the experiment.
+    whatHappened: >-
+      This did not happen. In November 1983 the Western alliance rehearsed the release of nuclear weapons,
+      and some in Moscow feared an attack. Large manoeuvres with troops brought over from America took place
+      every year. Near Fulda American and Soviet armies stood opposite each other until 1990. They never
+      fought.
+    sources:
+      - citation: 'Wikipedia, "Exercise Reforger"'
+        url: https://en.wikipedia.org/wiki/Exercise_Reforger
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Fulda Gap"'
+        url: https://en.wikipedia.org/wiki/Fulda_Gap
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Able Archer 83"'
+        url: https://en.wikipedia.org/wiki/Able_Archer_83
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: ring_moscow
+        label: 'Ring up Moscow'
+        description: 'Tell Andropov where his regiment is, and that it will be shown the way.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Andropov is ill, and a translator reads the sentence to him twice. At four in the morning a
+          Bavarian policeman on a moped escorts ninety-four tanks back to the border. In the next week the
+          reserves are sent home. Both general staffs change the plan, because it has turned out that
+          regiments can lose their way.
+        effects: { relations.SUN:USA: 10, world.tension: -5, USA.stability: 1 }
+        setFlags: [fulda_moped]
+      - id: raise_the_alert
+        label: 'Raise the alert'
+        description: 'Aircraft to the runways, bridges ready for blasting. Then one can still talk.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          By the morning a million men are sitting in their vehicles with the engines running. At a bridge
+          over the Werra somebody fires, and nineteen soldiers from two countries are dead. For three days
+          it hangs by a thread. Then both sides withdraw by ten kilometres, and the East has learned that
+          the West gets up quickly.
+        effects: { USA.military: 3, USA.stability: 3, DEU.stability: -5, relations.SUN:USA: -14, world.tension: 7 }
+        setFlags: [werra_bridge]
+        later: [{ in: 6m, effects: { world.tension: -5 } }]
+      - id: take_the_regiment
+        label: 'Capture the regiment'
+        description: 'Ninety-four tanks on Western soil. Surround them, and negotiate afterwards.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The regiment surrenders at noon, and the crews are given soup. In Moscow the marshals demand an
+          answer, and for ten days the East German border is closed to everybody. The tanks are returned
+          against four spies and a treaty about manoeuvres. The colonel asks for asylum.
+        effects: { USA.stability: 5, SUN.stability: -3, relations.SUN:USA: -10, world.tension: 4 }
+        setFlags: [fulda_regiment_captured]
+
+  - id: halving_the_armies_1986
+    slot: reykjavik_1986
+    type: variant
+    window: { from: 1986-10, to: 1986-10 }
+    location: { country: USA, point: [-21.93, 64.15] }
+    decider: USA
+    requires: { all: [{ flag: atom_under_control }, { flag: gorbachev_leader }] }
+    title: 'A house in the wind'
+    summary: >-
+      In a white house by the sea in Reykjavík Reagan and Gorbachev are talking about tanks. There have been
+      no atomic bombs in your world for nearly forty years, but there are sixty thousand tanks between the
+      Atlantic and the Urals. Gorbachev offers to scrap half of them, if America brings its soldiers home.
+      Is that a bargain?
+    inYourWorld:
+      - if: { flag: fulda_moped }
+        text: 'Three years ago a policeman on a moped led a Soviet regiment home. The two men have mentioned it twice, and it was the only time that they laughed.'
+      - if: { flag: werra_bridge }
+        text: 'Nineteen soldiers died at a bridge over the Werra three years ago. Both delegations have the names with them.'
+      - if: { flag: fulda_regiment_captured }
+        text: 'Three years ago the Americans captured a Soviet regiment near Fulda. Its colonel lives in Ohio and has written a book. Gorbachev has read it.'
+    context:
+      whyNow: >-
+        Gorbachev cannot pay for his army any longer, and Reagan suspects it. In Bonn they are afraid of two
+        things: that the soldiers stay, and that they go. The talks in Vienna on the same question have
+        lasted for thirteen years. The delegates there have grandchildren now.
+      actors: ['Ronald Reagan', 'Mikhail Gorbachev', 'Helmut Kohl']
+    historiansDebate: >-
+      Who won the Cold War, the pressure of rearmament or the weakness that would have come anyway? Without
+      the bomb the question stays the same. Only the bill is made out for steel.
+    whatHappened: >-
+      This did not happen. In Reykjavík in October 1986 Reagan and Gorbachev talked about abolishing nuclear
+      weapons and failed over missile defence. On armies in Europe there had been talks in Vienna since
+      1973, without a result. In 1990 a treaty limited tanks, guns and aircraft from the Atlantic to the
+      Urals, and tens of thousands of weapons were destroyed.
+    sources:
+      - citation: 'Wikipedia, "Mutual and Balanced Force Reductions"'
+        url: https://en.wikipedia.org/wiki/Mutual_and_Balanced_Force_Reductions
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Treaty on Conventional Armed Forces in Europe"'
+        url: https://en.wikipedia.org/wiki/Treaty_on_Conventional_Armed_Forces_in_Europe
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Reykjavík Summit"'
+        url: https://en.wikipedia.org/wiki/Reykjav%C3%ADk_Summit
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: strike_the_bargain
+        label: 'Strike the bargain'
+        description: 'Half the tanks against half the soldiers, within five years, and inspectors in every barracks.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The first tanks are cut up in front of cameras in Magdeburg and in Fulda. In Texas and in the
+          Urals towns lose their only factory. Bonn is thanked for its patience and builds up an army of its
+          own a little faster. Gorbachev comes home with a treaty that saves money, and with marshals who no
+          longer greet him.
+        effects: { SUN.military: -12, SUN.economy: 5, SUN.stability: -3, USA.military: -8, USA.economy: 3, USA.stability: -2, DEU.stability: -3, relations.SUN:USA: 18, world.tension: -9 }
+        setFlags: [tanks_halved_1986]
+      - id: let_him_pay
+        label: 'Let him go on paying'
+        description: 'He offers because he must. In three years he will offer more.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Gorbachev flies home without a paper. The army costs a quarter of everything that the country
+          earns, and one hears it in the shops. Reagan has been right about the three years. What the offer
+          will be then, and who will make it, he has not been right about.
+        effects: { SUN.economy: -6, SUN.stability: -6, USA.economy: -3, USA.military: 2, relations.SUN:USA: -6, world.tension: 2 }
+        setFlags: [gorbachev_went_home_empty]
+      - id: only_their_tanks
+        label: 'Ask for the tanks alone'
+        description: 'They have twice as many. Let them come down to our number first, and then we shall see.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Gorbachev calls it unfair, and in the spring he does it, because he wants to save the money.
+          Twenty thousand tanks go into the furnaces, and America's soldiers stay where they are. In the
+          West they speak of a triumph. In the East an officer counts how many tanks are left for the day on
+          which he would need them at home.
+        effects: { SUN.military: -9, SUN.economy: 3, SUN.stability: -5, USA.stability: 4, relations.SUN:USA: 5, world.tension: -4 }
+        setFlags: [soviet_tanks_alone_1986]

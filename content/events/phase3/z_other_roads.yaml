@@ -5,7 +5,7 @@ events:
     window: { from: 1960-07, to: 1960-07 }
     location: { country: CHN, point: [116.4, 39.9] }
     decider: SUN
-    requires: { all: [{ flag: prc_proclaimed }, { not: { flag: secret_speech } }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: prc_proclaimed }, { not: { flag: secret_speech } }] }] }
     title: The price of friendship
     summary: >-
       Moscow never attacked Stalin's memory in your world, and Mao has had no cause to quarrel over it. The two communist powers are still allies. Now Mao presents the bill for his loyalty: he wants the atomic bomb, and help against Taiwan. Khrushchev must decide what the friendship is worth.

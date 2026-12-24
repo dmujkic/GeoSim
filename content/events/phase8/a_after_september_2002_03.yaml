@@ -361,7 +361,7 @@ events:
     window: { from: 2003-01, to: 2003-01 }
     location: { country: PRK, point: [125.75, 39.03] }
     decider: USA
-    requires: { all: [{ not: { flag: agreed_framework } }, { not: { flag: korea_unified_north } }, { not: { flag: korea_unified_south } }, { flag: korea_separate_elections }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ not: { flag: agreed_framework } }, { not: { flag: korea_unified_north } }, { not: { flag: korea_unified_south } }, { flag: korea_separate_elections }] }] }
     title: Nine years after Yongbyon
     summary: >-
       In your world there was no deal over North Korea's reactor in 1994. What was done instead has not settled anything. The president in Washington must decide what to try now.

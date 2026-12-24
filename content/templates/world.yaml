@@ -300,7 +300,7 @@ templates:
     decider: USA
     because:
       - { var: world.nuclearRisk, gte: 30, off: 8 }
-    requires: { all: [{ var: "{c}.nuclear", eq: false }, { var: "{c}.military", gte: 25 }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { var: "{c}.nuclear", eq: false }, { var: "{c}.military", gte: 25 }] }
     title: A building without windows
     summary: >-
       A photograph from the air shows a building in {country} without windows and with its own power line. An engineer who worked there has asked for asylum, and has brought drawings. In a world as nervous as yours, {capital} is building an atomic bomb. What does Washington do about it?
@@ -614,7 +614,7 @@ templates:
     decider: "{c}"
     because:
       - { var: "{c}.economy", lte: 62, off: 7 }
-    requires: { all: [{ not: { flag: soviet_union_dissolved } }, { not: { flag: salt_i } }, { var: world.nuclearRisk, gte: 20 }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { not: { flag: soviet_union_dissolved } }, { not: { flag: salt_i } }, { var: world.nuclearRisk, gte: 20 }] }
     title: The bill for the missiles
     summary: >-
       The generals in {capital} have asked for a new generation of missiles, and they have good reasons. The finance minister has a better one against it: there is no money. In your world {country} is poorer than anyone had expected at this date. {otherCapital} must not find out. {otherCapital} has probably found out.

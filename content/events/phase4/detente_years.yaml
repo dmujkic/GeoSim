@@ -279,6 +279,7 @@ events:
     window: { from: 1972-05, to: 1972-05 }
     location: { country: SUN, point: [37.62, 55.75] }
     decider: USA
+    requires: { not: { flag: atom_under_control } }
     title: Limiting the missiles
     summary: After two and a half years of talks, Nixon and Brezhnev can sign agreements limiting nuclear missiles. Is it a good deal?
     inYourWorld:

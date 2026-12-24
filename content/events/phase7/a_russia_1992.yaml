@@ -145,12 +145,12 @@ events:
     options:
       - id: let_it_end
         label: Let the Union end
-        description: Resign, hand the Kremlin and the nuclear codes to Yeltsin, and recognise the republics as states.
+        description: Resign, hand the Kremlin to Yeltsin, and recognise the republics as states.
         plausibility: speculative
         plausibilityNote: Speculative at this date; in real history Gorbachev did this on 25 December 1991.
         outcomeText: >-
           Gorbachev says goodbye on television, a month late. The republics become independent states, and
-          Yeltsin's Russia takes over the Kremlin, the debts and the bomb.
+          Yeltsin's Russia takes over the Kremlin, the debts and the army.
         effects: { SUN.freedom: 5, SUN.military: -20, SUN.economy: -2, UKR.freedom: 15, UKR.military: 25, relations.SUN:USA: 15, world.tension: -7, world.nuclearRisk: -4 }
         setFlags: [soviet_union_dissolved, union_ended_1992]
         clearFlags: [soviet_afghan_war] # if it still ran, the troops go home with the state that sent them
@@ -282,7 +282,7 @@ events:
           Speculative. In real history, in the autumn of 1991, Gorbachev discussed food credits with Washington, and
           Britain gave a preliminary pledge of emergency aid.
         outcomeText: >-
-          Grain ships unload in the northern ports, and inspectors count warheads. The aid buys time, but it comes with
+          Grain ships unload in the northern ports, and inspectors count tanks. The aid buys time, but it comes with
           conditions, and the army's newspapers ask who won the Cold War.
         effects: { SUN.economy: 3, SUN.stability: -2, SUN.military: -6, relations.SUN:USA: 12, world.tension: -4, world.nuclearRisk: -2 }
         setFlags: [union_western_loans_1992]

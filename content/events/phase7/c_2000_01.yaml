@@ -396,6 +396,8 @@ events:
       - id: weapons
         label: Fewer weapons
         description: Offer to cut America's nuclear warheads to a fraction if the others will follow.
+        requires: { not: { flag: atom_under_control } }
+        unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

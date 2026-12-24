@@ -4,6 +4,7 @@ events:
     window: { from: 1954-09, to: 1954-09 }
     location: { country: TWN, point: [118.32, 24.45] }
     decider: USA
+    regardless: [soviet_bomb] # only the closed option speaks of it
     title: Shelling in the Taiwan Strait
     summary: The People's Republic has begun shelling Jinmen, an island held by Chiang Kai-shek's forces two miles off the mainland. How far will the United States go to defend Taiwan?
     inYourWorld:
@@ -81,6 +82,8 @@ events:
       - id: nuclear_threat
         label: Threaten China with nuclear weapons
         description: Warn Beijing that an attack on the islands could bring an American nuclear response.
+        requires: { not: { flag: atom_under_control } }
+        unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: real
         plausibilityNote: The use of nuclear weapons against the People's Republic was among the options the administration considered.
         outcomeText: >-

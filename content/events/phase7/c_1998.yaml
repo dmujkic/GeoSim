@@ -81,7 +81,7 @@ events:
     window: { from: 1998-05, to: 1998-05 }
     location: { country: IND, point: [71.76, 27.08] }
     decider: IND
-    requires: { flag: india_partitioned }
+    requires: { all: [{ not: { flag: atom_under_control } }, { flag: india_partitioned }] }
     title: India's bomb
     summary: >-
       India exploded a nuclear device in 1974 and has never tested again. Prime Minister Vajpayee's new government must decide whether to end the ambiguity.
@@ -216,7 +216,7 @@ events:
     window: { from: 1998-05, to: 1998-05 }
     location: { country: IND, point: [71.76, 27.08] }
     decider: IND
-    requires: { not: { flag: india_partitioned } }
+    requires: { all: [{ not: { flag: atom_under_control } }, { not: { flag: india_partitioned } }] }
     title: One India, and the bomb
     summary: >-
       In your world British India was never divided. More people live in it than in any other country, and it has no enemy next door except China. Does it need the bomb?

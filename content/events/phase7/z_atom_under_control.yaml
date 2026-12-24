@@ -1,0 +1,80 @@
+# 0.31.0: the atom under international control.
+events:
+  - id: authority_shut_out_1994
+    slot: korea_1994
+    type: variant
+    window: { from: 1994-06, to: 1994-06 }
+    location: { country: PRK, point: [125.75, 39.8] }
+    decider: USA
+    requires: { all: [{ flag: atom_under_control }, { flag: korea_separate_elections }, { not: { flag: korea_unified_north } }, { not: { flag: korea_unified_south } }, { var: PRK.government, eq: communist }] }
+    title: 'The inspectors are asked to leave'
+    summary: >-
+      North Korea has shown the inspectors of the Atomic Authority to the airport. At Yongbyon a reactor is
+      running, and the spent fuel is being taken to a building that has no windows. If it is what everyone
+      thinks, Kim Il Sung will soon have the only atomic bomb in the world that is ready to fire. Who is to
+      stop him?
+    inYourWorld:
+      - if: { flag: atom_rule_applied }
+        text: 'In 1974 the Authority let India go hungry because of one crater. Pyongyang has been hungry for some time and is not impressed by this.'
+      - if: { flag: atom_india_on_the_board }
+        text: 'India exploded a device in 1974 and has sat on the board of the Authority ever since. Kim Il Sung has applied for a chair.'
+      - if: { flag: atom_peaceful_craters }
+        text: 'For twenty years peaceful explosions have been allowed. The building without windows, says Pyongyang, is for digging a canal.'
+    context:
+      whyNow: >-
+        For forty-five years the prohibition has rested on the belief that whoever breaks it will be
+        stopped. Kim has a million soldiers, and Seoul lies within range of his guns. The Authority has a
+        flag, four hundred inspectors and a rule book.
+      actors: ['Bill Clinton', 'Kim Il Sung', 'the head of the Atomic Authority']
+    historiansDebate: >-
+      One bomb in a world without bombs is worth more than a thousand in a world that is full of them. Those
+      who doubt that nuclear weapons can ever be abolished have used this argument for decades.
+    whatHappened: >-
+      This did not happen in this form. In 1994 North Korea did prevent inspectors from finding out what it
+      had done with its plutonium, and Washington prepared for war. Former President Jimmy Carter travelled
+      to Pyongyang, and an agreement was reached that froze the reactor for eight years. North Korea tested
+      its first bomb in 2006.
+    sources:
+      - citation: 'Wikipedia, "North Korea and weapons of mass destruction"'
+        url: https://en.wikipedia.org/wiki/North_Korea_and_weapons_of_mass_destruction
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "International Atomic Energy Agency"'
+        url: https://en.wikipedia.org/wiki/International_Atomic_Energy_Agency
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: all_together
+        label: 'March up together'
+        description: 'Soldiers from thirty countries, among them Russians and Chinese, on both borders, and one letter.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          It is the first time since 1945 that these armies have stood on the same side. The letter has two
+          sentences. On the nineteenth day the inspectors are let in again. There is less plutonium than
+          there should be, by the amount of one bomb. It is found in a grain silo two years later, or it is
+          said that it was.
+        effects: { PRK.stability: -5, PRK.economy: -4, KOR.economy: -4, relations.PRK:USA: -15, relations.CHN:USA: 8, relations.SUN:USA: 8, USA.economy: -1, world.nuclearRisk: -4, world.tension: 2 }
+        setFlags: [atom_thirty_flags]
+      - id: pay_him
+        label: 'Pay him'
+        description: 'Oil, rice and a promise not to attack, for every rod of fuel in the building without windows.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The rods are counted into boxes, and for each box a tanker leaves Inchon. Kim dies that summer,
+          and his son goes on counting. In the famine that follows some of the rice reaches the villages,
+          and hundreds of thousands die all the same. In nine capitals somebody has written down what a box
+          brought.
+        effects: { PRK.stability: 4, PRK.economy: 3, KOR.stability: 3, USA.stability: -3, relations.PRK:USA: 12, world.nuclearRisk: -2, world.tension: -3 }
+        setFlags: [atom_boxes_paid]
+      - id: use_the_island
+        label: 'Take the bombs from the safe'
+        description: 'If somebody has one, somebody else has to have one too. Make the Authority build and keep what is needed to answer.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The board votes all night, five to four. For the first time since 1945 there are bombs again that
+          are ready, under a blue flag. Kim lets the inspectors back in within a week. Now the inspectors
+          have a problem of their own: who inspects them? In Delhi, Paris and London drawers are opened.
+        effects: { PRK.stability: -3, relations.PRK:USA: -8, relations.CHN:USA: -6, relations.SUN:USA: -4, world.nuclearRisk: 6, world.tension: 3 }
+        setFlags: [atom_authority_armed]

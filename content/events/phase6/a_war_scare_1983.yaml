@@ -5,7 +5,7 @@ events:
     priority: 1
     location: { country: DEU, point: [7.6, 49.44] }
     decider: USA
-    requires: { all: [{ flag: nato_founded }, { flag: germany_divided }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: nato_founded }, { flag: germany_divided }] }] }
     title: Able Archer
     summary: NATO is rehearsing nuclear release in an exercise called Able Archer. Intercepts show Soviet fighter-bombers in East Germany being armed and put on alert. The American air force commander in Europe asks whether to raise the alert of real forces.
     inYourWorld:
@@ -105,7 +105,7 @@ events:
     window: { from: 1983-11, to: 1983-11 }
     location: { country: DEU, point: [7.1, 50.73] }
     decider: DEU
-    requires: { all: [{ flag: nato_founded }, { flag: germany_divided }, { flag: west_germany_in_nato }] }
+    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: nato_founded }, { flag: germany_divided }, { flag: west_germany_in_nato }] }] }
     title: The missile vote
     summary: Two years of talks in Geneva have failed, and the four-year deadline NATO set in 1979 has come. The Bundestag must vote on stationing American Pershing II and cruise missiles in West Germany.
     inYourWorld:
