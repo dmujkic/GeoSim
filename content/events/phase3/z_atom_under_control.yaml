@@ -28,11 +28,13 @@ events:
       Why did Britain want a bomb of its own? For its safety, some historians say. For its seat at the top
       table, say others, and quote ministers who said it nearly in these words.
     whatHappened: >-
-      This did not happen in this form. Britain built its bomb openly and tested it in Australia on 3
-      October 1952. The reactors at Windscale made plutonium for it. In October 1957 one of them caught
+      This did not happen in this form. Britain decided in secret in 1947 to build a bomb, told Parliament in one sentence in 1948, and tested it off Australia on 3 October 1952. The reactors at Windscale made plutonium for it. In October 1957 one of them caught
       fire, and radioactive iodine drifted over the countryside. The milk of about 500 square kilometres was
-      destroyed for some weeks. The government played the accident down.
+      destroyed for some weeks. The government played the accident down. An official estimate later put the deaths from cancer at about 100; newer studies suggest fewer.
     sources:
+      - citation: 'Wikipedia, "High Explosive Research"'
+        url: https://en.wikipedia.org/wiki/High_Explosive_Research
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Windscale fire"'
         url: https://en.wikipedia.org/wiki/Windscale_fire
         accessed: 2026-12-24
@@ -50,7 +52,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          The hall is opened on a Tuesday. The Danish inspector counts to three and asks whether there is a
+          The hall is opened on a Tuesday. The Swiss inspector counts to three and asks whether there is a
           fourth. In the House of Commons they ask who knew, and it turns out that nearly everybody on the
           front benches did. The parts are melted down. For a few months London is the most honest capital
           in the world, and the most embarrassed.
@@ -68,13 +70,12 @@ events:
         effects: { GBR.stability: 2, GBR.military: 1, world.nuclearRisk: 3, world.tension: 0 }
         setFlags: [atom_britain_hid_it]
       - id: demand_a_key
-        label: 'Demand a key'
+        label: 'Offer to guard them'
         description: 'Admit it, and offer the three bombs to the Authority, if a British officer guards them.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          The Authority had not known that one could bargain with it. After a winter it accepts. A British
-          officer sits before the safe from now on, in a uniform with no national badge, and writes home
+          The Authority had not known that one could bargain with it. After a winter it accepts. A British officer sits before the store-room from now on, in a uniform with no national badge, and writes home
           every Sunday. Paris and Delhi have read the agreement. They ask what one would have to build in
           order to get such a post.
         effects: { GBR.stability: 3, relations.GBR:USA: 3, relations.FRA:GBR: -5, world.nuclearRisk: 1, world.tension: 1 }
@@ -151,7 +152,7 @@ events:
         plausibilityNote: 'Speculative.'
         outcomeText: >-
           It is the largest landing since Normandy. The war lasts for seven weeks, and in the sugar cane
-          Americans and Russians shoot at each other for the first time. Tens of thousands are dead, most of
+          Americans and Russians shoot at each other openly for the first time. Tens of thousands are dead, most of
           them Cubans. Havana falls before Christmas. In Berlin nobody dared to breathe for seven weeks, and
           nothing happened there. Nobody can say why not.
         effects: { USA.stability: 2, USA.military: -5, SUN.military: -4, SUN.stability: -4, CUB.stability: -15, CUB.economy: -10, relations.SUN:USA: -30, world.tension: 14 }

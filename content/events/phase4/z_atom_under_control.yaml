@@ -22,17 +22,20 @@ events:
       whyNow: >-
         On the other side they are doing the same sum. America has not had so many men under arms since
         1945. In the middle of Europe stand the two largest armies that have ever faced each other in
-        peace, and every spring they hold manoeuvres.
+        peace, and every autumn they hold manoeuvres.
       actors: ['Nikita Khrushchev', 'Rodion Malinovsky', 'Leonid Brezhnev']
     historiansDebate: >-
-      Did nuclear weapons make armies cheaper? Statesmen on both sides thought so in the fifties, and cut
-      their divisions. What a cold war without them would have cost can only be guessed.
+      Did nuclear weapons make armies cheaper? Leaders on both sides thought so in the fifties, and moved money from soldiers to bombs. What a cold war without them would have cost can only be guessed.
     whatHappened: >-
-      This did not happen. In real history Khrushchev relied on missiles and cut the army by more than a
-      million men, which the marshals never forgave him. In 1963 the harvest failed and Moscow bought grain
-      in the West. In July 1963 the Soviet Union, the United States and Britain signed a treaty against
-      nuclear tests in the air. Khrushchev was overthrown in October 1964 and Brezhnev succeeded him.
+      This did not happen. In real history Khrushchev relied on missiles and cut the army several times, and discontent grew among the officers. In 1963 the harvest failed and Moscow bought grain
+      in the West. In August 1963 the Soviet Union, the United States and Britain signed a treaty against nuclear tests in the air, in space and under water. It had been agreed in July. Khrushchev was overthrown in October 1964 and Brezhnev succeeded him.
     sources:
+      - citation: 'Wikipedia, "New Look (policy)"'
+        url: https://en.wikipedia.org/wiki/New_Look_(policy)
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "History of the Soviet Union (1953–1964)"'
+        url: https://en.wikipedia.org/wiki/History_of_the_Soviet_Union_(1953%E2%80%931964)
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Nikita Khrushchev"'
         url: https://en.wikipedia.org/wiki/Nikita_Khrushchev
         accessed: 2026-12-24
@@ -73,7 +76,7 @@ events:
         outcomeText: >-
           The counting is more difficult than anyone had thought. Is a railwayman a soldier? Is a policeman
           one? It takes until the next summer. At the end the two numbers are written on a page, and are a
-          little wrong on both sides by the same amount. It is the first treaty that saves boots.
+          little wrong on both sides by the same amount. It is the first treaty that saves bread.
         effects: { SUN.military: -3, SUN.economy: 3, SUN.stability: -1, USA.military: -3, USA.economy: 2, USA.stability: -3, relations.SUN:USA: 12, world.tension: -5 }
         setFlags: [soldiers_counted_1963]
         later: [{ in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]

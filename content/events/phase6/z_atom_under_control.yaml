@@ -14,6 +14,8 @@ events:
       tank regiment has lost its way in the fog and is standing in a village near Fulda. In your world there
       is nothing that would make a war unthinkable. What does Reagan order?
     inYourWorld:
+      - if: { flag: cuba_war_1962 }
+        text: 'Americans and Russians have fought each other openly once, in Cuba in 1962. Those who were lieutenants then are generals now. None of them talks about it with longing.'
       - if: { flag: cuba_sea_closed }
         text: 'In 1962 a Soviet cruiser and an American destroyer went down off Cuba, because each had expected the other to stop. Both admirals'' reports are read again tonight.'
       - if: { flag: soviet_army_to_the_fields }
@@ -22,8 +24,6 @@ events:
         text: 'Since 1963 each side may have three million soldiers. Austrians and Swedes count them every spring. They have not yet arrived this autumn.'
       - if: { flag: soviet_army_grew_1963 }
         text: 'Every fourth young Russian has served since 1963. The regiment in the village has cooks, a band and a barber.'
-      - if: { flag: cuba_war_1962 }
-        text: 'Americans and Russians have fought each other once, in Cuba in 1962. Those who were lieutenants then are generals now. None of them talks about it with longing.'
     context:
       whyNow: >-
         Without atomic bombs both general staffs have plans in which one can win. The one in the East takes
@@ -31,15 +31,19 @@ events:
         first. In the village the landlord has opened, because it is cold.
       actors: ['Ronald Reagan', 'Yuri Andropov', 'the landlord near Fulda']
     historiansDebate: >-
-      Would the Cold War have turned hot without nuclear weapons? Many historians believe that the fear of
-      them kept the peace between the great powers. Others think that memories of the last war would have
-      been enough. Nobody can repeat the experiment.
+      Would the Cold War have turned hot without nuclear weapons? Some historians believe that the fear of them kept the peace between the great powers. Others think that the bomb made little difference. Nobody can repeat the experiment.
     whatHappened: >-
       This did not happen. In November 1983 the Western alliance rehearsed the release of nuclear weapons,
       and some in Moscow feared an attack. Large manoeuvres with troops brought over from America took place
-      every year. Near Fulda American and Soviet armies stood opposite each other until 1990. They never
+      every year. Near Fulda American and Soviet armies stood opposite each other until the end of the Cold War. They never
       fought.
     sources:
+      - citation: 'Wikipedia, "John Mueller"'
+        url: https://en.wikipedia.org/wiki/John_Mueller
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Nuclear peace"'
+        url: https://en.wikipedia.org/wiki/Nuclear_peace
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Exercise Reforger"'
         url: https://en.wikipedia.org/wiki/Exercise_Reforger
         accessed: 2026-12-24
@@ -57,11 +61,9 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          Andropov is ill, and a translator reads the sentence to him twice. At four in the morning a
-          Bavarian policeman on a moped escorts ninety-four tanks back to the border. In the next week the
-          reserves are sent home. Both general staffs change the plan, because it has turned out that
-          regiments can lose their way.
-        effects: { relations.SUN:USA: 10, world.tension: -5, USA.stability: 1 }
+          Andropov is ill, and a translator reads the sentence to him twice. At four in the morning a Hessian policeman on a moped escorts ninety-four tanks back to the border. In the next week the
+          reserves are sent home. Both general staffs change the plan, because it has turned out that regiments can lose their way. In Congress they ask why ninety-four tanks were given back for nothing.
+        effects: { relations.SUN:USA: 10, world.tension: -5, USA.stability: -3 }
         setFlags: [fulda_moped]
       - id: raise_the_alert
         label: 'Raise the alert'
@@ -102,10 +104,10 @@ events:
       Atlantic and the Urals. Gorbachev offers to scrap half of them, if America brings its soldiers home.
       Is that a bargain?
     inYourWorld:
+      - if: { flag: werra_bridge }
+        text: 'Soldiers from two countries died at a bridge over the Werra three years ago. Both delegations have the names with them.'
       - if: { flag: fulda_moped }
         text: 'Three years ago a policeman on a moped led a Soviet regiment home. The two men have mentioned it twice, and it was the only time that they laughed.'
-      - if: { flag: werra_bridge }
-        text: 'Nineteen soldiers died at a bridge over the Werra three years ago. Both delegations have the names with them.'
       - if: { flag: fulda_regiment_captured }
         text: 'Three years ago the Americans captured a Soviet regiment near Fulda. Its colonel lives in Ohio and has written a book. Gorbachev has read it.'
     context:
@@ -121,7 +123,7 @@ events:
       This did not happen. In Reykjavík in October 1986 Reagan and Gorbachev talked about abolishing nuclear
       weapons and failed over missile defence. On armies in Europe there had been talks in Vienna since
       1973, without a result. In 1990 a treaty limited tanks, guns and aircraft from the Atlantic to the
-      Urals, and tens of thousands of weapons were destroyed.
+      Urals, and weapons above the limits had to be destroyed.
     sources:
       - citation: 'Wikipedia, "Mutual and Balanced Force Reductions"'
         url: https://en.wikipedia.org/wiki/Mutual_and_Balanced_Force_Reductions
@@ -155,7 +157,7 @@ events:
           Gorbachev flies home without a paper. The army costs a quarter of everything that the country
           earns, and one hears it in the shops. Reagan has been right about the three years. What the offer
           will be then, and who will make it, he has not been right about.
-        effects: { SUN.economy: -6, SUN.stability: -6, USA.economy: -3, USA.military: 2, relations.SUN:USA: -6, world.tension: 2 }
+        effects: { SUN.economy: -6, SUN.stability: -6, USA.economy: -3, USA.military: 2, relations.SUN:USA: -6, world.tension: 2, USA.stability: 3 }
         setFlags: [gorbachev_went_home_empty]
       - id: only_their_tanks
         label: 'Ask for the tanks alone'
@@ -167,5 +169,79 @@ events:
           Twenty thousand tanks go into the furnaces, and America's soldiers stay where they are. In the
           West they speak of a triumph. In the East an officer counts how many tanks are left for the day on
           which he would need them at home.
-        effects: { SUN.military: -9, SUN.economy: 3, SUN.stability: -5, USA.stability: 4, relations.SUN:USA: 5, world.tension: -4 }
+        effects: { SUN.military: -9, SUN.economy: 3, SUN.stability: -5, USA.stability: 4, relations.SUN:USA: -3, world.tension: -4 }
         setFlags: [soviet_tanks_alone_1986]
+
+  - id: old_guard_armies_1987
+    slot: vienna_1987
+    type: variant
+    window: { from: 1987-10, to: 1987-10 }
+    location: { country: SUN, point: [16.37, 48.21] }
+    decider: SUN
+    requires: { all: [{ flag: atom_under_control }, { any: [{ flag: grishin_leader }, { all: [{ flag: soviet_late_succession }, { flag: gorbachev_leader }] }] }, { flag: germany_divided }, { flag: nato_founded }] }
+    title: 'Fourteen years in Vienna'
+    summary: >-
+      Since 1973 diplomats in Vienna have been talking about fewer soldiers in Central Europe. They have
+      agreed on the shape of the table. Now oil brings in half of what it used to, and the army in Germany
+      has to be fed all the same. Moscow must decide whether the talks are to have a result.
+    inYourWorld:
+      - if: { flag: werra_bridge }
+        text: 'Soldiers from two countries were killed at a bridge over the Werra in 1983. Since then the first item of every session has been a telephone line.'
+      - if: { flag: soldiers_counted_1963 }
+        text: 'The agreement of 1963 limits the soldiers and says nothing about tanks. Both sides noticed this in the same year.'
+    context:
+      whyNow: >-
+        Nobody has atomic bombs in your world, so everything depends on tanks, and Moscow has the most. The
+        marshals call them the only thing that the West respects. The planners have added up what they eat,
+        burn and occupy.
+      actors: ['the Politburo', 'the Soviet marshals', 'the Western delegates in Vienna']
+    historiansDebate: >-
+      Did the Soviet Union break under the cost of its army? Many economists think that it contributed a
+      great deal. Others see the main cause in a planned economy that would have failed with fewer tanks as
+      well.
+    whatHappened: >-
+      This did not happen. The talks in Vienna began in 1973 and ended in 1989 without a result. Mikhail
+      Gorbachev had been in office since 1985, and in 1990 a treaty limited tanks, guns and aircraft from
+      the Atlantic to the Urals.
+    sources:
+      - citation: 'Wikipedia, "Mutual and Balanced Force Reductions"'
+        url: https://en.wikipedia.org/wiki/Mutual_and_Balanced_Force_Reductions
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Treaty on Conventional Armed Forces in Europe"'
+        url: https://en.wikipedia.org/wiki/Treaty_on_Conventional_Armed_Forces_in_Europe
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: equal_numbers
+        label: 'Offer equal numbers'
+        description: 'The same number of tanks on both sides, and inspectors to count them.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The Western delegates ask for a week, because nobody has instructions for this case. By the summer
+          it is signed. Moscow scraps four tanks for every Western one. The marshals attend the ceremony in
+          civilian clothes, and in Prague and Budapest people count which garrisons are left.
+        effects: { SUN.military: -10, SUN.economy: 4, SUN.stability: -4, USA.military: -3, relations.SUN:USA: 14, world.tension: -7 }
+        setFlags: [vienna_equal_numbers]
+      - id: sell_the_garrisons
+        label: 'Let the allies pay'
+        description: 'The army stays. Whoever is protected by it pays for its bread.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          East Berlin pays with machines, Prague with lorries, and Warsaw with a letter about its debts. The
+          Soviet budget is balanced for the first time in years. In the Polish shipyards somebody has
+          painted the sum on a wall, and it is not painted over.
+        effects: { SUN.economy: 5, SUN.military: 1, SUN.stability: 2, DEU.stability: -1, relations.SUN:USA: -3, world.tension: 2 }
+        setFlags: [garrisons_paid_by_allies]
+      - id: go_on_talking
+        label: 'Go on talking'
+        description: 'A delegation in Vienna costs less than a division. Offer nothing and stay polite.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The two hundredth session is celebrated with a cake. The army keeps its tanks, and the country
+          keeps its queues. Washington builds a new tank in the meantime, and Moscow has to answer it with
+          two.
+        effects: { SUN.military: 3, SUN.economy: -5, SUN.stability: 1, USA.military: 2, relations.SUN:USA: -2, world.tension: 2 }
+        setFlags: [vienna_went_on]

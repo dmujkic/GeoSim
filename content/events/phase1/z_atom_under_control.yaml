@@ -15,20 +15,26 @@ events:
       reactors. Is that enough?
     context:
       whyNow: >-
-        The Americans have about a dozen bombs, and nobody but the President knows how few that is. The
+        The Americans have the parts for about a dozen bombs, and only a few people know how few that is. The
         Soviet Union has none and is building a reactor in the Urals. Both know that whoever says no now
         will be asked for a long time why.
       actors: ['George C. Marshall', 'Andrei Gromyko', 'J. Robert Oppenheimer']
     historiansDebate: >-
-      Could the arms race have been stopped before it began? Most historians doubt it, because Stalin wanted
-      a bomb of his own whatever Washington offered. Others point out that nobody ever put him to the test
-      with an offer that he could have accepted.
+      Could the arms race have been stopped before it began? Many doubt it, because Stalin wanted a bomb of his own whatever Washington offered. Others ask whether Washington ever seriously meant its offer to be accepted.
     whatHappened: >-
       This did not happen in this form. Washington presented Baruch's version in 1946, with punishments and
       without a veto, and Moscow refused. In June 1947 the Soviet Union proposed controls of its own, with
-      inspections at intervals and national ownership. The Western states thought them too weak. The
-      commission gave up in 1948, and the Soviet Union tested its first bomb on 29 August 1949.
+      inspections at intervals and national ownership. The Western states thought them too weak. The commission declared a deadlock in 1948, and the Soviet Union tested its first bomb on 29 August 1949.
     sources:
+      - citation: 'Wikipedia, "Armed Forces Special Weapons Project"'
+        url: https://en.wikipedia.org/wiki/Armed_Forces_Special_Weapons_Project
+        accessed: 2026-12-24
+      - citation: 'Foreign Relations of the United States, 1948, Volume I, Part 1, Document 194'
+        url: https://history.state.gov/historicaldocuments/frus1948v01p1/d194
+        accessed: 2026-12-24
+      - citation: 'Foreign Relations of the United States, 1947, Volume I, Document 350'
+        url: https://history.state.gov/historicaldocuments/frus1947v01/d350
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Baruch Plan"'
         url: https://en.wikipedia.org/wiki/Baruch_Plan
         accessed: 2026-12-24
@@ -93,7 +99,7 @@ events:
       should Washington do?
     inYourWorld:
       - if: { flag: atom_set_times }
-        text: 'By the treaty inspectors come only at set times. The chemist had been on holiday at the river. Moscow says that this was a breach as well.'
+        text: 'By the treaty inspectors come only at set times. The chemist had taken his sample on a day that was not on the programme. Moscow says that this was a breach as well.'
     context:
       whyNow: >-
         Stalin's reactor has been running for a year. There is probably enough plutonium for one bomb. The
@@ -101,14 +107,16 @@ events:
         has asked for time to speak today.
       actors: ['Harry S. Truman', 'Joseph Stalin', 'the inspectors of the Authority']
     historiansDebate: >-
-      Every treaty on weapons lives with the question of what happens after the first breach. If one
-      forgives it, one invites the second. If one does not, there is no treaty left that could be broken.
+      Every treaty on weapons lives with the question of what happens after the first breach. Some say that whoever forgives it invites the second. Others say that whoever does not has no treaty left.
     whatHappened: >-
       This did not happen, because there was no treaty. The Soviet Union did build its plutonium factory in
-      secret near Kyshtym in the Urals from 1945 on. Its reactor started in 1948 and supplied the material
+      secret near Kyshtym in the Urals from 1945 on. More than 40,000 prisoners and prisoners of war built it. Its reactor started in 1948 and supplied the material
       for the first Soviet bomb, which was tested on 29 August 1949. American aircraft detected the fallout
       a few days later.
     sources:
+      - citation: 'Wikipedia, "RDS-1"'
+        url: https://en.wikipedia.org/wiki/RDS-1
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Soviet atomic bomb project"'
         url: https://en.wikipedia.org/wiki/Soviet_atomic_bomb_project
         accessed: 2026-12-24

@@ -14,12 +14,12 @@ events:
       harbours and canals with it. The Atomic Authority has a rule for this case, and it has never been
       used.
     inYourWorld:
+      - if: { flag: atom_britain_confessed }
+        text: 'In 1957 Britain showed three secret bombs and was forgiven for it. Delhi has pointed out that it has shown one, and out of doors.'
       - if: { not: { flag: india_partitioned } }
         text: 'India was never divided. Three groups of provinces have asked who holds the key to the second device.'
-      - if: { flag: atom_britain_confessed }
-        text: 'In 1957 Britain showed three secret bombs and was praised for it. Delhi has pointed out that it has shown one, and out of doors.'
       - if: { flag: atom_britain_hid_it }
-        text: 'A Danish chemist has published his memoirs. One chapter is about a store for furniture in Berkshire. London calls it a novel.'
+        text: 'A retired inspector has published his memoirs. One chapter is about a store for furniture in Berkshire. London calls it a novel.'
       - if: { flag: atom_british_key }
         text: 'Since 1958 a British officer has guarded the last atomic bombs, because London had once built three. Delhi has asked what one gets for one.'
     context:
@@ -28,15 +28,16 @@ events:
         because it had been made by others. China is said to have bought graphite, and nobody knows what for. Forty governments are watching what the crater will cost.
       actors: ['Indira Gandhi', 'Henry Kissinger', 'the board of the Atomic Authority']
     historiansDebate: >-
-      Can a prohibition last if it is made by those who had the weapon first? Indian diplomats called the
-      real treaty of 1968 nuclear apartheid. Its defenders answer that without it there would be thirty
-      nuclear powers.
+      Can a prohibition last if it is made by those who had the weapon first? India called the real treaty of 1968 flawed, because it treated states differently. Its defenders answer that 25 to 30 nuclear powers had been predicted without it.
     whatHappened: >-
       This did not happen in this form. On 18 May 1974 India did explode a nuclear device under the desert
       at Pokhran and called it peaceful. The plutonium came from a reactor that Canada had supplied. Other
       countries then founded a group to control the export of nuclear goods. India tested weapons openly in
       1998.
     sources:
+      - citation: 'Wikipedia, "Treaty on the Non-Proliferation of Nuclear Weapons"'
+        url: https://en.wikipedia.org/wiki/Treaty_on_the_Non-Proliferation_of_Nuclear_Weapons
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Smiling Buddha"'
         url: https://en.wikipedia.org/wiki/Smiling_Buddha
         accessed: 2026-12-24
@@ -75,7 +76,6 @@ events:
         plausibilityNote: 'Speculative.'
         outcomeText: >-
           A department for digging is set up. Moscow blows up a mountain in Siberia, and Washington nearly
-          digs a harbour in Alaska. The fish in both places are asked nothing. After four years there have
-          been nineteen peaceful explosions, and seven countries know how it is done.
-        effects: { IND.stability: 3, relations.IND:USA: 5, SUN.economy: 1, world.nuclearRisk: 7, world.tension: 1 }
+          digs a harbour in Alaska. The people of the nearest village in Alaska are told last. In Gujarat gas flows from a new cavern. After four years there have been thirty peaceful explosions, and seven countries know how it is done.
+        effects: { IND.stability: 3, relations.IND:USA: 10, SUN.economy: 1, world.nuclearRisk: 7, world.tension: 1, IND.economy: 3, USA.economy: 1 }
         setFlags: [atom_peaceful_craters]

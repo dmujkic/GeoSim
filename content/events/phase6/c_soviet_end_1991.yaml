@@ -10,6 +10,12 @@ events:
       Hardliners have shut Gorbachev in his Crimean dacha and declared a state of emergency. Yeltsin and a crowd
       of thousands hold the Russian parliament. The plotters must decide whether to storm it.
     inYourWorld:
+      - if: { flag: vienna_went_on }
+        text: 'The talks in Vienna have gone on without a result. The army is as large as ever, and has not been paid on time since the spring.'
+      - if: { flag: garrisons_paid_by_allies }
+        text: 'For years the allies had to pay for the Soviet garrisons. None of them has offered to help now.'
+      - if: { flag: vienna_equal_numbers }
+        text: 'Since the agreement of Vienna Moscow has no more tanks than the West. The marshals have not forgotten who signed it.'
       - if: { flag: soviet_tanks_alone_1986 }
         text: 'In 1987 Gorbachev had twenty thousand tanks melted down and got nothing for them. The marshals among the plotters mention the number in their first sentence.'
       - if: { flag: gorbachev_went_home_empty }
