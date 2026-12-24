@@ -532,6 +532,39 @@ epilogue:
       - if: { flag: apartheid_held_1992 }
         text: >-
           South Africans of every colour have voted since the end of the nineties. It came seven years after the government had refused it, and there is a wall with the names of those who died in between. It is a long wall, and people walk along it slowly.
+  - title: Delhi, Lahore and Dhaka
+    texts:
+      - if: { flag: india_took_turns }
+        text: >-
+          India's two great parties have handed power to each other fourteen times. The ceremony lasts for eleven minutes, and there are two bands. Tourists book it together with the Taj Mahal.
+      - if: { flag: india_lahore_premier }
+        text: >-
+          There is a statue of the man from Lahore in Delhi. He is holding an onion, because he cared more about the price of onions than about anything else. Children of all religions climb on him.
+      - if: { flag: india_winter_of_lists }
+        text: >-
+          Every winter candles are lit in four Indian cities for those who stood on the lists of 1984. The trials are not over yet. The country is still one, and it knows what that has cost.
+      - if: { flag: bengal_voted_1971 }
+        text: >-
+          On the bridge over the Padma there is a sign with the result of the vote of 1971. Somebody corrects the last digit now and then. Nobody has ever proposed to vote again.
+  - title: Pusan
+    texts:
+      - if: { flag: one_korea_torch }
+        text: >-
+          The street in Seoul through which the torch ran in 1988 has no name on any map. Everyone who lives there will show it to you, and tell you where he was standing.
+      - if: { flag: one_korea_medals }
+        text: >-
+          Of the seven athletes who did not fly home in 1988, one runs a restaurant in Nagoya. Seven chairs at the window are always reserved, for the parents, in case they come.
+      - if: { flag: one_korea_stadium }
+        text: >-
+          The largest stadium in the world stands in Pyongyang. Cabbages grew on its field for years. The seats still have the numbers that people were given so that it would be full.
+  - title: Milk teeth
+    texts:
+      - if: { flag: mothers_received_1963 }
+        text: >-
+          In a cellar in St. Louis lie the milk teeth of children who are grandparents today. They are sorted by year of birth. One can see from them when the rain became only rain again.
+      - if: { flag: tests_ended_1960 }
+        text: >-
+          Twelve inspections a year were agreed on in Paris in 1960. The inspectors have found four thousand earthquakes since then. Science is grateful to them.
   - title: Elsewhere in your world
     texts:
       - if: { flag: another_bomb_built }

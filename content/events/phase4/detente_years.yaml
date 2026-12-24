@@ -244,6 +244,8 @@ events:
     title: Limiting the missiles
     summary: After two and a half years of talks, Nixon and Brezhnev can sign agreements limiting nuclear missiles. Is it a good deal?
     inYourWorld:
+      - if: { flag: skies_opened_1960 }
+        text: American and Soviet crews have photographed each other's country from the air since 1960. Both sides know what they are counting.
       - if: { flag: missiles_limited_early }
         text: >-
           The two powers have signed a treaty on missiles before, when one of them could not pay. This one goes further.

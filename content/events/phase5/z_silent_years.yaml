@@ -1,0 +1,118 @@
+events:
+  - id: helsinki_table_1975
+    slot: helsinki_1975
+    type: variant
+    window: { from: 1975-07, to: 1975-07 }
+    location: { point: [24.94, 60.17] }
+    decider: USA
+    requires: { not: { any: [{ flag: ostpolitik_treaties }, { flag: neutral_germany_border_recognised }] } }
+    title: Finland has set the table
+    summary: >-
+      The Finns have built a hall for 35 delegations, and it is standing empty. Moscow would like all of Europe to recognise its borders. But in your world Germany has never recognised the one with Poland, and without Germany there is nothing to sign. Finland's president has invited everyone all the same, for coffee. Washington must decide what to bring.
+    inYourWorld:
+      - if: { flag: hallstein_kept }
+        text: Bonn has refused since 1970 to deal with any state that recognises East Germany. In the seating plan the two German chairs have been put behind different pillars.
+      - if: { flag: neutral_germany_border_open }
+        text: Neutral Germany left its eastern border to a peace treaty in 1970. The Poles have brought a map and unroll it during the coffee.
+    context:
+      whyNow: >-
+        Families are divided by borders that officially do not exist. For their letters, visits and weddings nobody is responsible. The hall costs the Finns eleven thousand marks a day.
+      actors: [Urho Kekkonen, Gerald Ford, Leonid Brezhnev, the Polish government, the divided families]
+    historiansDebate: >-
+      This is a speculative variant. Many at the time thought that the conference of Helsinki was a present to Moscow, because it confirmed its borders. Others saw later that the promises on human rights had weighed more. Without the first there would hardly have been the second.
+    whatHappened: >-
+      In real history West Germany's treaties with Moscow, Warsaw and East Germany between 1970 and 1972 opened the way. On 1 August 1975 35 states signed the Final Act of Helsinki. It declared Europe's borders inviolable and promised respect for human rights. In the Soviet Union and in Eastern Europe groups of citizens began to hold their governments to that promise.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Helsinki Final Act, 1975"'
+        url: https://history.state.gov/milestones/1969-1976/helsinki
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Helsinki Accords"'
+        url: https://en.wikipedia.org/wiki/Helsinki_Accords
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Ostpolitik"'
+        url: https://en.wikipedia.org/wiki/Ostpolitik
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: basket_of_people
+        label: Leave out the borders
+        description: Speak only of letters, visits, weddings and newspapers, and put the maps back into their tubes.
+        plausibility: speculative
+        plausibilityNote: Speculative; in history Moscow accepted such promises in exchange for its borders.
+        outcomeText: >-
+          Moscow asks what it would be getting for that, and it is a fair question. It gets grain. The page that is signed deals with aunts, and it has a number of its own. In Leningrad someone copies it out by hand and sends it to his ministry, with a polite inquiry.
+        effects: { SUN.freedom: 2, world.tension: -3, relations.SUN:USA: 4, USA.economy: 1 }
+        setFlags: [helsinki_aunts]
+      - id: recognise_the_lines
+        label: Recognise the borders yourself
+        description: Give Moscow what it wants, with or without the Germans, and ask for human rights in return.
+        plausibility: speculative
+        plausibilityNote: Speculative without the Germans; this exchange was the heart of the real conference.
+        outcomeText: >-
+          The Germans leave the hall, and come back for dessert. In Chicago the Poles march, some for it and some against it. The act is signed by thirty-four states. In Prague and Moscow people read the page on human rights, and cannot believe who has signed it.
+        effects: { world.tension: -4, SUN.freedom: 2, relations.SUN:USA: 6, relations.DEU:USA: -12, POL.stability: 2 }
+        setFlags: [helsinki_final_act, helsinki_without_germans]
+      - id: only_coffee
+        label: Drink the coffee and go home
+        description: Send an ambassador, and wait until the Germans are ready.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The coffee is praised by everyone. The hall is used for ice hockey from the autumn on. The lists of divided families lie in a drawer in Geneva, and a secretary puts in new sheets every month.
+        effects: { world.tension: 1, relations.SUN:USA: -3 }
+        setFlags: [helsinki_failed]
+
+  - id: counting_missiles_1979
+    slot: salt_1979
+    type: variant
+    window: { from: 1979-06, to: 1979-06 }
+    location: { point: [16.37, 48.21] }
+    decider: USA
+    requires: { flag: salt_delayed }
+    title: Nobody knows how many
+    summary: >-
+      In your world Washington and Moscow never agreed on a limit for their missiles. The attempt of 1972 fell through, and since then each side has gone on building because the other one was. The generals have lost count of the enemy's missiles, and the finance ministers of their own. Carter and Brezhnev meet in Vienna. Both are tired, and one of them is ill.
+    context:
+      whyNow: >-
+        A rocket can carry ten warheads by now. From above nobody can see how many are inside. For every new missile there is a new system to shoot it down, and a new one to deceive that system. In Vienna they have booked the opera, in case the talks fail.
+      actors: [Jimmy Carter, Leonid Brezhnev, the arms designers on both sides, the taxpayers]
+    historiansDebate: >-
+      This is a speculative variant. Did the treaties of the seventies slow the arms race down? Critics say that they only wrote down what both sides wanted to build anyway. Their defenders answer that both learned to count together, and that this was worth more than the numbers.
+    whatHappened: >-
+      In real history the first agreements were signed in May 1972. They limited defences against missiles and froze the number of launchers. In June 1979 Carter and Brezhnev signed a second treaty in Vienna. After the Soviet invasion of Afghanistan the American Senate did not ratify it, but both sides largely kept to it for years.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "Strategic Arms Limitations Talks/Treaty (SALT) I and II"'
+        url: https://history.state.gov/milestones/1969-1976/salt
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Strategic Arms Limitation Talks"'
+        url: https://en.wikipedia.org/wiki/Strategic_Arms_Limitation_Talks
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: count_together
+        label: Count first
+        description: Agree on nothing but the counting. Each side tells the other how many it has, and may look from above.
+        plausibility: speculative
+        plausibilityNote: Speculative; the real treaties forbade both sides to hinder the other's satellites.
+        outcomeText: >-
+          Two lists are exchanged in the interval of The Magic Flute. Each side is astonished by the other's list, and more by its own. The first limit is agreed two years later, and it is high. But since that evening the generals have had to look for new reasons.
+        effects: { world.nuclearRisk: -5, world.tension: -3, relations.SUN:USA: 8 }
+        setFlags: [missiles_counted_1979]
+      - id: freeze_now
+        label: Stop where we are
+        description: No new missiles on either side from the first of January, and no new questions.
+        plausibility: speculative
+        plausibilityNote: Speculative; a freeze became the demand of a large American movement in the early eighties.
+        outcomeText: >-
+          Brezhnev embraces the president, and nobody had prepared for that. On the first of January the factories stop. In February each side accuses the other of having a night shift. Half of the freeze holds, and it is the half that costs the most money.
+        effects: { world.nuclearRisk: -3, world.tension: -1, relations.SUN:USA: 4, USA.economy: 2, SUN.economy: 2 }
+        setFlags: [missiles_frozen_1979]
+      - id: build_on
+        label: Go to the opera
+        description: Agree on nothing, and trust that Moscow will run out of money first.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          It is a good performance. By the following spring both sides have a missile that can be driven about on a lorry, so that nobody can find it. Now and then its own drivers cannot. In the villages along the way children learn to look at the sky and to say nothing.
+        effects: { world.nuclearRisk: 6, world.tension: 5, SUN.economy: -4, USA.economy: -2 }
+        setFlags: [missiles_uncounted_1979]

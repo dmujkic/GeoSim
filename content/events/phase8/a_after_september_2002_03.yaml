@@ -216,6 +216,10 @@ events:
     summary: >-
       In your world India was never divided. One in five people on earth is its citizen, and it has no permanent seat in the Security Council. Delhi must decide how hard to knock.
     inYourWorld:
+      - if: { flag: bengal_voted_1971 }
+        text: Bengal voted in 1971 on whether to stay in India, and stayed. Delhi's diplomats mention it in every speech.
+      - if: { flag: bengal_under_governor }
+        text: The war in the marshes of Bengal in the seventies has not been forgotten abroad. Somebody mentions it whenever India asks for its seat.
       - if: { flag: one_india_bomb }
         text: India has had the bomb since 1998. It has frightened the neighbours and opened no doors.
       - if: { flag: one_india_no_bomb }
@@ -428,6 +432,10 @@ events:
     summary: >-
       In your world one communist state rules the whole of Korea. It has a new generation at the top and a China next door that grows richer every year. Pyongyang must decide what it wants to be.
     inYourWorld:
+      - if: { flag: one_korea_steel }
+        text: The steelworks in Pusan that Japan paid for in 1972 is rusting. It is still the best that the son has.
+      - if: { flag: one_korea_families }
+        text: The ship from Osaka has brought relatives and sewing machines since 1972. The son has forbidden it three times and lives from it.
       - if: { flag: one_korea_opens }
         text: The southern ports have been open to foreign firms since 1994. People there eat better than in the capital, and the capital has noticed.
       - if: { flag: one_korea_food_for_reactor }

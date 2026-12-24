@@ -134,10 +134,12 @@ events:
           - { in: 8m, setFlags: [vietnam_unified], clearFlags: [south_vietnam_holding], setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } } }
 
   - id: helsinki_final_act
+    slot: helsinki_1975
     type: anchor
     window: { from: 1975-07, to: 1975-07 }
     location: { country: SUN, point: [24.94, 60.17] }
     decider: USA
+    requires: { any: [{ flag: ostpolitik_treaties }, { flag: neutral_germany_border_recognised }] }
     title: The Helsinki bargain
     summary: After two years of talks, 35 nations are ready to sign the Final Act of the European security conference. Moscow gains recognition of its borders, and accepts human rights commitments. Should President Ford go to Helsinki and sign?
     inYourWorld:

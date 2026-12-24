@@ -6,6 +6,11 @@ events:
     decider: POL
     title: The Gdańsk strikes
     summary: Shipyard workers in Gdańsk and Szczecin are on strike and demand unions free of party control. Poland's leaders meet to decide whether to sign or to crush them.
+    inYourWorld:
+      - if: { flag: helsinki_without_germans }
+        text: The Final Act of Helsinki was signed in 1975 without the Germans. The strikers have a copy. They say that Poland's borders are safe on paper now, and Poland's workers ought to be too.
+      - if: { flag: helsinki_aunts }
+        text: The page on aunts and newspapers that was signed in Helsinki in 1975 hangs at the gate of the shipyard. Somebody has underlined the word newspapers.
     context:
       whyNow: >-
         Strikes began at the Lenin Shipyard in Gdańsk on 14 August and in Szczecin on 18 August. For the first

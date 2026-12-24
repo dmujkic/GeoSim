@@ -8,6 +8,8 @@ events:
     title: Closing the border in Berlin
     summary: East Germans keep leaving through West Berlin. Ulbricht wants to close the city. Will Khrushchev let him?
     inYourWorld:
+      - if: { flag: paris_page_on_berlin }
+        text: Four men signed a page in Paris last year which says that nobody will do anything sudden in Berlin. People have been leaving faster ever since.
       - if: { flag: soviet_berlin_pressure_1961 }
         text: >-
           Khrushchev squeezed the Western garrisons in Berlin after losing Cuba, then eased off. Ulbricht wants
