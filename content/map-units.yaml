@@ -195,7 +195,8 @@ units:
   - { gwcode: 350, country: GRC }  # Greece
   - { gwcode: 640, country: TUR }  # Turkey
   - { gwcode: 630, country: IRN }  # Iran
-  - { gwcode: 666, country: ISR }  # Israel, from June 1948 in the map data
+  - { gwcode: 666, country: ISR, ifFlag: israel_founded }  # Israel, from June 1948 in the map data
+  - { gwcode: 666, country: ISR, name: Palestine }  # where no state was proclaimed
   - { gwcode: 651, country: EGY }  # Egypt
   - { gwcode: 750, country: IND, from: 1947-09 }  # India
   - { gwcode: 770, country: PAK }  # Pakistan, from September 1947 in the map data
