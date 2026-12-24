@@ -1,5 +1,6 @@
 import type { ContentBundle, EventDef, WorldState } from './types';
 import { choose, createWorld, endPhase, historicalOption, optionAvailable, type Step } from './game';
+import { isAnswerId } from './answers';
 import { isLivingId } from './living';
 import { findNextEvent } from './scheduler';
 import { compareYM, type YearMonth } from './time';
@@ -76,7 +77,7 @@ interface Consequences {
 function consequences(content: ContentBundle, { before, event, optionId, after }: Step): Consequences {
   const none = { closed: new Map<string, YearMonth>(), opened: new Map<string, YearMonth>() };
   // History has no answer for an event of the living world: there the comparison is with a world in which it never came.
-  const living = isLivingId(event.id);
+  const living = isLivingId(event.id) || isAnswerId(event.id);
   const expected = living ? undefined : defaultOption(before, event);
   if (!living && (expected === undefined || expected === optionId)) return none;
   const would = eventsAhead(content, living ? before : choose(before, event, expected!));

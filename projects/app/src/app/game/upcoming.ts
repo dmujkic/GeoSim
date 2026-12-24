@@ -1,7 +1,7 @@
-import { compareIds, compareYM, evaluate, resolveSlots, type ContentBundle, type EventDef, type WorldState } from '@geosim/engine';
+import { compareIds, compareYM, evaluate, isOthers, resolveSlots, type ContentBundle, type EventDef, type WorldState } from '@geosim/engine';
 
-/** Events that could still come up in this phase, given the world as it is now. */
-export function upcomingEvents(world: WorldState, content: ContentBundle, excludeId: string | null, limit = 3): EventDef[] {
+/** Events that could still come up in this phase, given the world as it is now; with a role, those of the player's own country. */
+export function upcomingEvents(world: WorldState, content: ContentBundle, excludeId: string | null, role?: string, limit = 3): EventDef[] {
   const open = content.events.filter(
     (e) =>
       e.phase === world.phase &&
@@ -13,6 +13,7 @@ export function upcomingEvents(world: WorldState, content: ContentBundle, exclud
   );
   // Like the scheduler, show only the event that would win each slot.
   return resolveSlots(open)
+    .filter((e) => !isOthers(e, role))
     .sort((a, b) => compareYM(a.window.from, b.window.from) || (b.priority ?? 0) - (a.priority ?? 0) || compareIds(a.id, b.id))
     .slice(0, limit);
 }

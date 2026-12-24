@@ -21,6 +21,8 @@ export interface SaveGame {
   phase: number;
   startMode: 'continue' | 'historical';
   previousSaveId?: string;
+  /** The one country the player decides for; without it, for every one. */
+  role?: string;
   contentVersion: string;
   /** Some of the decisions were made with other content than `contentVersion`, so they are believed as they stand (see `replay`). */
   mixed?: boolean;
@@ -68,6 +70,8 @@ export function parseSave(input: unknown): SaveGame {
   if (previousSaveId !== undefined && typeof previousSaveId !== 'string') throw new SaveFormatError('"previousSaveId" must be a string');
   if (startMode === 'continue' && phase === 1) throw new SaveFormatError('Phase 1 must start from history');
   if (startMode === 'continue' && !previousSaveId) throw new SaveFormatError('"previousSaveId" is required when startMode is "continue"');
+  const role = input['role'];
+  if (role !== undefined && (typeof role !== 'string' || !/^[A-Z]{3}$/.test(role))) throw new SaveFormatError('"role" must be a country code');
   const rules = input['rules'];
   if (rules !== undefined && (typeof rules !== 'number' || !Number.isInteger(rules) || rules < 1)) throw new SaveFormatError('"rules" must be a positive integer');
   if (!Array.isArray(input['choices'])) throw new SaveFormatError('"choices" must be a list');
@@ -83,6 +87,7 @@ export function parseSave(input: unknown): SaveGame {
     phase,
     startMode,
     ...(previousSaveId ? { previousSaveId } : {}),
+    ...(role === undefined ? {} : { role }),
     contentVersion: str('contentVersion'),
     ...(input['mixed'] === true ? { mixed: true } : {}),
     choices,

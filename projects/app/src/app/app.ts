@@ -1,6 +1,8 @@
 import { Component, DestroyRef, ElementRef, Injector, PendingTasks, afterNextRender, computed, effect, inject, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { loadContent } from './content/content-loader';
+import { findEvent, isOthers, nameInText } from '@geosim/engine';
 import { EventWindow } from './event/event-window';
+import { ReportsPanel } from './event/reports-panel';
 import { ResultPanel } from './event/result-panel';
 import { GameService } from './game/game.service';
 import { upcomingEvents } from './game/upcoming';
@@ -19,7 +21,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
 
 @Component({
   selector: 'app-root',
-  imports: [TopBar, StartScreen, WorldMap, EventWindow, ResultPanel, PhaseReportView, DialogOutlet],
+  imports: [TopBar, StartScreen, WorldMap, EventWindow, ResultPanel, ReportsPanel, PhaseReportView, DialogOutlet],
   template: `
     <div class="app-body" [attr.inert]="dialogs.isOpen() ? '' : null">
     @if (loadError(); as error) {
@@ -36,6 +38,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
           <app-start-screen
               [phases]="phases()"
               [saves]="summaries()"
+              [countries]="game.content()?.countries ?? []"
               [persistent]="saves.persistent()"
               (start)="start($event)"
               (resume)="resume($event)"
@@ -71,7 +74,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                 @switch (game.status()) {
                   @case ('event') {
                     @if (game.currentEvent(); as event) {
-                      <app-event-window [event]="event" [world]="game.world()" [countries]="game.worldContent()?.countries ?? []" [codex]="game.content()?.codex ?? []" [showHistorical]="settings.settings().showHistorical" [contentVersion]="game.content()?.version ?? ''" [meanwhile]="meanwhile()" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)">
+                      <app-event-window [event]="event" [world]="game.world()" [countries]="game.worldContent()?.countries ?? []" [codex]="game.content()?.codex ?? []" [showHistorical]="settings.settings().showHistorical" [contentVersion]="game.content()?.version ?? ''" [meanwhile]="meanwhile()" [causeBy]="causeBy()" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)">
                         @if (eventExpanded() && marker() && borders().length) {
                           <app-world-map
                             data-locator
@@ -84,6 +87,11 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                           />
                         }
                       </app-event-window>
+                    }
+                  }
+                  @case ('reports') {
+                    @if (game.worldContent(); as content) {
+                      <app-reports-panel [reports]="game.reports()" [content]="content" (continued)="continueReports($event)" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" />
                     }
                   }
                   @case ('result') {
@@ -100,7 +108,8 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                         [nextPhaseName]="game.nextPhase()?.name ?? null"
                         [lastPhase]="game.isLastPhase()"
                         [persistent]="saves.persistent()"
-                        [content]="game.content()"
+                        [content]="game.worldContent()"
+                        [role]="game.role()"
                         [steps]="game.steps()"
                         (continueNext)="continueNext()"
                         (replay)="replay()"
@@ -168,8 +177,16 @@ export class App {
   protected readonly marker = computed(() => this.game.currentEvent()?.location?.point ?? null);
   protected readonly changedCountries = computed(() => this.game.changes().flatMap((c) => (c.country ? [c.country] : [])));
   /** After a decision the map moves to what it changed; at an event the crisis marker is what matters. */
-  protected readonly changedPlaces = computed(() => (this.game.status() === 'result' ? this.game.changes().flatMap((c) => (c.point ? [c.point] : [])) : []));
+  protected readonly changedPlaces = computed(() => (this.game.status() === 'result' || this.game.status() === 'reports' ? this.game.changes().flatMap((c) => (c.point ? [c.point] : [])) : []));
   protected readonly meanwhile = computed(() => (this.game.status() === 'event' ? this.game.changes().map((c) => c.text) : []));
+  /** The other country whose decision led to the current event, when the player plays only one. */
+  protected readonly causeBy = computed(() => {
+    const [content, world, cause] = [this.game.worldContent(), this.game.world(), this.game.currentEvent()?.because];
+    const event = content && cause ? findEvent(content, cause.eventId) : undefined;
+    if (!content || !world || !event || !isOthers(event, this.game.role())) return null;
+    const country = content.countries.find((c) => c.id === event.decider);
+    return country ? nameInText(country, world) : null;
+  });
   protected readonly upcomingPoints = computed(() =>
     this.upcoming()
       .map((e) => e.location?.point)
@@ -179,7 +196,7 @@ export class App {
   protected readonly upcoming = computed(() => {
     const content = this.game.content();
     const world = this.game.world();
-    return content && world && this.game.status() !== 'phase-end' ? upcomingEvents(world, content, this.game.currentEvent()?.id ?? null) : [];
+    return content && world && this.game.status() !== 'phase-end' ? upcomingEvents(world, content, this.game.currentEvent()?.id ?? null, this.game.role()) : [];
   });
 
   private readonly credits = viewChild.required<ElementRef<HTMLElement>>('credits');
@@ -239,6 +256,10 @@ export class App {
     void this.tasks.run(() => this.game.choose(optionId));
   }
 
+  protected continueReports(answers: Record<string, string>): void {
+    void this.tasks.run(() => this.game.continueReports(answers));
+  }
+
   protected replay(): void {
     void this.tasks.run(() => this.game.replayPhase());
   }
@@ -257,7 +278,7 @@ export class App {
     void this.tasks.run(async () => {
       try {
         if (request.mode === 'continue' && request.fromSaveId) await this.game.continueFrom(request.fromSaveId);
-        else await this.game.startPhase(request.phaseId);
+        else await this.game.startPhase(request.phaseId, 'historical', request.role);
         this.showRestoreProblem();
       } catch (e) {
         this.dialogs.open({ kind: 'notice', title: 'This phase could not be started', message: (e as Error).message });

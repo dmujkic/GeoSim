@@ -74,12 +74,12 @@ export class SaveList {
   }
 
   protected title(summary: SaveSummary): string {
-    return `Phase ${summary.save.phase}: ${summary.phaseName}`;
+    return `Phase ${summary.save.phase}: ${summary.phaseName}${summary.roleName ? `, as ${summary.roleName}` : ''}`;
   }
 
   protected state(summary: SaveSummary): string {
     if (summary.problem) return summary.problem;
-    const n = summary.save.choices.length;
+    const n = summary.decisions;
     const decisions = `${n} decision${n === 1 ? '' : 's'}`;
     const version = summary.otherVersion ? ` · made with content version ${summary.save.contentVersion}` : '';
     return (summary.finished ? `Finished · ${decisions}` : `${formatYearMonth(summary.date)} · ${decisions}`) + version;

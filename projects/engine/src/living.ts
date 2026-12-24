@@ -1,4 +1,5 @@
 import type { Alignment, Cause, Condition, ContentBundle, CountryInfo, CountryState, Effect, EventDef, OptionDef, TemplateDef, TemplateTrigger, WorldState } from './types';
+import { findAnswer, isAnswerId } from './answers';
 import { evaluate } from './conditions';
 import { countryCapital, getPhase, nameInText } from './content';
 import { applyDue } from './effects';
@@ -272,6 +273,7 @@ const byId = new WeakMap<EventDef[], Map<string, EventDef>>();
 
 /** An event of the content, or a living one by the id it is logged under. */
 export function findEvent(content: ContentBundle, id: string): EventDef | undefined {
+  if (isAnswerId(id)) return findAnswer(content, id);
   const parsed = id.includes('~') ? parseLivingId(id) : undefined;
   if (!parsed) {
     const known = byId.get(content.events) ?? byId.set(content.events, new Map(content.events.map((e) => [e.id, e]))).get(content.events)!;

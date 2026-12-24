@@ -342,4 +342,50 @@ describe('GameService', () => {
     await expect(game.continueFrom(id)).rejects.toThrow('Only a finished phase can be continued');
     expect(game.status()).toBe('start');
   });
+
+  describe('playing one country', () => {
+    it('reports what the others decide, follows history with them, and says who decided in the save', async () => {
+      game.load(testContent);
+      await game.startPhase(1, 'historical', 'SUN');
+      expect(game.role()).toBe('SUN');
+      expect(game.status()).toBe('reports');
+      expect(game.reports().map((r) => [r.event.id, r.optionId])).toEqual([['occupation_policy', 'rebuild'], ['berlin_crisis', 'airlift']]);
+      expect(game.progress()?.decided).toBe(0);
+      await game.continueReports();
+      expect(game.status()).toBe('phase-end');
+      expect(game.divergence()).toBe(0);
+      expect(saves.saves()[0]).toMatchObject({ role: 'SUN', choices: [{ eventId: 'occupation_policy', optionId: 'rebuild' }, { eventId: 'berlin_crisis', optionId: 'airlift' }] });
+    });
+
+    it('leaves the player their own decisions, and keeps the country in the next phase and on replay', async () => {
+      game.load(testContent);
+      await game.startPhase(1, 'historical', 'USA');
+      expect(game.status()).toBe('event');
+      await game.choose('rebuild');
+      game.continue();
+      await game.choose('airlift');
+      game.continue();
+      await game.startPhase(2, 'continue');
+      expect(game.save()?.role).toBe('USA');
+      await game.replayPhase();
+      expect(game.save()?.role).toBe('USA');
+    });
+
+    it('stores an answer, and rebuilds the same world from the save', async () => {
+      const [first, ...rest] = testContent.events;
+      const hostile = { ...first!, options: first!.options.map((o) => ({ ...o, effects: { ...o.effects, 'relations.SUN:USA': -20 } })) };
+      game.load({ ...testContent, events: [hostile, ...rest] });
+      await game.startPhase(1, 'historical', 'SUN');
+      expect(game.reports().map((r) => r.answer?.options.length)).toEqual([undefined, 3]);
+      await game.continueReports({ berlin_crisis: 'talk' });
+      const world = game.world();
+      expect(world?.relations['SUN:USA']).toBe(6);
+      const id = game.save()!.saveId;
+      expect(game.save()?.choices.at(-1)).toEqual({ eventId: 'answer:unfriendly:SUN:berlin_crisis', optionId: 'talk' });
+      game.leave();
+      game.restore(id);
+      expect(game.restoreProblem()).toBeNull();
+      expect(game.world()).toEqual(world);
+    });
+  });
 });

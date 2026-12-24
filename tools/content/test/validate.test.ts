@@ -426,6 +426,11 @@ describe('validateContent', () => {
     expect(errors(units({}))).toContain('Map unit 999: an entry without a country needs "ifFlag" or "shapeAt" (units the game does not model are left out)');
   });
 
+  it('lets a country be playable only with enough decisions of history in every phase', () => {
+    const found = errors(edit((b) => { b.countries[0]!.playable = true; })).filter((e) => e.includes('is playable'));
+    expect(found[0]).toMatch(/^Country "[A-Z]{3}" is playable but has only \d+ decisions of history in phase 1 \(at least 5\)$/);
+  });
+
   it('accepts non-overlapping map unit periods', () => {
     const b = edit((b) => {
       b.mapUnits = [

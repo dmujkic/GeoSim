@@ -3,6 +3,7 @@ import { applyEffect, scheduleLater } from './effects';
 import { findEvent, isLivingId, passMonths } from './living';
 import { compareYM } from './time';
 import { asHere, findNextEvent } from './scheduler';
+import { isAnswerId } from './answers';
 import { getPhase } from './content';
 import { evaluate } from './conditions';
 import { clone, EngineError, parsePath } from './state';
@@ -101,7 +102,7 @@ export function historicalOption(event: EventDef): OptionDef {
 }
 
 /** FNV-1a, for an order that looks like chance and is always the same. */
-function hash(text: string): number {
+export function textHash(text: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
   // Texts that differ only at the end would otherwise stay close together.
@@ -115,7 +116,7 @@ function hash(text: string): number {
  */
 export function shownOptions(event: EventDef): OptionDef[] {
   return event.options
-    .map((option) => ({ option, key: hash(`${event.id}/${option.id}`) }))
+    .map((option) => ({ option, key: textHash(`${event.id}/${option.id}`) }))
     .sort((a, b) => a.key - b.key)
     .map(({ option }) => option);
 }
@@ -179,6 +180,15 @@ export function replay(content: ContentBundle, start: WorldState, choices: Choic
   let w = start;
   for (let i = 0; i < choices.length; i++) {
     const choice = choices[i] as Choice;
+    if (isAnswerId(choice.eventId)) {
+      // The player's answer to another country comes between two events, when the player gives it.
+      const answer = findEvent(content, choice.eventId);
+      if (!answer?.options.some((o) => o.id === choice.optionId)) return { world: w, applied: i, finished: false, error: `Choice ${i + 1}: there is no such answer to a decision any more` };
+      const before = w;
+      w = choose(w, answer, choice.optionId);
+      onStep?.({ before, event: answer, optionId: choice.optionId, after: w });
+      continue;
+    }
     const next = findNextEvent(w, content);
     if (trust && next?.event.id !== choice.eventId) {
       const known = findEvent(content, choice.eventId);

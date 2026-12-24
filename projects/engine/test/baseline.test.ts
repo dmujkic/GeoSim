@@ -56,7 +56,7 @@ describe('keyDivergences', () => {
   it('lists non-historical choices and the flags they changed', () => {
     const diff = keyDivergences(fixtureContent, playDiverged(), runBaseline(fixtureContent, 1));
     expect(diff.choices).toEqual([
-      { date: '1945-09', eventId: 'occupation_policy', eventTitle: 'occupation_policy', chosenLabel: 'Deindustrialize Germany', historicalLabel: 'Rebuild Germany' },
+      { date: '1945-09', eventId: 'occupation_policy', eventTitle: 'occupation_policy', decider: 'USA', chosenLabel: 'Deindustrialize Germany', historicalLabel: 'Rebuild Germany' },
     ]);
     const gained = diff.flags.find((f) => f.flag === 'germany_neutral');
     expect(gained).toMatchObject({ kind: 'gained', description: 'germany neutral', cause: { eventId: 'occupation_policy', optionLabel: 'Deindustrialize Germany', setAt: '1945-09' } });
