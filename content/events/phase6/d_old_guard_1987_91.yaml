@@ -346,6 +346,12 @@ events:
       Viktor Grishin, now 77, is too ill to rule. Miners strike, the shops are empty, and in the Baltic
       republics crowds demand independence. The Politburo must choose a successor and a course for the Union.
     inYourWorld:
+      - if: { flag: vienna_went_on }
+        text: 'The talks in Vienna have gone on without a result. The army is as large as ever, and has not been paid on time since the spring.'
+      - if: { flag: garrisons_paid_by_allies }
+        text: 'For years the allies had to pay for the Soviet garrisons. None of them has offered to help now.'
+      - if: { flag: vienna_equal_numbers }
+        text: 'Since the agreement of Vienna Moscow has no more tanks than the West. The marshals have not forgotten who signed it.'
       - if: { flag: soviet_tomatoes }
         text: 'For five years one has been able to buy tomatoes in Moscow, if one had the money. The people with the money have none for the state now, and the people without it have stopped being quiet.'
       - if: { flag: old_guard_arms_buildup }

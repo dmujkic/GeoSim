@@ -29,17 +29,22 @@ events:
     context:
       whyNow: >-
         The oceans are getting warmer, and reactors make no smoke. Forty countries want to build new ones.
-        Each of them would have material that has to be counted. Few inspectors have ever seen what they are guarding against. The survivors of Hiroshima are, on average, seventy-five years old.
+        Each of them would have material that has to be counted. Few inspectors have ever seen what they are guarding against. The survivors of Hiroshima are, on average, more than seventy-five years old.
       actors: ['Barack Obama', 'the head of the Atomic Authority', 'the last survivors of Hiroshima']
     historiansDebate: >-
       Is a world without nuclear weapons safer than one with them? It had more soldiers, and wars that a
       bomb might have prevented. It had no thirteen days on which everything could have ended, and no false alarm that could have been the last one. Historians in this world argue about it just as much as those in ours.
     whatHappened: >-
-      This did not happen. In 2010 there were nine states with nuclear weapons and more than 20,000
-      warheads. In April 2010 Obama and the Russian President Dmitry Medvedev signed a treaty in Prague that
+      This did not happen. In 2010 nine states had nuclear weapons. In April 2010 Obama and the Russian President Dmitry Medvedev signed a treaty in Prague that
       limited each side to 1,550 deployed warheads. The year before, also in Prague, Obama had spoken of a
       world without nuclear weapons, and had added that he would perhaps not live to see it.
     sources:
+      - citation: 'The White House, "Remarks by President Barack Obama in Prague", 5 April 2009'
+        url: https://obamawhitehouse.archives.gov/the-press-office/remarks-president-barack-obama-prague-delivered
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "List of states with nuclear weapons"'
+        url: https://en.wikipedia.org/wiki/List_of_states_with_nuclear_weapons
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "New START"'
         url: https://en.wikipedia.org/wiki/New_START
         accessed: 2026-12-24
@@ -103,12 +108,12 @@ events:
       customers, and one of them paid in won. President Bush is told that there is a list of three things
       that he can do.
     inYourWorld:
+      - if: { flag: atom_thirty_flags }
+        text: 'In 1994 thirty armies stood on Korea''s borders. Of the governments that sent them, fewer than half would do it again.'
       - if: { flag: atom_authority_armed }
         text: 'Since 1994 the Authority has had bombs of its own. Kim Jong Il writes that he will let himself be inspected on the day on which it does.'
       - if: { flag: atom_boxes_paid }
         text: 'North Korea has been paid by the box since 1994. In the letter it says that the price has gone up.'
-      - if: { flag: atom_thirty_flags }
-        text: 'In 1994 thirty armies stood on Korea''s borders. Of the thirty governments that sent them, nineteen have been asked whether they would do it again.'
     context:
       whyNow: >-
         North Korea is poorer than it was nine years ago, and its army is as large. In Seoul a new president
