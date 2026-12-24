@@ -79,7 +79,7 @@ Example, for a player who asked for a UN trusteeship in Palestine in 1947:
 
 - **Eleven new events of history**, each with three ways and with consequences later on: the trials after Nuremberg (1946), the Universal Declaration of Human Rights (1948), the Treaties of Rome (1957), the Dalai Lama in India (1959), Sharpeville (1960), the coup in Brazil (1964), the dollar and gold (1971), Portugal after its revolution (1975), Argentina's junta (1976), South Africa after Soweto (1977) and the Khmer Rouge (1978).
 - **Causes and effects:** China attacks Vietnam in 1979 only if Vietnam marched into Cambodia. Black Wednesday and the Greek crisis of the euro need the Common Market of 1957; without it `own_money_2010` takes their place in 2010.
-- **Encyclopedia:** ten new entries. The 167 older ones were read again for the rule that crimes and victims are named alike for everyone; 41 say more now.
+- **Encyclopedia:** ten new entries. The 167 older ones were read again for the rule that crimes and victims are named alike for everyone; 54 say more now.
 - **A rare living event** (`bill_for_the_missiles`) came up in about 2 of 100 random games, and now in about 10.
 - **Known limits:** the wars of 1979 and the crisis of 1992 have no counterpart of their own when they do not come. Several topics of the table are still open (Iran 1963, Spain after Franco, the Six and Britain).
 
