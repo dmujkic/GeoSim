@@ -8,6 +8,8 @@ events:
     title: De Gaulle and NATO
     summary: De Gaulle wants France to control its own forces, all of them. Should France leave NATO's integrated command?
     inYourWorld:
+      - if: { flag: free_trade_area_1957 }
+        text: 'Since 1957 France has been part of a free trade area in which London sets the tone. De Gaulle calls it a shop, and he has never liked shops.'
       - if: { flag: algeria_divided_1961_late }
         text: 'In 1962 France broke off the talks with the Algerians to keep the coast, and gave it up nine months later. De Gaulle does not want to be asked by any ally where he stands. He has asked himself often enough.'
       - if: { flag: algeria_divided_1961 }

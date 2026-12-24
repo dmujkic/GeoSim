@@ -111,6 +111,8 @@ events:
     title: The missile vote
     summary: Two years of talks in Geneva have failed, and the four-year deadline NATO set in 1979 has come. The Bundestag must vote on stationing American Pershing II and cruise missiles in West Germany.
     inYourWorld:
+      - if: { flag: portugal_written_off }
+        text: 'Since 1975 NATO has had a member that is led by Communists. It has not been shown a map for eight years.'
       - if: { flag: salt_ii_kept_unratified }
         text: 'The treaty of 1979 is not law in America, and America keeps to it. The Bundestag has been told that promises about missiles in Europe would be meant in the same way. Not everyone found that reassuring.'
       - if: { flag: france_left_alliance }

@@ -11,6 +11,8 @@ events:
     summary: >-
       Bosnian Serb forces have taken Srebrenica, a town under UN protection, and are murdering its Bosniak men and boys. President Clinton and his allies must decide what to do now.
     inYourWorld:
+      - if: { flag: nuremberg_joint_trial }
+        text: 'In 1948 the four powers gave a second verdict together in Nuremberg. The tribunal in The Hague likes to quote it. It has no police.'
       - if: { flag: rwanda_reinforced }
         text: >-
           In Rwanda last year reinforced UN troops saved many thousands of people. Nobody can say any longer that blue helmets can only watch.

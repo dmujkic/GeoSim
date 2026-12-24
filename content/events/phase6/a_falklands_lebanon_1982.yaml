@@ -6,6 +6,11 @@ events:
     decider: GBR
     title: The Falklands
     summary: Argentina has seized the Falkland Islands, and a British task force is sailing south. Haig brings a last compromise, and the Foreign Secretary wants to accept it. Thatcher must decide.
+    inYourWorld:
+      - if: { flag: argentina_lists }
+        text: 'For six years Washington has delivered weapons to Argentina and received prisoners in return. Some of the aircraft over the islands were a price for people.'
+      - if: { flag: argentina_named_in_public }
+        text: 'Since 1976 Washington has sold Argentina no weapons and named its dead in public. The generals did not even ask what Reagan thought of a landing.'
     context:
       whyNow: >-
         Argentine forces landed on the Falklands on 2 April and on South Georgia the next day. The UN Security

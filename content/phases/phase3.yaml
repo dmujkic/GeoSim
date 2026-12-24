@@ -33,9 +33,9 @@ transition:
     - if: { flag: india_united }
       setCountry: { IND: { population: 486 } }
 historicalStart:
-  world: { tension: 63, nuclearRisk: 34, decolonization: 50 }
-  flags: [algerian_war, bandung_nonalignment, baruch_plan, berlin_airlift, british_withdrawal_palestine, china_aid_ended, china_in_korea, china_mediation, czech_coup, dien_bien_phu_fallen, dutch_police_action, dutch_second_offensive, east_german_rising_crushed, ecsc_founded, edc_rejected, elysee_accords, germany_divided, germany_rebuilding, greek_border_closed, guatemala_coup, hbomb_program, india_partitioned, indochina_war, indonesia_independent, iran_coup_1953, iran_crisis_un, iran_oil_boycott, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, japan_treaty, kashmir_ceasefire, kashmir_war, kenya_emergency, khrushchev_leader, korea_crossed_38th, korea_intervention, korea_occupation_zones, korea_separate_elections, korean_armistice, macarthur_relieved, marshall_plan, marshall_soviet_boycott, nato_founded, nsc68_adopted, occupation_zones, prc_proclaimed, soviet_bomb, soviet_thaw, stalin_note_rejected, taiwan_treaty, tito_split, truman_doctrine, vietnam_partitioned, warsaw_pact, west_germany_in_nato]
-  relations: { "SUN:USA": -20, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35, "CHN:USA": -70, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": -15, "CHN:SUN": 70, "TWN:USA": 70, "GBR:IRN": -30 }
+  world: { tension: 62, nuclearRisk: 34, decolonization: 50 }
+  flags: [algerian_war, bandung_nonalignment, baruch_plan, berlin_airlift, british_withdrawal_palestine, china_aid_ended, china_in_korea, china_mediation, czech_coup, dien_bien_phu_fallen, dutch_police_action, dutch_second_offensive, east_german_rising_crushed, ecsc_founded, edc_rejected, elysee_accords, germany_divided, germany_rebuilding, greek_border_closed, guatemala_coup, hbomb_program, human_rights_declared, india_partitioned, indochina_war, indonesia_independent, iran_coup_1953, iran_crisis_un, iran_oil_boycott, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, japan_treaty, kashmir_ceasefire, kashmir_war, kenya_emergency, khrushchev_leader, korea_crossed_38th, korea_intervention, korea_occupation_zones, korea_separate_elections, korean_armistice, macarthur_relieved, marshall_plan, marshall_soviet_boycott, nato_founded, nsc68_adopted, nuremberg_twelve_trials, occupation_zones, prc_proclaimed, soviet_bomb, soviet_thaw, stalin_note_rejected, taiwan_treaty, tito_split, truman_doctrine, vietnam_partitioned, warsaw_pact, west_germany_in_nato]
+  relations: { "SUN:USA": -21, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35, "CHN:USA": -70, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": -15, "CHN:SUN": 70, "TWN:USA": 70, "GBR:IRN": -30 }
   wars:
     - { id: mau_mau_war, sides: [[GBR], [GBR]], start: 1952-10, casualties: 11000 }
     - { id: algerian_war, sides: [[FRA], [FRA]], start: 1954-11, casualties: 21000 }
@@ -44,7 +44,7 @@ historicalStart:
     SUN: { stability: 62, economy: 35, military: 95, freedom: 10, alignment: east, alignmentStrength: 100, government: communist, population: 200, nuclear: true }
     GBR: { stability: 68, economy: 50, military: 60, freedom: 80, alignment: west, alignmentStrength: 85, government: democracy, population: 51, nuclear: true }
     FRA: { stability: 48, economy: 44, military: 35, freedom: 67, alignment: west, alignmentStrength: 65, government: democracy, population: 44, nuclear: false }
-    DEU: { stability: 65, economy: 58, military: 15, freedom: 65, alignment: west, alignmentStrength: 80, government: democracy, population: 52, nuclear: false }
+    DEU: { stability: 64, economy: 58, military: 15, freedom: 65, alignment: west, alignmentStrength: 80, government: democracy, population: 52, nuclear: false }
     DDR: { stability: 25, economy: 10, military: 10, freedom: 5, alignment: east, alignmentStrength: 75, government: communist, population: 17.5, nuclear: false }
     ITA: { stability: 48, economy: 43, military: 15, freedom: 53, alignment: west, alignmentStrength: 70, government: democracy, population: 48.5, nuclear: false }
     NLD: { stability: 47, economy: 34, military: 15, freedom: 80, alignment: west, alignmentStrength: 75, government: democracy, population: 10.9, nuclear: false }

@@ -527,7 +527,7 @@ events:
     window: { from: 2010-05, to: 2010-05 }
     location: { country: GRC, point: [23.73, 37.98] }
     decider: DEU
-    requires: { all: [{ flag: ecsc_founded }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] }
+    requires: { all: [{ flag: eec_founded }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] }
     regardless: [west_germany_in_nato]
     title: The Greek accounts
     summary: >-
@@ -605,11 +605,15 @@ events:
     window: { from: 2010-05, to: 2010-05 }
     location: { country: GRC, point: [23.73, 37.98] }
     decider: DEU
-    requires: { not: { all: [{ flag: ecsc_founded }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] } }
+    requires: { not: { all: [{ flag: eec_founded }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] } }
     title: Everybody's own money
     summary: >-
       In your world Europe never got one currency. Since the banking crisis of 2008 Greece has printed drachmas day and night, and they are worth less every week. It owes most of its debts in German marks. A minister from Athens has come to ask the German banks and their government for time, and he has brought olives.
     inYourWorld:
+      - if: { flag: euratom_only_1957 }
+        text: 'France refused a common market in 1957. The six still run a joint authority for reactors, and it has politely declined to deal with Greece.'
+      - if: { flag: free_trade_area_1957 }
+        text: 'Since 1957 Europe has had a free trade area with an office in London. It has rules about refrigerators and none about debts.'
       - if: { flag: two_germanys_confederation }
         text: The two German states have a common council. It has discussed Greece for two days, and the eastern members know what it is to owe marks.
       - if: { flag: two_germanys_open }

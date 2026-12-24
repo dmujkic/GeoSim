@@ -6,6 +6,11 @@ events:
     decider: USA
     title: Allende's election
     summary: The Marxist Salvador Allende has won the most votes in Chile's presidential election. Congress must choose between him and the runner-up. Should Washington try to stop him?
+    inYourWorld:
+      - if: { flag: brazil_stayed_free }
+        text: 'Brazil has an elected government, because Washington warned the generals off in 1964. In Santiago the officers have asked whether that would hold for them too.'
+      - if: { flag: brazil_coup_alone }
+        text: 'In 1964 Washington stayed out when the generals took Brazil. They took it anyway. Both sides in the White House use this as an argument.'
     context:
       whyNow: >-
         In the September 1970 election Allende, candidate of the leftist Popular Unity coalition, won over a
@@ -182,6 +187,8 @@ events:
     title: An opening to Beijing
     summary: Through a secret channel, Beijing has signalled interest in high-level talks. Should Nixon send Kissinger in secret?
     inYourWorld:
+      - if: { flag: tibet_government_recognised }
+        text: 'For years India has armed Tibetan fighters, and Washington has helped. The Chinese want to know whether this will stop.'
       - if: { flag: mao_list_1949 }
         text: 'In an archive somebody has found the list that an American consul was given in Beijing in 1949. The first point is Taiwan. It is still the first point.'
       - if: { flag: ussuri_concrete }

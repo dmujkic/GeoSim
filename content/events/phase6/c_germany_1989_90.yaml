@@ -134,6 +134,10 @@ events:
       East Germans have voted for parties that want unification, and Chancellor Kohl is coming to the Caucasus to settle the last
       question: may a united Germany stay in NATO? Gorbachev must give an answer.
     inYourWorld:
+      - if: { flag: euratom_only_1957 }
+        text: 'France turned down the common market in 1957. Paris and Bonn share an authority for coal and steel and one for reactors, and nothing else that could bind a larger Germany.'
+      - if: { flag: free_trade_area_1957 }
+        text: 'There is no European Community into which a larger Germany could be bound, only a free trade area. In Paris they would like to have something stronger just now.'
       - if: { flag: wall_by_schirnding }
         text: 'Last November East Berlin opened one gate in the far south, and the queue reached back to Plauen. Kohl likes to tell the story. One cannot open a country a little, he says.'
       - if: { flag: nuclear_talks_1980s }

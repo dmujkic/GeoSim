@@ -36,9 +36,9 @@ transition:
       setCountry:
         RVN: { alignment: nonaligned, alignmentStrength: 20, government: provisional government }
 historicalStart:
-  world: { tension: 58, nuclearRisk: 28, decolonization: 44 }
-  flags: [baruch_plan, berlin_airlift, british_withdrawal_palestine, china_aid_ended, china_mediation, czech_coup, dutch_police_action, dutch_second_offensive, elysee_accords, germany_divided, germany_rebuilding, greek_border_closed, hbomb_program, india_partitioned, indochina_war, indonesia_independent, iran_crisis_un, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, kashmir_ceasefire, kashmir_war, korea_occupation_zones, korea_separate_elections, marshall_plan, marshall_soviet_boycott, nato_founded, occupation_zones, prc_proclaimed, soviet_bomb, tito_split, truman_doctrine]
-  relations: { "SUN:USA": -25, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35, "CHN:USA": -40, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": -15, "CHN:SUN": 70, "TWN:USA": 60 }
+  world: { tension: 57, nuclearRisk: 28, decolonization: 44 }
+  flags: [baruch_plan, berlin_airlift, british_withdrawal_palestine, china_aid_ended, china_mediation, czech_coup, dutch_police_action, dutch_second_offensive, elysee_accords, germany_divided, germany_rebuilding, greek_border_closed, hbomb_program, human_rights_declared, india_partitioned, indochina_war, indonesia_independent, iran_crisis_un, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, kashmir_ceasefire, kashmir_war, korea_occupation_zones, korea_separate_elections, marshall_plan, marshall_soviet_boycott, nato_founded, nuremberg_twelve_trials, occupation_zones, prc_proclaimed, soviet_bomb, tito_split, truman_doctrine]
+  relations: { "SUN:USA": -26, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35, "CHN:USA": -40, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": -15, "CHN:SUN": 70, "TWN:USA": 60 }
   wars:
     - { id: first_indochina_war, sides: [[FRA], [VNM]], start: 1946-11, casualties: 50000 }
   countries:
@@ -46,7 +46,7 @@ historicalStart:
     SUN: { stability: 65, economy: 35, military: 95, freedom: 5, alignment: east, alignmentStrength: 100, government: communist, population: 170, nuclear: true }
     GBR: { stability: 70, economy: 54, military: 60, freedom: 80, alignment: west, alignmentStrength: 85, government: democracy, population: 49, nuclear: false }
     FRA: { stability: 52, economy: 33, military: 35, freedom: 70, alignment: west, alignmentStrength: 65, government: democracy, population: 40, nuclear: false }
-    DEU: { stability: 30, economy: 23, military: 0, freedom: 20, alignment: west, alignmentStrength: 60, government: democracy, population: 46, nuclear: false }
+    DEU: { stability: 29, economy: 23, military: 0, freedom: 20, alignment: west, alignmentStrength: 60, government: democracy, population: 46, nuclear: false }
     DDR: { stability: 20, economy: 10, military: 0, freedom: 10, alignment: east, alignmentStrength: 60, government: communist, population: 18, nuclear: false }
     ITA: { stability: 48, economy: 26, military: 15, freedom: 53, alignment: west, alignmentStrength: 70, government: democracy, population: 45, nuclear: false }
     NLD: { stability: 47, economy: 32, military: 15, freedom: 80, alignment: west, alignmentStrength: 75, government: democracy, population: 9, nuclear: false }

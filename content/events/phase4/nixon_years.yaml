@@ -169,6 +169,8 @@ events:
     title: Brandt's Ostpolitik
     summary: Chancellor Willy Brandt wants to recognise Europe's postwar borders and ease relations with the East. Should Bonn sign with Moscow?
     inYourWorld:
+      - if: { flag: euratom_only_1957 }
+        text: 'There has never been a common market in your world. West Germany looks for customers wherever it can find them, and in Moscow they need pipes.'
       - if: { flag: prague_invaded_without_pact }
         text: >-
           Soviet tanks entered Prague in 1968 with no alliance to cover them. Brandt's critics ask what any

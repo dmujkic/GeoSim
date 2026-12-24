@@ -1,0 +1,153 @@
+# 0.35.0: topics that had no event of their own.
+events:
+  - id: nuremberg_1946
+    type: anchor
+    window: { from: 1946-10, to: 1946-10 }
+    location: { point: [11.05, 49.45] }
+    decider: USA
+    title: 'After the verdict'
+    summary: >-
+      The judges in Nuremberg have sentenced twelve leaders of Nazi Germany to death. Thousands of others
+      are waiting in camps: doctors, generals, industrialists, commanders of murder squads. President Truman
+      must decide who is to judge them.
+    context:
+      whyNow: >-
+        The four powers had planned several joint trials. After the first one they can hardly agree on the
+        next. A law of the Allied Control Council allows each of them to hold trials in its own zone.
+      actors: ['Robert H. Jackson', 'Telford Taylor', 'Harry S. Truman']
+      background: >-
+        The first trial lasted from November 1945 to October 1946. Judges from the United States, the Soviet
+        Union, Britain and France heard evidence of aggressive war and of the murder of the European Jews.
+        In the occupied zones many people say that they knew nothing.
+    historiansDebate: >-
+      Was Nuremberg justice, or justice of the victors? The bombing of cities and the crimes of Stalin were
+      not on the agenda. Others answer that for the first time leaders of a state had to stand trial for
+      crimes against humanity, and that later courts were built on it.
+    inShort: 'After the first Nuremberg trial of 1946 the Americans tried doctors, judges, industrialists and officers of Nazi Germany on their own, in twelve more trials. By the end of the fifties almost all of those sent to prison had been released.'
+    whatHappened: >-
+      The Americans held twelve more trials in Nuremberg on their own, from December 1946 to April 1949,
+      with Telford Taylor as chief prosecutor. Doctors, judges, industrialists, officers and commanders of
+      the murder squads stood before them. In West Germany many called for mercy. In 1951 High Commissioner
+      John McCloy reduced many sentences, and by the end of the fifties almost all of those sent to prison were free.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Nuremberg Trial and the Tokyo War Crimes Trials (1945–1948)"'
+        url: https://history.state.gov/milestones/1945-1952/nuremberg
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Subsequent Nuremberg trials"'
+        url: https://en.wikipedia.org/wiki/Subsequent_Nuremberg_trials
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Nuremberg trials"'
+        url: https://en.wikipedia.org/wiki/Nuremberg_trials
+        accessed: 2026-12-24
+    codexLinks: [harry_truman, nuremberg_trials]
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
+    options:
+      - id: twelve_trials
+        label: 'Judge them alone'
+        description: 'Hold trials of our own in Nuremberg, against doctors, judges, industrialists and generals.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what the United States did.'
+        outcomeText: >-
+          Twelve trials follow, one after another. The files fill whole railway carriages. In the galleries
+          the seats grow emptier from trial to trial, and in the German newspapers the word mercy appears
+          more often than the word murder.
+        effects: { DEU.stability: -1, relations.SUN:USA: -1 }
+        setFlags: [nuremberg_twelve_trials]
+      - id: one_more_together
+        label: 'One more trial together'
+        description: 'Put the industrialists before the court of all four powers, with the Russians on the bench.'
+        plausibility: speculative
+        plausibilityNote: 'The four powers had planned further joint trials; this one never took place.'
+        outcomeText: >-
+          Krupp and other industrialists sit in the dock for a year and a half. The Soviet prosecutor speaks
+          about capitalism, and the American one about slave labour. The verdict is unanimous. In the Senate
+          somebody asks whether it is now a crime to own a factory.
+        effects: { DEU.stability: -2, DEU.economy: -2, USA.stability: -3, relations.SUN:USA: 8, world.tension: -2 }
+        setFlags: [nuremberg_joint_trial]
+      - id: german_courts
+        label: 'Let Germans judge Germans'
+        description: 'Hand over the files, and let German courts deal with German crimes.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative for 1946; German courts did take over most cases in the fifties.'
+        outcomeText: >-
+          The files are handed over in good order. Many of the judges were judges before, and some of them
+          know the names. A few trials are thorough. Most are short. In the camps it gets around that one
+          only has to wait, and in the zones people breathe again and vote.
+        effects: { DEU.stability: 4, DEU.economy: 1, relations.SUN:USA: -5, world.tension: 1 }
+        setFlags: [nuremberg_german_courts]
+
+  - id: human_rights_1948
+    type: anchor
+    window: { from: 1948-12, to: 1948-12 }
+    location: { point: [2.29, 48.86] }
+    decider: USA
+    title: 'Thirty articles in Paris'
+    summary: >-
+      In the Palais de Chaillot in Paris the United Nations are to vote on a declaration of human rights.
+      Eleanor Roosevelt has led the work on it for two years. Washington must decide whether it shall bind
+      anybody.
+    context:
+      whyNow: >-
+        The text is ready. A treaty that would oblige states to keep to it exists only as an unfinished draft. Britain regrets that the declaration has no legal force, and Australia wants a court. In Washington there are senators from the South who ask what such
+        a treaty would mean for their schools and railway stations.
+      actors: ['Eleanor Roosevelt', 'René Cassin', 'Charles Malik']
+      background: >-
+        The commission had members from China, Lebanon, France, the Soviet Union and other countries. They
+        argued about God, about property and about the rights of women. The Soviet delegates want duties to
+        the state in the text.
+    historiansDebate: >-
+      What is a promise worth that nobody can enforce? Critics have called the declaration empty words.
+      Others point out that dissidents, courts and new states have referred to it ever since, and that a
+      binding treaty would hardly have found a majority in 1948.
+    before: [nuremberg_1946]
+    inShort: 'In December 1948 the United Nations adopted the Universal Declaration of Human Rights, without a vote against. It bound nobody by law, and many later treaties and constitutions were built on it.'
+    whatHappened: >-
+      On 10 December 1948 the General Assembly adopted the Universal Declaration of Human Rights with 48
+      votes and none against. Eight states abstained, among them the Soviet Union, South Africa and Saudi
+      Arabia. It was not legally binding. The two treaties that were to follow were completed only in 1966
+      and came into force in 1976.
+    sources:
+      - citation: 'United Nations, "History of the Declaration"'
+        url: https://www.un.org/en/about-us/udhr/history-of-the-declaration
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Universal Declaration of Human Rights"'
+        url: https://en.wikipedia.org/wiki/Universal_Declaration_of_Human_Rights
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Drafting of the Universal Declaration of Human Rights"'
+        url: https://en.wikipedia.org/wiki/Drafting_of_the_Universal_Declaration_of_Human_Rights
+        accessed: 2026-12-24
+    codexLinks: [eleanor_roosevelt]
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
+    options:
+      - id: declare_it
+        label: 'A declaration first'
+        description: 'Vote for the thirty articles now, and leave the treaty for later.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what the United States did.'
+        outcomeText: >-
+          It is almost midnight when the vote is taken. Nobody is against it. Eleanor Roosevelt gets a
+          standing ovation, and the next morning the delegates go back to states in which hardly one of the
+          thirty articles is kept in full.
+        effects: { world.tension: -1 }
+        setFlags: [human_rights_declared]
+      - id: bind_us
+        label: 'Bind us too'
+        description: 'Finish the treaty now and sign it together with the declaration, with a court to which people may turn against their own state.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Australia proposed a court, and Washington wanted the declaration first.'
+        outcomeText: >-
+          The delegates work through Christmas, and the treaty is signed in Paris on the last day of the year. It passes in the Senate by a single vote, after three weeks of speeches. The first complaint that reaches the court comes from Alabama. Moscow does not sign, and
+          reads out the complaint on the radio every evening for a month.
+        effects: { USA.stability: -5, USA.freedom: 3, relations.SUN:USA: -4, relations.FRA:USA: 3 }
+        setFlags: [human_rights_court]
+      - id: leave_it_to_states
+        label: 'Leave it to the states'
+        description: 'Ask for more time. Every country has a constitution of its own, and nobody needs a world parliament.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in Washington there was a good deal of distrust of the project.'
+        outcomeText: >-
+          The vote is postponed, then referred to a committee, then to another one. Eleanor Roosevelt gives up the chair, and the small countries protest. The senators from the South are content, and so is Moscow. For once they want the same thing.
+        effects: { USA.stability: 2, relations.SUN:USA: 3, relations.FRA:USA: -3 }
+        setFlags: [human_rights_postponed]

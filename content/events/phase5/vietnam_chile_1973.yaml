@@ -89,6 +89,8 @@ events:
     location: { country: CHL, point: [-70.65, -33.45] }
     decider: USA
     inYourWorld:
+      - if: { flag: brazil_stayed_free }
+        text: 'In 1964 Washington kept Brazil''s generals in their barracks. The Brazilian ambassador is the first to ask what is different this time.'
       - if: { flag: indonesia_aid_dropped }
         text: In 1965 Washington refused to help Indonesia's generals in their campaign against the Communists, and the officials who argued for that distance now urge the same toward Chile's junta.
     requires: { not: { flag: chile_result_accepted } }

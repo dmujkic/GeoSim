@@ -8,6 +8,8 @@ events:
     title: Keeping the Contras alive
     summary: Congress is cutting off money for the rebels fighting Nicaragua's Sandinista government. Should Reagan's men find the money elsewhere?
     inYourWorld:
+      - if: { flag: argentina_named_in_public }
+        text: 'Argentina''s officers never trained the Contras, because Washington had condemned them in public in 1976. Others had to be found, and paid.'
       - if: { flag: sandinistas_helped_1979 }
         text: 'After 1979 Washington paid for a hospital in Nicaragua. Now it pays people who burn hospitals in the north. In Congress somebody has laid the two bills side by side.'
       - if: { flag: oas_force_proposed }

@@ -9,6 +9,9 @@ events:
     title: The prisoners
     summary: >-
       Men captured in Afghanistan are being flown to a camp at the American naval base at Guantánamo Bay in Cuba. President Bush must decide what they are: prisoners of war, criminals, or something without a name.
+    inYourWorld:
+      - if: { flag: nuremberg_german_courts }
+        text: 'After 1946 Washington left the trials of Nazi criminals to German courts. The lawyers in the White House are looking for an American precedent, and have found a military court of 1942.'
     context:
       whyNow: >-
         The first twenty arrived on 11 January. They live in open-air cages while a prison is built. The Justice Department says that the Geneva Conventions do not cover them. Secretary of State Colin Powell objects strongly.

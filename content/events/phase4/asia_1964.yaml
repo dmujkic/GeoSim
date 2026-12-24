@@ -81,6 +81,10 @@ events:
     title: War over Kashmir again
     summary: Pakistan's army has tried to take Kashmir by force, and India has struck back. Both sides have received American military supplies. What should Washington do?
     inYourWorld:
+      - if: { flag: dalai_lama_sent_on }
+        text: 'In 1959 Nehru let the Dalai Lama travel on to Switzerland. Three years later there was a border war with China all the same. In Delhi people still argue about what the gesture was worth.'
+      - if: { flag: tibet_government_recognised }
+        text: 'India has recognised a Tibetan government since 1959 and arms its fighters. Half of its army stands on the Chinese border and is missing in Kashmir.'
       - if: { flag: india_western_pact }
         text: 'India has belonged to a Western alliance since 1955. Both armies are Washington''s friends, and use its weapons against each other.'
     context:

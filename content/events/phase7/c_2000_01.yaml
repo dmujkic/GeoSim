@@ -10,6 +10,8 @@ events:
     summary: >-
       China is about to join the World Trade Organization. Every year since 1980 America has decided anew whether to trade with it on normal terms. President Clinton must decide whether to ask Congress to end that yearly judgement.
     inYourWorld:
+      - if: { flag: khmer_rouge_left_alone }
+        text: 'China supported the Khmer Rouge until they fell apart in 1982. In Congress photographs from Phnom Penh are being passed around, and the Chinese ambassador says that this was long ago.'
       - if: { flag: npc_asked_1989 }
         text: 'In 1989 China''s parliament was once really asked. It has been difficult to stop it since then. Before it approves the treaty on trade, it wants to read it.'
       - if: { flag: china_one_town_first }

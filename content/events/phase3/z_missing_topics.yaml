@@ -1,0 +1,252 @@
+# 0.35.0: topics that had no event of their own.
+events:
+  - id: rome_1957
+    type: anchor
+    window: { from: 1957-03, to: 1957-03 }
+    location: { point: [12.48, 41.89] }
+    decider: FRA
+    requires: { all: [{ flag: ecsc_founded }, { not: { flag: germany_neutral_1952 } }] }
+    title: 'Blank pages in Rome'
+    summary: >-
+      In Rome a treaty is lying ready for the six countries that already share their coal and steel. They
+      are to have one market for everything, and one policy for farmers. French industry is afraid of it.
+      Prime Minister Guy Mollet must decide whether France signs.
+    context:
+      whyNow: >-
+        France is losing its colonies one after another, and it counts for less alone than it used to. The Germans want to sell machines, and the
+        French want to sell wheat. London has offered something looser: free trade in industrial goods, and
+        nothing for farmers.
+      actors: ['Guy Mollet', 'Konrad Adenauer', 'Paul-Henri Spaak']
+      background: >-
+        The six negotiated for almost two years. France held out for its farmers and for its colonies, and
+        wanted a common authority for atomic energy. The coal and steel community has been at work since 1952.
+    historiansDebate: >-
+      Was the Treaty of Rome the beginning of a united Europe? The historian Tony Judt called it mostly a
+      declaration of good intentions. Others say that its court and its common market changed the continent
+      more than any army.
+    before: [schuman_plan, edc_vote, suez_crisis]
+    inShort: 'In March 1957 France, West Germany, Italy and the Benelux countries signed the Treaties of Rome. They created a common market, out of which the European Union grew.'
+    whatHappened: >-
+      France, West Germany, Italy, Belgium, the Netherlands and Luxembourg signed the treaties on the
+      European Economic Community and on Euratom on 25 March 1957. Because the printers were late, most of
+      the pages in the document were blank. The community began on 1 January 1958. In 1960 Britain and six
+      others founded a free trade area of their own. The community grew into the European Union.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1955–1957, Volume IV, "European Integration"'
+        url: https://history.state.gov/historicaldocuments/frus1955-57v04/ch2
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Treaty of Rome"'
+        url: https://en.wikipedia.org/wiki/Treaty_of_Rome
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "European Economic Community"'
+        url: https://en.wikipedia.org/wiki/European_Economic_Community
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "European Free Trade Association"'
+        url: https://en.wikipedia.org/wiki/European_Free_Trade_Association
+        accessed: 2026-12-24
+    codexLinks: [ecsc, jean_monnet, konrad_adenauer]
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
+    options:
+      - id: sign_in_rome
+        label: 'Sign'
+        description: 'One market, one tariff to the outside, and good prices for French farmers.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what France did.'
+        outcomeText: >-
+          Six governments sign a book with mostly blank pages, because the printers were not finished. In
+          the first years only officials notice that anything has changed. Then the lorries at the borders
+          notice it.
+        effects: { FRA.economy: 1, DEU.economy: 1, relations.DEU:FRA: 3 }
+        setFlags: [eec_founded]
+      - id: londons_offer
+        label: 'Take up London''s offer'
+        description: 'A large free trade area with Britain and the north, without a common authority.'
+        plausibility: speculative
+        plausibilityNote: 'Britain proposed such an area in 1956; France preferred the common market of the six.'
+        outcomeText: >-
+          Seventeen countries abolish their tariffs on machines and shoes. Nobody has to give up any power,
+          and nobody gets any. French farmers block the roads to Paris with beet. In Bonn they sell more
+          than ever, and in London they say that this is how one builds Europe.
+        effects: { FRA.stability: -4, FRA.economy: -1, GBR.economy: 3, DEU.economy: 2, relations.FRA:GBR: 10, relations.DEU:GBR: 5, relations.DEU:FRA: -5 }
+        setFlags: [free_trade_area_1957]
+      - id: only_the_atom
+        label: 'Only the atom'
+        description: 'Sign Euratom, and leave the common market in the drawer. French industry needs protection.'
+        plausibility: speculative
+        plausibilityNote: 'Euratom was the part that France wanted most; it signed both.'
+        outcomeText: >-
+          The six set up a common authority for reactors that are never built. The tariffs remain. Renault
+          and the wine growers are content, and the prime minister is praised in both chambers. In Bonn
+          Ludwig Erhard says that he can trade just as well without the French.
+        effects: { FRA.stability: 4, FRA.economy: -1, DEU.economy: -1, relations.DEU:FRA: -8, relations.DEU:GBR: 4 }
+        setFlags: [euratom_only_1957]
+
+  - id: tibet_1959
+    type: anchor
+    window: { from: 1959-03, to: 1959-03 }
+    location: { point: [91.9, 27.6] }
+    decider: IND
+    requires: { flag: prc_proclaimed }
+    title: 'A guest at the border'
+    summary: >-
+      Lhasa has risen against Chinese rule, and the army has shelled the crowd around the Dalai Lama's
+      summer palace. He is 23 years old and has crossed the mountains on foot and on horseback. Now he is
+      standing at India's border. Jawaharlal Nehru must decide how he is to be received.
+    context:
+      whyNow: >-
+        Nehru has so far avoided an open quarrel with China. Parliament and the newspapers want him
+        to help the Tibetans. Beijing has let him know that it regards everything that happens in Tibet as
+        its own affair.
+      actors: ['Jawaharlal Nehru', 'the Dalai Lama', 'Zhou Enlai']
+      background: >-
+        In 1951 China had incorporated Tibet and promised it self-government. In the east of the country
+        monasteries were bombed and land was seized, and since 1956 there had been fighting; the CIA
+        supplied some of the fighters. In a treaty of 1954 India recognised Tibet as a part of China.
+    historiansDebate: >-
+      Did India's hospitality lead to the war of 1962? Mao was furious about it. Many historians put more
+      weight on the disputed border and on a Chinese road through a region that India claimed.
+    before: [china_white_paper, bandung]
+    inShort: 'In March 1959 China''s army crushed an uprising in Tibet and killed thousands of people. The Dalai Lama fled to India, which gave him asylum. In 1962 China and India fought a short war over their border.'
+    whatHappened: >-
+      Nehru granted the Dalai Lama asylum, but did not recognise a government of his. Tens of thousands of
+      Tibetans followed him. Thousands had been killed in the uprising; the exact number is disputed. His
+      administration in exile has been in Dharamshala since 1960. Relations between India and China grew
+      worse, and in October 1962 China attacked and won a short war over the border.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1958–1960, Volume XIX, Document 367, March 26, 1959'
+        url: https://history.state.gov/historicaldocuments/frus1958-60v19/d367
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "1959 Tibetan uprising"'
+        url: https://en.wikipedia.org/wiki/1959_Tibetan_uprising
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Sino-Indian War"'
+        url: https://en.wikipedia.org/wiki/Sino-Indian_War
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "14th Dalai Lama"'
+        url: https://en.wikipedia.org/wiki/14th_Dalai_Lama
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Central Tibetan Administration"'
+        url: https://en.wikipedia.org/wiki/Central_Tibetan_Administration
+        accessed: 2026-12-24
+    codexLinks: [jawaharlal_nehru, dalai_lama, zhou_enlai]
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
+    options:
+      - id: shelter
+        label: 'Shelter, and no government'
+        description: 'Let him in as a religious guest who does not make politics on Indian soil.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what India did.'
+        outcomeText: >-
+          An officer receives him with a telegram from Nehru and a cup of tea. Schoolchildren wave. The
+          guest is asked to say little, and says a little more. Tens of thousands of Tibetans follow him over the passes. In Beijing the newspapers stop calling Nehru a friend.
+        effects: { IND.stability: 1, relations.CHN:IND: -12, world.tension: 1 }
+        setFlags: [dalai_lama_sheltered]
+      - id: recognise_him
+        label: 'Recognise his government'
+        description: 'Treat Tibet as an occupied country, and let help pass to its fighters.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Nehru ruled this out.'
+        outcomeText: >-
+          Parliament cheers. In the hills above Dehradun men in new boots are learning to use radios. Many of those who go back over the passes are killed. China
+          moves four divisions to the border, and India has two. In Washington they offer weapons before
+          anybody has asked for them.
+        effects: { IND.stability: 3, IND.economy: -3, IND.military: 2, relations.CHN:IND: -30, relations.IND:USA: 12, relations.CHN:USA: -3, world.tension: 4 }
+        setFlags: [tibet_government_recognised]
+      - id: ask_him_to_go_on
+        label: 'Ask him to travel on'
+        description: 'Give him a doctor and an aircraft to Switzerland. India has a long border and a small army.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The guest stays for twelve days. In the photograph at the airport he smiles, and the minister
+          beside him does not. The refugees who come after him are turned back or put in camps. Beijing sends thanks and a map of the border on which nothing has been
+          marked. In Parliament a member lays a white scarf on Nehru's desk, without a word.
+        effects: { IND.stability: -5, relations.CHN:IND: 12, relations.IND:USA: -4, world.tension: -1 }
+        setFlags: [dalai_lama_sent_on]
+
+  - id: sharpeville_1960
+    type: anchor
+    window: { from: 1960-04, to: 1960-04 }
+    location: { point: [27.87, -26.69] }
+    decider: GBR
+    title: 'Sharpeville'
+    summary: >-
+      In the South African township of Sharpeville the police have fired into a crowd that was protesting against the pass laws, and killed at least 69 people. Many were shot in the back. In New York the Security Council is to vote, and
+      Harold Macmillan must decide how Britain votes.
+    inYourWorld:
+      - if: { flag: human_rights_court }
+        text: 'Since 1948 there has been a court for human rights. South Africa has never recognised it. The lawyers in London have noticed that Britain did.'
+      - if: { flag: human_rights_postponed }
+        text: 'There is no declaration of human rights to which anyone could refer. The delegates from Africa and Asia have brought photographs.'
+    context:
+      whyNow: >-
+        South Africa is a member of the Commonwealth and a good customer. British firms have invested more
+        there than anyone else. Only in February Macmillan told the parliament in Cape Town that a wind of
+        change was blowing through the continent.
+      actors: ['Harold Macmillan', 'Hendrik Verwoerd', 'the families of Sharpeville']
+      background: >-
+        Since 1948 the government has been separating people by the colour of their skin, under the name of
+        apartheid. Black South Africans may not vote and must carry a pass book. Those who came to
+        Sharpeville on 21 March had left theirs at home and wanted to be arrested.
+    historiansDebate: >-
+      Could pressure from outside have ended apartheid sooner? Those who say so point to the frightened
+      markets of 1960. Others say that isolation only hardened the white voters. The ANC's president, Albert Luthuli, had asked the British for a boycott in 1959.
+    before: [ghana_independence, human_rights_1948]
+    inShort: 'In March 1960 South Africa''s police shot at least 69 people, by newer research 91, at a protest in Sharpeville. The UN condemned apartheid, and Britain abstained. The government banned the ANC, and apartheid lasted into the 1990s.'
+    whatHappened: >-
+      On 1 April 1960 the Security Council called on South Africa to abandon apartheid. Nine members voted
+      for it; Britain and France abstained. The police had counted 69 dead; newer research has found at
+      least 91. The government banned the ANC and the Pan-Africanist Congress. In 1961 South Africa left the
+      Commonwealth. Apartheid lasted for three more decades.
+    sources:
+      - citation: 'Hansard, House of Commons, 8 April 1960, "Union of South Africa (Racialist Policies)"'
+        url: https://api.parliament.uk/historic-hansard/commons/1960/apr/08/union-of-south-africa-racialist-policies
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Sharpeville massacre"'
+        url: https://en.wikipedia.org/wiki/Sharpeville_massacre
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "United Nations Security Council Resolution 134"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_134
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "International sanctions during apartheid"'
+        url: https://en.wikipedia.org/wiki/International_sanctions_during_apartheid
+        accessed: 2026-12-24
+    codexLinks: [harold_macmillan, nelson_mandela, apartheid]
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
+    options:
+      - id: abstain
+        label: 'Abstain'
+        description: 'Regret the dead, and say that the laws of South Africa are the business of South Africa.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Britain did.'
+        outcomeText: >-
+          The British delegate finds words that offend nobody and console nobody. The resolution is adopted.
+          In Johannesburg the share prices recover by the summer. In Accra and Delhi they have noted who
+          raised a hand and who did not.
+        effects: { GBR.stability: 0, relations.GBR:IND: -2, relations.GBR:GHA: -3 }
+        setFlags: [britain_abstained_1960]
+      - id: vote_and_stop_arms
+        label: 'Vote for it, and stop the arms'
+        description: 'Raise a hand in New York, and sell no more armoured cars.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative for 1960; Britain stopped most sales of arms in 1964.'
+        outcomeText: >-
+          The next shipment of armoured cars stays in Southampton. Money leaves South Africa for three
+          months, and the government offers talks about the pass laws. Then Paris delivers. In the
+          Commonwealth Macmillan is cheered, and in his own party they ask him about the shipyards.
+        effects: { GBR.economy: -2, GBR.stability: -2, relations.GBR:IND: 8, relations.GBR:GHA: 10, relations.GBR:USA: 2 }
+        setFlags: [britain_stopped_arms_1960]
+      - id: veto_it
+        label: 'Veto the resolution'
+        description: 'If the Council may judge the laws of a member, it will judge Britain''s colonies next.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; London did worry about this.'
+        outcomeText: >-
+          Britain rarely uses its veto, and this time everybody notices. Pretoria sends a telegram of thanks, which London would
+          rather not have received. In seven capitals the windows of British banks are broken. South Africa
+          stays in the Commonwealth, and Ghana and India announce that they are thinking about leaving it.
+        effects: { GBR.stability: 1, GBR.economy: 1, relations.GBR:IND: -15, relations.GBR:GHA: -20, relations.GBR:USA: -4, world.tension: 1 }
+        setFlags: [britain_vetoed_1960]

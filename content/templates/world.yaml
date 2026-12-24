@@ -613,11 +613,11 @@ templates:
     pairs: [[USA, SUN], [SUN, USA]]
     decider: "{c}"
     because:
-      - { var: "{c}.economy", lte: 62, off: 7 }
+      - { var: "{c}.economy", lte: 66, off: 5 }
     requires: { all: [{ not: { flag: atom_under_control } }, { not: { flag: soviet_union_dissolved } }, { not: { flag: salt_i } }, { var: world.nuclearRisk, gte: 20 }] }
     title: The bill for the missiles
     summary: >-
-      The generals in {capital} have asked for a new generation of missiles, and they have good reasons. The finance minister has a better one against it: there is no money. In your world {country} is poorer than anyone had expected at this date. {otherCapital} must not find out. {otherCapital} has probably found out.
+      The generals in {capital} have asked for a new generation of missiles, and they have good reasons. The finance minister has one against it, which is that there is not enough money. In your world {country} is poorer than anyone had expected at this date. {otherCapital} must not find out. {otherCapital} has probably found out.
     context:
       whyNow: >-
         A missile costs a great deal, and one day it has to be replaced without having been used. Factories in forty towns live from it. The old ones are still good, say the engineers, if one does not look too closely.

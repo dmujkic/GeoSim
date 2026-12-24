@@ -10,6 +10,10 @@ events:
       Talks to end white rule broke down in June, and the killing goes on. Nelson Mandela and President de Klerk meet
       again. Their two sides must agree on how the first constitution for all South Africans will be made.
     inYourWorld:
+      - if: { flag: south_africa_trade_stopped }
+        text: 'America cut off its trade with South Africa in 1977, let most of it come back, and restricted it again in 1986. The country has grown poorer, and on both sides of the table they know that there will be less to share out.'
+      - if: { flag: britain_vetoed_1960 }
+        text: 'South Africa never left the Commonwealth, because Britain protected it with a veto in 1960. Nelson Mandela has not forgotten, and mentions it politely to every British guest.'
       - if: { flag: sanctions_twice }
         text: 'From 1986 to 1991 there were two sets of American sanctions against South Africa, one from Congress and one from a president who did not like them. The bankers in Johannesburg can still recite both.'
       - if: { flag: sanctions_signed }
@@ -188,6 +192,14 @@ events:
       In Rwanda soldiers and militias are murdering the Tutsi, and anyone who stands in the way. The UN has a small force there, and
       its commander is asking for help. Washington must decide what the Security Council will do.
     inYourWorld:
+      - if: { flag: cambodia_blue_helmets }
+        text: 'In 1979 the UN sent soldiers to Cambodia and ended a genocide, late and with losses. Their commander has written to the Security Council this week. He is 71.'
+      - if: { flag: khmer_rouge_left_alone }
+        text: 'In 1978 Vietnam stopped at Cambodia''s border, and the Khmer Rouge went on murdering until 1982. By then a third of the people were dead. The advisers in Washington know the numbers.'
+      - if: { flag: nuremberg_german_courts }
+        text: 'After the one trial in Nuremberg Washington left everything else to Germany''s own courts. In Kigali the courts are empty.'
+      - if: { flag: nuremberg_joint_trial }
+        text: 'The four powers held a second trial together in Nuremberg, which ended in 1948. Since then a court for such crimes has been more than an idea. Somebody at the UN has asked who is collecting the evidence.'
       - if: { flag: somalia_reinforced }
         text: >-
           American soldiers are still dying in Mogadishu. In the White House nobody will say the words "another
