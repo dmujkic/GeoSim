@@ -74,10 +74,12 @@ events:
         setFlags: [algeria_early_talks]
 
   - id: u2_incident
+    slot: summer_1960
     type: anchor
     window: { from: 1960-05, to: 1960-05 }
     location: { country: SUN, point: [60.6, 56.84] }
     decider: USA
+    requires: { not: { flag: space_talks } }
     title: The U-2 is down
     summary: An American spy plane has been shot down over the Soviet Union, and its pilot is alive. The Paris summit is days away.
     inYourWorld:

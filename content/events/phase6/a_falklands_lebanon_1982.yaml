@@ -85,6 +85,10 @@ events:
     title: Back to Beirut?
     summary: Days after American Marines left Beirut, Lebanon's president-elect was murdered, and militiamen massacred Palestinian and Lebanese civilians, most of them Palestinians, in a refugee camp and the neighbouring Sabra district. Lebanon asks for the peacekeepers to return.
     inYourWorld:
+      - if: { flag: beirut_kept_its_word }
+        text: Lebanon's president went home on time in 1958. People in Beirut still speak of it as a time when agreements were kept.
+      - if: { flag: beirut_president_stayed }
+        text: Lebanon's president stayed on after 1958, under the eyes of the American fleet. The rifles that were hidden in the mountains then have long been in use.
       - if: { flag: geneva_revived }
         text: >-
           In your world Washington revived the Geneva conference in 1978, and Egypt and Israel never signed a

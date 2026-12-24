@@ -202,6 +202,13 @@ events:
     title: One India, and the bomb
     summary: >-
       In your world British India was never divided. More people live in it than in any other country, and it has no enemy next door except China. Does it need the bomb?
+    inYourWorld:
+      - if: { flag: india_lahore_premier }
+        text: A man from Lahore governed India in the eighties, and the sky did not fall. The scientists of all provinces work in one laboratory.
+      - if: { flag: india_took_turns }
+        text: India's two great parties have taken turns since 1984. Each asks what the other would do with a bomb in its two years.
+      - if: { flag: india_winter_of_lists }
+        text: After the winter of 1984, when mobs went about with lists, the west does not want Delhi alone to hold any key.
     context:
       whyNow: >-
         The treaty that bans all nuclear tests is open for signature. India's scientists say that they can be ready in weeks. The provinces, which guard their rights jealously, want to know who would hold the key.

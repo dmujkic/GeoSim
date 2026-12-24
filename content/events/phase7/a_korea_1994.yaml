@@ -100,6 +100,13 @@ events:
     summary: >-
       In your world Korea has been one communist state for more than forty years. Its old friends no longer send oil or grain, and the harvest is failing. The
       leadership must decide where to look for help.
+    inYourWorld:
+      - if: { flag: one_korea_torch }
+        text: The Olympic torch ran through Seoul in 1988, with journalists behind it. Some of them have kept the addresses, and are getting letters.
+      - if: { flag: one_korea_medals }
+        text: Seven athletes did not come home from the Games of 1988. They send parcels, and the parcels are opened and arrive half full.
+      - if: { flag: one_korea_stadium }
+        text: The stadium for a hundred and fifty thousand people is used for growing cabbages. It is the only field that is guarded.
     context:
       whyNow: >-
         Moscow and Beijing are short themselves, and want to be paid in hard money. Factories stand still for lack of power, and the food ration has been cut twice. In the

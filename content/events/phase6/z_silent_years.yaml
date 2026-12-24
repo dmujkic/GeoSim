@@ -1,0 +1,131 @@
+events:
+  - id: one_india_1984
+    slot: india_1984
+    type: variant
+    window: { from: 1984-12, to: 1984-12 }
+    location: { country: IND, point: [77.21, 28.61] }
+    decider: IND
+    requires: { not: { flag: india_partitioned } }
+    title: The prime minister from Lahore
+    summary: >-
+      More than nine hundred million people live in your undivided India, and they have voted. For the first time since 1947 the Congress party cannot govern alone. The second largest party comes from the west, and most of its members are Muslims. It would join a government, if it may name the prime minister. In Delhi some people are sharpening knives and others pencils. Congress must give its answer by Sunday.
+    inYourWorld:
+      - if: { flag: bengal_terms_1971 }
+        text: Bengal has had five of its six points since 1971. Its members of parliament would vote for the man from Lahore, and have a seventh point with them.
+      - if: { flag: bengal_voted_1971 }
+        text: Bengal voted in 1971 on whether to stay, and stayed. Its members say that whoever stays also wants to govern once.
+      - if: { flag: bengal_under_governor }
+        text: The war in the marshes of Bengal ended only in 1977. Its members sit in parliament with their arms crossed, and count who had voted for the governor.
+      - if: { flag: india_many_languages }
+        text: Speeches in parliament have been translated into fourteen languages since 1959. The interpreters were the first to notice that the two parties want almost the same.
+    context:
+      whyNow: >-
+        One Indian in four is a Muslim. Ministers, judges and generals have been Muslims, but the head of the government never. For forty years it was said that the time was not ripe. The date for when it would be was always left open.
+      actors: [the leaders of the Congress party, the leader of the western party, the governments of Punjab and Bengal, the newspapers, the voters]
+    historiansDebate: >-
+      This is a speculative variant. Would an undivided India have spared its people the great killing of 1947, or only spread it over the years? Some historians think that the bargain of 1946 could have worked. Others believe that a state in which every office is counted by religion would have been paralysed.
+    whatHappened: >-
+      This did not happen: British India was divided in August 1947. Between 12 and 20 million people were driven from their homes or fled, and estimates of the dead run from several hundred thousand to two million. India and Pakistan have fought several wars since.
+    sources:
+      - citation: 'Wikipedia, "Partition of India"'
+        url: https://en.wikipedia.org/wiki/Partition_of_India
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "1946 Cabinet Mission to India"'
+        url: https://en.wikipedia.org/wiki/1946_Cabinet_Mission_to_India
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: accept_the_man
+        label: Accept him
+        description: Join his government, and keep the ministries of the interior and of railways.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          He takes the oath in Urdu and repeats it in Hindi, and those who listen closely notice no difference. There are two bad nights in the north, and the new prime minister stands in the street himself on the second. After a year the newspapers write about the price of onions again.
+        effects: { IND.stability: 3, IND.freedom: 6, IND.economy: 2, world.tension: -1 }
+        setFlags: [india_lahore_premier]
+      - id: take_turns
+        label: Take turns
+        description: Two years for them, two for us, and a contract with a stamp.
+        plausibility: speculative
+        plausibilityNote: Speculative; coalitions elsewhere have since divided a term in this way.
+        outcomeText: >-
+          The contract has ninety pages, and seventy of them are about the day of the handover. When it comes it lasts for eleven minutes. Both sides had ordered a band. Since then the country has known that power can be handed back, and that is not a small thing to know.
+        effects: { IND.stability: 6, IND.freedom: 4, world.tension: -1 }
+        setFlags: [india_took_turns]
+      - id: vote_again
+        label: Have them vote again
+        description: Dissolve parliament, and warn the voters against the man from Lahore.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The warning works in the way that such warnings do. In the winter mobs move through quarters in four cities with lists of names. Congress wins the second election. The ministers visit the burnt streets with handkerchiefs before their faces, and nobody there gives them a chair.
+        effects: { IND.stability: -13, IND.freedom: -5, IND.economy: -4, world.tension: 2 }
+        setFlags: [india_winter_of_lists]
+
+  - id: one_korea_1988
+    slot: korea_1988
+    type: variant
+    window: { from: 1988-06, to: 1988-06 }
+    location: { country: PRK, point: [125.75, 39.03] }
+    decider: PRK
+    requires: { flag: korea_unified_north }
+    title: The Games on the other side of the sea
+    summary: >-
+      The Olympic Games open in Nagoya in September, two hours by ship from your united Korea. Kim Il Sung is 76. His son Kim Jong Il already signs most of the papers. The Japanese would like to carry the torch through Pusan and Seoul, with two thousand journalists behind it. In Pyongyang they are discussing what the journalists would see.
+    inYourWorld:
+      - if: { flag: one_korea_steel }
+        text: The steel for the stadium in Nagoya comes from Pusan. The workers there would like to see what became of it.
+      - if: { flag: one_korea_self_reliant }
+        text: Korea has needed nobody since 1972, as a sign in every station says. In the south people know the medal table of the last Games by heart all the same, from the radio.
+      - if: { flag: one_korea_families }
+        text: The ship with the relatives from Osaka has come every week since 1972. The passengers have already brought the programme with them.
+      - if: { flag: gorbachev_leader }
+        text: In Moscow the newspapers have begun to write what they think. Since then they have been delivered late in Pyongyang.
+    context:
+      whyNow: >-
+        Moscow has let it be known that oil will cost what it costs from the nineties on. The students of Seoul have been asking for a second newspaper. It is the first summer in which nobody has denied it.
+      actors: [Kim Il Sung, Kim Jong Il, the students of Seoul, the athletes, the organisers in Nagoya]
+    historiansDebate: >-
+      This is a speculative variant. In history the Games came to Seoul and helped to push South Korea's generals towards free elections, because the world was watching. Could a torch have done the same to Kim Il Sung's state? Few would have bet on it.
+    whatHappened: >-
+      This did not happen: Korea stayed divided, and in 1981 Seoul was given the Games of 1988 over Nagoya. North Korea demanded a share in them, and stayed away when the talks failed. It was joined by Cuba, Ethiopia and a few others. South Korea had elected its president freely in December 1987.
+    sources:
+      - citation: 'Wikipedia, "1988 Summer Olympics"'
+        url: https://en.wikipedia.org/wiki/1988_Summer_Olympics
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Kim Jong Il"'
+        url: https://en.wikipedia.org/wiki/Kim_Jong_Il
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "13th World Festival of Youth and Students"'
+        url: https://en.wikipedia.org/wiki/13th_World_Festival_of_Youth_and_Students
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: let_it_run
+        label: Let the torch run
+        description: Pusan, Daegu, Seoul, Pyongyang, with journalists, and with fresh paint only where it was planned anyway.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          In Seoul the runners cannot get through for people. Nobody shouts anything. A journalist asks an old man what he is thinking of, and the old man tells him, for an hour. Afterwards two of the students are arrested, and are released again when the photographs appear abroad.
+        effects: { PRK.freedom: 9, PRK.stability: -4, PRK.economy: 2, relations.JPN:PRK: 15, world.tension: -2 }
+        setFlags: [one_korea_torch]
+      - id: only_the_team
+        label: Send only the athletes
+        description: No torch, but the largest team that Korea has ever had, with two guards for each runner.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          Korea wins eleven gold medals and loses seven athletes, who are not at the airport when the aircraft takes off. In the evening news there are eleven medals. The parents of the seven are asked to move to a village in the north.
+        effects: { PRK.stability: 2, PRK.freedom: -3, relations.JPN:PRK: 3 }
+        setFlags: [one_korea_medals]
+      - id: own_games
+        label: Hold your own games
+        description: Invite the youth of the world to Pyongyang, and build a stadium that is larger.
+        plausibility: speculative
+        plausibilityNote: Speculative; the North did hold a world festival of youth in 1989, with a new stadium for it.
+        outcomeText: >-
+          The stadium has a hundred and fifty thousand seats, and they are full, because everyone was given a number. Guests come from ninety countries and are shown the metro. The whole costs as much as a year's oil. The son is praised for it, and the father asks how much is left.
+        effects: { PRK.economy: -9, PRK.stability: 1, PRK.freedom: -1 }
+        setFlags: [one_korea_stadium]
