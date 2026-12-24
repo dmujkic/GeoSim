@@ -37,6 +37,10 @@ transition:
     - if: { all: [{ flag: india_partitioned }, { var: PAK.government, eq: civilian government }] }
       effects: { PAK.freedom: -15, PAK.stability: 12 }
       setCountry: { PAK: { government: military rule } }
+    # Where South Africa could not mediate in 1997, the rebels took Kinshasa all the same (never in history).
+    - if: { all: [{ flag: apartheid_held_1992 }, { var: COD.government, eq: military rule }] }
+      effects: { COD.stability: -5, COD.economy: -4 }
+      setCountry: { COD: { government: Kabila's presidency, alignment: nonaligned, alignmentStrength: 30 } }
     # Rwanda rebuilt its towns and offices after the genocide, under a government that allowed little opposition.
     - if: { flag: rwanda_genocide }
       effects: { RWA.stability: 25, RWA.economy: 6, RWA.freedom: 6 }
