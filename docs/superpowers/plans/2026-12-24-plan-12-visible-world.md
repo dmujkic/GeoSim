@@ -1,0 +1,60 @@
+# Plan 12: A world you can see, more to choose, the last big worlds
+
+**Asked for by the owner on 2026-12-24:** of the five proposals after plan 11, first the visible world, then more options in the older events, then the remaining gaps of "Living history". Short games and goals come later.
+
+**Status:** draft, waits for the owner's word. Baseline: `main` at content 0.25.0, 362 events.
+
+## Where the game stands (measured on 0.25.0)
+
+- **The map** colours countries by bloc and marks the crisis and the ones to come. It does not show what a decision changed: no wars, no countries in trouble, no before and after. 183 options change a country's government or side, 37 start a war and 56 end one.
+- **The family tree** stands only in the report at the end of a phase.
+- **123 events have two options**, 80 of them events of history. By phase (history's / the game's own): 1945–49 3/6, 1950–55 3/5, 1956–62 8/9, 1963–72 17/5, 1973–79 19/5, 1980–91 29/9, 1992–2001 1/4. Five events have only one.
+- **Four worlds have no story of their own.** How often they come up, with random choices and with 70 per cent of history's:
+
+| World | Random | 70% history |
+|---|---|---|
+| No Israel | 64% | 28% |
+| No NATO | 44% | 20% |
+| Korea united by the South | 3% | 8% |
+| The atom under international control | never: no choice leads there | never |
+
+- With random choices 44 to 57 per cent of history's events of 1956–1991 still happen (aim: a third).
+
+## How
+
+### 1. The visible world
+- **After a decision** the map shows what changed: countries that change sides fade from one colour to the other, a changed government or a new war gets a mark, and the view moves there. A line in words says the same, for everyone who does not see the map or the colours.
+- **Wars and countries in trouble** are drawn on the map all the time: a sign for a war, another for a country close to collapse. Few signs, each in the legend.
+- **The family tree grows during the game:** a button in the top bar opens the tree so far.
+- Animations respect the system's setting for reduced motion. Everything stays usable by keyboard and at phone size.
+
+### 2. A third option
+- Each new option is one that was really discussed, with a source, or is honestly marked "What if". Where history offered only two ways, two stay: a false third is worse than none.
+- Each has its own outcome, costs, and at least one consequence later. No dead ends (`content:check` reports them).
+- Aim: at least 100 of the 123 events.
+
+### 3. The last big worlds
+- **No NATO:** who defends Western Europe, a German army without an alliance, the bomb in European hands, 1989 without two blocs.
+- **No Israel, or another map of Palestine:** the most sensitive line in the game. Both peoples' losses are named, no people's existence is a mistake to be corrected, and neither side is the winner of a puzzle. It gets a third checker who looks only at fairness.
+- **The atom under international control:** needs a new way in, in 1946; no choice leads there today. Then inspectors, a cheat, and a world with reactors and without an arms race.
+- **Korea united by the South:** rare, so only two events for the years without any (1955–1991).
+- **Causes:** each of these releases also gives causes to history's events of 1956–1991 that have none.
+
+## Order
+
+| Release | Content |
+|---|---|
+| **0.26.0** | The visible world |
+| **0.27.0** | A third option, 1945–1972 |
+| **0.28.0** | A third option, 1973–2001 |
+| **0.29.0** | No NATO; Korea united by the South; more causes |
+| **0.30.0** | No Israel; the atom under international control; more causes |
+
+Each release goes through the steps of plan 11: sources, draft, two independent fact-checks with a re-check, simulated games, all tests, saves of the last release, and the owner's word before a pull request.
+
+## Risks
+
+- **Too much on the map.** Hence few signs, and a look at real screenshots on a phone before the release.
+- **Third options that nobody would choose.** Each is measured against the others: none may be better or worse in everything.
+- **Longer games.** Third options add reading. The short games of the later plan answer that.
+- **Old saves** are believed, as since 0.22.0.
