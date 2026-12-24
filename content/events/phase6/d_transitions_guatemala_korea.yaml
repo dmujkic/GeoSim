@@ -239,9 +239,9 @@ events:
         setFlags: [korea_martial_law_1987]
       - id: let_parliament_choose
         label: 'Let parliament choose'
-        description: 'Write a new constitution in which a freely elected parliament appoints a prime minister, and nobody is president in earnest.'
-        plausibility: real
-        plausibilityNote: 'Chun''s party did propose a cabinet system in 1986; the opposition insisted on a direct vote for the president.'
+        description: 'Write a new constitution in which a freely elected parliament appoints a prime minister, with a president who has only ceremonial duties.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative for June 1987; Chun''s party had wanted such a system the year before, and the opposition had insisted on a direct vote for the president.'
         outcomeText: >-
           The students call it a trick, and go on marching for two more weeks, and then they read it. In the election nobody wins, and so everybody has to talk. Seoul has four governments in five years. The generals had always said that this would happen. They had not thought that people would like it.
         effects: { KOR.stability: -3, KOR.economy: -1, relations.KOR:USA: 2 }

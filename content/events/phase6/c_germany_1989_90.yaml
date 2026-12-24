@@ -108,15 +108,15 @@ events:
           the Wall wonder what they will do when the crowds come to them.
         effects: { DDR.stability: -15, DDR.freedom: -5, world.tension: 3, SUN.stability: -2, relations.DDR:DEU: -10 }
         setFlags: [gdr_borders_sealed]
-      - id: with_a_stamp
-        label: 'Let them go, with a stamp'
-        description: 'Everyone may travel from tomorrow on, but only with a visa from the police station.'
+      - id: one_far_gate
+        label: 'Open one gate in the south'
+        description: 'Let those who want to leave for good drive out near Schirnding in Bavaria, through a single crossing, and keep the Wall shut.'
         plausibility: real
-        plausibilityNote: 'This was the plan of 9 November; a spokesman read it out too early and said that it applied at once.'
+        plausibilityNote: 'The Politburo planned such a special crossing at first; the officials who had to write the rules thought it could not be done.'
         outcomeText: >-
-          The rule is read out calmly, with a date and opening hours. In the morning people stand before every police station from Rostock to Suhl, and the officials run out of ink before noon. On the third day nobody looks at the stamps any more. On the fourth somebody brings a hammer. In Prague, too, the government is gone before Christmas.
-        effects: { world.tension: -5, DDR.stability: -11, DDR.freedom: 15, DDR.alignmentStrength: -15, SUN.stability: -3, relations.DDR:DEU: 14, relations.SUN:USA: 5 }
-        setFlags: [wall_by_stamp, berlin_wall_open]
+          By the second morning the queue of cars reaches back to Dresden. Bavarian farmers sell soup along the road. In Berlin people come to the Wall and ask why one has to drive three hundred kilometres to cross a street. After six days nobody at the checkpoints has an answer, and the bars go up. In Prague, too, the government is gone before Christmas.
+        effects: { world.tension: -4, DDR.stability: -17, DDR.freedom: 15, DDR.alignmentStrength: -18, SUN.stability: -3, relations.DDR:DEU: 14, relations.SUN:USA: 4 }
+        setFlags: [wall_by_schirnding, berlin_wall_open]
         later: [{ in: 1m, effects: { CSK.freedom: 50, CSK.stability: -5, CSK.alignmentStrength: -40 }, setCountry: { CSK: { government: democracy } } }, { in: 20m, setCountry: { CSK: { alignment: west, alignmentStrength: 25 } } }, { in: 4m, effects: { DDR.freedom: 40, DDR.alignmentStrength: -30 }, setCountry: { DDR: { government: democracy } } }]
 
   - id: german_unification
@@ -131,8 +131,8 @@ events:
       East Germans have voted for parties that want unification, and Chancellor Kohl is coming to the Caucasus to settle the last
       question: may a united Germany stay in NATO? Gorbachev must give an answer.
     inYourWorld:
-      - if: { flag: wall_by_stamp }
-        text: 'The Wall was opened by regulation, with a stamp and opening hours, and lasted for four days after that. Many people have kept the stamp. In the Caucasus Kohl shows one round.'
+      - if: { flag: wall_by_schirnding }
+        text: 'Last November East Berlin opened one gate in the far south, and the queue reached back to Dresden. Kohl likes to tell the story. One cannot open a country a little, he says.'
       - if: { flag: nuclear_talks_1980s }
         text: >-
           The emergency talks that pulled the superpowers back from the nuclear brink in the 1980s left a habit of
@@ -231,7 +231,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative; people still argue about what was said in 1990 about growth to the east, but nothing of the kind was signed.'
         outcomeText: >-
-          The Americans say that nobody plans anything of the kind. Then one can write it down, says Gorbachev. The lawyers need three nights. The sentence says that no such step is intended, which is less than it sounds like. In October Germany is united, and the paper goes into a safe in Moscow, in a good frame.
+          The Americans say that nobody plans anything of the kind. Then one can write it down, says Gorbachev. The lawyers need three nights. The sentence says that no such step is intended, which is less than it sounds like. In October Germany is united, and the paper goes into a safe in Moscow.
         effects: { world.tension: -4, world.nuclearRisk: -2, SUN.stability: -3, relations.DEU:SUN: 13, relations.SUN:USA: 3 }
         setFlags: [nato_paper_1990]
         later: [{ in: 3m, setFlags: [germany_unified], clearFlags: [germany_divided], effects: { DEU.economy: -3, DEU.stability: 3, DDR.stability: 30, DDR.economy: 25, DDR.freedom: 10 }, setCountry: { DDR: { government: "part of united Germany", alignment: west, alignmentStrength: 80 } } }]

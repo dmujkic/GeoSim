@@ -74,10 +74,10 @@ events:
       - id: ask_the_neighbours_for_help
         label: 'Ask abroad for help'
         description: 'Say little, but ring up Stockholm and Bonn tonight and ask how one puts out burning graphite.'
-        plausibility: real
-        plausibilityNote: 'Soviet diplomats did ask in Bonn and Stockholm about graphite fires in the first days, quietly.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as the first step; foreign doctors did come to Moscow within days.'
         outcomeText: >-
-          The Swedes and the Germans do not know either, but they ring up everybody who might. By the end of the week an American doctor is operating in a Moscow hospital. At home the people hear of the accident from foreign radio stations, and wonder why Stockholm was told before Kiev.
+          The Swedes and the Germans do not know either, but they ring up everybody who might. By the end of the week an American doctor is treating the firemen in a Moscow hospital. At home the people hear of the accident from foreign radio stations, and wonder why Stockholm was told before Kiev.
         effects: { SUN.stability: -6, SUN.economy: -3, relations.SUN:USA: 4, relations.DEU:SUN: 6, SUN.freedom: 1 }
         setFlags: [chernobyl_help_asked, chernobyl_disaster]
 

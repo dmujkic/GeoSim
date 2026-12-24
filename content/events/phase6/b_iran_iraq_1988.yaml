@@ -101,4 +101,5 @@ events:
         effects: { world.tension: -2, IRN.stability: 4, IRQ.stability: -2, relations.IRN:IRQ: 4 }
         setFlags: [iran_war_guilt_found, iran_iraq_ceasefire]
         endWar: iran_iraq_war
+        addCasualties: { iran_iraq_war: 405000 }
 

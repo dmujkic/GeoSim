@@ -158,7 +158,7 @@ events:
       India has tested five nuclear devices. Pakistan has its own, ready to be flown to a mountain in Balochistan. Prime Minister Nawaz Sharif is told by Washington to hold back, and by his people not to.
     inYourWorld:
       - if: { flag: pakistan_judges_ruled }
-        text: 'Judges governed Pakistan for a year after Zia''s death, and have never quite got used to stopping. The Prime Minister has two cases before them. A bang in the mountains would be heard in the courtroom too.'
+        text: 'Judges governed Pakistan for a year after Zia''s death, and have never quite got used to stopping. They have two of the government''s laws before them. A bang in the mountains would be heard in the courtroom too.'
     context:
       whyNow: >-
         Indian politicians have sharpened their tone since the tests. President Clinton has sent envoys and offers a large package of aid if Pakistan does not follow. Sharif's advisers point out how little the sanctions seem to trouble
@@ -271,12 +271,12 @@ events:
         effects: { IND.stability: 3, relations.IND:USA: 10, relations.CHN:IND: 8, world.nuclearRisk: -5, world.tension: -2 }
         setFlags: [one_india_no_bomb]
       - id: leave_it_in_the_drawer
-        label: 'Leave it in the drawer'
+        label: 'Keep the parts ready'
         description: 'Build everything that is needed, put nothing together, and answer no questions about it.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; India did keep such a silence for many years after its test of 1974.'
         outcomeText: >-
-          The screws lie in Bombay and the cores in Trombay, which is the same city, but nobody says so. The minister smiles when he is asked. Beijing takes the smile for a yes, and Washington takes it for a no. It is the cheapest army that India has ever had, and it consists of a smile.
+          The screws lie in Bombay and the cores in Trombay, which is the same city, but nobody says so. The minister smiles when he is asked. Beijing takes it for a yes, and Washington takes it for a no. It is the cheapest army that India has ever had.
         effects: { IND.stability: 1, IND.economy: -1, relations.CHN:IND: -6, relations.IND:USA: -2, world.nuclearRisk: 1, world.tension: 0 }
         setFlags: [one_india_drawer]
 

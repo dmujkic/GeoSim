@@ -82,10 +82,10 @@ events:
       - id: without_two_of_them
         label: 'Talk, but not with everybody'
         description: 'Sit down with Solidarity, if it leaves its two most hated advisers at home.'
-        plausibility: real
-        plausibilityNote: 'The party did object to Jacek Kuroń and Adam Michnik; Wałęsa insisted on them.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative for these weeks; in the autumn of 1988 the party had objected to Jacek Kuroń and Adam Michnik, and Wałęsa had insisted on his own list.'
         outcomeText: >-
-          Wałęsa says that he chooses his own guests, and has two empty chairs put at the table. The newspapers photograph the chairs. After three weeks the interior minister asks, a little tired, whether the two gentlemen would like to sit down. The spring is lost, but the vote takes place in the autumn.
+          Wałęsa says that he chooses his own guests, and has two empty chairs put at the table. The newspapers photograph the chairs. After three weeks the interior minister asks, a little tired, whether the two gentlemen would like to sit down. Three weeks are lost, and the vote takes place in June all the same.
         effects: { POL.freedom: 6, POL.stability: -2, relations.POL:USA: 3, world.tension: 0 }
         setFlags: [two_empty_chairs, poland_round_table]
         later: [{ in: 7m, setFlags: [poland_solidarity_government], effects: { POL.freedom: 30, POL.alignmentStrength: -40, SUN.stability: -2, "relations.POL:USA": 10 }, setCountry: { POL: { government: "Solidarity-led coalition" } } }, { in: 30m, setCountry: { POL: { alignment: west, alignmentStrength: 25 } } }]

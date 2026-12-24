@@ -149,9 +149,9 @@ events:
         plausibilityNote: 'Speculative in this world; a hundred for each side was also discussed at Reykjavík.'
         outcomeText: >-
           It takes until the next summer, because each side counts the other's hundred twice. The missiles in Europe are cut up. In Siberia and in Alaska a few remain, with a fence and a visitors' book. Gorbachev has been in office for eighteen months and has something to show.
-        effects: { world.tension: -2, world.nuclearRisk: -2, relations.SUN:USA: 7, SUN.economy: -1 }
+        effects: { world.tension: -2, relations.SUN:USA: 5, SUN.economy: -1 }
         setFlags: [late_arms_hundred]
-
+        later: [{ in: 8m, effects: { world.tension: -3, world.nuclearRisk: -3, "relations.SUN:USA": 6 } }]
   - id: old_guard_afghanistan_1988
     slot: old_guard_afghanistan_1988
     type: variant
@@ -252,12 +252,12 @@ events:
       workers are striking again. Warsaw and other capitals ask Moscow what they may do.
     inYourWorld:
       - if: { flag: bloc_got_the_bill }
-        text: 'Since January Moscow has been selling its allies oil at the world''s price. The allies have found out what the friendship was worth, to the barrel.'
+        text: 'Since January Moscow has been selling its allies oil for dollars only. The allies have found out what the friendship was worth, to the barrel.'
       - if: { flag: bloc_held_by_force_1989 }
         text: >-
           Last year Moscow warned that it would defend every communist government by force. The strikes were
           broken, but the West cut its credits and the shops are emptier than ever.
-      - if: { flag: bloc_slow_reform_1989 }
+      - if: { all: [{ flag: bloc_slow_reform_1989 }, { not: { flag: bloc_got_the_bill } }] }
         text: >-
           Last year Moscow let its allies try cautious economic reforms. Prices have been freed, wages have not
           kept up, and the workers blame the party.
