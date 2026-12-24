@@ -81,11 +81,10 @@ events:
           A few Politburo members, especially Kruczek, wanted to stop negotiating and impose martial law at once,
           relying on Stachura's claim that the security forces could quickly crush the strike in Gdańsk.
         outcomeText: >-
-          Commandos land in the shipyard at dawn, and thousands are arrested. Strikes spread along the coast before
-          they are crushed, with deaths on both sides of the gates. Order returns, enforced, and the West
-          protests.
-        effects: { POL.freedom: -10, POL.stability: -15, POL.economy: -3, world.tension: 4, relations.POL:USA: -15 }
+          Commandos land in the shipyard at dawn, and thousands are arrested. Strikes spread along the coast before they are crushed, with deaths on both sides of the gates. By the winter the cranes are turning again. The party has shown that it can still do this, and Moscow stops telephoning every day.
+        effects: { POL.freedom: -10, POL.stability: -10, POL.economy: -2, POL.alignmentStrength: 5, world.tension: 3, relations.POL:USA: -15, relations.POL:SUN: 5 }
         setFlags: [gdansk_crushed_1980]
+        later: [{ in: 10m, effects: { POL.stability: 8 } }]
       - id: money_not_a_union
         label: 'Raise their pay'
         description: 'Give the strikers everything that costs money, and nothing that is called free.'

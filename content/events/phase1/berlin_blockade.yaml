@@ -63,8 +63,9 @@ events:
         proposedBy: Lucius D. Clay
         plausibility: real
         plausibilityNote: General Clay argued for this; he put the chance of war at about 25 per cent, which Truman judged too high.
-        outcomeText: Soviet troops block the road. Neither side fires, but tension soars.
-        effects: { world.tension: 8, world.nuclearRisk: 5, DEU.alignmentStrength: 10 }
+        outcomeText: >-
+          The first convoy stands for nine hours before a barrier, engines running. Then the barrier goes up, and nobody can say who gave the order. The lorries reach Berlin. For some weeks every journey is a test of nerves, and in both capitals the generals sleep in their offices.
+        effects: { world.tension: 6, world.nuclearRisk: 4, DEU.alignmentStrength: 12, DEU.stability: 3, USA.stability: 2, relations.SUN:USA: -10 }
         setFlags: [berlin_convoy]
         branches:
           - if: { var: relations.SUN:USA, lte: -25 }
@@ -72,6 +73,7 @@ events:
               With relations already this bad, Soviet troops open fire on the convoy. Shots are exchanged before both
               sides pull back, and the world comes close to war.
             effects: { world.tension: 10, world.nuclearRisk: 8 }
+        later: [{ in: 8m, effects: { world.tension: -4, world.nuclearRisk: -2 } }]
       - id: withdraw
         label: Negotiate a withdrawal from Berlin
         description: Accept that Berlin cannot be held and negotiate an exit.

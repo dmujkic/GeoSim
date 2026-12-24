@@ -130,8 +130,9 @@ events:
         label: Hold on by force
         description: Send troops and declare emergencies wherever revolts break out.
         plausibility: speculative
-        outcomeText: The revolts are contained, at a heavy cost in money, lives and Britain's reputation.
-        effects: { GBR.economy: -4, GBR.stability: -3, world.tension: 2 }
+        outcomeText: >-
+          The revolts are contained. In two colonies the rebels run out of food and in a third out of friends, and governors who had packed unpack again. The price is paid in money, in villages moved behind wire, and in the lives of people whose names London does not learn.
+        effects: { GBR.economy: -3, GBR.stability: 2, world.tension: 1, world.decolonization: -3 }
         setFlags: [empire_hold_on]
       - id: timetable
         label: Set timetables for independence

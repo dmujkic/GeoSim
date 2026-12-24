@@ -269,7 +269,7 @@ events:
         plausibility: real
         plausibilityNote: On 23 November 1958 Norstad wrote that "we must draw the line now"; Dulles called the views of Norstad and the Joint Chiefs rather extreme.
         outcomeText: >-
-          Convoys roll with armoured escorts. Moscow blinks, for now, but both sides' nuclear forces are on
-          alert.
-        effects: { world.tension: 6, world.nuclearRisk: 5, relations.SUN:USA: -10 }
+          Convoys roll with armoured escorts, and both sides' nuclear forces are on alert. For ten days nobody drives a metre further than he must. Then Khrushchev finds that his date was never meant as an ultimatum. It is not mentioned again that year.
+        effects: { world.tension: 5, world.nuclearRisk: 4, DEU.alignmentStrength: 6, USA.stability: 3, relations.SUN:USA: -8 }
         setFlags: [berlin_show_of_force]
+        later: [{ in: 6m, effects: { world.tension: -5, world.nuclearRisk: -3 } }]

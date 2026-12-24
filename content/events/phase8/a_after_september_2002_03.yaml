@@ -191,12 +191,11 @@ events:
         plausibility: real
         plausibilityNote: A limited strike of this kind was planned for 14 January 2002. The plan for June was larger.
         outcomeText: >-
-          The aircraft are back within the hour. Pakistan's fly the next morning. For nine days two air forces and the artillery fight over one valley, and in Delhi and Karachi people who can afford it leave the city. Then both sides say that they have won, and the dead are counted in the villages.
-        effects: { IND.stability: -5, IND.economy: -6, PAK.stability: -10, PAK.economy: -8, relations.IND:PAK: -20, relations.IND:USA: -10, world.tension: 7, world.nuclearRisk: 9 }
+          The aircraft are back within the hour. Pakistan's fly the next morning, and for four days two air forces and the artillery fight over one valley. Then Washington gets both to stop, and both say that they have won. Some hundreds of soldiers and villagers are dead. The camps have moved, and for some years they are not where one can see them.
+        effects: { IND.stability: 4, IND.economy: -3, PAK.stability: -7, PAK.economy: -5, relations.IND:PAK: -20, relations.IND:USA: -5, world.tension: 6, world.nuclearRisk: 7 }
         setFlags: [kashmir_strike_2002]
-        startWar: { id: kashmir_war_2002, sides: [[IND], [PAK]], casualties: 9000 }
-        later:
-          - { in: 1m, endWar: kashmir_war_2002 }
+        startWar: { id: kashmir_war_2002, sides: [[IND], [PAK]], casualties: 900 }
+        later: [{ in: 1m, endWar: kashmir_war_2002, effects: { world.tension: -4, world.nuclearRisk: -4 } }]
       - id: talk_first
         label: Call the army home and offer talks
         description: Take Musharraf at his word, and begin with buses, trade and the line in Kashmir.

@@ -150,8 +150,9 @@ events:
         label: Fight to hold on
         description: Send troops and declare emergencies to keep the colonies.
         plausibility: speculative
-        outcomeText: The fighting spreads. Moscow and Beijing arm the rebels, and the cost mounts.
-        effects: { world.decolonization: -3, GBR.economy: -6, GBR.stability: -4, world.tension: 4 }
+        outcomeText: >-
+          In Malaya it works: the rebels are cut off, village by village. Elsewhere the fighting spreads, because Moscow and Beijing arm the other side. London holds what it wants to hold, and pays for it every month.
+        effects: { world.decolonization: -4, GBR.economy: -5, GBR.stability: 1, world.tension: 3 }
         setFlags: [empire_fights_on]
         branches:
           - if: { flag: empire_hold_on }

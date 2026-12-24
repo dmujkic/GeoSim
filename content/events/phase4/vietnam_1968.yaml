@@ -53,8 +53,8 @@ events:
         plausibility: real
         plausibilityNote: After Tet American generals, believing the North could be defeated, asked for additional troops for an offensive.
         outcomeText: >-
-          More troops sail for Vietnam. The protests swell, the war widens, and victory still does not come.
-        effects: { world.tension: 5, USA.stability: -8, USA.economy: -4, relations.SUN:USA: -5 }
+          More troops sail for Vietnam. By the autumn the Viet Cong in the South have lost more men than they can replace, and Saigon governs provinces that it had given up. The coffins come home faster too, and the campuses are full. The army is winning a war that the country no longer wants to win.
+        effects: { world.tension: 4, RVN.stability: 10, USA.stability: -8, USA.economy: -4, relations.SUN:USA: -4 }
         addCasualties: { vietnam_war: 30000 }
         setFlags: [tet_escalation]
       - id: stop_all_the_bombs

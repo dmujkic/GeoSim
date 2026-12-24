@@ -75,6 +75,7 @@ events:
           more than a thousand. Zhao is purged, and the West imposes sanctions.
         effects: { CHN.freedom: -10, CHN.stability: -6, CHN.economy: -3, relations.CHN:USA: -15, world.tension: 1 }
         setFlags: [tiananmen_crackdown]
+        later: [{ in: 30m, effects: { CHN.stability: 9, CHN.economy: 7 } }]
       - id: dialogue
         label: Keep talking to the students
         description: Withdraw the 26 April editorial and open a real dialogue with the protesters.

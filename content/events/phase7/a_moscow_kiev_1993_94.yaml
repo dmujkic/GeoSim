@@ -163,8 +163,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; in real history hardliners tried to seize power by force in August 1991.
         outcomeText: >-
-          Colonels sit in the offices of presidents. For some months everything is quiet, and then a barracks in the south is attacked at night.
-        effects: { SUN.stability: -6, SUN.freedom: -12, SUN.economy: -5, relations.SUN:USA: -15, relations.SUN:UKR: -15, world.tension: 5 }
+          Colonels sit in the offices of presidents. The taxes arrive in Moscow again, the railways run through all the republics, and in the markets people say that at least somebody is in charge. Then a barracks in the south is attacked at night. Not everyone had wanted this somebody.
+        effects: { SUN.stability: 4, SUN.freedom: -14, SUN.economy: 1, relations.SUN:USA: -15, relations.SUN:UKR: -15, world.tension: 4 }
         setFlags: [union_army_rule_1993]
         branches:
           - { if: { not: { flag: ukraine_independent } }, effects: { UKR.stability: -8 } }

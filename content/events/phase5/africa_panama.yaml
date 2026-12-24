@@ -235,9 +235,8 @@ events:
         plausibility: real
         plausibilityNote: Brzezinski proposed sending a carrier task force to the region; Vance argued against a hard stance.
         outcomeText: >-
-          An American carrier group steams into the Indian Ocean. The war on land goes on as before, but Moscow is
-          angered, and the arms talks slow.
-        effects: { world.tension: 5, relations.SUN:USA: -10, world.nuclearRisk: 1 }
+          An American carrier group steams into the Indian Ocean. The Ethiopians and their Cuban allies retake the Ogaden and stop at the Somali border, exactly on the line. Moscow says that this had always been the plan, and nobody can prove the opposite. The arms talks lose half a year.
+        effects: { world.tension: 3, relations.SUN:USA: -8, world.nuclearRisk: 0, USA.stability: 3 }
         setFlags: [ogaden_carrier]
       - id: arm_siad
         label: 'Arm the Somalis'

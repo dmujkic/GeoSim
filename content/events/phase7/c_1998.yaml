@@ -466,13 +466,12 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; it is what the coalition did in real history in 1991.
         outcomeText: >-
-          It takes six weeks, as it would have in 1991. The flag goes up in Kuwait City in front of people who were children when it came down. The wells burn, and thousands of Iraqi conscripts who were born as the war with Iran began lie along the road to Basra.
-        effects: { IRQ.military: -20, IRQ.stability: -12, IRQ.economy: -10, USA.stability: -2, relations.IRQ:USA: -20, world.tension: 6 }
+          It takes six weeks, as it would have in 1991. The flag goes up in Kuwait City in front of people who were children when it came down, and they cannot stop looking at it. The wells burn, and thousands of Iraqi conscripts lie along the road to Basra. Nobody on the Gulf asks any more whether America comes.
+        effects: { IRQ.military: -20, IRQ.stability: -12, IRQ.economy: -10, USA.stability: 5, relations.IRQ:USA: -20, world.tension: 4 }
         setFlags: [kuwait_freed_1999]
         clearFlags: [kuwait_occupied]
         startWar: { id: kuwait_war_1998, sides: [[USA, GBR, FRA], [IRQ]], casualties: 30000 }
-        later:
-          - { in: 2m, endWar: kuwait_war_1998 }
+        later: [{ in: 2m, endWar: kuwait_war_1998, effects: { world.tension: -6 } }]
       - id: make_a_deal
         label: Buy him out
         description: Offer oil, two islands and an end to the sanctions if Iraq goes home.

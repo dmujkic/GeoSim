@@ -266,8 +266,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The army is in Kabul within three weeks, and is welcomed by the shopkeepers. By the next summer it is guarding roads. The first coffins come home to Lahore and Madras, and the officers no longer say when it will end.
-        effects: { AFG.stability: 3, AFG.freedom: -5, IND.stability: -5, IND.economy: -3, relations.IND:SUN: -15, world.tension: 4 }
+          The army is in Kabul within three weeks, and is welcomed by the shopkeepers. Girls go to school there again, and lorries reach Kandahar. By the next summer the army is guarding roads. The first coffins come home to Lahore and Madras, and the officers no longer say when it will end.
+        effects: { AFG.stability: 12, AFG.freedom: 4, AFG.economy: 3, IND.stability: -4, IND.economy: -4, relations.IND:SUN: -15, world.tension: 3 }
         setFlags: [india_in_kabul]
         setCountry: { AFG: { government: government under Indian occupation } }
 
