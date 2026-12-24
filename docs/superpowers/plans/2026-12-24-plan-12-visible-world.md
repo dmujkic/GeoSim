@@ -1,8 +1,8 @@
 # Plan 12: A world you can see, more to choose, the last big worlds
 
-**Asked for by the owner on 2026-12-24:** of the five proposals after plan 11, first the visible world, then more options in the older events, then the remaining gaps of "Living history". Short games and goals come later.
+**Asked for by the owner on 2026-12-24:** of the five proposals after plan 11, first the visible world, then more options in the older events, then the remaining gaps of "Living history". Roles for the player come later (plan 13); shorter games are not wanted by the owner.
 
-**Status:** approved by the owner on 2026-12-24. 0.26.0 to 0.30.0 are released; 0.31.0 is built. Baseline: `main` at content 0.25.0, 362 events.
+**Status:** approved by the owner on 2026-12-24. released in 0.26.0 to 0.31.0. Baseline: `main` at content 0.25.0, 362 events.
 
 ## Where the game stands (measured on 0.25.0)
 
@@ -118,5 +118,5 @@ Each release goes through the steps of plan 11: sources, draft, two independent 
 
 - **Too much on the map.** Hence few signs, and a look at real screenshots on a phone before the release.
 - **Third options that nobody would choose.** Each is measured against the others: none may be better or worse in everything.
-- **Longer games.** Third options add reading. The short games of the later plan answer that.
+- **Longer games.** Third options add reading. The owner does not want shorter games, so events themselves stay short.
 - **Old saves** are believed, as since 0.22.0.
