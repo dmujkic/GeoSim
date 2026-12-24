@@ -41,3 +41,19 @@ and not read again.
 **Contradictions between events, corrected:** Vietnam between two quarrelling giants that were still allies; Beijing telling Carter its plans where the two do not speak; a Cuba that trades with America and still loses its Soviet oil.
 
 **Templates:** borders only between real neighbours that are not allies in one bloc; no quiet years while America is at war; no missile parades in Washington; a fourth answer to a province that wants to vote, self-government.
+
+## 0.23.0: two storylines, and three more causes
+
+Two agents, one for the four events of a neutral Germany, one for the other five. Every must-fix and should-fix point was corrected and read again; the re-check left six small ones, corrected in the checkers' wording and not read again.
+
+| An event of history now needs | Verdict |
+|---|---|
+| Tiananmen, 1989: a China that opened up after Mao | honest only where Mao's course was kept after 1976. The draft also replaced it where China had no Great Leap or no Cultural Revolution; a China that reformed earlier would have had more such students, not fewer. Cut |
+| Yugoslavia breaking apart, 1991: Gorbachev and the end of the bloc | honest; the text now says that the home-grown causes remain |
+| The talks in South Africa, 1992: Gorbachev and the end of the Cold War | honest; one of several causes for the State Department and in de Klerk's biography |
+
+**Contradictions between events, corrected:** Mandela mediating as president in 1997 while still a prisoner; a second gas pipe for a Germany that had refused the first; Baltic partners that are still Soviet republics; Soviet troops in a neutral Hungary; two different numbers of men who own the Union's oil.
+
+**Told more plainly:** the order to clear the square in Beijing now says that people were shot.
+
+**An older mistake found on the way:** a united Germany was governed from Berlin in the texts and from Bonn in the list of countries.

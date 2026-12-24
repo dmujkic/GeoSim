@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-23:** "The game needs to be reactive to everything that happens, ideally much of the history should be able to get completely rewritten. You would have to come up with realistic outcomes that create new circumstances for new events."
 
-**Status:** approved by the owner on 2026-12-23. 0.21.0 is released; 0.22.0 is built and waits for the owner's word. Baseline: `main` at content 0.20.0, 331 events.
+**Status:** approved by the owner on 2026-12-23. 0.21.0 and 0.22.0 are released; 0.23.0 is built and waits for the owner's word. Baseline: `main` at content 0.20.0, 331 events.
 
 ## Where the game stands (measured on 0.20.0)
 
@@ -92,6 +92,15 @@ For the largest forks, chains of five to eight events in which each decision lea
 - **Where history falls silent, the world speaks more often:** two living events per phase, and one more for every three of history's events that have not come up, up to six.
 - **Saves are believed.** A save made with other content is followed as it stands: what the player decided has happened. In tests every save of 0.20.0 and 0.21.0 loads, can be played on, and loads again the same. This holds for later releases too.
 - **Not reached yet:** with random choices about half of history's events from 1963 to 1991 still happen (aim: a third), and 74 always do. 0.23.0 goes on with 1980–2011.
+
+**0.23.0 as built**
+
+- **Germany united and neutral** now runs from 1952 to 2011: `neutral_germany_1965` (the time limit for the murders of the Nazi years), `neutral_germany_1981` (gas and rockets), `neutral_germany_1995` (blue helmets), `neutral_germany_2005` (a pipe under the Baltic), beside the four that were there.
+- **The Union survives** has two more: `union_august_1998` and `union_network_2009`.
+- **Three more events need their causes:** `beijing_spring_1989`, `letter_from_ljubljana_1991` and `island_1992` stand in for them.
+- **The closing report** has Berlin, Robben Island and a village behind Kazan.
+- **A renamed country can have its own capital** (`countryCapital`).
+- **Not reached:** the share of history's events with random choices is almost unchanged, 51 to 58 per cent for 1956–1991 and 35 to 39 from 1992 on (aim: a third); 71 always happen (74 before). These worlds are richer, not freer. More events of 1956–1991 need causes; proposed as part of 0.24.0.
 
 Each release goes through the same steps as before: sources, draft, two independent fact-checks, re-check, simulation of 200 and more games, tests, and the owner's word.
 

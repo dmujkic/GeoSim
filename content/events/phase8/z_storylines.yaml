@@ -8,7 +8,7 @@ events:
     requires: { flag: germany_neutral_1952 }
     title: A pipe under the sea
     summary: >-
-      Moscow offers neutral Germany a new gas pipe. It would lie on the bottom of the Baltic and pass all the neighbours by. No fees would be due, and nobody on the way could turn it off. In Warsaw they have understood the second half of that sentence. Berlin must decide this month.
+      Moscow offers neutral Germany a new gas pipe. It would lie on the bottom of the Baltic and pass all the neighbours by. No transit fees would be due, and nobody on the way could turn it off. In Warsaw they have understood the second half of that sentence. Berlin must decide this month.
     inYourWorld:
       - if: { flag: german_corridor }
         text: Since the eighties nothing with a warhead may fly over Germany. It was agreed over gas as well.
@@ -32,7 +32,7 @@ events:
       - citation: 'Wikipedia, "Nord Stream 1"'
         url: https://en.wikipedia.org/wiki/Nord_Stream_1
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: lay_it
         label: Lay the pipe
@@ -106,13 +106,13 @@ events:
       - citation: 'Wikipedia, "Dissolution of the Soviet Union"'
         url: https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: build_the_wall
         label: Build a wall
         description: Close the exits, and give every village a network of its own.
         plausibility: speculative
-        plausibilityNote: Speculative; other states have copied parts of China's system.
+        plausibilityNote: Speculative; in real history Russia has since worked with China on similar controls.
         outcomeText: >-
           The wall is finished in two years and has holes from the first day. Schoolchildren sell each other the way through for chewing gum. The teacher has been moved to another village. It has no hospital, and no reception. She has bought a ladder.
         effects: { SUN.freedom: -10, SUN.stability: 2, relations.SUN:USA: -6, world.tension: 1 }
