@@ -13,9 +13,9 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 /** So many short texts are told at once. */
 const FIRST = 4;
 
-/** The short texts of some events of history, read as one passage. */
-export function passage(events: { inShort?: string; title: string; date: string }[]): string {
-  return events.map((e) => e.inShort ?? `${e.title} (${e.date.slice(0, 4)}).`).join(' ');
+/** The short texts of some events of history, to be read one after the other: a paragraph each. */
+export function passage(events: { inShort?: string; title: string; date: string }[]): string[] {
+  return events.map((e) => e.inShort ?? `${e.title} (${e.date.slice(0, 4)}).`);
 }
 
 /** Which decision led to which in the player's world. */
@@ -46,21 +46,31 @@ export function passage(events: { inShort?: string; title: string; date: string 
 
     <ng-template #below let-node>
       @if (told(node); as history) {
-        @if (history.first) {
-          <p class="history"><span class="tag">In history</span> {{ history.first }}</p>
+        @if (history.first.length) {
+          <div class="history"><span class="tag">In history</span>
+            @for (text of history.first; track $index) {
+              <p>{{ text }}</p>
+            }
+          </div>
         }
-        @if (history.rest) {
+        @if (history.rest.length) {
           <details class="more">
             <summary>Read on in history: {{ history.span }}</summary>
-            <p class="history">{{ history.rest }}</p>
+            @for (text of history.rest; track $index) {
+              <p class="history">{{ text }}</p>
+            }
           </details>
         }
       }
       @if (coming(node); as next) {
+        @if (next.length) {
         <details class="more">
           <summary>What history still had in store, and will not come as things stand</summary>
-          <p class="history">{{ next }}</p>
+          @for (text of next; track $index) {
+            <p class="history">{{ text }}</p>
+          }
         </details>
+        }
       }
       @if (node.children.length) {
         <p class="history own"><span class="tag">In your world</span></p>
@@ -128,7 +138,7 @@ export class FamilyTreeView {
   }
 
   /** What history did here and had by now, and this world did not: the beginning, and the rest to open. */
-  protected told(node: FamilyNode): { first: string; rest: string; span: string } {
+  protected told(node: FamilyNode): { first: string[]; rest: string[]; span: string } {
     const until = this.until();
     const events = node.prevented.filter((p) => until === null || p.date <= until);
     const shown = node.inShort ? FIRST - 1 : FIRST;
@@ -144,8 +154,8 @@ export class FamilyTreeView {
   }
 
   /** While the game goes on: what history had after this phase. Closed at first, because it tells what is still to come. */
-  protected coming(node: FamilyNode): string {
+  protected coming(node: FamilyNode): string[] {
     const until = this.until();
-    return until === null ? '' : passage(node.prevented.filter((p) => p.date > until));
+    return until === null ? [] : passage(node.prevented.filter((p) => p.date > until));
   }
 }

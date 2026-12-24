@@ -59,6 +59,13 @@ Example, for a player who asked for a UN trusteeship in Palestine in 1947:
 | **0.35.0** | New events 1945–1979, about 10 |
 | **0.36.0** | New events 1980–2011, about 10 |
 
+**0.33.0 as built**
+
+- **208 short texts** (`inShort`), one for each event of history, at most 300 characters. `content:check` demands one with its year for every event of history, and none for events that history never had.
+- **The family tree** tells under each decision how it went on in history, a paragraph for each event: the first four, the rest to open. While the game goes on, what history had after the phase stays folded away. Below it stand the events that only the player's world had.
+- **After a decision** "How it went on in history" can be opened instead of a list of titles.
+- **Known limit:** some branches hold events that have little to do with each other (the Berlin Wall and the division of Czechoslovakia). They stand there because the decision did rule them out in this world.
+
 Later, as the owner likes: aims for a country and more playable countries (plan 13), answers of their own for important moments.
 
 ## Risks
