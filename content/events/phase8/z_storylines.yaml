@@ -1,0 +1,126 @@
+events:
+  - id: neutral_germany_2005
+    slot: germany_2005
+    type: variant
+    window: { from: 2005-09, to: 2005-09 }
+    location: { country: DEU, point: [13.41, 52.52] }
+    decider: DEU
+    requires: { flag: germany_neutral_1952 }
+    title: A pipe under the sea
+    summary: >-
+      Neutral Germany buys gas from Moscow, as it buys fish from Norway. Now there is a plan for a second pipe. It would lie on the bottom of the Baltic and pass all the neighbours by. It would be cheaper, and nobody on the way could turn it off. In Warsaw they have understood the second half of that sentence. Berlin must decide this month.
+    inYourWorld:
+      - if: { flag: german_corridor }
+        text: Since the eighties nothing with a warhead may fly over Germany. It was agreed over gas as well.
+      - if: { flag: germany_windmills }
+        text: Germany refused Siberian gas in 1981 and put up windmills instead. Their owners have been calling the chancellor every day.
+      - if: { flag: germany_siberian_gas }
+        text: The first pipe from Siberia has been burning quietly in German kitchens since the eighties. It has never once been turned off. Its friends say so often.
+      - if: { flag: neutral_germany_border_open }
+        text: Germany has never recognised its border with Poland. A pipe that goes around Poland does not look like an accident there.
+      - if: { flag: union_oil_arms }
+        text: The Union spends the money that it earns from oil and gas on weapons. Some of them fly past while the pipe is being discussed.
+    context:
+      whyNow: >-
+        Oil and gas have become dearer every year. Moscow has had disputes about payment with the countries through which the old pipes run. An election is coming in Berlin, and winter after it.
+      actors: [the government in Berlin, the gas company in Moscow, the governments in Warsaw and the Baltic capitals, the owners of windmills, housewives]
+    historiansDebate: >-
+      This is a speculative variant. In history the pipe under the Baltic was called a business by its friends and a weapon by its enemies. After Russia's attack on Ukraine in 2022 few in Germany still called it only a business.
+    whatHappened: >-
+      In real history Gazprom and two German companies signed an agreement on the pipeline in September 2005. Gerhard Schröder and Vladimir Putin strongly supported it, and Poland and the Baltic states objected. It was opened in 2011. In September 2022 explosions destroyed most of it.
+    sources:
+      - citation: 'Wikipedia, "Nord Stream 1"'
+        url: https://en.wikipedia.org/wiki/Nord_Stream_1
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: lay_it
+        label: Lay the pipe
+        description: Take the cheap gas, and tell the neighbours that it is only business.
+        plausibility: real
+        plausibilityNote: The real pipeline was agreed in September 2005.
+        outcomeText: >-
+          Divers clear old mines from its path, and some of the mines are German. The gas is cheap and the kitchens are warm. In Warsaw a minister compares it with 1939, and in Berlin people say that he exaggerates. They say it a little too quickly.
+        effects: { DEU.economy: 6, SUN.economy: 5, relations.DEU:SUN: 12, relations.DEU:POL: -20, world.tension: 2 }
+        setFlags: [baltic_pipe]
+      - id: through_the_neighbours
+        label: Through the neighbours, with their hand on the tap
+        description: Build the pipe on land, through Poland and the Baltic countries, and let them own a third of it.
+        plausibility: speculative
+        plausibilityNote: Speculative; a second pipe on land had been one of the plans.
+        outcomeText: >-
+          It costs a third more, and in Moscow they are offended. In Warsaw they do not believe it until the first weld. On cold days three governments have to agree on a temperature. They have never talked to each other so much.
+        effects: { DEU.economy: 3, POL.economy: 5, SUN.economy: 3, relations.DEU:POL: 22, relations.DEU:SUN: -4, world.tension: -3 }
+        setFlags: [pipe_with_neighbours]
+      - id: no_second_pipe
+        label: No second pipe
+        description: Say that one leash is enough, and pay for wind, wool and ships.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          Bread and steel become dearer, and the government loses the election by the price of a heating bill. The next one finds that the windmills are already paid for. After five years a third of the light in Berlin comes from the sea, and flickers only on Christmas Eve.
+        effects: { DEU.economy: -3, DEU.stability: -2, relations.DEU:POL: 10, relations.DEU:SUN: -10 }
+        setFlags: [germany_windmills]
+
+  - id: union_network_2009
+    slot: moscow_2009
+    type: variant
+    window: { from: 2009-06, to: 2009-06 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { not: { flag: soviet_union_dissolved } }
+    title: The village that talks to everyone
+    summary: >-
+      A schoolteacher in a village behind Kazan has filmed the inside of the district hospital with her telephone. Four million people have watched it by Friday. Nobody gave permission, and nobody could have, because there is no office for it. The Union's leadership has asked an expert to explain the internet. He is twenty-three.
+    inYourWorld:
+      - if: { flag: union_reformer_1999 }
+        text: The reformer from the republics has governed for ten years. He has seen the film, and has asked for the teacher's name in order to thank her. His ministers advise against it.
+      - if: { flag: union_general_1999 }
+        text: The general has governed for ten years. He has the hospital painted, and then has it filmed again.
+      - if: { flag: union_policeman_1999 }
+        text: The man from the security service has governed for ten years. He knew about the hospital. He had not known that one could simply show it.
+      - if: { flag: union_shared_power_1998 }
+        text: Since 1998 the republics have had ministries of their own. The one for health is in Kazan. That is why everyone is looking at Kazan now and not at Moscow, and it is a novelty.
+      - if: { flag: union_oil_saved }
+        text: The oil money has been saved since 2004, a sum with ten zeros. Under the film somebody has written the number, and a question mark.
+    context:
+      whyNow: >-
+        In two years the number of people with a telephone that can film has grown from thousands to millions. China has built a wall around its part of the network. In Moscow a study of that wall lies on the table, with a price.
+      actors: [the leadership of the Union, the teacher, the expert, the patients of the district hospital, the presidents of the republics]
+    historiansDebate: >-
+      This is a speculative variant. Did the internet weaken states that allow no opposition, or did they learn to use it? Ten years after 2009 the second answer looked stronger than anyone had expected in that year.
+    whatHappened: >-
+      This did not happen. In real history the Soviet Union had ended before the internet reached its villages. China began to build what is called its Great Firewall at the end of the 1990s. It blocks foreign sites and has been copied by others.
+    sources:
+      - citation: 'Wikipedia, "Great Firewall"'
+        url: https://en.wikipedia.org/wiki/Great_Firewall
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: build_the_wall
+        label: Build a wall like China's
+        description: Buy the plans, close the exits, and give every village a network of its own.
+        plausibility: speculative
+        plausibilityNote: Speculative; other states have copied parts of China's system.
+        outcomeText: >-
+          The wall is finished in two years and has holes from the first day. Schoolchildren sell each other the way through for chewing gum. The teacher has been moved to another village. It has no hospital, and no reception. She has bought a ladder.
+        effects: { SUN.freedom: -10, SUN.stability: 2, relations.SUN:USA: -6, world.tension: 1 }
+        setFlags: [union_net_wall]
+      - id: answer_her
+        label: Answer her
+        description: Go to the hospital, film the reply, and set up a page where everyone may show what does not work.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The page breaks down on the first day under nine hundred thousand films. There are roofs, roads, a bear in a post office. An office with sixty people is founded to look at them all. It is the first office in the Union whose work anyone has ever been able to check.
+        effects: { SUN.freedom: 10, SUN.stability: 3, SUN.economy: 1, world.tension: -2 }
+        setFlags: [union_net_open]
+      - id: drown_it
+        label: Drown it
+        description: Let everyone talk, and pay ten thousand people to talk louder.
+        plausibility: speculative
+        plausibilityNote: Speculative in this world.
+        outcomeText: >-
+          By the autumn there are forty films of the hospital, and in thirty-nine of them it is beautiful. Nobody is forbidden to say anything. Nobody believes anything any more, either. The teacher shows her film to a class, and a boy asks who paid her.
+        effects: { SUN.freedom: -5, SUN.stability: 4, world.tension: 1 }
+        setFlags: [union_net_drowned]

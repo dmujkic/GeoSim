@@ -1,0 +1,65 @@
+events:
+  - id: neutral_germany_1965
+    slot: germany_1965
+    type: variant
+    window: { from: 1965-03, to: 1965-03 }
+    location: { country: DEU, point: [13.41, 52.52] }
+    decider: DEU
+    requires: { flag: germany_neutral_1952 }
+    title: The files in the cellar
+    summary: >-
+      Germany is one country in your world, neutral, busy and forgetful. In May it will be twenty years since the end of the war. After that date, by law, most murders of the Nazi years can no longer be tried. A prosecutor in Frankfurt has filled a cellar with files. The parliament in Berlin must decide whether the clock runs out.
+    inYourWorld:
+      - if: { flag: germany_armed_neutrality }
+        text: Germany has a large army of its own again. Some of the officers who train it are named in the files.
+      - if: { flag: german_nuclear_free_zone }
+        text: Polish and German inspectors have worked side by side since 1958 to keep Central Europe free of nuclear weapons. The Poles have begun to ask about other things as well.
+      - if: { flag: neutral_germany_leans_west }
+        text: German machines fill the shops of Western Europe. In Rotterdam and Lyon customers sometimes ask what the firm made before 1945.
+    context:
+      whyNow: >-
+        For a year witnesses have been telling a court in Frankfurt what was done in Auschwitz. Schoolchildren have come to listen. At home they ask questions at supper, and not every family likes to eat together any more.
+      actors: [the parliament in Berlin, the prosecutor Fritz Bauer, the survivors who testify, former officials who are officials again, students]
+    historiansDebate: >-
+      This is a speculative variant. In history both German states dealt with the past under the eyes of the powers that had occupied them, and each pointed at the other. Would a neutral Germany have faced it sooner, with nobody else to blame, or buried it deeper, with nobody watching?
+    whatHappened: >-
+      In real history there were two German states. In the western one the trial of 22 men who had served in Auschwitz ran from December 1963 to August 1965. Fritz Bauer led the prosecution. Six of the accused were sentenced to life in prison. An estimated 6,000 to 8,000 people had been involved in running the camp.
+    sources:
+      - citation: 'Wikipedia, "Frankfurt Auschwitz trials"'
+        url: https://en.wikipedia.org/wiki/Frankfurt_Auschwitz_trials
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Statute of limitations"'
+        url: https://en.wikipedia.org/wiki/Statute_of_limitations
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Fritz Bauer"'
+        url: https://en.wikipedia.org/wiki/Fritz_Bauer
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: stop_the_clock
+        label: Stop the clock
+        description: Decide that murder is never too old for a court, and give the prosecutor more people and a dry room.
+        plausibility: real
+        plausibilityNote: West Germany lengthened the time limit for murder in 1969 and abolished it in 1979.
+        outcomeText: >-
+          The debate lasts two days, and nobody interrupts. In the years that follow there are trials in thirty towns. Judges retire early, and teachers. It is an unhappy time, and people who lived through it say later that the country became one in those years, and not in 1952.
+        effects: { DEU.stability: -3, DEU.freedom: 6, relations.DEU:POL: 12, relations.DEU:FRA: 6, world.tension: -1 }
+        setFlags: [germany_faced_past]
+      - id: hand_over_files
+        label: Give the files to a court abroad
+        description: Ask the neighbours to send judges, and let a court of all of them sit in Nuremberg once more.
+        plausibility: speculative
+        plausibilityNote: Speculative.
+        outcomeText: >-
+          The judges come from nine countries, and they need three years to agree on the language. Then they work quickly. In German villages people say that it is a matter for foreigners. In Warsaw and The Hague people read the names in the newspaper, and some find the one they have been looking for.
+        effects: { DEU.stability: 1, DEU.freedom: 2, relations.DEU:POL: 16, relations.DEU:FRA: 8, relations.DEU:NLD: 8, world.tension: -2 }
+        setFlags: [germany_faced_past, court_of_neighbours]
+      - id: let_it_pass
+        label: Let the date pass
+        description: Say that twenty years are enough, and speak of the future.
+        plausibility: speculative
+        plausibilityNote: Speculative; in history the limit was put off until it was abolished.
+        outcomeText: >-
+          The date passes on a Saturday. On Monday the prosecutor carries the files back to the cellar. The witnesses go home to Kraków, Tel Aviv and Vienna, and are not thanked. Ten years later the children who had come to listen write their own books, and their fathers do not visit them.
+        effects: { DEU.stability: 2, DEU.freedom: -4, relations.DEU:POL: -12, relations.DEU:FRA: -6 }
+        setFlags: [germany_forgot]

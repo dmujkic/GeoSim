@@ -106,6 +106,12 @@ events:
     summary: >-
       Yugoslavia escaped the wars that people feared in 1991. One question was never answered: whose is Kosovo? Its Albanians have waited for ten years, and some of the young have stopped waiting.
     inYourWorld:
+      - if: { flag: germany_blue_helmets }
+        text: Neutral Germany sent soldiers under the flag of the United Nations in 1995. The Albanians have asked for the same battalion.
+      - if: { flag: germany_bridges }
+        text: Neutral Germany sent a hospital to a distant border in 1995. It has been packed up again and could be here in a week.
+      - if: { flag: germany_stayed_home }
+        text: Neutral Germany refused to send anyone abroad in 1995. This time the villages are two days' drive from Munich.
       - if: { flag: yugoslav_confederation }
         text: Five republics share a treaty and a flag. Kosovo was not asked in 1992, and wants to be the sixth.
       - if: { flag: yugoslavia_peaceful_divorce }

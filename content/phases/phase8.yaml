@@ -148,6 +148,9 @@ epilogue:
       - if: { flag: union_voted_2011 }
         text: >-
           The Union is getting ready to count its votes again in March, with a camera over every box. Nobody in Moscow can say who will win, and people have begun to like the feeling.
+      - if: { all: [{ flag: union_net_drowned }, { not: { any: [{ flag: union_loosened_2011 }, { flag: union_waited_2011 }] } }] }
+        text: >-
+          In the Union everyone may say everything, and nobody believes a word. A teacher from a village behind Kazan has given up filming. She writes letters by hand now, and people keep them.
       - if: { flag: union_loosened_2011 }
         text: >-
           The Union has lived twenty years longer than anyone gave it, and is lighter every month. It is held together by the railways, the army and the habit of complaining about Moscow.
@@ -455,6 +458,9 @@ epilogue:
           Iran has had thirty-one governments since Mosaddegh, and he hangs on the wall behind every one of them. Women argue in its parliament with and without a headscarf. Foreigners find it exhausting. Iranians say that this is the point.
   - title: Beijing
     texts:
+      - if: { flag: china_letters_page }
+        text: >-
+          Every newspaper in China has a page of readers' letters. It is the only page that is read by the government and the governed, and both complain about it.
       - if: { flag: china_steady }
         text: >-
           China never leapt, and had no Cultural Revolution. It has grown a little more slowly and buried far fewer of its people. In the museum with the fourteen rooms school classes are told that patience is also a revolution. They yawn.
@@ -483,6 +489,37 @@ epilogue:
       - if: { flag: cuba_vote_1961 }
         text: >-
           Cuba votes every five years, with one list and a great many independents. Last time ninety of them really were. The government has begun to read what they say.
+  - title: Berlin
+    texts:
+      - if: { flag: pipe_with_neighbours }
+        text: >-
+          On cold days three governments still telephone about the temperature of a pipe. A German, a Pole and an Estonian have written a book about it. It is the first book of all three that is read in schools.
+      - if: { flag: baltic_pipe }
+        text: >-
+          Under the Baltic the gas flows past all the neighbours, and in Berlin it is warm. The maps in Warsaw show the pipe as a thick red line. There is an argument about whether it is a line or a leash.
+      - if: { flag: court_of_neighbours }
+        text: >-
+          In Nuremberg there is a street with the names of nine judges from nine countries. School classes come from all of them. In the visitors' book somebody has written that it was late, and somebody else that it was not too late.
+      - if: { flag: germany_blue_helmets }
+        text: >-
+          In a village on a distant border there is a stone with two German names. An old woman used to put an onion there every autumn. Her granddaughter does it now, and could not say exactly why.
+      - if: { flag: german_corridor }
+        text: >-
+          The corridor over Germany in which nothing may fly that has a warhead is thirty years old. Migrating birds use it. Two generals who were against it have become its patrons.
+      - if: { flag: germany_forgot }
+        text: >-
+          In a cellar in Frankfurt there are files that nobody was allowed to use. A student has begun to copy them out by hand, one name after another. She has reached the letter K.
+  - title: Robben Island
+    texts:
+      - if: { flag: mandela_freed_late }
+        text: >-
+          The island where Mandela was kept is a museum. The guides are former prisoners, and one is a former guard. They have divided the rooms between them, and do not agree on the size of the cell.
+      - if: { flag: mandela_refused_1992 }
+        text: >-
+          The paper that Mandela would not sign hangs in the parliament in Cape Town, with the comma that he corrected. New members are taken past it on their first day.
+      - if: { flag: apartheid_held_1992 }
+        text: >-
+          South Africans of every colour have voted since the end of the nineties. It came seven years late, and there is a wall with the names of those who died in between. It is a long wall, and people walk along it slowly.
   - title: Elsewhere in your world
     texts:
       - if: { flag: another_bomb_built }

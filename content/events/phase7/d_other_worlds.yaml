@@ -341,6 +341,10 @@ events:
     summary: >-
       In your world the United States has never opened an embassy in Beijing. For Washington the government of China still sits in Taipei. Before he leaves office President Clinton must decide whether that can go on in a new century.
     inYourWorld:
+      - if: { flag: china_letters_page }
+        text: China's newspapers have printed their readers' letters since the spring of 1989. The embassy that America does not have there would have a great deal to read.
+      - if: { flag: china_exams_1989 }
+        text: The students who took chairs to the great square in 1989 were given posts far apart from one another. They write to each other, and lately to Washington as well.
       - if: { flag: china_trade_1971 }
         text: >-
           Trade with China began at night in the seventies, and has long been done by day. Only the embassy is still missing.
@@ -424,6 +428,12 @@ events:
     summary: >-
       Serbian forces are burning villages in Kosovo and driving out the Albanians who live there. In your world there is no NATO, and no alliance of the whole West that could act as one. President Clinton must decide what America will do, and with whom.
     inYourWorld:
+      - if: { flag: germany_blue_helmets }
+        text: Neutral Germany sent soldiers to the United Nations in 1995, and might do so again if somebody asks.
+      - if: { flag: germany_bridges }
+        text: Neutral Germany sent a hospital and engineers in 1995. It offers them again. It does not offer anyone to guard them.
+      - if: { flag: germany_stayed_home }
+        text: Neutral Germany refused to send anyone in 1995, and has regretted it since the photographs came.
       - if: { flag: bosnia_three_republics }
         text: In Bosnia the great powers gave each army a republic of its own. In Kosovo both sides have understood how such things are won.
       - if: { flag: bosnia_frozen_1995 }
