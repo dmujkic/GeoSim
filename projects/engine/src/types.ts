@@ -170,6 +170,8 @@ export interface EventDef {
   inShort?: string;
   /** Earlier events that led to this one (at most three); an event of history names only events of history. */
   before?: string[];
+  /** Which three of the events that name this one in `before` to tell after it, where there are more. */
+  ledTo?: string[];
   whatHappened?: string;
   sources: Source[];
   codexLinks?: string[];
