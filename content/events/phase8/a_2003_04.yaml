@@ -52,7 +52,7 @@ events:
         effects: { LBY.economy: 8, LBY.stability: 5, relations.LBY:USA: 40, relations.GBR:LBY: 40, world.nuclearRisk: -3, world.tension: -2 }
         setFlags: [libya_disarmed]
       - id: ask_for_more
-        label: Ask for the prisoners too
+        label: Ask for the prisoners as well
         description: Take the weapons, but keep the sanctions until political prisoners are free and the Lockerbie bombing is explained in full.
         plausibility: speculative
         plausibilityNote: Speculative.

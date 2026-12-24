@@ -64,7 +64,7 @@ events:
         plausibility: real
         outcomeText: >-
           Saddam is given 48 hours to leave, and stays. The inspectors fly out, and the soldiers move up to the border. In Baghdad people wait for the bombs.
-        effects: { USA.stability: -2, USA.military: -2, IRQ.stability: -25, IRQ.economy: -10, IRQ.military: -10, relations.FRA:USA: -20, relations.DEU:USA: -15, relations.SUN:USA: -12, relations.GBR:USA: 5, world.tension: 5 }
+        effects: { USA.stability: -2, USA.military: -2, IRQ.stability: -25, IRQ.economy: -10, IRQ.military: -10, relations.FRA:USA: -20, relations.DEU:USA: -15, relations.SUN:USA: -12, relations.GBR:USA: 5, world.tension: 4 }
         setFlags: [iraq_invaded_2003]
       - id: more_time
         label: Give the inspectors more time
@@ -74,7 +74,7 @@ events:
         plausibilityNote: The three governments asked for stronger inspections in place of war, last in a memorandum of 24 February 2003.
         outcomeText: >-
           The soldiers sit in the desert through the summer. Blix's people open one empty shed after another. In October he reports that he has found nothing, and that he cannot prove that there is nothing. Saddam has himself photographed with him.
-        effects: { USA.stability: -5, IRQ.stability: 3, relations.FRA:USA: 10, relations.DEU:USA: 10, relations.SUN:USA: 8, world.tension: -3 }
+        effects: { USA.stability: -5, IRQ.stability: 3, relations.FRA:USA: 10, relations.DEU:USA: 10, relations.SUN:USA: 8, world.tension: -4 }
         setFlags: [iraq_inspected_2003]
       - id: exile
         label: Buy him out
@@ -84,7 +84,7 @@ events:
         plausibilityNote: The Emirates' president proposed this to an Arab summit at the beginning of March 2003, and Saudi Arabia had urged it too. Saddam did not go.
         outcomeText: >-
           He accepts on the last evening, to the surprise of those who had offered it. One aircraft takes him, his sons and forty suitcases to a villa by the sea. Behind him six generals each announce that they are in charge.
-        effects: { USA.stability: 1, IRQ.stability: -15, IRQ.freedom: 5, relations.IRQ:USA: 20, relations.FRA:USA: 8, world.tension: 1 }
+        effects: { USA.stability: 1, IRQ.stability: -15, IRQ.freedom: 5, relations.IRQ:USA: 20, relations.FRA:USA: 8 }
         setFlags: [saddam_exile_2003]
         setCountry: { IRQ: { government: council of generals } }
 

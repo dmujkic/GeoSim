@@ -65,7 +65,7 @@ events:
         outcomeText: >-
           It was to last days, and it lasts eleven weeks. While the bombs fall on Belgrade, Kosovo is emptied of its people. Then Milošević gives in, and hundreds of thousands walk home to burnt houses. NATO has won a war without losing a soldier in combat, and has not asked the
           UN.
-        effects: { YUG.stability: -10, YUG.economy: -12, YUG.military: -10, relations.USA:YUG: -40, relations.SUN:USA: -18, relations.CHN:USA: -15, world.tension: 7 }
+        effects: { YUG.stability: -10, YUG.economy: -12, YUG.military: -10, relations.USA:YUG: -40, relations.SUN:USA: -18, relations.CHN:USA: -15, world.tension: 4 }
         setFlags: [kosovo_war_nato, kosovo_un_rule]
         startWar: { id: kosovo_war, sides: [[USA, GBR, FRA, ITA], [YUG]], casualties: 13500 }
         later:
@@ -79,7 +79,7 @@ events:
         outcomeText: >-
           Moscow finds a form of words, and Milošević finds another. Observers in white cars return for the summer. Behind them village after village goes on burning, and by the winter a third of
           the Albanians have gone over the mountains.
-        effects: { YUG.stability: -4, YUG.freedom: -4, relations.SUN:USA: 8, relations.CHN:USA: 4, relations.USA:YUG: -10, world.tension: 2 }
+        effects: { YUG.stability: -4, YUG.freedom: -4, relations.SUN:USA: 8, relations.CHN:USA: 4, relations.USA:YUG: -10, world.tension: -1 }
         setFlags: [kosovo_talks_only]
       - id: ground_war
         label: Prepare a war on the ground
@@ -89,7 +89,7 @@ events:
         outcomeText: >-
           The army is ready by May. It loses men in the mountain passes, and the Serbs lose more. Kosovo is free by July and Belgrade is not taken. Fewer Albanians have been driven out than might have been, and the coffins come home
           to small towns in Ohio and Kent.
-        effects: { YUG.stability: -14, YUG.economy: -10, YUG.military: -20, USA.stability: -4, relations.USA:YUG: -45, relations.SUN:USA: -25, relations.CHN:USA: -12, world.tension: 10, world.nuclearRisk: 3 }
+        effects: { YUG.stability: -14, YUG.economy: -10, YUG.military: -20, USA.stability: -4, relations.USA:YUG: -45, relations.SUN:USA: -25, relations.CHN:USA: -12, world.tension: 7, world.nuclearRisk: 3 }
         setFlags: [kosovo_war_nato, kosovo_ground_war, kosovo_un_rule]
         startWar: { id: kosovo_war, sides: [[USA, GBR, FRA, ITA], [YUG]], casualties: 16000 }
         later:

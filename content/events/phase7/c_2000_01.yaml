@@ -122,7 +122,7 @@ events:
         outcomeText: >-
           For two weeks the three men and their advisers work behind a fence in the woods of Maryland. It breaks down, above all over Jerusalem. By the autumn there are stones, bullets and funerals again, and each side is sure that it was the
           other.
-        effects: { ISR.stability: -8, ISR.economy: -4, relations.EGY:ISR: -8, world.tension: 4 }
+        effects: { ISR.stability: -8, ISR.economy: -4, relations.EGY:ISR: -8, world.tension: 2 }
         setFlags: [camp_david_failed]
       - id: step_by_step
         label: Carry out what was promised first
@@ -132,7 +132,7 @@ events:
         plausibilityNote: By Malley's account Arafat thought that the two sides had not narrowed their differences enough for a summit.
         outcomeText: >-
           Three villages near Jerusalem change hands. It costs Barak his majority and earns Arafat a quiet summer. The talks go on in small rooms, and by the winter a map exists that neither side denies having seen.
-        effects: { ISR.stability: -3, relations.EGY:ISR: 6, world.tension: -2 }
+        effects: { ISR.stability: -3, relations.EGY:ISR: 6, world.tension: -4 }
         setFlags: [final_talks_continue]
       - id: draw_the_line
         label: Withdraw alone
@@ -141,7 +141,7 @@ events:
         plausibilityNote: Speculative; Barak withdrew from Lebanon in this way in May 2000.
         outcomeText: >-
           The army leaves the hilltops, the settlers have to be carried away, and a fence goes up. On one side they say that Israel has shut itself in, and on the other that it has shut them out. It is quieter, and it is not peace.
-        effects: { ISR.stability: -5, ISR.economy: -1, relations.EGY:ISR: -3, world.tension: 1, world.decolonization: 2 }
+        effects: { ISR.stability: -5, ISR.economy: -1, relations.EGY:ISR: -3, world.tension: -1, world.decolonization: 2 }
         setFlags: [israel_drew_line]
 
   - id: holy_land_2000
@@ -293,7 +293,7 @@ events:
         plausibility: real
         outcomeText: >-
           The ultimatum is refused, and on 7 October the bombing begins. In November men in Kabul shave off their beards and women take off their burqas. Between 1,500 and 2,400 Afghan civilians have been killed. In December Afghans meet by the Rhine to form a government. Bin Laden has not been found. In New York the fires under the ruins burn until 20 December.
-        effects: { USA.stability: 5, USA.freedom: -3, USA.military: 2, USA.economy: -3, AFG.economy: -4, AFG.freedom: 12, relations.PAK:USA: 15, relations.SUN:USA: 10, relations.GBR:USA: 5, world.tension: 6 }
+        effects: { USA.stability: 5, USA.freedom: -3, USA.military: 2, USA.economy: -3, AFG.economy: -4, AFG.freedom: 12, relations.PAK:USA: 15, relations.SUN:USA: 10, relations.GBR:USA: 5, world.tension: 4 }
         setFlags: [afghanistan_war_2001]
         startWar: { id: afghanistan_war_2001, sides: [[USA, GBR], [AFG]], casualties: 14000 }
         later:
@@ -305,7 +305,7 @@ events:
         plausibilityNote: Speculative; American papers of those weeks warn against being drawn into Afghanistan for long, but the government wanted the Taliban gone.
         outcomeText: >-
           Small teams move through the mountains with money and lasers. Camps burn, and some of the men who planned the attack are caught in Pakistani cities. The Taliban remain, and so does the question of who will answer for sheltering them. Fewer Afghans die than would have died in a war.
-        effects: { USA.stability: -1, USA.freedom: -2, AFG.stability: -3, relations.PAK:USA: 10, relations.SUN:USA: 8, world.tension: 4 }
+        effects: { USA.stability: -1, USA.freedom: -2, AFG.stability: -3, relations.PAK:USA: 10, relations.SUN:USA: 8, world.tension: 2 }
         setFlags: [al_qaeda_hunted_2001]
       - id: third_country
         label: Take up the offer of a third country
@@ -315,7 +315,7 @@ events:
         plausibilityNote: Mullah Omar told Pakistan that he was willing to send bin Laden to a third country. Washington refused and demanded that he be handed over directly.
         outcomeText: >-
           For six weeks lawyers read out evidence to a silent Security Council. Then the Taliban split. Some are ready to give bin Laden up, and he is gone before they agree. No bombs have fallen on Afghanistan. In New York the families of the dead do not all agree about it.
-        effects: { USA.stability: -7, USA.freedom: 0, AFG.stability: -2, relations.PAK:USA: 8, relations.SUN:USA: 5, world.tension: 1 }
+        effects: { USA.stability: -7, USA.freedom: 0, AFG.stability: -2, relations.PAK:USA: 8, relations.SUN:USA: 5, world.tension: -1 }
         setFlags: [bin_laden_trial_sought_2001]
 
   - id: autumn_2001

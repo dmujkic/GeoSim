@@ -277,7 +277,7 @@ events:
         plausibility: real
         outcomeText: >-
           After the bridges the runways of Beirut are hit, and then the villages. Rockets fall on Haifa. After 34 days there is a ceasefire. More than a thousand Lebanese are dead, most of them civilians, and 165 Israelis. The two soldiers have not come home.
-        effects: { ISR.stability: -8, ISR.economy: -3, relations.EGY:ISR: -10, relations.ISR:SYR: -8, relations.ISR:USA: 3, world.tension: 3 }
+        effects: { ISR.stability: -8, ISR.economy: -3, relations.EGY:ISR: -10, relations.ISR:SYR: -8, relations.ISR:USA: 3, world.tension: 2 }
         setFlags: [lebanon_war_2006]
       - id: short_reply
         label: Hit back hard, and stop
@@ -286,7 +286,7 @@ events:
         plausibilityNote: The commission of inquiry named "a short, painful and unexpected blow on Hezbollah" as one of two courses that had been open, and criticised that Israel went to war without choosing.
         outcomeText: >-
           On the third day the aircraft stay on the ground. More than eighty Lebanese are dead, most of them civilians, and nine people in northern Israel. Everybody waits for Nasrallah's next speech. He says that he had not expected so much, and then that he had not expected so little.
-        effects: { ISR.stability: -3, relations.EGY:ISR: -3, relations.ISR:SYR: -3, world.tension: 1 }
+        effects: { ISR.stability: -3, relations.EGY:ISR: -3, relations.ISR:SYR: -3 }
         setFlags: [lebanon_short_reply_2006]
       - id: exchange
         label: Bargain for the two
@@ -295,7 +295,7 @@ events:
         plausibilityNote: Speculative in July 2006; Israel had made such exchanges before, and made one for the two soldiers in 2008.
         outcomeText: >-
           It takes nine months. Two coffins cross the border in one direction, and five men in new tracksuits in the other. Israel learns only then that the two had died on the first day. In Beirut they shoot into the air, and in Haifa people sit on their balconies and hear only the sea.
-        effects: { ISR.stability: -6, relations.EGY:ISR: 2, world.tension: -1 }
+        effects: { ISR.stability: -6, relations.EGY:ISR: 2, world.tension: -2 }
         setFlags: [lebanon_exchange_2006]
 
   - id: korea_test_2006
@@ -341,7 +341,7 @@ events:
         plausibility: real
         outcomeText: >-
           China raises its hand against its neighbour. Weapons and luxury goods may no longer be sold to Pyongyang. In December the six delegations sit at the table in Beijing again.
-        effects: { relations.CHN:PRK: -10, relations.CHN:USA: 6, relations.PRK:USA: -5, world.nuclearRisk: 4, world.tension: 1 }
+        effects: { relations.CHN:PRK: -10, relations.CHN:USA: 6, relations.PRK:USA: -5, world.nuclearRisk: 4 }
         setFlags: [korea_tested_2006]
         setCountry: { PRK: { nuclear: true } }
       - id: turn_off_oil
@@ -351,7 +351,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           The pumps stop on a Monday for technical reasons. By the second week no lorry moves in Pyongyang. The inspectors are let in before Christmas and find what they were meant to find. On the river the ice is thick, and people walk across it all winter.
-        effects: { PRK.economy: -5, PRK.stability: -8, relations.CHN:PRK: -30, relations.CHN:USA: 15, world.nuclearRisk: -2, world.tension: 1 }
+        effects: { PRK.economy: -5, PRK.stability: -8, relations.CHN:PRK: -30, relations.CHN:USA: 15, world.nuclearRisk: -2 }
         setFlags: [korea_tested_2006, china_cut_oil_2006]
         setCountry: { PRK: { nuclear: true } }
       - id: shield
@@ -361,7 +361,7 @@ events:
         plausibilityNote: Speculative; China voted for the resolution.
         outcomeText: >-
           The veto is cast without a speech. In Pyongyang they hang up a portrait of Hu Jintao for a week. In Tokyo the prime minister says for the first time in public that Japan could have a bomb in a year, and the sentence is not taken back.
-        effects: { relations.CHN:PRK: 20, relations.CHN:USA: -18, relations.CHN:JPN: -20, world.nuclearRisk: 7, world.tension: 3 }
+        effects: { relations.CHN:PRK: 20, relations.CHN:USA: -18, relations.CHN:JPN: -20, world.nuclearRisk: 7, world.tension: 2 }
         setFlags: [korea_tested_2006, china_shielded_korea]
         setCountry: { PRK: { nuclear: true } }
 

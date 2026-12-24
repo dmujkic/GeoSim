@@ -1,9 +1,9 @@
 import { afterNextRender, Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
-import { outcomeText, type ContentBundle } from '@geosim/engine';
+import { outcomeText, ruledOut, type ContentBundle } from '@geosim/engine';
 import type { ChoiceResult } from '../game/game.service';
 import { valueChanges } from '../game/value-changes';
 import { focusFromTop } from '../shared/focus';
-import { formatDelta } from '../shared/format';
+import { formatDelta, formatYearMonth } from '../shared/format';
 import { LinkedText } from '../shared/linked-text';
 import { reportErrorUrl } from '../shared/report-url';
 
@@ -21,6 +21,19 @@ import { reportErrorUrl } from '../shared/report-url';
             <li class="change">{{ change.label }} {{ delta(change.delta) }}</li>
           }
         </ul>
+      }
+      @if (closed().length) {
+        <div class="closed">
+          <p>History takes another road here. As things stand, this will not come:</p>
+          <ul>
+            @for (e of closed().slice(0, shown); track e.eventId) {
+              <li>{{ e.title }} ({{ month(e.date) }})</li>
+            }
+            @if (closed().length > shown) {
+              <li>and {{ closed().length - shown }} more</li>
+            }
+          </ul>
+        </div>
       }
       <div class="what-happened">
         <h3>What really happened</h3>
@@ -65,6 +78,10 @@ export class ResultPanel {
     return option ? outcomeText(option, this.result().after.log.at(-1)?.branch) : '';
   });
   protected readonly changes = computed(() => valueChanges(this.result().before, this.result().after, this.content()));
+  /** Events of history that this choice has ruled out, if everything else goes as it did. */
+  protected readonly closed = computed(() => ruledOut(this.content(), this.result()));
+  protected readonly shown = 4;
+  protected readonly month = formatYearMonth;
   protected readonly reportUrl = computed(() => reportErrorUrl(this.content().version, this.result().event));
   protected readonly delta = formatDelta;
 }

@@ -172,7 +172,7 @@ events:
     options:
       - id: test_too
         label: Test as well
-        description: Show the people and the neighbour that Pakistan can do the same.
+        description: Show the people and the neighbour that Pakistan has the bomb too.
         proposedBy: Prime Minister Nawaz Sharif
         historical: true
         plausibility: real
@@ -311,7 +311,7 @@ events:
         plausibility: real
         outcomeText: >-
           The missiles hit the camps, and bin Laden is not there. In Khartoum a medicine factory lies in ruins and a watchman is dead. In Pakistan and beyond, the hunted man has more admirers than before.
-        effects: { USA.stability: -1, relations.AFG:USA: -15, relations.PAK:USA: -5, world.tension: 3 }
+        effects: { USA.stability: -1, relations.AFG:USA: -15, relations.PAK:USA: -5, world.tension: 1 }
         setFlags: [bin_laden_struck_1998]
       - id: courts
         label: Treat it as a crime
@@ -321,7 +321,7 @@ events:
         plausibilityNote: After the bombings Washington tried to have him sent to Saudi Arabia or Egypt. It failed, because neither Saudi Arabia nor Pakistan put enough pressure on the Taliban.
         outcomeText: >-
           The trial in New York hears the Kenyans who lost their eyes, and the world listens to them. The Taliban ask for proof, read it and call it insufficient. Bin Laden moves house and stays in Afghanistan.
-        effects: { USA.stability: -1, USA.freedom: 1, relations.AFG:USA: -8, world.tension: 0 }
+        effects: { USA.stability: -1, USA.freedom: 1, relations.AFG:USA: -8, world.tension: -2 }
         setFlags: [bin_laden_indicted_1998]
       - id: raid
         label: Send men to take him
@@ -331,7 +331,7 @@ events:
         plausibilityNote: A CIA plan to have Afghans seize him was cancelled in May 1998 because of doubts about its success and the danger to civilians. After the bombings commandos were considered and rejected, because it would have taken too long to prepare them.
         outcomeText: >-
           The helicopters come in low and an hour too late. Two do not come back. There are women and children among the dead, and bin Laden speaks on the radio the next evening.
-        effects: { USA.stability: -5, USA.military: -1, relations.AFG:USA: -20, relations.PAK:USA: -15, world.tension: 5 }
+        effects: { USA.stability: -5, USA.military: -1, relations.AFG:USA: -20, relations.PAK:USA: -15, world.tension: 3 }
         setFlags: [bin_laden_raid_1998]
 
   - id: iraq_inspectors_1998
@@ -382,7 +382,7 @@ events:
         plausibility: real
         outcomeText: >-
           For four nights missiles and bombs fall on Iraq. When it is over Saddam is still there, the inspectors are not, and nobody knows any longer what is behind the walls.
-        effects: { IRQ.military: -5, IRQ.stability: -3, relations.IRQ:USA: -10, relations.SUN:USA: -6, relations.CHN:USA: -4, world.tension: 3 }
+        effects: { IRQ.military: -5, IRQ.stability: -3, relations.IRQ:USA: -10, relations.SUN:USA: -6, relations.CHN:USA: -4, world.tension: 2 }
         setFlags: [iraq_bombed_1998]
       - id: trade_sanctions
         label: Trade the oil embargo for inspections
@@ -392,7 +392,7 @@ events:
         plausibilityNote: In December 1998, after the bombing, all three called for an end to the oil embargo and for the inspection commission to be reorganised or disbanded.
         outcomeText: >-
           The hospitals of Basra have medicine again. New inspectors with better manners are shown what Saddam wants to show them. He calls it a victory, and for the children it is one.
-        effects: { IRQ.economy: 10, IRQ.stability: 4, relations.IRQ:USA: 8, relations.SUN:USA: 6, relations.GBR:USA: -3, world.tension: -2 }
+        effects: { IRQ.economy: 10, IRQ.stability: 4, relations.IRQ:USA: 8, relations.SUN:USA: 6, relations.GBR:USA: -3, world.tension: -3 }
         setFlags: [iraq_sanctions_eased]
       - id: contain
         label: Keep him in his box
@@ -401,7 +401,7 @@ events:
         plausibilityNote: Speculative as a choice instead of bombing; Blair told the Commons that Saddam could be contained afterwards even without the inspectors.
         outcomeText: >-
           Nothing happens, which was the idea. Pilots fly over the same desert for another year, a generation in Baghdad grows up on ration cards, and Saddam builds himself another palace.
-        effects: { IRQ.economy: -3, IRQ.stability: 1, world.tension: 1 }
+        effects: { IRQ.economy: -3, IRQ.stability: 1 }
         setFlags: [iraq_contained]
 
   - id: kuwait_held_1998

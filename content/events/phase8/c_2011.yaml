@@ -129,7 +129,7 @@ events:
         plausibility: real
         outcomeText: >-
           The vice-president reads a short statement on television. In the square there is a roar that lasts through the night. In the morning young people sweep the pavement. Two days later the generals suspend the constitution and dissolve parliament.
-        effects: { EGY.freedom: 8, EGY.stability: -8, EGY.economy: -5, relations.EGY:ISR: -8, world.tension: 2 }
+        effects: { EGY.freedom: 8, EGY.stability: -8, EGY.economy: -5, relations.EGY:ISR: -8, world.tension: 1 }
         setFlags: [egypt_council_2011]
         branches:
           - { if: { not: { flag: israel_founded } }, effects: { relations.EGY:ISR: 8 } }
@@ -140,7 +140,7 @@ events:
         plausibilityNote: Speculative; Mubarak had offered not to stand again in September.
         outcomeText: >-
           The first company refuses the order, and the second carries it out. Nobody will ever agree on how many died. Mubarak speaks to the nation as a father. In the summer there are soldiers in front of every school, and officers begin to change the names on their doorbells.
-        effects: { EGY.freedom: -12, EGY.stability: -14, EGY.economy: -10, relations.EGY:USA: -20, world.tension: 4 }
+        effects: { EGY.freedom: -12, EGY.stability: -14, EGY.economy: -10, relations.EGY:USA: -20, world.tension: 3 }
         setFlags: [egypt_square_cleared_2011]
       - id: civilians_now
         label: Hand over to civilians at once
@@ -150,7 +150,7 @@ events:
         plausibilityNote: Protesters demanded it soon after the generals had taken over. How the generals might have done it is speculative.
         outcomeText: >-
           The council meets in a library, because nobody owns it. It quarrels for fourteen months about one sentence on religion, on live television, and the country learns the word "clause". The generals keep their factories. That was the price, and it is written down.
-        effects: { EGY.freedom: 18, EGY.stability: -3, EGY.economy: -5, relations.EGY:USA: 6, world.tension: -1 }
+        effects: { EGY.freedom: 18, EGY.stability: -3, EGY.economy: -5, relations.EGY:USA: 6, world.tension: -2 }
         setFlags: [egypt_civilians_2011]
 
   - id: benghazi_2011
@@ -209,7 +209,7 @@ events:
         plausibility: real
         outcomeText: >-
           The tanks burn on the road before the city. Benghazi does not fall. The war goes on for seven months. In October Gaddafi is captured in Sirte and killed. The aircraft go home. The armed groups do not.
-        effects: { LBY.stability: -25, LBY.economy: -12, LBY.freedom: 10, LBY.military: -8, relations.LBY:USA: 10, relations.SUN:USA: -8, relations.CHN:USA: -4, world.tension: 2 }
+        effects: { LBY.stability: -25, LBY.economy: -12, LBY.freedom: 10, LBY.military: -8, relations.LBY:USA: 10, relations.SUN:USA: -8, relations.CHN:USA: -4, world.tension: 1 }
         setFlags: [libya_bombed_2011]
         setCountry: { LBY: { government: transitional council and armed groups } }
       - id: halt_and_talk
@@ -220,7 +220,7 @@ events:
         plausibilityNote: Speculative as a policy for Washington; the African Union tried to mediate, and the rebels refused any plan that left Gaddafi in office.
         outcomeText: >-
           The line is drawn at an oil town in the middle of nowhere, and three presidents fly in to look at it. Libya has two governments, two television stations and one pipeline. In the third year Gaddafi's son offers a constitution. It is the size of a telephone book, and it is read.
-        effects: { LBY.stability: -12, LBY.economy: -6, LBY.freedom: 4, relations.LBY:USA: -4, relations.SUN:USA: 4, world.tension: 0 }
+        effects: { LBY.stability: -12, LBY.economy: -6, LBY.freedom: 4, relations.LBY:USA: -4, relations.SUN:USA: 4, world.tension: -1 }
         setFlags: [libya_divided_2011]
       - id: stay_out
         label: Stay out of it
@@ -229,7 +229,7 @@ events:
         plausibilityNote: Speculative for Washington. Germany, Russia, China, India and Brazil abstained in the Security Council.
         outcomeText: >-
           Benghazi falls in four days. What happens there afterwards is known from telephones that people carried out in their shoes. Hundreds of thousands cross the Egyptian border. The Security Council meets in silence.
-        effects: { LBY.stability: 4, LBY.freedom: -3, USA.stability: -3, relations.FRA:USA: -10, relations.GBR:USA: -6, EGY.stability: -4, world.tension: 2 }
+        effects: { LBY.stability: 4, LBY.freedom: -3, USA.stability: -3, relations.FRA:USA: -10, relations.GBR:USA: -6, EGY.stability: -4, world.tension: 1 }
         setFlags: [benghazi_fell_2011]
 
   - id: abbottabad_2011
@@ -359,7 +359,7 @@ events:
         plausibility: real
         outcomeText: >-
           The statement is published in the morning. London, Paris and Berlin say the same. Assad does not step aside. In the autumn the marches grow smaller, and the shooting is no longer from one side only.
-        effects: { SYR.stability: -20, SYR.economy: -14, relations.SYR:USA: -25, relations.SUN:USA: -5, world.tension: 3 }
+        effects: { SYR.stability: -20, SYR.economy: -14, relations.SYR:USA: -25, relations.SUN:USA: -5, world.tension: 2 }
         setFlags: [syria_sanctions_2011]
       - id: a_table_abroad
         label: Get everyone to one table
@@ -368,7 +368,7 @@ events:
         plausibilityNote: Speculative for August 2011; the Arab League proposed a plan of its own that autumn, and the UN tried in 2012.
         outcomeText: >-
           The table stands in Geneva, and it takes until Christmas before everyone sits at it. The shooting becomes less, and does not stop. Prisoners are let out by the busload, some of whom had been thought dead. The square in Homs is full again, and there are observers with blue caps in the cafés. No one dares to call it peace.
-        effects: { SYR.stability: -10, SYR.economy: -6, SYR.freedom: 3, relations.SYR:USA: -5, relations.SUN:USA: 8, relations.IRN:USA: 5, world.tension: -3 }
+        effects: { SYR.stability: -10, SYR.economy: -6, SYR.freedom: 3, relations.SYR:USA: -5, relations.SUN:USA: 8, relations.IRN:USA: 5, world.tension: -4 }
         setFlags: [syria_table_2011]
       - id: arm_them
         label: Arm the deserters
@@ -377,7 +377,7 @@ events:
         plausibilityNote: Speculative for 2011; Washington armed and trained some rebels later.
         outcomeText: >-
           The first crates arrive in October. By the new year there are ninety armed groups, and eleven of them are on the list. Iran sends crates as well. In Aleppo a baker sells bread to both sides, until there is no flour.
-        effects: { SYR.stability: -28, SYR.economy: -18, SYR.military: -8, relations.SYR:USA: -40, relations.IRN:USA: -12, relations.SUN:USA: -14, world.tension: 6 }
+        effects: { SYR.stability: -28, SYR.economy: -18, SYR.military: -8, relations.SYR:USA: -40, relations.IRN:USA: -12, relations.SUN:USA: -14, world.tension: 5 }
         setFlags: [syria_armed_2011]
 
   - id: iraq_2011

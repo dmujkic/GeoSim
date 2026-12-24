@@ -26,6 +26,18 @@ describe('ResultPanel', () => {
     ]);
   });
 
+  it('names the events of history that the choice has closed off', async () => {
+    const { el } = await setup();
+    expect(el.querySelector('.closed')?.textContent).toContain('As things stand, this will not come:');
+    expect([...el.querySelectorAll('.closed li')].map((li) => li.textContent?.trim())[0]).toMatch(/ \(\w+ 1946\)$/);
+    const before = createWorld(testContent, 1);
+    const fixture = TestBed.createComponent(ResultPanel);
+    fixture.componentRef.setInput('result', { event: occupationEvent, optionId: 'rebuild', before, after: choose(before, occupationEvent, 'rebuild') });
+    fixture.componentRef.setInput('content', testContent);
+    await fixture.whenStable();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.closed')).toBeNull();
+  });
+
   it('shows the outcome as it played out in the player\'s world', async () => {
     const event = {
       ...occupationEvent,

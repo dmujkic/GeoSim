@@ -27,6 +27,7 @@ import {
   type PhaseDiff,
   type PhaseLookBack,
   type SaveGame,
+  type Step,
   type WorldState,
 } from '@geosim/engine';
 import { SaveService } from '../saves/save.service';
@@ -173,6 +174,22 @@ export class GameService {
       epilogue: epilogue(content, world),
       ...(this.isLastPhase() ? { lookBack: lookBack(content, world, baseline) } : {}),
     };
+  });
+
+  /** At the end of a phase, every decision that made this world, with the world before and after it; for the family tree. */
+  readonly steps = computed<Step[]>(() => {
+    const content = this.content();
+    const save = this.save();
+    if (!content || !save || this.status() !== 'phase-end') return [];
+    const steps: Step[] = [];
+    try {
+      const earlier = save.previousSaveId ? this.saves.timeline(save.previousSaveId) : [];
+      loadTimeline(content, [...earlier, save], (step) => steps.push(step));
+    } catch {
+      // An earlier phase that cannot be rebuilt has no tree; the rest of the report does not need it.
+      return [];
+    }
+    return steps;
   });
 
   /** How many events the content offers for a phase (0 before content is loaded). */

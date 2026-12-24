@@ -344,7 +344,7 @@ templates:
             setFlags: [another_bomb_built]
             setCountry: { "{c}": { nuclear: true } }
       - id: protect_instead
-        label: Offer protection instead
+        label: Offer protection
         description: Promise to defend {country}, or station troops there to prove an old promise, in return for the drawings and the machines.
         requires: { all: [{ not: { var: "{c}.alignment", eq: east } }, { not: { var: "{c}.government", eq: Islamic republic } }, { var: "relations.{c}:USA", gte: -29 }] }
         unavailableNote: The government in {capital} would not take protection from Washington.
