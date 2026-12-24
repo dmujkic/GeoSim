@@ -1,9 +1,11 @@
 events:
   - id: npt
+    slot: npt_1968
     type: anchor
     window: { from: 1968-06, to: 1968-06 }
     location: { country: USA, point: [-77.04, 38.9] }
     decider: USA
+    requires: { not: { flag: european_bomb_1957 } }
     title: A treaty against the spread of the bomb
     summary: After years of talks, a treaty to stop the spread of nuclear weapons is ready. Should Washington sign it?
     inYourWorld:

@@ -1,0 +1,84 @@
+# 0.29.0: a world without a Western alliance, a Korea united by the South, and events whose causes the player has taken away.
+events:
+  - id: no_alliance_1997
+    slot: alliances_1997
+    type: variant
+    window: { from: 1997-07, to: 1997-07 }
+    location: { country: POL, point: [21.01, 52.23] }
+    decider: POL
+    requires: { all: [{ not: { flag: nato_founded } }, { flag: soviet_union_dissolved }, { var: POL.government, eq: democracy }] }
+    title: 'A club that does not exist'
+    summary: >-
+      The Soviet Union has been gone for some years, and Poland is free. In your world there is no Western
+      alliance that it could join. Germany lies on one side and Russia on the other, as they always have.
+      Whom should Warsaw ask?
+    inYourWorld:
+      - if: { flag: colonel_in_chita }
+        text: 'The colonel who wrote in 1983 that the West had no alliance has come back from Chita. He is a general and sits in the Duma. He says that he has been right for fourteen years.'
+      - if: { flag: moscow_price_list_1983 }
+        text: 'In 1983 Moscow sent price lists to Western Europe. In Warsaw one can still buy copies of them, as a warning or as a sample.'
+      - if: { flag: western_army_1966 }
+        text: 'Western Europe has had a common command since 1966. It was made for the Elbe, and has no maps of the Vistula.'
+      - if: { flag: soviet_half_army_1983 }
+        text: 'Moscow sent half its army home in 1983. The officers who were left over have not forgotten it, and some of them sit in the Duma.'
+      - if: { all: [{ flag: european_bomb_1957 }, { not: { flag: european_bomb_dissolved } }] }
+        text: 'There is a bomb in Alsace that belongs to Paris, Bonn and Rome. A Polish newspaper has asked whether one can buy shares in it.'
+    context:
+      whyNow: >-
+        Twice in this century Poland had promises from the West, and twice nobody came in time. The new army
+        has old tanks and young officers. Prague, Budapest and Vilnius are asking the same question and
+        waiting to see what Warsaw does.
+      actors: ['Aleksander Kwaśniewski', 'Václav Havel', 'Volker Rühe']
+    historiansDebate: >-
+      Critics of the alliance's real growth to the east said that it would turn Russia into an enemy. Its
+      supporters say that the lands in between have never been left in peace when they stood alone. This
+      world has a chance to find out.
+    whatHappened: >-
+      This did not happen. The Western alliance invited Poland, Hungary and the Czech Republic at its summit
+      in Madrid in July 1997, and they joined in March 1999. The four states of central Europe had already
+      worked together in the Visegrád Group since 1991, but never as a military alliance.
+    sources:
+      - citation: 'Wikipedia, "Visegrád Group"'
+        url: https://en.wikipedia.org/wiki/Visegr%C3%A1d_Group
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Enlargement of NATO"'
+        url: https://en.wikipedia.org/wiki/Enlargement_of_NATO
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: from_sea_to_sea
+        label: 'Found an alliance of those in between'
+        description: 'Poland, the Baltic states, the Czechs, Slovaks, Hungarians and Romanians promise to defend each other.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Józef Piłsudski dreamed of such a league between the seas after the First World War.'
+        outcomeText: >-
+          It is signed in the castle in Kraków, and has seven armies and eleven kinds of ammunition. Moscow
+          laughs about it for a year and then sends an observer. Nobody has promised to come from outside.
+          But whoever wants to go through here will from now on have to ask seven times.
+        effects: { POL.stability: 4, POL.military: 7, POL.economy: -3, HUN.stability: 2, relations.POL:SUN: -14, relations.HUN:POL: 10, world.tension: 2 }
+        setFlags: [alliance_between_the_seas]
+      - id: with_germany
+        label: 'Ask Berlin'
+        description: 'A treaty with Germany and France: their soldiers in Poland, and Polish officers in their staffs.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; the three countries have met as the Weimar Triangle since 1991.'
+        outcomeText: >-
+          In September German soldiers march across the bridge at Słubice with flowers in their caps, and
+          the old people behind the curtains do not wave. It goes well. By the winter the cooks have
+          exchanged recipes. In the Sejm a member asks every month when they are leaving again, and receives
+          a courteous answer.
+        effects: { POL.stability: -1, POL.military: 4, POL.economy: 4, relations.DEU:POL: 18, relations.FRA:POL: 8, relations.POL:SUN: -8, world.tension: 1 }
+        setFlags: [germans_guard_poland]
+      - id: belong_to_nobody
+        label: 'Belong to nobody'
+        description: 'Declare Poland neutral for good, and ask Moscow, Berlin and Washington to sign it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          All three sign, and each keeps a copy where it can be found. The army is made smaller, and the
+          railways are made better, because now everything goes through Poland. When Moscow and Berlin
+          quarrel, they do it in Warsaw, in a hotel with good beds. Every anniversary of September 1939
+          somebody asks how long paper lasts.
+        effects: { POL.stability: 2, POL.military: -5, POL.economy: 5, POL.alignmentStrength: -20, relations.POL:SUN: 14, relations.DEU:POL: 4, relations.POL:USA: -4, world.tension: -3 }
+        setFlags: [poland_neutral_1997]
+        setCountry: { POL: { alignment: nonaligned } }

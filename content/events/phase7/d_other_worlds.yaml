@@ -10,6 +10,12 @@ events:
     summary: >-
       In your world Korea was united under the South more than forty years ago. American soldiers still stand near the Chinese border. With the Cold War changing its shape, Seoul must decide whether they should stay.
     inYourWorld:
+      - if: { flag: korea_paid_for_americans }
+        text: 'Korea has paid for the American divisions since the seventies. In parliament the sum is read out every year, together with what the teachers cost.'
+      - if: { flag: korea_cave_1973 }
+        text: 'There was once a cave in the north with a railway into it. It has been closed for twenty years. The younger ministers would like to know what exactly was taken out.'
+      - if: { flag: korea_stones_on_the_border }
+        text: 'Since the seventies the border has been marked with stones, one for each kilometre. The Americans stand behind the first hills. The Chinese have never complained about the hills.'
       - if: { flag: korea_parliament_1987 }
         text: 'Since the protests of 1987 parliament has chosen Korea''s prime ministers, and it has chosen many. Each of them has promised to look into the question of the bases.'
       - if: { flag: korea_martial_law_1987 }
@@ -432,6 +438,10 @@ events:
     summary: >-
       Serbian forces are burning villages in Kosovo and driving out the Albanians who live there. In your world there is no NATO, and no alliance of the whole West that could act as one. President Clinton must decide what America will do, and with whom.
     inYourWorld:
+      - if: { flag: western_army_1966 }
+        text: 'Western Europe has had one command since 1966, for the case of a war on the Elbe. The general has looked for Priština in his plans.'
+      - if: { flag: alliance_between_the_seas }
+        text: 'Seven countries between Germany and Russia have had an alliance since 1997. Two of them border on Yugoslavia. They have promised to defend each other, and Kosovo is not one of them.'
       - if: { flag: germany_blue_helmets }
         text: Neutral Germany sent soldiers to the United Nations in 1995, and might do so again if somebody asks.
       - if: { flag: germany_bridges }

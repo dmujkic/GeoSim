@@ -1,0 +1,79 @@
+# 0.29.0: a world without a Western alliance, a Korea united by the South, and events whose causes the player has taken away.
+events:
+  - id: no_alliance_2008
+    slot: nato_2008
+    type: variant
+    window: { from: 2008-04, to: 2008-04 }
+    location: { country: GEO, point: [44.8, 41.72] }
+    decider: GEO
+    requires: { all: [{ not: { flag: nato_founded } }, { flag: soviet_union_dissolved }] }
+    title: 'Four letters from Tbilisi'
+    summary: >-
+      Georgia wants a protector, and in your world there is no alliance to which one could apply. President
+      Mikheil Saakashvili has had four letters drafted: to Ankara, to Brussels, to Washington and to Moscow.
+      The shooting around South Ossetia has begun again. Which one should be sent?
+    inYourWorld:
+      - if: { flag: germans_guard_poland }
+        text: 'German and French soldiers have been guarding Poland since 1997. In Tbilisi they have read the treaty. It ends at the river Bug.'
+      - if: { flag: alliance_between_the_seas }
+        text: 'Seven countries between Germany and Russia have defended each other since 1997. Georgia has asked whether there is room for an eighth. The nearest of them is on the other side of the Black Sea.'
+      - if: { flag: poland_neutral_1997 }
+        text: 'Poland has been neutral since 1997, with three signatures under it. Tbilisi has asked Warsaw for the text.'
+    context:
+      whyNow: >-
+        Two regions of Georgia have governed themselves since the wars of the nineties, with Russian
+        soldiers in them. Tbilisi has a pipeline, a young army and a president in a hurry. Moscow has
+        recognised that nobody is responsible for this country.
+      actors: ['Mikheil Saakashvili', 'Vladimir Putin', 'Recep Tayyip Erdoğan']
+    historiansDebate: >-
+      In real history people argue about whether the promise of April 2008 that Georgia would one day join
+      the alliance encouraged Tbilisi, provoked Moscow, or did neither. Here there was no such promise. It
+      is worth watching what happens all the same.
+    whatHappened: >-
+      This did not happen. In April 2008 the Western alliance declared in Bucharest that Georgia and Ukraine
+      would become members one day, without saying when. In August there was war: Georgian troops attacked
+      the capital of South Ossetia, and Russia's army came in and pushed far into Georgia. Moscow then
+      recognised the two regions as states.
+    sources:
+      - citation: 'Wikipedia, "Russo-Georgian War"'
+        url: https://en.wikipedia.org/wiki/Russo-Georgian_War
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Georgia–NATO relations"'
+        url: https://en.wikipedia.org/wiki/Georgia%E2%80%93NATO_relations
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: to_ankara
+        label: 'To Ankara'
+        description: 'Ask Turkey for a treaty: it needs the pipeline, and it has the largest army in the neighbourhood.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Ankara sends engineers, a battalion for the pipeline and a bill. The Armenians in the south of the
+          country close their shops for a day. Moscow telephones Ankara and not Tbilisi. A president who
+          wanted a protector has two neighbours now who talk about him.
+        effects: { GEO.stability: 2, GEO.military: 5, relations.GEO:TUR: 20, relations.GEO:SUN: -10, relations.SUN:TUR: -6, world.tension: 2 }
+        setFlags: [georgia_and_ankara]
+      - id: to_brussels
+        label: 'To Brussels'
+        description: 'Ask the Europeans for observers on every road into the two regions, before the summer.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative at this moment; the European Union sent observers after the war, in October 2008.'
+        outcomeText: >-
+          Two hundred observers arrive in blue waistcoats, with field glasses. They write down who shoots,
+          and it is seldom the one who says so. Both sides become more careful, at least by day. The
+          soldiers call them the swallows, because nobody believes that they will stay for the winter.
+        effects: { GEO.stability: 3, GEO.freedom: 2, relations.GEO:SUN: -2, world.tension: -1 }
+        setFlags: [swallows_in_georgia]
+      - id: to_moscow
+        label: 'To Moscow'
+        description: 'Offer to belong to no bloc for good, if the soldiers leave and the refugees may return.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The answer comes after three days, which is quick. The first two regiments leave by train, and the
+          first families go home on foot. In Tbilisi a crowd calls the president a traitor, and another one
+          calls him the first who has thought of it. Nobody in Moscow has said when the third regiment
+          leaves.
+        effects: { GEO.stability: -4, GEO.economy: 3, GEO.alignmentStrength: -15, relations.GEO:SUN: 16, relations.GEO:USA: -10, world.tension: -2 }
+        setFlags: [georgia_between_blocs]

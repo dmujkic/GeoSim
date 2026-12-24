@@ -1,0 +1,150 @@
+# 0.29.0: a world without a Western alliance, a Korea united by the South, and events whose causes the player has taken away.
+events:
+  - id: no_alliance_1957
+    slot: europe_bomb_1957
+    type: variant
+    window: { from: 1957-12, to: 1957-12 }
+    location: { country: FRA, point: [2.35, 48.86] }
+    decider: FRA
+    requires: { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }
+    title: 'Whose bomb?'
+    summary: >-
+      No treaty binds America to Western Europe in your world. Since October a Soviet satellite has been
+      circling overhead, and the ministers in Paris have understood what else such a rocket could carry. The
+      physicists say that they could have a bomb in three years. Should France share it?
+    inYourWorld:
+      - if: { flag: edc_ratified }
+        text: 'Since 1954 there has been a European army, with German soldiers in it. It has everything that an army needs, except for the weapon that everyone is talking about.'
+      - if: { flag: france_blocks_german_army }
+        text: 'France''s parliament wanted no German soldiers in 1954, and there are none. Bonn points out politely that somebody else would then have to do the defending.'
+      - if: { flag: europe_arms_itself }
+        text: 'Five countries have shared a staff in Fontainebleau since 1948. It has been asked for its opinion about the bomb, and has five.'
+    context:
+      whyNow: >-
+        Without an American promise every country between the Elbe and the Atlantic has to ask who would
+        answer a Soviet threat. Bonn has money and engineers and may not build such weapons itself. Rome
+        would like to be asked.
+      actors: ['Félix Gaillard', 'Franz Josef Strauss', 'Paolo Emilio Taviani']
+    historiansDebate: >-
+      How serious the real plan was is disputed. Some historians see a first European defence policy, others
+      three ministers who each wanted something different from the other two.
+    whatHappened: >-
+      This did not happen in this form, because the North Atlantic Treaty of 1949 bound America to Western
+      Europe. Within it the defence ministers of France, West Germany and Italy did agree in 1957 and 1958
+      to develop modern weapons together, nuclear ones among them. General de Gaulle ended this when he came
+      to power in 1958. France tested its first bomb alone in February 1960.
+    sources:
+      - citation: 'Wikipedia, "Force de dissuasion"'
+        url: https://en.wikipedia.org/wiki/Force_de_dissuasion
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Western European Union"'
+        url: https://en.wikipedia.org/wiki/Western_European_Union
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: share_it
+        label: 'Build it with Bonn and Rome'
+        description: 'Three countries pay, one laboratory builds, and none may use it without the others.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; the three defence ministers did sign secret papers of this kind.'
+        outcomeText: >-
+          The laboratory stands in Alsace, and the canteen has three kitchens. Moscow calls the paper a
+          declaration of war and does nothing about it. In Bonn a minister who had been a lieutenant on the
+          Eastern Front asks to see the drawings. In Warsaw people do not sleep well, and in Paris they
+          sleep better.
+        effects: { FRA.military: 5, DEU.military: 5, ITA.military: 3, FRA.economy: -2, FRA.stability: 2, relations.DEU:FRA: 14, relations.DEU:SUN: -14, POL.stability: -3, world.nuclearRisk: 4, world.tension: 4 }
+        setFlags: [european_bomb_1957]
+      - id: keep_it
+        label: 'Build it alone'
+        description: 'A bomb that three can veto frightens nobody. France pays for its own.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; it is what France did in the end.'
+        outcomeText: >-
+          It costs more than the schools and less than Algeria. When it is ready, a French general draws a
+          circle on the map, and it reaches Kiev. Bonn sends its congratulations and asks whether the circle
+          also has an inside.
+        effects: { FRA.military: 7, FRA.economy: -4, FRA.stability: 4, relations.DEU:FRA: -6, DEU.alignmentStrength: -4, world.nuclearRisk: 2, world.tension: 1 }
+        setFlags: [french_bomb_alone]
+      - id: ask_both
+        label: 'Ask both giants for a promise'
+        description: 'Offer to stay without the bomb, if Washington and Moscow both guarantee the borders in writing.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; the Polish foreign minister Adam Rapacki proposed a zone without nuclear weapons in October 1957.'
+        outcomeText: >-
+          Moscow signs within a month, and Washington within four. It is a page and a half. The generals say
+          that one cannot shoot with it. In the next two crises both ambassadors are called in and reminded
+          of the page, and both of them have it with them.
+        effects: { world.tension: -5, world.nuclearRisk: -3, FRA.stability: -4, FRA.military: -3, relations.FRA:SUN: 10, relations.FRA:USA: 4, DEU.alignmentStrength: -6 }
+        setFlags: [two_promises_1957]
+
+  - id: korea_south_1957
+    slot: korea_1957
+    type: variant
+    window: { from: 1957-05, to: 1957-05 }
+    location: { country: PRK, point: [125.75, 39.03] }
+    decider: KOR
+    requires: { flag: korea_unified_south }
+    title: 'Whose rice is it?'
+    summary: >-
+      Korea has been one country under Seoul since 1950. In the north the communists had given the
+      landlords' fields to the peasants in 1946. Now the landlords are coming back from Seoul with their
+      deeds, and the peasants are standing in front of the barns. What should Syngman Rhee do?
+    inYourWorld:
+      - if: { flag: korea_river_strip }
+        text: 'There is a strip along the Yalu without American soldiers, as Beijing had wanted. The Korean police patrol it alone, and the villages in it are said to be the quietest of all.'
+    context:
+      whyNow: >-
+        Seven years after the war half of the provincial governors in the north are men from the south. In
+        the spring there was shooting in a village near Sinuiju, and across the river people had chairs
+        brought out to watch.
+      actors: ['Syngman Rhee', 'the peasants of Hwanghae', 'the landlords who had fled south']
+    historiansDebate: >-
+      How firmly the communists were rooted in the north is disputed. Their land reform was popular with
+      those who got land, and it was one of the reasons why hundreds of thousands of others went south.
+    whatHappened: >-
+      This did not happen, because China entered the war in October 1950 and Korea stayed divided. In the
+      north the land was given to the peasants in 1946 and taken into collective farms after the war. In the
+      south a reform of 1949 and 1950 gave tenants land against payment. Rhee was overthrown by students in
+      April 1960.
+    sources:
+      - citation: 'Wikipedia, "Workers'' Party of North Korea"'
+        url: https://en.wikipedia.org/wiki/Workers%27_Party_of_North_Korea
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Syngman Rhee"'
+        url: https://en.wikipedia.org/wiki/Syngman_Rhee
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: let_them_keep_it
+        label: 'Let the peasants keep it'
+        description: 'Whoever has ploughed it since 1946 owns it. The old owners receive bonds.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; Seoul had settled its own land reform in a similar way.'
+        outcomeText: >-
+          The bonds are worth little, and the men who hold them sit in Rhee's own party. They do not forgive
+          him. But in the north rice is delivered that autumn without soldiers, and in some villages they
+          hang up the president's picture, next to the old nail.
+        effects: { KOR.stability: 3, KOR.economy: 3, PRK.stability: 10, PRK.economy: 4, KOR.freedom: 1 }
+        setFlags: [north_kept_its_land]
+      - id: give_it_back
+        label: 'Give it back'
+        description: 'A deed is a deed. The police are to accompany the owners to their fields.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The owners get their land and the state gets its taxes. Hundreds of peasants are arrested, and
+          dozens are killed at the barns. Some cross the river at night. After two years the harvest is
+          larger than before, and the police stations in the north have sandbags before their windows.
+        effects: { KOR.stability: 2, KOR.economy: 4, PRK.stability: -6, PRK.economy: 3, PRK.freedom: -6, relations.CHN:KOR: -6, world.tension: 1 }
+        setFlags: [landlords_came_back]
+      - id: let_them_vote
+        label: 'Let the provinces decide'
+        description: 'Hold elections for assemblies in the north first, and leave the fields to them.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The assemblies are elected in the autumn, and in three of the five provinces people win who had
+          been in the wrong party until 1950. They share out the land by halves. Seoul is horrified and
+          Washington is delighted. The students in the south ask why only the north may vote like that.
+        effects: { KOR.stability: -4, KOR.freedom: 6, PRK.stability: 6, PRK.freedom: 10, relations.KOR:USA: 8 }
+        setFlags: [north_has_assemblies]

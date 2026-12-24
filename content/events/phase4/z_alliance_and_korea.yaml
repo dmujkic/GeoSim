@@ -1,0 +1,228 @@
+# 0.29.0: a world without a Western alliance, a Korea united by the South, and events whose causes the player has taken away.
+events:
+  - id: no_alliance_1966
+    slot: rhine_army_1966
+    type: variant
+    window: { from: 1966-03, to: 1966-03 }
+    location: { country: GBR, point: [-0.13, 51.51] }
+    decider: GBR
+    requires: { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }
+    title: 'The watch on the Rhine'
+    summary: >-
+      Fifty-five thousand British soldiers have stood in West Germany since the war, and no treaty of
+      alliance says why. The pound is weak again. The Chancellor of the Exchequer asks what they are for,
+      and whether anyone would notice if they went home.
+    inYourWorld:
+      - if: { flag: european_bomb_1957 }
+        text: 'France, West Germany and Italy have a bomb between them. London was not asked at the time and has one of its own. Nobody has decided which of the two protects the Rhine army.'
+      - if: { flag: two_promises_1957 }
+        text: 'Since 1958 Washington and Moscow have both guaranteed Western Europe''s borders, on a page and a half. The Treasury has read the page. It says nothing in it about fifty-five thousand Englishmen.'
+      - if: { flag: french_bomb_alone }
+        text: 'France has its own bomb, with a circle on the map. London''s officers have asked in Paris whether the Rhine army stands inside the circle. The answer was very polite.'
+    context:
+      whyNow: >-
+        In your world Western Europe has no common command and no American general at its head. The British
+        soldiers are there because they were there yesterday. Their wages are paid in marks, which London
+        has to buy with pounds that nobody wants.
+      actors: ['Harold Wilson', 'Ludwig Erhard', 'the soldiers of the Rhine army']
+    historiansDebate: >-
+      Economic historians count the cost of the Rhine army among the burdens that weakened the pound. Others
+      answer that the troops were the cheapest way for Britain to be asked its opinion in Europe.
+    whatHappened: >-
+      This did not happen in this form. British troops did stay in West Germany, under the command of the
+      Western alliance, and London and Bonn quarrelled for years about who should pay for them. Under
+      financial pressure London had already reduced the Rhine army in the late 1950s. It stayed, smaller and
+      smaller, until long after the Cold War.
+    sources:
+      - citation: 'Wikipedia, "British Army of the Rhine"'
+        url: https://en.wikipedia.org/wiki/British_Army_of_the_Rhine
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Western European Union"'
+        url: https://en.wikipedia.org/wiki/Western_European_Union
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: bring_them_home
+        label: 'Bring them home'
+        description: 'Two divisions by Christmas, the rest by next summer. The Channel is wide enough.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; cuts of this size were discussed several times.'
+        outcomeText: >-
+          The bands play, and in Celle and Osnabrück thousands of marriages have to decide where they live.
+          The pound recovers by four cents. Moscow praises the step, and moves nothing. In Bonn the budget
+          for defence passes without a debate for the first time.
+        effects: { GBR.economy: 5, GBR.stability: 1, GBR.military: -4, DEU.military: 5, DEU.stability: -4, relations.DEU:GBR: -12, relations.GBR:SUN: 5, world.tension: 0 }
+        setFlags: [british_left_the_rhine]
+      - id: send_the_bill
+        label: 'Let Bonn pay'
+        description: 'They stay as long as West Germany pays for them, to the last pair of boots.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; Bonn did pay a part in history.'
+        outcomeText: >-
+          Bonn pays, and wishes to see the receipts. An official from the Rhineland finds out how much
+          marmalade a regiment eats. The soldiers stay. At the next conference the British delegate speaks a
+          little more softly, and his German colleague a little less so.
+        effects: { GBR.economy: 3, DEU.economy: -3, DEU.stability: 1, relations.DEU:GBR: -3, GBR.stability: -1 }
+        setFlags: [bonn_paid_for_the_watch]
+      - id: one_army
+        label: 'Put them all under one command'
+        description: 'British, French, Dutch and German divisions under a single general, and he changes every two years.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; a common European army had failed in the French parliament in 1954.'
+        outcomeText: >-
+          The first general is a Dutchman, because nobody has anything against him. The orders are given in
+          English and complained about in four languages. It takes three years until the radios fit
+          together. After that Moscow's maps have a new sign on them, and it is one sign and not four.
+        effects: { GBR.economy: -3, FRA.economy: -2, DEU.military: 4, FRA.military: 2, relations.DEU:GBR: 10, relations.DEU:FRA: 8, relations.GBR:SUN: -8, relations.DEU:SUN: -8, world.tension: 3, DEU.stability: 3 }
+        setFlags: [western_army_1966]
+
+  - id: korea_south_1965
+    slot: korea_1965
+    type: variant
+    window: { from: 1965-06, to: 1965-06 }
+    location: { country: KOR, point: [126.98, 37.57] }
+    decider: KOR
+    requires: { flag: korea_unified_south }
+    title: 'Money from Tokyo'
+    summary: >-
+      Japan offers its former colony a treaty: eight hundred million dollars in grants and loans, and no
+      apology. United Korea needs steelworks and roads, above all in the north, where the war destroyed
+      everything. In front of the ministry students are cutting their fingers and writing with the blood.
+    inYourWorld:
+      - if: { flag: landlords_came_back }
+        text: 'The landlords got their land back in the north. Many of their former peasants now live in the shanty towns of P''yŏngyang and are looking for work.'
+      - if: { flag: north_has_assemblies }
+        text: 'The northern provinces have had assemblies of their own since 1957. Two of them have voted against the treaty and one has asked where the steelworks will stand.'
+      - if: { flag: north_kept_its_land }
+        text: 'The peasants of the north have kept their fields. They would like tractors, and they do not mind where these come from.'
+    context:
+      whyNow: >-
+        Washington would like its two allies to speak to each other at last. Tokyo would like to have the
+        past settled. Forty million Koreans remember names that they were not allowed to bear, and many of
+        them have no work.
+      actors: ['the students of Seoul', 'Eisaku Satō', 'the widows of the forced labourers']
+    historiansDebate: >-
+      The real treaty is judged in two ways to this day. It paid for South Korea's rise, and it closed the
+      question of guilt over the heads of those who had suffered. Courts in both countries still quarrel
+      about what was settled.
+    whatHappened: >-
+      This did not happen to a united Korea. South Korea alone signed the treaty with Japan on 22 June 1965,
+      under President Park Chung Hee and against huge protests. It received 800 million dollars in grants
+      and loans, and built, among other things, a steelworks with them. In the same year it sent combat
+      troops to Vietnam, for which America paid.
+    sources:
+      - citation: 'Wikipedia, "Treaty on Basic Relations Between Japan and the Republic of Korea"'
+        url: https://en.wikipedia.org/wiki/Treaty_on_Basic_Relations_Between_Japan_and_the_Republic_of_Korea
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "South Korea in the Vietnam War"'
+        url: https://en.wikipedia.org/wiki/South_Korea_in_the_Vietnam_War
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: sign_it
+        label: 'Sign it'
+        description: 'Take the money, and declare all claims from the colonial years settled.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; it is what Seoul did in history.'
+        outcomeText: >-
+          The first furnace is lit in P'ohang and the second one at Ch'ŏngjin in the north, where a Japanese
+          one had stood. There is work. The widows receive a small sum and a form. Every year on the day of
+          the signature they stand before the ministry, and every year there are fewer of them, and more who
+          stand with them.
+        effects: { KOR.economy: 10, PRK.economy: 6, KOR.stability: -3, relations.JPN:KOR: 18, relations.KOR:USA: 5 }
+        setFlags: [korea_tokyo_money]
+      - id: first_the_word
+        label: 'First the word'
+        description: 'No signature before Japan has said in public what it did, whatever it may cost.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          It takes nine years, and in that time Korea builds its roads with shovels. Then a Japanese prime
+          minister stands in Seoul and says the sentence. Many people who had waited for it are dead by
+          then. The money that follows is half as much, and nobody has to be ashamed of it.
+        effects: { KOR.stability: 5, KOR.economy: -2, relations.JPN:KOR: -8, relations.KOR:USA: -4 }
+        setFlags: [korea_waited_for_the_word]
+        later: [{ in: 9y, effects: { relations.JPN:KOR: 25, KOR.economy: 4 } }]
+      - id: across_the_river
+        label: 'Sell across the river'
+        description: 'Let the Japanese wait. Offer China coal and ore from the north for grain, quietly, over the bridge at Sinuiju.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The bridge is opened at night, and by the end of the year in daytime as well. The coal goes over
+          and maize comes back. Washington hears of it from a railwayman, and is not amused. In the north
+          there are lamps in the villages. In Tokyo they increase the offer.
+        effects: { KOR.economy: 4, PRK.economy: 7, PRK.stability: 4, relations.CHN:KOR: 22, relations.KOR:USA: -14, relations.JPN:KOR: 3, world.tension: -2 }
+        setFlags: [korea_river_trade]
+
+  - id: npt_many_fingers
+    slot: npt_1968
+    type: variant
+    window: { from: 1968-06, to: 1968-06 }
+    location: { country: USA, point: [-77.04, 38.9] }
+    decider: USA
+    requires: { flag: european_bomb_1957 }
+    title: 'Too many fingers'
+    summary: >-
+      In your world three European states own a nuclear bomb together. Now a treaty is on the table that is
+      to stop the spread of such weapons. Moscow will sign only if no German has a say in one. Paris says
+      that the bomb in Alsace is nobody's business. What should Washington propose?
+    inYourWorld:
+      - if: { flag: western_army_1966 }
+        text: 'Since 1966 Western Europe has also had one command. Nobody has told the general whether the bomb in Alsace belongs to him.'
+    context:
+      whyNow: >-
+        The whole treaty rests on a simple list: who had the bomb before 1967 and who did not. The three in
+        Alsace had it, and they had it as three. The lawyers have been looking for a word for this for four
+        months.
+      actors: ['Lyndon B. Johnson', 'Alexei Kosygin', 'Willy Brandt']
+    historiansDebate: >-
+      In real history the question of a German finger on the trigger held up the treaty for years.
+      Washington had planned a fleet with crews from several countries, to give its allies a share. Moscow
+      signed only after the plan had been dropped.
+    whatHappened: >-
+      This did not happen. The real treaty was opened for signature on 1 July 1968. It recognises five
+      nuclear powers and forbids all others the bomb. West Germany signed it in 1969. It stored American
+      nuclear weapons but never owned any.
+    sources:
+      - citation: 'Wikipedia, "Treaty on the Non-Proliferation of Nuclear Weapons"'
+        url: https://en.wikipedia.org/wiki/Treaty_on_the_Non-Proliferation_of_Nuclear_Weapons
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Multilateral Force (NATO)"'
+        url: https://en.wikipedia.org/wiki/Multilateral_Force_(NATO)
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: count_them_as_one
+        label: 'Count the three as one'
+        description: 'Write six powers into the treaty, and call the sixth one Europe.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Moscow leaves the room twice and signs on the third day, with a footnote that is longer than the
+          article. India reads the footnote and does not sign. Europe has a seat now that it does not know
+          how to fill. The three send three men, and they take turns with one name plate.
+        effects: { world.nuclearRisk: -2, world.tension: 1, relations.SUN:USA: 1, relations.FRA:USA: 10, relations.DEU:USA: 8, relations.IND:USA: -5 }
+        setFlags: [npt_signed, npt_sixth_power]
+      - id: ask_them_to_stop
+        label: 'Ask the three to give it up'
+        description: 'Offer Bonn and Rome an American guarantee in return, and leave Paris the laboratory.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Rome agrees at once and Bonn after an election. Paris keeps the laboratory, all the drawings and
+          the largest of the kitchens. Moscow signs with a broad pen. In West Germany the guarantee hangs in
+          a frame in the Chancellery, and once a year somebody asks how many divisions it has.
+        effects: { world.nuclearRisk: -5, world.tension: -3, DEU.military: -4, ITA.military: -2, FRA.military: 2, relations.SUN:USA: 10, relations.FRA:USA: -4, relations.DEU:USA: 6, relations.DEU:SUN: 8, USA.stability: -1 }
+        setFlags: [npt_signed, european_bomb_dissolved]
+      - id: leave_it
+        label: 'Leave it at that'
+        description: 'No treaty is better than one with a lie in its first article.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The draft goes back into the drawer. In the following years Stockholm, Cairo and Seoul order
+          textbooks. Not all of them build something. The great powers count them on one hand, and after
+          some time begin with the other.
+        effects: { world.nuclearRisk: 5, world.tension: 1, relations.SUN:USA: -5, relations.FRA:USA: 3, USA.stability: 1 }
+        setFlags: [npt_never_signed]
