@@ -14,6 +14,9 @@ transition:
   setCountry:
     GRC: { government: military junta }
   conditional:
+    # After the killings of 1965 and 1966 General Suharto's rule was firm for three decades.
+    - if: { var: IDN.government, eq: military rule }
+      effects: { IDN.stability: 15 }
     # A united Korea counts the people of both halves (never in history).
     - if: { flag: korea_unified_north }
       setCountry: { PRK: { population: 49 } }
@@ -52,11 +55,11 @@ historicalStart:
     KOR: { stability: 28, economy: 10, military: 10, freedom: 30, alignment: west, alignmentStrength: 70, government: republic, population: 34, nuclear: false }
     PRK: { stability: 18, economy: 10, military: 30, freedom: 10, alignment: east, alignmentStrength: 60, government: communist, population: 15, nuclear: false }
     VNM: { stability: 20, economy: 5, military: 10, freedom: 15, alignment: east, alignmentStrength: 60, government: communist, population: 23, nuclear: false }
-    IDN: { stability: 5, economy: 5, military: 10, freedom: 18, alignment: west, alignmentStrength: 45, government: military rule, population: 125, nuclear: false }
+    IDN: { stability: 20, economy: 5, military: 10, freedom: 18, alignment: west, alignmentStrength: 45, government: military rule, population: 125, nuclear: false }
     TWN: { stability: 35, economy: 15, military: 30, freedom: 10, alignment: west, alignmentStrength: 75, government: one-party nationalist, population: 15.5, nuclear: false }
     GTM: { stability: 35, economy: 15, military: 10, freedom: 20, alignment: west, alignmentStrength: 50, government: military dictatorship, population: 5.8, nuclear: false }
     RVN: { stability: 10, economy: 10, military: 10, freedom: 15, alignment: west, alignmentStrength: 50, government: authoritarian, population: 20, nuclear: false }
-    HUN: { stability: 0, economy: 20, military: 15, freedom: 0, alignment: east, alignmentStrength: 90, government: communist, population: 10.4, nuclear: false }
+    HUN: { stability: 20, economy: 20, military: 15, freedom: 0, alignment: east, alignmentStrength: 90, government: communist, population: 10.4, nuclear: false }
     CUB: { stability: 40, economy: 15, military: 10, freedom: 15, alignment: east, alignmentStrength: 50, government: revolutionary government, population: 9.2, nuclear: false }
     GHA: { stability: 50, economy: 15, military: 5, freedom: 35, alignment: nonaligned, alignmentStrength: 20, government: parliamentary democracy, population: 9.6, nuclear: false }
     COD: { stability: 30, economy: 15, military: 5, freedom: 0, alignment: west, alignmentStrength: 40, government: military rule, population: 23, nuclear: false }

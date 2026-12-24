@@ -2,10 +2,11 @@ import { Component, computed, input, output } from '@angular/core';
 import type { PhaseProgress } from '../game/progress';
 import { formatYearMonth } from '../shared/format';
 
-export type MenuItem = 'start' | 'countries' | 'codex' | 'settings' | 'about';
+export type MenuItem = 'start' | 'family' | 'countries' | 'codex' | 'settings' | 'about';
 
 const MENU: { id: MenuItem; label: string }[] = [
   { id: 'start', label: 'Start screen' },
+  { id: 'family', label: 'Family tree' },
   { id: 'countries', label: 'Countries' },
   { id: 'codex', label: 'Encyclopedia' },
   { id: 'settings', label: 'Settings' },

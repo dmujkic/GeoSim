@@ -67,6 +67,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .crisis-marker { fill: var(--accent); stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .map.locator { float: right; width: min(20rem, 45%); margin: 0.3em 0 0.8em 1.2em; }
 .map.locator .unit { pointer-events: none; }
+.map .unit.changed { stroke: var(--ink); stroke-width: 1.6; }
+.map .was { pointer-events: none; opacity: 0; animation: fade-side 2.4s ease-in-out; }
+@keyframes fade-side { from, 25% { opacity: 1; } to { opacity: 0; } }
+.sign { stroke: var(--paper); stroke-width: 1.8; stroke-linecap: round; fill: none; }
+.sign circle { fill: var(--ink); stroke-width: 1; }
+.sign .plate { fill: var(--worse); stroke-width: 1; stroke-linejoin: round; }
+.legend-sign { width: 1em; height: 1em; margin: 0 0.3em 0 0.8em; vertical-align: -0.15em; }
+.map .legend svg.legend-sign { display: inline-block; background: none; border: none; width: 1em; height: 1em; }
+.meanwhile { font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 0.6em; }
+.news { list-style: none; margin: 0.6em 0; padding: 0; font-weight: bold; }
+.news li { padding: 0.1em 0; }
 .map-caption { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--ink-soft); padding-top: 0.3em; }
 .swatch { display: inline-block; width: 0.9em; height: 0.9em; margin: 0 0.3em 0 0.8em; vertical-align: -0.1em; border: 1px solid var(--paper-edge); }
 .swatch.bloc-west { background: var(--west); }
@@ -86,7 +97,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .option:disabled { background: transparent; color: var(--ink-soft); border-style: dashed; cursor: not-allowed; }
 .option:disabled:hover { border-color: var(--paper-edge); }
 .world-note { margin: 0.4em 0; padding: 0.4em 0.6em; border-left: 3px solid var(--accent); background: var(--paper); font-size: 0.95rem; }
-.world-note .tag { margin-right: 0.5em; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+.world-note .tag, .meanwhile .tag { margin-right: 0.5em; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
 .closed { margin: 0.3em 0 0 2em; font-size: 0.9rem; color: var(--ink-soft); font-style: italic; }
 .option .key { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--ink-soft); }
 .historical, .speculative { margin-left: auto; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
@@ -208,5 +219,5 @@ input[type='radio']:focus-visible, input[type='checkbox']:focus-visible { outlin
   to { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .side .event-window, .side .result-panel { animation: none; }
+  .side .event-window, .side .result-panel, .map .was { animation: none; }
 }

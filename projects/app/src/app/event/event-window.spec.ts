@@ -102,6 +102,14 @@ describe('EventWindow', () => {
     expect(codexOpened).toEqual(['harry_truman']);
   });
 
+  it('says what has happened meanwhile, and keeps it short', async () => {
+    await setup();
+    expect(el.querySelector('.meanwhile')).toBeNull();
+    fixture.componentRef.setInput('meanwhile', ['One.', 'Two.', 'Three.', 'Four.', 'Five.', 'Six.', 'Seven.']);
+    await fixture.whenStable();
+    expect(el.querySelector('.meanwhile')?.textContent).toContain('One. Two. Three. Four. Five. And 2 more changes.');
+  });
+
   it('expands to full screen with context, option details and sources, but not the debate, which would tell what history chose', async () => {
     await setup();
     await click('.read-more');

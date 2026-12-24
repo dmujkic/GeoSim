@@ -63,6 +63,15 @@ export function validateStructure(b: ContentBundle): Issue[] {
     }
   }
 
+  if (b.wars) {
+    const known = new Set(b.wars.map((w) => w.id));
+    if (known.size !== b.wars.length) error('wars.yaml: a war stands there twice');
+    for (const id of warIds) if (!known.has(id)) error(`War "${id}" has no name and place in wars.yaml`);
+    for (const { id, flag } of b.wars) {
+      if (flag !== undefined ? !flagIds.has(flag) : !warIds.has(id)) error(`wars.yaml: ${flag !== undefined ? `unknown flag "${flag}"` : `no event or phase starts the war "${id}"`}`);
+    }
+  }
+
   const checkFlag = (flag: string, where: string, eventId?: string) => {
     if (!flagIds.has(flag)) error(`${where}: unknown flag "${flag}"`, eventId);
   };

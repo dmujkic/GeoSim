@@ -60,6 +60,10 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                   [countries]="game.worldContent()?.countries ?? []"
                   [marker]="marker()"
                   [upcoming]="upcomingPoints()"
+                  [signs]="game.signs()"
+                  [previous]="game.previousWorld()"
+                  [changed]="changedCountries()"
+                  [show]="changedPlaces()"
                   (countrySelected)="dialogs.open({ kind: 'country', countryId: $event })"
                 />
               </div>
@@ -67,7 +71,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                 @switch (game.status()) {
                   @case ('event') {
                     @if (game.currentEvent(); as event) {
-                      <app-event-window [event]="event" [world]="game.world()" [countries]="game.worldContent()?.countries ?? []" [codex]="game.content()?.codex ?? []" [showHistorical]="settings.settings().showHistorical" [contentVersion]="game.content()?.version ?? ''" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)">
+                      <app-event-window [event]="event" [world]="game.world()" [countries]="game.worldContent()?.countries ?? []" [codex]="game.content()?.codex ?? []" [showHistorical]="settings.settings().showHistorical" [contentVersion]="game.content()?.version ?? ''" [meanwhile]="meanwhile()" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)">
                         @if (eventExpanded() && marker() && borders().length) {
                           <app-world-map
                             data-locator
@@ -162,6 +166,10 @@ export class App {
   });
 
   protected readonly marker = computed(() => this.game.currentEvent()?.location?.point ?? null);
+  protected readonly changedCountries = computed(() => this.game.changes().flatMap((c) => (c.country ? [c.country] : [])));
+  /** After a decision the map moves to what it changed; at an event the crisis marker is what matters. */
+  protected readonly changedPlaces = computed(() => (this.game.status() === 'result' ? this.game.changes().flatMap((c) => (c.point ? [c.point] : [])) : []));
+  protected readonly meanwhile = computed(() => (this.game.status() === 'event' ? this.game.changes().map((c) => c.text) : []));
   protected readonly upcomingPoints = computed(() =>
     this.upcoming()
       .map((e) => e.location?.point)

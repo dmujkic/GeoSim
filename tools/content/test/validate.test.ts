@@ -32,6 +32,20 @@ describe('validateContent', () => {
     expect(consequential(validateContent(base))).toEqual([]);
   });
 
+  it('wants a name and a place for every war, and no others', () => {
+    const wars = (names: { id: string; flag?: string }[]) =>
+      errors(
+        edit((b) => {
+          b.wars = names.map((w) => ({ ...w, name: 'the war', point: [0, 0] }));
+          event(b, 'occupation_policy').options[0]!.startWar = { id: 'known_war', sides: [['USA'], ['SUN']], casualties: 0 };
+        }),
+      ).filter((m) => /wars\.yaml/.test(m));
+    expect(wars([{ id: 'known_war' }])).toEqual([]);
+    expect(wars([])).toEqual([expect.stringContaining('War "known_war" has no name and place')]);
+    expect(wars([{ id: 'known_war' }, { id: 'other' }])).toEqual([expect.stringContaining('starts the war "other"')]);
+    expect(wars([{ id: 'known_war' }, { id: 'other', flag: 'nope' }])).toEqual([expect.stringContaining('unknown flag "nope"')]);
+  });
+
   it('rejects duplicate ids', () => {
     const b = edit((b) => b.events.push(structuredClone(event(b, 'occupation_policy'))));
     expect(errors(b)).toContain('Duplicate event id "occupation_policy"');

@@ -94,6 +94,8 @@ export interface LivingGames {
  * Plays whole games in which the world lives, which exploring every path cannot do: history once, where nothing living may
  * happen, and `games` others that stray from it.
  */
+const SIDES = new Set<string>(['west', 'east', 'nonaligned']);
+
 export function playLiving(content: ContentBundle, games: number, seed = 1): LivingGames {
   const issues: Issue[] = [];
   const fired = new Map<string, number>();
@@ -105,6 +107,9 @@ export function playLiving(content: ContentBundle, games: number, seed = 1): Liv
         const next = findNextEvent(world, content);
         if (!next) {
           world = endPhase(world, content);
+          for (const [id, c] of Object.entries(world.countries)) {
+            if (!SIDES.has(c.alignment)) issues.push({ level: 'error', message: `${name}: ${id} stands on an unknown side, "${c.alignment}"` });
+          }
           if (world.phase === last) return;
           world = createWorld(content, world.phase + 1, world);
           continue;

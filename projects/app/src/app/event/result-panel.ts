@@ -1,5 +1,5 @@
 import { afterNextRender, Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
-import { outcomeText, ruledOut, type ContentBundle } from '@geosim/engine';
+import { outcomeText, ruledOut, worldChanges, type ContentBundle } from '@geosim/engine';
 import type { ChoiceResult } from '../game/game.service';
 import { valueChanges } from '../game/value-changes';
 import { focusFromTop } from '../shared/focus';
@@ -15,6 +15,13 @@ import { reportErrorUrl } from '../shared/report-url';
       <p class="kicker">You chose</p>
       <h2 id="result-title" tabindex="-1" #heading>{{ option()?.label }}</h2>
       <p>{{ outcome() }}</p>
+      @if (news().length) {
+        <ul class="news" aria-label="What changed in the world">
+          @for (change of news(); track change.text) {
+            <li [attr.class]="'news-' + change.kind">{{ change.text }}</li>
+          }
+        </ul>
+      }
       @if (changes().length) {
         <ul class="changes">
           @for (change of changes(); track change.label) {
@@ -81,6 +88,8 @@ export class ResultPanel {
     const option = this.option();
     return option ? outcomeText(option, this.result().after.log.at(-1)?.branch) : '';
   });
+  /** What the map shows as well, in words. */
+  protected readonly news = computed(() => worldChanges(this.content(), this.result().before, this.result().after));
   protected readonly changes = computed(() => valueChanges(this.result().before, this.result().after, this.content()));
   /** Events of history that this choice has ruled out, if everything else goes as it did. */
   protected readonly closed = computed(() => ruledOut(this.content(), this.result()));

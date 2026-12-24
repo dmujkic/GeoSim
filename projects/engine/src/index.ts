@@ -10,6 +10,7 @@ export * from './game';
 export * from './baseline';
 export * from './look-back';
 export * from './family';
+export * from './changes';
 export * from './scoring';
 export * from './save';
 export * from './timeline';

@@ -320,4 +320,16 @@ export interface ContentBundle {
   countries: CountryInfo[];
   codex: CodexEntry[];
   mapUnits?: MapUnit[];
+  /** What the wars are called and where they are drawn. */
+  wars?: WarInfo[];
+}
+
+export interface WarInfo {
+  id: string;
+  /** As it stands in the middle of a sentence: "the war in Korea". */
+  name: string;
+  /** Longitude and latitude. */
+  point: [number, number];
+  /** A war that the content keeps as a fact and not as a war with sides: it goes on while the world has this flag. */
+  flag?: string;
 }

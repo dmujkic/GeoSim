@@ -62,6 +62,20 @@ describe('living events', () => {
     expect(after.countries['DEU']!.government).toBe('military rule');
   });
 
+  it('fills in codes and sides as they are, and capitalizes only words', () => {
+    const sided: TemplateDef = { ...crisis, title: 'Trouble', options: crisis.options.map((o) => ({ ...o, setCountry: { '{c}': { alignment: '{side}' as 'west' } } })) };
+    const leaning: ContentBundle = {
+      ...content,
+      templates: [sided],
+      // A list of its own, because real history is remembered per list of events.
+      events: [...content.events],
+      phases: content.phases.map((p) => ({ ...p, historicalStart: { ...p.historicalStart, countries: { ...p.historicalStart.countries, DEU: { ...p.historicalStart.countries['DEU']!, alignment: 'west' } } } })),
+    };
+    const { ids, world } = play(createWorld(leaning, 1), (id) => (id === 'occupation_policy' ? 'pastoralize' : undefined), leaning);
+    expect(ids).toContain('trouble~DEU~1');
+    expect(world.countries['DEU']!.alignment).toBe('west');
+  });
+
   it('is found again by the id it is logged under', () => {
     expect(findEvent(content, 'trouble~DEU~1')?.title).toBe('Trouble in Bonn');
     expect(findEvent(content, 'berlin_crisis')?.id).toBe('berlin_crisis');

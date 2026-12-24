@@ -16,7 +16,7 @@ start: 1980-01
 end: 1991-12
 # Changes by 1980 that phase 5 has no events for, applied when a world continues from phase 5.
 transition:
-  effects: { CHN.stability: 15, CHN.economy: 2, PAK.freedom: -20, HUN.stability: 25 }
+  effects: { CHN.stability: 15, CHN.economy: 2, PAK.freedom: -20, HUN.stability: 5 }
   # Chun Doo-hwan's coup was South Korea's; a Korea united under the communist North (phase 2) has no such coup.
   conditional:
     # A united Korea counts the people of both halves (never in history).
@@ -60,7 +60,7 @@ historicalStart:
     KOR: { stability: 28, economy: 10, military: 10, freedom: 20, alignment: west, alignmentStrength: 70, government: military rule, population: 38, nuclear: false }
     PRK: { stability: 18, economy: 10, military: 30, freedom: 10, alignment: east, alignmentStrength: 60, government: communist, population: 17.4, nuclear: false }
     VNM: { stability: 25, economy: 5, military: 10, freedom: 15, alignment: east, alignmentStrength: 60, government: communist, population: 29, nuclear: false }
-    IDN: { stability: 5, economy: 5, military: 10, freedom: 18, alignment: west, alignmentStrength: 45, government: military rule, population: 147, nuclear: false }
+    IDN: { stability: 20, economy: 5, military: 10, freedom: 18, alignment: west, alignmentStrength: 45, government: military rule, population: 147, nuclear: false }
     TWN: { stability: 30, economy: 15, military: 30, freedom: 10, alignment: west, alignmentStrength: 75, government: one-party nationalist, population: 17.8, nuclear: false }
     GTM: { stability: 35, economy: 15, military: 10, freedom: 20, alignment: west, alignmentStrength: 50, government: military dictatorship, population: 7, nuclear: false }
     RVN: { stability: 10, economy: 10, military: 10, freedom: 15, alignment: east, alignmentStrength: 80, government: occupied by North Vietnam, population: 25, nuclear: false }
