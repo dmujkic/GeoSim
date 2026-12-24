@@ -61,6 +61,10 @@ The player judges, not the narrator. (Asked for by the owner in December 2026.)
 
 **Short texts (`inShort`).** Every event of history has one or two sentences that tell what history did, for the family tree. They stand on their own for somebody who knows nothing about it: who, where, when (with the year), and why it mattered. Name who acted ("the army killed", not "people died"), who began, and the dead of every side by the same measure: if a text counts 241 soldiers, the text about a famine or a war must not say "many".
 
+**Links (`before`).** Name at most three earlier events that led to this one: causes, preconditions, direct precedents, not mere parallels. Do not name only one side's acts. Put what lies ahead into a sentence of its own with its year ("Communist rule lasted until 1989."): the game leaves such sentences out as long as they would give something away.
+
+**People in the encyclopedia.** Offices, what they did in the events of the game, and what they are responsible for: crimes and victims by the same measure for everyone, with numbers and disputes as the sources give them. With living people say what a court has decided and what is not final.
+
 ## Effects
 
 Values are game-design judgements, not measurements. Rough scale for one decision: ±1–3 small, ±5–8
