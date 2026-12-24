@@ -69,3 +69,13 @@ events:
           was on.
         effects: { USA.stability: -2, world.tension: 1 }
         setFlags: [marcos_power_sharing]
+      - id: vote_again
+        label: 'Let them vote again'
+        description: 'Tell Marcos that there will be a second ballot in sixty days, with foreigners at every urn.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in history Washington''s envoy and some senators spoke of sharing power or of new elections before Marcos fell.'
+        outcomeText: >-
+          Marcos accepts, and Aquino does not. She has won, she says, and one does not win twice to please a guest. For three days two presidents hold office in one city. Then the soldiers have decided, and an American helicopter fetches the one who had wanted to count again.
+        effects: { USA.stability: -1, world.tension: 0 }
+        setFlags: [manila_second_vote, marcos_left_1986]
+

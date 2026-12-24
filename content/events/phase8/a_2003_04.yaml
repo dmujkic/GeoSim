@@ -9,6 +9,8 @@ events:
     summary: >-
       Muammar Gaddafi, whom America bombed in 1986, offers to give up Libya's chemical weapons and its secret nuclear programme. After nine months of secret talks President Bush must decide whether to take the hand that is held out.
     inYourWorld:
+      - if: { flag: depots_counted_together }
+        text: 'Since the end of the nineties officers of two countries have counted the uranium together every month. That is how somebody noticed what was missing. It is in Gaddafi''s crates.'
       - if: { flag: iraq_inspected_2003 }
         text: In Iraq America chose inspectors over war this spring. Gaddafi says that he prefers inspectors too.
       - if: { flag: saddam_exile_2003 }

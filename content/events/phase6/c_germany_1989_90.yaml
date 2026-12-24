@@ -108,6 +108,16 @@ events:
           the Wall wonder what they will do when the crowds come to them.
         effects: { DDR.stability: -15, DDR.freedom: -5, world.tension: 3, SUN.stability: -2, relations.DDR:DEU: -10 }
         setFlags: [gdr_borders_sealed]
+      - id: with_a_stamp
+        label: 'Let them go, with a stamp'
+        description: 'Everyone may travel from tomorrow on, but only with a visa from the police station.'
+        plausibility: real
+        plausibilityNote: 'This was the plan of 9 November; a spokesman read it out too early and said that it applied at once.'
+        outcomeText: >-
+          The rule is read out calmly, with a date and opening hours. In the morning people stand before every police station from Rostock to Suhl, and the officials run out of ink before noon. On the third day nobody looks at the stamps any more. On the fourth somebody brings a hammer. In Prague, too, the government is gone before Christmas.
+        effects: { world.tension: -5, DDR.stability: -11, DDR.freedom: 15, DDR.alignmentStrength: -15, SUN.stability: -3, relations.DDR:DEU: 14, relations.SUN:USA: 5 }
+        setFlags: [wall_by_stamp, berlin_wall_open]
+        later: [{ in: 1m, effects: { CSK.freedom: 50, CSK.stability: -5, CSK.alignmentStrength: -40 }, setCountry: { CSK: { government: democracy } } }, { in: 20m, setCountry: { CSK: { alignment: west, alignmentStrength: 25 } } }, { in: 4m, effects: { DDR.freedom: 40, DDR.alignmentStrength: -30 }, setCountry: { DDR: { government: democracy } } }]
 
   - id: german_unification
     slot: german_unity_1990
@@ -121,6 +131,8 @@ events:
       East Germans have voted for parties that want unification, and Chancellor Kohl is coming to the Caucasus to settle the last
       question: may a united Germany stay in NATO? Gorbachev must give an answer.
     inYourWorld:
+      - if: { flag: wall_by_stamp }
+        text: 'The Wall was opened by regulation, with a stamp and opening hours, and lasted for four days after that. Many people have kept the stamp. In the Caucasus Kohl shows one round.'
       - if: { flag: nuclear_talks_1980s }
         text: >-
           The emergency talks that pulled the superpowers back from the nuclear brink in the 1980s left a habit of
@@ -168,6 +180,9 @@ events:
       confirmed its border with Poland. The four Allies gave up their rights in Germany, and unification took
       effect on 3 October 1990. The last Russian (formerly Soviet) troops left at the end of August 1994.
     sources:
+      - citation: 'Wikipedia, "Enlargement of NATO"'
+        url: https://en.wikipedia.org/wiki/Enlargement_of_NATO
+        accessed: 2026-12-24
       - citation: 'National Security Archive, "The Washington/Camp David Summit 1990: From the Secret Soviet, American and German Files", Briefing Book (2020), eds. Svetlana Savranskaya and Thomas Blanton'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2020-06-02/washington-camp-david-summit-30-years-ago
         accessed: 2026-12-22
@@ -210,3 +225,14 @@ events:
           blessing.
         effects: { world.tension: 2, SUN.economy: -3, relations.DEU:SUN: -10, relations.SUN:USA: -5 }
         setFlags: [germany_neutrality_demanded]
+      - id: get_it_in_writing
+        label: 'Let it, but get it in writing'
+        description: 'Accept a united Germany in NATO, if the West signs that the alliance will not grow any further to the east.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; people still argue about what was said in 1990 about growth to the east, but nothing of the kind was signed.'
+        outcomeText: >-
+          The Americans say that nobody plans anything of the kind. Then one can write it down, says Gorbachev. The lawyers need three nights. The sentence says that no such step is intended, which is less than it sounds like. In October Germany is united, and the paper goes into a safe in Moscow, in a good frame.
+        effects: { world.tension: -4, world.nuclearRisk: -2, SUN.stability: -3, relations.DEU:SUN: 13, relations.SUN:USA: 3 }
+        setFlags: [nato_paper_1990]
+        later: [{ in: 3m, setFlags: [germany_unified], clearFlags: [germany_divided], effects: { DEU.economy: -3, DEU.stability: 3, DDR.stability: 30, DDR.economy: 25, DDR.freedom: 10 }, setCountry: { DDR: { government: "part of united Germany", alignment: west, alignmentStrength: 80 } } }]
+

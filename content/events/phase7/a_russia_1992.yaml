@@ -125,6 +125,9 @@ events:
       Union at Alma-Ata. Gorbachev resigned on 25 December and gave his powers to Yeltsin, among them control of
       the nuclear weapons.
     sources:
+      - citation: 'Wikipedia, "1991 Soviet Union referendum"'
+        url: https://en.wikipedia.org/wiki/1991_Soviet_Union_referendum
+        accessed: 2026-12-24
       - citation: 'National Security Archive, "The End of the Soviet Union 1991", 25 December 2016'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2016-12-25/end-soviet-union-1991
         accessed: 2026-12-23
@@ -174,6 +177,17 @@ events:
         setCountry:
           SUN: { government: union of seven republics, population: 211.7 }
           UKR: { government: elected president and parliament, alignment: nonaligned, alignmentStrength: 20 }
+      - id: ask_the_people_again
+        label: 'Ask the people again'
+        description: 'Hold a second vote on the Union in March, and go if they no longer want it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in the vote of March 1991 more than three quarters had been for a renewed Union, and six republics had not taken part.'
+        outcomeText: >-
+          In March 1991 three quarters had voted for a renewed Union. Now half of the republics do not even set out the ballot boxes. Where people vote, they vote against the queues. Gorbachev reads out the result himself, in a firm voice, and signs it. It is the first time that a ruler in the Kremlin has gone because he was told to by a ballot.
+        effects: { SUN.freedom: 8, SUN.military: -20, SUN.economy: -4, UKR.freedom: 15, UKR.military: 25, relations.SUN:USA: 15, world.tension: -6, world.nuclearRisk: -4 }
+        setFlags: [union_voted_away, soviet_union_dissolved, union_ended_1992]
+        setCountry: { SUN: { government: "elected president and parliament", alignment: nonaligned, alignmentStrength: 20, population: 148.5 }, UKR: { government: "elected president and parliament", alignment: nonaligned, alignmentStrength: 20 } }
+        clearFlags: [soviet_afghan_war]
 
   - id: bread_and_roubles_1992
     slot: russia_1992

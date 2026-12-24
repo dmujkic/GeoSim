@@ -160,6 +160,8 @@ events:
       Hundreds of thousands march through South Korea's cities for the right to elect their president. President
       Chun Doo-hwan, a general, must choose: send in the army, or give way?
     inYourWorld:
+      - if: { flag: manila_second_vote }
+        text: 'Last year Washington wanted to let Manila vote a second time, and the crowd would not hear of it. The students in Seoul have understood that one must not leave the square before somebody has packed.'
       - if: { flag: korea_vote_promised }
         text: 'Since 1956 a commission in a hut between the lines has printed papers for a vote of all Koreans. The students have a copy, and say that they would be content with a vote of half of them.'
     context:
@@ -235,6 +237,16 @@ events:
           Olympics can still go ahead.
         effects: { KOR.stability: -8, KOR.freedom: -6, KOR.economy: -2, relations.KOR:USA: -10, world.tension: 1 }
         setFlags: [korea_martial_law_1987]
+      - id: let_parliament_choose
+        label: 'Let parliament choose'
+        description: 'Write a new constitution in which a freely elected parliament appoints a prime minister, and nobody is president in earnest.'
+        plausibility: real
+        plausibilityNote: 'Chun''s party did propose a cabinet system in 1986; the opposition insisted on a direct vote for the president.'
+        outcomeText: >-
+          The students call it a trick, and go on marching for two more weeks, and then they read it. In the election nobody wins, and so everybody has to talk. Seoul has four governments in five years. The generals had always said that this would happen. They had not thought that people would like it.
+        effects: { KOR.stability: -3, KOR.economy: -1, relations.KOR:USA: 2 }
+        setFlags: [korea_parliament_1987]
+        later: [{ in: 8m, setCountry: { KOR: { government: democracy } }, effects: { KOR.freedom: 15 } }]
 
   - id: korea_olympics_martial_law
     type: echo

@@ -167,6 +167,8 @@ events:
       After years of civil war a movement of religious students has taken Kabul. A former president has been killed and his body hung in the street, and women have been sent home from work. Washington must decide how
       to deal with it.
     inYourWorld:
+      - if: { flag: afghan_quick_exit }
+        text: 'The Soviet army left Afghanistan in 1987 within five months, and left the depots full. Everyone who has ruled Kabul since then has fired from the same crates.'
       - if: { flag: russia_vote_cancelled }
         text: Russia has no elected president any more, and its generals want to fight the Taliban on the border of Tajikistan.
       - if: { flag: pakistan_martial_law_1988 }
@@ -247,6 +249,8 @@ events:
     summary: >-
       The Union still keeps its allies in Kabul alive, at great cost. Around the city the civil war goes on, and a new movement of religious students is taking province after province. How long should Moscow go on?
     inYourWorld:
+      - if: { flag: afghan_quick_exit }
+        text: 'The army went home from Afghanistan in 1987 within five months. What has held the front since then are pilots, advisers and money. The mothers have noticed that pilots have mothers too.'
       - if: { flag: soviet_afghan_war }
         text: Soviet soldiers are still fighting there, seventeen years after the first of them crossed the river. Some of those who fall now were in the cradle then.
       - if: { flag: soviet_withdrawal_afghanistan }

@@ -14,6 +14,9 @@ events:
         In your world there are more warheads than anyone can guard well, and the guards are badly paid. This lorry was found by chance.
       actors: [the president of the United States, the leaders in Moscow, the International Atomic Energy Agency]
     sources:
+      - citation: 'Wikipedia, "Nunn–Lugar Cooperative Threat Reduction"'
+        url: https://en.wikipedia.org/wiki/Nunn%E2%80%93Lugar_Cooperative_Threat_Reduction
+        accessed: 2026-12-24
       - citation: 'National Security Archive, "Nuclear Weapons and Ukraine", 5 December 2019'
         url: https://nsarchive.gwu.edu/briefing-book/nunn-lugar-russia-programs/2019-12-05/nuclear-weapons-ukraine
         accessed: 2026-12-23
@@ -39,6 +42,15 @@ events:
           Ports slow to a crawl, and every government swears that it has counted its stock. Some of them count it for the first time. Two decline to give the number.
         effects: { world.nuclearRisk: -3, world.tension: 5, relations.SUN:USA: -8 }
         setFlags: [loose_warheads_threat]
+      - id: count_them_together
+        label: 'Count them together'
+        description: 'Let American and local officers guard the depots in pairs, and publish the number every month.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; since 1991 America had paid for the safety of Soviet weapons under a law of the senators Nunn and Lugar.'
+        outcomeText: >-
+          In the first month the number is wrong, and in the second as well. In the third a cellar is found that was on no list. The officers freeze together and complain about both governments. By the end of the year the number is the same twice, and people in many countries sleep better, without knowing why.
+        effects: { world.nuclearRisk: -7, world.tension: -3, relations.SUN:USA: 8, USA.economy: 0, USA.stability: -2, SUN.stability: -1 }
+        setFlags: [depots_counted_together]
 
   - id: breaking_away_1990s
     type: systemic
@@ -89,3 +101,13 @@ events:
           Half of the column arrives, and the rest has run out of petrol. There is shooting at the television station, and the dead are buried on both banks of the river. Kazan is occupied by tired men who are fed by the people whom they came to frighten, and the vote is held in kitchens.
         effects: { SUN.stability: -3, SUN.freedom: -6, SUN.military: -4, world.tension: 4, world.nuclearRisk: 3 }
         setFlags: [republics_occupied]
+      - id: let_them_vote
+        label: 'Let them vote, and speak there'
+        description: 'Allow the ballot, and travel to Kazan yourself to argue against it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; Tatarstan did hold such a vote in 1992, and a treaty with Moscow followed in 1994.'
+        outcomeText: >-
+          The hall is cold and full. Moscow's man speaks for two hours and answers questions about pensions until midnight. A little more than half vote to leave. Then it turns out that the pipelines run through Russia. They negotiate for years and stay together meanwhile. The others have seen that one may ask.
+        effects: { SUN.stability: 4, SUN.freedom: 6, SUN.economy: -1, world.tension: -1 }
+        setFlags: [tatarstan_was_asked]
+

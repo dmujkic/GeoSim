@@ -84,6 +84,8 @@ events:
     summary: >-
       For seventeen days crowds, at times hundreds of thousands, have filled Tahrir Square in Cairo and demanded that President Hosni Mubarak go. Last night everyone expected him to resign, and he did not. The generals command the tanks around the square. The decision is theirs now.
     inYourWorld:
+      - if: { flag: pinochet_pensioned }
+        text: 'In Chile the commanders once sent their general home in a single night. One of them, who is very old now, has been asked by a newspaper in Cairo how it is done. One must not sit down, he said.'
       - if: { all: [{ flag: israel_founded }, { not: { any: [{ flag: egypt_israel_peace }, { flag: israel_refugee_deal }, { flag: israel_refugees_postponed }] } }] }
         text: Egypt never signed a peace with Israel. The generals say that a country at war cannot change its president. In the square they say that the war is older than they are.
       - if: { flag: iraq_voted_2007 }

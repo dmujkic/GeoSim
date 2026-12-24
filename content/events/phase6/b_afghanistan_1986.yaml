@@ -85,3 +85,13 @@ events:
         setFlags: [afghan_war_prolonged]
         later:
           - { in: 12m, effects: { SUN.stability: -3, SUN.economy: -2 } }
+      - id: home_by_spring
+        label: 'Home by spring'
+        description: 'Set no conditions and wait for no treaty. The last man is to be across the river in five months.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Gorbachev feared that a hasty retreat would look like a defeat.'
+        outcomeText: >-
+          The columns roll home in the snow. The generals call it a flight, and the mothers do not mind what it is called. In Kabul Najibullah finds the depots full and the barracks empty. In the villages on the road north soldiers are still killed in the last week, and so are the people who live there.
+        effects: { SUN.stability: -2, SUN.military: -1, AFG.stability: -8, world.tension: -2, relations.SUN:USA: 3 }
+        setFlags: [afghan_quick_exit, afghan_withdrawal_decided]
+        later: [{ in: 5m, effects: { world.tension: -3, SUN.stability: 1, "relations.CHN:SUN": 5, "relations.SUN:USA": 5, AFG.stability: -6 }, setFlags: [soviet_withdrawal_afghanistan], clearFlags: [soviet_afghan_war] }]

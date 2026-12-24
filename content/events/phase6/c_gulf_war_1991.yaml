@@ -10,6 +10,8 @@ events:
       Iraq has occupied Kuwait for five months, and the UN deadline for its withdrawal runs out on 15 January.
       Bush must decide whether to go to war or give sanctions more time.
     inYourWorld:
+      - if: { flag: iran_war_guilt_found }
+        text: 'A commission of the United Nations has written that Iraq began the war of 1980. The report was filed in the summer of 1989. Kuwait''s ambassador has had it copied for everyone.'
       - if: { flag: iraq_named_aggressor }
         text: 'In 1980 the Security Council named Iraq as the attacker of Iran, and nothing followed. Saddam Hussein has read this deadline too. He thinks that he knows how such papers end.'
       - if: { flag: us_retrenchment_1980s }
@@ -110,3 +112,15 @@ events:
           restless, and hundreds of thousands of soldiers sit in the desert through the spring heat.
         effects: { world.tension: 2, USA.stability: -6, IRQ.economy: -8, relations.IRQ:USA: -5 }
         setFlags: [kuwait_occupied]
+      - id: one_last_paper
+        label: 'One last paper from Paris'
+        description: 'Take up the French plan: Iraq begins to leave, and a conference about the whole Middle East follows.'
+        plausibility: real
+        plausibilityNote: 'France did put forward such a plan on the last day before the deadline; Washington and London rejected it.'
+        outcomeText: >-
+          For five weeks the armies stand opposite each other while a paper travels. Saddam Hussein calls it interesting and has trenches dug. At the end of February the paper has no answer, and the bombers take off after all. In Kuwait people have been abducted and shot in those five weeks as well. The word conference, however, has been said, and cannot be put back.
+        effects: { world.tension: 2, USA.economy: -3, USA.stability: -4, relations.FRA:USA: 8, relations.IRQ:USA: -15 }
+        setFlags: [kuwait_conference_word, gulf_war_fought]
+        later: [{ in: 3m, endWar: gulf_war, addCasualties: { gulf_war: 30000 }, setFlags: [kuwait_liberated], effects: { IRQ.military: -25, IRQ.stability: -15, IRQ.economy: -10, USA.stability: 5, world.tension: -3 } }]
+        startWar: { id: gulf_war, sides: [[USA, GBR, FRA], [IRQ]] }
+

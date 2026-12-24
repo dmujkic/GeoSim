@@ -10,6 +10,8 @@ events:
       Talks to end white rule broke down in June, and the killing goes on. Nelson Mandela and President de Klerk meet
       again. Their two sides must agree on how the first constitution for all South Africans will be made.
     inYourWorld:
+      - if: { flag: sanctions_twice }
+        text: 'Since 1986 there have been two sets of American sanctions against South Africa, one from Congress and one from a president who did not like them. The bankers in Johannesburg can recite both.'
       - if: { flag: sanctions_signed }
         text: >-
           Reagan himself signed the American sanctions of 1986, and Washington speaks to Pretoria with one voice. De Klerk's

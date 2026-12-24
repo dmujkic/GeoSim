@@ -245,4 +245,13 @@ events:
           The country is shut on all sides. Families are divided, because one half went on holiday and the other had stayed at home. The marches grow from week to week, and the guards at the Wall ask one another what they will do.
         effects: { DDR.freedom: -8, DDR.stability: -18, world.tension: 3 }
         setFlags: [gdr_borders_sealed]
-
+      - id: a_train_every_hour
+        label: 'Lay on trains'
+        description: 'Let everybody who wants to leave go through Prague, with a ticket and without coming back.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; in history special trains did take people from the embassy in Prague to the West.'
+        outcomeText: >-
+          Every hour a train leaves for Prague, and the station in Dresden has to be closed twice because of the crowd. Those who stay march on Mondays, and there are more of them each week, because they are the ones who want to stay. In February the Wall is opened from the eastern side. It has become a little silly.
+        effects: { DDR.stability: -17, DDR.freedom: 5, DDR.economy: -4, world.tension: -1, relations.DDR:DEU: 5 }
+        setFlags: [trains_to_prague]
+        later: [{ in: 3m, effects: { DDR.freedom: 15, world.tension: -4, SUN.stability: -3, "relations.DDR:DEU": 10 }, setFlags: [berlin_wall_open] }, { in: 5m, effects: { DDR.freedom: 40, DDR.alignmentStrength: -30 }, setCountry: { DDR: { government: democracy } } }]

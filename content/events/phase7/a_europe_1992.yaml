@@ -11,6 +11,8 @@ events:
       Czechs and Slovaks have elected leaders who want different countries. Václav Klaus and Vladimír Mečiar must
       decide whether Czechoslovakia can be saved.
     inYourWorld:
+      - if: { flag: trains_to_prague }
+        text: 'For one winter half of East Germany changed trains in Prague. The Czechs learned to run a very large station. Now Klaus and Mečiar are arguing about who will get the timetable.'
       - if: { flag: bosnia_lift_strike }
         text: American planes are over Bosnia. Nobody in Prague or Bratislava wants to be compared with Belgrade.
       - if: { all: [{ not: { flag: yugoslav_wars } }, { not: { flag: yugoslavia_serbian_grip } }] }
