@@ -130,3 +130,13 @@ Three independent readers checked four events and the sentences in later ones: o
 - **The dead on both sides** are now given in the older events of 1948 and 1993 too, as disputed where they are.
 - **No solution wins.** In 1993 one state and two states now cost about the same.
 
+## 0.31.0: the atom under international control
+
+Two independent readers checked the events and everything else that can still happen in that world: one the real history, one the world itself. Neither knew of the other. Both read the corrected state again. Their last points (some 25, small) were corrected mostly in their wording and not read again; the events of 1987 and 2003 were added after the first reading and so were read once.
+
+- **Real history that was wrong:** the test ban was signed in August 1963, not in July, and not only for the air; Britain decided on its bomb in secret; Truman had to be told how few bombs there were. An official estimate of about 100 deaths after the fire of 1957 was missing, and so were the 40,000 prisoners who built the factory near Kyshtym.
+- **Closed too much.** Ukraine's vote of 1994, Mao's bill of 1960, Moscow's answer to the loss of Cuba and neutral Germany in 1958 had gone with the bomb, although they do not depend on it. They are back, with only the nuclear option closed or reworded.
+- **Opened too much.** Soviet soldiers came to Cuba in spite of a treaty against exactly that; the manoeuvre near Fulda took place without NATO.
+- **Traces of the bomb** in older events: SALT II, silos in the Dakotas, a missile gap, a shield against warheads.
+- **Tilt.** Talks were nearly free of charge in 1983, 1994 and 2003, and the famine stood only beside the option of paying.
+- **Not confirmed and therefore left out:** the number of warheads in 2010 and the average age of the survivors of Hiroshima. The pages that give them could not be opened.

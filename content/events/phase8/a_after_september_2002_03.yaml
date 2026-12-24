@@ -129,6 +129,8 @@ events:
       - id: shield
         label: Build the shield
         description: Build missile defences, whatever the others say, and put interceptors in Alaska.
+        requires: { not: { flag: atom_under_control } }
+        unavailableNote: 'In your world nobody has a warhead that it could stop.'
         plausibility: speculative
         plausibilityNote: Speculative in this world; the real government left the treaty that limited missile defences in 2002.
         outcomeText: >-

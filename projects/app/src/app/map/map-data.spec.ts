@@ -26,6 +26,26 @@ describe('unitsAt', () => {
   });
 });
 
+describe('the borders of 1967', () => {
+  const units = [square(666, 'before', '1948-06', '1967-06'), square(666, 'occupied', '1967-07', '1979-05'), square(666, 'after', '1979-06', '2019-12')];
+  const mapUnits: MapUnit[] = [
+    { gwcode: 666, country: 'ISR', to: '1967-06' },
+    { gwcode: 666, country: 'ISR', from: '1967-07', to: '1979-05', ifFlag: 'occupied' },
+    { gwcode: 666, country: 'ISR', from: '1979-06', ifFlag: 'peace' },
+    { gwcode: 666, country: 'ISR', from: '1979-06', ifFlag: 'occupied', shapeAt: '1979-05' },
+    { gwcode: 666, country: 'ISR', from: '1967-07', shapeAt: '1967-06' },
+  ];
+  const drawn = (date: string, flags: string[]) => unitsAt(units, date, mapUnits, flags).map((u) => u.properties.name);
+  it('follow the player\'s world, not the calendar', () => {
+    expect(drawn('1967-06', [])).toEqual(['before']);
+    expect(drawn('1970-01', ['occupied'])).toEqual(['occupied']);
+    expect(drawn('1970-01', [])).toEqual(['before']);
+    expect(drawn('1985-01', ['occupied', 'peace'])).toEqual(['after']);
+    expect(drawn('1985-01', ['occupied'])).toEqual(['occupied']);
+    expect(drawn('2005-01', [])).toEqual(['before']);
+  });
+});
+
 describe('countryForUnit', () => {
   const mapUnits: MapUnit[] = [
     { gwcode: 2, country: 'USA' },

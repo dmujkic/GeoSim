@@ -358,6 +358,15 @@ epilogue:
       - if: { flag: seoul_silent_2006 }
         text: >-
           Seoul never answered the North's letter. No second one has come. On the line there is so little noise that one can hear the cranes.
+      - if: { flag: atom_korea_railway }
+        text: >-
+          The railway between the two Koreas runs once a day. Its passengers have an hour to change trains and three to see their families. The letter to the Authority still lies unanswered in Vienna.
+      - if: { flag: atom_korea_ring }
+        text: >-
+          The inspectors are back in North Korea, in the same rooms. In the provinces people remember the two winters, and nobody asks them about it.
+      - if: { flag: atom_korea_tunnel }
+        text: >-
+          The tunnel in North Korea is still lit, and still empty. Journalists are shown it on request.
   - title: South Asia
     texts:
       - if: { flag: india_seat_demanded }
@@ -589,6 +598,12 @@ epilogue:
       - if: { all: [{ flag: atom_authority_armed }, { flag: atom_treaty_ran_out }] }
         text: >-
           The Authority was closed in 2010. What became of its bombs is in a file, and nobody can say who has the file.
+      - if: { all: [{ any: [{ flag: atom_island }, { flag: atom_british_key }] }, { any: [{ flag: atom_for_ever }, { flag: atom_reformed }] }] }
+        text: >-
+          No country has nuclear weapons. A few old ones lie behind locks, and those who guard them are relieved every six months.
+      - if: { all: [{ flag: atom_britain_hid_it }, { any: [{ flag: atom_for_ever }, { flag: atom_reformed }] }] }
+        text: >-
+          Nobody has nuclear weapons, says the Authority. In Berkshire a tarpaulin is lifted once by every new prime minister.
       - if: { flag: atom_for_ever }
         text: >-
           Nobody has nuclear weapons. The treaty on the atom has no date any more. The inspectors go on travelling, and hardly anybody knows their names.

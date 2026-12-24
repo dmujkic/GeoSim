@@ -28,7 +28,7 @@ events:
       Why did Britain want a bomb of its own? For its safety, some historians say. For its seat at the top
       table, say others, and quote ministers who said it nearly in these words.
     whatHappened: >-
-      This did not happen in this form. Britain decided in secret in 1947 to build a bomb, told Parliament in one sentence in 1948, and tested it off Australia on 3 October 1952. The reactors at Windscale made plutonium for it. In October 1957 one of them caught
+      This did not happen in this form. Britain decided in secret in 1947 to build a bomb, told Parliament in passing in 1948, and tested it off Australia on 3 October 1952. The reactors at Windscale made plutonium for it. In October 1957 one of them caught
       fire, and radioactive iodine drifted over the countryside. The milk of about 500 square kilometres was
       destroyed for some weeks. The government played the accident down. An official estimate later put the deaths from cancer at about 100; newer studies suggest fewer.
     sources:
@@ -44,7 +44,7 @@ events:
       - citation: 'Wikipedia, "International Atomic Energy Agency"'
         url: https://en.wikipedia.org/wiki/International_Atomic_Energy_Agency
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: show_the_hall
         label: 'Open the hall'
@@ -96,9 +96,9 @@ events:
       foolish. What does Kennedy do?
     inYourWorld:
       - if: { flag: atom_island }
-        text: 'The keepers of the last three bombs have doubled the guard on their island. They come from seven countries, and four of these have soldiers on one side or the other.'
+        text: 'The keepers of the three American bombs have doubled the guard on their island. They come from seven countries, and four of these have soldiers on one side or the other.'
       - if: { flag: atom_british_key }
-        text: 'A British officer guards the last atomic bombs. He has asked for a second lock.'
+        text: 'A British officer guards three bombs for the Authority. He has asked for a second lock.'
       - if: { flag: atom_britain_hid_it }
         text: 'Under a tarpaulin in Berkshire lie the parts of three bombs. The Prime Minister has had the tarpaulin lifted, and has not told Washington.'
     context:
@@ -119,7 +119,7 @@ events:
       - citation: 'Wikipedia, "Cuban Missile Crisis"'
         url: https://en.wikipedia.org/wiki/Cuban_Missile_Crisis
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: count_them
         label: 'Let them stay, and count them'

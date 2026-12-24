@@ -224,7 +224,7 @@ export function validateStructure(b: ContentBundle): Issue[] {
   const hi = (u: { to?: string }) => u.to ?? '9999-12';
   units.forEach((u, i) => {
     if (u.country === undefined) {
-      if (!u.ifFlag) error(`Map unit ${u.gwcode}: an entry without a country needs "ifFlag" (units the game does not model are left out)`);
+      if (!u.ifFlag && !u.shapeAt) error(`Map unit ${u.gwcode}: an entry without a country needs "ifFlag" or "shapeAt" (units the game does not model are left out)`);
     } else if (!countryIds.has(u.country)) error(`Map unit ${u.gwcode}: unknown country "${u.country}"`);
     const startPhase = u.country === undefined ? undefined : b.phases.find((p) => p.id === (firstPhase.get(u.country!) ?? 1));
     if (startPhase && startPhase.id > 1 && compareYM(lo(u), startPhase.start) < 0) {

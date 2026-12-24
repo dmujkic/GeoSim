@@ -1,7 +1,8 @@
 # Which game country each CShapes map unit belongs to, by Gleditsch–Ward code (gwcode).
 # Colonies map to the country that ruled them, until CShapes starts the unit of the independent state.
 # `from`/`to` limit an entry to part of the time; `name` replaces the map data's name on the map.
-# Units of countries the game does not model are left out and drawn as "Other". An entry with `ifFlag` and no
+# `shapeAt` draws a unit with the borders of an earlier month; run `npm run map:build` after adding one.
+# Units of countries the game does not model are left out and drawn as "Other", as is an entry with only `shapeAt`. An entry with `ifFlag` and no
 # `country` draws its unit as "Other" in worlds with that flag (e.g. a state that has broken away).
 units:
   # United States and its territories
@@ -195,9 +196,20 @@ units:
   - { gwcode: 350, country: GRC }  # Greece
   - { gwcode: 640, country: TUR }  # Turkey
   - { gwcode: 630, country: IRN }  # Iran
-  - { gwcode: 666, country: ISR, ifFlag: israel_founded }  # Israel, from June 1948 in the map data
-  - { gwcode: 666, country: ISR, name: Palestine }  # where no state was proclaimed
-  - { gwcode: 651, country: EGY }  # Egypt
+  # The map data draws the lands occupied in the war of 1967 from July 1967 and gives the Sinai back in June 1979.
+  # Where the war or the peace did not happen in the player's world, the earlier borders stay.
+  - { gwcode: 666, country: ISR, to: 1967-06, ifFlag: israel_founded }  # Israel, from June 1948 in the map data
+  - { gwcode: 666, country: ISR, to: 1967-06, name: Palestine }  # where no state was proclaimed
+  - { gwcode: 666, country: ISR, from: 1967-07, to: 1979-05, ifFlag: territories_occupied_1967 }
+  - { gwcode: 666, country: ISR, from: 1979-06, ifFlag: egypt_israel_peace }
+  - { gwcode: 666, country: ISR, from: 1979-06, ifFlag: territories_occupied_1967, shapeAt: 1979-05 }  # no peace, the Sinai still occupied
+  - { gwcode: 666, country: ISR, from: 1967-07, ifFlag: israel_founded, shapeAt: 1967-06 }  # no war in 1967
+  - { gwcode: 666, country: ISR, from: 1967-07, shapeAt: 1967-06, name: Palestine }
+  - { gwcode: 651, country: EGY, to: 1967-06 }  # Egypt
+  - { gwcode: 651, country: EGY, from: 1967-07, to: 1979-05, ifFlag: territories_occupied_1967 }
+  - { gwcode: 651, country: EGY, from: 1979-06, ifFlag: egypt_israel_peace }
+  - { gwcode: 651, country: EGY, from: 1979-06, ifFlag: territories_occupied_1967, shapeAt: 1979-05 }
+  - { gwcode: 651, country: EGY, from: 1967-07, shapeAt: 1967-06 }
   - { gwcode: 750, country: IND, from: 1947-09 }  # India
   - { gwcode: 770, country: PAK }  # Pakistan, from September 1947 in the map data
   - { gwcode: 710, country: CHN }  # China
@@ -240,5 +252,8 @@ units:
   - { gwcode: 517, country: RWA, from: 1992-01 }  # Rwanda
   - { gwcode: 560, country: ZAF, from: 1992-01 }  # South Africa
   - { gwcode: 620, country: LBY, from: 2002-01 }  # Libya
-  - { gwcode: 652, country: SYR, from: 2002-01 }  # Syria
+  - { gwcode: 652, from: 1967-07, to: 2001-12, ifFlag: territories_occupied_1967 }  # Syria without the Golan Heights
+  - { gwcode: 652, from: 1967-07, to: 2001-12, shapeAt: 1967-06 }  # no war in 1967
+  - { gwcode: 652, country: SYR, from: 2002-01, ifFlag: territories_occupied_1967 }
+  - { gwcode: 652, country: SYR, from: 2002-01, shapeAt: 1967-06 }
   - { gwcode: 625, country: SDN, from: 2002-01 }  # Sudan
