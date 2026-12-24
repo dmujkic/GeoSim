@@ -1,0 +1,68 @@
+# Plan 14: A more complete game
+
+**Asked for by the owner on 2026-12-24:** explore how the game could become more complete, give events more context, and let the family tree tell in a historical summary what did not happen, instead of a list of events.
+
+**Status:** draft, waiting for the owner's word. Baseline: `main` at content 0.32.0, 389 events (208 of history, 181 that history never had), 167 encyclopedia entries.
+
+## What was found (measured on 0.32.0)
+
+**Family tree.** Under a decision stands a list such as "The Suez Canal (1956); The Straits of Tiran (1967); War in October (1973); …", up to thirteen titles without a word about what they were. The existing texts cannot simply be put in their place: `whatHappened` begins in the middle of things ("Bảo Đại signed the Élysée Accords on 8 March 1949").
+
+**Context.**
+- Every event of history says why it came up, what really happened and what historians debate. 14 of 208 have no background.
+- Of the events that history never had, 144 of 181 have no background and 101 no link into the encyclopedia.
+- An event says nothing about what came before it. Whoever starts in 1973 does not learn how things got there.
+- What came of a decision in the long run is told only at the end of a phase, and only for the player's world.
+- People who appear in several events are missing from the encyclopedia, among them Andropov, Churchill, Macmillan, Gromyko, Havel, Annan, Tuđman, Izetbegović, Rabin's successor Peres and Mullah Omar.
+
+**Topics without an event of their own:**
+
+| Period | Missing |
+|---|---|
+| 1945–49 | the founding of the UN, the Nuremberg and Tokyo trials, the Universal Declaration of Human Rights |
+| 1950–62 | the hydrogen bomb, the Treaties of Rome, Tibet 1959, Sharpeville |
+| 1963–72 | Rhodesia, Brazil 1964, the Greek colonels, the civil rights movement, the Moon landing, the end of the gold standard in 1971 |
+| 1973–79 | the revolution in Portugal and the end of its empire, Spain after Franco, the Khmer Rouge, Soweto, the junta in Argentina |
+| 1980–91 | the debt crisis, the famine in Ethiopia, Bhopal, the ozone layer, Panama, Namibia, AIDS |
+| 1992–2011 | Maastricht and the euro, Algeria, Kyoto, the great Congo war, the enlargement of the EU, Iran's nuclear programme, Venezuela, Burma, Sri Lanka, Mumbai |
+
+Latin America and Africa have few events, and almost none are about the economy, health or the environment.
+
+## How
+
+### 1. The family tree tells history
+- Every event of history gets a short text (`inShort`, one or two sentences) that stands on its own: who did what, when, and what came of it. Sources are those of the event; no new claims without one.
+- In the tree the texts of one branch read as one passage, in order of time. Long branches show the most important part first and open for the rest.
+- The same passage appears after a decision, where only titles stand today.
+
+Example, for a player who asked for a UN trusteeship in Palestine in 1947:
+
+> **In history** the United Nations voted in November 1947 to divide Palestine. Israel was proclaimed on 14 May 1948, and war with the neighbouring Arab states followed. In 1956 Israel, Britain and France attacked Egypt over the Suez Canal. In 1967 Israel occupied the Sinai, Gaza, the West Bank, East Jerusalem and the Golan Heights. Egypt and Syria attacked in October 1973. In 1979 Egypt and Israel made peace. *Read on: from Beirut 1982 to Lebanon 2006.*
+>
+> **In your world** none of this came. Instead: Who may land? (1950) · A house for two peoples (1959) · …
+
+### 2. More context for each event
+- **"How it came to this":** up to three lines before the event. They come from the short texts of point 1, and where the player decided otherwise, from the player's own world. This helps most when starting in a later phase.
+- **"What came of it later":** after the decision, one or two lines on how the matter went on in history.
+- **People:** entries for about 40 people who appear often, and every person named in an event leads to their entry.
+- **Backgrounds** for the 14 events of history without one, and for those of the others that are hard to follow without it.
+
+### 3. The missing topics
+- About 20 new events of history, chosen from the table above so that Latin America, Africa, the economy, health and the environment get more weight. Each with at least three options, links to later events, and the usual checks.
+
+## Releases
+
+| Version | Content |
+|---|---|
+| **0.33.0** | The family tree tells history (208 short texts, checked against the events' sources) |
+| **0.34.0** | "How it came to this", "What came of it later", about 40 people, missing backgrounds |
+| **0.35.0** | New events 1945–1979, about 10 |
+| **0.36.0** | New events 1980–2011, about 10 |
+
+Later, as the owner likes: aims for a country and more playable countries (plan 13), answers of their own for important moments.
+
+## Risks
+
+- **Too much to read.** Context is short, and what goes deeper opens on request.
+- **Short texts simplify.** Two independent readers compare each with the event and its sources, with an eye on "No tilt": who began, who suffered, how many died.
+- **New events of history move history's own path.** Values and later phase starts are derived again, and saves of the last release are tested, as in every release.
