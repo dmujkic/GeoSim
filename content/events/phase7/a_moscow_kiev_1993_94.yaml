@@ -57,8 +57,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Tanks fire into the building outside which Yeltsin stood on a tank two years before. By evening it is black with smoke, the leaders are in
-          prison, and Russia has a president whom nobody can stop.
+          Tanks fire into the building outside which Yeltsin stood on a tank two years before. By evening it is black with smoke, and the leaders are in prison. By the official count 147 people are dead. Russia has a president whom nobody can stop.
         effects: { SUN.stability: 4, SUN.freedom: -12, SUN.military: -2, relations.SUN:USA: 3, world.tension: 1 }
         setFlags: [russia_parliament_shelled]
       - id: double_elections

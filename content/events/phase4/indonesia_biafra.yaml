@@ -78,7 +78,7 @@ events:
         plausibility: real
         outcomeText: >-
           The help arrives in secret. The army crushes the PKI, and at least half a million people are killed. The generals who take power count Washington as a friend.
-        effects: { relations.IDN:USA: 8, relations.CHN:IDN: -10, IDN.freedom: -12, IDN.stability: -6 }
+        effects: { relations.IDN:USA: 8, relations.CHN:IDN: -10, IDN.freedom: -14, IDN.stability: -10, world.tension: 1 }
         setFlags: [indonesia_army_aided]
         setCountry: { IDN: { government: military rule, alignment: west, alignmentStrength: 45 } }
       - id: drop_aid
@@ -90,7 +90,7 @@ events:
         outcomeText: >-
           The army's campaign goes on without American help, and at least half a million people are killed. The generals take power anyway. They remember
           that Washington held back, and relations start cooler.
-        effects: { relations.IDN:USA: 4, relations.CHN:IDN: -10, IDN.freedom: -10, IDN.stability: -6 }
+        effects: { relations.IDN:USA: 4, relations.CHN:IDN: -10, IDN.freedom: -14, IDN.stability: -10, world.tension: 1 }
         setFlags: [indonesia_aid_dropped]
         setCountry: { IDN: { government: military rule, alignment: west, alignmentStrength: 30 } }
       - id: say_it_aloud
@@ -100,7 +100,7 @@ events:
         plausibilityNote: 'Speculative; in history the embassy helped the army in secret, and passed it lists of Communist leaders.'
         outcomeText: >-
           The statement has four sentences and is printed on page fourteen. The army's campaign goes on, and at least half a million people are killed. The generals take power, and send the ambassador home for his health. But the four sentences exist. A student in Jogjakarta has cut them out and hidden them in a dictionary.
-        effects: { relations.IDN:USA: -12, relations.CHN:IDN: -10, IDN.freedom: -10, IDN.stability: -6 }
+        effects: { relations.IDN:USA: -12, relations.CHN:IDN: -10, IDN.freedom: -14, IDN.stability: -10, world.tension: 1 }
         setFlags: [indonesia_killings_named, indonesia_aid_dropped]
         setCountry: { IDN: { government: "military rule", alignment: west, alignmentStrength: 30 } }
 

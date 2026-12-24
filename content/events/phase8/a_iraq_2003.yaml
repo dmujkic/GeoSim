@@ -63,8 +63,8 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Saddam is given 48 hours to leave, and stays. The inspectors fly out, and the soldiers move up to the border. In Baghdad people wait for the bombs.
-        effects: { USA.stability: -2, USA.military: -2, IRQ.stability: -25, IRQ.economy: -10, IRQ.military: -10, relations.FRA:USA: -20, relations.DEU:USA: -15, relations.SUN:USA: -12, relations.GBR:USA: 5, world.tension: 4 }
+          Saddam is given 48 hours to leave, and stays. Millions march against the war in other countries. The inspectors fly out, and the soldiers move up to the border. In Baghdad people wait for the bombs.
+        effects: { USA.stability: -2, USA.military: -2, IRQ.stability: -25, IRQ.economy: -10, IRQ.military: -10, relations.FRA:USA: -20, relations.DEU:USA: -15, relations.SUN:USA: -12, relations.GBR:USA: 5, world.tension: 6 }
         setFlags: [iraq_invaded_2003]
       - id: more_time
         label: Give the inspectors more time
@@ -207,7 +207,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The order is signed on 23 May. Former soldiers gather in Baghdad and demand their pay, and in June American soldiers shoot two of them dead at a protest, saying that they threw rocks. Weapons are being looted from the old army's stores.
+          The order is signed on 23 May. Former soldiers gather in Baghdad and demand their pay, and in June American soldiers shoot two of them dead at a protest, saying that they threw rocks. Weapons are being looted from the old army's stores. Thousands of Iraqi civilians have been killed since March.
         effects: { IRQ.stability: -12, IRQ.military: -10, IRQ.economy: -4, USA.stability: -2, world.tension: 1 }
         setFlags: [iraq_army_dissolved]
         setCountry: { IRQ: { government: American-led occupation, alignment: west, alignmentStrength: 40 } }
@@ -229,8 +229,8 @@ events:
         plausibility: real
         plausibilityNote: Rumsfeld's instructions of November 2001 spoke of a provisional government. In the end the Americans ruled the country themselves for a year.
         outcomeText: >-
-          The exiles arrive with good suits and few voters. By August there are three governments in Baghdad, each with a ministry of the interior. The Americans have not gone home, because they cannot find anyone to give the keys to.
-        effects: { IRQ.stability: -8, IRQ.freedom: 6, IRQ.economy: -3, USA.stability: 1, world.tension: 2 }
+          The exiles arrive, and few people know them. By August there are three governments in Baghdad, each with a ministry of the interior. One of them pays its policemen, and the others begin to talk to it. The Americans have not gone home yet.
+        effects: { IRQ.stability: -5, IRQ.freedom: 8, IRQ.economy: -3, USA.stability: 1, world.tension: 2 }
         setFlags: [iraq_early_handover]
         setCountry: { IRQ: { government: provisional council of exiles, alignment: west, alignmentStrength: 25 } }
 
@@ -250,8 +250,7 @@ events:
       Saddam Hussein is 65 and has ruled Iraq for almost a quarter of a century. In your world nobody is marching on Baghdad this spring. Washington must decide what it wants from Iraq when he is gone, and whether to help the day along.
     inYourWorld:
       - if: { flag: gulf_short_war_1980 }
-        text: >-
-          Iran and Iraq fought each other for seven months in 1980 and 1981. Saddam calls it a victory. His veterans are given a watch every year, and it stops every year.
+        text: 'Iran beat Iraq in two months in 1980. Saddam has forbidden the word. His veterans are given a watch every year, and it stops every year.'
       - if: { flag: gulf_kept_peace_1980 }
         text: >-
           Iran faced Saddam down, or bought him off, in 1980, and there was no long war on the river. He has old tanks, a large army and few stories to tell.

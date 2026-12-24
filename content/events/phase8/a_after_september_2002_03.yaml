@@ -114,8 +114,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; a plan to insure everyone had failed in Congress in 1994.
         outcomeText: >-
-          The law has two thousand pages, and everybody finds one that offends them. In the first winter nine million people see a doctor who had not seen one for years.
-        effects: { USA.stability: 4, USA.freedom: 2, USA.economy: -2 }
+          The law has two thousand pages, and everybody finds one that offends them. In the first winter nine million people see a doctor who had not seen one for years, and premiums rise for those who had paid before.
+        effects: { USA.stability: 4, USA.freedom: 2, USA.economy: -4 }
         setFlags: [america_insured_2002]
       - id: tax_cut
         label: Give the money back
@@ -123,7 +123,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative in this world; taxes were in fact cut a second time in 2003.
         outcomeText: >-
-          The cheques arrive before the summer. Houses are bought with them that cost more than houses ever have. The surplus is gone by the autumn, and nobody asks where it went.
+          The cheques arrive before the summer. Small firms take on people, and houses are bought that cost more than houses ever have. The surplus is gone by the autumn, and economists quarrel about whether it was the cheques.
         effects: { USA.economy: 4, USA.stability: 1 }
         setFlags: [america_taxes_2002]
       - id: shield
@@ -132,8 +132,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative in this world; the real government left the treaty that limited missile defences in 2002.
         outcomeText: >-
-          The first interceptor hits its target, which had been told where to fly. Moscow and Beijing order more missiles, which was what the shield was meant to make pointless.
-        effects: { USA.military: 3, USA.economy: -2, relations.SUN:USA: -15, relations.CHN:USA: -10, world.nuclearRisk: 5, world.tension: 3 }
+          The first interceptor hits its target, which had been told where to fly. The third hits one that had not. Moscow and Beijing order more missiles. Tokyo and Warsaw ask whether they may stand under it too.
+        effects: { USA.military: 3, USA.economy: -2, relations.SUN:USA: -15, relations.CHN:USA: -10, world.nuclearRisk: 5, world.tension: 3, USA.stability: 2, relations.JPN:USA: 4, relations.POL:USA: 4 }
         setFlags: [america_shield_2002]
 
   - id: border_2002

@@ -237,8 +237,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; Kabul's communist leaders pressed Soviet officials to expand military operations against the rebels.
         outcomeText: >-
-          More divisions go south, and they close the passes to Pakistan one after another. By the next summer Kabul's lamps burn all night and the resistance counts its rockets. Whole valleys have been emptied for it, and the people from them sit in camps across the border.
-        effects: { world.tension: 3, SUN.stability: -2, SUN.economy: -5, AFG.stability: 6, PAK.stability: -3, relations.SUN:USA: -8 }
+          More divisions go south and close some of the passes to Pakistan. By the next summer Kabul is quiet, and the resistance counts its rockets. Thousands of Soviet soldiers have died for it. Whole valleys have been bombed empty, and many of the people who lived there are dead or in camps across the border.
+        effects: { world.tension: 3, SUN.stability: -4, SUN.economy: -5, AFG.stability: 3, PAK.stability: -3, relations.SUN:USA: -8 }
         setFlags: [old_guard_afghan_escalation]
 
   - id: old_guard_bloc_1990

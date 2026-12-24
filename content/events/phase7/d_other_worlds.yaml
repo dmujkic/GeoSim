@@ -266,8 +266,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The army is in Kabul within three weeks, and is welcomed by the shopkeepers. Girls go to school there again, and lorries reach Kandahar. By the next summer the army is guarding roads. The first coffins come home to Lahore and Madras, and the officers no longer say when it will end.
-        effects: { AFG.stability: 12, AFG.freedom: 4, AFG.economy: 3, IND.stability: -4, IND.economy: -4, relations.IND:SUN: -15, world.tension: 3 }
+          The army is in Kabul within three weeks, and is welcomed by the shopkeepers. Girls go to school there again, and lorries reach Kandahar. By the next summer the army is guarding roads, and villages along them are searched and shelled. The first coffins come home to Lahore and Madras, and the officers no longer say when it will end.
+        effects: { AFG.stability: 8, AFG.freedom: 2, AFG.economy: 3, IND.stability: -4, IND.economy: -4, relations.IND:SUN: -15, world.tension: 3 }
         setFlags: [india_in_kabul]
         setCountry: { AFG: { government: government under Indian occupation } }
 
@@ -310,8 +310,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          It is slow and dangerous, and some of the armed men slip away into the forest. But most of the families walk home that autumn in one long column. Some of the leaders of the killing are flown to the court in Arusha.
-        effects: { COD.stability: 3, COD.freedom: 2, RWA.stability: 6, world.tension: -2 }
+          It is slow and dangerous. In the forest hundreds die before the force arrives, and some of the armed men slip away. But most of the families walk home that autumn in one long column. Some of the leaders of the killing are flown to the court in Arusha.
+        effects: { COD.stability: 1, COD.freedom: 2, RWA.stability: 6, world.tension: -1 }
         setFlags: [goma_camps_cleared]
       - id: let_rwanda
         label: Let Rwanda's army in for a month
@@ -500,7 +500,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The aircraft fly for four months. Families from Prizren learn the words for snow and bus in Winnipeg, Leeds and Milwaukee. Milošević has what he wanted, a Kosovo with few Albanians in it, and the whole world has helped him to it with the best intentions.
+          The aircraft fly for four months. Families from Prizren learn the words for snow and bus in Winnipeg, Leeds and Milwaukee. Milošević has a Kosovo with few Albanians in it. The families are alive.
         effects: { YUG.stability: 1, YUG.freedom: -6, USA.freedom: 1, relations.USA:YUG: -15, world.tension: 1 }
         setFlags: [kosovo_flown_out]
 

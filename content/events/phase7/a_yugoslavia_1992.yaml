@@ -73,11 +73,11 @@ events:
         plausibilityNote: >-
           American proposals of this kind became known as "lift and strike". Britain, France and Russia opposed ending the embargo.
         outcomeText: >-
-          The guns above Sarajevo fall silent, and weapons reach the government's army. European peacekeepers leave, and their governments blame Washington. The war becomes more even, and for a year no less cruel. Then the front moves back, and generals who had wanted everything ask for a map. Tens of thousands are dead by then.
+          The guns above Sarajevo fall silent, and weapons reach the government's army. European peacekeepers leave, and their governments blame Washington. The war becomes more even, and for more than a year no less cruel. Then the front moves back, and generals who had wanted everything ask for a map. Tens of thousands are dead by then.
         effects: { BIH.stability: -7, BIH.economy: -8, BIH.freedom: -3, BIH.military: 8, YUG.military: -8, YUG.economy: -5, relations.USA:YUG: -25, relations.BIH:USA: 20, relations.GBR:USA: -8, relations.FRA:USA: -8, relations.SUN:USA: -8, relations.BIH:YUG: -40, world.tension: 4, USA.stability: 1 }
         setFlags: [bosnia_war, bosnia_lift_strike]
         startWar: { id: bosnian_war, sides: [[YUG], [BIH]], casualties: 45000 }
-        later: [{ in: 18m, addCasualties: { bosnian_war: 25000 }, endWar: bosnian_war, effects: { world.tension: -3, BIH.stability: 6 } }]
+        later: [{ in: 22m, addCasualties: { bosnian_war: 25000 }, endWar: bosnian_war, effects: { world.tension: -3, BIH.stability: 6 } }]
       - id: back_partition
         label: Press for the European plan
         description: Join the Europeans in pushing all three sides back to a Bosnia of ethnic cantons.

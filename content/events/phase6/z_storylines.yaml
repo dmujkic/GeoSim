@@ -129,7 +129,7 @@ events:
           The soldiers come from far away, and nobody has told them what they will see. They shoot. In the morning the square has been washed. Mothers go from hospital to hospital with a photograph. How many were killed is never announced, and for years afterwards the date is not to be found in any newspaper.
         effects: { CHN.stability: -8, CHN.freedom: -10, relations.CHN:USA: -20, world.tension: 4 }
         setFlags: [tiananmen_crackdown]
-
+        later: [{ in: 30m, effects: { CHN.stability: 5, CHN.economy: 5 } }]
   - id: letter_from_ljubljana_1991
     slot: yugoslavia_1991
     type: variant

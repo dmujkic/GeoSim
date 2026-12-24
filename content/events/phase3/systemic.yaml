@@ -151,14 +151,13 @@ events:
         description: Send troops and declare emergencies to keep the colonies.
         plausibility: speculative
         outcomeText: >-
-          In Malaya it works: the rebels are cut off, village by village. Elsewhere the fighting spreads, because Moscow and Beijing arm the other side. London holds what it wants to hold, and pays for it every month.
+          In Malaya it works: the rebels are cut off, village by village. Elsewhere the fighting spreads, because Moscow and Beijing arm the other side. In the villages behind the wire people die whom nobody counts. London holds what it wants to hold, and pays for it every month.
         effects: { world.decolonization: -4, GBR.economy: -5, GBR.stability: 1, world.tension: 3 }
         setFlags: [empire_fights_on]
         branches:
           - if: { flag: empire_hold_on }
             outcomeText: >-
-              The fighting spreads again, and after a decade of emergencies Britain cannot afford it. Sterling
-              wobbles, Moscow and Beijing arm the rebels, and the cost mounts.
+              After a decade of emergencies Britain holds some of its colonies and loses others. Sterling wobbles, Moscow and Beijing arm the rebels, and in the villages behind the wire people die whom nobody counts.
             effects: { GBR.stability: -2 }
       - id: un_timetable
         label: 'Let New York draw up the timetable'

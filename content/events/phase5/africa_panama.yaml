@@ -65,8 +65,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          American weapons reach the north and the south. Then South African columns drive on Luanda, the MPLA's
-          allies fly in troops to stop them, and Washington finds itself on the same side as apartheid. Congress
+          American weapons reach the north and the south. Then South African columns drive on Luanda, Cuba flies in troops with Soviet arms to stop them, and Washington finds itself on the same side as apartheid. Congress
           cuts off the money.
         effects: { world.tension: 4, relations.SUN:USA: -6, relations.CUB:USA: -5, USA.stability: -2, AGO.stability: -10 }
         setFlags: [angola_independent, angola_covert_aid, cubans_in_angola]
@@ -86,9 +85,8 @@ events:
         plausibility: real
         plausibilityNote: Neutrality was the first option in the June 1975 interagency study presented to Ford; on 14 July Sisco argued that American interests in Angola did not warrant covert action.
         outcomeText: >-
-          The MPLA takes Luanda and wins recognition across Africa. With no superpower rival to fight, the war in
-          the south stays smaller, and Washington avoids the apartheid connection.
-        effects: { world.tension: 1, relations.SUN:USA: -2, AGO.stability: 0 }
+          The MPLA takes Luanda with Soviet arms and wins recognition across Africa. The war in the south goes on, smaller. Washington avoids the apartheid connection.
+        effects: { world.tension: 1, relations.SUN:USA: -2, AGO.stability: -4 }
         setFlags: [angola_independent, angola_stayed_out]
         setCountry: { AGO: { government: MPLA one-party state, alignment: east, alignmentStrength: 45 } }
       - id: nobody_sends_arms

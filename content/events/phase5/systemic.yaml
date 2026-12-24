@@ -30,20 +30,23 @@ events:
         label: Call for emergency talks
         description: Propose an urgent summit on limiting nuclear forces.
         plausibility: speculative
-        outcomeText: The leaders meet, and the alerts are lifted. Nothing is solved, but no one fires.
-        effects: { world.nuclearRisk: -10, world.tension: -6, relations.SUN:USA: 8 }
+        outcomeText: >-
+          The leaders meet, and lift the highest alert. They agree on when to meet again, and on little else. No one fires.
+        effects: { world.nuclearRisk: -6, world.tension: -3, relations.SUN:USA: 8 }
         setFlags: [nuclear_talks_1970s]
       - id: build_up
         label: Build more missiles
         description: Answer strength with strength.
         plausibility: speculative
-        outcomeText: The arsenals grow, and the danger with them.
+        outcomeText: >-
+          The arsenals grow, and at first the danger with them. After two years neither side can hope to win by striking first, and the generals on both sides begin to sleep.
         effects: { world.nuclearRisk: 4, world.tension: 3, USA.economy: -4 }
         setFlags: [missile_build_up_1970s]
         branches:
           - if: { flag: salt_delayed }
-            outcomeText: With no arms treaty to cap them, the arsenals grow fast, and the danger with them.
+            outcomeText: With no arms treaty to cap them, the arsenals grow fast, and the danger with them. After two years neither side can hope to win by striking first.
             effects: { world.nuclearRisk: 2 }
+        later: [{ in: 24m, effects: { world.nuclearRisk: -7, world.tension: -3 } }]
       - id: a_year_without
         label: 'Build nothing for a year'
         description: 'Call the alert off, stop the production of missiles for twelve months, tell Moscow, and see what it does.'

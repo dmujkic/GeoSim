@@ -63,8 +63,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          It was to last days, and it lasts eleven weeks. While the bombs fall on Belgrade, Kosovo is emptied of its people. Then Milošević gives in, and hundreds of thousands walk home to burnt houses. NATO has won a war without losing a soldier in combat, and has not asked the
-          UN.
+          It was to last days, and it lasts eleven weeks. While the bombs fall on Belgrade, Kosovo is emptied of its people. Then Milošević gives in, and hundreds of thousands walk home to burnt houses. Thousands of Albanians have been killed, and some five hundred civilians under NATO's bombs. NATO has lost no soldier in combat, and has not asked the UN.
         effects: { YUG.stability: -10, YUG.economy: -12, YUG.military: -10, relations.USA:YUG: -40, relations.SUN:USA: -18, relations.CHN:USA: -15, world.tension: 4 }
         setFlags: [kosovo_war_nato, kosovo_un_rule]
         startWar: { id: kosovo_war, sides: [[USA, GBR, FRA, ITA], [YUG]], casualties: 13500 }
@@ -87,11 +86,11 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative in March; Clinton discussed ground troops with his service chiefs only in June, and France and Germany opposed it.
         outcomeText: >-
-          The army is ready by May. It loses men in the mountain passes, and the Serbs lose more. Kosovo is free by July and Belgrade is not taken. Fewer Albanians have been driven out than might have been, and they walk home before the harvest. The coffins go to small towns in Ohio and Kent.
-        effects: { YUG.stability: -14, YUG.economy: -8, YUG.military: -20, USA.stability: 1, relations.USA:YUG: -45, relations.SUN:USA: -22, relations.CHN:USA: -8, world.tension: 6, world.nuclearRisk: 2 }
+          The army is ready by July. It loses men in the mountain passes, and the Serbs lose more. By September the Yugoslav army has left Kosovo, and Belgrade is not taken. The Albanians walk home, and many of Kosovo's Serbs leave in the other direction. The coffins go to small towns in Ohio and in Kent.
+        effects: { YUG.stability: -14, YUG.economy: -8, YUG.military: -20, USA.stability: -1, relations.USA:YUG: -45, relations.SUN:USA: -22, relations.CHN:USA: -8, world.tension: 6, world.nuclearRisk: 2 }
         setFlags: [kosovo_war_nato, kosovo_ground_war, kosovo_un_rule]
         startWar: { id: kosovo_war, sides: [[USA, GBR, FRA, ITA], [YUG]], casualties: 16000 }
-        later: [{ in: 4m, endWar: kosovo_war, effects: { world.tension: -5, world.nuclearRisk: -2 } }]
+        later: [{ in: 6m, endWar: kosovo_war, effects: { world.tension: -5, world.nuclearRisk: -2 } }]
 
   - id: kosovo_alone_1999
     slot: kosovo_1999

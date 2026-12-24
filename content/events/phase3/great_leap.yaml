@@ -48,8 +48,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Communes swallow the villages, and furnaces burn in every yard. Officials report record harvests that
-          do not exist, and the state takes grain the peasants need to live.
+          Communes swallow the villages, and furnaces burn in every yard. Officials report record harvests that do not exist, and the state takes grain the peasants need to live. People begin to starve.
         effects: { CHN.economy: -10, CHN.stability: -10, CHN.freedom: -5, relations.CHN:SUN: -5 }
         setFlags: [great_leap]
       - id: cautious
@@ -112,8 +111,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          No one dares to report the truth now. The grain quotas stay, and the famine deepens across the
-          countryside.
+          No one dares to report the truth now. The grain quotas stay, and the famine deepens across the countryside. By 1962 tens of millions have died.
         effects: { CHN.economy: -10, CHN.stability: -10, CHN.freedom: -5 }
         setFlags: [peng_purged]
       - id: retreat

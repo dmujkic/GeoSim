@@ -80,6 +80,6 @@ events:
         plausibilityNote: Nichols claimed Eisenhower threatened this only discreetly; an open public ultimatum is a hypothetical escalation.
         outcomeText: >-
           Beijing signs within weeks, and the shooting stops. The prisoners come home, and the President's threat is called the cheapest victory of the war. Moscow and Beijing draw their own conclusion: that one should be able to say such a sentence oneself.
-        effects: { world.tension: -3, world.nuclearRisk: 6, USA.stability: 5, KOR.stability: 3, relations.CHN:USA: -10 }
+        effects: { world.tension: -3, world.nuclearRisk: 6, USA.stability: 3, KOR.stability: 3, relations.CHN:USA: -10 }
         setFlags: [korean_armistice, atomic_ultimatum_1953]
         endWar: korean_war

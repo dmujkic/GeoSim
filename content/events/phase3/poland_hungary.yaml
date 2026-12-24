@@ -214,8 +214,7 @@ events:
         description: Send the army into Budapest and install a new government.
         plausibility: speculative
         outcomeText: >-
-          Soviet tanks retake Budapest, and thousands are killed. Without even an alliance to point to, Moscow's action looks like
-          plain conquest.
+          Soviet tanks retake Budapest, and thousands are killed. There is no alliance to point to. Western governments call it conquest, and Moscow says that it has prevented a war.
         effects: { HUN.stability: -20, HUN.freedom: -15, HUN.alignmentStrength: 20, world.tension: 7, relations.SUN:USA: -18 }
         setFlags: [hungary_crushed]
       - id: let_go

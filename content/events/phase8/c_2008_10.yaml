@@ -659,7 +659,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           For nine days there is no answer. Then two reports arrive, one of them forty pages long. It turns out that everybody has a drawer like this. The bombers are allowed to cool down, and the capitals agree on a telephone that is tested every morning.
-        effects: { world.tension: -14, world.nuclearRisk: -10, relations.SUN:USA: 8, relations.CHN:USA: 6 }
+        effects: { world.tension: -7, world.nuclearRisk: -7, relations.SUN:USA: 8, relations.CHN:USA: 6 }
         setFlags: [alarm_shared_2009]
       - id: more_time
         label: Buy more time
@@ -668,7 +668,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           The generals say that it is irresponsible, and then do it well. The others notice after a month and wonder what it means. After half a year Moscow does the same, without a word.
-        effects: { world.tension: -9, world.nuclearRisk: -12, USA.military: -1 }
+        effects: { world.tension: -4, world.nuclearRisk: -7, USA.military: -1 }
         setFlags: [alarm_slowed_2009]
       - id: better_screens
         label: Buy better screens
@@ -676,6 +676,6 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The new screens are very sharp. In the spring one of them shows a flock of geese, in great detail, for four minutes. The officer runs a petrol station in Nebraska now, and sleeps badly.
-        effects: { world.tension: 2, world.nuclearRisk: 4, USA.military: 1 }
+          The new screens are very sharp. In the spring one of them shows a flock of geese, in great detail. In the autumn a satellite reports a launch, and the screens show within a minute that it is the sun on a cloud. Nobody outside the room hears of either.
+        effects: { world.tension: 1, world.nuclearRisk: -2, USA.military: 2, USA.economy: -2 }
         setFlags: [alarm_hidden_2009]
