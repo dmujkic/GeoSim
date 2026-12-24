@@ -110,7 +110,7 @@
 - **Some 35 older events do not come there;** in others single options are closed or sentences changed. That the Soviet Union has the bomb is now a fact that the validator knows (`soviet_bomb`), so it finds every text that takes it for granted.
 - **The risk of nuclear war cannot rise there through events that know nothing of that world** (`mutes` of a flag, `asHere` in the scheduler). In 60 simulated games it ended at 3 of 100 on average, and at 15 at most.
 - **It is not simply a better world:** larger armies, more ways into a war, and an authority that nobody elected.
-- **The map follows the player's world in 1967 and 1979.** Without the war the borders of June 1967 stay; without the peace between Egypt and Israel the Sinai stays occupied.
+- **The map follows the player's world in 1967 and 1979.** Without the war the borders of June 1967 stay; without the peace between Egypt and Israel the Sinai stays occupied. Gaza and the West Bank stay areas of their own without the war. **Known limit:** without Israel the map still draws the armistice lines of 1949, because it knows no others.
 
 Each release goes through the steps of plan 11: sources, draft, two independent fact-checks with a re-check, simulated games, all tests, saves of the last release, and the owner's word before a pull request.
 
