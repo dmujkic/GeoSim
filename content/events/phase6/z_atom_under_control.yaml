@@ -53,7 +53,7 @@ events:
       - citation: 'Wikipedia, "Able Archer 83"'
         url: https://en.wikipedia.org/wiki/Able_Archer_83
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: ring_moscow
         label: 'Ring up Moscow'
@@ -134,7 +134,7 @@ events:
       - citation: 'Wikipedia, "Reykjavík Summit"'
         url: https://en.wikipedia.org/wiki/Reykjav%C3%ADk_Summit
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: strike_the_bargain
         label: 'Strike the bargain'
@@ -196,21 +196,31 @@ events:
         burn and occupy.
       actors: ['the Politburo', 'the Soviet marshals', 'the Western delegates in Vienna']
     historiansDebate: >-
-      Did the Soviet Union break under the cost of its army? Many economists think that it contributed a
-      great deal. Others see the main cause in a planned economy that would have failed with fewer tanks as
-      well.
+      Did the Soviet Union break under the cost of its army? Many in the Soviet elite thought in the eighties that military spending was much to blame for the country's troubles. Others answer that it had been just as high in better years.
     whatHappened: >-
       This did not happen. The talks in Vienna began in 1973 and ended in 1989 without a result. Mikhail
       Gorbachev had been in office since 1985, and in 1990 a treaty limited tanks, guns and aircraft from
       the Atlantic to the Urals.
     sources:
+      - citation: 'Wikipedia, "Mikhail Gorbachev"'
+        url: https://en.wikipedia.org/wiki/Mikhail_Gorbachev
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "1980s oil glut"'
+        url: https://en.wikipedia.org/wiki/1980s_oil_glut
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Era of Stagnation"'
+        url: https://en.wikipedia.org/wiki/Era_of_Stagnation
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Military budget of the Soviet Union"'
+        url: https://en.wikipedia.org/wiki/Military_budget_of_the_Soviet_Union
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Mutual and Balanced Force Reductions"'
         url: https://en.wikipedia.org/wiki/Mutual_and_Balanced_Force_Reductions
         accessed: 2026-12-24
       - citation: 'Wikipedia, "Treaty on Conventional Armed Forces in Europe"'
         url: https://en.wikipedia.org/wiki/Treaty_on_Conventional_Armed_Forces_in_Europe
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: equal_numbers
         label: 'Offer equal numbers'
@@ -220,7 +230,7 @@ events:
         outcomeText: >-
           The Western delegates ask for a week, because nobody has instructions for this case. By the summer
           it is signed. Moscow scraps four tanks for every Western one. The marshals attend the ceremony in
-          civilian clothes, and in Prague and Budapest people count which garrisons are left.
+          civilian clothes, and in the capitals of Eastern Europe people count which garrisons are left.
         effects: { SUN.military: -10, SUN.economy: 4, SUN.stability: -4, USA.military: -3, relations.SUN:USA: 14, world.tension: -7 }
         setFlags: [vienna_equal_numbers]
       - id: sell_the_garrisons
@@ -229,10 +239,10 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          East Berlin pays with machines, Prague with lorries, and Warsaw with a letter about its debts. The
+          East Berlin pays with machines and lorries, and Warsaw with a letter about its debts. The
           Soviet budget is balanced for the first time in years. In the Polish shipyards somebody has
           painted the sum on a wall, and it is not painted over.
-        effects: { SUN.economy: 5, SUN.military: 1, SUN.stability: 2, DEU.stability: -1, relations.SUN:USA: -3, world.tension: 2 }
+        effects: { SUN.economy: 5, SUN.military: 1, relations.SUN:USA: -3, world.tension: 2, DDR.economy: -3, DDR.stability: -3, POL.economy: -2, POL.stability: -4 }
         setFlags: [garrisons_paid_by_allies]
       - id: go_on_talking
         label: 'Go on talking'
@@ -241,7 +251,6 @@ events:
         plausibilityNote: 'Speculative.'
         outcomeText: >-
           The two hundredth session is celebrated with a cake. The army keeps its tanks, and the country
-          keeps its queues. Washington builds a new tank in the meantime, and Moscow has to answer it with
-          two.
-        effects: { SUN.military: 3, SUN.economy: -5, SUN.stability: 1, USA.military: 2, relations.SUN:USA: -2, world.tension: 2 }
+          keeps its queues. The marshals are content, and nobody in the Politburo has to explain a retreat. Washington builds a new tank in the meantime, and Moscow has to answer it with two.
+        effects: { SUN.military: 3, SUN.economy: -5, SUN.stability: 3, USA.military: 2, relations.SUN:USA: -2, world.tension: 2 }
         setFlags: [vienna_went_on]

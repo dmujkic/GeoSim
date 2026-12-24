@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-24:** of the five proposals after plan 11, first the visible world, then more options in the older events, then the remaining gaps of "Living history". Short games and goals come later.
 
-**Status:** approved by the owner on 2026-12-24. 0.26.0 to 0.29.0 are released; 0.30.0 is built. Baseline: `main` at content 0.25.0, 362 events.
+**Status:** approved by the owner on 2026-12-24. 0.26.0 to 0.30.0 are released; 0.31.0 is built. Baseline: `main` at content 0.25.0, 362 events.
 
 ## Where the game stands (measured on 0.25.0)
 
@@ -101,7 +101,16 @@
 - **Four events between 1950 and 1987** for a world in which Israel was not proclaimed: who may land (1950), a house for two peoples (1959), the river is not enough (1974), born under a blue flag (1987). The events of 1993 to 2005 remember them, and the end of phase 7 tells what became of the choice of 1993.
 - **Three readers instead of two,** one of them only for fairness. The first draft was rewritten after their reports, and all three read it again.
 - **The country is called Palestine until Israel is proclaimed,** from 1945 on. Without Israel it counts all its people, Arabs and Jews.
-- **Known limit:** the map data knows only real borders. In a world without the war of 1967 the map still shows Israel (or Palestine) with the Sinai from 1967 to 1979.
+- **Known limit:** the map data knows only real borders. In a world without the war of 1967 the map still shows Israel (or Palestine) with the Sinai from 1967 to 1979. (Solved in 0.31.0.)
+
+**0.31.0 as built**
+
+- **The way there:** offer the plan of 1946 without Baruch's punishments, accept Moscow's answer in 1947 (`atom_counteroffer_1947`), and do not end the treaty when a secret reactor is found in 1949 (`first_inspection_1949`). From then on nobody has nuclear weapons (`atom_under_control`).
+- **Twelve events of that world:** besides those two, a fire in Cumberland (1957), forty thousand Soviet soldiers in Cuba (1962), four million soldiers (1963), a crater in Rajasthan (1974), the largest manoeuvre (1983), a house in the wind (1986) or fourteen years in Vienna (1987, where Gorbachev came late or never), the inspectors are asked to leave (1994), the letter from Pyongyang (2003) and who watches the watchers (2010).
+- **Some 35 older events do not come there;** in others single options are closed or sentences changed. That the Soviet Union has the bomb is now a fact that the validator knows (`soviet_bomb`), so it finds every text that takes it for granted.
+- **The risk of nuclear war cannot rise there through events that know nothing of that world** (`mutes` of a flag, `asHere` in the scheduler). In 60 simulated games it ended at 3 of 100 on average, and at 15 at most.
+- **It is not simply a better world:** larger armies, more ways into a war, and an authority that nobody elected.
+- **The map follows the player's world in 1967 and 1979.** Without the war the borders of June 1967 stay; without the peace between Egypt and Israel the Sinai stays occupied.
 
 Each release goes through the steps of plan 11: sources, draft, two independent fact-checks with a re-check, simulated games, all tests, saves of the last release, and the owner's word before a pull request.
 

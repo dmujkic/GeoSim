@@ -14,6 +14,8 @@ events:
       1947 that runs out this summer. Some want to extend it, some want to change it, and some ask what it
       is still for. What does Obama propose in Vienna?
     inYourWorld:
+      - if: { flag: atom_boxes_paid }
+        text: 'North Korea was paid by the box from 1994 on. An accountant in Vienna has worked out that the reactor would have had to be four times as large.'
       - if: { flag: atom_korea_ring }
         text: 'North Korea was cut off in 2003 until the inspectors were let in again. They have the same rooms as before, and somebody has changed the lamps.'
       - if: { flag: atom_korea_railway }
@@ -24,12 +26,10 @@ events:
         text: 'Since 1994 the Authority has had bombs of its own, under a blue flag. Nobody except the board knows how many.'
       - if: { flag: atom_thirty_flags }
         text: 'In 1994 soldiers from thirty countries stood on Korea''s borders for the treaty. The photograph hangs in the lobby in Vienna. Not all of the thirty are on speaking terms today.'
-      - if: { flag: atom_boxes_paid }
-        text: 'North Korea has been paid by the box since 1994. The boxes are still coming. An accountant in Vienna has worked out that the reactor would have had to be four times as large.'
     context:
       whyNow: >-
         The oceans are getting warmer, and reactors make no smoke. Forty countries want to build new ones.
-        Each of them would have material that has to be counted. Few inspectors have ever seen what they are guarding against. The survivors of Hiroshima are, on average, more than seventy-five years old.
+        Each of them would have material that has to be counted. Few inspectors have ever seen what they are guarding against. Most survivors of Hiroshima are old now.
       actors: ['Barack Obama', 'the head of the Atomic Authority', 'the last survivors of Hiroshima']
     historiansDebate: >-
       Is a world without nuclear weapons safer than one with them? It had more soldiers, and wars that a
@@ -54,7 +54,7 @@ events:
       - citation: 'Wikipedia, "Nuclear disarmament"'
         url: https://en.wikipedia.org/wiki/Nuclear_disarmament
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: for_ever
         label: 'Extend it for ever'
@@ -93,6 +93,8 @@ events:
         branches:
           - if: { flag: atom_authority_armed }
             outcomeText: 'The inspectors pack up their seals. For two years nothing happens at all. Electricity becomes cheaper, and in some countries the reactors are ready in half the time. In the third year somebody asks what became of the Authority''s own bombs. There is a file about it, and nobody can say who has the file.'
+          - if: { any: [{ flag: atom_island }, { flag: atom_british_key }] }
+            outcomeText: 'The inspectors pack up their seals. For two years nothing happens at all. Electricity becomes cheaper, and in some countries the reactors are ready in half the time. In the third year the guards of the old bombs ask who is paying them. Four governments answer, and each says that it is another.'
 
   - id: korea_boxes_2003
     slot: korea_2003
@@ -116,14 +118,11 @@ events:
         text: 'North Korea has been paid by the box since 1994. In the letter it says that the price has gone up.'
     context:
       whyNow: >-
-        North Korea is poorer than it was nine years ago, and its army is as large. In Seoul a new president
-        has been elected who wants to talk. In a world without atomic bombs a rumour of one is worth nearly
+        North Korea is poorer than it was nine years ago, and its army is as large. In Seoul there is a new government that wants to talk. In a world without atomic bombs a rumour of one is worth nearly
         as much as the thing itself, and Kim seems to know that.
-      actors: ['George W. Bush', 'Kim Jong Il', 'Roh Moo-hyun']
+      actors: ['George W. Bush', 'Kim Jong Il', 'the government in Seoul']
     historiansDebate: >-
-      Did North Korea want the bomb in order to have it, or in order to be paid for giving it up? Experts
-      have been divided on this since the early nineties. Its own explanation, that it felt threatened, is
-      also shared by some of them.
+      Did North Korea want the bomb in order to have it, or in order to be paid for giving it up? In 2003 it offered to freeze its programme in return for American concessions. It also said that it needed protection against a hostile America.
     whatHappened: >-
       This did not happen in this form. In January 2003 North Korea withdrew from the treaty against the
       spread of nuclear weapons, after a quarrel about a secret programme to enrich uranium. The Pakistani
@@ -139,7 +138,7 @@ events:
       - citation: 'Wikipedia, "Abdul Qadeer Khan"'
         url: https://en.wikipedia.org/wiki/Abdul_Qadeer_Khan
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: go_and_look
         label: 'Go and look'
@@ -160,8 +159,8 @@ events:
         outcomeText: >-
           The delegations from both sides have the same grandmothers' recipes, and that takes up the first
           day. In the end a railway is opened, and families meet for three hours. The letter to the
-          Authority is neither withdrawn nor repeated. In Washington some ask who has been examining whom.
-        effects: { KOR.stability: 2, PRK.economy: 4, PRK.stability: 2, relations.KOR:PRK: 20, relations.KOR:USA: -5, world.nuclearRisk: 1, world.tension: -4 }
+          Authority is neither withdrawn nor repeated. Nobody has counted the fuel rods since.
+        effects: { KOR.stability: 2, PRK.economy: 4, PRK.stability: 2, relations.KOR:PRK: 20, relations.KOR:USA: -5, world.nuclearRisk: 4, world.tension: -4, USA.stability: -2 }
         setFlags: [atom_korea_railway]
       - id: close_the_ring
         label: 'Close the ring'
@@ -170,7 +169,7 @@ events:
         plausibilityNote: 'Speculative.'
         outcomeText: >-
           The banks in Macao close three accounts, and in Pyongyang the generals' cognac runs out. In the
-          provinces fertiliser runs out as well, and thousands go hungry who have never heard of the letter.
+          provinces fertiliser runs out as well, and thousands go hungry who have never heard of the letter. Many of them die.
           After two winters it is taken back. The inspectors who return are given the same rooms as before.
         effects: { PRK.economy: -8, PRK.stability: -4, relations.PRK:USA: -12, relations.CHN:USA: -4, USA.stability: 2, world.nuclearRisk: -2, world.tension: 3 }
         setFlags: [atom_korea_ring]

@@ -237,10 +237,8 @@ events:
         effects: { world.tension: 5, world.nuclearRisk: 4, DEU.alignmentStrength: -4, SUN.stability: 2, relations.SUN:USA: -10 }
         setFlags: [soviet_berlin_pressure_1961]
       - id: talks_on_turkey
-        label: Demand talks on the missiles in Turkey
-        description: Take the loss of Cuba quietly, and press Washington to pull its missiles back from the Soviet border.
-        requires: { not: { flag: atom_under_control } }
-        unavailableNote: 'In your world nobody has nuclear weapons.'
+        label: 'Demand talks on the American weapons in Turkey'
+        description: 'Take the loss of Cuba quietly, and press Washington to pull its weapons back from the Soviet border.'
         plausibility: speculative
         outcomeText: >-
           Washington agrees to talk, though it promises nothing. Hardliners in Moscow mutter that Khrushchev has
