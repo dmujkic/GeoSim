@@ -63,7 +63,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Saddam is given 48 hours to leave, and stays. Millions march against the war in other countries. The inspectors fly out, and the soldiers move up to the border. In Baghdad people wait for the bombs.
+          Millions have marched against the war in other countries. Saddam is given 48 hours to leave, and stays. The inspectors fly out, and the soldiers move up to the border. In Baghdad people wait for the bombs.
         effects: { USA.stability: -2, USA.military: -2, IRQ.stability: -25, IRQ.economy: -10, IRQ.military: -10, relations.FRA:USA: -20, relations.DEU:USA: -15, relations.SUN:USA: -12, relations.GBR:USA: 5, world.tension: 6 }
         setFlags: [iraq_invaded_2003]
       - id: more_time

@@ -114,6 +114,9 @@ events:
       regime's reported violations of human rights. In June 1975 Pinochet announced there would be no future
       elections.
     sources:
+      - citation: 'Wikipedia, "Human rights abuses in Chile under Augusto Pinochet"'
+        url: https://en.wikipedia.org/wiki/Human_rights_abuses_in_Chile_under_Augusto_Pinochet
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Harald Edelstam"'
         url: https://en.wikipedia.org/wiki/Harald_Edelstam
         accessed: 2026-12-24
@@ -141,7 +144,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Washington welcomes Chile back to the fold, and the loans flow. The junta tortures and kills. More than two thousand people die in the first years, and Washington knows of it.
+          Washington welcomes Chile back to the fold, and the loans flow. The junta tortures and kills. Some three thousand people are killed or disappear under it, most of them in the first years, and Washington knows of it early.
         effects: { CHL.freedom: -30, CHL.stability: 5, relations.CHL:USA: 30 }
         setFlags: [chile_junta_backed]
         setCountry: { CHL: { government: military junta, alignment: west, alignmentStrength: 60 } }
@@ -163,7 +166,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative; Washington in fact raised its credits to the junta. It was Sweden''s ambassador, Harald Edelstam, who helped more than a thousand people to escape.'
         outcomeText: >-
-          On the first evening forty people sleep on the carpets of the embassy, and after a week four hundred. In the stadium others are tortured and shot, and the ambassador reads out their names every morning at the ministry. The generals are offended. More than two thousand people are killed all the same in the first years. But some four hundred are not.
+          On the first evening forty people sleep on the carpets of the embassy, and after a week four hundred. In the stadium others are tortured and shot, and the ambassador reads out their names every morning at the ministry. The generals are offended. Some three thousand people are killed or disappear all the same under the junta. Those on the carpets are not among them.
         effects: { CHL.freedom: -28, CHL.economy: -3, relations.CHL:USA: -5, USA.stability: 1 }
         setFlags: [chile_embassy_opened, chile_junta_distanced]
         setCountry: { CHL: { government: "military junta", alignment: west, alignmentStrength: 40 } }

@@ -63,7 +63,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          It was to last days, and it lasts eleven weeks. While the bombs fall on Belgrade, Kosovo is emptied of its people. Then Milošević gives in, and hundreds of thousands walk home to burnt houses. Thousands of Albanians have been killed, and some five hundred civilians under NATO's bombs. NATO has lost no soldier in combat, and has not asked the UN.
+          It was to last days, and it lasts eleven weeks. While the bombs fall on Belgrade, Kosovo is emptied of its people. Then Milošević gives in, and hundreds of thousands walk home to burnt houses, and more than a hundred thousand Serbs leave in their turn. Thousands of Albanians have been killed, and at least five hundred civilians under NATO's bombs. NATO has lost no soldier in combat, and has not asked the UN.
         effects: { YUG.stability: -10, YUG.economy: -12, YUG.military: -10, relations.USA:YUG: -40, relations.SUN:USA: -18, relations.CHN:USA: -15, world.tension: 4 }
         setFlags: [kosovo_war_nato, kosovo_un_rule]
         startWar: { id: kosovo_war, sides: [[USA, GBR, FRA, ITA], [YUG]], casualties: 13500 }

@@ -8,12 +8,10 @@ events:
     title: Closing the border in Berlin
     summary: East Germans keep leaving through West Berlin. Ulbricht wants to close the city. Will Khrushchev let him?
     inYourWorld:
+      - if: { flag: soviet_berlin_pressure_1961 }
+        text: 'After losing Cuba, Khrushchev squeezed the Western garrisons in Berlin until they accepted his timetable for the air corridors. Ulbricht wants him to finish the job.'
       - if: { flag: paris_page_on_berlin }
         text: Four men signed a page in Paris last year which says that nobody will do anything sudden in Berlin. People have been leaving faster ever since.
-      - if: { flag: soviet_berlin_pressure_1961 }
-        text: >-
-          Khrushchev squeezed the Western garrisons in Berlin after losing Cuba, then eased off. Ulbricht wants
-          him to finish the job.
       - if: { flag: soviet_missile_drive_1961 }
         text: >-
           Khrushchev answered the loss of Cuba with a crash programme of long-range missiles. Money is short,

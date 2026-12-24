@@ -82,6 +82,17 @@ describe('living events', () => {
     expect(findEvent(content, 'gone~DEU~1')).toBeUndefined();
   });
 
+  it('is told as of the time when history had the country with a great power, not as of the start of the phase', () => {
+    const sided: TemplateDef = { ...crisis, title: 'Trouble', options: crisis.options.map((o) => ({ ...o, setCountry: { '{c}': { alignment: '{side}' as 'west' } } })) };
+    const joins: ContentBundle = {
+      ...content,
+      templates: [sided],
+      events: content.events.map((e) => (e.id === 'occupation_policy' ? { ...e, options: e.options.map((o) => ({ ...o, setCountry: { DEU: { alignment: 'east' as const } } })) } : e)),
+      phases: content.phases.map((p) => ({ ...p, historicalStart: { ...p.historicalStart, countries: { ...p.historicalStart.countries, DEU: { ...p.historicalStart.countries['DEU']!, alignment: 'nonaligned' } } } })),
+    };
+    expect(findEvent(joins, 'trouble~DEU~1')?.options[0]?.setCountry).toEqual({ DEU: { alignment: 'east' } });
+  });
+
   it('stays out of a save that was begun before the world lived by itself', () => {
     const save = { format: 1, saveId: 'a', playerId: 'p', phase: 1, startMode: 'historical' as const, contentVersion: 'old', createdAt: 'x', updatedAt: 'x' };
     const choices = [{ eventId: 'occupation_policy', optionId: 'pastoralize' }, { eventId: 'neutrality_talks', optionId: 'refuse' }];

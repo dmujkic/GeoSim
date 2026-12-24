@@ -126,6 +126,9 @@ events:
       not intervene, and Johnson cancelled a summit with Brezhnev. In April 1969 Dubček was forced from power,
       and censorship returned.
     sources:
+      - citation: 'Wikipedia, "Warsaw Pact invasion of Czechoslovakia"'
+        url: https://en.wikipedia.org/wiki/Warsaw_Pact_invasion_of_Czechoslovakia
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Soviet Invasion of Czechoslovakia, 1968"'
         url: https://history.state.gov/milestones/1961-1968/soviet-invasion-czechoslavkia
         accessed: 2026-12-22
@@ -142,7 +145,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Tanks fill the streets of Prague. Young people climb on them with flags, but the reforms are over.
+          Tanks fill the streets of Prague. Young people climb on them with flags, and more than a hundred people are killed. The reforms are over.
         effects: { CSK.freedom: -20, CSK.stability: -10, CSK.alignmentStrength: 10, world.tension: 3, relations.SUN:USA: -8, relations.CHN:SUN: -10 }
         setFlags: [prague_invaded]
       - id: tolerate

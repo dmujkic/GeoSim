@@ -280,7 +280,12 @@ export function findEvent(content: ContentBundle, id: string): EventDef | undefi
   const template = content.templates?.find((t) => t.id === parsed.template);
   if (!template) return undefined;
   const phase = getPhase(content, parsed.phase);
-  return build(content, template, parsed.binding, parsed.phase, phase.start, undefined, historyAt(content, parsed.phase, phase.start)?.before);
+  const before = (date: YearMonth) => historyAt(content, parsed.phase, date)?.before;
+  // An event about a country and its great power is told as of the first month in which history had it with one.
+  const told = (history: WorldState | undefined) => !history || !needsOldPower(template) || LEADER[history.countries[parsed.binding.c]?.alignment ?? 'nonaligned'] !== undefined;
+  let date = phase.start;
+  if (!told(before(date))) for (let i = toIndex(phase.start) + 1; i <= toIndex(phase.end); i++) if (told(before(fromIndex(i)))) { date = fromIndex(i); break; }
+  return build(content, template, parsed.binding, parsed.phase, date, undefined, before(date));
 }
 
 /** Whether history has its own say about the country just now: an event there that is close, or has just been. */

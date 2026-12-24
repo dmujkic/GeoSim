@@ -55,7 +55,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The convoy finds no takers. Israel strikes first, and in six days its army stands on the Suez Canal, the Jordan and the Golan Heights. Hundreds of thousands of Palestinians and Syrians leave their homes.
+          The convoy finds no takers. Israel strikes first, and in six days its army stands on the Suez Canal, the Jordan and the Golan Heights. Hundreds of thousands of Palestinians and Syrians flee or are driven from their homes.
         effects: { world.tension: 4, relations.EGY:USA: -15, ISR.military: 10, EGY.stability: -15, EGY.military: -20 }
         setFlags: [six_day_war, territories_occupied_1967]
       - id: reopen_straits
@@ -74,7 +74,7 @@ events:
         plausibility: real
         plausibilityNote: By the time Israel struck, several of Johnson's advisers had concluded that American interests were best served by Israel "going it alone".
         outcomeText: >-
-          Israel strikes at once and wins in six days. Hundreds of thousands of Palestinians and Syrians leave their homes. Arab governments accuse Washington of collusion, and several break relations.
+          Israel strikes at once and wins in six days. Hundreds of thousands of Palestinians and Syrians flee or are driven from their homes. Arab governments accuse Washington of collusion, and several break relations.
         effects: { world.tension: 5, relations.EGY:USA: -20, ISR.military: 10, EGY.stability: -15, EGY.military: -20 }
         setFlags: [six_day_war, territories_occupied_1967, israel_green_lit_1967]
 

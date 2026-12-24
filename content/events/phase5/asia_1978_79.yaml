@@ -424,8 +424,7 @@ events:
           - if: { flag: geneva_revived }
             outcomeText: >-
               Soviet paratroopers seize Kabul in days, and Amin dies in his palace. The Middle East talks in Geneva,
-              where Moscow sat beside Washington, break up. Then the mountains rise against the invaders, and the
-              world condemns Moscow.
+              where Moscow sat beside Washington, break up. Then the mountains rise against them. Afghan villagers and Soviet conscripts die there from the first winter on, and most governments condemn Moscow.
             effects: { relations.SUN:USA: -3, world.tension: 1 }
         setCountry: { AFG: { government: Soviet-installed communist regime, alignment: east, alignmentStrength: 90 } }
       - id: aid_only

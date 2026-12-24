@@ -217,14 +217,14 @@ events:
     summary: >-
       In your world India was never divided. One in five people on earth is its citizen, and it has no permanent seat in the Security Council. Delhi must decide how hard to knock.
     inYourWorld:
+      - if: { flag: one_india_bomb }
+        text: 'India has had the bomb since 1998. Its neighbours count it, and so do those who want India to have the seat.'
       - if: { flag: one_india_drawer }
         text: 'India has all the parts of a bomb and has never put them together. The five powers on the Council ask whether it is one of them. The ambassador smiles.'
       - if: { flag: bengal_voted_1971 }
         text: Bengal voted in 1971 on whether to stay in India, and stayed. Delhi's diplomats mention it in every speech.
       - if: { flag: bengal_under_governor }
         text: The war in the marshes of Bengal in the seventies has not been forgotten abroad. Somebody mentions it whenever India asks for its seat.
-      - if: { flag: one_india_bomb }
-        text: India has had the bomb since 1998. It has frightened the neighbours and opened no doors.
       - if: { flag: one_india_no_bomb }
         text: India said no to the bomb in 1998, in public. Its diplomats have been praised for it ever since, and given nothing.
       - if: { flag: india_in_kabul }
