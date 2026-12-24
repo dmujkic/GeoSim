@@ -46,6 +46,20 @@ describe('validateContent', () => {
     expect(wars([{ id: 'known_war' }, { id: 'other', flag: 'nope' }])).toEqual([expect.stringContaining('unknown flag "nope"')]);
   });
 
+  it('wants every event of history told in short, with its year, and no other', () => {
+    const told = (inShort: string | undefined, id = 'occupation_policy', historical = true) =>
+      errors(edit((b) => {
+        const e = event(b, id);
+        if (inShort === undefined) delete e.inShort;
+        else e.inShort = inShort;
+        if (!historical) for (const o of e.options) delete o.historical;
+      })).filter((m) => m.includes('inShort'));
+    expect(told('In 1945 it was so.')).toEqual([]);
+    expect(told(undefined)).toEqual(['An event of history needs "inShort"']);
+    expect(told('It was so.')).toEqual(['"inShort" must name the year']);
+    expect(told('In 1945 it was so.', 'occupation_policy', false)).toEqual(['"inShort" tells history, but history never had this event']);
+  });
+
   it('rejects duplicate ids', () => {
     const b = edit((b) => b.events.push(structuredClone(event(b, 'occupation_policy'))));
     expect(errors(b)).toContain('Duplicate event id "occupation_policy"');

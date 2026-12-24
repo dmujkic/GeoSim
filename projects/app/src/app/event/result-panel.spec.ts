@@ -29,8 +29,8 @@ describe('ResultPanel', () => {
 
   it('names the events of history that the choice has closed off', async () => {
     const { el } = await setup();
-    expect(el.querySelector('.closed')?.textContent).toContain('As things stand, this will not come:');
-    expect([...el.querySelectorAll('.closed li')].map((li) => li.textContent?.trim())[0]).toMatch(/ \(\w+ 1946\)$/);
+    expect(el.querySelector('.closed')?.textContent).toMatch(/As things stand, (one event|\d+ events) of history will not come\./);
+    expect(el.querySelector('.closed details p')?.textContent).toContain('In 1946 Berlin was cut off, and supplied by air.');
     const before = createWorld(testContent, 1);
     const fixture = TestBed.createComponent(ResultPanel);
     fixture.componentRef.setInput('result', { event: occupationEvent, optionId: 'rebuild', before, after: choose(before, occupationEvent, 'rebuild') });

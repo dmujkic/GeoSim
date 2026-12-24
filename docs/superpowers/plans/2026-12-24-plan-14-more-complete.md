@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-24:** explore how the game could become more complete, give events more context, and let the family tree tell in a historical summary what did not happen, instead of a list of events.
 
-**Status:** draft, waiting for the owner's word. Baseline: `main` at content 0.32.0, 389 events (208 of history, 181 that history never had), 167 encyclopedia entries.
+**Status:** 0.33.0 approved by the owner on 2026-12-24, including pull request and merge. Baseline: `main` at content 0.32.0, 389 events (208 of history, 181 that history never had), 167 encyclopedia entries.
 
 ## What was found (measured on 0.32.0)
 

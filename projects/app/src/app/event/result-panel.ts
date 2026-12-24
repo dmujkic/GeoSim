@@ -3,7 +3,8 @@ import { outcomeText, ruledOut, worldChanges, type ContentBundle } from '@geosim
 import type { ChoiceResult } from '../game/game.service';
 import { valueChanges } from '../game/value-changes';
 import { focusFromTop } from '../shared/focus';
-import { formatDelta, formatYearMonth } from '../shared/format';
+import { passage } from '../report/family-tree';
+import { formatDelta } from '../shared/format';
 import { LinkedText } from '../shared/linked-text';
 import { reportErrorUrl } from '../shared/report-url';
 
@@ -31,15 +32,17 @@ import { reportErrorUrl } from '../shared/report-url';
       }
       @if (closed().length) {
         <div class="closed">
-          <p>History takes another road here. As things stand, this will not come:</p>
-          <ul>
-            @for (e of closed().slice(0, shown); track e.eventId) {
-              <li>{{ e.title }} ({{ month(e.date) }})</li>
-            }
+          <p>History takes another road here. As things stand, {{ closed().length === 1 ? 'one event' : closed().length + ' events' }} of history will not come.</p>
+          <details>
+            <summary>How it went on in history</summary>
+            <p>{{ passage(closed().slice(0, shown)) }}</p>
             @if (closed().length > shown) {
-              <li>and {{ closed().length - shown }} more</li>
+              <details>
+                <summary>Read on, from {{ closed()[shown]!.date.slice(0, 4) }}</summary>
+                <p>{{ passage(closed().slice(shown)) }}</p>
+              </details>
             }
-          </ul>
+          </details>
         </div>
       }
       <div class="what-happened">
@@ -94,7 +97,7 @@ export class ResultPanel {
   /** Events of history that this choice has ruled out, if everything else goes as it did. */
   protected readonly closed = computed(() => ruledOut(this.content(), this.result()));
   protected readonly shown = 4;
-  protected readonly month = formatYearMonth;
+  protected readonly passage = passage;
   protected readonly reportUrl = computed(() => reportErrorUrl(this.content().version, this.result().event));
   protected readonly delta = formatDelta;
 }

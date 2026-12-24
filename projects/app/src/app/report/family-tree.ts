@@ -10,6 +10,14 @@ const OPEN = 2;
 
 const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
+/** So many short texts are told at once. */
+const FIRST = 4;
+
+/** The short texts of some events of history, read as one passage. */
+export function passage(events: { inShort?: string; title: string; date: string }[]): string {
+  return events.map((e) => e.inShort ?? `${e.title} (${e.date.slice(0, 4)}).`).join(' ');
+}
+
 /** Which decision led to which in the player's world. */
 @Component({
   selector: 'app-family-tree',
@@ -21,7 +29,7 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
           @if (heading()) {
             <h2 id="family-title">The family tree of your world</h2>
           }
-          <p>Which decision led to which. Under each stand the events that only your world had, and those of history that did not come.</p>
+          <p>Which decision led to which. Under each you read how it went on in history, and what your world had instead.</p>
           @for (node of nodes; track node.eventId) {
             <details [open]="open().has(node.eventId)">
               <summary>{{ line(node) }} <span class="size">({{ size(node) }})</span></summary>
@@ -37,13 +45,25 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
     }
 
     <ng-template #below let-node>
-      @if (past(node); as text) {
-        <p class="never">{{ text }}</p>
+      @if (told(node); as history) {
+        @if (history.first) {
+          <p class="history"><span class="tag">In history</span> {{ history.first }}</p>
+        }
+        @if (history.rest) {
+          <details class="more">
+            <summary>Read on in history: {{ history.span }}</summary>
+            <p class="history">{{ history.rest }}</p>
+          </details>
+        }
       }
-      @if (coming(node); as text) {
-        <p class="never">{{ text }}</p>
+      @if (coming(node); as next) {
+        <details class="more">
+          <summary>What history still had in store, and will not come as things stand</summary>
+          <p class="history">{{ next }}</p>
+        </details>
       }
       @if (node.children.length) {
+        <p class="history own"><span class="tag">In your world</span></p>
         <ul>
           @for (child of node.children; track child.eventId) {
             <li>
@@ -107,19 +127,25 @@ export class FamilyTreeView {
     return [came ? `led to ${count(came, 'event')}` : '', never ? `ruled out ${count(never, 'event')} of history` : ''].filter(Boolean).join(', ');
   }
 
-  /** What history had by now and this world did not. */
-  protected past(node: FamilyNode): string {
+  /** What history did here and had by now, and this world did not: the beginning, and the rest to open. */
+  protected told(node: FamilyNode): { first: string; rest: string; span: string } {
     const until = this.until();
-    return this.list('Did not come as in history', node, (date) => until === null || date <= until);
+    const events = node.prevented.filter((p) => until === null || p.date <= until);
+    const shown = node.inShort ? FIRST - 1 : FIRST;
+    // One event more does not deserve a line to open.
+    const cut = events.length > shown + 1 ? shown : events.length;
+    const rest = events.slice(cut);
+    const years = rest.map((p) => p.date.slice(0, 4));
+    return {
+      first: passage([...(node.inShort ? [node] : []), ...events.slice(0, cut)]),
+      rest: passage(rest),
+      span: years[0] === years.at(-1) ? `${years[0]}` : `${years[0]} to ${years.at(-1)}`,
+    };
   }
 
+  /** While the game goes on: what history had after this phase. Closed at first, because it tells what is still to come. */
   protected coming(node: FamilyNode): string {
     const until = this.until();
-    return this.list('Will not come, as things stand', node, (date) => until !== null && date > until);
-  }
-
-  private list(label: string, node: FamilyNode, fits: (date: string) => boolean): string {
-    const titles = node.prevented.filter((p) => fits(p.date)).map((p) => `${p.title} (${p.date.slice(0, 4)})`);
-    return titles.length ? `${label}: ${titles.join(', ')}.` : '';
+    return until === null ? '' : passage(node.prevented.filter((p) => p.date > until));
   }
 }
