@@ -7,6 +7,10 @@ events:
     title: A treaty against the spread of the bomb
     summary: After years of talks, a treaty to stop the spread of nuclear weapons is ready. Should Washington sign it?
     inYourWorld:
+      - if: { flag: testing_chosen_1963 }
+        text: 'In 1963 America went on testing in the air, because its laboratories wished it. The other countries have kept the milk figures, and have brought them along.'
+      - if: { flag: warheads_off_1960s }
+        text: 'The warheads of both powers lay beside the aircraft for ninety days, with tags on them. The states without the bomb ask why it could not stay that way.'
       - if: { flag: another_bomb_built }
         text: >-
           In your world one more country has built the bomb, and nobody stopped it. Its delegate has asked for a chair on the side of those who have one.
@@ -73,6 +77,15 @@ events:
           Moscow walks out of the talks. The arms race speeds up.
         effects: { world.nuclearRisk: 4, world.tension: 3, relations.SUN:USA: -8 }
         setFlags: [nuclear_nato]
+      - id: date_for_ourselves
+        label: 'Sign, with a date for ourselves'
+        description: 'Accept what India, Sweden and others demand: the powers with the bomb give a year by which they will have fewer.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The year in the treaty is 1980. Moscow signs it, because it is far away. In New Delhi they read the sentence several times and put the pen down again, but they do not lock it up. In the Pentagon a general has the calendar for 1980 ordered, as a joke. It hangs in his office.
+        effects: { world.nuclearRisk: -6, world.tension: -2, relations.SUN:USA: 5, relations.IND:USA: 8, USA.military: -2, USA.stability: -2 }
+        setFlags: [npt_with_a_date, npt_signed]
 
   - id: cultural_revolution
     slot: china_1966
@@ -84,6 +97,8 @@ events:
     title: A Cultural Revolution
     summary: Mao says bourgeois elements have infiltrated the government and society. Should he launch a revolution against his own party?
     inYourWorld:
+      - if: { flag: peng_garden }
+        text: 'Marshal Peng was dismissed in 1959 for having been right too early. He still measures what grows in his garden. The young people whom Mao is calling have been given his address.'
       - if: { flag: leap_slowed_1959 }
         text: >-
           Mao retreated from the Great Leap at Lushan in 1959. The famine stayed smaller, but the party's
@@ -140,3 +155,13 @@ events:
           Meetings, self-criticisms and a few dismissals follow. China stays poor and rigid, but spared the chaos.
         effects: { CHN.stability: 2, CHN.economy: 3 }
         setFlags: [china_rectification]
+      - id: retire_with_honours
+        label: 'Let yourself be honoured'
+        description: 'Become chairman for life, swim in the great rivers, and leave the government to those who are doing it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Mao swims across the Yangtze, and the whole country watches. Then he moves into a house by a lake, where ministers visit him on Sundays and are lectured. On Mondays they do something else. Now and then a poem appears in the newspaper, and Beijing is nervous for a week.
+        effects: { CHN.stability: 3, CHN.economy: 4, CHN.freedom: 1, relations.CHN:SUN: 2 }
+        setFlags: [mao_by_the_lake, china_rectification]
+

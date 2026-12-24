@@ -9,6 +9,8 @@ events:
     title: A doctrine for the Middle East
     summary: After Suez, Britain and France have lost prestige in the Middle East. Should the United States step into their place?
     inYourWorld:
+      - if: { flag: suez_court }
+        text: 'The Suez Canal is before the judges in The Hague, and the ships are sailing. In the Arab capitals people have noticed that one can win against London by waiting.'
       - if: { flag: suez_us_neutral }
         text: >-
           Washington stood aside while the fighting in Egypt went on for weeks. Arab governments doubt that it

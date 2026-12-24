@@ -77,3 +77,16 @@ events:
           Palestine returns to the UN.
         effects: { ISR.stability: -10, world.tension: 1 }
         setFlags: [israel_delayed]
+      - id: name_the_borders
+        label: 'Declare it, and name its borders'
+        description: 'Proclaim the state within the lines that the United Nations drew in November, and say so in the text.'
+        plausibility: real
+        plausibilityNote: 'The provisional government discussed it and decided by five votes to four not to name any borders.'
+        outcomeText: >-
+          The sentence is read aloud on the radio, and it helps in Washington. It does not help on the ground: the Arab armies invade the next day, and hundreds of thousands of Palestinian Arabs flee or are driven from their homes in the war that follows. When it ends, the front runs somewhere else. The sentence is still there.
+        effects: { ISR.stability: 6, ISR.military: 18, ISR.freedom: 20, EGY.stability: -5, relations.ISR:USA: 10, world.tension: 3, world.decolonization: 4 }
+        setFlags: [israel_borders_named, israel_founded]
+        later: [{ in: 9m, endWar: arab_israeli_war_1948, setFlags: [israel_armistice], effects: { world.tension: -2 } }]
+        setCountry: { ISR: { government: democracy, alignment: nonaligned, alignmentStrength: 20 } }
+        startWar: { id: arab_israeli_war_1948, sides: [[ISR], [EGY]], casualties: 10000 }
+

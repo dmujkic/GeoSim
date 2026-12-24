@@ -81,3 +81,14 @@ events:
         setFlags: [test_ban_stalled]
         later:
           - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
+      - id: no_treaty
+        label: 'No treaty: go on testing'
+        description: 'Listen to the weapons laboratories, and tell Moscow that America must stay ahead.'
+        plausibility: real
+        plausibilityNote: 'The physicist Edward Teller and others argued for years that America had to go on testing.'
+        outcomeText: >-
+          The next explosion is announced for September. The laboratories have got what they wanted. In the milk of Minnesota there is more strontium than ever, and the figure stands in the newspaper. Moscow tests a week later, and Beijing has a good argument.
+        effects: { world.nuclearRisk: 5, world.tension: 4, relations.SUN:USA: -10, USA.military: 2, USA.stability: -3 }
+        setFlags: [testing_chosen_1963, test_ban_stalled]
+        later: [{ in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]
+

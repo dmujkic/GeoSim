@@ -130,6 +130,15 @@ events:
           The talks drag on, and Nasser's prestige grows with every week he holds the canal.
         effects: { EGY.stability: 5, GBR.stability: -3 }
         setFlags: [suez_negotiated]
+      - id: go_to_court
+        label: 'Take him to court'
+        description: 'Put the case before the judges in The Hague, and let the ships sail on as long as they need.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The judges need three years. In the meantime the Egyptians bring more ships through the canal than the company ever did. The verdict gives the shareholders some money and Nasser the canal. In London it is called a triumph of law, because nothing else is left to call it.
+        effects: { EGY.stability: 6, GBR.stability: -2, GBR.economy: -1, relations.EGY:GBR: -4, relations.GBR:USA: 6, world.tension: -2 }
+        setFlags: [suez_court, suez_negotiated]
 
   - id: suez_us_response
     type: echo

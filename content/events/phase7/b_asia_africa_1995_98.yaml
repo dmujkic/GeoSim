@@ -89,6 +89,8 @@ events:
       Taiwan is about to elect its president for the first time, and China is firing missiles into the sea off its two main ports. President Clinton must decide how to
       answer.
     inYourWorld:
+      - if: { flag: islands_thinned_1958 }
+        text: 'Since 1958 there have been more bakers than soldiers on Jinmen and Mazu. Beijing''s missiles therefore fall into the sea this time, off the ports of the main island.'
       - if: { flag: yongbyon_bombed }
         text: >-
           American bombs on North Korea in 1994 brought nine days of war. Nobody in Washington or Beijing has forgotten how it began.

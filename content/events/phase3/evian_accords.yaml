@@ -37,6 +37,9 @@ events:
       Independence was proclaimed on 5 July 1962. Many harkis, pro-French Algerian auxiliaries, were killed after
       the accords.
     sources:
+      - citation: 'Wikipedia, "Proposed partition of Algeria"'
+        url: https://en.wikipedia.org/wiki/Partition_of_Algeria
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Évian Accords"'
         url: https://en.wikipedia.org/wiki/%C3%89vian_Accords
         accessed: 2026-12-21
@@ -77,3 +80,14 @@ events:
         setFlags: [algeria_sahara_dispute]
         later:
           - { in: 9m, endWar: algerian_war, setFlags: [evian_accords, algeria_independent], setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: one-party state } }, effects: { world.decolonization: 6, FRA.stability: -2 } }
+      - id: divide_the_country
+        label: 'Divide the country'
+        description: 'Break off, and prepare to keep the coast from Algiers to Oran for the settlers and those who fought for France.'
+        plausibility: real
+        plausibilityNote: 'Alain Peyrefitte proposed such a partition in 1961; de Gaulle used it as a threat.'
+        outcomeText: >-
+          The delegations go home, and the trucks begin to roll. Families are moved across a line that existed yesterday only in a brochure. The OAS cheers and shoots all the same. By the end of the year half of the army is guarding a corridor, and France signs what had been ready in March.
+        effects: { FRA.stability: -8, FRA.economy: -5, DZA.stability: -8, world.tension: 1 }
+        setFlags: [algeria_divided_1961_late, algeria_sahara_dispute]
+        later: [{ in: 9m, endWar: algerian_war, setFlags: [evian_accords, algeria_independent], setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: "one-party state" } }, effects: { world.decolonization: 6, FRA.stability: -2 } }]
+

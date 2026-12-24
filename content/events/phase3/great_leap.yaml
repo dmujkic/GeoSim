@@ -62,6 +62,16 @@ events:
           Growth is slower than Mao wants, and he does not forgive the cautious. But there is food on the table.
         effects: { CHN.economy: 5, CHN.stability: 3 }
         setFlags: [china_cautious_plan]
+      - id: try_two_provinces
+        label: 'Try it in two provinces'
+        description: 'Let two provinces leap, and look at the result before the others follow.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The two provinces report the largest harvests in history. An old official travels there with a pair of scales. He comes back thin, and his report has one page. People have starved in both provinces, and they are buried without music. The other provinces do not leap.
+        effects: { CHN.economy: 1, CHN.stability: -2 }
+        setFlags: [leap_trial_1958, china_cautious_plan]
+
   - id: lushan_conference
     type: echo
     window: { from: 1959-07, to: 1959-07 }
@@ -116,3 +126,13 @@ events:
           The quotas come down and grain stays in the villages. The famine is not over, but it does not spread.
         effects: { CHN.economy: 3, CHN.stability: 3 }
         setFlags: [leap_slowed_1959]
+      - id: slow_and_punish
+        label: 'Slow down, and punish the man'
+        description: 'Take back the worst of the Leap, and take the ministry away from the one who asked for it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          In the evening the quotas are lowered, and in the morning Peng is dismissed for having demanded it. He moves to a small house with a garden and measures how much really grows on a tenth of an acre. The famine is shorter. Everyone has understood that one may be right in China, but not first.
+        effects: { CHN.economy: 1, CHN.stability: -3, CHN.freedom: -4 }
+        setFlags: [peng_garden, leap_slowed_1959]
+

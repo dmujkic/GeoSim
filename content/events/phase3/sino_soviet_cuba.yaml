@@ -158,3 +158,13 @@ events:
         effects: { relations.CUB:USA: -10, relations.CUB:SUN: 15, USA.stability: -3 }
         setFlags: [castro_cuba, cuba_trade_kept]
         setCountry: { CUB: { alignment: nonaligned, alignmentStrength: 25, government: revolutionary government } }
+      - id: ask_the_neighbours
+        label: 'Ask the neighbours first'
+        description: 'Put the case to the Organization of American States, and stop only what all of them agree to stop.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as a substitute for the embargo; the foreign ministers did meet in San José in August 1960.'
+        outcomeText: >-
+          Twenty foreign ministers sit in a hotel in Costa Rica. They condemn interference from other continents, and look at both ends of the table while they do. Mexico goes on buying Cuban rum. Castro calls the meeting a ministry of colonies. But when the ships from Odessa arrive, the neighbours are counting as well.
+        effects: { relations.CUB:USA: -25, relations.CUB:SUN: 22, CUB.economy: -4, USA.stability: 1 }
+        setFlags: [cuba_neighbours_asked, castro_cuba]
+

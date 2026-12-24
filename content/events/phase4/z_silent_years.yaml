@@ -145,6 +145,8 @@ events:
     summary: >-
       Kim Il Sung is sixty this month, and has governed all of Korea for more than twenty years in your world. A bronze statue of him has been put up on a hill, and it is twenty metres high. Across the sea Japan is growing rich. It would like to buy Korean coal and Korean hands, and it has offered eight hundred million dollars for the years of its rule. The money would come with engineers and newspapers.
     inYourWorld:
+      - if: { flag: korea_ships_1950 }
+        text: 'In 1950 American ships took a hundred thousand people from Pusan to Japan. Their letters have been arriving ever since, and lately there are photographs of refrigerators in them.'
       - if: { flag: one_korea_gallop }
         text: The collective farms of the south have never recovered from the hungry spring of 1959. In Seoul rice is still measured with a spoon.
       - if: { flag: one_korea_south_fields }

@@ -8,6 +8,12 @@ events:
     title: De Gaulle and NATO
     summary: De Gaulle wants France to control its own forces and its own bomb. Should France leave NATO's integrated command?
     inYourWorld:
+      - if: { flag: algeria_divided_1961_late }
+        text: 'In 1962 France broke off the talks with the Algerians to keep the coast, and gave it up nine months later. De Gaulle does not want to be asked by any ally where he stands. He has asked himself often enough.'
+      - if: { flag: algeria_divided_1961 }
+        text: 'For a year France tried to hold a strip of coast in Algeria. A million people had to leave their homes on both sides of the line. De Gaulle has forbidden the map to be shown.'
+      - if: { flag: algeria_voted_1957 }
+        text: 'In 1957 France asked the Algerians in a vote and accepted the answer. De Gaulle likes to say that a country is great when it can let go. He is not thinking only of colonies.'
       - if: { flag: algeria_talks }
         text: 'Algeria was settled without a war in your world. But France''s parties wore each other out, and in the end they called de Gaulle back.'
       - if: { flag: algeria_sahara_dispute }
@@ -62,6 +68,15 @@ events:
           Washington refuses again. France stays in, sullen, and the quarrel drags on inside the alliance.
         effects: { relations.FRA:USA: -3 }
         setFlags: [france_directorate_demand]
+      - id: leave_altogether
+        label: 'Leave the alliance altogether'
+        description: 'Give notice of the treaty itself, and stand between the blocs with a bomb of your own.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; de Gaulle stressed that France stayed in the alliance.'
+        outcomeText: >-
+          The last American lorry leaves Orléans with a wreath on its bonnet. France is allied with nobody now and friendly with everybody. Moscow receives the general like a tsar. In Bonn they look at the map, and at the hole behind them. The bomb becomes more expensive every year, because it is alone.
+        effects: { FRA.alignmentStrength: -35, FRA.economy: -4, FRA.stability: -2, relations.FRA:USA: -25, relations.FRA:SUN: 20, DEU.stability: -2, world.tension: 1 }
+        setFlags: [france_left_alliance, france_out_of_nato_command]
 
   - id: prague_spring
     slot: prague_1968
@@ -73,6 +88,8 @@ events:
     title: The Prague Spring
     summary: Under Alexander Dubček, Czechoslovakia has ended censorship and debates reform openly. Will Moscow let it go on?
     inYourWorld:
+      - if: { flag: bloc_trades_west_1960s }
+        text: 'For years Czechoslovakia has been allowed to sell its glass to the West. With the money came newspapers, and with the newspapers questions. Moscow asks itself who approved the glass.'
       - if: { flag: bloc_loosened_1960s }
         text: >-
           Moscow loosened the reins on its allies earlier in the decade, when its own leadership was weak.
@@ -137,6 +154,15 @@ events:
           Prague keeps its free press, and Warsaw and Budapest watch closely. Moscow's hold on its allies loosens.
         effects: { CSK.freedom: 20, CSK.stability: 5, SUN.stability: -5, POL.stability: -3, DDR.stability: -3, world.tension: -2 }
         setFlags: [prague_spring_tolerated]
+      - id: let_others_do_it
+        label: 'Let others do it'
+        description: 'Hold manoeuvres on the border until the comrades in Prague replace Dubček themselves.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Moscow first tried pressure, talks and manoeuvres.'
+        outcomeText: >-
+          The manoeuvres last all summer. In October the Central Committee in Prague elects somebody else, by three votes, with tanks humming beyond the hills. No shot has been fired. The newspapers become boring one after the other, and people stop buying them and keep the old ones.
+        effects: { CSK.freedom: -12, CSK.stability: -6, CSK.alignmentStrength: 5, world.tension: 1, relations.SUN:USA: -3, SUN.stability: 1 }
+        setFlags: [dubcek_replaced]
 
   - id: prague_spring_without_pact
     slot: prague_1968
@@ -195,3 +221,13 @@ events:
           Prague keeps its free press, and Warsaw and Budapest watch closely. Moscow's hold on its neighbours loosens.
         effects: { CSK.freedom: 20, CSK.stability: 5, SUN.stability: -5, POL.stability: -3, world.tension: -2 }
         setFlags: [prague_spring_tolerated]
+      - id: let_others_do_it
+        label: 'Let others do it'
+        description: 'Hold manoeuvres on the border until the comrades in Prague replace Dubček themselves.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The Red Army exercises alone, because there is no pact, and it does so all summer. In October Prague elects somebody else, by three votes. Nobody has marched in. In Bucharest and Belgrade they have watched closely how loud an engine must be.
+        effects: { CSK.freedom: -12, CSK.stability: -7, CSK.alignmentStrength: 4, world.tension: 2, relations.SUN:USA: -5 }
+        setFlags: [dubcek_replaced]
+

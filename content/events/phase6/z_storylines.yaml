@@ -10,6 +10,8 @@ events:
     summary: >-
       Two armies aim rockets at each other across your neutral Germany, and they would pass overhead in four minutes. At the same time Moscow offers something else: a pipeline from Siberia, with gas for thirty years. German steelworks would make the pipes. Washington says that the gas would be a leash. Berlin has to answer both.
     inYourWorld:
+      - if: { flag: oder_buses }
+        text: 'Buses have crossed the Oder every Saturday since 1971. The passengers on both sides have asked their governments not to let anything fly over their heads.'
       - if: { flag: germany_faced_past }
         text: The crimes of Germany's past were tried in the sixties. Young people have grown up with the names, and four hundred thousand of them are in the streets of Berlin asking about the rockets.
       - if: { flag: neutral_germany_border_recognised }

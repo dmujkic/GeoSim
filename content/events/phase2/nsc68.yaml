@@ -7,6 +7,8 @@ events:
     title: NSC-68
     summary: The State Department's planners say the Soviet threat demands a massive military build-up. Should Truman adopt their programme?
     inYourWorld:
+      - if: { flag: war_scare_inspected }
+        text: 'Three small countries counted both armies during the war scare. Their figures were much lower than those in this paper, and somebody has written that in the margin.'
       - if: { flag: aid_without_alliance }
         text: >-
           In your world the United States signed no alliance with Western Europe in 1949. Europe has American

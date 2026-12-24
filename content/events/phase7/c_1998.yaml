@@ -84,6 +84,8 @@ events:
     summary: >-
       India exploded a nuclear device in 1974 and has never tested again. Prime Minister Vajpayee's new government must decide whether to end the ambiguity.
     inYourWorld:
+      - if: { flag: npt_with_a_date }
+        text: 'The treaty of 1968 promised that the nuclear powers would have fewer weapons by 1980. India''s ambassadors have had that sentence printed on a card. The year has been underlined.'
       - if: { flag: ukraine_kept_missiles }
         text: Ukraine kept part of its missiles in 1994, and nobody took them away. In New Delhi the lesson has been noted.
       - if: { flag: one_korea_bomb }

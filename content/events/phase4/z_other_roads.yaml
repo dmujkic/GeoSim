@@ -10,6 +10,8 @@ events:
     summary: >-
       China never made its great leap. It has had ten years of dull plans and full storehouses, under Liu Shaoqi and Zhou Enlai. Mao Zedong is 72, honoured everywhere and asked about nothing. Now he has written a wall newspaper. The party's leadership must decide what to do with it, and with him.
     inYourWorld:
+      - if: { flag: leap_trial_1958 }
+        text: 'In 1958 two provinces were allowed to leap, and people starved there. The report has one page. Mao keeps it in his desk, and his ministers know that he does.'
       - if: { flag: moscow_beijing_allied }
         text: Soviet engineers are still working in China, and their children go to Chinese schools. Mao's text says that they are the problem.
       - if: { flag: china_bomb_struck }

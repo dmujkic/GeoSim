@@ -42,6 +42,16 @@ events:
               The arsenals grow on both sides. Deterrence holds, but the bill comes on top of the spending that
               ended the recession, and Congress starts to ask where it ends.
             effects: { USA.stability: -1 }
+      - id: open_the_sheds
+        label: 'Let each side look into the sheds'
+        description: 'Offer inspections at once and without conditions: ten of theirs with us, ten of ours with them.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          A Soviet colonel is shown a bomber in Nebraska, and an American one a rocket behind the Urals. Both write long reports, and both reports say that the other side is just as tired. The alerts are called off in order, one airfield after another. In Omaha a colonel has left his gloves behind, and they are sent after him.
+        effects: { world.nuclearRisk: -8, world.tension: -5, relations.SUN:USA: 10, USA.military: -2, USA.stability: -3 }
+        setFlags: [sheds_opened_1957]
+
   - id: bloc_unrest
     type: systemic
     window: { from: 1956-06, to: 1962-12 }
@@ -80,6 +90,16 @@ events:
         outcomeText: The pressure eases. The allies breathe more freely, and the hardliners in Moscow grumble.
         effects: { SUN.stability: 4, SUN.economy: -3, SUN.freedom: 5, POL.stability: 3, world.tension: -2 }
         setFlags: [soviet_reform_course]
+      - id: one_table
+        label: 'Call the allies to one table'
+        description: 'Let Warsaw, Budapest and Prague say in Moscow what they want, all of them, with the minutes taken.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The meeting is planned for three days and lasts for two weeks. The Poles want coal prices, the Hungarians want their dead back, and the Czechs want lunch on time. The minutes have nine hundred pages. Nobody has got much. But everyone now knows what the others want, and that cannot be undone.
+        effects: { SUN.stability: -3, SUN.freedom: 3, POL.stability: 4, HUN.stability: 4, world.tension: -2, POL.alignmentStrength: -4 }
+        setFlags: [bloc_minutes_1956]
+
   - id: decolonization_stalls
     type: systemic
     window: { from: 1958-01, to: 1962-12 }
@@ -127,3 +147,13 @@ events:
               The fighting spreads again, and after a decade of emergencies Britain cannot afford it. Sterling
               wobbles, Moscow and Beijing arm the rebels, and the cost mounts.
             effects: { GBR.stability: -2 }
+      - id: un_timetable
+        label: 'Let New York draw up the timetable'
+        description: 'Ask the United Nations to set the dates, for all empires at once, and promise to keep them.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          A committee of seventeen states fills a wall with paper strips, one for each colony. Portugal does not send anyone. London sighs, because now it is the committee's fault. On the strips there are dates, and on the appointed mornings flags do go up, more punctually than anyone had thought.
+        effects: { world.decolonization: 8, GBR.stability: -1, FRA.stability: -2, world.tension: -1 }
+        setFlags: [un_wall_of_dates]
+

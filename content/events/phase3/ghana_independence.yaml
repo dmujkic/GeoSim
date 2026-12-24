@@ -7,6 +7,8 @@ events:
     title: Independence for the Gold Coast
     summary: A bill to make the Gold Coast independent as Ghana is before the British Parliament. Should Britain let it go?
     inYourWorld:
+      - if: { flag: colonies_given_to_un }
+        text: 'Since the early fifties the United Nations have governed the colonies that were too much trouble for London. In Accra they say that they would rather be trouble to themselves.'
       - if: { flag: empire_hold_on }
         text: >-
           Britain met the spreading colonial revolts of the early 1950s with troops and emergencies wherever they

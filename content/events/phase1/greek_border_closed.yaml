@@ -79,3 +79,13 @@ events:
           The guerrillas hold out in the mountains longer. Western aid to Yugoslavia is slow to come.
         effects: { GRC.stability: -6, YUG.economy: -3, world.tension: 1 }
         setFlags: [yugoslavia_aids_greek_rebels]
+      - id: sell_the_border
+        label: 'Sell the border'
+        description: 'Close it, but only when Washington has paid, in dollars and in wheat.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The negotiation takes place in a hotel in Bled, and the price rises whenever a shot is heard from Greece. In August the wheat arrives and the border shuts. The Greek commanders learn it from the frontier guards. Tito has learned that being in the middle can be paid for.
+        effects: { GRC.stability: 7, YUG.economy: 6, relations.SUN:YUG: -12, relations.USA:YUG: 8, world.tension: -1 }
+        setFlags: [tito_sold_border, greek_border_closed]
+

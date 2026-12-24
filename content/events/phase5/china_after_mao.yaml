@@ -119,6 +119,8 @@ events:
       Mao is dead. In your world he never set the young against his own party, and most of the men who
       ran China beside him are still in their offices. How fast should they change course?
     inYourWorld:
+      - if: { flag: mao_by_the_lake }
+        text: 'For ten years Mao lived by a lake and sent poems. The ministers drove out on Sundays and did as they liked from Monday to Saturday. They have some practice in being without him.'
       - if: { flag: china_wall_summer }
         text: The walls of Beijing were covered with criticism for one summer in 1966. The party took the paper down and has read it many times since.
     context:

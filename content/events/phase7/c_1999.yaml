@@ -179,6 +179,8 @@ events:
     summary: >-
       The people of East Timor have voted to leave Indonesia, and militias armed by the Indonesian army are taking revenge. President Habibie must decide whether to let foreign soldiers in.
     inYourWorld:
+      - if: { flag: indonesia_killings_named }
+        text: 'In 1965 an American ambassador described in public what Indonesia''s army was doing. His four sentences are being quoted again this week. The army is the same one.'
       - if: { flag: suharto_stepped_down }
         text: The generals chose Habibie when Suharto stepped down last year, and they remind him of it daily.
       - if: { flag: indonesia_currency_board }

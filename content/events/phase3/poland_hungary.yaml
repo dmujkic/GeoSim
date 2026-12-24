@@ -8,6 +8,8 @@ events:
     title: Gomułka returns
     summary: Polish communists want Władysław Gomułka as their leader, against Moscow's wishes. Soviet troops are on the move.
     inYourWorld:
+      - if: { flag: bloc_minutes_1956 }
+        text: 'Earlier this year Moscow asked its allies what they wanted. The Poles had said then that they wanted Gomułka. It stands in the minutes, on page 212.'
       - if: { flag: stalin_denounced_openly }
         text: >-
           Khrushchev denounced Stalin in public in February, and his words have been read out across the bloc.
@@ -72,6 +74,15 @@ events:
               Polish and Soviet troops clash. With relations with the West already at their worst, Washington
               puts its forces on alert, and Europe holds its breath.
             effects: { world.tension: 5, world.nuclearRisk: 5 }
+      - id: keep_the_marshal
+        label: 'Accept Gomułka, but keep the marshal'
+        description: 'Let him lead the party, if the Soviet marshal Rokossovsky stays minister of defence in Warsaw.'
+        plausibility: real
+        plausibilityNote: 'The Soviet delegation came to Warsaw to keep Marshal Rokossovsky in the leadership, and failed.'
+        outcomeText: >-
+          Gomułka is cheered by four hundred thousand people, and the marshal stands behind him in a Polish uniform and does not clap. The priests are let out of prison and the collective farms are dissolved. Every Thursday the marshal reports to Moscow what the marshal has seen.
+        effects: { POL.stability: 4, POL.freedom: 6, POL.alignmentStrength: 3, world.tension: -1, SUN.stability: 1 }
+        setFlags: [poland_kept_marshal, polish_october]
 
   - id: hungarian_revolution
     slot: hungary
@@ -83,6 +94,8 @@ events:
     title: Revolution in Hungary
     summary: Imre Nagy's new government has declared Hungary's withdrawal from the Warsaw Pact. Should Moscow crush the revolution?
     inYourWorld:
+      - if: { flag: czech_shared_police }
+        text: 'In Prague the Communists gave up the police in 1948 and have governed with others ever since. The students in Budapest have asked for the same, in the first of their sixteen points.'
       - if: { flag: poland_invaded }
         text: >-
           Soviet troops have been holding Poland down since last month's intervention. Hungarians know what
@@ -214,3 +227,13 @@ events:
         effects: { HUN.freedom: 30, HUN.stability: 10, world.tension: -5, relations.SUN:USA: 10, SUN.stability: -10 }
         setFlags: [hungary_neutral]
         setCountry: { HUN: { alignment: nonaligned, alignmentStrength: 20, government: multi-party democracy } }
+      - id: half_a_loaf
+        label: 'Keep Nagy, and keep the troops'
+        description: 'Accept his government and most of his reforms, and leave three divisions in the country to watch them.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          Nagy remains, with a guard before his house that he has not asked for. There are newspapers with different opinions, and farmers who own their cows. The three divisions hold manoeuvres on every anniversary. The Hungarians have learned to live loudly in small rooms.
+        effects: { HUN.freedom: 14, HUN.stability: -3, HUN.alignmentStrength: -5, world.tension: 1, SUN.stability: -3 }
+        setFlags: [hungary_compromise]
+
