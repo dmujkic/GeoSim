@@ -104,3 +104,17 @@ Two independent readers checked the 67 new options and the sentences in later ev
 - **False claims about real history.** American weapons that brought down the helicopters in Mogadishu; Libya's uranium stolen from Soviet cellars; Pershings at a base without Pershings; an invented court case against a living politician. All are gone.
 - **The game against the text.** Hundreds of thousands of dead missing from the war between Iraq and Iran; Brezhnev still leading beside Gorbachev; a government in office before the vote; treaties whose effects came months too early.
 - **`real` without proof.** Kept where a cited page shows it: mining Iran's harbours, which Carter favoured for months (FRUS), and Moscow's quiet request for help after Chernobyl (FRUS). Taken away for Angola, the People's Congress of 1989 and the guests at the Round Table, among others.
+
+## 0.28.1: fair outcomes
+
+An independent reader checked the rewritten outcomes of forceful options and then every outcome of the game for tilt. About 90 options were corrected; the corrections were read again, and the last points (11) were put in without a third reading. See the plan for what was found.
+
+## 0.29.0: no Western alliance, and a Korea united by the South
+
+Two independent readers checked 11 events, one new option and the sentences in later events. The what-ifs were judged only by whether their consequences are believable, the statements about real history by their sources. No event was sound at first; both readers read the corrections again (12 smaller points, corrected in their wording and not read again).
+
+- **Worlds that the texts had forgotten.** The small pact of 1949 is an American promise too; a European army of 1954; a West Germany without soldiers; a Germany that is still divided or neutral in 1997; a strip on the Yalu without Americans.
+- **The game against the text.** Three owners of a bomb who did not count as nuclear powers; a France that gave up the bomb and had it; Angola independent before the Portuguese had left.
+- **Tilt.** The vote of the United Nations won everything in Angola; American promises were the joke every time.
+- **Sources** that did not show what they were cited for, among them those on land reform in Korea and on the French, German and Italian plans of 1957.
+

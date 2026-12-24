@@ -41,7 +41,7 @@ events:
       - citation: 'Wikipedia, "Western European Union"'
         url: https://en.wikipedia.org/wiki/Western_European_Union
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: bring_them_home
         label: 'Bring them home'
@@ -124,7 +124,7 @@ events:
       - citation: 'Wikipedia, "South Korea in the Vietnam War"'
         url: https://en.wikipedia.org/wiki/South_Korea_in_the_Vietnam_War
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: sign_it
         label: 'Sign it'
@@ -191,6 +191,9 @@ events:
       This did not happen. The real treaty was opened for signature on 1 July 1968. It recognises five
       nuclear powers and forbids all others the bomb. West Germany ratified it in 1975. American nuclear weapons were stationed there, but it never owned any.
     sources:
+      - citation: 'Wikipedia, "Multilateral Force"'
+        url: https://en.wikipedia.org/wiki/Multilateral_Force
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Germany and weapons of mass destruction"'
         url: https://en.wikipedia.org/wiki/Germany_and_weapons_of_mass_destruction
         accessed: 2026-12-24
@@ -200,7 +203,7 @@ events:
       - citation: 'Wikipedia, "Treaty on the Non-Proliferation of Nuclear Weapons"'
         url: https://en.wikipedia.org/wiki/Treaty_on_the_Non-Proliferation_of_Nuclear_Weapons
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: count_them_as_one
         label: 'Count the three as one'
@@ -222,9 +225,10 @@ events:
           Rome agrees at once, and Bonn after an election that is fought about nothing else. Paris keeps the laboratory and all the drawings, and does not forgive Washington. Moscow signs with a broad pen. West Germany has an American guarantee now and no say in anything that explodes.
         effects: { world.nuclearRisk: -5, world.tension: -2, DEU.military: -4, DEU.stability: -3, ITA.military: -2, FRA.military: 2, relations.SUN:USA: 8, relations.FRA:USA: -8, relations.DEU:USA: 3, relations.DEU:SUN: 8, USA.stability: -1 }
         setFlags: [npt_signed, european_bomb_dissolved]
+        setCountry: { DEU: { nuclear: false }, ITA: { nuclear: false } }
       - id: leave_it
         label: 'Leave it at that'
-        description: 'Paris, Bonn and Rome are to be offended by nobody. Let the draft rest until something better occurs to somebody.'
+        description: 'Do not offend Paris, Bonn and Rome. Let the draft rest until somebody has a better idea.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-24:** of the five proposals after plan 11, first the visible world, then more options in the older events, then the remaining gaps of "Living history". Short games and goals come later.
 
-**Status:** approved by the owner on 2026-12-24. 0.26.0 to 0.28.0 are released; 0.28.1 is built. Baseline: `main` at content 0.25.0, 362 events.
+**Status:** approved by the owner on 2026-12-24. 0.26.0 to 0.28.1 are released; 0.29.0 is built. Baseline: `main` at content 0.25.0, 362 events.
 
 ## Where the game stands (measured on 0.25.0)
 
@@ -86,6 +86,14 @@
 - **`content/GUIDELINES.md` has a section "No tilt"** for everything that is written from now on.
 - **History's numbers** moved a little (Indonesia after 1965, China after 1989), and the starts of phases 5 to 8 with them.
 - **Old saves:** a living event about a country and its great power is now rebuilt as of the time when it had one. Before, about one save in a hundred could not be loaded after the numbers moved.
+
+**0.29.0 as built**
+
+- **A world without a Western alliance** has six events: whose bomb (1957), the watch on the Rhine (1966), rockets on lorries (1977), nobody to be afraid of (1983), a club that does not exist (1997), four letters from Tbilisi (2008). In games with random choices 40 percent reach it, with 70 percent history 6 percent.
+- **A Korea united by the South** has three more: whose rice (1957), money from Tokyo (1965), neighbours in the fog (1973). `china_enters_korea` has its third option, a strip without American soldiers, so this world is reached more often (14 percent of games with 45 percent history).
+- **Two events of history got causes:** the treaty of 1968 (another one if three European states share a bomb) and Angola in 1975 (a vote if the United Nations set the dates). For the other 22 of 1956 to 1991 without a cause no earlier decision was found that could believably prevent them.
+- **France has no bomb** in a world in which it took two promises instead.
+- **`content:check` takes 24 seconds instead of 54.** Ends of a phase go on as one when their values lie about equally far from everything that later events ask about. On the content of 0.28.1 it reports exactly the same as before, and it still finds old mistakes that were put back on purpose.
 
 Each release goes through the steps of plan 11: sources, draft, two independent fact-checks with a re-check, simulated games, all tests, saves of the last release, and the owner's word before a pull request.
 
