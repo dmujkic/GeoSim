@@ -86,6 +86,6 @@ events:
         branches:
           - if: { var: relations.SUN:USA, lte: -45 }
             outcomeText: >-
-              American forces turn the battle, and with relations already this bad Moscow threatens to answer
+              American forces turn the battle, and thousands of Cubans die. With relations already this bad, Moscow threatens to answer
               elsewhere. Castro's government falls, but the crisis lasts for weeks.
             effects: { world.tension: 5, world.nuclearRisk: 5 }

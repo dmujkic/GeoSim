@@ -75,3 +75,12 @@ Two agents, one for the causes, one for India and Korea. Both read the corrected
 **Named now:** the murder of thousands of Sikhs in November 1984, beside an invented event that resembles it.
 
 **An older mistake found on the way:** an undivided India was never made independent.
+
+## 0.25.0: a full reading
+
+Two independent readers read all 361 events in one go, one phases 1–5, one phases 6–8. They did not look for single facts but for what only shows when the texts are read together. 75 findings, most of them with several places; the corrections were read again, and the second round (about 25 points) was corrected in the readers' wording and not read again.
+
+- **What gave history away.** Both found the same thing first: the historians' debate stood above the options and often told what history chose. It is now shown after the decision. Fifteen titles of phases 6–8 and three of phases 1–5 named the outcome ("The Round Table", "The last convoy") and were changed, as were labels that only made sense beside another option.
+- **Contradictions between events.** About thirty, for example: Western garrisons in Berlin after a withdrawal; Mao angry about a spy plane that was never shot down; a war between the French and the Viet Minh in which the Americans had vanished; an East Germany whose people flee through a communist Prague that has been free since 1948 (now an event of its own, `wall_and_free_prague_1989`).
+- **The dead.** Eleven outcomes told of violence without its victims (Indonesia 1965, Budapest 1956, Tbilisi 2008 and others). They are named now.
+- **Left as it is:** length still tells a little; history's option is the longest somewhat more often than chance would have it.

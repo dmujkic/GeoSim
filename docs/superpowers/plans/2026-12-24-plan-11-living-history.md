@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-23:** "The game needs to be reactive to everything that happens, ideally much of the history should be able to get completely rewritten. You would have to come up with realistic outcomes that create new circumstances for new events."
 
-**Status:** approved by the owner on 2026-12-23. 0.21.0 to 0.23.0 are released; 0.24.0 is built and waits for the owner's word. Baseline: `main` at content 0.20.0, 331 events.
+**Status:** approved by the owner on 2026-12-23. 0.21.0 to 0.24.0 are released; 0.25.0 is built and waits for the owner's word. Baseline: `main` at content 0.20.0, 331 events.
 
 ## Where the game stands (measured on 0.20.0)
 
@@ -110,6 +110,15 @@ For the largest forks, chains of five to eight events in which each decision lea
 - **An old mistake:** an undivided India was never made independent. It stayed a colony to 2011, with a Pakistan beside it. It is now a loose federation from June 1948 (`india_united`). A united Korea now has the people of both halves.
 - **Measured, random choices:** 45 to 56 per cent of history's events of 1956–1991 happen (51 to 58 before), 36 to 39 from 1992 on; 66 always happen (71 before). The aim of a third is not reached for the earlier phases.
 - **Left of the candidates:** the atom under international control, no NATO, no Israel, Korea united by the South.
+
+**0.25.0 as built**
+
+- **The family tree** (`projects/engine/src/family.ts`, `family-tree.ts` in the app). After each decision the engine plays on as history would, once from the player's choice and once from history's, and compares the events that come. What only the first road has was opened by the decision, what only the second has was closed by it. It takes about 15 ms per decision and is drawn in slices. Following history gives an empty tree. Systemic events are left out: they hang on many small values.
+- **After a decision** the result names the events of history that will not come now, as things stand.
+- **Options in a mixed order** (`shownOptions`). History's choice was the first option in all 208 events of history. The content still writes it first; the player no longer sees that.
+- **The historians' debate is shown after the decision.** Before it, it often told what history chose. Eighteen titles and several labels did the same and were changed.
+- **Balance:** tension in history rose to 76 by 2011, more than in 1962; the wars after 1998 now weigh less on it (59 at the end). Random games end near history up to 1991 and more peacefully after it (peace 15 to 19 points higher in 2011), mostly because they have fewer wars and fewer nuclear powers. Not evened out by invention.
+- **A full reading** by two independent readers, half of the game each: 75 findings, nearly all worked in. One new event, `wall_and_free_prague_1989`.
 
 Each release goes through the same steps as before: sources, draft, two independent fact-checks, re-check, simulation of 200 and more games, tests, and the owner's word.
 
