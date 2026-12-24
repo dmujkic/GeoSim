@@ -140,3 +140,14 @@ Two independent readers checked the events and everything else that can still ha
 - **Traces of the bomb** in older events: SALT II, silos in the Dakotas, a missile gap, a shield against warheads.
 - **Tilt.** Talks were nearly free of charge in 1983, 1994 and 2003, and the famine stood only beside the option of paying.
 - **Not confirmed and therefore left out:** the number of warheads in 2010 and the average age of the survivors of Hiroshima. The pages that give them could not be opened.
+
+## 0.33.0: the short texts of the family tree
+
+Two independent readers read all 208 short texts: one for truth, one for fairness and for how they read. Neither knew of the other. 88 texts were changed. The reader for truth then checked the 60 that had been changed for fairness, most of them with new figures, against their sources: 55 were sound, five were corrected in that reader's words.
+
+- **The dead were not counted alike.** Small Western losses had exact numbers (241, 179, 255 and three), and the largest death tolls had none: the Chinese famine, Korea, Bangladesh, Indonesia in 1965, Algeria, Biafra, Afghanistan. Both kinds have them now, as estimates where they are. The rule stands in `content/GUIDELINES.md`.
+- **Who acted and who began** was often hidden: the militia of Sabra and Shatila, the killers in Rwanda, Somalia in the Ogaden, Pakistan in Kashmir, China on the Ussuri, Israel's first strike in 1967 and Egypt's closure of the straits before it.
+- **Shortening had made some things false:** when the civil war in Palestine began, what the UN allowed in Libya, when Russia promised to respect Ukraine's borders, whose allies marched into Prague.
+- **An old mistake found on the way:** the event of 1967 gave 413,000 displaced Palestinians. The scholarly range is 280,000 to 325,000.
+- **Unexplained names** (the Contras, the Mau Mau, the Khmer Rouge, the FLN) are explained in a few words.
+
