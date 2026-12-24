@@ -72,7 +72,8 @@ describe('the real content', () => {
 
   it('lives: whole games meet every kind of event that can happen to any country, and history meets none', async () => {
     const { bundle } = await loadContent(root('content'));
-    const { fired, issues } = playLiving(bundle as ContentBundle, 45, 3);
+    // The rarest kind comes up in about one random game in six, so it takes this many to meet all of them.
+    const { fired, issues } = playLiving(bundle as ContentBundle, 90, 3);
     expect(issues).toEqual([]);
     expect([...fired.keys()].sort()).toEqual((bundle as ContentBundle).templates!.map((t) => t.id));
   }, 60_000);
