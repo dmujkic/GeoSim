@@ -5,13 +5,11 @@ events:
     window: { from: 1963-07, to: 1963-07 }
     location: { country: USA, point: [-90.2, 38.63] }
     decider: USA
-    requires: { not: { any: [{ flag: cuba_quarantine }, { flag: cuba_air_strike }, { flag: cuba_missiles_stay }] } }
-    title: Three hundred thousand teeth
+    requires: { not: { any: [{ flag: cuba_quarantine }, { flag: cuba_air_strike }, { flag: cuba_missiles_stay }, { flag: tests_ended_1960 }] } }
+    title: A laboratory full of teeth
     summary: >-
-      There was no missile crisis over Cuba in your world, and nobody at the top has been frightened enough to sign anything. But in St. Louis children have been sending their milk teeth to a laboratory for years. The teeth contain strontium from the bomb tests, and more of it with every year of birth. The mothers have the figures now. They are standing outside the White House with prams.
+      There was no missile crisis over Cuba in your world, and no fright has made anyone at the top sign anything. But in St. Louis children have been sending their milk teeth to a laboratory for years. The teeth contain strontium from the bomb tests, and more of it with every year of birth. The mothers have the figures now. They are standing outside the White House with prams.
     inYourWorld:
-      - if: { flag: tests_ended_1960 }
-        text: The four powers promised in Paris in 1960 to test no more. The newest teeth are cleaner, and the mothers have come to make sure that it stays so. The promise runs out this year.
       - if: { flag: skies_opened_1960 }
         text: Since 1960 American and Soviet crews have photographed each other's country from the air. The mothers ask what else there is to test, if everyone can see everything.
     context:
@@ -19,7 +17,7 @@ events:
         Talks about a ban on tests have dragged on since 1958. They always fail at the same point: how many foreigners may look for traces, and where. Winds carry the dust around the earth without asking.
       actors: [John F. Kennedy, Nikita Khrushchev, the biologist Barry Commoner, mothers with prams, the weapons laboratories]
     historiansDebate: >-
-      This is a speculative variant. Was it the fear of October 1962 that brought the treaty of 1963, or years of protest against the fallout? Historians usually name both. In this world only the second is left.
+      This is a speculative variant. Was it the fear of October 1962 that brought the treaty of 1963, or years of protest against the fallout? Two months before the crisis Washington had offered the same treaty, and Moscow had refused it. But Kennedy knew the figures from St. Louis. In this world only the protest is left.
     whatHappened: >-
       In real history the missile crisis of October 1962 made both leaders look for ways to lower the danger. In August 1963 Washington, Moscow and London signed a treaty against nuclear tests in the air, in space and under water. The laboratory in St. Louis collected about 320,000 teeth in all, and its first results had been published in 1961.
     sources:
@@ -48,8 +46,8 @@ events:
       - id: ban_them_all
         label: End them altogether
         description: Ban every test, and let Moscow have as few inspections as it wants, if it is not none.
-        plausibility: speculative
-        plausibilityNote: Speculative; a full ban had been the aim of the talks since 1958 and failed over the inspections.
+        plausibility: real
+        plausibilityNote: A full ban had been the aim of the talks since 1958, and failed over the inspections.
         outcomeText: >-
           Moscow offers three inspections a year, and Washington had wanted seven. Five would have been the answer, but no one says the number first. The mothers are asked to be patient. They come back every Friday.
         effects: { world.nuclearRisk: 1, relations.SUN:USA: -2, USA.stability: -2 }
@@ -60,10 +58,10 @@ events:
         label: Receive the mothers
         description: Ask them in, listen to the figures, and stop the tests in the air on your own. Then wait for Moscow.
         plausibility: speculative
-        plausibilityNote: Speculative; Kennedy did announce in June 1963 that America would not be the first to test in the air again.
+        plausibilityNote: Speculative; Kennedy did stop the tests in the air on his own in June 1963, but receiving the mothers is invented.
         outcomeText: >-
-          They stay for two hours, and one of the prams leaves tracks on the carpet. The president promises to go first. For ten weeks nothing comes from Moscow. Then the evening news there shows a woman in Minsk with a milk tooth in the palm of her hand.
-        effects: { world.nuclearRisk: -5, world.tension: -4, relations.SUN:USA: 10, USA.stability: 1 }
+          They stay for two hours, and one of the prams leaves tracks on the carpet. The president promises to go first. For ten weeks nothing comes from Moscow. Then the evening news there shows a woman in Minsk with a milk tooth in the palm of her hand. The treaty is signed before Christmas.
+        effects: { world.nuclearRisk: -4, world.tension: -3, relations.SUN:USA: 8, USA.stability: 1 }
         setFlags: [test_ban_treaty, mothers_received_1963]
         later:
           - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
@@ -82,18 +80,21 @@ events:
       - if: { flag: india_many_languages }
         text: Since 1959 everyone has been answered in his own language. The six points have been handed over in Bengali, and Delhi has no excuse not to understand them.
       - if: { flag: india_one_language }
-        text: Students were shot in Dhaka over the language of the schools. Their names stand on the same walls as the six points.
+        text: Students were shot in Dhaka over the language of the offices. Their names stand on the same walls as the six points.
       - if: { flag: india_loose_union }
-        text: The provinces have kept their schools and part of their taxes since 1959. The six points ask for the rest.
+        text: The provinces have settled their own languages and had a share of Delhi's taxes since 1959. The six points ask for the rest.
     context:
       whyNow: >-
-        In November the sea came over the islands in the mouth of the Ganges at night and killed hundreds of thousands of people. Help from the capital arrived after help from abroad. The election was in December. In Dhaka crowds are waiting at the racecourse to hear what Delhi says.
+        In November the sea came over the islands in the mouth of the Ganges at night and killed hundreds of thousands of people. Help from the capital arrived after help from abroad. The election was in December. Assam, in the same group, wants no part of the quarrel. In Dhaka crowds are waiting at the racecourse to hear what Delhi says.
       actors: [the prime minister in Delhi, Sheikh Mujibur Rahman, the government of the western group, the students of Dhaka and Calcutta, the generals]
     historiansDebate: >-
       This is a speculative variant. In history Bengal's quarrel was with a government in West Pakistan, which was a thousand miles away and ruled by generals. An elected government in Delhi would have had other habits. But a capital that does not answer is a capital that does not answer.
     whatHappened: >-
-      This did not happen: Bengal was divided in 1947, and its east became part of Pakistan. After the cyclone of November 1970 Mujib's party won the election there. The generals would not let him govern. In March 1971 their army began a campaign of mass murder in which between 300,000 and 3 million people were killed. After a war between India and Pakistan Bangladesh became independent in December.
+      This did not happen: Bengal was divided in 1947, and its east became part of Pakistan. After the cyclone of November 1970 Mujib's party won the election there. The generals would not let him govern. In March 1971 their army began a campaign of mass murder, and singled out Hindus. Most estimates of the dead run from 300,000 to 3 million, and some are lower. After a war between India and Pakistan Bangladesh became independent in December.
     sources:
+      - citation: 'Wikipedia, "President''s rule"'
+        url: https://en.wikipedia.org/wiki/President%27s_rule
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "1971 Bangladesh genocide"'
         url: https://en.wikipedia.org/wiki/1971_Bangladesh_genocide
         accessed: 2026-12-24
@@ -107,7 +108,7 @@ events:
     options:
       - id: accept_the_points
         label: Accept five of the six
-        description: Give Bengal its own taxes, its own trade and its own police, and keep the army and the foreign ministry.
+        description: Give Bengal its own taxes, its own trade and its own militia, and keep the army and the foreign ministry.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -121,15 +122,15 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           Fishermen row to the polling stations for two days. A little more than half vote to stay. The bridge over the Padma was promised to them, and it is even built, in the end. For years the vote is taught in schools abroad under the heading of luck.
-        effects: { IND.stability: 2, IND.freedom: 7, world.decolonization: 2, world.tension: -1 }
+        effects: { IND.stability: 2, IND.freedom: 7, world.tension: -1 }
         setFlags: [bengal_voted_1971]
       - id: send_the_governor
         label: Suspend the government in Dhaka
         description: Send a governor with emergency powers and two divisions, and talk afterwards.
         plausibility: speculative
-        plausibilityNote: Speculative; Delhi did govern provinces by decree in divided India.
+        plausibilityNote: Speculative here; in divided India Delhi has often dismissed the government of a state and ruled it directly.
         outcomeText: >-
-          The governor takes up residence in a palace to which nobody delivers any vegetables. There are arrests, and at the university soldiers shoot. Thousands of people go into the marshes with old rifles. The war there never gets a name, and it lasts for six years.
+          The governor takes up residence in a palace to which nobody delivers any vegetables. There are arrests, and at the university soldiers shoot. Thousands of people go into the marshes with old rifles. The war there never gets a name. It lasts for six years, and nobody in Delhi will say how many it has killed.
         effects: { IND.stability: -14, IND.freedom: -8, IND.economy: -5, world.tension: 2 }
         setFlags: [bengal_under_governor]
 
@@ -145,7 +146,7 @@ events:
       Kim Il Sung is sixty this month, and has governed all of Korea for more than twenty years in your world. A bronze statue of him has been put up on a hill, and it is twenty metres high. Across the sea Japan is growing rich. It would like to buy Korean coal and Korean hands, and it has offered eight hundred million dollars for the years of its rule. The money would come with engineers and newspapers.
     inYourWorld:
       - if: { flag: one_korea_gallop }
-        text: The collective farms of the south have never recovered from the winter of 1959. In Seoul rice is still measured with a spoon.
+        text: The collective farms of the south have never recovered from the hungry spring of 1959. In Seoul rice is still measured with a spoon.
       - if: { flag: one_korea_south_fields }
         text: The farmers of the south kept their fields in 1958. Their onions pay for a good deal that is not mentioned in the plan.
       - if: { flag: one_korea_seoul }
@@ -154,18 +155,27 @@ events:
         text: Moscow and Beijing have not been on speaking terms for ten years. Pyongyang takes presents from both and thanks each of them for being the only one.
     context:
       whyNow: >-
-        The machines from Moscow are old, and those from Beijing are few. Almost every family in the south has relatives in Osaka, and the letters say what a refrigerator costs there.
+        The machines from Moscow are old, and those from Beijing are few. Many families in the south have relatives in Osaka, and the letters say what a refrigerator costs there.
       actors: [Kim Il Sung, the Japanese government, the Koreans in Japan, the engineers in Hamhung and Pusan]
     historiansDebate: >-
-      This is a speculative variant. In history South Korea took Japan's money in 1965, against the anger of its students, and built steelworks with it. The North built monuments and borrowed from the West in the early seventies, and could not pay. Which of the two would a united communist Korea have resembled?
+      This is a speculative variant. In history South Korea took Japan's money in 1965, against protests at home, and built steelworks with it. The North built monuments, and borrowed abroad. Which of the two would a united communist Korea have resembled?
     whatHappened: >-
-      This did not happen: Korea stayed divided. In 1965 the South, under Park Chung Hee, made a treaty with Japan and received about 800 million dollars in grants and loans. In July 1972 the two Korean states declared for the first time that they wanted to be united peacefully. Both leaders tightened their own rule in the same year.
+      This did not happen: Korea stayed divided. In 1965 the South, under Park Chung Hee, made a treaty with Japan and received about 800 million dollars in grants and loans. In July 1972 the two Korean states declared for the first time that they wanted to be united peacefully. In the same autumn Park took dictatorial powers in the South, and in December the North gave itself a new constitution.
     sources:
       - citation: 'Wikipedia, "Treaty on Basic Relations Between Japan and the Republic of Korea"'
         url: https://en.wikipedia.org/wiki/Treaty_on_Basic_Relations_Between_Japan_and_the_Republic_of_Korea
         accessed: 2026-12-24
       - citation: 'Wikipedia, "July 4 South–North Joint Statement"'
         url: https://en.wikipedia.org/wiki/July_4_South%E2%80%93North_Joint_Statement
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "October Yushin"'
+        url: https://en.wikipedia.org/wiki/October_Yushin
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Constitution of North Korea"'
+        url: https://en.wikipedia.org/wiki/Constitution_of_North_Korea
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Economy of North Korea"'
+        url: https://en.wikipedia.org/wiki/Economy_of_North_Korea
         accessed: 2026-12-24
     review: { status: draft }
     options:
@@ -175,7 +185,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative here; South Korea made this bargain in 1965.
         outcomeText: >-
-          In Pusan a steelworks is built that is larger than any in Japan. The engineers are given flats without windows on the street side. After two years every worker knows ten words of Japanese, and nine of them are about pay.
+          In Pusan a steelworks is built that is as modern as any in Japan. The engineers are given flats without windows on the street side. After two years every worker knows ten words of Japanese, and nine of them are about pay.
         effects: { PRK.economy: 12, PRK.freedom: 3, PRK.stability: 2, relations.JPN:PRK: 25, world.tension: -2 }
         setFlags: [one_korea_steel]
       - id: refuse_the_money
@@ -196,3 +206,72 @@ events:
           The first ship brings four hundred grandmothers and six hundred sewing machines. The customs officers have been ordered to look away, and do so with interest. By the winter there is a market in every town in the south, and the plan has begun to rely on it.
         effects: { PRK.economy: 6, PRK.freedom: 6, PRK.stability: 1, relations.JPN:PRK: 15, world.tension: -1 }
         setFlags: [one_korea_families]
+
+  - id: promise_runs_out_1963
+    slot: test_ban_1963
+    type: variant
+    window: { from: 1963-07, to: 1963-07 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: USA
+    requires: { flag: tests_ended_1960 }
+    title: The promise runs out
+    summary: >-
+      Three powers promised in Paris in 1960 to test no more nuclear weapons, with twelve inspections a year. The promise was made for three years, and they are over this month in your world. The inspectors have found earthquakes and one tractor factory. The generals on both sides have drawn up long lists of what they would like to try out. President Kennedy must decide what comes after a promise.
+    inYourWorld:
+      - if: { any: [{ flag: cuba_quarantine }, { flag: cuba_air_strike }, { flag: cuba_missiles_stay }] }
+        text: Last October the world stood at the edge of a war over Cuba. Even then nobody broke the promise. Both sides mention it with some surprise.
+      - if: { flag: skies_opened_1960 }
+        text: American and Soviet crews photograph each other's country from the air. There is not much left to hide.
+    context:
+      whyNow: >-
+        France never signed and has gone on testing in the desert, and China is working on a bomb of its own. The laboratories say that a weapon which is never tried is only an opinion. In St. Louis, where children's milk teeth are examined for strontium, the newest ones are cleaner.
+      actors: [John F. Kennedy, Nikita Khrushchev, Harold Macmillan, the weapons laboratories, the inspectors]
+    historiansDebate: >-
+      This is a speculative variant. In history a ban on tests seemed close in 1960, before the spy plane was shot down. Would it have lasted? Both sides did keep an unwritten pause from 1958 on, and Moscow broke it in 1961 when the quarrel over Berlin grew sharp.
+    whatHappened: >-
+      This did not happen: the talks of 1960 brought no agreement. The Soviet Union began testing again in September 1961, and the United States followed. In August 1963 Washington, Moscow and London signed a treaty against tests in the air, in space and under water. Tests underground went on.
+    sources:
+      - citation: 'Office of the Historian, U.S. Department of State, "The Limited Test Ban Treaty, 1963"'
+        url: https://history.state.gov/milestones/1961-1968/limited-ban
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Partial Nuclear Test Ban Treaty"'
+        url: https://en.wikipedia.org/wiki/Partial_Nuclear_Test_Ban_Treaty
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Baby Tooth Survey"'
+        url: https://en.wikipedia.org/wiki/Baby_Tooth_Survey
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: for_good
+        label: Make it a treaty, for good
+        description: Put the promise into a treaty without an end, and keep the twelve inspections.
+        plausibility: speculative
+        plausibilityNote: Speculative; a full ban had been the aim of the talks since 1958.
+        outcomeText: >-
+          The Senate debates for three weeks whether an earthquake can be trusted. Then it agrees. In both countries there are people who have built bombs all their lives and are now given clocks. The inspectors order warmer boots, because it is going to take longer.
+        effects: { world.nuclearRisk: -5, world.tension: -3, relations.SUN:USA: 8 }
+        setFlags: [test_ban_treaty, tests_ended_for_good]
+        later:
+          - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
+      - id: underground_only
+        label: Allow them under the ground
+        description: Keep the air clean, send the inspectors home, and let the laboratories have their desert.
+        plausibility: real
+        plausibilityNote: This is what the treaty of August 1963 agreed on.
+        outcomeText: >-
+          The air stays clean. Under the desert of Nevada the first bomb goes off in the autumn, and in Las Vegas the glasses ring. The inspectors go home and send each other postcards. The lists of the generals have become no shorter.
+        effects: { world.nuclearRisk: 1, relations.SUN:USA: 2 }
+        setFlags: [test_ban_treaty]
+        later:
+          - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
+      - id: let_it_lapse
+        label: Let it lapse
+        description: Say that Moscow will break it anyway, and be the first.
+        plausibility: speculative
+        plausibilityNote: Speculative; in history it was Moscow that ended the pause, in 1961.
+        outcomeText: >-
+          The first explosion turns the evening sky over the Pacific green. Moscow answers with a larger one nine days later. In the spring the milk in Minnesota is measured, and the figure is not published. A newspaper publishes it.
+        effects: { world.nuclearRisk: 7, world.tension: 5, relations.SUN:USA: -12, USA.stability: -2 }
+        setFlags: [test_ban_stalled]
+        later:
+          - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }

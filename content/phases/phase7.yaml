@@ -23,6 +23,9 @@ end: 2001-12
 transition:
   effects: { world.decolonization: 4 }
   conditional:
+    # Undivided India counts the people of Pakistan and Bangladesh as its own (never in history).
+    - if: { flag: india_united }
+      setCountry: { IND: { population: 1142.5 } }
     # --- Where the Soviet Union was dissolved, as in history ---
     # `SUN` goes on as Russia: a smaller army, an elected president and parliament, and an end to the superpowers'
     # contest (START was signed in July 1991, and both sides withdrew most short-range nuclear weapons that autumn).

@@ -5,16 +5,19 @@ events:
     window: { from: 1958-07, to: 1958-07 }
     location: { country: USA, point: [35.5, 33.89] }
     decider: USA
-    requires: { flag: aswan_funded }
+    requires: { not: { flag: canal_nationalised } }
     title: The president who would like to stay
     summary: >-
-      America is paying for the dam at Aswan in your world, there was no war over the Suez Canal, and Nasser is one powerful neighbour among several. In Beirut there is trouble all the same. President Camille Chamoun would like a second term, and the constitution allows him one. He has asked Washington for help against his opponents, and calls them communists.
+      There was no war over the Suez Canal in your world, and Nasser is one powerful neighbour among several. In Beirut there is trouble all the same. President Camille Chamoun would like a second term. The constitution does not allow it. He has asked Washington for help against his opponents, and calls them communists.
+    inYourWorld:
+      - if: { flag: aswan_funded }
+        text: America is paying for Nasser's dam at Aswan. In Cairo they listen when the ambassador clears his throat.
     context:
       whyNow: >-
-        His term ends in September. Half of the country has closed its shops in protest. The American ambassador has counted the communists among the shopkeepers and has not got very far.
+        His term ends in September. In Baghdad the king is still on his throne. Half of the country has closed its shops in protest. The American ambassador has counted the communists among the shopkeepers and has not got very far.
       actors: [Camille Chamoun, the opposition in Beirut and Tripoli, Dwight Eisenhower, Gamal Abdel Nasser]
     historiansDebate: >-
-      This is a speculative variant. How much of the crisis came from outside, from Nasser's fame after Suez and his union with Syria, and how much from Lebanon itself, where power was shared out among the religious communities? In this world the first part is smaller.
+      This is a speculative variant. How much of the crisis came from outside, from Nasser's fame after Suez and his union with Syria, and how much from Lebanon itself, where power was shared out among the religious communities? In this world the first part is smaller. But the quarrel over a second term was Lebanon's own, and nobody can say that the officers in Baghdad would have stayed in their barracks without Suez.
     whatHappened: >-
       This did not happen. In real history Washington withdrew its offer to pay for the dam, and the Suez crisis of 1956 made Nasser the hero of the Arab world. In February 1958 Egypt and Syria united. In July officers in Baghdad killed the king, and Chamoun asked for help. About 14,000 American soldiers landed, and left again in the autumn after he had been succeeded by General Fuad Chehab.
     sources:
@@ -50,8 +53,10 @@ events:
       - id: ask_nasser
         label: Ask Nasser
         description: Let the man who builds his dam with our money have a word with his friends in Beirut.
+        requires: { flag: aswan_funded }
+        unavailableNote: Washington does not pay for Nasser's dam in your world, and has nothing to remind him of.
         plausibility: speculative
-        plausibilityNote: Speculative; in 1958 Nasser did make Washington an offer about how the crisis might end.
+        plausibilityNote: Speculative.
         outcomeText: >-
           Nasser sends a newspaper editor with a proposal, and it is a sensible one. The president finishes his term, the opposition gets half of the ministries, and nobody loses face. Everybody in the region has noticed who was asked.
         effects: { relations.EGY:USA: 10, EGY.stability: 3, world.tension: -2 }
@@ -66,15 +71,18 @@ events:
     requires: { flag: space_talks }
     title: Four men and a round table
     summary: >-
-      Moscow and Washington have shared their knowledge of space since 1957 in your world, and the president has stopped sending spy planes over the Soviet Union. So nothing has gone wrong this spring. Four men sit down in Paris as planned: Eisenhower, Khrushchev, Macmillan and de Gaulle. They have three days and one page that all of them might sign. What should be on it?
+      The talks about space that Washington began after Sputnik went nowhere, but the tone between the two capitals has been softer since. This spring the president has kept the spy planes on the ground, so as not to spoil the summit. So nothing has gone wrong. Four men sit down in Paris as planned: Eisenhower, Khrushchev, Macmillan and de Gaulle. They have three days and one page that all of them might sign. What should be on it?
+    inYourWorld:
+      - if: { flag: prc_proclaimed }
+        text: In Beijing they do not like this summit at all, and say so.
     context:
       whyNow: >-
-        Khrushchev visited America last autumn and liked the maize. Eisenhower has eight months left in office and would like to leave something behind. In Beijing they are watching with narrowed eyes. The interpreters have been told to bring spare shirts.
+        Khrushchev visited America last autumn. Eisenhower has eight months left in office and would like to leave something behind. The interpreters have been told to bring spare shirts.
       actors: [Dwight Eisenhower, Nikita Khrushchev, Harold Macmillan, Charles de Gaulle]
     historiansDebate: >-
-      This is a speculative variant. Would the summit of Paris have brought anything if the plane had not been shot down? Some see a lost chance for a ban on nuclear tests. Others point out that the four agreed on nothing about Berlin, and that Khrushchev may have been looking for a reason to leave.
+      This is a speculative variant. Would the summit of Paris have brought anything if the plane had not been shot down? Some see a lost chance for a ban on nuclear tests. The flights went on because Moscow refused all inspection, and a softer tone might not have stopped them. Others point out that the four agreed on nothing about Berlin, and that Khrushchev may have been looking for a reason to leave.
     whatHappened: >-
-      This did not happen. In real history an American U-2 spy plane was shot down over the Soviet Union on 1 May 1960, two weeks before the summit. Eisenhower refused to apologise, and Khrushchev left Paris before the talks had begun.
+      This did not happen. In real history an American U-2 spy plane was shot down over the Soviet Union on 1 May 1960, two weeks before the summit. Eisenhower refused to apologise, and Khrushchev left Paris as the summit began.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "U-2 Overflights and the Capture of Francis Gary Powers, 1960"'
         url: https://history.state.gov/milestones/1953-1960/u2-incident
@@ -85,6 +93,9 @@ events:
       - citation: 'Wikipedia, "Partial Nuclear Test Ban Treaty"'
         url: https://en.wikipedia.org/wiki/Partial_Nuclear_Test_Ban_Treaty
         accessed: 2026-12-24
+      - citation: 'Wikipedia, "Treaty on Open Skies"'
+        url: https://en.wikipedia.org/wiki/Treaty_on_Open_Skies
+        accessed: 2026-12-24
     review: { status: draft }
     options:
       - id: end_the_tests
@@ -93,12 +104,14 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; a treaty on tests was in fact being negotiated in Geneva at the time.
         outcomeText: >-
-          The four quarrel for a whole afternoon about whether twenty is many. In the end there are twelve. The inspectors find earthquakes, mostly, and a tractor factory that has forgotten to exist on any map. The rain that falls in 1961 is only rain.
+          The four quarrel for a whole afternoon about whether twenty is many. In the end there are twelve, for three years. De Gaulle signs as a witness and says that France will think about it. The inspectors find earthquakes, mostly, and a tractor factory that has forgotten to exist on any map. The rain that falls in 1961 is only rain.
         effects: { world.nuclearRisk: -6, world.tension: -5, relations.SUN:USA: 10 }
         setFlags: [tests_ended_1960]
       - id: talk_berlin
         label: Berlin
-        description: Offer Khrushchev talks about the city that he calls a bone in his throat.
+        description: Offer Khrushchev talks about the divided city that he would like the Western powers to leave.
+        requires: { all: [{ flag: germany_divided }, { not: { flag: berlin_withdrawal } }, { not: { flag: berlin_free_city } }] }
+        unavailableNote: The question of Berlin has already been settled in your world.
         plausibility: speculative
         plausibilityNote: Speculative; Berlin and Germany stood on the agenda of the real summit.
         outcomeText: >-
@@ -109,9 +122,9 @@ events:
         label: Let us photograph each other
         description: Bring out the old plan of the open skies. Each side may fly over the other, with notice and with a passenger from there.
         plausibility: speculative
-        plausibilityNote: Speculative; Eisenhower proposed it in 1955, and a treaty of this kind was signed in 1992.
+        plausibilityNote: Speculative; Eisenhower proposed it in 1955 and Moscow refused. A treaty of this kind was signed in 1992.
         outcomeText: >-
-          The first aircraft takes off in October with two crews, two cameras and one packed lunch too few. The pictures show that Moscow has far fewer missiles than Washington had feared. It takes some time before anyone dares to say so aloud, because factories depend on the fear.
+          Khrushchev calls it spying with a timetable. Then he agrees, because he would like to see whether the Americans have bombers in Turkey. The first aircraft takes off in October with two crews, two cameras and one packed lunch too few. The pictures show that Moscow has far fewer missiles than Washington had feared. It takes some time before anyone dares to say so aloud, because factories depend on the fear.
         effects: { world.nuclearRisk: -5, world.tension: -4, relations.SUN:USA: 8, SUN.stability: -1 }
         setFlags: [skies_opened_1960]
 
@@ -124,13 +137,13 @@ events:
     requires: { not: { flag: india_partitioned } }
     title: A letter in fourteen languages
     summary: >-
-      India was never divided in your world. It is governed from Delhi, but not very much: under the bargain that kept it whole, the capital has the army, foreign affairs, money and the railways, and the groups of provinces in the west and the east have everything else. Now the constitution says that one language must take the place of English. Delhi has printed the question in fourteen languages, and has received answers in all of them.
+      India was never divided in your world. It is governed from Delhi, but not very much: under the bargain that kept it whole, the capital has the army, foreign affairs, money and the railways, and three groups of provinces, in the west, in the east, and in the middle and south, have everything else. Now the constitution says that one language must take the place of English. Delhi has printed the question in fourteen languages, and has received answers in all of them.
     inYourWorld:
       - if: { flag: bandung_nonalignment }
         text: At Bandung India spoke for half of mankind. Its ministers find it harder to speak for India.
     context:
       whyNow: >-
-        The date for the change is six years away, and the schools must know what to teach. In Madras people have painted over the signs at the railway stations. In Dhaka students have hung a banner across the street, and in Lahore they have hung a longer one.
+        The date for the change is six years away, and the schools must know what to teach. In Madras people have painted over the signs at the railway stations. In Dhaka students have hung a banner across the street, and in Lahore they have hung a longer one, and ask why it should be Hindi and not Urdu.
       actors: [the prime minister Jawaharlal Nehru, the governments of the western and the eastern group, students in Madras and Dhaka, sign painters]
     historiansDebate: >-
       This is a speculative variant. Could a united India have held together with so weak a centre? Many in the Congress party doubted it in 1946 and wanted a strong state that could fight poverty. Others think that many provinces and many languages are exactly what would have made it bearable.
@@ -168,11 +181,11 @@ events:
         setFlags: [india_one_language]
       - id: ask_the_provinces
         label: Let the provinces decide, and pay
-        description: Give the groups of provinces the schools, the offices and a share of the income tax, and stop asking them.
+        description: Drop the clause, leave language to the provinces for good, and give them a share of Delhi's taxes.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          It becomes quiet, because everyone is busy. Bengal builds universities, Punjab canals, and Madras both. In Delhi the ministry of education has forty rooms and hardly any letters. A foreign visitor asks where India is governed. He is shown a railway timetable.
+          It becomes quiet, because everyone is busy. Bengal builds universities, Punjab canals, and Madras both. In Delhi the language commission has forty rooms and hardly any letters. A foreign visitor asks where India is governed. He is shown a railway timetable.
         effects: { IND.stability: 4, IND.economy: 2, IND.military: -2 }
         setFlags: [india_loose_union]
 
@@ -185,21 +198,21 @@ events:
     requires: { flag: korea_unified_north }
     title: The winged horse comes to Seoul
     summary: >-
-      Korea is one country in your world, and Kim Il Sung governs it from Pyongyang. The north has the factories and the dams, the south has the rice and most of the people. Eight years after the victory the party has invented a horse with wings that covers four hundred kilometres in a day, and everybody is to work like it. In Seoul, a city that remembers other times, they have been told that the horse is on its way.
+      Korea is one country in your world, and Kim Il Sung governs it from Pyongyang. The north has the factories and the dams, the south has the rice and most of the people. Eight years after the victory the party has invented a horse with wings that covers a thousand li in a day, and everybody is to work like it. In Seoul, a city that remembers other times, they have been told that the horse is on its way.
     context:
       whyNow: >-
         The last private fields are to become collective farms by the end of the year. Many landowners, priests and officials of the old south have fled across the sea to Japan. Others were not quick enough, and their families do not ask about them aloud.
       actors: [Kim Il Sung, the party secretary in Seoul, the farmers of the south, the relatives of those who fled]
     historiansDebate: >-
-      This is a speculative variant. In history North Korea grew faster than the South for years after the war, by hard discipline and with much help from its allies. Whether the same recipe would have worked in the crowded farming country of the south is doubtful.
+      This is a speculative variant. In history North Korea reported very fast industrial growth in these years, by hard discipline. Whether the same recipe would have worked in the crowded farming country of the south is doubtful.
     whatHappened: >-
       This did not happen: Korea stayed divided. In the North Kim Il Sung first spoke of the winged horse Chollima in December 1956, before a five-year plan in which farms and factories were taken over by the state. Brigades of workers competed to overfulfil it.
     sources:
       - citation: 'Wikipedia, "Chollima Movement"'
         url: https://en.wikipedia.org/wiki/Chollima_Movement
         accessed: 2026-12-24
-      - citation: 'Wikipedia, "Korean reunification"'
-        url: https://en.wikipedia.org/wiki/Korean_reunification
+      - citation: 'Wikipedia, "Constitution of North Korea"'
+        url: https://en.wikipedia.org/wiki/Constitution_of_North_Korea
         accessed: 2026-12-24
     review: { status: draft }
     options:
@@ -209,8 +222,8 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative for the south; it is what was done in the North.
         outcomeText: >-
-          By the new year every field belongs to everyone. The figures for the harvest are magnificent, and the harvest is not. In the spring people in the southwest eat bark, as their grandparents did, and it is forbidden to say what it tastes like.
-        effects: { PRK.economy: 3, PRK.stability: -8, PRK.freedom: -4 }
+          By the new year every field belongs to everyone. The figures for the harvest are magnificent, and the harvest is not. In the spring people in the southwest eat bark, as their grandparents did. Many die, and it is forbidden to say of what.
+        effects: { PRK.economy: -4, PRK.stability: -8, PRK.freedom: -4 }
         setFlags: [one_korea_gallop]
       - id: leave_the_rice
         label: Leave the southern rice alone
@@ -222,11 +235,11 @@ events:
         effects: { PRK.economy: 6, PRK.stability: 5, PRK.freedom: 2 }
         setFlags: [one_korea_south_fields]
       - id: move_the_capital
-        label: Move the government to Seoul
+        label: Send the ministries to Seoul
         description: Show the south that it has not been conquered, and send the ministers to live there.
         plausibility: speculative
         plausibilityNote: Speculative; North Korea's first constitution did name Seoul as the capital.
         outcomeText: >-
-          Four thousand officials move south with their pianos. At first Seoul does not greet them. Then it sells them things. After two years the ministers' wives have the city's accent, and in Pyongyang a rumour goes round that it was Seoul that won the war.
+          Four thousand officials move south with their pianos. At first Seoul does not greet them. Then it sells them things. After two years the ministers' wives have the city's accent, and in Pyongyang a rumour goes round that it was Seoul that won the war. Kim Il Sung himself stays in Pyongyang, and so do the decisions.
         effects: { PRK.stability: 3, PRK.economy: 1, PRK.freedom: 3 }
         setFlags: [one_korea_seoul]

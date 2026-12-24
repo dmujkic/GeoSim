@@ -87,6 +87,13 @@ events:
           could not agree on how a federation would work.
         outcomeText: >-
           Talks resume, but neither Congress nor the League will give ground. Communal violence grows while the
-          deadline approaches.
+          deadline approaches. In June 1948 Britain leaves all the same. What remains is a loose federation that nobody had wanted
+          and nobody dares to break.
         effects: { IND.stability: -12, PAK.stability: -12, GBR.stability: -3 }
         setFlags: [india_union_attempt]
+        later:
+          - in: 12m
+            effects: { IND.freedom: 25, world.decolonization: 12 }
+            setFlags: [india_united]
+            setCountry:
+              IND: { alignment: nonaligned, alignmentStrength: 30, government: federal democracy, population: 405 }

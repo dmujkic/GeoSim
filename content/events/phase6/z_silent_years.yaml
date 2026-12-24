@@ -8,7 +8,7 @@ events:
     requires: { not: { flag: india_partitioned } }
     title: The prime minister from Lahore
     summary: >-
-      More than nine hundred million people live in your undivided India, and they have voted. For the first time since 1947 the Congress party cannot govern alone. The second largest party comes from the west, and most of its members are Muslims. It would join a government, if it may name the prime minister. In Delhi some people are sharpening knives and others pencils. Congress must give its answer by Sunday.
+      More than nine hundred million people live in your undivided India, and they have voted. For the first time since 1947 the Congress party cannot govern alone. The second largest party comes from the west, and most of its members are Muslims. It would join a government, if it may name the prime minister. In Delhi some people are afraid, and others are counting seats. Congress must give its answer by Sunday.
     inYourWorld:
       - if: { flag: bengal_terms_1971 }
         text: Bengal has had five of its six points since 1971. Its members of parliament would vote for the man from Lahore, and have a seventh point with them.
@@ -20,13 +20,16 @@ events:
         text: Speeches in parliament have been translated into fourteen languages since 1959. The interpreters were the first to notice that the two parties want almost the same.
     context:
       whyNow: >-
-        One Indian in four is a Muslim. Ministers, judges and generals have been Muslims, but the head of the government never. For forty years it was said that the time was not ripe. The date for when it would be was always left open.
-      actors: [the leaders of the Congress party, the leader of the western party, the governments of Punjab and Bengal, the newspapers, the voters]
+        More than one Indian in four is a Muslim. Ministers, judges and generals have been Muslims, but the head of the government never. For almost forty years it was said that the time was not ripe. The date for when it would be was always left open.
+      actors: [the leaders of the Congress party, the leader of the western party, the governments of Punjab and Bengal, Sikh leaders in Punjab, the newspapers, the voters]
     historiansDebate: >-
-      This is a speculative variant. Would an undivided India have spared its people the great killing of 1947, or only spread it over the years? Some historians think that the bargain of 1946 could have worked. Others believe that a state in which every office is counted by religion would have been paralysed.
+      This is a speculative variant. Would an undivided India have spared its people the great killing of 1947, or only spread it over the years? In 1946 the Muslim League accepted the British plan at first. Congress leaders feared a centre too weak to act, and a veto that would block everything. Nobody can know who was right.
     whatHappened: >-
-      This did not happen: British India was divided in August 1947. Between 12 and 20 million people were driven from their homes or fled, and estimates of the dead run from several hundred thousand to two million. India and Pakistan have fought several wars since.
+      This did not happen: British India was divided in August 1947. Between 12 and 20 million people were driven from their homes or fled, and estimates of the dead run from two hundred thousand to two million. In November 1984, after the prime minister had been murdered, mobs in Delhi and other cities killed thousands of Sikhs.
     sources:
+      - citation: 'Wikipedia, "1984 anti-Sikh riots"'
+        url: https://en.wikipedia.org/wiki/1984_anti-Sikh_riots
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Partition of India"'
         url: https://en.wikipedia.org/wiki/Partition_of_India
         accessed: 2026-12-24
@@ -37,7 +40,7 @@ events:
     options:
       - id: accept_the_man
         label: Accept him
-        description: Join his government, and keep the ministries of the interior and of railways.
+        description: Join his government, and keep the ministries of defence and of railways.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -48,7 +51,7 @@ events:
         label: Take turns
         description: Two years for them, two for us, and a contract with a stamp.
         plausibility: speculative
-        plausibilityNote: Speculative; coalitions elsewhere have since divided a term in this way.
+        plausibilityNote: Speculative.
         outcomeText: >-
           The contract has ninety pages, and seventy of them are about the day of the handover. When it comes it lasts for eleven minutes. Both sides had ordered a band. Since then the country has known that power can be handed back, and that is not a small thing to know.
         effects: { IND.stability: 6, IND.freedom: 4, world.tension: -1 }
@@ -72,7 +75,7 @@ events:
     requires: { flag: korea_unified_north }
     title: The Games on the other side of the sea
     summary: >-
-      The Olympic Games open in Nagoya in September, two hours by ship from your united Korea. Kim Il Sung is 76. His son Kim Jong Il already signs most of the papers. The Japanese would like to carry the torch through Pusan and Seoul, with two thousand journalists behind it. In Pyongyang they are discussing what the journalists would see.
+      The Olympic Games open in Nagoya in September, on the other side of the sea from your united Korea. Kim Il Sung is 76. His son Kim Jong Il already signs most of the papers. The Japanese would like to carry the torch through Pusan and Seoul, with two thousand journalists behind it. In Pyongyang they are discussing what the journalists would see.
     inYourWorld:
       - if: { flag: one_korea_steel }
         text: The steel for the stadium in Nagoya comes from Pusan. The workers there would like to see what became of it.
@@ -84,13 +87,16 @@ events:
         text: In Moscow the newspapers have begun to write what they think. Since then they have been delivered late in Pyongyang.
     context:
       whyNow: >-
-        Moscow has let it be known that oil will cost what it costs from the nineties on. The students of Seoul have been asking for a second newspaper. It is the first summer in which nobody has denied it.
+        Moscow has let it be known that its oil will not stay cheap for ever. The students of Seoul have been asking for a second newspaper. It is the first summer in which nobody has denied it.
       actors: [Kim Il Sung, Kim Jong Il, the students of Seoul, the athletes, the organisers in Nagoya]
     historiansDebate: >-
-      This is a speculative variant. In history the Games came to Seoul and helped to push South Korea's generals towards free elections, because the world was watching. Could a torch have done the same to Kim Il Sung's state? Few would have bet on it.
+      This is a speculative variant. In history the Games came to Seoul. The general who had asked for them hoped that they would strengthen his rule. But when mass protests came in 1987 he did not dare to use force with the world about to arrive, and gave way. Could a torch have done the same to Kim Il Sung's state? Few would have bet on it.
     whatHappened: >-
-      This did not happen: Korea stayed divided, and in 1981 Seoul was given the Games of 1988 over Nagoya. North Korea demanded a share in them, and stayed away when the talks failed. It was joined by Cuba, Ethiopia and a few others. South Korea had elected its president freely in December 1987.
+      This did not happen: Korea stayed divided, and in 1981 Seoul was given the Games of 1988 over Nagoya. North Korea demanded a share in them, and stayed away when the talks failed. It was joined by Cuba, Ethiopia and a few others.
     sources:
+      - citation: 'Wikipedia, "June Democratic Struggle"'
+        url: https://en.wikipedia.org/wiki/June_Democratic_Struggle
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "1988 Summer Olympics"'
         url: https://en.wikipedia.org/wiki/1988_Summer_Olympics
         accessed: 2026-12-24
@@ -109,7 +115,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           In Seoul the runners cannot get through for people. Nobody shouts anything. A journalist asks an old man what he is thinking of, and the old man tells him, for an hour. Afterwards two of the students are arrested, and are released again when the photographs appear abroad.
-        effects: { PRK.freedom: 9, PRK.stability: -4, PRK.economy: 2, relations.JPN:PRK: 15, world.tension: -2 }
+        effects: { PRK.freedom: 5, PRK.stability: -4, PRK.economy: 2, relations.JPN:PRK: 15, world.tension: -2 }
         setFlags: [one_korea_torch]
       - id: only_the_team
         label: Send only the athletes
@@ -118,7 +124,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           Korea wins eleven gold medals and loses seven athletes, who are not at the airport when the aircraft takes off. In the evening news there are eleven medals. The parents of the seven are asked to move to a village in the north.
-        effects: { PRK.stability: 2, PRK.freedom: -3, relations.JPN:PRK: 3 }
+        effects: { PRK.freedom: -4 }
         setFlags: [one_korea_medals]
       - id: own_games
         label: Hold your own games

@@ -15,6 +15,10 @@ transition:
   setCountry:
     FRA: { nuclear: true }
     PAK: { government: military rule }
+  conditional:
+    # Undivided India counts the people of Pakistan and Bangladesh as its own (never in history).
+    - if: { flag: india_united }
+      setCountry: { IND: { population: 574 } }
 historicalStart:
   world: { tension: 68, nuclearRisk: 34, decolonization: 76 }
   flags: [algeria_independent, algeria_self_determination, algerian_war, aswan_offer_withdrawn, bandung_nonalignment, baruch_plan, bay_of_pigs, berlin_airlift, berlin_talks_1959, berlin_wall, british_withdrawal_palestine, canal_nationalised, castro_cuba, checkpoint_backchannel, china_aid_ended, china_in_korea, china_mediation, cuba_embargo, cuba_quarantine, czech_coup, dien_bien_phu_fallen, dutch_police_action, dutch_second_offensive, east_german_rising_crushed, ecsc_founded, edc_rejected, eisenhower_doctrine, elysee_accords, evian_accords, germany_divided, germany_rebuilding, ghana_independent, great_leap, greek_border_closed, guatemala_coup, hbomb_program, hungary_crushed, india_partitioned, indochina_war, indonesia_independent, iran_coup_1953, iran_crisis_un, iran_oil_boycott, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, japan_treaty, kashmir_ceasefire, kashmir_war, kenya_emergency, kenya_emergency_ended, khrushchev_leader, korea_crossed_38th, korea_intervention, korea_occupation_zones, korea_separate_elections, korean_armistice, lebanon_marines, lumumba_removed, macarthur_relieved, marshall_plan, marshall_soviet_boycott, missile_crisis_resolved, nato_founded, nsc68_adopted, occupation_zones, peng_purged, polish_october, prc_proclaimed, secret_speech, sino_soviet_split, soviet_bomb, soviet_thaw, space_race, stalin_note_rejected, suez_invasion, suez_withdrawal, taiwan_1958_resupplied, taiwan_treaty, tito_split, truman_doctrine, u2_no_apology, vietnam_partitioned, warsaw_pact, west_germany_in_nato]

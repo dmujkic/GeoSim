@@ -230,10 +230,6 @@ events:
     title: SALT II
     summary: After years of talks, a strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
     inYourWorld:
-      - if: { flag: salt_delayed }
-        text: >-
-          Nixon refused to sign in 1972 and held out for tighter limits. Moscow kept building in the meantime,
-          and critics of this treaty say it only freezes the gap that opened then.
       - if: { flag: helsinki_failed }
         text: >-
           Ford put off the Helsinki summit in 1975 to bargain for more, and the Final Act was signed months late
@@ -297,12 +293,6 @@ events:
           The treaty waits. Hardliners in both capitals are pleased, and the arms race runs on without limits.
         effects: { world.nuclearRisk: 2, world.tension: 2, relations.SUN:USA: -5 }
         setFlags: [salt_ii_held]
-        branches:
-          - if: { flag: salt_delayed }
-            outcomeText: >-
-              The treaty waits. With no agreement since Nixon held out in 1972, the arms race runs on with nothing
-              to check it, and hardliners in both capitals are pleased.
-            effects: { world.nuclearRisk: 2 }
 
   - id: soviet_invasion_afghanistan
     type: anchor
