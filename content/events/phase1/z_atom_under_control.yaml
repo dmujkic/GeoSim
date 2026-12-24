@@ -1,0 +1,160 @@
+# 0.31.0: the atom under international control.
+events:
+  - id: atom_counteroffer_1947
+    slot: atom_1947
+    type: variant
+    window: { from: 1947-06, to: 1947-06 }
+    location: { country: USA, point: [-73.68, 40.75] }
+    decider: USA
+    requires: { flag: acheson_lilienthal_offer }
+    title: 'An answer after a year'
+    summary: >-
+      Washington offered in 1946 to put the atom under an international authority, without Baruch's
+      punishments. For a year Moscow has said neither yes nor no. Now Andrei Gromyko has read out an answer
+      at Lake Success: inspectors may come, but at set times, and every country keeps its own mines and
+      reactors. Is that enough?
+    context:
+      whyNow: >-
+        The Americans have about a dozen bombs, and nobody but the President knows how few that is. The
+        Soviet Union has none and is building a reactor in the Urals. Both know that whoever says no now
+        will be asked for a long time why.
+      actors: ['George C. Marshall', 'Andrei Gromyko', 'J. Robert Oppenheimer']
+    historiansDebate: >-
+      Could the arms race have been stopped before it began? Most historians doubt it, because Stalin wanted
+      a bomb of his own whatever Washington offered. Others point out that nobody ever put him to the test
+      with an offer that he could have accepted.
+    whatHappened: >-
+      This did not happen in this form. Washington presented Baruch's version in 1946, with punishments and
+      without a veto, and Moscow refused. In June 1947 the Soviet Union proposed controls of its own, with
+      inspections at intervals and national ownership. The Western states thought them too weak. The
+      commission gave up in 1948, and the Soviet Union tested its first bomb on 29 August 1949.
+    sources:
+      - citation: 'Wikipedia, "Baruch Plan"'
+        url: https://en.wikipedia.org/wiki/Baruch_Plan
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Acheson–Lilienthal Report"'
+        url: https://en.wikipedia.org/wiki/Acheson%E2%80%93Lilienthal_Report
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "United Nations Atomic Energy Commission"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Atomic_Energy_Commission
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Soviet atomic bomb project"'
+        url: https://en.wikipedia.org/wiki/Soviet_atomic_bomb_project
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: take_the_deal
+        label: 'Take it, with inspectors who may come unannounced'
+        description: 'Give up the ownership of mines and reactors, and insist on one sentence: any place, any day.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          It takes four months to agree on the word any. Then both sign. The American bombs are to be taken
+          apart in three steps, and after each step both sides may look. In the Senate the treaty passes by
+          two votes. In Moscow Stalin asks how many inspectors speak Russian.
+        effects: { world.tension: -6, world.nuclearRisk: -8, relations.SUN:USA: 15, USA.stability: -6, USA.military: -5 }
+        setFlags: [atom_treaty_1947]
+      - id: take_it_as_it_is
+        label: 'Take it as it stands'
+        description: 'Inspectors at set times are better than none. Sign before anybody changes his mind.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The treaty is signed in September. The first inspection is announced six weeks in advance, and the
+          inspectors are shown a very clean laboratory. American scientists celebrate, and American generals
+          make a list of all the places that are not on the programme. The bombs are taken apart in three
+          steps.
+        effects: { world.tension: -7, world.nuclearRisk: -6, relations.SUN:USA: 18, USA.stability: -9, USA.military: -5, SUN.stability: 2 }
+        setFlags: [atom_treaty_1947, atom_set_times]
+      - id: say_no
+        label: 'Say no'
+        description: 'Whoever keeps his own reactors keeps the way to the bomb. End the talks, and keep what there is.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; it is how the Western states answered in history.'
+        outcomeText: >-
+          Gromyko folds his paper. The commission meets for another year, because nobody wants to be the one
+          who closes it. In New Mexico new bombs are built, and in the Urals the reactor starts up a little
+          earlier than planned.
+        effects: { world.nuclearRisk: 4, world.tension: 2, relations.SUN:USA: -6, USA.stability: 2, USA.military: 2 }
+        setFlags: [atom_talks_ended_1947]
+
+  - id: first_inspection_1949
+    slot: soviet_bomb_1949
+    type: variant
+    window: { from: 1949-09, to: 1949-09 }
+    location: { country: SUN, point: [60.8, 55.7] }
+    decider: USA
+    requires: { flag: atom_treaty_1947 }
+    title: 'The factory near Kyshtym'
+    summary: >-
+      For two years inspectors have travelled through mines and laboratories. The last American bombs lie in
+      Nevada, half taken apart. Now a Danish chemist has found traces in a river in the Urals that can only
+      come from a large reactor, and it is on no list. Moscow calls it a mistake in the paperwork. What
+      should Washington do?
+    inYourWorld:
+      - if: { flag: atom_set_times }
+        text: 'By the treaty inspectors come only at set times. The chemist had been on holiday at the river. Moscow says that this was a breach as well.'
+    context:
+      whyNow: >-
+        Stalin's reactor has been running for a year. There is probably enough plutonium for one bomb. The
+        Americans could put theirs together again in three weeks. Everyone who had warned against the treaty
+        has asked for time to speak today.
+      actors: ['Harry S. Truman', 'Joseph Stalin', 'the inspectors of the Authority']
+    historiansDebate: >-
+      Every treaty on weapons lives with the question of what happens after the first breach. If one
+      forgives it, one invites the second. If one does not, there is no treaty left that could be broken.
+    whatHappened: >-
+      This did not happen, because there was no treaty. The Soviet Union did build its plutonium factory in
+      secret near Kyshtym in the Urals from 1945 on. Its reactor started in 1948 and supplied the material
+      for the first Soviet bomb, which was tested on 29 August 1949. American aircraft detected the fallout
+      a few days later.
+    sources:
+      - citation: 'Wikipedia, "Soviet atomic bomb project"'
+        url: https://en.wikipedia.org/wiki/Soviet_atomic_bomb_project
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Kyshtym disaster"'
+        url: https://en.wikipedia.org/wiki/Kyshtym_disaster
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Mayak"'
+        url: https://en.wikipedia.org/wiki/Mayak
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: put_it_on_the_list
+        label: 'Put it on the list'
+        description: 'No punishment and no speech. The reactor is entered, and an inspector moves in beside it for good.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The inspector is a Dane and gets a room with a view of the chimney. The plutonium is weighed, and
+          it is forty grams less than it should be, which is explained to him for a year. Stalin has learned
+          that one can be caught. Truman is called a fool in half of the newspapers, and the last American
+          bomb is taken apart on schedule.
+        effects: { world.nuclearRisk: -4, world.tension: -3, relations.SUN:USA: 6, USA.stability: -7, SUN.stability: -1 }
+        setFlags: [atom_under_control, kyshtym_forgiven]
+        setCountry: { USA: { nuclear: false } }
+      - id: three_bombs_in_a_safe
+        label: 'Lock the last three away'
+        description: 'The last three American bombs go to the Authority, on an island, for the case that somebody cheats again.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in the early plans the Authority itself was to own all dangerous material.'
+        outcomeText: >-
+          The island lies in the Atlantic, and seven countries have a key to it, of which four are needed.
+          Moscow protests, and then sends its key-holder. The reactor near Kyshtym is put on the list. From
+          now on somebody has the bomb again, and it is nobody in particular. Generals in all countries
+          learn the names of the seven.
+        effects: { world.nuclearRisk: -1, world.tension: -1, relations.SUN:USA: -2, USA.stability: 1, SUN.stability: -1 }
+        setFlags: [atom_under_control, atom_island]
+        setCountry: { USA: { nuclear: false } }
+      - id: end_the_treaty
+        label: 'End the treaty'
+        description: 'A treaty that one side breaks binds nobody. Put the bombs together again, and more of them.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative.'
+        outcomeText: >-
+          The bombs are ready within three weeks. The inspectors go home with their suitcases and their
+          samples. In the winter the desert in Kazakhstan lights up. Afterwards both sides say that they had
+          known it all along, and in this one point both of them are believed.
+        effects: { world.nuclearRisk: 10, world.tension: 6, relations.SUN:USA: -20, USA.stability: 4, USA.military: 6 }
+        setFlags: [soviet_bomb, atom_treaty_broken]
+        setCountry: { SUN: { nuclear: true } }

@@ -1,9 +1,11 @@
 events:
   - id: soviet_bomb
+    slot: soviet_bomb_1949
     type: anchor
     window: { from: 1949-09, to: 1949-09 }
     location: { country: SUN, point: [77.8, 50.4] }
     decider: USA
+    requires: { not: { flag: atom_treaty_1947 } }
     title: The Soviet bomb
     summary: American aircraft have detected fallout from a Soviet atomic test. The monopoly is over years earlier than expected. What should the United States do?
     inYourWorld:
