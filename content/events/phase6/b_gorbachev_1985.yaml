@@ -90,6 +90,7 @@ events:
           He agrees at once, which should have made them suspicious. In the first year he collects signatures, and in the second the three signatories fall ill one after another. He sends flowers. What he wanted to do in spring happens in autumn, and he has learned to wait with a smile.
         effects: { world.tension: -1, SUN.stability: 4, SUN.economy: -1 }
         setFlags: [gorbachev_watched, gorbachev_leader]
+        clearFlags: [brezhnev_leader]
 
   - id: soviet_old_guard
     type: echo
@@ -146,7 +147,7 @@ events:
         later:
           - { in: 6m, setFlags: [gorbachev_leader], clearFlags: [grishin_leader], effects: { world.tension: -2, SUN.stability: 2 } }
       - id: markets_and_silence
-        label: 'Markets, and silence'
+        label: 'Allow small markets'
         description: 'Let farmers and shopkeepers earn money as in China, and let nobody write about it.'
         plausibility: speculative
         plausibilityNote: 'Speculative; it was the path that China had taken since 1978.'

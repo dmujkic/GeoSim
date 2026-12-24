@@ -11,7 +11,7 @@ events:
       Yeltsin has dissolved the parliament, which he had no right to do. The parliament has removed him and named his vice president in his place. Hundreds of deputies are barricaded in the White House. Yeltsin must decide how to end it.
     inYourWorld:
       - if: { flag: union_voted_away }
-        text: 'In the spring of 1992 Gorbachev lost a vote and left the Kremlin the same evening. Both presidents in Moscow quote him this week, and neither of them mentions the evening.'
+        text: 'In the winter of 1992 Gorbachev lost a vote and left the Kremlin the same evening. Both presidents in Moscow quote him this week, and neither of them mentions the evening.'
       - if: { flag: russia_privatise_first }
         text: >-
           Prices were freed slowly in your Russia. Factory managers have grown rich on cheap credit from the central bank, and many of them
@@ -19,7 +19,7 @@ events:
       - if: { flag: russia_rationing }
         text: >-
           Your Russia went back to ration cards in 1992. The parliament says that the controls worked, and that Yeltsin wants to throw them away.
-      - if: { flag: union_ended_1992 }
+      - if: { all: [{ flag: union_ended_1992 }, { not: { flag: union_voted_away } }] }
         text: Gorbachev let the Union go in January 1992, a month later than he might have. Some deputies still call him their lawful president.
     context:
       whyNow: >-

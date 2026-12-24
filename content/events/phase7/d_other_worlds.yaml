@@ -10,6 +10,8 @@ events:
     summary: >-
       In your world Korea was united under the South more than forty years ago. American soldiers still stand near the Chinese border. With the Cold War changing its shape, Seoul must decide whether they should stay.
     inYourWorld:
+      - if: { flag: korea_parliament_1987 }
+        text: 'Since the protests of 1987 parliament has chosen Korea''s prime ministers, and it has chosen many. Each of them has promised to look into the question of the bases.'
       - if: { flag: korea_martial_law_1987 }
         text: The generals who put down the protests of 1987 have never quite gone back to barracks. For them the American soldiers are also a kind of insurance.
       - if: { flag: korea_june_declaration }

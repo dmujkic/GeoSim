@@ -71,11 +71,14 @@ events:
             effects: { HUN.stability: 3, HUN.freedom: 5 }
       - id: send_them_the_bill
         label: 'Send them the bill'
-        description: 'Sell the allies oil at the world''s price from January on, and let them see how they manage.'
+        description: 'Sell the allies oil for dollars only from January on, and let them see how they manage.'
         plausibility: speculative
-        plausibilityNote: 'Speculative in this world; in history Moscow did go over to world prices and hard currency in 1991.'
+        plausibilityNote: 'Speculative in this world; in history trade in the bloc went over to hard currency on 1 January 1991.'
         outcomeText: >-
-          Budapest pays, Warsaw cannot, and East Berlin sends an indignant letter. The treasury in Moscow fills up a little. In every capital of the bloc the heating is turned down, and ministers explain that the comrades are to blame. It is the first time that they have been allowed to say so.
+          Prague pays, Warsaw cannot, and East Berlin sends an indignant letter. The treasury in Moscow fills up a little. In every capital of the bloc the heating is turned down, and ministers explain that the comrades are to blame. It is the first time that they have been allowed to say so.
         effects: { SUN.economy: 3, SUN.stability: 0, POL.economy: -5, DDR.economy: -5, CSK.economy: -4, POL.stability: -5, DDR.stability: -4, world.tension: 0, POL.alignmentStrength: -10 }
         setFlags: [bloc_got_the_bill, bloc_slow_reform_1989]
+        branches:
+          - if: { not: { flag: hungary_neutral } }
+            effects: { HUN.economy: -4 }
 

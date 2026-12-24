@@ -84,9 +84,9 @@ events:
         label: 'Send doctors, together with the French'
         description: 'No soldiers. A hospital train, with Soviet and French surgeons on it, and both flags.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; both countries did send medical help, each for itself.'
+        plausibilityNote: 'Speculative; Moscow did send medicine and food.'
         outcomeText: >-
-          The train stands outside Bucharest on the second day, and the surgeons work by the light of army torches. They have no common language, and point. More than a thousand people have been killed that December, and here a few hundred are not. The new rulers have themselves photographed in front of the engine.
+          The train stands outside Bucharest on the second day, and the surgeons work by the light of army torches. They have no common language, and point. Many hundreds have been killed that December. Some of those who lie on the tables here live. The new rulers have themselves photographed in front of the engine.
         effects: { world.tension: -2, relations.FRA:SUN: 8, relations.SUN:USA: 1, SUN.economy: -1, SUN.stability: -1 }
         setFlags: [romania_hospital_train, romania_revolution]
 

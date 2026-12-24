@@ -12,7 +12,7 @@ events:
       Minister Rabin must decide whether to recognise the organisation Israel has always refused to talk to.
     inYourWorld:
       - if: { flag: kuwait_conference_word }
-        text: 'In the winter of 1991 America promised a conference about the whole Middle East, to save the peace, and got a war. But the promise was kept. In its corridors two men met who did not like conferences.'
+        text: 'In the winter of 1991 America promised a conference about the whole Middle East, to avoid a war, and the war came. But the promise was kept. In its corridors two men met who did not like conferences.'
       - if: { flag: sinai_peace_only }
         text: 'The peace of 1979 was about sand, and the Palestinians were mentioned only in a speech. The two men who have met in Norway have written the word at the top of the page.'
       - if: { not: { flag: egypt_israel_peace } }

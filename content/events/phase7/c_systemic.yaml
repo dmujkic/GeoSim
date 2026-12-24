@@ -46,7 +46,7 @@ events:
         label: 'Count them together'
         description: 'Let American and local officers guard the depots in pairs, and publish the number every month.'
         plausibility: speculative
-        plausibilityNote: 'Speculative in this world; since 1991 America had paid for the safety of Soviet weapons under a law of the senators Nunn and Lugar.'
+        plausibilityNote: 'Speculative in this world; in history America paid from 1991 on for the safety of Soviet weapons, under a law of the senators Nunn and Lugar.'
         outcomeText: >-
           In the first month the number is wrong, and in the second as well. In the third a cellar is found that was on no list. The officers freeze together and complain about both governments. By the end of the year the number is the same twice, and people in many countries sleep better, without knowing why.
         effects: { world.nuclearRisk: -7, world.tension: -3, relations.SUN:USA: 8, USA.economy: 0, USA.stability: -2, SUN.stability: -1 }
@@ -103,7 +103,7 @@ events:
         setFlags: [republics_occupied]
       - id: let_them_vote
         label: 'Let them vote, and speak there'
-        description: 'Allow the ballot, and travel to Kazan yourself to argue against it.'
+        description: 'Allow the ballot, and send the best speaker in Moscow to Kazan to argue against it.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; Tatarstan did hold such a vote in 1992, and a treaty with Moscow followed in 1994.'
         outcomeText: >-

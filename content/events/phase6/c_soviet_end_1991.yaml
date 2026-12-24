@@ -119,14 +119,17 @@ events:
         setCountry: { SUN: { government: emergency committee } }
       - id: ask_him_back
         label: 'Fly to the Crimea'
-        description: 'Call off the assault, and ask Gorbachev to return and forgive everybody.'
+        description: 'Stop everything tonight, before the first shot, and ask Gorbachev to return and forgive everybody.'
         plausibility: real
-        plausibilityNote: 'In history several of them did fly to the Crimea on 21 August, after the assault had been called off; he refused to see them.'
+        plausibilityNote: 'Several of them did fly to the Crimea on 21 August, when the assault had already been called off; he refused to see them.'
         outcomeText: >-
-          He lets them wait in the hall. Then he telephones, because the line works again, and not with them. In Moscow three young men have died under the tanks that nobody had called back in time. The plotters are arrested on the aeroplane. Gorbachev comes home with a cardigan and a country that has got used to someone else.
+          He lets them wait in the hall. Then he telephones, because the line works again, and not with them. In Moscow three young men have died in a tunnel, because nobody had called the troops back in time. The plotters are arrested on the aeroplane. Gorbachev comes home to a country that has got used to someone else.
         effects: { SUN.freedom: 13, SUN.stability: -8, world.tension: -3, relations.SUN:USA: 5 }
         setFlags: [plotters_flew_to_crimea, august_coup_failed]
         later: [{ in: 1m, setFlags: [baltic_independent] }]
+        branches:
+          - if: { flag: baltic_presidential_rule }
+            effects: { SUN.stability: -2 }
 
   - id: soviet_end_1991
     type: anchor
@@ -213,7 +216,7 @@ events:
         label: 'Resign, and keep the suitcase'
         description: 'Accept the end of the Union, if a joint command under your name keeps the nuclear weapons for all the republics.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; the new Commonwealth did set up a joint command for the nuclear weapons, under Yeltsin.'
+        plausibilityNote: 'Speculative; the new Commonwealth did set up a joint command, under Marshal Shaposhnikov, and Gorbachev handed the codes to Yeltsin.'
         outcomeText: >-
           The republics agree, because each is afraid of the others. Gorbachev has an office with nine flags, two telephones and the codes. Yeltsin has the Kremlin, the army and the electricity. After five months the electricity decides. But no missile has changed hands in the meantime without somebody writing it down.
         effects: { world.tension: -5, world.nuclearRisk: -2, SUN.stability: -9, SUN.economy: -5, SUN.freedom: 9, SUN.military: -14, relations.SUN:USA: 14 }

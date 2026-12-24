@@ -118,7 +118,7 @@ events:
         plausibility: real
         plausibilityNote: 'France did put forward such a plan on the last day before the deadline; Washington and London rejected it.'
         outcomeText: >-
-          For five weeks the armies stand opposite each other while a paper travels. Saddam Hussein calls it interesting and has trenches dug. At the end of February the paper has no answer, and the bombers take off after all. In Kuwait people have been abducted and shot in those five weeks as well. The word conference, however, has been said, and cannot be put back.
+          For weeks the armies stand opposite each other while a paper travels. Saddam Hussein calls it interesting and has trenches dug. At the end of February the paper has no answer, and the bombers take off after all. In Kuwait people have been abducted and shot in those weeks as well. In April Kuwait is free. The word conference has been said, and cannot be put back.
         effects: { world.tension: 2, USA.economy: -3, USA.stability: -4, relations.FRA:USA: 8, relations.IRQ:USA: -15 }
         setFlags: [kuwait_conference_word, gulf_war_fought]
         later: [{ in: 3m, endWar: gulf_war, addCasualties: { gulf_war: 30000 }, setFlags: [kuwait_liberated], effects: { IRQ.military: -25, IRQ.stability: -15, IRQ.economy: -10, USA.stability: 5, world.tension: -3 } }]
