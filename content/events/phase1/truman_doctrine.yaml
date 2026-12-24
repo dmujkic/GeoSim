@@ -14,7 +14,7 @@ events:
         must decide what to ask of a Congress controlled by the Republicans.
       actors: [Harry S. Truman, Dean Acheson, George C. Marshall, Arthur Vandenberg, George F. Kennan]
       background: >-
-        By 1947 hopes of a lasting deal with Moscow had faded: Soviet troops had been slow to leave Iran, and
+        By 1947 hopes of a lasting deal with Moscow had faded: Moscow had kept troops in Iran past the agreed date, and
         Moscow had pressed Turkey for bases and transit rights through the Straits. Washington believed the
         Soviet Union was behind the Greek communists. In fact Stalin had refrained from helping them and had
         pushed Tito to do the same; the Greek communists were helped by Yugoslavia against Stalin's wishes.
@@ -55,7 +55,7 @@ events:
         setFlags: [truman_doctrine]
         setCountry: { TUR: { alignment: west } }
       - id: quiet_aid
-        label: Send the aid without the sweeping doctrine
+        label: Send aid as a practical step
         description: Ask for aid to Greece and Turkey as a practical step, without promising to back free peoples everywhere.
         proposedBy: George C. Marshall and George F. Kennan, who criticised the draft's rhetoric
         plausibility: real

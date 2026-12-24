@@ -5,7 +5,7 @@ events:
     location: { country: USA, point: [-77.46, 39.65] }
     decider: USA
     requires: { all: [{ flag: israel_founded }, { flag: territories_occupied_1967 }] }
-    title: Camp David
+    title: Sadat and Begin
     summary: Sadat went to Jerusalem, but direct talks between Egypt and Israel are deadlocked over the West Bank and Gaza. Should Carter stake his presidency on a summit?
     inYourWorld:
       - if: { flag: joint_force_egypt }

@@ -11,14 +11,6 @@ events:
       Slovenia and Croatia have declared independence, and Slovene forces are taking over the border posts.
       Yugoslavia's army leadership must decide how to answer.
     inYourWorld:
-      - if: { all: [{ flag: bloc_held_by_force_1989 }, { not: { any: [{ flag: bloc_released_1990 }, { flag: bloc_round_tables_1990 }] } }] }
-        text: >-
-          In 1989 Moscow held its Eastern European allies by the threat of force. Yugoslavia's generals see that
-          the old order can still be defended.
-      - if: { all: [{ flag: bloc_slow_reform_1989 }, { not: { any: [{ flag: bloc_released_1990 }, { flag: bloc_round_tables_1990 }] } }] }
-        text: >-
-          Moscow let its allies experiment with markets in 1989 but kept the parties in power. Yugoslavia's
-          republics want more than that.
       - if: { flag: bloc_released_1990 }
         text: >-
           In 1990 Moscow told its allies it would no longer defend them against their own people. Slovenes and

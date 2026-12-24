@@ -339,7 +339,7 @@ events:
         plausibility: real
         plausibilityNote: North Korea wanted talks with Washington alone and a guarantee of its security. Bush insisted on talks with all the neighbours.
         outcomeText: >-
-          The envoy is given noodles, a lecture and, on the third day, a piece of paper. The reactor goes cold again and the inspectors unpack. The uranium is not mentioned, and in Washington that is held against the envoy for the rest of his life.
+          The envoy is kept waiting for two days and handed a piece of paper on the third. The reactor goes cold again and the inspectors unpack. The uranium is not mentioned, and in Washington that is held against the envoy for the rest of his life.
         effects: { PRK.stability: 3, relations.PRK:USA: 18, relations.JPN:USA: -4, world.nuclearRisk: -3, world.tension: -3 }
         setFlags: [korea_direct_deal]
       - id: squeeze
@@ -364,7 +364,7 @@ events:
       In your world there was no deal over North Korea's reactor in 1994. What was done instead has not settled anything. The president in Washington must decide what to try now.
     inYourWorld:
       - if: { flag: yongbyon_bombed }
-        text: American bombs destroyed the reactor in 1994. There are tunnels now in eleven mountains, and nobody knows which of them are empty.
+        text: American bombs destroyed the reactor in 1994. There are tunnels now in several mountains, and nobody knows which of them are empty.
       - if: { flag: north_korea_sanctioned }
         text: The UN's sanctions are in their ninth year. North Korea has learned to live on very little and to sell missiles for the rest.
     context:
@@ -477,7 +477,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; the real North Korea followed a policy that it called "army first".
         outcomeText: >-
-          The river is closed, and the smugglers pay the guards instead of the officials. The generals run the mines and send their sons to school in Switzerland.
+          The river is closed. In the first winter bodies lie on the ice, and after that the smugglers pay the guards. The generals run the mines and send their sons to school in Switzerland.
         effects: { PRK.economy: -5, PRK.stability: -2, PRK.military: 6, PRK.freedom: -3, KOR.freedom: -3, world.tension: 3, world.nuclearRisk: 3 }
         setFlags: [one_korea_army_first]
       - id: ask_america

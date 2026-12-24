@@ -5,7 +5,7 @@ events:
     window: { from: 1989-11, to: 1989-11 }
     location: { country: DDR, point: [13.38, 52.52] }
     decider: DDR
-    requires: { all: [{ flag: gorbachev_leader }, { flag: berlin_wall }, { flag: germany_divided }] }
+    requires: { all: [{ flag: gorbachev_leader }, { flag: berlin_wall }, { flag: germany_divided }, { flag: czech_coup }] }
     title: The Wall
     summary: >-
       East Germans are fleeing by the thousand through Czechoslovakia, and hundreds of thousands are marching at
@@ -154,7 +154,7 @@ events:
       actors: [Mikhail Gorbachev, Helmut Kohl, George H. W. Bush, James Baker]
       background: >-
         Gorbachev is under heavy pressure from his own Central Committee over the loss of Eastern Europe. He also
-        needs money: "We are not asking for a gift. We are asking for a loan," he told Baker. Washington could not
+        needs money: "We are not asking for a gift. We are asking for a loan," he told Secretary of State James Baker. Washington could not
         deliver the credits, and Kohl is expected to provide large West German aid.
     historiansDebate: >-
       Historians disagree over what the West promised. In February 1990 Baker reportedly told Gorbachev that NATO

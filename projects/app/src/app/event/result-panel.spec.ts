@@ -19,6 +19,7 @@ describe('ResultPanel', () => {
     const { el } = await setup();
     expect(el.textContent).toContain('Deindustrialize Germany');
     expect(el.textContent).toContain('Industry is dismantled.');
+    expect(el.textContent).toContain('How far Washington planned ahead.');
     expect([...el.querySelectorAll('.change')].map((c) => c.textContent?.trim())).toEqual([
       'Tension -5',
       'Germany economy -20',
@@ -73,7 +74,7 @@ describe('ResultPanel', () => {
 
   it('puts its heading first', async () => {
     const { el } = await setup();
-    expect([...el.querySelectorAll('h2, h3')].map((h) => h.tagName)).toEqual(['H2', 'H3']);
+    expect([...el.querySelectorAll('h2, h3')].map((h) => h.tagName)).toEqual(['H2', 'H3', 'H3']);
     expect(el.querySelector('.kicker')?.textContent).toBe('You chose');
   });
 

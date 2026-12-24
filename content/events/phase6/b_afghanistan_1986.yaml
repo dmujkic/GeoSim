@@ -5,7 +5,7 @@ events:
     location: { country: AFG, point: [69.17, 34.53] }
     decider: SUN
     requires: { all: [{ flag: soviet_afghan_war }, { flag: gorbachev_leader }] }
-    title: Leaving Afghanistan
+    title: The seventh year in Afghanistan
     summary: Years after the invasion, Marshal Sergei Akhromeyev tells the Politburo that the war is being lost. Should Moscow set a date to leave?
     inYourWorld:
       - if: { flag: soviet_late_succession }

@@ -73,6 +73,8 @@ events:
     summary: >-
       The talks about space that Washington began after Sputnik went nowhere, but the tone between the two capitals has been softer since. This spring the president has kept the spy planes on the ground, so as not to spoil the summit. So nothing has gone wrong. Four men sit down in Paris as planned: Eisenhower, Khrushchev, Macmillan and de Gaulle. They have three days and one page that all of them might sign. What should be on it?
     inYourWorld:
+      - if: { flag: algeria_talks }
+        text: 'Algeria was settled without a war in your world. But France''s parties wore each other out, and in the end they called de Gaulle back.'
       - if: { flag: prc_proclaimed }
         text: In Beijing they do not like this summit at all, and say so.
     context:

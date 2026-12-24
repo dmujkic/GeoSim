@@ -5,7 +5,7 @@ events:
     location: { country: VNM, point: [103.0, 21.39] }
     decider: USA
     requires: { flag: indochina_war }
-    title: Dien Bien Phu
+    title: Điện Biên Phủ
     summary: The Viet Minh have surrounded a French fortress in northern Vietnam. France asks the United States to save it from the air.
     context:
       whyNow: >-
@@ -47,7 +47,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          London says no, and the bombers stay on the ground. Dien Bien Phu falls, and France prepares to
+          London says no, and the bombers stay on the ground. Điện Biên Phủ falls, and France prepares to
           negotiate.
         effects: { FRA.stability: -5, VNM.stability: 5, world.tension: -1 }
         setFlags: [dien_bien_phu_fallen]
@@ -59,7 +59,7 @@ events:
         plausibility: real
         plausibilityNote: Radford was its leading advocate; Ridgway warned air power alone could not save the garrison and that China would probably intervene.
         outcomeText: >-
-          American bombs fall around Dien Bien Phu. The siege goes on, Beijing sends more help to the Viet Minh,
+          American bombs fall around Điện Biên Phủ. The siege goes on, Beijing sends more help to the Viet Minh,
           and the United States is now a party to the war.
         effects: { world.tension: 6, world.nuclearRisk: 3, USA.stability: -3, relations.CHN:USA: -10 }
         setFlags: [vulture_launched]

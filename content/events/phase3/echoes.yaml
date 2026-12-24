@@ -84,8 +84,7 @@ events:
       - id: keep_emergency
         label: Go slower, with a restricted franchise
         description: >-
-          Side with the all-European United Party, which rejected the conference proposals, and begin with a
-          restricted electorate of educated voters instead of moving quickly towards majority rule.
+          Side with the all-European United Party, which rejected the conference proposals, and begin with a restricted electorate of educated voters.
         plausibility: real
         proposedBy: Group Captain Briggs's United Party; the Marquess of Salisbury
         plausibilityNote: >-
@@ -108,13 +107,16 @@ events:
     requires: { all: [{ any: [{ flag: indochina_war_continues }, { flag: vulture_launched }, { flag: us_troops_indochina }] }, { not: { flag: vietnam_partitioned } }] }
     title: The war that never ended
     summary: In this world the war in Indochina did not end in 1954. France's army is still fighting the Viet Minh. Is it time to settle?
+    inYourWorld:
+      - if: { flag: us_troops_indochina }
+        text: 'American divisions have fought beside the French since 1954, and Washington must agree to any settlement.'
     context:
       whyNow: >-
         Here, there was no settlement at Geneva in 1954. Two more years of fighting have cost France men and
         money, and the war has no end in sight.
       actors: [Ho Chi Minh]
       background: >-
-        In real history France was defeated at Dien Bien Phu in 1954, and the Geneva Conference divided Vietnam
+        In real history France was defeated at Điện Biên Phủ in 1954, and the Geneva Conference divided Vietnam
         at the 17th parallel.
     historiansDebate: >-
       This is a speculative echo of a war that in real history ended in 1954.

@@ -100,7 +100,7 @@ events:
         intervening.
       actors: [Nikita Khrushchev, Imre Nagy, János Kádár]
       background: >-
-        Mao at first opposed a second intervention, then changed his mind and supported it.
+        Soviet troops had already entered Budapest once, in October, and then pulled back.
     historiansDebate: >-
       Repression killed about 2,000 Hungarians and 700 Soviet soldiers, by one count; other estimates of the
       Hungarian dead are higher. In real history the Suez Crisis of the same days made Western military
@@ -127,7 +127,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Soviet tanks retake Budapest street by street. Kádár takes power, and tens of thousands flee west.
+          Soviet tanks retake Budapest street by street, and thousands are killed. Kádár takes power, and tens of thousands flee west.
         effects: { HUN.stability: -20, HUN.freedom: -15, HUN.alignmentStrength: 20, world.tension: 3, relations.SUN:USA: -15, SUN.stability: 3 }
         setFlags: [hungary_crushed]
         branches:

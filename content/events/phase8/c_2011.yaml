@@ -61,7 +61,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The force arrives in the rains and is stuck for two months. The vote is held in the autumn, and the answer is the same. There is less shooting on the line than anyone had feared. A major from Ethiopia is asked to be godfather to eleven children.
+          The force arrives in the rains and is stuck for two months. The vote is held in the autumn, and the answer is the same. There is less shooting on the line than anyone had feared. A major from Ethiopia is asked to be godfather to five children.
         effects: { SDN.stability: 6, SDN.economy: -7, relations.SDN:USA: -8, world.tension: -1, world.decolonization: 1 }
         setFlags: [south_sudan_independent, south_sudan_guarded]
       - id: ask_to_wait
@@ -80,7 +80,7 @@ events:
     location: { country: EGY, point: [31.24, 30.04] }
     decider: EGY
     regardless: [israel_founded, egypt_israel_peace]
-    title: Eighteen days
+    title: The square in Cairo
     summary: >-
       For seventeen days crowds, at times hundreds of thousands, have filled Tahrir Square in Cairo and demanded that President Hosni Mubarak go. Last night everyone expected him to resign, and he did not. The generals command the tanks around the square. The decision is theirs now.
     inYourWorld:
@@ -203,7 +203,7 @@ events:
     options:
       - id: bomb_with_mandate
         label: Bomb with the UN's mandate
-        description: Get a resolution that allows more than a ban on flights, strike first, and then let the allies lead.
+        description: Get a resolution that allows more than a ban on flights, and strike Gaddafi's army from the air.
         proposedBy: President Barack Obama, after France and Britain
         historical: true
         plausibility: real
@@ -297,7 +297,7 @@ events:
         proposedBy: Planners who prepared a joint operation as one of the choices
         plausibilityNote: A joint operation was considered. Obama ruled it out because he did not trust that the secret would be kept.
         outcomeText: >-
-          The meeting in Islamabad is friendly. When the police open the gate the next evening, there are eleven warm beds and a goat. A week later a man is arrested four streets away, by a sergeant whom nobody had told anything. He is tall, and says that he has been expecting someone.
+          The meeting in Islamabad is friendly. When the police open the gate the next evening, there are three warm beds and a goat. A week later a man is arrested four streets away, by a sergeant whom nobody had told anything. He is tall, and says that he has been expecting someone.
         effects: { USA.stability: 3, relations.PAK:USA: 12, PAK.stability: -4, world.tension: -1 }
         setFlags: [bin_laden_caught_2011]
 
@@ -363,7 +363,7 @@ events:
         setFlags: [syria_sanctions_2011]
       - id: a_table_abroad
         label: Get everyone to one table
-        description: Do not say that he must go. Bring Moscow, Ankara, Teheran and the Arabs together, and offer a slow change with guarantees for all sides.
+        description: Do not say that he must go. Bring Moscow, Ankara, Tehran and the Arabs together, and offer a slow change with guarantees for all sides.
         plausibility: speculative
         plausibilityNote: Speculative for August 2011; the Arab League proposed a plan of its own that autumn, and the UN tried in 2012.
         outcomeText: >-
@@ -376,7 +376,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative for 2011; Washington armed and trained some rebels later.
         outcomeText: >-
-          The first crates arrive in October. By the new year there are ninety armed groups, and eleven of them are on the list. Iran sends crates as well. In Aleppo a baker sells bread to both sides, until there is no flour.
+          The first crates arrive in October. By the new year there are ninety armed groups, and a few of them are on the list. Iran sends crates as well. In Aleppo a baker sells bread to both sides, until there is no flour.
         effects: { SYR.stability: -28, SYR.economy: -18, SYR.military: -8, relations.SYR:USA: -40, relations.IRN:USA: -12, relations.SUN:USA: -14, world.tension: 5 }
         setFlags: [syria_armed_2011]
 
@@ -387,7 +387,7 @@ events:
     location: { country: IRQ, point: [44.37, 33.31] }
     decider: USA
     requires: { all: [{ flag: iraq_invaded_2003 }, { not: { flag: iraq_leaving_2007 } }] }
-    title: The last convoy
+    title: The end of the agreement
     summary: >-
       By an agreement of 2008 the last American soldier must leave Iraq by the end of this year. Washington has asked to keep some of them there. Iraq will not protect them from its courts. President Obama must decide whether to go on asking.
     inYourWorld:

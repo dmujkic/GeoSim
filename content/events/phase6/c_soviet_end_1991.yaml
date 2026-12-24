@@ -122,7 +122,7 @@ events:
     location: { country: SUN, point: [37.62, 55.75] }
     decider: SUN
     requires: { all: [{ flag: august_coup_failed }, { not: { flag: soviet_union_dissolved } }] }
-    title: The end of the Union
+    title: A signature in the forest
     summary: >-
       The leaders of Russia, Ukraine and Belarus have declared that the Soviet Union is ceasing to exist.
       Gorbachev, its president, must decide whether to fight them or to go.

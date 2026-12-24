@@ -81,7 +81,7 @@ events:
           its new customers' thrones.
         effects: { USA.economy: -4, IRN.military: 8, IRN.economy: 5, IRN.stability: -4, relations.IRN:USA: 10, world.tension: 1 }
         setFlags: [oil_producer_deals_1973]
-        requires: { not: { any: [{ flag: iran_mosaddegh_supported }, { flag: iran_no_coup }, { flag: iran_divided }] } }
+        requires: { all: [{ flag: iran_coup_1953 }, { not: { flag: iran_divided } }] }
         unavailableNote: The biggest customer for such a deal would be the Shah, and in your world he does not rule all Iran as he pleases.
       - id: self_sufficiency
         label: Go it alone

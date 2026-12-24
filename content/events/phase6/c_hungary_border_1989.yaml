@@ -6,7 +6,7 @@ events:
     location: { country: HUN, point: [16.6, 47.68] }
     decider: HUN
     requires: { all: [{ flag: gorbachev_leader }, { flag: germany_divided }, { not: { flag: hungary_neutral } }] }
-    title: Hungary's open border
+    title: The camps in Hungary
     summary: >-
       Thousands of East Germans are camped in Hungary, hoping to reach Austria. East Berlin wants them sent
       back. Miklós Németh's government must decide what to do with them.

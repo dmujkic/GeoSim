@@ -91,8 +91,7 @@ events:
         branches:
           - if: { var: relations.SUN:USA, lte: -45 }
             outcomeText: >-
-              The bombers strike the sites. With relations already at their worst, Moscow answers in Berlin,
-              sealing off the city, and both sides' nuclear forces go to the highest alert.
+              The bombers strike the sites. With relations already at their worst, Moscow threatens the American missiles in Turkey, and both sides' nuclear forces go to the highest alert.
             effects: { world.tension: 8, world.nuclearRisk: 12 }
       - id: warnings
         label: Warn, and negotiate
@@ -112,7 +111,7 @@ events:
     location: { country: SUN, point: [37.62, 55.75] }
     decider: SUN
     requires: { flag: cuba_quarantine }
-    title: Thirteen days
+    title: The edge of war
     summary: The quarantine holds, American forces are at DEFCON 2, and a U-2 has been shot down over Cuba. How will Khrushchev end it?
     context:
       whyNow: >-
@@ -149,6 +148,9 @@ events:
           backed down. A hotline links Washington and Moscow.
         effects: { world.tension: -10, world.nuclearRisk: -10, relations.SUN:USA: 10, SUN.stability: -4, relations.CUB:SUN: -10 }
         setFlags: [missile_crisis_resolved]
+        branches:
+          - if: { flag: early_hotline }
+            outcomeText: 'The missiles go home, and the world steps back from the edge. Castro is furious, and Khrushchev''s colleagues remember who backed down. The direct line between Washington and Moscow has proved its worth.'
       - id: public_trade
         label: Insist on a public trade for Turkey
         description: Refuse to withdraw unless the United States publicly removes its Jupiter missiles from Turkey.
@@ -212,15 +214,6 @@ events:
     codexLinks: [nikita_khrushchev, john_f_kennedy]
     review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase3-fact-check.md." }
     options:
-      - id: berlin_pressure
-        label: Turn up the pressure on Berlin
-        description: Answer the loss of Cuba where the West is weakest, by squeezing the Western garrisons in Berlin.
-        plausibility: speculative
-        outcomeText: >-
-          Soviet convoys block the roads and Soviet fighters buzz the air corridors. For weeks the two sides
-          stand nose to nose in Berlin before Moscow eases off.
-        effects: { world.tension: 6, world.nuclearRisk: 4, relations.SUN:USA: -10 }
-        setFlags: [soviet_berlin_pressure_1961]
       - id: missile_drive
         label: Build long-range missiles at home
         description: Close the gap the slow way, with a crash programme of intercontinental missiles.
@@ -230,6 +223,17 @@ events:
           for now.
         effects: { SUN.economy: -4, SUN.military: 3, world.nuclearRisk: 3 }
         setFlags: [soviet_missile_drive_1961]
+      - id: berlin_pressure
+        label: Turn up the pressure on Berlin
+        description: Answer the loss of Cuba where the West is weakest, by squeezing the Western garrisons in Berlin.
+        requires: { all: [{ flag: germany_divided }, { not: { any: [{ flag: berlin_withdrawal }, { flag: berlin_free_city }] } }] }
+        unavailableNote: 'There are no Western garrisons in Berlin in your world.'
+        plausibility: speculative
+        outcomeText: >-
+          Soviet convoys block the roads and Soviet fighters buzz the air corridors. For weeks the two sides
+          stand nose to nose in Berlin before Moscow eases off.
+        effects: { world.tension: 6, world.nuclearRisk: 4, relations.SUN:USA: -10 }
+        setFlags: [soviet_berlin_pressure_1961]
       - id: talks_on_turkey
         label: Demand talks on the missiles in Turkey
         description: Take the loss of Cuba quietly, and press Washington to pull its missiles back from the Soviet border.

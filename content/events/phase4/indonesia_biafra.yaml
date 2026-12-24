@@ -77,19 +77,18 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          The help arrives in secret. The army crushes the PKI amid mass killings, and the generals who take power
-          count Washington as a friend.
+          The help arrives in secret. The army crushes the PKI, and at least half a million people are killed. The generals who take power count Washington as a friend.
         effects: { relations.IDN:USA: 8, relations.CHN:IDN: -10, IDN.freedom: -12, IDN.stability: -6 }
         setFlags: [indonesia_army_aided]
         setCountry: { IDN: { government: military rule, alignment: west, alignmentStrength: 45 } }
       - id: drop_aid
-        label: Drop the covert aid and stay out
-        description: Cancel the secret supplies and keep the United States out of the army's campaign altogether.
+        label: Give no help
+        description: Refuse the army's request, and keep the United States out of its campaign.
         proposedBy: Samuel D. Berger of the State Department's Bureau of Far Eastern Affairs (on the medicine project)
         plausibility: real
         plausibilityNote: At a meeting on 4 December 1965 Berger argued that "what we ought to be considering was how to drop the project" to supply medicines to the army; the meeting decided to go ahead because the project had gone too far to recall.
         outcomeText: >-
-          The army's campaign goes on without American help, and the generals take power anyway. They remember
+          The army's campaign goes on without American help, and at least half a million people are killed. The generals take power anyway. They remember
           that Washington held back, and relations start cooler.
         effects: { relations.IDN:USA: 4, relations.CHN:IDN: -10, IDN.freedom: -10, IDN.stability: -6 }
         setFlags: [indonesia_aid_dropped]

@@ -7,6 +7,8 @@ events:
     title: Iran nationalises its oil
     summary: Iran's parliament has nationalised the Anglo-Iranian Oil Company, Britain's largest overseas asset. How should London respond?
     inYourWorld:
+      - if: { flag: iran_soviet_sphere }
+        text: 'The north of Iran has stood under Soviet protection since 1946. The oil lies in the south.'
       - if: { any: [{ flag: sterling_devalued }, { flag: sterling_defended }] }
         text: >-
           Britain went through a deeper sterling crisis in the late 1940s, and the oil company's earnings matter

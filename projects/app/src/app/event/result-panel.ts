@@ -40,6 +40,10 @@ import { reportErrorUrl } from '../shared/report-url';
         @if (result().event.whatHappened; as whatHappened) {
           <p><app-linked-text [text]="whatHappened" [entries]="content().codex" (open)="openCodex.emit($event)" /></p>
         }
+        @if (result().event.historiansDebate; as debate) {
+          <h3>Historians debate</h3>
+          <p><app-linked-text [text]="debate" [entries]="content().codex" (open)="openCodex.emit($event)" /></p>
+        }
         @if (result().event.sources.length) {
           <ul class="sources">
             @for (source of result().event.sources; track source.citation) {

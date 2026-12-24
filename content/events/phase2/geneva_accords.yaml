@@ -7,7 +7,7 @@ events:
     decider: FRA
     requires: { all: [{ flag: indochina_war }, { not: { flag: vulture_launched } }, { not: { flag: us_troops_indochina } }] }
     title: Peace at Geneva?
-    summary: After Dien Bien Phu, France's new prime minister has promised peace in Indochina within 30 days or his resignation.
+    summary: After Điện Biên Phủ, France's new prime minister has promised peace in Indochina within 30 days or his resignation.
     inYourWorld:
       - if: { flag: vietnam_state_independent }
         text: >-
@@ -15,13 +15,13 @@ events:
           itself at the conference and is harder for Paris to overrule.
     context:
       whyNow: >-
-        The day after the fall of Dien Bien Phu, the Geneva Conference turned to Indochina. On 18 June the
+        The day after the fall of Điện Biên Phủ, the Geneva Conference turned to Indochina. On 18 June the
         Laniel government fell, and Pierre Mendès France, a long-time opponent of the war, became prime minister,
         pledging to resign if he failed to reach a ceasefire within 30 days. He has met China's Zhou Enlai in
         secret and is negotiating directly with the Viet Minh delegation.
       actors: [Pierre Mendès France, Zhou Enlai, Phạm Văn Đồng, Bảo Đại, Ngô Đình Diệm]
       background: >-
-        France had recognised the State of Vietnam as fully independent on 4 June 1954, and Bảo Đại had made Ngô
+        Bảo Đại had made Ngô
         Đình Diệm prime minister. The State of Vietnam had been promised that France would not accept partition.
         China, isolated and fearing American intervention, came to Geneva to prevent it and break the American
         embargo.
