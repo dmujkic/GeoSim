@@ -168,12 +168,14 @@ events:
       In your world no Jewish state was proclaimed in 1948, and Palestine's future was never settled. Now its Arabs and Jews
       ask the United Nations for an answer. Washington's vote will count for most.
     inYourWorld:
+      - if: { flag: palestine_equal_seats }
+        text: 'Sixty Arabs and sixty Jews have sat in one parliament since 1959. It has passed few laws, and nobody has walked out for good.'
+      - if: { flag: palestine_districts }
+        text: 'Eleven districts have governed themselves since 1959, under a council that is good at roads. Both peoples know how to run a town. Neither has ever run the whole.'
+      - if: { flag: palestine_offices_1988 }
+        text: 'Since 1988 the foreigners have been gone from the offices, and Arabs and Jews have run them alone. Some are shared, and some have two doors.'
       - if: { flag: palestine_railway_governor }
         text: 'There has never been a vote in Palestine. The trains run well.'
-      - if: { flag: palestine_districts }
-        text: 'Eleven districts have governed themselves since 1959, under a council that is good at stamps. Both peoples know how to run a town. Neither has ever run the whole.'
-      - if: { flag: palestine_offices_1988 }
-        text: 'Since 1988 Arabs and Jews have run the police, the taxes and the schools themselves. Some offices are shared, and some have two doors.'
       - if: { flag: palestine_songs_forbidden }
         text: 'The uprising of 1987 was put down, and its songs were forbidden. They have been sung at every school leaving party since then.'
       - if: { flag: palestine_clock_1993 }
@@ -190,9 +192,14 @@ events:
       This is a speculative variant. In 1947 and 1948 plans for one shared state, for two states and for a UN trusteeship were all on the table in real
       history, and people still disagree about which of them could have worked.
     whatHappened: >-
-      This did not happen. Israel was proclaimed on 14 May 1948, and more than 700,000 Palestinians fled or were expelled before the armistice
-      of 1949. In September 1993 Israel and the PLO recognised each other and agreed on Palestinian self-government in parts of the West Bank and Gaza.
+      This did not happen. Israel was proclaimed on 14 May 1948, and Arab armies invaded the next day. More than 700,000 Palestinians fled or were driven out in the war, and more than 6,000 Israelis were killed. In the following years hundreds of thousands of Jews left the Arab countries, many of them driven out. In September 1993 Israel and the PLO recognised each other and agreed on Palestinian self-government in parts of the West Bank and Gaza.
     sources:
+      - citation: 'Wikipedia, "1948 Palestine war"'
+        url: https://en.wikipedia.org/wiki/1948_Palestine_war
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Jewish exodus from the Muslim world"'
+        url: https://en.wikipedia.org/wiki/Jewish_exodus_from_the_Muslim_world
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Oslo Accords and the Arab-Israeli Peace Process"'
         url: https://history.state.gov/milestones/1993-2000/oslo
         accessed: 2026-12-23
@@ -214,19 +221,21 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; a minority of the UN's committee on Palestine proposed a federal state in 1947.
         outcomeText: >-
-          The flag has two languages on it, and the first parliament needs four months to choose a speaker. There are riots in Jaffa and Hebron. The blue helmets go home. Children who sit in different schools learn the same map, and each side counts the other's children.
+          The flag has two languages on it, and the new parliament needs four months to choose a speaker. There are riots in Jaffa and Hebron. The blue helmets go home. Children who sit in different schools learn the same map, and each side counts the other's children.
         effects: { world.tension: 0, world.decolonization: 3, relations.EGY:USA: 5 }
         setFlags: [palestine_one_state_1993]
+        setCountry: { ISR: { government: shared government of two peoples } }
       - id: two_states
         label: Two states, as in 1947
         description: Bring back the partition plan with new borders, and pay for it.
         plausibility: speculative
         plausibilityNote: Speculative at this date; it follows the plan the UN adopted in 1947.
         outcomeText: >-
-          The map is redrawn, and people move with it, some with papers and some with nothing. By winter there are two governments in one small
+          The map is redrawn, and tens of thousands of Arabs and Jews lose their homes to it, some with papers and some with nothing. By winter there are two governments in one small
           country, and American engineers are building a road between the halves of each.
         effects: { world.tension: 0, world.decolonization: 3, relations.EGY:USA: -5 }
         setFlags: [palestine_two_states_1993]
+        setCountry: { ISR: { government: two elected governments } }
       - id: renew
         label: Renew the UN's mission once more
         description: Extend the old arrangement for five years and call for restraint.
@@ -237,3 +246,7 @@ events:
           men on each side stop listening to New York.
         effects: { world.tension: 2, relations.EGY:USA: -2 }
         setFlags: [palestine_postponed_1993]
+        branches:
+          - if: { flag: palestine_clock_1993 }
+            outcomeText: 'The clock in the corridor is stopped at two days and taken down at night. In Jerusalem, Haifa and Gaza the rifles bought since 1987 come out. Some ninety people are dead by the autumn, Arabs, Jews and soldiers of the mission.'
+            effects: { ISR.stability: -8, world.tension: 2 }

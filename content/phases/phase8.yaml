@@ -17,6 +17,9 @@ transition:
   # A decade of growth in Asia and in Central Europe's new democracies.
   effects: { IND.economy: 8, KOR.economy: 25, TWN.economy: 12, VNM.economy: 8, CHL.economy: 8, world.decolonization: 2 }
   conditional:
+    # A Palestine without a state proclaimed in 1948 counts all its people, Arabs and Jews (never in history).
+    - if: { not: { flag: israel_founded } }
+      setCountry: { ISR: { population: 8.3 } }
     # A united Korea counts the people of both halves (never in history).
     - if: { flag: korea_unified_north }
       setCountry: { PRK: { population: 71.5 } }

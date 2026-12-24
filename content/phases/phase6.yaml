@@ -19,6 +19,9 @@ transition:
   effects: { CHN.stability: 15, CHN.economy: 2, PAK.freedom: -20, HUN.stability: 5 }
   # Chun Doo-hwan's coup was South Korea's; a Korea united under the communist North (phase 2) has no such coup.
   conditional:
+    # A Palestine without a state proclaimed in 1948 counts all its people, Arabs and Jews (never in history).
+    - if: { not: { flag: israel_founded } }
+      setCountry: { ISR: { population: 4.7 } }
     # A united Korea counts the people of both halves (never in history).
     - if: { flag: korea_unified_north }
       setCountry: { PRK: { population: 55.4 } }

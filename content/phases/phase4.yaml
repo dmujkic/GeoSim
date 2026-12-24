@@ -16,6 +16,9 @@ transition:
   setCountry:
     PAK: { government: military rule }
   conditional:
+    # A Palestine without a state proclaimed in 1948 counts all its people, Arabs and Jews (never in history).
+    - if: { not: { flag: israel_founded } }
+      setCountry: { ISR: { population: 3.0 } }
     # France tested its bomb in 1960, unless it has taken two promises instead (never in history).
     - if: { not: { flag: two_promises_1957 } }
       setCountry: { FRA: { nuclear: true } }

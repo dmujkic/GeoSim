@@ -13,7 +13,7 @@ countries:
   - { id: GRC, name: Greece, capital: { name: Athens, point: [23.73, 37.98] } }
   - { id: TUR, name: Turkey, capital: { name: Ankara, point: [32.85, 39.93] } }
   - { id: IRN, name: Iran, capital: { name: Tehran, point: [51.39, 35.69] } }
-  - { id: ISR, name: Israel, renamed: [{ ifFlag: palestine_trusteeship, name: Palestine }, { ifFlag: israel_delayed, name: Palestine }] }
+  - { id: ISR, name: Palestine, renamed: [{ ifFlag: israel_founded, name: Israel }] }
   - { id: EGY, name: Egypt, capital: { name: Cairo, point: [31.24, 30.04] } }
   - { id: IND, name: India, capital: { name: Delhi, point: [77.21, 28.61] } }
   - { id: PAK, name: Pakistan, goneWith: [india_united], capital: { name: Islamabad, point: [73.05, 33.68] } }

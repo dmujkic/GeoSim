@@ -10,71 +10,98 @@ events:
     title: 'Who may land?'
     summary: >-
       No state has been proclaimed in Palestine in your world. The British have gone, and the United Nations
-      are trying to govern. In camps in Europe and on Cyprus tens of thousands of Jews who survived the
-      murder of their families want to go there. The Arabs, two thirds of the country, fear that they will
-      become strangers at home. Who may land in Haifa?
+      is trying to govern. In camps in Europe and on Cyprus more than a hundred thousand Jews who survived
+      the murder of their families want to come. In camps around Nablus and Gaza Arab families who fled or
+      were driven out in the fighting want to go home. The Arabs, two thirds of the country, fear becoming
+      strangers in it. The Jews fear being left without a refuge again. Who may land in Haifa?
+    inYourWorld:
+      - if: { flag: israel_delayed }
+        text: 'By the truce of May 1948 some 250,000 to 300,000 Arabs had fled or been driven out. They have been waiting for two and a half years, many with the keys of their houses.'
+      - if: { flag: partition_enforced }
+        text: 'The lines that British troops held until May 1948 are still painted on the roads. Nobody has decided what they divide.'
     context:
       whyNow: >-
-        Both sides are right about what has been done to them, and neither did it to the other. The United
-        Nations have a harbour master, eleven hundred soldiers and no law on immigration. Washington pays
-        most of the bill and therefore gets most of the letters.
-      actors: ['the survivors in the camps', 'the Arab Higher Committee', 'the Jewish Agency']
+        The Jews remember six million dead and the doors that stayed closed. The Arabs remember a promise of
+        independence, and the houses that they lost in the last war. Each people has also buried men, women
+        and children killed by the other. In Baghdad and Cairo Jews are asking whether they can stay. The
+        United Nations has a harbour master, eleven hundred soldiers and no law on immigration. Washington
+        pays most of the bill.
+      actors: ['the survivors in the camps', 'the Arab families who lost their homes', 'the Arab Higher Committee', 'the Jewish Agency']
     historiansDebate: >-
       In 1946 a British and American committee recommended letting a hundred thousand Jewish survivors into
-      Palestine at once, and founding neither a Jewish nor an Arab state. Some see in this a chance that was
-      missed, others a plan that would have pleased nobody for long.
+      Palestine at once, and founding neither a Jewish nor an Arab state. President Truman took up the first
+      part and not the rest, and British officials believed that neither Jews nor Arabs would accept the
+      plan. It was never carried out.
     whatHappened: >-
-      This did not happen. Israel was proclaimed on 14 May 1948 and opened its gates to Jews from
-      everywhere. In the war around its foundation about 700,000 Palestinian Arabs fled or were driven out,
-      and most were never allowed back. In the following years hundreds of thousands of Jews left the Arab
-      countries, many of them under pressure or in fear. Most went to Israel.
+      This did not happen. Germany and its helpers had murdered six million Jews, and many survivors had
+      nowhere to return to. Israel was proclaimed on 14 May 1948, and from 1950 on its law gave every Jew
+      the right to come. Arab armies invaded the day after the proclamation. In the war, which had begun in
+      Palestine months before, between 700,000 and 750,000 Palestinian Arabs fled or were driven out, and
+      most were never allowed back. In the following years hundreds of thousands of Jews left the Arab
+      countries. Some went by choice, and many fled or were driven out and lost what they owned. Most went
+      to Israel.
     sources:
-      - citation: 'Wikipedia, "United Nations Partition Plan for Palestine"'
-        url: https://en.wikipedia.org/wiki/United_Nations_Partition_Plan_for_Palestine
-        accessed: 2026-12-24
-      - citation: 'Wikipedia, "Anglo-American Committee of Inquiry"'
-        url: https://en.wikipedia.org/wiki/Anglo-American_Committee_of_Inquiry
-        accessed: 2026-12-24
       - citation: 'Wikipedia, "Nakba"'
         url: https://en.wikipedia.org/wiki/Nakba
         accessed: 2026-12-24
       - citation: 'Wikipedia, "Jewish exodus from the Muslim world"'
         url: https://en.wikipedia.org/wiki/Jewish_exodus_from_the_Muslim_world
         accessed: 2026-12-24
+      - citation: 'Wikipedia, "Anglo-American Committee of Inquiry"'
+        url: https://en.wikipedia.org/wiki/Anglo-American_Committee_of_Inquiry
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Sh''erit ha-Pletah"'
+        url: https://en.wikipedia.org/wiki/Sh%27erit_ha-Pletah
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Law of Return"'
+        url: https://en.wikipedia.org/wiki/Law_of_Return
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Displaced Persons Act"'
+        url: https://en.wikipedia.org/wiki/Displaced_Persons_Act
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Ihud"'
+        url: https://en.wikipedia.org/wiki/Ihud
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "1948 Palestine war"'
+        url: https://en.wikipedia.org/wiki/1948_Palestine_war
+        accessed: 2026-12-24
     review: { status: draft }
     options:
       - id: a_hundred_thousand
         label: 'Let a hundred thousand in'
-        description: 'All of them within a year, the sick and the old first, and then a pause.'
+        description: 'Jews from the camps, all of them within a year, the sick and the old first, and then a pause.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; the British and American committee of 1946 recommended this number.'
         outcomeText: >-
           For a year a ship comes in nearly every day. People kiss the quay, and others stand at the fence
-          and count them. In Jaffa and Haifa there are three days of riots in the spring, and more than two
-          hundred people are killed, Arabs and Jews. At the end of the year the port is closed as announced.
-          On Cyprus the camps are empty.
-        effects: { ISR.stability: -5, ISR.economy: 5, relations.EGY:USA: -10, USA.stability: 3, world.tension: 2 }
+          and count them. Among those at the fence are families who once lived in the houses behind the
+          harbour. In Jaffa and Haifa there are three days of riots in the spring, and more than two hundred
+          people are killed, Arabs and Jews. At the end of the year the port is closed as announced. On
+          Cyprus the camps are empty. The camps around Nablus are not.
+        effects: { ISR.stability: -4, ISR.economy: 4, relations.EGY:USA: -8, USA.stability: 2, world.tension: 2 }
         setFlags: [palestine_hundred_thousand]
       - id: other_doors
         label: 'Open other doors'
-        description: 'America, Britain and France take the survivors in themselves, without a quota, and Palestine takes only a few.'
+        description: 'America, Britain and France take the survivors in, and Palestine takes back those who fled from it.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; the American law of 1948 on displaced persons was much narrower.'
+        plausibilityNote: 'Speculative. The American law of 1948 on displaced persons admitted two hundred thousand people, but its cut-off date shut out most Jewish survivors until it was changed in 1950.'
         outcomeText: >-
-          Forty thousand land in New York that winter, and more in Marseille and Harwich. Many are glad, and
-          some say that they had been asked where they wanted to go and answered something else. In
-          Palestine the Arab villages are calmer. In the Jewish towns the flags hang at half mast, and in
-          the kibbutzim they learn to bring people ashore at night.
-        effects: { ISR.stability: 3, USA.stability: -5, USA.economy: 1, relations.EGY:USA: 10, world.tension: 0 }
+          Forty thousand Jews land in New York that winter, and more in Marseille and Harwich. Many are
+          glad, and some say that they had been asked where they wanted to go and answered something else.
+          Around Haifa Arab families unlock their doors, and some find other people behind them. In the
+          Jewish towns the flags hang at half mast, and people learn to bring boats ashore at night.
+        effects: { ISR.stability: 0, ISR.economy: 1, USA.stability: -2, USA.economy: 1, relations.EGY:USA: 6, world.tension: 1 }
         setFlags: [survivors_other_doors]
       - id: one_number
         label: 'Fix one number a year together'
-        description: 'A commission of three Arabs, three Jews and a Swede decides how many may come, and who may sell land.'
+        description: 'A commission of three Arabs, three Jews and a Swede decides how many may come in: Jews who arrive and Arabs who return.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; Judah Magnes and others proposed an understanding on numbers.'
+        plausibilityNote: 'Speculative; Judah Magnes and his party Ihud wanted immigration limited so that neither people would outnumber the other.'
         outcomeText: >-
-          The first number is agreed after nineteen meetings. It is twelve thousand, and both sides call it
-          a crime. Two members of the commission are shot, one from each side and each by his own. Their
-          successors take their seats. The number is announced every January, and people bet on it.
-        effects: { ISR.stability: 0, ISR.freedom: 3, USA.economy: -1, relations.EGY:USA: 2, world.tension: 0 }
+          The first number is agreed after nineteen meetings. It is twelve thousand Jews and twelve thousand
+          Arabs, and both peoples say that it is far too small for themselves and far too large for the
+          others. Two members of the commission are shot, one from each side and each by his own. Their
+          successors take their seats. The number is announced every January. In the camps they listen to it
+          on the radio, in Europe and around Nablus.
+        effects: { ISR.stability: 0, ISR.freedom: 3, USA.economy: -1, relations.EGY:USA: 1, world.tension: 1 }
         setFlags: [palestine_number_a_year]
