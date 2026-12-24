@@ -51,7 +51,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative; Eisenhower had offered in 1955 to let each side fly over the other, and Moscow had refused.'
         outcomeText: >-
-          This time Moscow accepts, because it is as frightened as Washington. A Soviet colonel is shown a bomber in Nebraska, and an American one a rocket behind the Urals. Both write long reports, and both reports say that the other side is just as tired. The alerts are called off, one airfield after another.
+          Moscow is as frightened as Washington, and says yes within a day. A Soviet colonel is shown a bomber in Nebraska, and an American one a rocket behind the Urals. Both write long reports, and both reports say that the other side is just as tired. The alerts are called off, one airfield after another.
         effects: { world.nuclearRisk: -8, world.tension: -5, relations.SUN:USA: 10, USA.military: -2, USA.stability: -3 }
         setFlags: [sheds_opened_1957]
 
@@ -74,6 +74,12 @@ events:
     whatHappened: >-
       Real history did not reach this point in these years.
     sources:
+      - citation: 'Wikipedia, "Polish October"'
+        url: https://en.wikipedia.org/wiki/Polish_October
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Hungarian Revolution of 1956"'
+        url: https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1956
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Khrushchev and the Twentieth Congress of the Communist Party, 1956"'
         url: https://history.state.gov/milestones/1953-1960/khrushchev-20th-congress
         accessed: 2026-12-21
@@ -97,7 +103,7 @@ events:
         label: 'Call the allies to one table'
         description: 'Let the allies say in Moscow what they want, all of them, with the minutes taken.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; in history Moscow spoke with its allies one at a time.'
+        plausibilityNote: 'Speculative; in history the protests of 1956 in Poland and Hungary were dealt with separately, one by a bargain and one by tanks.'
         outcomeText: >-
           The meeting is planned for three days and lasts for two weeks. The Poles want better coal prices, and the Czechs want lunch on time. The Hungarians read out the names of people who were hanged, and nobody mentions lunch again that day. Nobody has got much. But everyone now knows what the others want, and that cannot be undone.
         effects: { SUN.stability: -3, SUN.freedom: 3, POL.stability: 4, HUN.stability: 4, world.tension: -2, POL.alignmentStrength: -4 }

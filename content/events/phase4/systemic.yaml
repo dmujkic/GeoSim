@@ -47,7 +47,7 @@ events:
         label: 'Take the warheads off'
         description: 'Separate bombs and bombers for ninety days, in public, and ask Moscow to do the same.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
+        plausibilityNote: 'Speculative; in history the two powers agreed in these years to limit tests, not to stand down their bombers.'
         outcomeText: >-
           In North Dakota the warheads lie in a hall beside the aircraft, each with a tag. For two weeks Moscow writes that it is a trick. Then the satellites show open doors on the other side as well. The missiles are still in their silos. But the bombers would need a day now, and it is astonishing what one can think of in a day.
         effects: { world.nuclearRisk: -6, world.tension: -4, USA.stability: -3, relations.SUN:USA: 8 }
@@ -157,7 +157,7 @@ events:
         label: 'Let them trade with the West'
         description: 'Hold the armies together, and let every ally sell what it can to whom it can.'
         plausibility: speculative
-        plausibilityNote: 'Speculative as a general permission; each ally tried it on its own, and as far as Moscow let it.'
+        plausibilityNote: 'Speculative; Czechoslovakia''s economy had been slowing since the early 1960s, and its leaders were looking for ways to improve it.'
         outcomeText: >-
           Prague sells glass to Hamburg, East Berlin sells cameras to Paris, and Warsaw sells ham to everyone. In the ministries they learn to calculate in marks. The generals still meet on Tuesdays. The ministers of trade no longer have the time.
         effects: { POL.economy: 5, CSK.economy: 5, DDR.economy: 3, SUN.economy: 1, SUN.stability: -3, POL.alignmentStrength: -5, CSK.alignmentStrength: -5, world.tension: -2 }

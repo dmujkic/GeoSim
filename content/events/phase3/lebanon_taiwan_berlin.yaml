@@ -21,7 +21,9 @@ events:
         text: >-
           In 1957 Washington chose formal treaties over a doctrine. Chamoun's appeal is the first test of
           whom those treaties really cover.
-      - if: { flag: suez_negotiated }
+      - if: { flag: suez_court }
+        text: 'The Suez Canal is still before the judges in The Hague. Nasser''s prestige is high, and no British soldier has fired on an Arab over it.'
+      - if: { all: [{ flag: suez_negotiated }, { not: { flag: suez_court } }] }
         text: >-
           Britain settled the canal dispute at the table in 1956 instead of by force. Nasser's prestige is
           high, but the West's standing in the Arab world has suffered less.
