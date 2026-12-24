@@ -1,7 +1,9 @@
 import type { ContentBundle, EventDef, OptionDef, WorldState } from './types';
+import { isAnswerId } from './answers';
 import { evaluate } from './conditions';
 import { findEvent } from './living';
 import { getPhase } from './content';
+import { isOthers } from './others';
 import type { DivergentChoice } from './baseline';
 import { compareYM, type YearMonth } from './time';
 
@@ -33,7 +35,7 @@ export function epilogue(content: ContentBundle, world: WorldState): { title: st
  * something it set is there at the end and was not there in history (`baseline`); it weighs more if history's choice
  * would have brought about a fact that is now missing (a state, an alliance, a war).
  */
-export function lookBack(content: ContentBundle, player: WorldState, baseline: WorldState, perPhase = 2): PhaseLookBack[] {
+export function lookBack(content: ContentBundle, player: WorldState, baseline: WorldState, perPhase = 2, role?: string): PhaseLookBack[] {
   const lasting = new Map<string, number>();
   for (const flag of player.flags) {
     const source = player.flagSources[flag];
@@ -49,7 +51,8 @@ export function lookBack(content: ContentBundle, player: WorldState, baseline: W
   const phases = new Map<number, PhaseLookBack>();
   for (const entry of player.log) {
     const event = events.get(entry.eventId) ?? findEvent(content, entry.eventId);
-    if (!event) continue;
+    // With one country the look back is about the player's own decisions; answers to others are not events of their own.
+    if (!event || isAnswerId(event.id) || isOthers(event, role)) continue;
     let row = phases.get(event.phase);
     if (!row) {
       const { name, start, end } = getPhase(content, event.phase);

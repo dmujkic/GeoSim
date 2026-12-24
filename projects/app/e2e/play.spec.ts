@@ -87,7 +87,7 @@ test('a save survives a page reload', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'View the report of Phase 1: The postwar settlement' })).toBeVisible();
   await page.reload();
   await page.getByRole('button', { name: 'View the report of Phase 1: The postwar settlement' }).click();
-  await expect(page.getByText('You followed history exactly.')).toBeVisible();
+  await expect(page.getByText(/followed history exactly\./)).toBeVisible();
 });
 
 test('a diverged path shows up in the report', async ({ page }) => {
@@ -112,7 +112,7 @@ test('a timeline can be exported, deleted and imported again', async ({ page }) 
   await expect(page.getByRole('heading', { name: 'Your saves' })).toHaveCount(0);
 
   await page.getByLabel('Import a timeline file').setInputFiles(file);
-  await expect(page.getByText('You followed history exactly.')).toBeVisible();
+  await expect(page.getByText(/followed history exactly\./)).toBeVisible();
 });
 
 test('Tab stays inside a dialog, and closing one opened from the map returns focus to the page', async ({ page }) => {
@@ -262,15 +262,22 @@ async function showHistoricalOption(page: Page): Promise<void> {
 async function followHistoryToReport(page: Page): Promise<void> {
   const report = page.getByText(/Divergence from history: \d+%/);
   for (let decisions = 0; decisions < 60; decisions++) {
-    await expect(page.locator('app-event-window h2').or(report)).toBeVisible();
+    const others = page.getByRole('heading', { name: 'Meanwhile in the world' });
+    await expect(page.locator('app-event-window h2').or(report).or(others)).toBeVisible();
     if (await report.isVisible()) break;
+    if (await others.isVisible()) {
+      const before = await page.locator('.reports-panel').textContent();
+      await page.locator('.reports-panel').getByRole('button', { name: 'Continue', exact: true }).click();
+      await expect.poll(async () => ((await page.locator('.reports-panel').count()) ? page.locator('.reports-panel').textContent() : '')).not.toBe(before);
+      continue;
+    }
     await page.locator('button.option', { has: page.locator('.historical') }).click();
     await page.getByRole('button', { name: 'Confirm', exact: true }).click();
     await expect(page.getByText('What really happened')).toBeVisible();
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
   }
   await expect(page.getByText('Divergence from history: 0%')).toBeVisible();
-  await expect(page.getByText('You followed history exactly.')).toBeVisible();
+  await expect(page.getByText(/followed history exactly\./)).toBeVisible();
 }
 
 test('real content: following history through phase 1 and on into phase 2 stays on history', async ({ page }) => {
@@ -398,4 +405,16 @@ test('real content: phase 5 started from history continues into phase 6 on histo
   await expect(page.locator('.top-bar .phase')).toContainText('Endgame');
   await expect.poll(() => page.locator('path.unit').count()).toBeGreaterThan(100);
   await followHistoryToReport(page);
+});
+
+test('real content: playing as the United States, the others follow history as long as the player does', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.goto('/');
+  await showHistoricalOption(page);
+  await page.getByRole('radio', { name: /The United States/ }).check();
+  await page.getByRole('button', { name: /^Begin in / }).click();
+  await expect(page.locator('app-event-window .decider')).toContainText('United States');
+  await followHistoryToReport(page);
+  await page.locator('.report-actions').getByRole('button', { name: 'Start screen' }).click();
+  await expect(page.locator('.save-name').first()).toContainText('as the United States');
 });

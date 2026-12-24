@@ -1,8 +1,12 @@
-import { loadTimeline, SaveFormatError, type ContentBundle, type SaveGame, type Timeline } from '@geosim/engine';
+import { findEvent, isOthers, loadTimeline, nameInText, SaveFormatError, type ContentBundle, type EventDef, type SaveGame, type Timeline } from '@geosim/engine';
 
 export interface SaveSummary {
   save: SaveGame;
   phaseName: string;
+  /** The name of the one country played, if not every one. */
+  roleName?: string;
+  /** The player's own decisions, without those the other countries took. */
+  decisions: number;
   /** The world's date after the last decision ('' when the save cannot be rebuilt). */
   date: string;
   /** True when every event of the phase has been decided. */
@@ -35,12 +39,16 @@ export function summarizeSaves(content: ContentBundle, saves: SaveGame[]): SaveS
     const continuedBy = saves.filter((s) => s.previousSaveId === save.saveId).length;
     const otherVersion = save.contentVersion !== content.version;
     const phaseName = content.phases.find((p) => p.id === save.phase)?.name ?? `Phase ${save.phase}`;
+    const role = save.role;
+    const country = role ? content.countries.find((c) => c.id === role) : undefined;
+    const own = role ? save.choices.filter((c) => !isOthers(findEvent(content, c.eventId) ?? ({} as EventDef), role)) : save.choices;
+    const about = { decisions: own.length, ...(role ? { roleName: country ? nameInText(country, { flags: [] }) : role } : {}) };
     try {
       const loaded = loadTimeline(content, timelineOf(saves, save.saveId));
-      if (loaded.error) return { save, phaseName, date: loaded.world.date, finished: false, problem: 'This save no longer matches the game content', continuedBy, otherVersion };
-      return { save, phaseName, date: loaded.world.date, finished: loaded.finished, problem: null, continuedBy, otherVersion };
+      if (loaded.error) return { save, phaseName, ...about, date: loaded.world.date, finished: false, problem: 'This save no longer matches the game content', continuedBy, otherVersion };
+      return { save, phaseName, ...about, date: loaded.world.date, finished: loaded.finished, problem: null, continuedBy, otherVersion };
     } catch (e) {
-      return { save, phaseName, date: '', finished: false, problem: (e as Error).message, continuedBy, otherVersion };
+      return { save, phaseName, ...about, date: '', finished: false, problem: (e as Error).message, continuedBy, otherVersion };
     }
   });
 }

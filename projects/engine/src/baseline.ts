@@ -28,6 +28,8 @@ export interface DivergentChoice {
   eventTitle: string;
   chosenLabel: string;
   historicalLabel: string;
+  /** The country that decided. */
+  decider?: string;
 }
 
 export interface PhaseDiff {
@@ -145,6 +147,7 @@ export function keyDivergences(content: ContentBundle, player: WorldState, basel
       eventTitle: event.title,
       chosenLabel: chosen?.label ?? entry.optionId,
       historicalLabel: historical.label,
+      ...(event.decider ? { decider: event.decider } : {}),
     });
   }
 

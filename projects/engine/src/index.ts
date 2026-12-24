@@ -12,6 +12,8 @@ export * from './look-back';
 export * from './family';
 export * from './changes';
 export * from './scoring';
+export * from './answers';
+export * from './others';
 export * from './save';
 export * from './timeline';
 export * from './codex';

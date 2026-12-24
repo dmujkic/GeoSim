@@ -1,8 +1,8 @@
-import { findEvent, getPhase, toIndex, type ContentBundle, type WorldState } from '@geosim/engine';
+import { findEvent, getPhase, isAnswerId, isOthers, toIndex, type ContentBundle, type WorldState } from '@geosim/engine';
 import { upcomingEvents } from './upcoming';
 
 export interface PhaseProgress {
-  /** Decisions made in this phase. */
+  /** Decisions made in this phase by the player. */
   decided: number;
   /** Of those, decisions on events that have a historical option… */
   withHistory: number;
@@ -14,14 +14,14 @@ export interface PhaseProgress {
   monthsTotal: number;
 }
 
-export function phaseProgress(world: WorldState, content: ContentBundle): PhaseProgress {
+export function phaseProgress(world: WorldState, content: ContentBundle, role?: string): PhaseProgress {
   const phase = getPhase(content, world.phase);
   let decided = 0;
   let withHistory = 0;
   let followedHistory = 0;
   for (const entry of world.log) {
     const event = findEvent(content, entry.eventId);
-    if (!event || event.phase !== world.phase) continue;
+    if (!event || event.phase !== world.phase || isAnswerId(event.id) || isOthers(event, role)) continue;
     decided++;
     const historical = event.options.find((o) => o.historical);
     if (!historical) continue;
@@ -32,7 +32,7 @@ export function phaseProgress(world: WorldState, content: ContentBundle): PhaseP
     decided,
     withHistory,
     followedHistory,
-    remaining: upcomingEvents(world, content, null, Number.POSITIVE_INFINITY).length,
+    remaining: upcomingEvents(world, content, null, role, Number.POSITIVE_INFINITY).length,
     monthsDone: toIndex(world.date) - toIndex(phase.start),
     monthsTotal: toIndex(phase.end) - toIndex(phase.start),
   };

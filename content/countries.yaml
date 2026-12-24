@@ -1,5 +1,5 @@
 countries:
-  - { id: USA, name: United States, capital: { name: Washington, point: [-77.04, 38.9] } }
+  - { id: USA, name: United States, playable: true, capital: { name: Washington, point: [-77.04, 38.9] } }
   - { id: SUN, name: Soviet Union, renamed: [{ ifFlag: soviet_union_dissolved, name: Russia }, { ifFlag: union_refounded_1992, name: Union of Sovereign States }], capital: { name: Moscow, point: [37.62, 55.75] } }
   - { id: GBR, name: United Kingdom, capital: { name: London, point: [-0.13, 51.5] } }
   - { id: FRA, name: France, capital: { name: Paris, point: [2.35, 48.86] } }

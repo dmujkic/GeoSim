@@ -68,4 +68,17 @@ describe('StartScreen', () => {
     await fixture.whenStable();
     expect(opened).toEqual(['settings', 'about']);
   });
+
+  it('offers the playable countries, and starts as the chosen one', async () => {
+    const { fixture, el, starts, button } = await setup();
+    expect(el.querySelector('.role')).toBeNull();
+    fixture.componentRef.setInput('countries', [{ id: 'USA', name: 'United States', playable: true }, { id: 'SUN', name: 'Soviet Union' }]);
+    await fixture.whenStable();
+    const radios = [...el.querySelectorAll<HTMLInputElement>('.role input')];
+    expect(radios.map((r) => r.checked)).toEqual([true, false]);
+    expect(el.querySelector('.role')?.textContent).toContain('The United States.');
+    radios[1]!.click();
+    button('Begin in September 1945')!.click();
+    expect(starts).toEqual([{ phaseId: 1, mode: 'historical', role: 'USA' }]);
+  });
 });

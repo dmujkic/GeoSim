@@ -78,7 +78,7 @@ export class SaveService {
     await this.refresh();
   }
 
-  create(phase: number, startMode: 'historical' | 'continue', contentVersion: string, previousSaveId?: string): SaveGame {
+  create(phase: number, startMode: 'historical' | 'continue', contentVersion: string, previousSaveId?: string, role?: string): SaveGame {
     const now = new Date().toISOString();
     return {
       format: SAVE_FORMAT,
@@ -88,6 +88,7 @@ export class SaveService {
       phase,
       startMode,
       ...(previousSaveId ? { previousSaveId } : {}),
+      ...(role ? { role } : {}),
       contentVersion,
       choices: [],
       createdAt: now,

@@ -9,7 +9,7 @@ const summary = (saveId: string, phase: number, finished: boolean, problem: stri
   date: '',
   finished,
   problem,
-  continuedBy: 0,
+  decisions: 0, continuedBy: 0,
   otherVersion: false,
 });
 

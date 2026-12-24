@@ -282,6 +282,8 @@ export interface CountryInfo {
   capital?: { name: string; point: [number, number] };
   /** The first phase in which the country exists (default 1). */
   fromPhase?: number;
+  /** A player can choose to decide for this country alone, because it has enough decisions of its own in every phase. */
+  playable?: boolean;
 }
 
 export interface CodexEntry {

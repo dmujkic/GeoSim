@@ -1,5 +1,5 @@
 import { afterNextRender, Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
-import type { ContentBundle, FlagDivergence, IndicatorKey, PhaseLookBack, Step } from '@geosim/engine';
+import { nameInText, type ContentBundle, type DivergentChoice, type FlagDivergence, type IndicatorKey, type PhaseLookBack, type Step } from '@geosim/engine';
 import type { PhaseReport } from '../game/game.service';
 import { formatYearMonth } from '../shared/format';
 import { FamilyTreeView } from './family-tree';
@@ -61,15 +61,18 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
       @if (report().diff.choices.length || report().diff.flags.length) {
         <h2>Where your world went its own way</h2>
         <ul class="divergences">
-          @for (c of report().diff.choices; track c.eventId) {
+          @for (c of own(); track c.eventId) {
             <li>{{ month(c.date) }}: you chose “{{ c.chosenLabel }}”; history chose “{{ c.historicalLabel }}”</li>
+          }
+          @for (c of others(); track c.eventId) {
+            <li>{{ month(c.date) }}: {{ nameOf(c.decider) }} chose “{{ c.chosenLabel }}”; in history it was “{{ c.historicalLabel }}”</li>
           }
           @for (f of report().diff.flags; track f.flag) {
             <li>{{ flagText(f) }}</li>
           }
         </ul>
       } @else {
-        <p>You followed history exactly.</p>
+        <p>{{ role() ? 'Your world followed history exactly.' : 'You followed history exactly.' }}</p>
       }
 
       @if (!persistent()) {
@@ -141,6 +144,8 @@ export class PhaseReportView {
   /** For the family tree; without the content there is none. */
   readonly content = input<ContentBundle | null>(null);
   readonly steps = input<Step[]>([]);
+  /** The one country played, if not every one. */
+  readonly role = input<string | undefined>(undefined);
   readonly continueNext = output<void>();
   readonly replay = output<void>();
   readonly exported = output<void>();
@@ -155,6 +160,15 @@ export class PhaseReportView {
   protected readonly labels = LABELS;
   protected readonly verdicts = VERDICTS;
   protected readonly month = formatYearMonth;
+
+  private readonly byOthers = (c: DivergentChoice) => this.role() !== undefined && c.decider !== undefined && c.decider !== this.role();
+  protected readonly own = computed(() => this.report().diff.choices.filter((c) => !this.byOthers(c)));
+  /** What the other countries did otherwise than in history. */
+  protected readonly others = computed(() => this.report().diff.choices.filter(this.byOthers));
+  protected nameOf(id: string | undefined): string {
+    const country = this.content()?.countries.find((c) => c.id === id);
+    return country ? nameInText(country, { flags: [] }) : (id ?? '');
+  }
 
   protected readonly years = computed(() => {
     const phases = this.report().lookBack ?? [];

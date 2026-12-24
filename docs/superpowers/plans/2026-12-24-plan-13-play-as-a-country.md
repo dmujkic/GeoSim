@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-24:** "the roles idea is not bad, a player could play as a specific country". Shorter games are not wanted; this replaces that proposal of plan 12.
 
-**Status:** draft, waiting for the owner's word. Baseline: `main` at content 0.31.0, 389 events.
+**Status:** 0.32.0 approved by the owner on 2026-12-24; whether other countries follow is decided after it. Baseline: `main` at content 0.31.0, 389 events.
 
 ## Where the game stands (measured on 0.31.0)
 
@@ -49,6 +49,16 @@ So the United States can be played at once. The Soviet Union has long gaps, and 
 | **0.34.0** | The Soviet Union 1945–1972: about 14 new events of history and of changed worlds |
 | **0.35.0** | The Soviet Union and Russia 1973–2011: about 13 new events; playable from 1945 to 2011 |
 | **0.36.0** and later | One more country at a time. Suggested: the United Kingdom (about 30 new events), then China or India. The owner decides the order |
+
+**0.32.0 as built**
+
+- **The start screen asks who the player decides for:** every country (as before) or the United States. A continued world and a repeated phase keep the country, and the save list names it. `playable` in `content/countries.yaml` marks such a country; `content:check` demands five decisions of history in every phase.
+- **"Meanwhile in the world":** up to five decisions of other countries on one page, each with what else could have been done, what really happened and the sources (`reports-panel.ts`).
+- **Answers** (section 4) came along with it. Where a decision clearly changes the relations with the player's country, or starts a war, the player can let it pass, offer talks, protest or cut trade; after a friendly one, help or keep a distance. The answer stands in the save (`answer:…`, `answers.ts`).
+- **The rule** (`others.ts`) compares what an option means for the country here and at the same moment of history. On history's path the others do exactly what they did: 97 of 97 decisions. In worlds of a player who decides at random they do something else in 20 per cent of the cases in the first years and in up to half of them later; with 80 per cent of history's choices, 2 per cent at first and about a third later.
+- **No tilt, measured over 459 games of a player who decides at random:** where the others depart from history or face an event that history never had, they choose force 396 times; drawn by lot it would be about 464. Western countries are at 233 of 233, countries outside the blocs at 163 of 231, because they avoid ruinous wars; no event offers the Eastern ones such a choice. Tension rises by about as much as by lot on every side. Two earlier versions were clearly too peaceful in events that history never had.
+- **Saves:** 91 whole games with answers were rebuilt exactly from their saves (before the last change of the rule, which does not touch saves: they hold what was decided).
+- **The report** tells the player's decisions from those of the others.
 
 New events follow the rules of the earlier plans: sources, "No tilt", two independent readers with a second reading, simulated games, all tests, saves of the last release, and the owner's word before each pull request.
 

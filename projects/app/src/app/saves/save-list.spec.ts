@@ -8,9 +8,9 @@ const save = (saveId: string, choices: number): SaveGame => ({
   choices: Array.from({ length: choices }, () => ({ eventId: 'e', optionId: 'o' })), createdAt: '', updatedAt: '',
 });
 const summaries: SaveSummary[] = [
-  { save: save('a', 1), phaseName: 'The postwar settlement', date: '1945-09', finished: false, problem: null, continuedBy: 2, otherVersion: false },
-  { save: save('b', 2), phaseName: 'The postwar settlement', date: '1946-03', finished: true, problem: null, continuedBy: 0, otherVersion: false },
-  { save: save('c', 1), phaseName: 'The postwar settlement', date: '', finished: false, problem: 'This save no longer matches the game content', continuedBy: 0, otherVersion: false },
+  { save: save('a', 1), decisions: 1, phaseName: 'The postwar settlement', date: '1945-09', finished: false, problem: null, continuedBy: 2, otherVersion: false },
+  { save: save('b', 2), decisions: 2, phaseName: 'The postwar settlement', date: '1946-03', finished: true, problem: null, continuedBy: 0, otherVersion: false },
+  { save: save('c', 1), decisions: 1, phaseName: 'The postwar settlement', date: '', finished: false, problem: 'This save no longer matches the game content', continuedBy: 0, otherVersion: false },
 ];
 
 describe('SaveList', () => {

@@ -49,7 +49,7 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
       }
       <p class="summary">{{ event().summary }}</p>
       @if (event().because; as cause) {
-        <p class="world-note because"><span class="tag">Because of you</span> In {{ cause.date.slice(0, 4) }} you decided: “{{ cause.optionLabel }}” ({{ cause.eventTitle }}). In real history this did not come about.</p>
+        <p class="world-note because"><span class="tag">{{ causeBy() ? 'How it came about' : 'Because of you' }}</span> In {{ cause.date.slice(0, 4) }} {{ causeBy() ?? 'you' }} decided: “{{ cause.optionLabel }}” ({{ cause.eventTitle }}). In real history this did not come about.</p>
       }
       @for (note of notes(); track $index) {
         <p class="world-note"><span class="tag">In your world</span> <app-linked-text [text]="note" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
@@ -159,6 +159,8 @@ export class EventWindow {
   /** What has happened in the world since the last decision, in sentences. */
   readonly meanwhile = input<string[]>([]);
   readonly showHistorical = input(false);
+  /** The country whose decision led here, when it was not the player's own. */
+  readonly causeBy = input<string | null>(null);
   readonly contentVersion = input('');
   readonly chose = output<string>();
   readonly expandedChange = output<boolean>();

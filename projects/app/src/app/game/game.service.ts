@@ -1,5 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import {
+  answerKind,
+  answerTo,
   baselineAt,
   choose as chooseOption,
   compareIndicators,
@@ -13,10 +15,12 @@ import {
   findNextEvent,
   getPhase,
   indicators,
+  isOthers,
   keyDivergences,
   loadTimeline,
   lookBack,
   mapSigns,
+  othersDecide,
   runBaseline,
   worldChanges,
   WORLD_RULES,
@@ -57,7 +61,15 @@ export interface PhaseReport {
   epilogue?: { title: string; text: string }[];
 }
 
-export type GameStatus = 'loading' | 'start' | 'event' | 'result' | 'phase-end';
+/** A decision of another country, for a player who plays only one; with the event in which the player can answer it, if it touches them. */
+export interface OthersReport extends Step {
+  answer?: EventDef;
+}
+
+/** So many decisions of others are reported at once; what comes after them follows on the next page. */
+const REPORTS_AT_ONCE = 5;
+
+export type GameStatus = 'loading' | 'start' | 'reports' | 'event' | 'result' | 'phase-end';
 export type StartMode = SaveGame['startMode'];
 
 /** Why a save could not be resumed as it was (spec §10). */
@@ -87,6 +99,7 @@ export class GameService {
   private readonly _world = signal<WorldState | null>(null);
   private readonly _currentEvent = signal<EventDef | null>(null);
   private readonly _lastResult = signal<ChoiceResult | null>(null);
+  private readonly _reports = signal<OthersReport[]>([]);
   private readonly _save = signal<SaveGame | null>(null);
   /** The world this phase started from; its log length marks where this phase's decisions begin. */
   private readonly _phaseStart = signal<WorldState | null>(null);
@@ -99,13 +112,17 @@ export class GameService {
   readonly world = this._world.asReadonly();
   readonly currentEvent = this._currentEvent.asReadonly();
   readonly lastResult = this._lastResult.asReadonly();
+  readonly reports = this._reports.asReadonly();
   readonly save = this._save.asReadonly();
+  /** The one country the player decides for, or undefined for every one. */
+  readonly role = computed(() => this.save()?.role);
   readonly restoreProblem = this._restoreProblem.asReadonly();
 
   readonly status = computed<GameStatus>(() => {
     if (!this.content()) return 'loading';
     if (!this.world()) return 'start';
     if (this.lastResult()) return 'result';
+    if (this.reports().length) return 'reports';
     if (this.currentEvent()) return 'event';
     return 'phase-end';
   });
@@ -117,7 +134,7 @@ export class GameService {
   });
 
   /** The world to compare with: before the decision while its result is shown, and otherwise as the player last saw it. */
-  readonly previousWorld = computed<WorldState | null>(() => this.lastResult()?.before ?? (this.status() === 'event' ? this._seen() : null));
+  readonly previousWorld = computed<WorldState | null>(() => this.lastResult()?.before ?? (this.status() === 'event' || this.status() === 'reports' ? this._seen() : null));
 
   /** What is new on the map: after a decision its own changes, and at the next event what has happened meanwhile. */
   readonly changes = computed<WorldChange[]>(() => {
@@ -168,7 +185,7 @@ export class GameService {
   readonly progress = computed<PhaseProgress | null>(() => {
     const content = this.content();
     const world = this.world();
-    return content && world ? phaseProgress(world, content) : null;
+    return content && world ? phaseProgress(world, content, this.role()) : null;
   });
 
   /** How far the player's world has drifted from real history at the same date (0–100). */
@@ -191,7 +208,7 @@ export class GameService {
       countries: countryDifferences(world, baseline).map(({ country, values }) => ({ name: this.countries().find((c) => c.id === country)?.name ?? country, values })),
       phaseEnd: getPhase(content, world.phase).end,
       epilogue: epilogue(content, world),
-      ...(this.isLastPhase() ? { lookBack: lookBack(content, world, baseline) } : {}),
+      ...(this.isLastPhase() ? { lookBack: lookBack(content, world, baseline, undefined, this.role()) } : {}),
     };
   });
 
@@ -226,6 +243,7 @@ export class GameService {
     this._world.set(null);
     this._currentEvent.set(null);
     this._lastResult.set(null);
+    this._reports.set([]);
     this._save.set(null);
     this._phaseStart.set(null);
     this._seen.set(null);
@@ -236,7 +254,7 @@ export class GameService {
    * Starts a phase in a new save. 'continue' carries the finished world of the phase before it
    * (status 'phase-end' on phase phaseId - 1); 'historical' starts from the phase's real starting world.
    */
-  startPhase(phaseId: number, mode: StartMode = 'historical'): Promise<void> {
+  startPhase(phaseId: number, mode: StartMode = 'historical', role?: string): Promise<void> {
     const content = this.requireContent();
     let previous: WorldState | undefined;
     let previousSaveId: string | undefined;
@@ -248,9 +266,11 @@ export class GameService {
       }
       previous = world;
       previousSaveId = save.saveId;
+      // A world is played on by the same country.
+      role = save.role;
     }
     const start = createWorld(content, phaseId, previous);
-    const save = this.saves.create(phaseId, mode, content.version, previousSaveId);
+    const save = this.saves.create(phaseId, mode, content.version, previousSaveId, role);
     this.enter(save, start, start);
     this._seen.set(previous ?? null);
     return this.saves.persist(save);
@@ -273,6 +293,23 @@ export class GameService {
     this._lastResult.set(null);
     this._seen.set(world);
     this.advance(world, this.save());
+  }
+
+  /** The player has read what the others decided, and answers some of it (event id → option of the answer). */
+  continueReports(answers: Record<string, string> = {}): Promise<void> {
+    let world = this.world();
+    const reports = this.reports();
+    if (!world || !reports.length) return Promise.resolve();
+    this._seen.set(world);
+    for (const { event, answer } of reports) {
+      const optionId = answers[event.id];
+      if (answer && optionId !== undefined) world = chooseOption(world, answer, optionId);
+    }
+    this._world.set(world);
+    // What the others did now belongs to the save, and so do the answers.
+    const saved = this.autosave();
+    this.advance(world, this.save());
+    return saved;
   }
 
   /** Rebuilds a save. If it no longer fits the content, sets `restoreProblem` and changes nothing else. */
@@ -355,7 +392,7 @@ export class GameService {
     const save = this.save();
     const start = this._phaseStart();
     if (!save || !start) throw new Error('There is no phase to replay');
-    const fresh = this.saves.create(save.phase, save.startMode, content.version, save.previousSaveId);
+    const fresh = this.saves.create(save.phase, save.startMode, content.version, save.previousSaveId, save.role);
     this.enter(fresh, start, start);
     return this.saves.persist(fresh);
   }
@@ -366,7 +403,7 @@ export class GameService {
     this._save.set(save);
     this._phaseStart.set(start);
     this._lastResult.set(null);
-    this._seen.set(null);
+    this._seen.set(this._reports().length ? world : null);
   }
 
   private autosave(): Promise<void> {
@@ -382,8 +419,23 @@ export class GameService {
   private advance(world: WorldState, save: SaveGame | null): void {
     // A save from before the world lived by itself is played on without that, until its phase ends.
     const content = contentFor(this.requireContent(), save ?? { rules: WORLD_RULES });
-    const next = findNextEvent(world, content);
-    if (next) {
+    const role = save?.role;
+    const reports: OthersReport[] = [];
+    let next = findNextEvent(world, content);
+    while (next && isOthers(next.event, role) && reports.length < REPORTS_AT_ONCE) {
+      const step = othersDecide(content, next.world, next.event);
+      // Nothing is open to them: then the player decides after all, as when playing every country.
+      if (!step) break;
+      const kind = answerKind(step.before, step.after, next.event.decider!, role!);
+      reports.push({ ...step, ...(kind ? { answer: answerTo(content, next.event, kind, role!, step.after) } : {}) });
+      next = findNextEvent(step.after, content);
+    }
+    this._reports.set(reports);
+    const last = reports.at(-1);
+    if (last) {
+      this._world.set(last.after);
+      this._currentEvent.set(null);
+    } else if (next) {
       this._world.set(next.world);
       this._currentEvent.set(next.event);
     } else {

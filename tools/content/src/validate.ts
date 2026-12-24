@@ -4,6 +4,9 @@ import { explorePhase } from './explore';
 import { choicesWithoutConsequence } from './impact';
 import { playLiving, validateTemplates, withoutTemplates } from './templates';
 
+/** How many decisions of its own a playable country needs in every phase. */
+const OWN_DECISIONS = 5;
+
 /** All checks, one phase after another. The command line explores the phases on several threads (`exploreAll`). */
 export function validateContent(b: ContentBundle): Issue[] {
   const issues = validateStructure(b);
@@ -158,6 +161,14 @@ export function validateStructure(b: ContentBundle): Issue[] {
   for (const c of b.countries) {
     if (c.fromPhase !== undefined && !b.phases.some((p) => p.id === c.fromPhase)) {
       error(`Country "${c.id}" starts in phase ${c.fromPhase}, which does not exist`);
+    }
+  }
+
+  // Whoever plays one country must have something to decide in every phase, also on history's path.
+  for (const c of b.countries.filter((x) => x.playable)) {
+    for (const p of b.phases) {
+      const own = b.events.filter((e) => e.phase === p.id && e.decider === c.id && e.options.some((o) => o.historical)).length;
+      if (own < OWN_DECISIONS) error(`Country "${c.id}" is playable but has only ${own} decisions of history in phase ${p.id} (at least ${OWN_DECISIONS})`);
     }
   }
 
