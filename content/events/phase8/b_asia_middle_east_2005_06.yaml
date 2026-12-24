@@ -155,6 +155,8 @@ events:
     summary: >-
       In your world the summer of 2000 did not end in a second uprising after a failed summit. Something else came of it. President Bush is asked what America will do about it now.
     inYourWorld:
+      - if: { flag: palestine_one_tap }
+        text: 'One office has owned every well since 1974. It has outlived three constitutions, and is the only thing that America has ever paid for there that still works.'
       - if: { flag: final_talks_continue }
         text: Israelis and Palestinians have gone on talking in small rooms since 2000. They have agreed on eleven of the fourteen chapters. The last three are the ones that matter.
       - if: { flag: israel_drew_line }
@@ -222,7 +224,6 @@ events:
           Twenty-two foreign ministers come, and it takes a morning to seat them. Nothing is signed. But an Israeli and a Saudi are photographed looking at the same map, and both deny it only halfway.
         effects: { relations.ISR:USA: -3, relations.EGY:USA: 12, world.tension: -3 }
         setFlags: [holy_land_saudi_page]
-
   - id: lebanon_2006
     slot: lebanon_2006
     type: anchor
