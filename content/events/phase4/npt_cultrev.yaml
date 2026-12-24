@@ -9,6 +9,8 @@ events:
     title: A treaty against the spread of the bomb
     summary: After years of talks, a treaty to stop the spread of nuclear weapons is ready. Should Washington sign it?
     inYourWorld:
+      - if: { flag: two_promises_1957 }
+        text: 'France could have had a bomb since 1960 and has none, because Washington and Moscow guaranteed its borders. The states without the bomb like to quote it.'
       - if: { flag: warheads_off_1960s }
         text: 'The bombs of both powers lay beside the aircraft for ninety days, with tags on them. The states without the bomb ask why it could not stay that way.'
       - if: { flag: testing_chosen_1963 }
@@ -35,7 +37,7 @@ events:
           ask why they should give it up while the two giants build faster than ever.
     context:
       whyNow: >-
-        By the mid-1960s there were five nuclear powers, or soon would be, and other advanced countries could build bombs
+        By the mid-1960s there were four or five nuclear powers, and other advanced countries could build bombs
         before long. Negotiations began in earnest at Geneva in 1965. American negotiators had to balance
         stopping the spread of the technology against a plan to give Western European allies some control over
         nuclear weapons.

@@ -9,6 +9,8 @@ events:
     title: A ban on nuclear tests
     summary: Washington, Moscow and London are close to a treaty on nuclear tests. How far should it go?
     inYourWorld:
+      - if: { flag: two_promises_1957 }
+        text: 'France has kept its word of 1957 and has no bomb. Its ambassador mentions it at every reception.'
       - if: { flag: u2_apology }
         text: >-
           The first steps toward a test ban were taken at the Paris summit in 1960, after Eisenhower
@@ -29,7 +31,7 @@ events:
       whyNow: >-
         Talks on a comprehensive test ban had begun in 1958, but had foundered on
         verification: the United States and Britain wanted on-site inspections, which the Soviets saw as a ruse
-        for spying. France exploded its first weapon in 1960, and China appeared close to building one.
+        for spying. The number of nuclear powers was growing, and China appeared close to joining them.
       actors: [John F. Kennedy, Nikita Khrushchev]
       background: >-
         Tests in the atmosphere had raised worldwide concern about radioactive fallout and led to activist

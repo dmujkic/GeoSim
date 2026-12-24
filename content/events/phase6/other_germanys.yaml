@@ -122,10 +122,10 @@ events:
       East Germany has voted for unity. In your world West Germany never joined an Atlantic alliance, so
       there is no membership to keep or to give up. Bonn must say where the new Germany will stand.
     inYourWorld:
-      - if: { flag: soviet_half_army_1983 }
-        text: 'Moscow sent half its army home in 1983. The rest of it stands in East Germany and is looking at timetables.'
       - if: { flag: moscow_price_list_1983 }
-        text: 'In 1983 Moscow sent Bonn a list of prices for gas, transit and quiet nights. Kohl has kept it. He says that he knows by now what things cost in Moscow.'
+        text: 'In 1983 Moscow sent Bonn a list of prices for gas, trade and quiet nights. Kohl has kept it. He says that he knows by now what things cost in Moscow.'
+      - if: { flag: soviet_half_army_1983 }
+        text: 'Moscow brought half its soldiers back from Eastern Europe in 1983. The other half is looking at timetables.'
       - if: { flag: trains_to_prague }
         text: 'In the autumn trains full of East Germans left for Prague every hour. In March some of them came back, against the stream, to vote.'
       - if: { flag: gdr_treaty_community_1989 }

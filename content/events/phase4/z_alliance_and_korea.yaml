@@ -9,30 +9,31 @@ events:
     requires: { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }
     title: 'The watch on the Rhine'
     summary: >-
-      Fifty-five thousand British soldiers have stood in West Germany since the war, and no treaty of
-      alliance says why. The pound is weak again. The Chancellor of the Exchequer asks what they are for,
+      Fifty-five thousand British soldiers have stood in West Germany since the war, and no treaty says for how long. The pound is weak again. The Chancellor of the Exchequer asks what they are for,
       and whether anyone would notice if they went home.
     inYourWorld:
+      - if: { flag: france_blocks_german_army }
+        text: 'West Germany still has no soldiers, because France did not want any. If the British go, only policemen are left.'
+      - if: { flag: edc_ratified }
+        text: 'The six countries of the Continent have had a European army since 1954, with Germans in it. The British are its neighbours on the Rhine, and have never joined it.'
+      - if: { flag: western_union_pact }
+        text: 'America is bound to Britain, France and the Low Countries by the small pact of 1949. West Germany is not in it.'
       - if: { flag: european_bomb_1957 }
         text: 'France, West Germany and Italy have a bomb between them. London was not asked at the time and has one of its own. Nobody has decided which of the two protects the Rhine army.'
       - if: { flag: two_promises_1957 }
-        text: 'Since 1958 Washington and Moscow have both guaranteed Western Europe''s borders, on a page and a half. The Treasury has read the page. It says nothing in it about fifty-five thousand Englishmen.'
+        text: 'Since 1958 Washington and Moscow have both guaranteed Western Europe''s borders, on a page and a half. The Treasury has read the page. It says nothing about fifty-five thousand British soldiers.'
       - if: { flag: french_bomb_alone }
         text: 'France has its own bomb, with a circle on the map. London''s officers have asked in Paris whether the Rhine army stands inside the circle. The answer was very polite.'
     context:
       whyNow: >-
-        In your world Western Europe has no common command and no American general at its head. The British
-        soldiers are there because they were there yesterday. Their wages are paid in marks, which London
+        In your world the British soldiers stand under no command but London's, and no American general has a say. They are there because they were there yesterday. Their wages are paid in marks, which London
         has to buy with pounds that nobody wants.
       actors: ['Harold Wilson', 'Ludwig Erhard', 'the soldiers of the Rhine army']
     historiansDebate: >-
-      Economic historians count the cost of the Rhine army among the burdens that weakened the pound. Others
-      answer that the troops were the cheapest way for Britain to be asked its opinion in Europe.
+      Was the army on the Rhine a burden that a weak pound could not carry, or the price for being asked about Europe at all? London never quite decided, and so it stayed and shrank.
     whatHappened: >-
       This did not happen in this form. British troops did stay in West Germany, under the command of the
-      Western alliance, and London and Bonn quarrelled for years about who should pay for them. Under
-      financial pressure London had already reduced the Rhine army in the late 1950s. It stayed, smaller and
-      smaller, until long after the Cold War.
+      Western alliance, and they cost pounds that London did not have. Under financial pressure the Rhine army had already been reduced from 63,500 to 55,000 men in the late 1950s. About 50,000 were still there in 1984. It was dissolved in 1994, and a smaller force stayed on.
     sources:
       - citation: 'Wikipedia, "British Army of the Rhine"'
         url: https://en.wikipedia.org/wiki/British_Army_of_the_Rhine
@@ -46,18 +47,21 @@ events:
         label: 'Bring them home'
         description: 'Two divisions by Christmas, the rest by next summer. The Channel is wide enough.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; cuts of this size were discussed several times.'
+        plausibilityNote: 'Speculative; in history London made the Rhine army smaller to save money, and never brought all of it home.'
         outcomeText: >-
           The bands play, and in Celle and Osnabrück thousands of marriages have to decide where they live.
-          The pound recovers by four cents. Moscow praises the step, and moves nothing. In Bonn the budget
+          The pound recovers, and the Bank of England sleeps. Moscow praises the step, and moves nothing. In Bonn the budget
           for defence passes without a debate for the first time.
         effects: { GBR.economy: 5, GBR.stability: 1, GBR.military: -4, DEU.military: 5, DEU.stability: -4, relations.DEU:GBR: -12, relations.GBR:SUN: 5, world.tension: 0 }
         setFlags: [british_left_the_rhine]
+        branches:
+          - if: { flag: france_blocks_german_army }
+            outcomeText: 'The bands play, and in Celle and Osnabrück thousands of marriages have to decide where they live. The pound recovers. Moscow praises the step, and moves nothing. In Bonn the parliament votes for an army of its own, and does not ask Paris.'
       - id: send_the_bill
         label: 'Let Bonn pay'
         description: 'They stay as long as West Germany pays for them, to the last pair of boots.'
         plausibility: speculative
-        plausibilityNote: 'Speculative in this world; Bonn did pay a part in history.'
+        plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
           Bonn pays, and wishes to see the receipts. An official from the Rhineland finds out how much
           marmalade a regiment eats. The soldiers stay. At the next conference the British delegate speaks a
@@ -68,14 +72,18 @@ events:
         label: 'Put them all under one command'
         description: 'British, French, Dutch and German divisions under a single general, and he changes every two years.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; a common European army had failed in the French parliament in 1954.'
+        plausibilityNote: 'Speculative; in history a common European army failed in the French parliament in 1954.'
         outcomeText: >-
           The first general is a Dutchman, because nobody has anything against him. The orders are given in
           English and complained about in four languages. It takes three years until the radios fit
           together. After that Moscow's maps have a new sign on them, and it is one sign and not four.
         effects: { GBR.economy: -3, FRA.economy: -2, DEU.military: 4, FRA.military: 2, relations.DEU:GBR: 10, relations.DEU:FRA: 8, relations.GBR:SUN: -8, relations.DEU:SUN: -8, world.tension: 3, DEU.stability: 3 }
         setFlags: [western_army_1966]
-
+        branches:
+          - if: { flag: france_blocks_german_army }
+            outcomeText: 'The first general is a Dutchman, because nobody has anything against him. The first Germans in uniform since the war report to him, and Paris consents because he is not one of them. It takes three years until the radios fit together. After that Moscow''s maps have a new sign on them.'
+          - if: { flag: edc_ratified }
+            outcomeText: 'The British divisions come under the European command, and a British general is its next commander. The orders are given in English from now on and complained about in five languages. It takes three years until the radios fit together. After that Moscow''s maps have a new sign on them, and it is one sign and not two.'
   - id: korea_south_1965
     slot: korea_1965
     type: variant
@@ -181,14 +189,16 @@ events:
       signed only after the plan had been dropped.
     whatHappened: >-
       This did not happen. The real treaty was opened for signature on 1 July 1968. It recognises five
-      nuclear powers and forbids all others the bomb. West Germany signed it in 1969. It stored American
-      nuclear weapons but never owned any.
+      nuclear powers and forbids all others the bomb. West Germany ratified it in 1975. American nuclear weapons were stationed there, but it never owned any.
     sources:
+      - citation: 'Wikipedia, "Germany and weapons of mass destruction"'
+        url: https://en.wikipedia.org/wiki/Germany_and_weapons_of_mass_destruction
+        accessed: 2026-12-24
+      - citation: 'Office of the Historian, U.S. Department of State, "The Nuclear Non-Proliferation Treaty (NPT), 1968"'
+        url: https://history.state.gov/milestones/1961-1968/npt
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Treaty on the Non-Proliferation of Nuclear Weapons"'
         url: https://en.wikipedia.org/wiki/Treaty_on_the_Non-Proliferation_of_Nuclear_Weapons
-        accessed: 2026-12-24
-      - citation: 'Wikipedia, "Multilateral Force (NATO)"'
-        url: https://en.wikipedia.org/wiki/Multilateral_Force_(NATO)
         accessed: 2026-12-24
     review: { status: draft }
     options:
@@ -209,19 +219,15 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          Rome agrees at once and Bonn after an election. Paris keeps the laboratory, all the drawings and
-          the largest of the kitchens. Moscow signs with a broad pen. In West Germany the guarantee hangs in
-          a frame in the Chancellery, and once a year somebody asks how many divisions it has.
-        effects: { world.nuclearRisk: -5, world.tension: -3, DEU.military: -4, ITA.military: -2, FRA.military: 2, relations.SUN:USA: 10, relations.FRA:USA: -4, relations.DEU:USA: 6, relations.DEU:SUN: 8, USA.stability: -1 }
+          Rome agrees at once, and Bonn after an election that is fought about nothing else. Paris keeps the laboratory and all the drawings, and does not forgive Washington. Moscow signs with a broad pen. West Germany has an American guarantee now and no say in anything that explodes.
+        effects: { world.nuclearRisk: -5, world.tension: -2, DEU.military: -4, DEU.stability: -3, ITA.military: -2, FRA.military: 2, relations.SUN:USA: 8, relations.FRA:USA: -8, relations.DEU:USA: 3, relations.DEU:SUN: 8, USA.stability: -1 }
         setFlags: [npt_signed, european_bomb_dissolved]
       - id: leave_it
         label: 'Leave it at that'
-        description: 'No treaty is better than one with a lie in its first article.'
+        description: 'Paris, Bonn and Rome are to be offended by nobody. Let the draft rest until something better occurs to somebody.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          The draft goes back into the drawer. In the following years Stockholm, Cairo and Seoul order
-          textbooks. Not all of them build something. The great powers count them on one hand, and after
-          some time begin with the other.
-        effects: { world.nuclearRisk: 5, world.tension: 1, relations.SUN:USA: -5, relations.FRA:USA: 3, USA.stability: 1 }
+          The draft goes back into the drawer. Paris, Bonn and Rome thank Washington for having asked nothing. In the following years Stockholm, Cairo and Tokyo order textbooks, and not all of them build something. In 1974 a shorter treaty is signed after all, by those who had had no bomb in mind anyway.
+        effects: { world.nuclearRisk: 4, world.tension: 0, relations.SUN:USA: -5, relations.FRA:USA: 8, relations.DEU:USA: 6, USA.stability: 1 }
         setFlags: [npt_never_signed]

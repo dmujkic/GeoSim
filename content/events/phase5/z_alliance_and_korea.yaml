@@ -10,21 +10,22 @@ events:
     title: 'Rockets on lorries'
     summary: >-
       The Soviet Union is replacing its old rockets with new ones that stand on lorries, carry three
-      warheads each and reach every city in Western Europe. They cannot reach America. In your world no
-      treaty says that Washington would care. How should Bonn answer?
+      warheads each and reach every city in Western Europe. They cannot reach America. In your world there is no alliance that would have to answer for Bonn. How should Bonn answer?
     inYourWorld:
+      - if: { flag: european_bomb_dissolved }
+        text: 'Bonn gave up its share in a European bomb in 1968, and received an American guarantee in return. Schmidt has had it brought from the archive and read it again. It does not mention lorries.'
+      - if: { flag: british_left_the_rhine }
+        text: 'The British went home from the Rhine ten years ago. Their barracks are schools now. The Germans do the watching themselves.'
+      - if: { flag: western_union_pact }
+        text: 'America is bound to Britain, France and the Low Countries by the small pact of 1949. West Germany is not in it.'
       - if: { flag: npt_sixth_power }
         text: 'By the treaty of 1968 Paris, Bonn and Rome are together a nuclear power, the sixth. On the lorries one can see that Moscow has taken it seriously.'
-      - if: { flag: european_bomb_dissolved }
-        text: 'Bonn gave up its share in a European bomb in 1968, and received an American guarantee in return. It hangs in the Chancellery in a frame. Schmidt has had it taken down and read it again.'
       - if: { flag: bonn_paid_for_the_watch }
         text: 'Bonn has paid for the British soldiers on the Rhine since 1966. Schmidt was good with receipts even then. He would like to know what they do when a lorry stands near Minsk.'
       - if: { flag: western_army_1966 }
         text: 'Western Europe''s divisions have been under one command since 1966. The general of the moment is a Belgian. He has told Bonn that he has everything he needs for a war without rockets.'
-      - if: { all: [{ flag: european_bomb_1957 }, { not: { flag: european_bomb_dissolved } }] }
+      - if: { all: [{ flag: european_bomb_1957 }, { not: { flag: european_bomb_dissolved } }, { not: { flag: npt_sixth_power } }] }
         text: 'There are bombs in Alsace that belong to three governments. Moscow has let it be known that the lorries are meant for them.'
-      - if: { flag: british_left_the_rhine }
-        text: 'The British went home from the Rhine ten years ago. Their barracks are schools now. The West German army has become the largest between Brest and the Elbe.'
       - if: { flag: two_promises_1957 }
         text: 'Moscow has guaranteed Western Europe''s borders since 1958. It says that the lorries do not cross any.'
     context:
@@ -35,7 +36,7 @@ events:
       actors: ['Helmut Schmidt', 'Leonid Brezhnev', 'Valéry Giscard d’Estaing']
     historiansDebate: >-
       Whether the new rockets were meant to put Western Europe under pressure, or were simply the next model
-      in the programme, is still argued about. The Soviet papers known today point to both.
+      in the programme, is still argued about.
     whatHappened: >-
       This did not happen in this form, because West Germany belonged to the Western alliance. Schmidt did
       warn of the new SS-20 missiles in a speech in London on 28 October 1977. Two years later the alliance
@@ -68,21 +69,16 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative; Bonn did sell pipes for gas, without such a condition.'
         outcomeText: >-
-          Brezhnev kisses him on both cheeks and has a number ready. A hundred lorries drive back behind the
-          Urals, with journalists on the roadside. The pipes are delivered on credit. In Paris they say that
-          Bonn has bought its peace, and ask quietly what it cost.
-        effects: { DEU.economy: 2, SUN.economy: 3, relations.DEU:SUN: 14, relations.DEU:FRA: -5, relations.DEU:USA: -6, DEU.alignmentStrength: -8, world.nuclearRisk: -2, world.tension: -3 }
+          Brezhnev kisses him on both cheeks and has a number ready. A hundred lorries drive back behind the Urals, with journalists on the roadside. The pipes are delivered on credit. In the Bundestag half the seats stay empty when he reports. In Paris they say that Bonn has bought its peace, and ask quietly what it cost.
+        effects: { DEU.economy: 2, SUN.economy: 3, relations.DEU:SUN: 14, relations.DEU:FRA: -5, relations.DEU:USA: -6, DEU.alignmentStrength: -8, world.nuclearRisk: -2, world.tension: -3, DEU.stability: -3 }
         setFlags: [bonn_bought_lorries]
       - id: ask_washington
         label: 'Ask Washington after all'
-        description: 'Fly to President Carter and ask for the promise that nobody gave in 1949.'
+        description: 'Fly to President Carter and ask for a promise with soldiers behind it.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
-          Carter listens for two hours and takes notes. The Senate has questions, and after a winter of
-          hearings two squadrons and a letter arrive. The letter says that an attack would be regarded with
-          the gravest concern. In Moscow they have it translated by three people, and get three
-          translations.
+          Carter listens for two hours and takes notes. The Senate has questions, and after a winter of hearings two squadrons and a letter arrive. The letter says that an attack would be regarded with the gravest concern. In Moscow they count the squadrons, and move two regiments back from the border.
         effects: { relations.DEU:USA: 14, relations.DEU:SUN: -6, DEU.alignmentStrength: 8, DEU.stability: 2, USA.stability: -2, world.tension: 2 }
         setFlags: [american_letter_1978]
 

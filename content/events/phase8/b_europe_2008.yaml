@@ -403,6 +403,8 @@ events:
         effects: { GEO.stability: -6, relations.SUN:USA: 8, relations.GEO:USA: -35, relations.GEO:SUN: -15, relations.UKR:USA: -12, relations.POL:USA: -12, world.tension: 0 }
         setFlags: [georgia_traded_2008]
         branches:
+          - if: { flag: georgia_between_blocs }
+            outcomeText: 'Moscow already has this promise from Tbilisi, and now takes it from Washington as well. The tanks go back to the old lines within a week. In Tbilisi they take down a street sign with an American name on it.'
           - { if: { flag: nato_no_2008 }, outcomeText: "Moscow takes the promise a second time, now in writing. The tanks go back to the old lines within a week. In Tbilisi they take down a street sign with an American name on it." }
 
   - id: caucasus_union_2008

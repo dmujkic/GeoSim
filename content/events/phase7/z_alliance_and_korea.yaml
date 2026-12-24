@@ -13,19 +13,19 @@ events:
       alliance that it could join. Germany lies on one side and Russia on the other, as they always have.
       Whom should Warsaw ask?
     inYourWorld:
+      - if: { flag: soviet_half_army_1983 }
+        text: 'Moscow brought half its soldiers back from Eastern Europe in 1983. The officers who were left over have not forgotten it, and some of them sit in the Duma.'
       - if: { flag: colonel_in_chita }
         text: 'The colonel who wrote in 1983 that the West had no alliance has come back from Chita. He is a general and sits in the Duma. He says that he has been right for fourteen years.'
       - if: { flag: moscow_price_list_1983 }
         text: 'In 1983 Moscow sent price lists to Western Europe. In Warsaw one can still buy copies of them, as a warning or as a sample.'
       - if: { flag: western_army_1966 }
         text: 'Western Europe has had a common command since 1966. It was made for the Elbe, and has no maps of the Vistula.'
-      - if: { flag: soviet_half_army_1983 }
-        text: 'Moscow sent half its army home in 1983. The officers who were left over have not forgotten it, and some of them sit in the Duma.'
       - if: { all: [{ flag: european_bomb_1957 }, { not: { flag: european_bomb_dissolved } }] }
         text: 'There is a bomb in Alsace that belongs to Paris, Bonn and Rome. A Polish newspaper has asked whether one can buy shares in it.'
     context:
       whyNow: >-
-        Twice in this century Poland had promises from the West, and twice nobody came in time. The new army
+        In 1939 Poland had promises from the West, and nobody came in time. The new army
         has old tanks and young officers. Prague, Budapest and Vilnius are asking the same question and
         waiting to see what Warsaw does.
       actors: ['Aleksander Kwaśniewski', 'Václav Havel', 'Volker Rühe']
@@ -35,9 +35,14 @@ events:
       world has a chance to find out.
     whatHappened: >-
       This did not happen. The Western alliance invited Poland, Hungary and the Czech Republic at its summit
-      in Madrid in July 1997, and they joined in March 1999. The four states of central Europe had already
-      worked together in the Visegrád Group since 1991, but never as a military alliance.
+      in Madrid in July 1997, and they joined in March 1999. Poland, Hungary and Czechoslovakia had already worked together in the Visegrád Group since 1991, but never as a military alliance.
     sources:
+      - citation: 'Wikipedia, "Intermarium"'
+        url: https://en.wikipedia.org/wiki/Intermarium
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Weimar Triangle"'
+        url: https://en.wikipedia.org/wiki/Weimar_Triangle
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Visegrád Group"'
         url: https://en.wikipedia.org/wiki/Visegr%C3%A1d_Group
         accessed: 2026-12-24
@@ -52,14 +57,16 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative; Józef Piłsudski dreamed of such a league between the seas after the First World War.'
         outcomeText: >-
-          It is signed in the castle in Kraków, and has seven armies and eleven kinds of ammunition. Moscow
+          It is signed in the castle in Kraków, and has an army for every member and eleven kinds of ammunition. Moscow
           laughs about it for a year and then sends an observer. Nobody has promised to come from outside.
-          But whoever wants to go through here will from now on have to ask seven times.
+          But whoever wants to go through here will from now on have to ask at every border.
         effects: { POL.stability: 4, POL.military: 7, POL.economy: -3, HUN.stability: 2, relations.POL:SUN: -14, relations.HUN:POL: 10, world.tension: 2 }
         setFlags: [alliance_between_the_seas]
       - id: with_germany
         label: 'Ask Berlin'
         description: 'A treaty with Germany and France: their soldiers in Poland, and Polish officers in their staffs.'
+        requires: { all: [{ flag: germany_unified }, { not: { flag: united_germany_neutral } }] }
+        unavailableNote: 'In your world there is no united Germany that may send soldiers abroad.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the three countries have met as the Weimar Triangle since 1991.'
         outcomeText: >-
@@ -71,13 +78,12 @@ events:
         setFlags: [germans_guard_poland]
       - id: belong_to_nobody
         label: 'Belong to nobody'
-        description: 'Declare Poland neutral for good, and ask Moscow, Berlin and Washington to sign it.'
+        description: 'Declare Poland neutral for good, and ask Moscow, the Germans and Washington to sign it.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
           All three sign, and each keeps a copy where it can be found. The army is made smaller, and the
-          railways are made better, because now everything goes through Poland. When Moscow and Berlin
-          quarrel, they do it in Warsaw, in a hotel with good beds. Every anniversary of September 1939
+          railways are made better, because now everything goes through Poland. When the Russians and the Germans quarrel, they do it in Warsaw, in a hotel with good beds. Every anniversary of September 1939
           somebody asks how long paper lasts.
         effects: { POL.stability: 2, POL.military: -5, POL.economy: 5, POL.alignmentStrength: -20, relations.POL:SUN: 14, relations.DEU:POL: 4, relations.POL:USA: -4, world.tension: -3 }
         setFlags: [poland_neutral_1997]
