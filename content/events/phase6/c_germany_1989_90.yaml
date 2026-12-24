@@ -110,11 +110,11 @@ events:
         setFlags: [gdr_borders_sealed]
       - id: one_far_gate
         label: 'Open one gate in the south'
-        description: 'Let those who want to leave for good drive out near Schirnding in Bavaria, through a single crossing, and keep the Wall shut.'
+        description: 'Let those who want to leave for good drive out by a single crossing near Schirnding in Bavaria, across a corner of Czechoslovakia, and keep the Wall shut.'
         plausibility: real
         plausibilityNote: 'The Politburo planned such a special crossing at first; the officials who had to write the rules thought it could not be done.'
         outcomeText: >-
-          By the second morning the queue of cars reaches back to Dresden. Bavarian farmers sell soup along the road. In Berlin people come to the Wall and ask why one has to drive three hundred kilometres to cross a street. After six days nobody at the checkpoints has an answer, and the bars go up. In Prague, too, the government is gone before Christmas.
+          By the second morning the queue of cars reaches back to Plauen. Bavarian farmers sell soup along the road. In Berlin people come to the Wall and ask why one has to drive three hundred kilometres to cross a street. After six days nobody at the checkpoints has an answer, and the bars go up. In Prague, too, the government is gone before Christmas.
         effects: { world.tension: -4, DDR.stability: -17, DDR.freedom: 15, DDR.alignmentStrength: -18, SUN.stability: -3, relations.DDR:DEU: 14, relations.SUN:USA: 4 }
         setFlags: [wall_by_schirnding, berlin_wall_open]
         later: [{ in: 1m, effects: { CSK.freedom: 50, CSK.stability: -5, CSK.alignmentStrength: -40 }, setCountry: { CSK: { government: democracy } } }, { in: 20m, setCountry: { CSK: { alignment: west, alignmentStrength: 25 } } }, { in: 4m, effects: { DDR.freedom: 40, DDR.alignmentStrength: -30 }, setCountry: { DDR: { government: democracy } } }]
@@ -132,7 +132,7 @@ events:
       question: may a united Germany stay in NATO? Gorbachev must give an answer.
     inYourWorld:
       - if: { flag: wall_by_schirnding }
-        text: 'Last November East Berlin opened one gate in the far south, and the queue reached back to Dresden. Kohl likes to tell the story. One cannot open a country a little, he says.'
+        text: 'Last November East Berlin opened one gate in the far south, and the queue reached back to Plauen. Kohl likes to tell the story. One cannot open a country a little, he says.'
       - if: { flag: nuclear_talks_1980s }
         text: >-
           The emergency talks that pulled the superpowers back from the nuclear brink in the 1980s left a habit of

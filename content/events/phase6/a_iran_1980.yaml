@@ -35,6 +35,12 @@ events:
       in Iran's internal affairs and agreed to a claims tribunal. The 52 remaining hostages were freed on 20
       January 1981, minutes after Ronald Reagan was sworn in.
     sources:
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1977–1980, Vol. XI, Part 1, Document 250'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v11p1/d250
+        accessed: 2026-12-24
+      - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1977–1980, Vol. XI, Part 1, Document 245'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v11p1/d245
+        accessed: 2026-12-24
       - citation: 'Foreign Relations of the United States, 1977–1980, Volume XXVIII, Department of State Organization and Management, Document 21: Editorial Note'
         url: https://history.state.gov/historicaldocuments/frus1977-80v28/d21
         accessed: 2026-12-22
@@ -82,8 +88,8 @@ events:
       - id: close_the_harbours
         label: 'Close the harbours'
         description: 'Lay mines before Iran''s ports, and say that they will be cleared when the hostages are out.'
-        plausibility: speculative
-        plausibilityNote: 'Speculative; in history Washington threatened several times to interrupt Iran''s trade if the hostages were harmed.'
+        plausibility: real
+        plausibilityNote: 'Carter told his advisers on 7 April that he had leaned towards mining for months; Secretary of State Vance warned that it could cost the hostages their lives.'
         outcomeText: >-
           The mines are laid in two nights, and the tankers turn round. The price of petrol rises in Ohio as well. The students in the embassy divide the hostages among several cities. Nobody has died, and nobody is free. After the new year, with Algeria's help, a price is found, and the mines are swept.
         effects: { USA.stability: -4, USA.economy: -2, IRN.economy: -5, relations.IRN:USA: -8, relations.SUN:USA: -4, world.tension: 4 }

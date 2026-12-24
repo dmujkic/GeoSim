@@ -95,3 +95,12 @@ Two independent readers checked the 55 new options and the sentences in later ev
 - **"What if" that had partly happened.** Chiang's garrisons, Tito's price for the border, the invitation to ambassador Stuart, the rebuke of MacArthur: the notes now say what really happened.
 - **The dead.** Two jokes stood too close to victims (Jinmen, Hungary) and are gone. Dividing Algeria and trying the Great Leap in two provinces cost what they would have cost.
 
+## 0.28.0: a third option, 1973–1998
+
+Two independent readers checked the 67 new options and the sentences in later events that follow from them, 35 and 32 each. 29 options were sound or needed only small changes in wording; the others needed a fix to a fact, a source, a label or an effect, and one was replaced. Both read the corrections again (13 smaller points, corrected in their wording and not read again).
+
+- **History sold as an alternative.** Visas and opening hours at the Wall were what the Politburo really decided on 9 November 1989. The player who chose it would have been told that it was not history.
+- **A real disaster by accident.** An invented bridge in Ohio, "closed since 1967", pointed at the collapse of December 1967 with its many dead.
+- **False claims about real history.** American weapons that brought down the helicopters in Mogadishu; Libya's uranium stolen from Soviet cellars; Pershings at a base without Pershings; an invented court case against a living politician. All are gone.
+- **The game against the text.** Hundreds of thousands of dead missing from the war between Iraq and Iran; Brezhnev still leading beside Gorbachev; a government in office before the vote; treaties whose effects came months too early.
+- **`real` without proof.** Kept where a cited page shows it: mining Iran's harbours, which Carter favoured for months (FRUS), and Moscow's quiet request for help after Chernobyl (FRUS). Taken away for Angola, the People's Congress of 1989 and the guests at the Round Table, among others.

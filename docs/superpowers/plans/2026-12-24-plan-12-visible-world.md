@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-24:** of the five proposals after plan 11, first the visible world, then more options in the older events, then the remaining gaps of "Living history". Short games and goals come later.
 
-**Status:** approved by the owner on 2026-12-24. 0.26.0 is released; 0.27.0 is built. Baseline: `main` at content 0.25.0, 362 events.
+**Status:** approved by the owner on 2026-12-24. 0.26.0 and 0.27.0 are released; 0.28.0 is built. Baseline: `main` at content 0.25.0, 362 events.
 
 ## Where the game stands (measured on 0.25.0)
 
@@ -68,6 +68,14 @@
 - **Checks:** two independent readers and a second reading; see `docs/research/living-events-fact-check.md`.
 - **`content:check` merges worlds that play out alike.** With the new options it took 85 seconds; it takes 45 now. Two worlds that differ only in what a note asks about are played once, and the notes of both are counted. An end of a phase goes on for all ends that no later event or transition can tell from it. The errors and dead ends found are the same; three notes that are reached are now reported as never applying.
 - **History's part** of the events in games with random choices falls a little further (84/57/56/48/48/51/38/39 percent in the eight phases).
+
+**0.28.0 as built**
+
+- **67 events of 1973–1998 that had two options have a third.** With 0.27.0 that makes 122 events. Every event with a real choice now offers at least three ways, except China's decision on Korea in 1950.
+- **Four events keep a single option** (`guatemala_generals_stay`, `korea_olympics_martial_law`, `chile_pinochet_stays`, `pakistan_aid_cut_1990`). They only tell what an earlier decision has led to.
+- **`real` is used only where a cited page shows it.** Several options lost the mark in the checks and say in their note what really happened.
+- **An option that was history in other words** was replaced: the East German Politburo did decide on visas and opening hours. The third way is now the single crossing near Schirnding that it had planned first.
+- **Checks:** two independent readers and a second reading; see `docs/research/living-events-fact-check.md`.
 
 Each release goes through the steps of plan 11: sources, draft, two independent fact-checks with a re-check, simulated games, all tests, saves of the last release, and the owner's word before a pull request.
 

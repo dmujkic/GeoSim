@@ -40,8 +40,11 @@ events:
       address Carter pledged to protect the oil of the Persian Gulf against Soviet encroachment, the Carter
       Doctrine.
     sources:
-      - citation: 'Wikipedia, "Peter Carington, 6th Baron Carrington"'
-        url: https://en.wikipedia.org/wiki/Peter_Carington,_6th_Baron_Carrington
+      - citation: 'Hansard, House of Commons, 16 April 1980, "Afghanistan"'
+        url: https://api.parliament.uk/historic-hansard/commons/1980/apr/16/afghanistan-1
+        accessed: 2026-12-24
+      - citation: 'Hansard, House of Commons, Written Answers, 21 February 1980, "European Community (Council of Foreign Ministers)"'
+        url: https://api.parliament.uk/historic-hansard/written-answers/1980/feb/21/european-community-council-of-foreign
         accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Soviet Invasion of Afghanistan and the U.S. Response, 1978–1980"'
         url: https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan
@@ -102,7 +105,7 @@ events:
         label: 'Offer Moscow a way out'
         description: 'Boycott nothing yet, and propose with the Europeans that Afghanistan be neutral, with guarantees from all its neighbours.'
         plausibility: speculative
-        plausibilityNote: 'Speculative as the only answer; the foreign ministers of Western Europe did propose a neutral Afghanistan that February.'
+        plausibilityNote: 'Speculative as the only answer; Britain did propose a neutral Afghanistan that February, and the foreign ministers of the Nine took the idea up.'
         outcomeText: >-
           Moscow calls the plan unrealistic, and keeps the paper. In Kabul it is not mentioned. The Europeans are pleased with themselves, the Pakistanis want more money, and Carter is called weak by people in both parties. The arms treaty waits in the Senate. The plan goes into a drawer in the Kremlin.
         effects: { world.tension: 0, relations.SUN:USA: -6, USA.stability: -5, relations.PAK:USA: 5, relations.GBR:USA: 3 }
