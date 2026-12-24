@@ -11,7 +11,7 @@ events:
       For forty-three years no German soldier has left the country in your world. Now the Secretary-General of the United Nations has written to Berlin. He needs a battalion that no side is afraid of, for a village on a border far away. The letter says that neutrality must be good for something. Berlin reads it twice.
     inYourWorld:
       - if: { flag: germany_faced_past }
-        text: Germany put its past on trial in the sixties. Both sides in the debate quote the files, and both can.
+        text: The crimes of Germany's past were tried in the sixties. Both sides in the debate quote the files, and both can.
       - if: { flag: germany_forgot }
         text: Germany let the crimes of its past lapse in 1965. Several governments have asked the Secretary-General whether he could find somebody else.
       - if: { flag: neutral_germany_mediates }
@@ -22,18 +22,21 @@ events:
         text: Germany has had a strong army since 1958, and has never used it. The soldiers have begun to wonder what for.
     context:
       whyNow: >-
-        The last few years have shown what happens when the United Nations comes too late or too weak. Austrians and Finns have worn blue helmets for decades. When a camera crew asks people in the streets of Berlin, half of them say never again war, and the other half say never again looking on.
+        The United Nations is asked for soldiers more often every year, and does not always find them in time. Austrians and Finns have worn blue helmets for decades. When a camera crew asks people in the streets of Berlin, half of them say never again war, and the other half say never again looking on.
       actors: [the government in Berlin, Boutros Boutros-Ghali, the mothers of recruits, the generals, the villagers on the border]
     historiansDebate: >-
-      This is a speculative variant. In history the question divided united Germany as well. Did its past forbid German soldiers to go abroad, or oblige them to help where people were being murdered?
+      This is a speculative variant. Did Germany's past forbid its soldiers to go abroad, or oblige them to help where people were being murdered?
     whatHappened: >-
-      In real history united Germany belonged to NATO. Its highest court allowed missions abroad in 1994, if parliament agreed. In 1999 German aircraft took part in NATO's bombing of Yugoslavia.
+      This did not happen: Germany was divided until 1990, and then belonged to NATO. In 1994 its highest court ruled that defence could also mean preventing conflicts and answering crises abroad. In 1999 German aircraft took part in NATO's bombing of Yugoslavia.
     sources:
       - citation: 'Wikipedia, "Bundeswehr"'
         url: https://en.wikipedia.org/wiki/Bundeswehr
         accessed: 2026-12-24
       - citation: 'Wikipedia, "NATO bombing of Yugoslavia"'
         url: https://en.wikipedia.org/wiki/NATO_bombing_of_Yugoslavia
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "United Nations Peacekeeping Force in Cyprus"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Peacekeeping_Force_in_Cyprus
         accessed: 2026-12-24
     review: { status: draft }
     options:
@@ -50,7 +53,7 @@ events:
         label: Send doctors and bridges
         description: No rifles. A hospital, forty engineers, and money for whoever else goes.
         plausibility: speculative
-        plausibilityNote: Speculative; it was in fact Germany's answer to several such requests before 1995.
+        plausibilityNote: Speculative.
         outcomeText: >-
           The hospital has six hundred beds, and all of them are used. The bridge is blown up twice and built three times. The Danes who stand guard in front of it make jokes about it, and stop when they see what is carried in.
         effects: { DEU.stability: 3, DEU.economy: -1, relations.DEU:FRA: 2, world.tension: -1 }
@@ -91,7 +94,7 @@ events:
         A crisis in Asia has frightened lenders all over the world, and factories there buy less oil. The Union's reserves will last for eleven days. The first bank in Moscow has closed its doors, and says that it is for repairs.
       actors: [the leader of the Union, the finance minister, the miners on the bridge, the presidents of the republics, foreign banks]
     historiansDebate: >-
-      This is a speculative variant. In history the state that stood on this bridge was Russia. Many of the reasons were older than Russia, and a Union would have shared them: an economy that sold oil and gas and little else, and a state that could not collect its taxes.
+      This is a speculative variant. In history it was Russia that could not pay. Its miners blocked the Trans-Siberian Railway that spring over unpaid wages. Would a Union have done better? It would have had more taxpayers, and just as cheap oil.
     whatHappened: >-
       In real history Russia devalued the rouble and stopped paying its debts on 17 August 1998. Within weeks the rouble lost about two thirds of its value against the dollar, and many banks collapsed. Cheap oil and the crisis in Asia had emptied the reserves. When the price of oil rose again the economy recovered faster than almost anyone had expected.
     sources:
@@ -107,7 +110,7 @@ events:
         label: Pay the miners, not the banks
         description: Print the wages, stop paying the lenders, and tell both the truth.
         plausibility: real
-        plausibilityNote: Russia stopped paying its debts in August 1998.
+        plausibilityNote: Russia devalued the rouble and stopped paying its debts in August 1998. Paying the miners first with printed money belongs to this world.
         outcomeText: >-
           The miners count their money on the bridge, and by the time they are home it is worth half. But they are home. The lenders shout for a year. Then oil becomes dearer, and they come back with flowers. In the shops there are goods from the Union's own factories, for the first time in a long while, because nobody can afford any others.
         effects: { SUN.economy: -8, SUN.stability: -3, relations.SUN:USA: -8, relations.DEU:SUN: -6 }
@@ -135,30 +138,35 @@ events:
     slot: south_africa_1992
     type: variant
     window: { from: 1992-09, to: 1992-09 }
-    location: { country: ZAF, point: [18.37, -33.81] }
+    location: { country: ZAF, point: [19.0, -33.8] }
     decider: ZAF
     requires: { not: { any: [{ flag: gorbachev_leader }, { flag: soviet_union_dissolved }] } }
     title: The oldest prisoner
     summary: >-
-      The Cold War has not ended in your world, and neither has white rule in South Africa. Nelson Mandela has been a prisoner for thirty years. He is 74, wears a suit, and is brought to see ministers in an official car, and is then brought back. The factories stand still every other month, and the banks abroad have stopped lending. The government must decide what to do with a prisoner who is stronger than it is.
+      No reformer came to power in Moscow in the eighties in your world, and in South Africa white rule has not ended. Nelson Mandela has been a prisoner for thirty years. He is 74, wears a suit, and is brought to see ministers in an official car, and is then brought back. The factories stand still every other month, and the banks abroad have stopped lending. The government must decide what to do with a prisoner who is stronger than it is.
     inYourWorld:
+      - if: { flag: bloc_released_1990 }
+        text: Moscow let Eastern Europe go in 1990. In Pretoria the line against Moscow has become hard to find on the map.
       - if: { flag: sanctions_signed }
         text: Reagan himself signed the American sanctions of 1986. Since then no president in Washington has wanted to be photographed with Pretoria.
       - if: { flag: sanctions_veto_overridden }
         text: Congress passed the American sanctions of 1986 against the president's will. In Pretoria they still hope for a friendlier Congress. It has not come.
     context:
       whyNow: >-
-        For years the government has told its voters and Washington that it was holding a line against Moscow. The line is becoming expensive. Businessmen have flown to Zambia to talk to the banned African National Congress, and have found men in ties who asked about interest rates.
+        For years the government has told its voters and Washington that it was holding a line against Moscow. The line is becoming expensive. Businessmen have gone abroad to talk to the banned African National Congress, and have found men in ties who asked about interest rates.
       actors: [Nelson Mandela, the president in Pretoria, the ANC in exile, the unions, the generals, white voters]
       background: >-
-        The secret talks with Mandela began in the middle of the eighties. The ANC's friends in Moscow give it weapons and scholarships, and the government points to that at every election.
+        The secret talks with Mandela began in the middle of the eighties. The Soviet Union has long supported the ANC, and the government points to that at every election.
     historiansDebate: >-
-      This is a speculative variant. Historians name many reasons for the end of apartheid: the protests, the sanctions, a shrinking economy, and white voters who no longer believed in it. The end of the Cold War was one of them, and perhaps decided only the date. In this world that reason is missing and the others are not.
+      This is a speculative variant. Historians name many reasons for the end of apartheid: the protests, the sanctions, a shrinking economy, and white voters who no longer believed in it. The end of the Cold War was one of them, and perhaps decided only the date. In this world that reason came late or not at all, and the others are all there.
     whatHappened: >-
       In real history F. W. de Klerk lifted the ban on the ANC in February 1990 and released Mandela. The collapse of communism in Eastern Europe had taken away his fear that Moscow would gain from it. In April 1994 all South Africans voted, and Mandela became president.
     sources:
       - citation: 'Office of the Historian, U.S. Department of State, "The End of Apartheid"'
         url: https://history.state.gov/milestones/1989-1992/apartheid
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Nelson Mandela"'
+        url: https://en.wikipedia.org/wiki/Nelson_Mandela
         accessed: 2026-12-24
       - citation: 'Wikipedia, "Negotiations to end apartheid in South Africa"'
         url: https://en.wikipedia.org/wiki/Negotiations_to_end_apartheid_in_South_Africa
@@ -179,26 +187,26 @@ events:
         effects: { ZAF.stability: -4, ZAF.economy: 3, relations.USA:ZAF: 10, world.tension: -2 }
         setFlags: [south_africa_settlement, mandela_freed_late]
         later:
-          - { in: 36m, effects: { ZAF.freedom: 42, ZAF.stability: 8, world.decolonization: 6, relations.GBR:ZAF: 10 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 30 } } }
+          - { in: 36m, effects: { ZAF.freedom: 57, ZAF.stability: 8, world.decolonization: 6, relations.GBR:ZAF: 10 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 30 } } }
       - id: ask_him_to_sign
         label: Release him, if he signs
-        description: He may go home at once, if he renounces violence and leaves politics to others.
+        description: He may go home at once, if he renounces violence. It is the offer of 1985 again.
         plausibility: real
         plausibilityNote: The government made Mandela such an offer in 1985, and he refused.
         outcomeText: >-
-          He reads the paper through and corrects a comma. Then he gives it back unsigned. His daughter reads his reply aloud in a stadium, and it is on the walls of every township by the evening. The government lets a year go by. After that it has to open the gate anyway, and gets nothing for it.
+          He reads the paper through and corrects a comma. Then he gives it back unsigned. As in 1985, his daughter makes his answer public, and it is on the walls of every township by the evening. The government lets a year go by. After that it has to open the gate anyway, and gets nothing for it.
         effects: { ZAF.stability: -8, ZAF.economy: -4, relations.USA:ZAF: -4 }
         setFlags: [mandela_refused_1992]
         later:
-          - { in: 48m, effects: { ZAF.freedom: 40, ZAF.stability: -2, world.decolonization: 6 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 40 } } }
+          - { in: 48m, effects: { ZAF.freedom: 55, ZAF.stability: -2, world.decolonization: 6 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 40 } } }
       - id: hold_the_line
         label: Hold the line
         description: Prolong the state of emergency, and wait until Washington needs an ally again.
         plausibility: speculative
-        plausibilityNote: Speculative for 1992; it was the government's course for most of the 1980s.
+        plausibilityNote: Speculative for 1992; it was the government's course in the second half of the 1980s.
         outcomeText: >-
-          The emergency is prolonged for the seventh time. The minister who announces it forgets to say for how long. Young white men get letters from the army, and buy tickets to London. In the townships there are funerals every Saturday, and every funeral is larger than the last one.
+          The emergency is prolonged once more. The minister who announces it forgets to say for how long. Young white men get letters from the army, and buy tickets to London. In the townships there are funerals every Saturday, and every funeral is larger than the last one.
         effects: { ZAF.stability: -14, ZAF.economy: -10, relations.USA:ZAF: -15, world.tension: 2 }
         setFlags: [apartheid_held_1992]
         later:
-          - { in: 84m, effects: { ZAF.freedom: 34, ZAF.stability: -6, world.decolonization: 5 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 45 } } }
+          - { in: 84m, effects: { ZAF.freedom: 49, ZAF.stability: -6, world.decolonization: 5 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 45 } } }

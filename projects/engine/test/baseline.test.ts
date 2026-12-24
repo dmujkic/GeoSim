@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { runBaseline, baselineAt, divergence, keyDivergences, countryDifferences } from '../src/baseline';
 import { createWorld, replay, endPhase } from '../src/game';
 import { findNextEvent } from '../src/scheduler';
-import { countryName } from '../src/content';
+import { countryCapital, countryName } from '../src/content';
 import { clone } from '../src/state';
 import { makeWorld } from './fixtures';
 import { fixtureContent } from './fixture-content';
@@ -144,5 +144,16 @@ describe('countryName', () => {
     expect(countryName(country, { flags: [] })).toBe('West Germany');
     expect(countryName(country, { flags: ['unified'] })).toBe('United Germany');
     expect(countryName(country, { flags: ['neutral', 'unified'] })).toBe('Germany');
+  });
+});
+
+describe('countryCapital', () => {
+  it('moves with the name where the content says so, and stays otherwise', () => {
+    const berlin = { name: 'Berlin', point: [13.41, 52.52] as [number, number] };
+    const bonn = { name: 'Bonn', point: [7.1, 50.73] as [number, number] };
+    const country = { id: 'DEU', name: 'West Germany', capital: bonn, renamed: [{ ifFlag: 'unified', name: 'Germany', capital: berlin }, { ifFlag: 'other', name: 'Other' }] };
+    expect(countryCapital(country, { flags: [] })).toEqual(bonn);
+    expect(countryCapital(country, { flags: ['unified'] })).toEqual(berlin);
+    expect(countryCapital(country, { flags: ['other'] })).toEqual(bonn);
   });
 });

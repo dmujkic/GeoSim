@@ -1,6 +1,6 @@
 import type { Alignment, Cause, Condition, ContentBundle, CountryInfo, CountryState, Effect, EventDef, OptionDef, TemplateDef, TemplateTrigger, WorldState } from './types';
 import { evaluate } from './conditions';
-import { countryName, getPhase } from './content';
+import { countryCapital, countryName, getPhase } from './content';
 import { applyDue } from './effects';
 import { clamp, compareIds, EngineError, getValue, governmentKind, relationKey } from './state';
 import { fromIndex, toIndex, type YearMonth } from './time';
@@ -132,9 +132,14 @@ type Fill = (text: string) => string;
 
 function filler(content: ContentBundle, binding: Binding, world: WorldState | undefined, history: WorldState | undefined): Fill {
   const info = (id: string | undefined): CountryInfo | undefined => content.countries.find((c) => c.id === id);
+  const place = world ?? history ?? { flags: [] };
+  const seat = (id: string | undefined): string | undefined => {
+    const c = info(id);
+    return c && countryCapital(c, place)?.name;
+  };
   const name = (id: string | undefined): string => {
     const c = info(id);
-    const plain = c ? countryName(c, world ?? history ?? { flags: [] }) : (id ?? '');
+    const plain = c ? countryName(c, place) : (id ?? '');
     return /^(Czech Rep|Union of|United|Soviet Union|Netherlands)/.test(plain) ? `the ${plain}` : plain;
   };
   // The power it leaned on in real history at this date, and the one that is the first power of the other side.
@@ -146,11 +151,11 @@ function filler(content: ContentBundle, binding: Binding, world: WorldState | un
     r: old === 'USA' ? 'SUN' : 'USA',
     side: old === 'USA' ? 'west' : old === 'SUN' ? 'east' : '',
     country: name(binding.c),
-    capital: info(binding.c)?.capital?.name ?? name(binding.c),
+    capital: seat(binding.c) ?? name(binding.c),
     other: name(binding.d),
-    otherCapital: info(binding.d)?.capital?.name ?? name(binding.d),
-    oldCapital: info(old)?.capital?.name ?? '',
-    rivalCapital: info(old === 'USA' ? 'SUN' : 'USA')?.capital?.name ?? '',
+    otherCapital: seat(binding.d) ?? name(binding.d),
+    oldCapital: seat(old) ?? '',
+    rivalCapital: seat(old === 'USA' ? 'SUN' : 'USA') ?? '',
   };
   return (text) =>
     text.replace(/\{(\w+)\}/g, (whole, key: string, at: number) => {
@@ -244,7 +249,8 @@ function build(content: ContentBundle, template: TemplateDef, binding: Binding, 
   const version = world && template.versions?.find((v) => evaluate(fillAll(v.if, fill), world));
   const { phases: _p, countries: _c, pairs: _pairs, because: _b, limit: _l, versions: _v, inPeace: _q, id: _id, ...rest } = template;
   const event = fillAll({ ...rest, ...(version ? { ...(version.title ? { title: version.title } : {}), ...(version.summary ? { summary: version.summary } : {}) } : {}) }, fill);
-  const place = content.countries.find((c) => c.id === binding.c)?.capital?.point;
+  const country = content.countries.find((c) => c.id === binding.c);
+  const place = country && countryCapital(country, world ?? history ?? { flags: [] })?.point;
   return {
     ...event,
     id: livingId(template, binding, phase),

@@ -233,8 +233,8 @@ events:
     summary: >-
       Almost all the states of the world are in Copenhagen to agree on how to slow the warming of the earth. It is the last evening, and there is no agreement. President Obama walks into a room where the leaders of China, India, Brazil and South Africa are already sitting. What will he settle for?
     inYourWorld:
-      - if: { flag: germany_windmills }
-        text: Neutral Germany chose windmills over a pipe. Its delegate shows everyone the bill, and then the same bill five years later.
+      - if: { all: [{ flag: germany_windmills }, { not: { any: [{ flag: baltic_pipe }, { flag: pipe_with_neighbours }] } }] }
+        text: Neutral Germany chose windmills over a pipe. Its delegate shows everyone the first bill, and then the latest one.
       - if: { flag: century_of_aid }
         text: America's great plan of aid is eight years old. The poorest countries have learned to read the small print, and have brought their own lawyers.
       - if: { flag: india_southern_table }
