@@ -8,7 +8,7 @@ events:
     requires: { flag: germany_neutral_1952 }
     title: A pipe under the sea
     summary: >-
-      Neutral Germany buys gas from Moscow, as it buys fish from Norway. Now there is a plan for a second pipe. It would lie on the bottom of the Baltic and pass all the neighbours by. It would be cheaper, and nobody on the way could turn it off. In Warsaw they have understood the second half of that sentence. Berlin must decide this month.
+      Moscow offers neutral Germany a new gas pipe. It would lie on the bottom of the Baltic and pass all the neighbours by. No fees would be due, and nobody on the way could turn it off. In Warsaw they have understood the second half of that sentence. Berlin must decide this month.
     inYourWorld:
       - if: { flag: german_corridor }
         text: Since the eighties nothing with a warhead may fly over Germany. It was agreed over gas as well.
@@ -22,12 +22,12 @@ events:
         text: The Union spends the money that it earns from oil and gas on weapons. Some of them fly past while the pipe is being discussed.
     context:
       whyNow: >-
-        Oil and gas have become dearer every year. Moscow has had disputes about payment with the countries through which the old pipes run. An election is coming in Berlin, and winter after it.
-      actors: [the government in Berlin, the gas company in Moscow, the governments in Warsaw and the Baltic capitals, the owners of windmills, housewives]
+        Oil and gas have become dearer every year. Moscow has had disputes about payment with countries through which its pipes run west. An election is coming in Berlin, and winter after it.
+      actors: [the government in Berlin, the gas company in Moscow, the governments of the countries around the Baltic, the owners of windmills, housewives]
     historiansDebate: >-
-      This is a speculative variant. In history the pipe under the Baltic was called a business by its friends and a weapon by its enemies. After Russia's attack on Ukraine in 2022 few in Germany still called it only a business.
+      This is a speculative variant. In history the pipe under the Baltic was called a business by its friends and a weapon by its enemies. After Russia's invasion of Ukraine in 2022 the European Union made plans to stop buying Russian gas.
     whatHappened: >-
-      In real history Gazprom and two German companies signed an agreement on the pipeline in September 2005. Gerhard Schröder and Vladimir Putin strongly supported it, and Poland and the Baltic states objected. It was opened in 2011. In September 2022 explosions destroyed most of it.
+      This did not happen: Germany was divided until 1990, and then belonged to NATO. In real history Gazprom and two German companies signed an agreement on the pipeline in September 2005. Gerhard Schröder and Vladimir Putin strongly supported it, and Poland and the Baltic states objected. It was opened in 2011. In September 2022 explosions broke three of the four pipes of this pipeline and its newer twin.
     sources:
       - citation: 'Wikipedia, "Nord Stream 1"'
         url: https://en.wikipedia.org/wiki/Nord_Stream_1
@@ -43,22 +43,28 @@ events:
           Divers clear old mines from its path, and some of the mines are German. The gas is cheap and the kitchens are warm. In Warsaw a minister compares it with 1939, and in Berlin people say that he exaggerates. They say it a little too quickly.
         effects: { DEU.economy: 6, SUN.economy: 5, relations.DEU:SUN: 12, relations.DEU:POL: -20, world.tension: 2 }
         setFlags: [baltic_pipe]
+        branches:
+          - if: { var: POL.alignment, eq: east }
+            outcomeText: >-
+              Divers clear old mines from its path, and some of the mines are German. The gas is cheap and the kitchens are warm. In Warsaw, Moscow's ally, nobody says anything in public. The German ambassador is not invited to supper any more.
       - id: through_the_neighbours
         label: Through the neighbours, with their hand on the tap
         description: Build the pipe on land, through Poland and the Baltic countries, and let them own a third of it.
+        requires: { flag: baltic_independent }
+        unavailableNote: The Baltic republics still belong to the Union in your world. There are no governments there to ask.
         plausibility: speculative
-        plausibilityNote: Speculative; a second pipe on land had been one of the plans.
+        plausibilityNote: Speculative; in real history Swedish opposition parties asked for a route on dry land to be examined.
         outcomeText: >-
-          It costs a third more, and in Moscow they are offended. In Warsaw they do not believe it until the first weld. On cold days three governments have to agree on a temperature. They have never talked to each other so much.
+          It costs a third more, and in Moscow they are offended. In Warsaw they do not believe it until the first weld. On cold days five governments have to agree on a temperature. They have never talked to each other so much.
         effects: { DEU.economy: 3, POL.economy: 5, SUN.economy: 3, relations.DEU:POL: 22, relations.DEU:SUN: -4, world.tension: -3 }
         setFlags: [pipe_with_neighbours]
       - id: no_second_pipe
-        label: No second pipe
-        description: Say that one leash is enough, and pay for wind, wool and ships.
+        label: No pipe under the sea
+        description: Say that nobody should hold Germany on a leash, and pay for wind, wool and ships.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          Bread and steel become dearer, and the government loses the election by the price of a heating bill. The next one finds that the windmills are already paid for. After five years a third of the light in Berlin comes from the sea, and flickers only on Christmas Eve.
+          Bread and steel become dearer, and the government loses the next election. The next one finds that the windmills are already paid for. After five years a third of the light in Berlin comes from the sea, and flickers only on Christmas Eve.
         effects: { DEU.economy: -3, DEU.stability: -2, relations.DEU:POL: 10, relations.DEU:SUN: -10 }
         setFlags: [germany_windmills]
 
@@ -73,6 +79,8 @@ events:
     summary: >-
       A schoolteacher in a village behind Kazan has filmed the inside of the district hospital with her telephone. Four million people have watched it by Friday. Nobody gave permission, and nobody could have, because there is no office for it. The Union's leadership has asked an expert to explain the internet. He is twenty-three.
     inYourWorld:
+      - if: { all: [{ flag: prc_proclaimed }, { not: { flag: china_letters_page } }] }
+        text: China has built a wall around its part of the network. In Moscow a study of that wall lies on the table, with a price.
       - if: { flag: union_reformer_1999 }
         text: The reformer from the republics has governed for ten years. He has seen the film, and has asked for the teacher's name in order to thank her. His ministers advise against it.
       - if: { flag: union_general_1999 }
@@ -80,26 +88,29 @@ events:
       - if: { flag: union_policeman_1999 }
         text: The man from the security service has governed for ten years. He knew about the hospital. He had not known that one could simply show it.
       - if: { flag: union_shared_power_1998 }
-        text: Since 1998 the republics have had ministries of their own. The one for health is in Kazan. That is why everyone is looking at Kazan now and not at Moscow, and it is a novelty.
+        text: Since 1998 the republics have had ministries of their own, and Tatarstan insisted on one too. That is why everyone is looking at Kazan now and not at Moscow, and it is a novelty.
       - if: { flag: union_oil_saved }
         text: The oil money has been saved since 2004, a sum with ten zeros. Under the film somebody has written the number, and a question mark.
     context:
       whyNow: >-
-        In two years the number of people with a telephone that can film has grown from thousands to millions. China has built a wall around its part of the network. In Moscow a study of that wall lies on the table, with a price.
+        In two years the number of people with a telephone that can film has grown from thousands to millions.
       actors: [the leadership of the Union, the teacher, the expert, the patients of the district hospital, the presidents of the republics]
     historiansDebate: >-
-      This is a speculative variant. Did the internet weaken states that allow no opposition, or did they learn to use it? Ten years after 2009 the second answer looked stronger than anyone had expected in that year.
+      This is a speculative variant. Did the internet weaken states that allow no opposition, or did they learn to use it? Both answers have been defended since.
     whatHappened: >-
-      This did not happen. In real history the Soviet Union had ended before the internet reached its villages. China began to build what is called its Great Firewall at the end of the 1990s. It blocks foreign sites and has been copied by others.
+      This did not happen. In real history the Soviet Union had ended before the internet reached its villages. China began to build what is called its Great Firewall at the end of the 1990s. It blocks foreign sites. Other states, Russia among them, have since worked with China on similar controls.
     sources:
       - citation: 'Wikipedia, "Great Firewall"'
         url: https://en.wikipedia.org/wiki/Great_Firewall
         accessed: 2026-12-24
+      - citation: 'Wikipedia, "Dissolution of the Soviet Union"'
+        url: https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union
+        accessed: 2026-12-24
     review: { status: draft }
     options:
       - id: build_the_wall
-        label: Build a wall like China's
-        description: Buy the plans, close the exits, and give every village a network of its own.
+        label: Build a wall
+        description: Close the exits, and give every village a network of its own.
         plausibility: speculative
         plausibilityNote: Speculative; other states have copied parts of China's system.
         outcomeText: >-

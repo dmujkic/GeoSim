@@ -11,7 +11,7 @@ events:
       Two armies aim rockets at each other across your neutral Germany, and they would pass overhead in four minutes. At the same time Moscow offers something else: a pipeline from Siberia, with gas for thirty years. German steelworks would make the pipes. Washington says that the gas would be a leash. Berlin has to answer both.
     inYourWorld:
       - if: { flag: germany_faced_past }
-        text: Germany put its past on trial in the sixties. Young people have grown up asking questions, and four hundred thousand of them are in the streets of Berlin asking about the rockets.
+        text: The crimes of Germany's past were tried in the sixties. Young people have grown up with the names, and four hundred thousand of them are in the streets of Berlin asking about the rockets.
       - if: { flag: neutral_germany_border_recognised }
         text: Germany recognised its border with Poland in 1970. The pipe would run through Poland, and Warsaw would earn on every cubic metre.
       - if: { flag: neutral_germany_border_open }
@@ -20,12 +20,12 @@ events:
         text: Germany has half a million soldiers of its own. The generals point out that not one of them can stop a rocket.
     context:
       whyNow: >-
-        The steelworks have no orders, and oil has become dear twice in ten years. Both great powers are building new missiles, and both have asked Berlin which direction it would look in if they flew.
+        The steelworks have no orders, and oil has become dear. Both great powers are building new missiles, and both have asked Berlin which direction it would look in if they flew.
       actors: [the government in Berlin, Leonid Brezhnev, Ronald Reagan, the steelworkers, the peace movement]
     historiansDebate: >-
-      This is a speculative variant. In history the question divided the Western alliance: Washington feared that Europe would depend on Moscow, and the Europeans wanted the contracts and a second source beside the oil states. Which side was right has been asked again since 2022.
+      This is a speculative variant. In history the question divided the Western alliance: Washington feared that Europe would depend on Moscow, and the Europeans wanted the contracts and a second source beside the oil states.
     whatHappened: >-
-      In real history West Germany belonged to NATO, which decided in December 1979 to station new American missiles and to offer talks. At the same time West German, French and other firms helped to build a gas pipeline from Siberia. In December 1981 Washington imposed sanctions against it, and its allies refused to take part.
+      This did not happen: Germany was divided until 1990. West Germany belonged to NATO, which decided in December 1979 to station new American missiles and to offer talks. At the same time West German, French and other firms helped to build a gas pipeline from Siberia. In December 1981 Washington imposed sanctions against it, and its allies refused to take part.
     sources:
       - citation: 'Wikipedia, "Urengoy–Pomary–Uzhhorod pipeline"'
         url: https://en.wikipedia.org/wiki/Urengoy%E2%80%93Pomary%E2%80%93Uzhhorod_pipeline
@@ -48,10 +48,10 @@ events:
         label: Gas, if the rockets go
         description: Offer both sides a bargain. Moscow gets its pipes and Washington its trade, and neither aims through German sky.
         plausibility: speculative
-        plausibilityNote: Speculative; both powers gave up their medium-range missiles by treaty in 1987.
+        plausibilityNote: Speculative; in real history both powers gave up their medium-range missiles by treaty in 1987.
         outcomeText: >-
-          Both refuse at once, which is thought to be a good beginning. The talks go on for three years in a hunting lodge near Potsdam. In the end there is a corridor in which nothing may fly that has a warhead. It is ninety kilometres wide. Children draw it on the pavement.
-        effects: { DEU.economy: 5, SUN.economy: 3, relations.SUN:USA: 10, relations.DEU:SUN: 5, relations.DEU:USA: 4, world.nuclearRisk: -7, world.tension: -6 }
+          Both refuse at once, which is thought to be a good beginning. The talks go on for three years in a hunting lodge near Potsdam. In the end there is an agreement that nothing may fly over Germany that has a warhead. On the maps the forbidden sky is hatched in blue. Children draw it on the pavement.
+        effects: { DEU.economy: 5, SUN.economy: 3, relations.SUN:USA: 5, relations.DEU:SUN: 5, world.nuclearRisk: -4, world.tension: -4 }
         setFlags: [germany_siberian_gas, german_corridor]
       - id: wool_and_windmills
         label: Do without
@@ -60,7 +60,7 @@ events:
         plausibilityNote: Speculative.
         outcomeText: >-
           For two winters the chancellor makes his speeches in a pullover. The steelworks close, and the engineers do think of something. By the nineties strange white windmills stand along the coast. Visitors from Denmark come to look, and point out politely who had them first.
-        effects: { DEU.economy: -4, DEU.stability: 3, relations.DEU:USA: 6, relations.DEU:SUN: -8 }
+        effects: { DEU.economy: -4, DEU.stability: 1, relations.DEU:USA: 6, relations.DEU:SUN: -8 }
         setFlags: [germany_windmills]
 
   - id: beijing_spring_1989
@@ -69,25 +69,25 @@ events:
     window: { from: 1989-05, to: 1989-05 }
     location: { country: CHN, point: [116.4, 39.9] }
     decider: CHN
-    requires: { any: [{ flag: china_kept_maos_course }, { flag: china_wall_summer }, { flag: china_steady }] }
+    requires: { flag: china_kept_maos_course }
     title: Spring in Beijing
     summary: >-
-      China has gone another way in your world, and yet it is spring in Beijing and students are sitting in the great square. There are not so many of them, and they have brought chairs. They want the newspapers to write what everyone knows. The leadership can see them from the window.
+      Mao's heirs have kept to his course in your world, with few foreign firms and hardly any foreign newspapers. And yet it is spring in Beijing and students are sitting in the great square. There are not so many of them, and they have brought chairs. They want the newspapers to write what everyone knows. The leadership can see them from the window.
     inYourWorld:
       - if: { flag: china_wall_summer }
         text: In 1966 Beijing's students covered the walls with criticism for a summer. Some of them are ministers now. They recognise the handwriting.
       - if: { flag: china_steady }
-        text: China did without a great leap and without a cultural revolution. Its leaders have never had to be afraid of students, and are not sure how it is done.
-      - if: { flag: china_kept_maos_course }
-        text: Mao's heirs have kept to his course since 1976. There are no foreign firms in China and hardly any foreign newspapers. Nobody can say how the students found out about the chairs.
+        text: In 1966 the leaders sent the students back to their books, and they went. The leaders are not sure that it will work twice.
+      - if: { flag: gorbachev_leader }
+        text: In Moscow things are being said this year that were unthinkable, and one can hear them on the short wave.
     context:
       whyNow: >-
-        A former party leader who was well liked has died, and people have laid flowers for him. The flowers became a crowd. In Moscow and Budapest things are being said this year that were unthinkable, and one can hear them on the short wave.
+        A former party leader who was well liked has died, and people have laid flowers for him. The flowers became a crowd.
       actors: [the leadership in the government compound, the students with the chairs, their parents, the army in the suburbs]
     historiansDebate: >-
-      This is a speculative variant. In history the protests grew out of ten years of fast reform, with rising prices, corruption and hope. Without that decade there might have been no such crowd, or a later one.
+      This is a speculative variant. In history the protests grew out of ten years of fast reform, with rising prices, corruption and hope, and out of the death of a popular reformer. Where China reformed less, the first three would be weaker. The wish for a freer press might have been there all the same.
     whatHappened: >-
-      In real history the death of Hu Yaobang, a reformer who had been dismissed, brought students to Tiananmen Square in April 1989. Up to a million people filled it in May. On the night of 3 June the army fired its way into the centre. The number of the dead is a state secret; estimates run from several hundred to several thousand.
+      In real history the death of Hu Yaobang, a reformer who had been dismissed, brought students to Tiananmen Square in April 1989. Up to a million people filled it in May. On the night of 3 June the army fired its way into the centre. China's government gave a figure of about 240 dead and suppressed discussion of it. Other estimates run from several hundred to a few thousand.
     sources:
       - citation: 'Wikipedia, "Hu Yaobang"'
         url: https://en.wikipedia.org/wiki/Hu_Yaobang
@@ -120,11 +120,11 @@ events:
         setFlags: [china_exams_1989]
       - id: clear_it
         label: Clear the square
-        description: Send the army in from the suburbs before others bring chairs.
+        description: Send the army in from the suburbs and end the protest by force.
         plausibility: real
         plausibilityNote: This is what China's leaders decided in real history.
         outcomeText: >-
-          The soldiers come from far away, and nobody has told them what they will see. In the morning the square has been washed, and the chairs lie in a heap at the northern gate. Mothers come and look for a certain chair. For years afterwards the date is not to be found in any newspaper.
+          The soldiers come from far away, and nobody has told them what they will see. They shoot. In the morning the square has been washed. Mothers go from hospital to hospital with a photograph. How many were killed is never announced, and for years afterwards the date is not to be found in any newspaper.
         effects: { CHN.stability: -8, CHN.freedom: -10, relations.CHN:USA: -20, world.tension: 4 }
         setFlags: [tiananmen_crackdown]
 
@@ -137,13 +137,13 @@ events:
     requires: { not: { any: [{ flag: gorbachev_leader }, { flag: bloc_released_1990 }, { flag: bloc_round_tables_1990 }] } }
     title: A letter from Ljubljana
     summary: >-
-      The bloc still stands in your world, with Soviet divisions in Hungary, and Yugoslavia has reasons to stay together. But Tito has been dead for eleven years, the debts are enormous, and Slovenia has written a letter. It is very polite. It proposes a divorce, with a list of the furniture. Belgrade must answer.
+      The bloc still stands in your world, and Yugoslavia has reasons to stay together. But Tito has been dead for eleven years, the debts are enormous, and Slovenia has written a letter. It is very polite. It proposes a divorce, with a list of the furniture. Belgrade must answer.
     context:
       whyNow: >-
-        The Slovenes pay more into the common treasury than they get back. In Belgrade Slobodan Milošević has found out how many people come when one speaks of Kosovo. The other republics look at the Soviet tanks across the border, and then at him.
+        The Slovenes pay more into the common treasury than they get back. In Belgrade Slobodan Milošević has found out how many people come when one speaks of Kosovo. The other republics look east, where Moscow still holds its allies, and then at him.
       actors: [the presidency in Belgrade, Slobodan Milošević, the government in Ljubljana, the generals, the party leaders of Croatia and Bosnia]
     historiansDebate: >-
-      This is a speculative variant. Why did Yugoslavia fall apart? Historians name the debts, the rise of nationalism, politicians who used it, and the end of the Cold War, which took away both the threat from the East and the credit from the West. In this world two of these reasons are weaker.
+      This is a speculative variant. Why did Yugoslavia fall apart? Historians name the debts, the rise of nationalism, politicians who used it, and the end of the Cold War, which took away both the threat from the East and the credit from the West. In this world the last reason is weaker. The others are all there, and they were at work before 1989. Yugoslavia might have broken up all the same, only later or in another way.
     whatHappened: >-
       In real history the League of Communists of Yugoslavia broke up in January 1990, when the Slovene delegates walked out of its last congress. Free elections in the republics followed. In June 1991 Slovenia and Croatia declared their independence, and the wars that followed killed more than 130,000 people.
     sources:
@@ -168,14 +168,14 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; Slovenia's own war of independence in 1991 lasted ten days.
         outcomeText: >-
-          The list has nine hundred items, from the navy to the ski jump. The Slovenes leave in October with a small orchestra. The army stays in its barracks, because across the Hungarian border there is another one. In Zagreb and Sarajevo they ask to see the list.
+          The list has nine hundred items, from the navy to the ski jump. The Slovenes leave in October with a small orchestra. The army stays in its barracks, because nobody knows what Moscow would do about a war next door. In Zagreb and Sarajevo they ask to see the list.
         effects: { YUG.stability: 4, YUG.economy: -4, world.tension: -1 }
         setFlags: [yugoslav_loose_federation_talks]
       - id: raise_the_rent
         label: Offer them their own money
         description: Halve what the rich republics pay, let each keep its own schools and police, and let Slovenia have the name of a state.
         plausibility: speculative
-        plausibilityNote: Speculative; a loose federation was proposed in 1990 and 1991 and failed.
+        plausibilityNote: Speculative; a loose federation was proposed in 1990 and failed.
         outcomeText: >-
           Slovenia becomes a state with a seat at the United Nations and a share in the railway. The rest call it a scandal and want the same. Milošević speaks to half a million people in a field, and they cheer. Then it rains, and there is no money for the buses home.
         effects: { YUG.stability: 6, YUG.economy: 2, YUG.freedom: 4, world.tension: -1 }
@@ -186,6 +186,6 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative in this world; the Yugoslav army did move against Slovenia in June 1991.
         outcomeText: >-
-          Slovenia is occupied in three days, and Croatia rises in five. Soviet divisions stand on the Hungarian border and watch with great interest. By the winter there are villages that nobody will ever move back into, and lists of names with a question mark after each.
+          Slovenia is occupied in three days, and Croatia rises in five. By the autumn the army has left Slovenia again, because it is needed in Croatia. Moscow puts its divisions on alert and watches with great interest. By the winter there are villages that nobody will ever move back into, and lists of names with a question mark after each.
         effects: { YUG.stability: -16, YUG.economy: -10, world.tension: 6 }
         setFlags: [yugoslav_wars]

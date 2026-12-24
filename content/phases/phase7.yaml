@@ -63,6 +63,11 @@ transition:
       clearFlags: [soviet_afghan_war]
       setFlags: [soviet_withdrawal_afghanistan]
 
+    # --- Where no reformer came to power in Moscow: white rule in South Africa has not opened up (never in history) ---
+    - if: { not: { any: [{ flag: gorbachev_leader }, { flag: soviet_union_dissolved }] } }
+      effects: { ZAF.freedom: -15 }
+      setCountry: { ZAF: { government: white minority rule } }
+
     # --- Where the Soviet Union survives (never in history) ---
     # Its people are counted without Ukraine, a country of its own in the game: 238.3 million with the Baltic
     # republics, 230.5 without them. Ukraine stays one of its republics.

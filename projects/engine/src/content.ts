@@ -17,3 +17,8 @@ export function getEvent(content: ContentBundle, id: string): EventDef {
 export function countryName(country: CountryInfo, world: Pick<WorldState, 'flags'>): string {
   return country.renamed?.find((r) => world.flags.includes(r.ifFlag))?.name ?? country.name;
 }
+
+/** A country's seat of government in this world: a united Germany is governed from Berlin. */
+export function countryCapital(country: CountryInfo, world: Pick<WorldState, 'flags'>): CountryInfo['capital'] {
+  return country.renamed?.find((r) => world.flags.includes(r.ifFlag))?.capital ?? country.capital;
+}

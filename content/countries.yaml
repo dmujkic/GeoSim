@@ -3,7 +3,7 @@ countries:
   - { id: SUN, name: Soviet Union, renamed: [{ ifFlag: soviet_union_dissolved, name: Russia }, { ifFlag: union_refounded_1992, name: Union of Sovereign States }], capital: { name: Moscow, point: [37.62, 55.75] } }
   - { id: GBR, name: United Kingdom, capital: { name: London, point: [-0.13, 51.5] } }
   - { id: FRA, name: France, capital: { name: Paris, point: [2.35, 48.86] } }
-  - { id: DEU, name: West Germany, renamed: [{ ifFlag: germany_neutral_1952, name: Germany }, { ifFlag: germany_unified, name: Germany }], capital: { name: Bonn, point: [7.1, 50.73] } }
+  - { id: DEU, name: West Germany, renamed: [{ ifFlag: germany_neutral_1952, name: Germany, capital: { name: Berlin, point: [13.41, 52.52] } }, { ifFlag: germany_unified, name: Germany, capital: { name: Berlin, point: [13.41, 52.52] } }], capital: { name: Bonn, point: [7.1, 50.73] } }
   - { id: DDR, name: East Germany, renamed: [{ ifFlag: germany_neutral_1952, name: Eastern Germany }, { ifFlag: germany_unified, name: Eastern Germany }], goneWith: [germany_neutral_1952, germany_unified], capital: { name: East Berlin, point: [13.41, 52.52] } }
   - { id: ITA, name: Italy, capital: { name: Rome, point: [12.5, 41.9] } }
   - { id: NLD, name: Netherlands, capital: { name: The Hague, point: [4.3, 52.08] } }

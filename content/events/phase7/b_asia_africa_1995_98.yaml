@@ -314,7 +314,7 @@ events:
     window: { from: 1997-05, to: 1997-05 }
     location: { country: COD, point: [15.31, -4.32] }
     decider: ZAF
-    requires: { var: COD.government, eq: military rule }
+    requires: { all: [{ var: COD.government, eq: military rule }, { not: { flag: apartheid_held_1992 } }] }
     title: The fall of Mobutu
     summary: >-
       Mobutu Sese Seko has ruled and robbed Zaire for 32 years. Now a rebel army is marching on his capital. South Africa must decide whether to broker an end, back the rebels or prop up

@@ -269,8 +269,8 @@ export interface FlagDef {
 export interface CountryInfo {
   id: string;
   name: string;
-  /** Names it goes by in worlds with a flag (a united Germany is no longer "West Germany"); the first that applies wins. */
-  renamed?: { ifFlag: string; name: string }[];
+  /** Names it goes by in worlds with a flag (a united Germany is no longer "West Germany"); the first that applies wins. A new capital may come with the name. */
+  renamed?: { ifFlag: string; name: string; capital?: { name: string; point: [number, number] } }[];
   /** Flags of worlds in which it has become a part of another country. */
   goneWith?: string[];
   /** Its seat of government, for events that can happen to any country. */

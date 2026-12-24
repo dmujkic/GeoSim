@@ -234,13 +234,15 @@ events:
     summary: >-
       For fifteen years the Union in Moscow had too little of everything. Now a barrel of oil costs more every month, and the treasury is full. The leadership must decide what the money is for.
     inYourWorld:
-      - if: { flag: union_sold_silver }
+      - if: { all: [{ flag: union_sold_silver }, { flag: union_policeman_1999 }] }
+        text: The oil fields were sold to eleven men in 1998. Seven of them are left. They owe everything to the leader, and have his telephone number.
+      - if: { all: [{ flag: union_sold_silver }, { not: { flag: union_policeman_1999 } }] }
         text: The oil fields were sold to eleven men in 1998. They have been asked to come to the Kremlin and to bring the receipts.
       - if: { flag: union_reformer_1999 }
         text: The leader who came from the republics has kept the army small. The republics now ask why the oil money should pass through Moscow at all.
       - if: { flag: union_general_1999 }
         text: The general in the Kremlin has a list. It begins with ships.
-      - if: { flag: union_policeman_1999 }
+      - if: { all: [{ flag: union_policeman_1999 }, { not: { flag: union_sold_silver } }] }
         text: The oil belongs to seven men who owe everything to the leader, and who have his telephone number.
       - if: { flag: union_refounded_1992 }
         text: Most of the oil lies in Siberia and Kazakhstan. The other republics of the smaller union have asked politely how it will be shared.
