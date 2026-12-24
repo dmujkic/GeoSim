@@ -150,7 +150,7 @@ export const phaseSchema = z.strictObject({
 export const manifestSchema = z.strictObject({ version: text });
 export const countriesFileSchema = z.strictObject({ countries: z.array(z.strictObject({ id: code, name: text, renamed: z.array(z.strictObject({ ifFlag: id, name: text, capital: z.strictObject({ name: text, point: z.tuple([z.number(), z.number()]) }).optional() })).min(1).optional(), goneWith: z.array(id).min(1).optional(), capital: z.strictObject({ name: text, point: z.tuple([z.number(), z.number()]) }).optional(), fromPhase: z.number().int().min(1).optional() })).min(1) });
 export const warsFileSchema = z.strictObject({ wars: z.array(z.strictObject({ id, name: text, point: z.tuple([z.number(), z.number()]), flag: id.optional() })).min(1) });
-export const flagsFileSchema = z.strictObject({ flags: z.array(z.strictObject({ id, description: text, fact: z.boolean().optional(), mentions: z.array(text).min(1).optional() })) });
+export const flagsFileSchema = z.strictObject({ flags: z.array(z.strictObject({ id, description: text, fact: z.boolean().optional(), mutes: z.enum(['world.tension', 'world.nuclearRisk']).optional(), mentions: z.array(text).min(1).optional() })) });
 export const codexEntrySchema = z.strictObject({
   id,
   title: text,

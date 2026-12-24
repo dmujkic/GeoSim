@@ -149,6 +149,8 @@ events:
       The leaders of Russia, Ukraine and Belarus have declared that the Soviet Union is ceasing to exist.
       Gorbachev, its president, must decide whether to fight them or to go.
     inYourWorld:
+      - if: { flag: cuba_soviet_garrison }
+        text: 'Forty thousand soldiers are still in Cuba. Nobody has told them which country they belong to.'
       - if: { flag: plotters_flew_to_crimea }
         text: 'In August the plotters stood in Gorbachev''s hall and asked for forgiveness. Since then everyone who comes to see him has wanted something of that kind. The three men from the forest have only telephoned.'
       - if: { flag: us_retrenchment_1980s }

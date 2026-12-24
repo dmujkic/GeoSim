@@ -265,7 +265,7 @@ events:
     window: { from: 1994-01, to: 1994-01 }
     location: { country: UKR, point: [30.52, 50.45] }
     decider: SUN
-    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ not: { flag: soviet_union_dissolved } }, { not: { flag: ukraine_independent } }] }] }
+    requires: { all: [{ not: { flag: soviet_union_dissolved } }, { not: { flag: ukraine_independent } }] }
     title: Ukraine asks to leave
     summary: >-
       Fifty-two million people live in Ukraine, and most of them want to vote on leaving the Union. Moscow must decide whether to let them.
@@ -285,7 +285,7 @@ events:
     context:
       whyNow: >-
         Coal miners are on strike, and people have started to collect signatures for a
-        vote. Many Russians live there too. Nearly two thousand strategic nuclear warheads are on Ukrainian soil.
+        vote. Many Russians live there too. A large part of the Soviet army and its weapons is on Ukrainian soil.
       actors: [Leonid Kravchuk, the Soviet leadership, the popular movement Rukh, the Soviet army]
     historiansDebate: >-
       This is a speculative variant. In March 1991 most voters in Ukraine still supported a renewed Union. In December of that
@@ -323,6 +323,9 @@ events:
         effects: { SUN.stability: -5, SUN.economy: -6, SUN.military: -6, UKR.freedom: 15, UKR.stability: 5, relations.SUN:USA: 10, relations.UKR:USA: 15, world.tension: -2, world.nuclearRisk: -2 }
         setFlags: [ukraine_independent, ukraine_let_go_1994]
         setCountry: { UKR: { government: elected president and parliament, alignment: nonaligned, alignmentStrength: 20 } }
+        branches:
+          - if: { flag: atom_under_control }
+            outcomeText: 'The answer is yes, by a wide margin. The Union loses its granary, its Black Sea ports and its second people. The tanks are shared out by a list of nine hundred pages, and at the new border the guards do not yet have uniforms.'
       - id: special_status
         label: Offer a place of its own
         description: Give Ukraine its own currency, army units and foreign ministry inside the Union.
@@ -336,7 +339,7 @@ events:
         setCountry: { UKR: { government: self-governing Union republic, alignment: nonaligned, alignmentStrength: 40 } }
       - id: forbid
         label: Forbid the vote
-        description: Declare it illegal, arrest the organisers and put the missile bases on alert.
+        description: 'Declare it illegal, arrest the organisers and put the garrisons on alert.'
         plausibility: speculative
         plausibilityNote: Speculative; in real history Soviet troops stormed the television tower in Vilnius in January 1991 against Lithuania's move to independence.
         outcomeText: >-
@@ -344,3 +347,6 @@ events:
           would obey an order at the missile bases tonight.
         effects: { SUN.stability: -8, SUN.freedom: -6, UKR.stability: -12, UKR.freedom: -8, relations.SUN:UKR: -30, relations.SUN:USA: -12, world.tension: 5, world.nuclearRisk: 4 }
         setFlags: [ukraine_vote_forbidden]
+        branches:
+          - if: { flag: atom_under_control }
+            outcomeText: 'People vote anyway, in schools with soldiers at the door. The organisers go to prison and come out as heroes. In Washington nobody can say who would obey an order in the barracks of Kiev tonight.'

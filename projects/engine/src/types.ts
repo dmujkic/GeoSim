@@ -262,6 +262,11 @@ export interface FlagDef {
    * (or its absence), or list it under `regardless`.
    */
   fact?: boolean;
+  /**
+   * A value of the world that loses its cause while this flag is set (the risk of nuclear war where nobody has the bomb): events
+   * that know nothing of the flag cannot raise it. Those that require the flag can, and every event can lower it.
+   */
+  mutes?: 'world.tension' | 'world.nuclearRisk';
   /** Words that show a text takes the fact for granted, e.g. "NATO" for the founding of NATO. Matched exactly, case included, as whole words. */
   mentions?: string[];
 }

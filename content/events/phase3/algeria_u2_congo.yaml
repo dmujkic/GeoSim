@@ -142,6 +142,9 @@ events:
           tentative steps toward a test ban.
         effects: { world.tension: -4, relations.SUN:USA: 10, USA.stability: -4, world.nuclearRisk: -2 }
         setFlags: [u2_apology]
+        branches:
+          - if: { flag: atom_under_control }
+            outcomeText: 'The summit goes ahead. Republicans attack the President for weakness, but Paris produces the first tentative steps toward fewer soldiers in Germany.'
       - id: deny
         label: Stick to the cover story
         description: Keep insisting that the plane was on a weather flight.

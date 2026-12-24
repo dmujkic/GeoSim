@@ -10,10 +10,12 @@ events:
     title: 'A crater in Rajasthan'
     summary: >-
       On an early morning in May the ground rises in the desert of Rajasthan and sinks again. India has
-      exploded an atomic device, the first since Nagasaki. It was peaceful, says Indira Gandhi: one can dig
+      exploded an atomic device, the first for twenty-eight years. It was peaceful, says Indira Gandhi: one can dig
       harbours and canals with it. The Atomic Authority has a rule for this case, and it has never been
       used.
     inYourWorld:
+      - if: { not: { flag: india_partitioned } }
+        text: 'India was never divided. Three groups of provinces have asked who holds the key to the second device.'
       - if: { flag: atom_britain_confessed }
         text: 'In 1957 Britain showed three secret bombs and was praised for it. Delhi has pointed out that it has shown one, and out of doors.'
       - if: { flag: atom_britain_hid_it }
@@ -23,8 +25,7 @@ events:
     context:
       whyNow: >-
         For twenty-five years nobody has broken the great prohibition openly. India never signed the treaty,
-        because it had been made by others. China is massing its army in Tibet and is said to have bought
-        graphite. Forty governments are watching what the crater will cost.
+        because it had been made by others. China is said to have bought graphite, and nobody knows what for. Forty governments are watching what the crater will cost.
       actors: ['Indira Gandhi', 'Henry Kissinger', 'the board of the Atomic Authority']
     historiansDebate: >-
       Can a prohibition last if it is made by those who had the weapon first? Indian diplomats called the

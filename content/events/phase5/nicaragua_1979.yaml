@@ -7,6 +7,8 @@ events:
     title: Somoza's fall
     summary: Sandinista guerrillas and the moderate opposition have formed a provisional government. Somoza, long an American ally, is losing his war. How should Washington shape what comes next?
     inYourWorld:
+      - if: { flag: cuba_soviet_garrison }
+        text: 'Soviet soldiers have been in Cuba since 1962. In Washington they have looked up how far it is from there to Nicaragua.'
       - if: { flag: canal_shared }
         text: 'Panama has had half of its canal since 1977, and no date for the rest. General Torrijos is bored with committees. He is sending the rebels in Nicaragua rifles.'
       - if: { flag: chile_voted_1973 }

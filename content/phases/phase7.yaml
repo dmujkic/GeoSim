@@ -383,6 +383,17 @@ epilogue:
       - if: { flag: east_timor_kept }
         text: >-
           Indonesia still holds East Timor and still fights there. Few governments accept that the ballot is void, and none has forgotten it, and the soldiers who are sent there no longer tell their mothers.
+  - title: The atom
+    texts:
+      - if: { flag: atom_authority_armed }
+        text: >-
+          The Atomic Authority has bombs of its own. Its inspectors have asked who inspects them, and are waiting for an answer.
+      - if: { flag: atom_boxes_paid }
+        text: >-
+          The boxes still leave Yongbyon, and the tankers still leave Inchon.
+      - if: { flag: atom_thirty_flags }
+        text: >-
+          The thirty armies went home in the autumn of 1994. The letter with two sentences hangs in Vienna.
   - title: Palestine
     texts:
       - if: { flag: palestine_one_state_1993 }

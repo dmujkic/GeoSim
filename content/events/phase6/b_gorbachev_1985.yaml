@@ -155,4 +155,6 @@ events:
           In the first summer there are tomatoes in Leningrad, at a price. The police do not know whether to arrest the man who sells them or to queue. The old men in the ministries queue. Nothing appears in the newspapers. The missiles are still built, and they still cost more than all the tomatoes bring in.
         effects: { SUN.economy: 3, SUN.stability: -1, SUN.freedom: -1, world.tension: 1 }
         setFlags: [soviet_tomatoes]
-
+        branches:
+          - if: { flag: atom_under_control }
+            outcomeText: 'In the first summer there are tomatoes in Leningrad, at a price. The police do not know whether to arrest the man who sells them or to queue. The old men in the ministries queue. Nothing appears in the newspapers. The tanks are still built, and they still cost more than all the tomatoes bring in.'

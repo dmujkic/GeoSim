@@ -74,8 +74,7 @@ events:
         setFlags: [us_tax_cut_1966]
       - id: arms
         label: Outbuild the Soviets
-        description: >-
-          Spend it on missiles, submarines and the race to the Moon.
+        description: 'Spend it on weapons, ships and the race to the Moon.'
         plausibility: speculative
         plausibilityNote: >-
           Speculative; in real history Ackley expected in July 1965 that added defence spending
@@ -85,3 +84,6 @@ events:
           new launchers and orders more of its own.
         effects: { USA.military: 1, USA.economy: 2, world.nuclearRisk: 4, world.tension: 4, SUN.economy: -3, relations.SUN:USA: -6 }
         setFlags: [us_arms_drive_1966]
+        branches:
+          - if: { flag: atom_under_control }
+            outcomeText: 'Tank works open in Ohio, and the Moon rocket stays on schedule. Moscow counts the new divisions and calls up more of its own.'

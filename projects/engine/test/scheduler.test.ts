@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { eligibleAt, resolveSlots, findNextEvent } from '../src/scheduler';
+import { asHere, eligibleAt, resolveSlots, findNextEvent } from '../src/scheduler';
 import { getPhase, getEvent } from '../src/content';
 import { makeWorld } from './fixtures';
 import { fixtureContent, makeEvent } from './fixture-content';
@@ -83,5 +83,30 @@ describe('findNextEvent', () => {
     const w = makeWorld({ firedEvents: ['occupation_policy'] });
     w.countries.DEU.stability = 10;
     expect(findNextEvent(w, fixtureContent)?.event.id).toBe('stability_crisis_deu');
+  });
+});
+
+describe('asHere', () => {
+  const content = { flags: [{ id: 'no_bombs', description: 'Nobody has the bomb', mutes: 'world.nuclearRisk' as const }] };
+  const event = makeEvent({ id: 'crisis' });
+  event.options[0] = {
+    ...event.options[0]!,
+    effects: { 'world.nuclearRisk': 5, 'world.tension': 4 },
+    later: [{ in: '2m', effects: { 'world.nuclearRisk': 3, 'USA.stability': 1 } }],
+    branches: [{ if: { flag: 'x' }, effects: { 'world.nuclearRisk': -2 } }, { if: { flag: 'y' }, effects: { 'world.nuclearRisk': 7 } }],
+  };
+
+  it('leaves events alone while the flag is not set', () => {
+    expect(asHere(event, makeWorld(), content)).toBe(event);
+  });
+  it('drops only the rise of the muted value, also later and in branches', () => {
+    const option = asHere(event, makeWorld({ flags: ['no_bombs'] }), content).options[0]!;
+    expect(option.effects).toEqual({ 'world.tension': 4 });
+    expect(option.later![0]!.effects).toEqual({ 'USA.stability': 1 });
+    expect(option.branches!.map((b) => b.effects)).toEqual([{ 'world.nuclearRisk': -2 }, {}]);
+  });
+  it('lets an event written for that world raise the value', () => {
+    const own = { ...event, requires: { flag: 'no_bombs' } };
+    expect(asHere(own, makeWorld({ flags: ['no_bombs'] }), content).options[0]!.effects).toEqual({ 'world.nuclearRisk': 5, 'world.tension': 4 });
   });
 });

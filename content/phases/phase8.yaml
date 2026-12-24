@@ -583,6 +583,12 @@ epilogue:
           Twelve inspections a year were agreed on in Paris in 1960. For as long as they lasted, the inspectors found earthquakes and one tractor factory. Science is grateful to them.
   - title: The atom
     texts:
+      - if: { all: [{ flag: atom_authority_armed }, { any: [{ flag: atom_for_ever }, { flag: atom_reformed }] }] }
+        text: >-
+          No country has nuclear weapons. The Authority has some, under a blue flag, and only its board knows how many.
+      - if: { all: [{ flag: atom_authority_armed }, { flag: atom_treaty_ran_out }] }
+        text: >-
+          The Authority was closed in 2010. What became of its bombs is in a file, and nobody can say who has the file.
       - if: { flag: atom_for_ever }
         text: >-
           Nobody has nuclear weapons. The treaty on the atom has no date any more. The inspectors go on travelling, and hardly anybody knows their names.

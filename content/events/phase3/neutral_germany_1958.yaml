@@ -5,16 +5,13 @@ events:
     window: { from: 1958-11, to: 1958-11 }
     location: { country: DEU, point: [13.4, 52.52] }
     decider: DEU
-    requires: { all: [{ not: { flag: atom_under_control } }, { flag: germany_neutral_1952 }] }
+    requires: { flag: germany_neutral_1952 }
     title: The country in the middle
     summary: >-
-      In your world Germany has been united and neutral since 1952. Poland now proposes a Central Europe
-      without nuclear weapons. How should Berlin guard its neutrality?
+      In your world Germany has been united and neutral since 1952. Its neighbours want to know what kind of army it will have. How should Berlin guard its neutrality?
     context:
       whyNow: >-
-        In this world the occupying armies have gone home, and Germany belongs to no bloc. Poland's
-        Foreign Minister, Adam Rapacki, wants a zone in Central Europe where no one may make or keep
-        nuclear weapons. Germany's neighbours, East and West, are watching what kind of army it builds
+        In this world the occupying armies have gone home, and Germany belongs to no bloc. Poland's Foreign Minister, Adam Rapacki, wants a zone in Central Europe with few weapons and foreign inspectors. Germany's neighbours, East and West, are watching what kind of army it builds
         and whom it trades with.
       actors: [Adam Rapacki, the German government, Nikita Khrushchev]
       background: >-
@@ -42,10 +39,25 @@ events:
     codexLinks: [nikita_khrushchev]
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (what-if worlds of the polish pass)." }
     options:
+      - id: lean_west
+        label: Stay out of alliances, but trade with the West
+        description: >-
+          Keep a small army, leave the Polish plan unanswered, and tie the economy to Western
+          Europe.
+        plausibility: speculative
+        plausibilityNote: >-
+          Speculative; neutral Austria too stayed out of alliances but kept up trade across the Cold
+          War divide.
+        outcomeText: >-
+          German machines and cars fill Western markets, and the country grows rich. Moscow
+          complains that neutrality is becoming a word, but does no more than complain.
+        effects: { world.tension: 1, DEU.economy: 6, DDR.economy: 6, FRA.economy: 2, relations.DEU:USA: 6, relations.DEU:SUN: -5 }
+        setFlags: [neutral_germany_leans_west]
       - id: join_zone
         label: Join the zone without nuclear weapons
-        description: >-
-          Accept the Polish plan, and with it inspections on German soil.
+        description: 'Accept the Polish plan for a zone without nuclear weapons, and with it inspections on German soil.'
+        requires: { not: { flag: atom_under_control } }
+        unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
         plausibilityNote: >-
           Speculative; in real history West Germany strongly opposed the plan.
@@ -67,17 +79,3 @@ events:
           against all comers. In Warsaw, Prague and Paris people count its divisions.
         effects: { world.tension: 4, DEU.military: 12, DEU.economy: -3, relations.DEU:SUN: -8, relations.DEU:FRA: -8, POL.stability: -3 }
         setFlags: [germany_armed_neutrality]
-      - id: lean_west
-        label: Stay out of alliances, but trade with the West
-        description: >-
-          Keep a small army, leave the Polish plan unanswered, and tie the economy to Western
-          Europe.
-        plausibility: speculative
-        plausibilityNote: >-
-          Speculative; neutral Austria too stayed out of alliances but kept up trade across the Cold
-          War divide.
-        outcomeText: >-
-          German machines and cars fill Western markets, and the country grows rich. Moscow
-          complains that neutrality is becoming a word, but does no more than complain.
-        effects: { world.tension: 1, DEU.economy: 6, DDR.economy: 6, FRA.economy: 2, relations.DEU:USA: 6, relations.DEU:SUN: -5 }
-        setFlags: [neutral_germany_leans_west]

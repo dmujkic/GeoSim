@@ -6,7 +6,7 @@ events:
     window: { from: 1983-11, to: 1983-11 }
     location: { country: DEU, point: [9.68, 50.55] }
     decider: USA
-    requires: { all: [{ flag: atom_under_control }, { flag: germany_divided }] }
+    requires: { all: [{ flag: atom_under_control }, { flag: germany_divided }, { flag: nato_founded }] }
     title: 'The largest manoeuvre'
     summary: >-
       Every autumn both sides rehearse the war in Germany. This year six hundred thousand men are taking
@@ -14,6 +14,8 @@ events:
       tank regiment has lost its way in the fog and is standing in a village near Fulda. In your world there
       is nothing that would make a war unthinkable. What does Reagan order?
     inYourWorld:
+      - if: { flag: cuba_sea_closed }
+        text: 'In 1962 a Soviet cruiser and an American destroyer went down off Cuba, because each had expected the other to stop. Both admirals'' reports are read again tonight.'
       - if: { flag: soviet_army_to_the_fields }
         text: 'Khrushchev sent a million soldiers to the fields in 1963. His successors have fetched them back, and their sons as well.'
       - if: { flag: soldiers_counted_1963 }
@@ -92,7 +94,7 @@ events:
     window: { from: 1986-10, to: 1986-10 }
     location: { country: USA, point: [-21.93, 64.15] }
     decider: USA
-    requires: { all: [{ flag: atom_under_control }, { flag: gorbachev_leader }] }
+    requires: { all: [{ flag: atom_under_control }, { flag: gorbachev_leader }, { flag: germany_divided }, { flag: nato_founded }] }
     title: 'A house in the wind'
     summary: >-
       In a white house by the sea in Reykjavík Reagan and Gorbachev are talking about tanks. There have been

@@ -86,7 +86,7 @@ events:
     window: { from: 1962-10, to: 1962-10 }
     location: { country: CUB, point: [-79.5, 21.8] }
     decider: USA
-    requires: { all: [{ flag: atom_under_control }, { flag: castro_cuba }] }
+    requires: { all: [{ flag: atom_under_control }, { flag: castro_cuba }, { any: [{ not: { flag: cuba_trade_kept } }, { flag: cuba_driven_east }] }] }
     title: 'Forty thousand guests'
     summary: >-
       Aerial photographs show tents, tanks and rows of green trousers on washing lines in Cuba. Forty
@@ -94,13 +94,15 @@ events:
       forbids it. There are no atomic bombs in your world that could stop anyone from doing something
       foolish. What does Kennedy do?
     inYourWorld:
-      - if: { flag: atom_british_key }
+      - if: { flag: atom_island }
         text: 'The keepers of the last three bombs have doubled the guard on their island. They come from seven countries, and four of these have soldiers on one side or the other.'
+      - if: { flag: atom_british_key }
+        text: 'A British officer guards the last atomic bombs. He has asked for a second lock.'
       - if: { flag: atom_britain_hid_it }
         text: 'Under a tarpaulin in Berkshire lie the parts of three bombs. The Prime Minister has had the tarpaulin lifted, and has not told Washington.'
     context:
       whyNow: >-
-        Khrushchev has promised Castro that there will be no second landing. In Miami the hotels are full of
+        Khrushchev has promised Castro that nobody will land in Cuba. In Miami the hotels are full of
         generals. In Washington two groups speak at once: one says that an army is not a missile, and the
         other that it has been a long time since anything could be started so easily.
       actors: ['John F. Kennedy', 'Nikita Khrushchev', 'Fidel Castro']

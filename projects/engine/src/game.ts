@@ -2,7 +2,7 @@ import type { ContentBundle, EventDef, OptionDef, WorldState } from './types';
 import { applyEffect, scheduleLater } from './effects';
 import { findEvent, isLivingId, passMonths } from './living';
 import { compareYM } from './time';
-import { findNextEvent } from './scheduler';
+import { asHere, findNextEvent } from './scheduler';
 import { getPhase } from './content';
 import { evaluate } from './conditions';
 import { clone, EngineError, parsePath } from './state';
@@ -181,7 +181,8 @@ export function replay(content: ContentBundle, start: WorldState, choices: Choic
     const choice = choices[i] as Choice;
     const next = findNextEvent(w, content);
     if (trust && next?.event.id !== choice.eventId) {
-      const event = findEvent(content, choice.eventId);
+      const known = findEvent(content, choice.eventId);
+      const event = known && asHere(known, w, content);
       const option = event?.options.find((o) => o.id === choice.optionId);
       if (event && option && event.phase === w.phase && !w.firedEvents.includes(event.id)) {
         // An event is decided when its time comes; one that is late already is decided now.

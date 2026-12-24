@@ -6,6 +6,9 @@ events:
     decider: SUN
     title: Chernobyl
     summary: A reactor has exploded at the Chernobyl nuclear power plant in Soviet Ukraine, and radiation alarms are ringing in Sweden. What should Moscow tell its people and the world?
+    inYourWorld:
+      - if: { flag: atom_under_control }
+        text: 'An inspector of the Atomic Authority has lived beside the plant for years. He has seen the roof, and his telephone has been out of order since Saturday.'
     context:
       whyNow: >-
         Reactor No. 4 at Chernobyl exploded at 01:23 on 26 April 1986. The neighbouring town of Pripyat was
