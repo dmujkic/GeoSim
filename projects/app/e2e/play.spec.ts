@@ -268,7 +268,8 @@ async function followHistoryToReport(page: Page): Promise<void> {
     if (await others.isVisible()) {
       const before = await page.locator('.reports-panel').textContent();
       await page.locator('.reports-panel').getByRole('button', { name: 'Continue', exact: true }).click();
-      await expect.poll(async () => ((await page.locator('.reports-panel').count()) ? page.locator('.reports-panel').textContent() : '')).not.toBe(before);
+      // Read in one step: a panel that goes away between a check and a read would be waited for until the test times out.
+      await expect.poll(async () => (await page.locator('.reports-panel').allTextContents()).join()).not.toBe(before);
       continue;
     }
     await page.locator('button.option', { has: page.locator('.historical') }).click();
