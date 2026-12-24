@@ -17,6 +17,11 @@ transition:
   # A decade of growth in Asia and in Central Europe's new democracies.
   effects: { IND.economy: 8, KOR.economy: 25, TWN.economy: 12, VNM.economy: 8, CHL.economy: 8, world.decolonization: 2 }
   conditional:
+    # A united Korea counts the people of both halves (never in history).
+    - if: { flag: korea_unified_north }
+      setCountry: { PRK: { population: 71.5 } }
+    - if: { flag: korea_unified_south }
+      setCountry: { KOR: { population: 71.5 } }
     # Undivided India counts the people of Pakistan and Bangladesh as its own (never in history).
     - if: { flag: india_united }
       setCountry: { IND: { population: 1399.7 } }
@@ -566,7 +571,7 @@ epilogue:
     texts:
       - if: { flag: tests_ended_for_good }
         text: >-
-          Nobody has tested a nuclear weapon by treaty since 1963, apart from those who never signed. The inspectors still travel twelve times a year. The youngest of them have never seen anything but earthquakes, and hope that it stays so.
+          None of the countries that signed the treaty of 1963 has tested a nuclear weapon since. The inspectors still travel twelve times a year. The youngest of them have never seen anything but earthquakes, and hope that it stays so.
       - if: { flag: mothers_received_1963 }
         text: >-
           In a cellar in St. Louis lie the milk teeth of children who are grandparents today. They are sorted by year of birth. One can see from them when the rain became only rain again.

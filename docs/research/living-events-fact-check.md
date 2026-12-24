@@ -57,3 +57,21 @@ Two agents, one for the four events of a neutral Germany, one for the other five
 **Told more plainly:** the order to clear the square in Beijing now says that people were shot.
 
 **An older mistake found on the way:** a united Germany was governed from Berlin in the texts and from Bonn in the list of countries.
+
+## 0.24.0: the silent years of India and Korea, and five more causes
+
+Two agents, one for the causes, one for India and Korea. Both read the corrected texts again; the second reading left nineteen points, corrected in the checkers' wording and not read again.
+
+| An event of history now needs | Verdict |
+|---|---|
+| Lebanon 1958: the nationalisation of the Suez Canal | defensible; the quarrel over a second term was Lebanon's own, and the text says so |
+| The U-2 incident: no softer tone after Sputnik | weak as drafted (it claimed a cooperation in space that the game does not have); now the president keeps the planes on the ground before the summit, and the text says that this might not have happened |
+| The test ban of 1963: the crisis over Cuba | defensible; the same treaty had been offered before the crisis |
+| Helsinki 1975: the treaties of Bonn with the East | defensible; the talks had begun before |
+| SALT II: SALT I | stretched; the text says that a delay might have ended a year later |
+
+**Contradictions between events, corrected:** nuclear tests that go on after a promise to end them; a summit in Reykjavík about a treaty that does not exist; a famine that raised the economy; a united Korea with half its people.
+
+**Named now:** the murder of thousands of Sikhs in November 1984, beside an invented event that resembles it.
+
+**An older mistake found on the way:** an undivided India was never made independent.

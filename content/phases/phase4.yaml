@@ -16,6 +16,11 @@ transition:
     FRA: { nuclear: true }
     PAK: { government: military rule }
   conditional:
+    # A united Korea counts the people of both halves (never in history).
+    - if: { flag: korea_unified_north }
+      setCountry: { PRK: { population: 38.5 } }
+    - if: { flag: korea_unified_south }
+      setCountry: { KOR: { population: 38.5 } }
     # Undivided India counts the people of Pakistan and Bangladesh as its own (never in history).
     - if: { flag: india_united }
       setCountry: { IND: { population: 574 } }

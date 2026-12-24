@@ -127,7 +127,7 @@ events:
           Washington glare at each other across the Yalu.
         effects: { PRK.stability: -30, KOR.stability: 10, CHN.stability: 2, world.tension: 2, relations.CHN:USA: -10 }
         setFlags: [korea_unified_south]
-        setCountry: { PRK: { alignment: west, alignmentStrength: 30, government: republic } }
+        setCountry: { PRK: { alignment: west, alignmentStrength: 30, government: republic }, KOR: { population: 28 } }
         later:
           - { in: 3m, endWar: korean_war, effects: { world.tension: -2 } }
   - id: macarthur_dismissal

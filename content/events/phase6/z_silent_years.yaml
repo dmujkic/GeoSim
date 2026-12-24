@@ -8,7 +8,7 @@ events:
     requires: { not: { flag: india_partitioned } }
     title: The prime minister from Lahore
     summary: >-
-      More than nine hundred million people live in your undivided India, and they have voted. For the first time since 1947 the Congress party cannot govern alone. The second largest party comes from the west, and most of its members are Muslims. It would join a government, if it may name the prime minister. In Delhi some people are afraid, and others are counting seats. Congress must give its answer by Sunday.
+      More than nine hundred million people live in your undivided India, and they have voted. For the first time since independence the Congress party cannot govern alone. The second largest party comes from the west, and most of its members are Muslims. It would join a government, if it may name the prime minister. In Delhi some people are afraid, and others are counting seats. Congress must give its answer by Sunday.
     inYourWorld:
       - if: { flag: bengal_terms_1971 }
         text: Bengal has had five of its six points since 1971. Its members of parliament would vote for the man from Lahore, and have a seventh point with them.
@@ -36,7 +36,7 @@ events:
       - citation: 'Wikipedia, "1946 Cabinet Mission to India"'
         url: https://en.wikipedia.org/wiki/1946_Cabinet_Mission_to_India
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: accept_the_man
         label: Accept him
@@ -62,7 +62,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
-          The warning works in the way that such warnings do. In the winter mobs move through quarters in four cities with lists of names. Congress wins the second election. The ministers visit the burnt streets with handkerchiefs before their faces, and nobody there gives them a chair.
+          The warning works in the way that such warnings do. In the winter mobs move through quarters in four cities with lists of names, and hundreds of people are murdered. Congress wins the second election. The ministers visit the burnt streets with handkerchiefs before their faces, and nobody there gives them a chair.
         effects: { IND.stability: -13, IND.freedom: -5, IND.economy: -4, world.tension: 2 }
         setFlags: [india_winter_of_lists]
 
@@ -106,7 +106,7 @@ events:
       - citation: 'Wikipedia, "13th World Festival of Youth and Students"'
         url: https://en.wikipedia.org/wiki/13th_World_Festival_of_Youth_and_Students
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: let_it_run
         label: Let the torch run

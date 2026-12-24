@@ -19,6 +19,11 @@ transition:
     EGY: { government: republic, alignment: nonaligned, alignmentStrength: 30 }
     TUR: { government: democracy }
   conditional:
+    # A united Korea counts the people of both halves (never in history).
+    - if: { flag: korea_unified_north }
+      setCountry: { PRK: { population: 31.8 } }
+    - if: { flag: korea_unified_south }
+      setCountry: { KOR: { population: 31.8 } }
     # Undivided India counts the people of Pakistan and Bangladesh as its own (never in history).
     - if: { flag: india_united }
       setCountry: { IND: { population: 486 } }
