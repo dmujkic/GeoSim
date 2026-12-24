@@ -66,6 +66,15 @@ Example, for a player who asked for a UN trusteeship in Palestine in 1947:
 - **After a decision** "How it went on in history" can be opened instead of a list of titles.
 - **Known limit:** some branches hold events that have little to do with each other (the Berlin Wall and the division of Czechoslovakia). They stand there because the decision did rule them out in this world.
 
+**0.34.0 as built**
+
+- **"How it came to this"** before an event and **"What came of it later in history"** after a decision use the same links (`before`), so they always agree. An event of history names up to three earlier ones that led to it; where more than three followed, `ledTo` picks the three that weigh most.
+- **In the player's own world** (`cameBefore` in `projects/engine/src/context.ts`) the player's decision stands where it was another one than history's. If an earlier event did not come, what led to it takes its place. Events that history never had name the decisions that made them possible; 21 have links of their own.
+- **Nothing is given away:** `toldBy` leaves out sentences of the short texts that name a year or month still to come.
+- **54 encyclopedia entries** (53 people and the Khmer Rouge) and **backgrounds** for the 14 events of history that had none.
+- **Not done:** backgrounds for events that history never had. "How it came to this" explains many of them; which ones still need more should show in playing.
+- **Open:** the older 167 encyclopedia entries were not read again for the rule that crimes and victims are named alike for everyone.
+
 Later, as the owner likes: aims for a country and more playable countries (plan 13), answers of their own for important moments.
 
 ## Risks

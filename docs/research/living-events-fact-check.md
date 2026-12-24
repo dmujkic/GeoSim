@@ -151,3 +151,11 @@ Two independent readers read all 208 short texts: one for truth, one for fairnes
 - **An old mistake found on the way:** the event of 1967 gave 413,000 displaced Palestinians. The scholarly range is 280,000 to 325,000.
 - **Unexplained names** (the Contras, the Mau Mau, the Khmer Rouge, the FLN) are explained in a few words.
 
+## 0.34.0: how it came to this, people and backgrounds
+
+Two independent readers: one for the 54 new encyclopedia entries and the 14 backgrounds, against their sources; one for the links between events. Neither knew of the other. Their corrections were taken over almost always in their words; the most sensitive claims about living people were checked once more at the source. The corrected texts were not read again by the two.
+
+- **Links (174 of 229 sound).** One "cause" came after its effect (Able Archer and the missile vote). Some were parallels, not causes (Rwanda and Darfur, Bandung and the killings in Indonesia), and some named only one side's part (the Taliban without the American arming of the insurgents, China's bomb without the American threats of 1955).
+- **People (25 of 54 sound).** One entry was out of date. Twenty-one left out what weighs against a person (Gwangju, Abu Ghraib, Afshar, the camps in Vietnam, Qana, Gujarat, the KGB's psychiatric hospitals), although others were not spared. All are now measured alike, with numbers where the sources give them.
+- **Backgrounds (6 of 14 sound).** Three were false in worlds in which the player had decided otherwise before. One stated as a fact what was disputed in court.
+
