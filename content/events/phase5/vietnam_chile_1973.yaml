@@ -70,6 +70,17 @@ events:
         endWar: vietnam_war
         startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 10000 }
         setFlags: [paris_accords, paris_rejected_by_saigon]
+      - id: council_in_saigon
+        label: 'Sign, and share a table in Saigon'
+        description: 'Accept the agreement, and really set up the council with the Viet Cong that it describes.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; the agreement provided for a council of reconciliation, and it was never set up.'
+        outcomeText: >-
+          The council meets in a former casino. The Viet Cong send a lawyer and a poet, and the generals send people who report on both. It does not agree on anything. But for a year each side knows where the other one has lunch, and in some provinces the shooting stops for the harvest.
+        effects: { USA.stability: 5, world.tension: -5, RVN.stability: -4, RVN.freedom: 4, relations.CHN:USA: 3, relations.SUN:USA: 3 }
+        setFlags: [saigon_council_1973, paris_accords]
+        startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 10000 }
+        endWar: vietnam_war
 
   - id: chile_coup_1973
     slot: chile_1973
@@ -105,6 +116,9 @@ events:
       regime's reported violations of human rights. In June 1975 Pinochet announced there would be no future
       elections.
     sources:
+      - citation: 'Wikipedia, "United States intervention in Chile"'
+        url: https://en.wikipedia.org/wiki/United_States_intervention_in_Chile
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Allende Years and the Pinochet Coup, 1969–1973"'
         url: https://history.state.gov/milestones/1969-1976/allende
         accessed: 2026-12-22
@@ -143,3 +157,14 @@ events:
         effects: { CHL.freedom: -28, relations.CHL:USA: 15 }
         setFlags: [chile_junta_distanced]
         setCountry: { CHL: { government: military junta, alignment: west, alignmentStrength: 40 } }
+      - id: open_the_gates
+        label: 'Stop the money, open the gates'
+        description: 'Give the junta no aid, and let people who are hunted into the American embassy.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; other embassies in Santiago did take in thousands, and Congress limited aid to the junta from 1974 on.'
+        outcomeText: >-
+          On the first evening forty people sleep on the carpets of the embassy, and after a week four hundred. In the stadium others are tortured and shot, and the ambassador reads out their names every morning at the ministry. The generals are offended. More than two thousand people are killed all the same in the first years. But some four hundred are not.
+        effects: { CHL.freedom: -28, CHL.economy: -3, relations.CHL:USA: 2, USA.stability: 1 }
+        setFlags: [chile_embassy_opened, chile_junta_distanced]
+        setCountry: { CHL: { government: "military junta", alignment: west, alignmentStrength: 40 } }
+

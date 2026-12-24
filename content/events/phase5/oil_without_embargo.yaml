@@ -12,6 +12,8 @@ events:
       their strength. Their December meeting has more than doubled the price of a barrel. How should
       Washington respond?
     inYourWorld:
+      - if: { flag: weapons_fetched_1973 }
+        text: 'Israel fetched its American weapons itself in October, in airliners with painted tails. The Arab producers know it. They have put the crates on the bill, without mentioning them.'
       - if: { flag: yom_kippur_no_airlift }
         text: >-
           Washington held back its weapons when Egypt and Syria attacked Israel in October, so the

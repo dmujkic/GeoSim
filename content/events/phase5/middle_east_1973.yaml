@@ -35,6 +35,9 @@ events:
       Council called for a ceasefire on 22 October. The airlift led Arab oil producers to embargo shipments to
       the United States.
     sources:
+      - citation: 'Wikipedia, "Operation Nickel Grass"'
+        url: https://en.wikipedia.org/wiki/Operation_Nickel_Grass
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The 1973 Arab-Israeli War"'
         url: https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973
         accessed: 2026-12-22
@@ -72,6 +75,15 @@ events:
           armies hold ground across the canal, and Israel feels abandoned.
         effects: { world.tension: 2, relations.EGY:USA: 5, ISR.stability: -10, relations.ISR:USA: -20 }
         setFlags: [yom_kippur_war, yom_kippur_no_airlift]
+      - id: come_and_fetch_it
+        label: 'Sell the weapons, not the flight'
+        description: 'Give Israel what it asks for, but only in its own aircraft, with the numbers on the tails painted over.'
+        plausibility: real
+        plausibilityNote: 'In the first days Kissinger did let Israel''s airline fetch supplies from a naval base in Virginia.'
+        outcomeText: >-
+          At night Israeli airliners without seats stand on a naval base in Virginia and are loaded with crates. It is too little and too slow, and the front in the Sinai is held with what is left. The Arab producers know everything after three days. But there is nothing to photograph, and their ministers only raise the price.
+        effects: { world.tension: 3, relations.EGY:USA: -3, ISR.military: 1, ISR.stability: -4, relations.ISR:USA: -8 }
+        setFlags: [weapons_fetched_1973, yom_kippur_war]
 
   - id: october_alert
     type: echo
@@ -100,6 +112,9 @@ events:
       when the Security Council called for a ceasefire, a return to the positions of 22 October and UN
       peacekeepers; Israel accepted.
     sources:
+      - citation: 'Wikipedia, "Yom Kippur War"'
+        url: https://en.wikipedia.org/wiki/Yom_Kippur_War
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The 1973 Arab-Israeli War"'
         url: https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973
         accessed: 2026-12-22
@@ -127,6 +142,15 @@ events:
           Middle East, and Israel and Washington's critics are furious.
         effects: { world.tension: -3, relations.SUN:USA: 5, relations.EGY:SUN: 15, relations.ISR:USA: -15 }
         setFlags: [joint_force_egypt]
+      - id: bread_for_the_army
+        label: 'No alert: open the road'
+        description: 'Answer Brezhnev by letter, and make Israel let food and water through to the surrounded Egyptian army.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative without the alert; in history Washington did both, and Kissinger told Israel that destroying the surrounded army was no option.'
+        outcomeText: >-
+          The first lorries with water pass the Israeli lines on the second morning. The drivers are Egyptians, the officer who waves them through is an Israeli, and neither looks at the other. Brezhnev reads the letter, and keeps his paratroopers at home. In Jerusalem they say that America has saved the wrong army.
+        effects: { world.tension: -1, relations.EGY:USA: 12, relations.ISR:USA: -10, relations.SUN:USA: 3, ISR.stability: -2 }
+        setFlags: [third_army_fed]
 
   - id: oil_embargo
     slot: oil_1973
@@ -166,6 +190,9 @@ events:
       with Egypt, Syria and Israel at the same time; after the first Egyptian–Israeli disengagement agreement of
       January 1974, the embargo was lifted in March 1974.
     sources:
+      - citation: 'Wikipedia, "1973 oil crisis"'
+        url: https://en.wikipedia.org/wiki/1973_oil_crisis
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "Oil Embargo, 1973–1974"'
         url: https://history.state.gov/milestones/1969-1976/oil-embargo
         accessed: 2026-12-22
@@ -195,3 +222,13 @@ events:
           The allies hesitate, each seeking its own deal. The embargo lasts longer, and the recession bites deeper.
         effects: { USA.economy: -10, GBR.economy: -4, FRA.economy: -4, JPN.economy: -6, world.tension: 1, relations.ISR:USA: 5 }
         setFlags: [consumers_front]
+      - id: ration_it
+        label: 'Ration the petrol'
+        description: 'So many gallons a week for everyone, with coupons, until the tankers come again.'
+        plausibility: real
+        plausibilityNote: 'Rationing was prepared, and the coupons were printed; they were never used.'
+        outcomeText: >-
+          The coupons carry George Washington's face and can be bought on the second day in every bar in New Jersey. But the queues at the pumps grow shorter. Families drive to church together. In Riyadh they had expected Americans to do many things, and sharing was not one of them.
+        effects: { USA.economy: -4, USA.stability: -5, world.tension: -1, relations.EGY:USA: 5, relations.ISR:USA: 2 }
+        setFlags: [petrol_rationed_1973]
+

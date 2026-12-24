@@ -11,6 +11,8 @@ events:
       In secret, near Oslo, Israelis and envoys of the Palestine Liberation Organization have written an agreement. Prime
       Minister Rabin must decide whether to recognise the organisation Israel has always refused to talk to.
     inYourWorld:
+      - if: { flag: sinai_peace_only }
+        text: 'The peace of 1979 was about sand, and the Palestinians were mentioned only in a speech. The two men who have met in Norway have written the word at the top of the page.'
       - if: { not: { flag: egypt_israel_peace } }
         text: Israel has no peace treaty with any Arab state. If this is signed, its first step to peace with an Arab people will be with the Palestinians.
       - if: { flag: geneva_revived }

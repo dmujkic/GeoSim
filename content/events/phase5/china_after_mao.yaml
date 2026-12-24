@@ -139,6 +139,9 @@ events:
       three allies arrested on 6 October. Deng Xiaoping, dismissed that April, returned in 1977 and
       became China's real leader at the end of 1978.
     sources:
+      - citation: 'Wikipedia, "Special economic zones of China"'
+        url: https://en.wikipedia.org/wiki/Special_economic_zones_of_China
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, Foreign Relations of the United States, 1969–1976, Vol. XVIII, Document 148 (CIA paper, "The Foreign Policies of China''s Successor Leadership", June 1976)'
         url: https://history.state.gov/historicaldocuments/frus1969-76v18/d148
         accessed: 2026-12-23
@@ -178,3 +181,13 @@ events:
           more than calm.
         effects: { CHN.stability: 4, CHN.economy: -1 }
         setFlags: [china_kept_maos_course]
+      - id: one_town_first
+        label: 'Open one town'
+        description: 'Let foreigners build factories in a single fishing town on the border with Hong Kong, behind a fence.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; the first special zones were set up in 1980, Shenzhen among them.'
+        outcomeText: >-
+          The fence is meant to keep people out, and soon it is there to keep them from all coming at once. In the town they work at night. Old comrades travel there to be shocked, and come home with a pocket calculator. In the rest of the country one still queues for soap.
+        effects: { CHN.economy: 4, CHN.stability: 1, CHN.freedom: 1, relations.CHN:USA: 3 }
+        setFlags: [china_one_town_first]
+

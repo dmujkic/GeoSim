@@ -79,6 +79,16 @@ events:
         setFlags: [hostage_talks_only]
         later:
           - { in: 9m, clearFlags: [hostage_crisis], setFlags: [hostages_freed], effects: { USA.stability: 3, relations.IRN:USA: 8 } }
+      - id: close_the_harbours
+        label: 'Close the harbours'
+        description: 'Lay mines before Iran''s ports, and say that they will be cleared when the hostages are out.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; mining the harbours was among the measures that the White House considered.'
+        outcomeText: >-
+          The mines are laid in two nights, and the tankers turn round. The price of petrol rises in Ohio as well. The students in the embassy hang a map of the Gulf on the wall and divide the hostages among several cities. Nobody has died, and nobody is free. After the new year, with Algeria's help, a price is found.
+        effects: { USA.stability: -4, USA.economy: -3, IRN.economy: -6, relations.IRN:USA: -8, relations.SUN:USA: -4, world.tension: 4 }
+        setFlags: [iran_harbours_mined]
+        later: [{ in: 9m, clearFlags: [hostage_crisis], setFlags: [hostages_freed], effects: { USA.stability: 3, "relations.IRN:USA": 8 } }]
 
   - id: iran_iraq_war_1980
     type: anchor
@@ -89,6 +99,10 @@ events:
     title: Iraq invades Iran
     summary: Saddam Hussein's army has crossed into Iran. Saudi Arabia, fearing Iranian air attacks, wants American help. Can Washington stay neutral and still protect the Gulf's oil?
     inYourWorld:
+      - if: { flag: iran_harbours_mined }
+        text: 'American mines have lain before Iran''s harbours since spring. Saddam Hussein has counted the ships that no longer arrive. He thinks that he knows how long Iran can hold out.'
+      - if: { flag: shah_treated_in_mexico }
+        text: 'The Shah was treated in Mexico by American doctors and never came to New York. Tehran has complained about the doctors. It has left the embassy alone.'
       - if: { flag: hostage_talks_only }
         text: >-
           Carter never sent a rescue mission to Iran in your world, and Cyrus Vance is still Secretary of State.
@@ -130,6 +144,9 @@ events:
       September. Iraq seized more than 25,900 square kilometres of Iranian territory by early December, but
       Iranians rallied around their country, and the short war Saddam planned became a long one.
     sources:
+      - citation: 'Wikipedia, "United Nations Security Council Resolution 479"'
+        url: https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_479
+        accessed: 2026-12-24
       - citation: 'Foreign Relations of the United States, 1977–1980, Volume XVIII, Middle East Region; Arabian Peninsula, Document 220: Summary of Conclusions of a Special Coordination Committee Meeting, 27 September 1980'
         url: https://history.state.gov/historicaldocuments/frus1977-80v18/d220
         accessed: 2026-12-22
@@ -169,3 +186,14 @@ events:
         effects: { world.tension: 2, IRN.stability: -5, IRN.economy: -5, IRQ.economy: -5, relations.IRN:IRQ: -30, relations.IRN:USA: 3 }
         startWar: { id: iran_iraq_war, sides: [[IRQ], [IRN]], casualties: 100000 }
         setFlags: [gulf_strict_neutrality]
+      - id: name_the_attacker
+        label: 'Say who attacked'
+        description: 'Move in the Security Council that Iraq go back behind the border, hostages or not.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in history the Council called on both sides to stop, and did not ask Iraq to go back.'
+        outcomeText: >-
+          The resolution is passed with three abstentions. It says the word aggression, and Iraq's ambassador leaves the hall. The war goes on. In Tehran a ruler of mullahs has been defended by the Great Satan, and the newspapers do not know how to print it. They print it on page four.
+        effects: { world.tension: 1, IRN.stability: -4, IRN.economy: -5, IRQ.economy: -6, relations.IRN:IRQ: -30, relations.IRQ:USA: -15, relations.IRN:USA: 6, USA.stability: -3 }
+        setFlags: [iraq_named_aggressor]
+        startWar: { id: iran_iraq_war, sides: [[IRQ], [IRN]], casualties: 100000 }
+

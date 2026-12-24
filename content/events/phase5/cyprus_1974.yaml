@@ -64,3 +64,14 @@ events:
         effects: { GRC.stability: -8, GRC.freedom: 25, relations.GRC:TUR: -10, relations.TUR:USA: 5 }
         setFlags: [cyprus_diplomacy]
         setCountry: { GRC: { government: democracy } }
+      - id: land_with_london
+        label: 'Land together with the British'
+        description: 'Fly to London and ask Britain, the other guarantor, to restore the lawful government with Turkish and British troops.'
+        plausibility: real
+        plausibilityNote: 'Prime Minister Ecevit did ask Britain for joint action, and Britain declined.'
+        outcomeText: >-
+          London thinks it over for a night and says yes, with a face like a dentist's patient. The British come from their bases on the island, and the Turks by sea. The colonels' man in Nicosia resigns before lunch. Makarios returns. Then the two armies stand there, and nobody has written down when they will leave.
+        effects: { GRC.stability: -12, GRC.freedom: 30, relations.GRC:TUR: -12, relations.GBR:TUR: 8, GBR.stability: -2, TUR.stability: 1, world.tension: 1 }
+        setFlags: [cyprus_landed_together]
+        setCountry: { GRC: { government: democracy } }
+

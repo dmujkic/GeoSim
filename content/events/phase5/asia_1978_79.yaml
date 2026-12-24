@@ -8,6 +8,9 @@ events:
     requires: { not: { flag: daoud_backed } }
     title: Revolution in Kabul
     summary: Communist soldiers have killed President Daoud and his family, and Nur Muhammad Taraki rules in Kabul. Should Washington recognise the new regime?
+    inYourWorld:
+      - if: { flag: shah_paid_kabul }
+        text: 'The Shah''s railway to Kabul was never finished. The surveyors'' posts stand in a line across the desert. The new rulers have announced that Afghanistan will need nobody''s railway.'
     context:
       whyNow: >-
         On 28 April 1978 soldiers of the Khalq faction of the People's Democratic Party of Afghanistan stormed the
@@ -57,6 +60,16 @@ events:
         effects: { relations.AFG:USA: -30, relations.SUN:USA: -2, AFG.stability: -10 }
         setFlags: [saur_revolution, afghan_ties_cut]
         setCountry: { AFG: { government: communist (PDPA), alignment: east, alignmentStrength: 75 } }
+      - id: price_for_neutrality
+        label: 'Pay for neutrality'
+        description: 'Recognise Taraki, and offer him the old aid and more if he signs no treaty with Moscow.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in history Washington kept its embassy and a small aid programme until 1979.'
+        outcomeText: >-
+          Taraki reads the offer to the end, which nobody in Kabul had expected, and asks for time. In December he flies to Moscow and signs. The offer stays in the ministry. His deputy, Hafizullah Amin, has a copy made for himself.
+        effects: { relations.AFG:USA: -5, AFG.stability: -10, USA.stability: -1 }
+        setFlags: [kabul_neutral_offer, saur_revolution]
+        setCountry: { AFG: { government: "communist (PDPA)", alignment: east, alignmentStrength: 60 } }
 
   - id: china_normalization
     type: anchor
@@ -103,6 +116,9 @@ events:
       withdrew recognition from Taiwan and declared its intention to end the 1954 defence treaty, keeping unofficial ties. In
       April 1979 Congress passed the Taiwan Relations Act, providing for defensive arms for Taiwan.
     sources:
+      - citation: 'Wikipedia, "American Institute in Taiwan"'
+        url: https://en.wikipedia.org/wiki/American_Institute_in_Taiwan
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "China Policy"'
         url: https://history.state.gov/milestones/1977-1980/china-policy
         accessed: 2026-12-22
@@ -137,6 +153,15 @@ events:
           reassured.
         effects: { relations.CHN:USA: -5, relations.SUN:USA: 2 }
         setFlags: [china_normalization_delayed]
+      - id: an_office_in_taipei
+        label: 'Recognise Beijing, and keep an office'
+        description: 'Move the embassy, but leave an official American office in Taipei, with a flag.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in history Beijing accepted only an unofficial institute.'
+        outcomeText: >-
+          Beijing says that the flag must go. For eleven months telegrams are exchanged about a piece of cloth. In the end the office stays and the flag hangs inside, in the corridor. Beijing opens its embassy a year late, and mentions the corridor at every dinner.
+        effects: { relations.CHN:USA: 14, relations.TWN:USA: -6, relations.SUN:USA: -2, TWN.stability: -2 }
+        setFlags: [flag_in_the_corridor, us_china_relations]
 
   - id: sino_vietnamese_war
     type: anchor
@@ -147,6 +172,8 @@ events:
     title: A lesson for Vietnam
     summary: Vietnam has invaded Cambodia and overthrown the Khmer Rouge, China's ally. Deng Xiaoping wants to punish Hanoi. President Carter has urged him not to.
     inYourWorld:
+      - if: { flag: saigon_brought_out }
+        text: 'America flew two hundred thousand people out of Saigon in 1975. Hanoi suspects a spy behind every letter from California. The letters from China, it thinks, are worse.'
       - if: { flag: vietnam_neutral_1960 }
         text: 'Vietnam kept its distance from both giants in 1960. After China seized the Paracel Islands in 1974, it turned to Moscow for protection.'
       - if: { flag: vietnam_sides_beijing }
@@ -217,6 +244,15 @@ events:
           and Moscow's position in Indochina grows stronger.
         effects: { relations.CHN:USA: 3, relations.CHN:SUN: -2 }
         setFlags: [china_restraint_1979]
+      - id: stand_at_the_border
+        label: 'Stand at the border'
+        description: 'March two hundred thousand men up to the frontier, leave them there, and send the Cambodian resistance weapons through Thailand.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as the only answer; China did arm the resistance in Cambodia for years, the Khmer Rouge above all.'
+        outcomeText: >-
+          The army digs latrines along four hundred miles and does not cross the line. Hanoi must keep its best divisions in the north, year after year, and is slowly growing poor on it. The weapons for Cambodia go through many hands. A good part of them reaches the Khmer Rouge, and people there die of them.
+        effects: { CHN.economy: -2, VNM.economy: -4, VNM.stability: -3, relations.CHN:SUN: -4, relations.CHN:USA: 2, world.tension: 1 }
+        setFlags: [china_stood_at_border]
 
   - id: salt_ii
     slot: salt_1979
@@ -228,6 +264,8 @@ events:
     title: SALT II
     summary: After years of talks, a strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
     inYourWorld:
+      - if: { flag: missile_pause_1970s }
+        text: 'For one year in this decade America built no missiles, and the Soviet Union built hardly any. The negotiators have the figures of that year on the table. It is the only page on which nothing has been crossed out.'
       - if: { flag: helsinki_failed }
         text: >-
           Ford put off the Helsinki summit in 1975 to bargain for more, and the Final Act was signed months late
@@ -291,6 +329,15 @@ events:
           The treaty waits. Hardliners in both capitals are pleased, and the arms race runs on without limits.
         effects: { world.nuclearRisk: 2, world.tension: 2, relations.SUN:USA: -5 }
         setFlags: [salt_ii_held]
+      - id: word_for_word
+        label: 'No signature: a word for a word'
+        description: 'Agree with Brezhnev that both sides will keep to the limits as long as the other does, and spare the Senate the vote.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as a plan; in history both sides kept to the signed but unratified treaty for years.'
+        outcomeText: >-
+          There is no ceremony, only two statements with the same sentences. The Senate is offended that nobody asks it, and has nothing to throw out. The satellites go on counting. A promise that can be ended any Monday turns out to be kept with some care.
+        effects: { world.nuclearRisk: -2, world.tension: -1, relations.SUN:USA: 3, USA.stability: -2 }
+        setFlags: [salt_ii_by_word]
 
   - id: soviet_invasion_afghanistan
     type: anchor
@@ -301,6 +348,8 @@ events:
     title: The decision on Afghanistan
     summary: Islamic rebels are nearing Kabul, the Afghan army is mutinying, and Amin, who murdered Taraki, rules alone. Should the Soviet Army go in?
     inYourWorld:
+      - if: { flag: kabul_neutral_offer }
+        text: 'In 1978 Washington offered Kabul money for staying neutral. Amin kept a copy of the letter. Moscow now has a copy of the copy, and somebody has underlined his name.'
       - if: { flag: afghan_ties_cut }
         text: >-
           Washington closed its embassy in Kabul in 1978, and the regime has leaned on Moscow alone since. No
@@ -348,6 +397,9 @@ events:
       On Christmas Eve 1979 the invasion began. Soviet troops killed Amin and installed Babrak Karmal. The war that
       followed lasted ten years and cost millions of lives.
     sources:
+      - citation: 'Wikipedia, "Operation Storm-333"'
+        url: https://en.wikipedia.org/wiki/Operation_Storm-333
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Soviet Invasion of Afghanistan and the U.S. Response, 1978–1980"'
         url: https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan
         accessed: 2026-12-22
@@ -387,3 +439,13 @@ events:
           The Afghan army fights on with Soviet weapons. The regime totters, but détente survives another year.
         effects: { world.tension: 1, AFG.stability: -15 }
         setFlags: [soviet_aid_only]
+      - id: a_week_in_kabul
+        label: 'Remove Amin, and leave'
+        description: 'Send the special forces for a week, put Karmal in his place, and bring everyone home.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in history the commandos killed Amin on 27 December, and an army came with them and stayed.'
+        outcomeText: >-
+          Amin is shot in his palace, and with him his guards and a young son. After eight days the special forces fly home. Karmal reads a speech on the radio and looks out of the window for the tanks that are to protect him. There are none. His ministers begin to sleep in different houses.
+        effects: { world.tension: 4, relations.SUN:USA: -10, AFG.stability: -18, SUN.stability: -1 }
+        setFlags: [amin_removed_1979, soviet_aid_only]
+

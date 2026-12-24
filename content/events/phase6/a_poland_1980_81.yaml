@@ -7,6 +7,8 @@ events:
     title: The Gdańsk strikes
     summary: Shipyard workers in Gdańsk and Szczecin are on strike and demand unions free of party control. Poland's leaders meet to decide whether to sign or to crush them.
     inYourWorld:
+      - if: { flag: bloc_on_credit_1970s }
+        text: 'For years Moscow let its allies buy on credit in the West. Now the interest is due, and the oranges are gone. The shipyard workers have been told that everybody must save.'
       - if: { flag: poland_kept_marshal }
         text: 'In 1956 Poland got a leader of its own and had to keep a Soviet marshal beside him. The strikers know the story. That is why they want everything in writing.'
       - if: { flag: helsinki_without_germans }
@@ -41,6 +43,9 @@ events:
       footing, ready in case military assistance was sent to Poland. Gierek was replaced by Stanisław Kania
       in September. Carter told allied leaders he hoped for an accommodation "without violence".
     sources:
+      - citation: 'Wikipedia, "Gdańsk Agreement"'
+        url: https://en.wikipedia.org/wiki/Gda%C5%84sk_Agreement
+        accessed: 2026-12-24
       - citation: 'Mark Kramer, ed., "Soviet Deliberations During the Polish Crisis, 1980–1981", Cold War International History Project Special Working Paper No. 1 (Woodrow Wilson International Center for Scholars, 1999), especially the annotations to Document 1'
         url: https://wilsoncenter.org/sites/default/files/media/documents/publication/ACF56F.PDF
         accessed: 2026-12-22
@@ -81,6 +86,15 @@ events:
           protests.
         effects: { POL.freedom: -10, POL.stability: -15, POL.economy: -3, world.tension: 4, relations.POL:USA: -15 }
         setFlags: [gdansk_crushed_1980]
+      - id: money_not_a_union
+        label: 'More pay, no union'
+        description: 'Give the strikers everything that costs money, and nothing that is called free.'
+        plausibility: real
+        plausibilityNote: 'The first offers to the strikers were of this kind, and a raise in pay nearly ended the strike in August.'
+        outcomeText: >-
+          The wages rise by a fifth, and the sausage is back for three weeks. In two shipyards they go to work, and in the third they do not. The electrician Lech Wałęsa is dismissed again. His committee now meets in a church, where the party has no members, and the money for the sausage is printed at night.
+        effects: { POL.stability: -4, POL.economy: -6, POL.freedom: 1, relations.POL:SUN: -2 }
+        setFlags: [poland_paid_not_freed]
 
   - id: martial_law_1981
     type: anchor
@@ -91,6 +105,8 @@ events:
     title: Poland on the edge
     summary: Solidarity has millions of members, the economy is collapsing, and Moscow has pressed for more than a year for a crackdown. General Jaruzelski must choose.
     inYourWorld:
+      - if: { flag: helsinki_office_1975 }
+        text: 'An office in Washington has counted the broken promises of Helsinki since 1975. It has a drawer for Poland, and it is a large one. The general''s lawyers have asked for a copy of the index.'
       - if: { flag: grain_sales_kept }
         text: >-
           Carter kept the grain flowing to the Soviet Union after Afghanistan, and Moscow has not felt the
@@ -121,6 +137,9 @@ events:
       imposed sanctions on Poland and the Soviet Union. Martial law was suspended at the end of 1982 and lifted
       in July 1983.
     sources:
+      - citation: 'Wikipedia, "Solidarity (Polish trade union)"'
+        url: https://en.wikipedia.org/wiki/Solidarity_(Polish_trade_union)
+        accessed: 2026-12-24
       - citation: 'National Security Archive, Electronic Briefing Book No. 211, "Solidarity and Martial Law in Poland: 25 Years Later" (2006)'
         url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB211/
         accessed: 2026-12-22
@@ -160,3 +179,13 @@ events:
           open.
         effects: { POL.freedom: 5, POL.stability: -8, POL.economy: -5, world.tension: 2, relations.POL:SUN: -15, relations.SUN:USA: -3 }
         setFlags: [poland_national_accord]
+      - id: a_winter_without_strikes
+        label: 'A winter without strikes'
+        description: 'Ask parliament and Solidarity for ninety days without strikes, and share out the food together meanwhile.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in history the party wanted a law against strikes, and Solidarity''s leaders refused it.'
+        outcomeText: >-
+          The union's leaders quarrel all night and then agree, by a few votes. Soldiers and strikers unload potatoes from the same wagons. In February the ninety days are over, and the potatoes too. Moscow has begun to call the general by his surname only. But nobody has fired, and it is nearly spring.
+        effects: { POL.stability: -4, POL.economy: -2, POL.freedom: 2, world.tension: 2, relations.POL:SUN: -10 }
+        setFlags: [poland_winter_truce]
+

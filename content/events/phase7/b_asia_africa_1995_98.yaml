@@ -89,6 +89,10 @@ events:
       Taiwan is about to elect its president for the first time, and China is firing missiles into the sea off its two main ports. President Clinton must decide how to
       answer.
     inYourWorld:
+      - if: { flag: china_stood_at_border }
+        text: 'In 1979 China sent an army to the Vietnamese border and left it there for years without a shot. Taipei''s generals have studied it. Their conclusion has one line: it can last.'
+      - if: { flag: flag_in_the_corridor }
+        text: 'America has kept an official office in Taipei since it recognised Beijing, with a flag in the corridor. This week the flag has been hung in the window, and Beijing has seen it.'
       - if: { flag: islands_thinned_1958 }
         text: 'Most of the soldiers left Jinmen and Mazu in 1958. This time nobody is shelling the islands. The missiles fall into the sea off the ports of the main island.'
       - if: { flag: yongbyon_bombed }
