@@ -175,7 +175,7 @@ events:
         label: 'Let the Vietnamese vote'
         description: 'Offer elections in the whole country within a year, whoever wins them, and take the soldiers home.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; the agreements of Geneva in 1954 promised such a vote for July 1956, and it was never held.'
+        plausibilityNote: 'Speculative; in history the conference at Geneva in 1954 promised such a vote for July 1956, and it was never held.'
         outcomeText: >-
           The last French regiment leaves in the rain. Ho Chi Minh wins the vote, and by more than was necessary. In the villages where there had been another opinion people have learned to keep it to themselves, and many families are trying to get on a ship.
         effects: { FRA.stability: 2, FRA.economy: 5, world.tension: -2, relations.FRA:USA: -12 }
@@ -207,6 +207,9 @@ events:
     whatHappened: >-
       This did not happen. In real history the Korean Armistice Agreement was signed on 27 July 1953.
     sources:
+      - citation: 'Wikipedia, "1954 Geneva Conference"'
+        url: https://en.wikipedia.org/wiki/1954_Geneva_Conference
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Korean Armistice Agreement"'
         url: https://en.wikipedia.org/wiki/Korean_Armistice_Agreement
         accessed: 2026-12-22
@@ -237,7 +240,7 @@ events:
         label: 'Swap the line for a vote'
         description: 'Stop shooting where the armies stand, and promise all Koreans an election within ten years, under foreign eyes.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; a vote in all of Korea was discussed at Geneva in 1954, and the two sides could not agree on who should watch over it.'
+        plausibilityNote: 'Speculative; in history a vote in all of Korea was discussed at Geneva in 1954, and the two sides could not agree on who should watch over it.'
         outcomeText: >-
           Washington, Beijing and Pyongyang sign, because ten years are a long time. Rhee does not. A commission of four neutral states moves into a hut between the lines and begins to print voting papers. Rhee has himself photographed tearing one up. But the shooting stops, and the commission prints new ones every year.
         effects: { world.tension: -5, USA.stability: 3, relations.KOR:USA: -14, KOR.stability: -2 }
@@ -361,7 +364,6 @@ events:
         label: 'Let the Algerians vote'
         description: 'Ask everyone in Algeria the same question on the same day: with France, beside France, or without France.'
         plausibility: speculative
-        plausibilityNote: 'Speculative.'
         outcomeText: >-
           On the day the queues are six hours long, and settlers and shepherds stand in the same one. Nearly three quarters say without. The settlers' newspapers appear with a black border, and some families begin to pack. But there is a figure now, and one can argue only about what it means.
         effects: { FRA.stability: -9, world.decolonization: 6, relations.FRA:USA: 8, DZA.freedom: 10 }

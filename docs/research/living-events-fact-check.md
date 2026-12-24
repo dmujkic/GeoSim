@@ -84,3 +84,14 @@ Two independent readers read all 361 events in one go, one phases 1–5, one pha
 - **Contradictions between events.** About thirty, for example: Western garrisons in Berlin after a withdrawal; Mao angry about a spy plane that was never shot down; a war between the French and the Viet Minh in which the Americans had vanished; an East Germany whose people flee through a communist Prague that has been free since 1948 (now an event of its own, `wall_and_free_prague_1989`).
 - **The dead.** Eleven outcomes told of violence without its victims (Indonesia 1965, Budapest 1956, Tbilisi 2008 and others). They are named now.
 - **Left as it is:** length still tells a little; history's option is the longest somewhat more often than chance would have it.
+
+## 0.27.0: a third option, 1946–1972
+
+Two independent readers checked the 55 new options and the sentences in later events that follow from them, 27 and 28 each, against the cited pages. 13 options were sound; the others were corrected, and both read the corrections again (20 smaller points, corrected in their wording and not read again).
+
+- **Wars that did not end.** In Korea and Indochina the text told of peace and the game went on counting the dead.
+- **Countries that did not change.** China's bomb went off and China did not become a nuclear power; Cuba and Chile kept their old governments. All options of the game were then searched for the same gap; no other new one had it.
+- **False history in the new sentences.** Tito was not in Bandung; Lumumba was brought from prison to the conference in Brussels in January 1960, where the draft said the opposite; Soviet troops did hold manoeuvres inside Czechoslovakia in 1968; Marshal Peng no longer sat in his garden in 1966.
+- **"What if" that had partly happened.** Chiang's garrisons, Tito's price for the border, the invitation to ambassador Stuart, the rebuke of MacArthur: the notes now say what really happened.
+- **The dead.** Two jokes stood too close to victims (Jinmen, Hungary) and are gone. Dividing Algeria and trying the Great Leap in two provinces cost what they would have cost.
+

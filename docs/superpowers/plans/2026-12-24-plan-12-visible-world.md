@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-24:** of the five proposals after plan 11, first the visible world, then more options in the older events, then the remaining gaps of "Living history". Short games and goals come later.
 
-**Status:** approved by the owner on 2026-12-24. 0.26.0 is built and waits for the owner's word. Baseline: `main` at content 0.25.0, 362 events.
+**Status:** approved by the owner on 2026-12-24. 0.26.0 is released; 0.27.0 is built. Baseline: `main` at content 0.25.0, 362 events.
 
 ## Where the game stands (measured on 0.25.0)
 
@@ -59,6 +59,15 @@
 - **The family tree** is in the menu at any time.
 - **Found on the way:** since 0.21.0 one kind of living event had put countries on a side that does not exist ("West" with a capital letter): no colour on the map, and no condition counted them as Western. Corrected, with a test and a check in every simulated game.
 - **History's numbers:** Hungary from 1963 and Indonesia from 1973 no longer count as close to falling apart.
+
+**0.27.0 as built**
+
+- **55 of the 56 events of 1946–1972 with two options have a third.** The one left is China's decision on the war in Korea (`china_enters_korea`): no honest third way was found.
+- **Nine of them are `real`:** cited sources show that they were proposed or debated, for example naming Israel's borders in 1948 (voted down five to four), fewer soldiers on Jinmen (Chiang agreed in principle in 1958), dividing Algeria (1961) and asking Moscow to help stop China's bomb (1964). The others say why they are speculative.
+- **Each leaves a trace:** a new flag and a sentence in a later event. A few also lead into storylines that existed before.
+- **Checks:** two independent readers and a second reading; see `docs/research/living-events-fact-check.md`.
+- **`content:check` merges worlds that play out alike.** With the new options it took 85 seconds; it takes 45 now. Two worlds that differ only in what a note asks about are played once, and the notes of both are counted. An end of a phase goes on for all ends that no later event or transition can tell from it. The errors and dead ends found are the same; three notes that are reached are now reported as never applying.
+- **History's part** of the events in games with random choices falls a little further (84/57/56/48/48/51/38/39 percent in the eight phases).
 
 Each release goes through the steps of plan 11: sources, draft, two independent fact-checks with a re-check, simulated games, all tests, saves of the last release, and the owner's word before a pull request.
 

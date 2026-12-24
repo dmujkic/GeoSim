@@ -49,6 +49,9 @@ events:
       barred nuclear states from transferring weapons or the technology, barred non-nuclear states from
       acquiring them, and put safeguards under the International Atomic Energy Agency.
     sources:
+      - citation: 'Wikipedia, "Treaty on the Non-Proliferation of Nuclear Weapons"'
+        url: https://en.wikipedia.org/wiki/Treaty_on_the_Non-Proliferation_of_Nuclear_Weapons
+        accessed: 2026-12-24
       - citation: 'Office of the Historian, U.S. Department of State, "The Nuclear Non-Proliferation Treaty (NPT), 1968"'
         url: https://history.state.gov/milestones/1961-1968/npt
         accessed: 2026-12-22
@@ -81,7 +84,7 @@ events:
         label: 'Sign, with a date for ourselves'
         description: 'Accept what several states without the bomb demand: those who have it give a year by which they will have fewer.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; the treaty of 1968 promised only talks "in good faith", without a date.'
+        plausibilityNote: 'Speculative; the treaty of 1968 promised only talks "in good faith", and named no year.'
         outcomeText: >-
           The year in the treaty is 1980. Moscow signs it, because it is far away. In New Delhi they read the sentence several times and put the pen down again, but they do not lock it up. In the Pentagon a general frames the page, as a joke. It hangs in his office.
         effects: { world.nuclearRisk: -6, world.tension: -2, relations.SUN:USA: 5, relations.IND:USA: 8, USA.military: -2, USA.stability: -2 }
@@ -162,7 +165,7 @@ events:
         label: 'Let yourself be honoured'
         description: 'Become chairman for life, swim in the great rivers, and leave the government to Liu Shaoqi and Deng Xiaoping.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; Mao had already handed over the presidency to Liu in 1959, and regretted how little he was asked.'
+        plausibilityNote: 'Speculative; Mao had already handed over the presidency to Liu in 1959, but he kept the party, and in 1966 he turned on Liu.'
         outcomeText: >-
           Mao swims across the Yangtze, and the whole country watches. Then he moves into a house by a lake, where ministers visit him on Sundays and are lectured. On Mondays they do something else. Now and then a poem appears in the newspaper, and Beijing is nervous for a week.
         effects: { CHN.stability: 3, CHN.economy: 4, CHN.freedom: 1, relations.CHN:SUN: 2 }

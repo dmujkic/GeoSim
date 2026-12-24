@@ -112,18 +112,23 @@ interface PhaseEnd {
 }
 
 /** Marks the notes that this world would show at the events still open to it: the path from here is not played again for their sake. */
-function noteWorld(content: ContentBundle, phaseId: number, world: WorldState, seen: Set<string>, also?: Set<string>): void {
+function noteWorld(content: ContentBundle, phaseId: number, world: WorldState, seen: Set<string>): void {
   for (const e of content.events) {
     if (e.phase !== phaseId || !e.inYourWorld || e.window.to < world.date || !evaluate(e.requires, world)) continue;
-    e.inYourWorld.forEach((n, i) => {
-      const id = `${e.id}:${i}`;
+    e.inYourWorld.forEach((n, i) => evaluate(n.if, world) && seen.add(`${e.id}:${i}`));
+  }
+}
+
+/** The same for a path already played: which notes would its events have shown, had these flags been set as well? */
+function noteSteps(steps: Step[], flags: Iterable<string>, seen: Set<string>): void {
+  const extra = new Set(flags);
+  for (const { event, world } of steps) {
+    (event.inYourWorld ?? []).forEach((n, i) => {
+      const id = `${event.id}:${i}`;
       if (seen.has(id)) return;
-      if (evaluate(n.if, world)) seen.add(id);
-      else if (also) {
-        const asked = new Set<string>();
-        reads(n.if, asked, new Set());
-        if ([...asked].some((flag) => also.has(flag) && evaluate(n.if, { ...world, flags: [...world.flags, flag] }))) seen.add(id);
-      }
+      const asked = new Set<string>();
+      reads(n.if, asked, new Set());
+      if ([...asked].some((flag) => extra.has(flag) && evaluate(n.if, { ...world, flags: [...world.flags, flag] }))) seen.add(id);
     });
   }
 }
@@ -359,12 +364,13 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
 
   // Hundreds of earlier worlds meet the same phase, and most differ in things that nothing in it asks about.
   const keyOf = worldKeys(content, phaseId, check.mentions.keys());
-  const started = new Set<string>();
+  const started = new Map<string, Step[]>();
   const played = new Set<string>();
 
   /** Plays one path, then again with each other option of the events only it reaches, and with each option that has branches. */
   const explore = (cause: string | undefined, deviation?: Deviation, start?: () => WorldState, what = `Path with ${cause ?? 'history'}`, also?: Set<string>): void => {
     let run: ReturnType<typeof runPath>;
+    let startKey: string | undefined;
     // A path with a deviation still ahead of it goes on differently from one without.
     const suffix = deviation ? `${deviation.eventId}:${deviation.optionId}` : '';
     const playedBefore = (world: WorldState) => {
@@ -380,23 +386,29 @@ export function explorePhase(content: ContentBundle, phaseId: number): Explorati
       const from = start?.();
       if (from) {
         const key = keyOf(from);
-        if (also) noteWorld(content, phaseId, from, check.notesSeen, also);
-        if (started.has(key)) {
-          noteWorld(content, phaseId, from, check.notesSeen);
+        const steps = started.get(key);
+        if (steps) {
+          noteSteps(steps, [...from.flags, ...(also ?? [])], check.notesSeen);
           return;
         }
-        started.add(key);
+        startKey = key;
       }
       run = runPath(content, phaseId, ambiguities, deviation, from, cause === undefined ? undefined : { check, cause });
     } catch (e) {
       errors.push(`${what} failed: ${(e as Error).message}`);
       return;
     }
+    const reached = [...run.steps];
+    if (startKey !== undefined) started.set(startKey, reached);
+    if (also) noteSteps(run.steps, also, check.notesSeen);
     for (const s of run.steps) anyFired.add(s.eventId);
     const resume = (then: { eventId: string; optionId: string }): Step[] => {
       const thenCause = `${cause === undefined ? '' : `${cause}, then `}${then.eventId}:${then.optionId}`;
       try {
-        return resumePath(content, phaseId, ambiguities, run, then, deviation, { check, cause: thenCause }, branchesSeen, playedBefore)?.steps ?? [];
+        const steps = resumePath(content, phaseId, ambiguities, run, then, deviation, { check, cause: thenCause }, branchesSeen, playedBefore)?.steps ?? [];
+        if (also) noteSteps(steps, also, check.notesSeen);
+        reached.push(...steps);
+        return steps;
       } catch (e) {
         errors.push(`Path with ${thenCause} failed: ${(e as Error).message}`);
         return [];
