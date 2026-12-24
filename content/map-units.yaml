@@ -205,6 +205,11 @@ units:
   - { gwcode: 666, country: ISR, from: 1979-06, ifFlag: territories_occupied_1967, shapeAt: 1979-05 }  # no peace, the Sinai still occupied
   - { gwcode: 666, country: ISR, from: 1967-07, ifFlag: israel_founded, shapeAt: 1967-06 }  # no war in 1967
   - { gwcode: 666, country: ISR, from: 1967-07, shapeAt: 1967-06, name: Palestine }
+  # Gaza and the West Bank are units of their own in the map data until June 1967, then part of Israel's.
+  - { gwcode: 6511, from: 1967-07, ifFlag: territories_occupied_1967 }  # Gaza
+  - { gwcode: 6511, from: 1967-07, shapeAt: 1967-06 }  # no war in 1967
+  - { gwcode: 6631, from: 1967-07, ifFlag: territories_occupied_1967 }  # West Bank
+  - { gwcode: 6631, from: 1967-07, shapeAt: 1967-06 }  # no war in 1967
   - { gwcode: 651, country: EGY, to: 1967-06 }  # Egypt
   - { gwcode: 651, country: EGY, from: 1967-07, to: 1979-05, ifFlag: territories_occupied_1967 }
   - { gwcode: 651, country: EGY, from: 1979-06, ifFlag: egypt_israel_peace }
