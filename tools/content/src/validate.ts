@@ -173,6 +173,14 @@ export function validateStructure(b: ContentBundle): Issue[] {
   }
 
   for (const e of b.events) {
+    for (const id of e.before ?? []) {
+      const earlier = b.events.find((x) => x.id === id);
+      if (!earlier) error(`"before" names an unknown event "${id}"`, e.id);
+      else if (e.inShort && !earlier.inShort) error(`"before" of an event of history may name only events of history, not "${id}"`, e.id);
+      else if (id === e.id || compareYM(earlier.window.from, e.window.from) > 0) error(`"before" names "${id}", which is not earlier`, e.id);
+    }
+  }
+  for (const e of b.events) {
     currentPhase = e.phase;
     const phase = b.phases.find((p) => p.id === e.phase);
     if (!phase) error(`Phase ${e.phase} does not exist`, e.id);

@@ -3,6 +3,7 @@ import {
   answerKind,
   answerTo,
   baselineAt,
+  cameBefore,
   choose as chooseOption,
   compareIndicators,
   contentFor,
@@ -27,6 +28,7 @@ import {
   type Choice,
   type ContentBundle,
   type CountryDifference,
+  type Earlier,
   type EventDef,
   type IndicatorComparison,
   type PhaseDef,
@@ -210,6 +212,23 @@ export class GameService {
       epilogue: epilogue(content, world),
       ...(this.isLastPhase() ? { lookBack: lookBack(content, world, baseline, undefined, this.role()) } : {}),
     };
+  });
+
+  /** The phase this world began in: before it, history happened. */
+  readonly firstPlayed = computed<number>(() => {
+    const save = this.save();
+    if (!save?.previousSaveId) return save?.phase ?? 1;
+    try {
+      return this.saves.timeline(save.previousSaveId)[0]?.phase ?? save.phase;
+    } catch {
+      return save.phase;
+    }
+  });
+
+  /** How it came to the current event, in this world. */
+  readonly earlier = computed<Earlier[]>(() => {
+    const [content, world, event] = [this.content(), this.world(), this.currentEvent()];
+    return content && world && event ? cameBefore(content, world, event, this.firstPlayed()) : [];
   });
 
   /** Every decision that made this world, with the world before and after it; for the family tree. */

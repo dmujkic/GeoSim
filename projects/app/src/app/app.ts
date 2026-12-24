@@ -74,7 +74,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                 @switch (game.status()) {
                   @case ('event') {
                     @if (game.currentEvent(); as event) {
-                      <app-event-window [event]="event" [world]="game.world()" [countries]="game.worldContent()?.countries ?? []" [codex]="game.content()?.codex ?? []" [showHistorical]="settings.settings().showHistorical" [contentVersion]="game.content()?.version ?? ''" [meanwhile]="meanwhile()" [causeBy]="causeBy()" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)">
+                      <app-event-window [event]="event" [world]="game.world()" [countries]="game.worldContent()?.countries ?? []" [codex]="game.content()?.codex ?? []" [showHistorical]="settings.settings().showHistorical" [contentVersion]="game.content()?.version ?? ''" [meanwhile]="meanwhile()" [causeBy]="causeBy()" [earlier]="game.earlier()" (openCodex)="dialogs.open({ kind: 'codex', entryId: $event })" (chose)="choose($event)" (expandedChange)="eventExpanded.set($event)">
                         @if (eventExpanded() && marker() && borders().length) {
                           <app-world-map
                             data-locator

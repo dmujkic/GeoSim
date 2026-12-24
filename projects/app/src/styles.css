@@ -75,6 +75,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .sign .plate { fill: var(--worse); stroke-width: 1; stroke-linejoin: round; }
 .legend-sign { width: 1em; height: 1em; margin: 0 0.3em 0 0.8em; vertical-align: -0.15em; }
 .map .legend svg.legend-sign { display: inline-block; background: none; border: none; width: 1em; height: 1em; }
+.earlier { margin: 0.5em 0; }
+.earlier summary { cursor: pointer; padding: 0.2em 0; }
+.earlier p { margin: 0.3em 0 0.5em 1em; font-size: 0.95rem; }
+.earlier .tag { margin-right: 0.3em; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
 .meanwhile { font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 0.6em; }
 .news { list-style: none; margin: 0.6em 0; padding: 0; font-weight: bold; }
 .news li { padding: 0.1em 0; }

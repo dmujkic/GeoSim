@@ -1,7 +1,8 @@
 import { afterNextRender, afterRenderEffect, Component, computed, effect, ElementRef, inject, Injector, input, linkedSignal, output, untracked, viewChild, viewChildren } from '@angular/core';
-import { optionAvailable, shownOptions, worldNotes, type CodexEntry, type CountryInfo, type EventDef, type OptionDef, type WorldState } from '@geosim/engine';
+import { optionAvailable, shownOptions, worldNotes, type CodexEntry, type CountryInfo, type Earlier, type EventDef, type OptionDef, type WorldState } from '@geosim/engine';
 import { LinkedText } from '../shared/linked-text';
 import { focusFromTop, showFromTop, trapTab } from '../shared/focus';
+import { formatYearMonth } from '../shared/format';
 import { reportErrorUrl } from '../shared/report-url';
 import { DialogService } from '../shell/dialog.service';
 
@@ -53,6 +54,18 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
       }
       @for (note of notes(); track $index) {
         <p class="world-note"><span class="tag">In your world</span> <app-linked-text [text]="note" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
+      }
+      @if (earlier().length) {
+        <details class="earlier" [open]="expanded()">
+          <summary>How it came to this</summary>
+          @for (e of earlier(); track e.eventId) {
+            @if (e.inShort; as text) {
+              <p><app-linked-text [text]="text" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
+            } @else {
+              <p><span class="tag">In your world</span> {{ month(e.date) }}, {{ e.title }}{{ endsSentence(e.title) ? '' : ':' }} “{{ e.decision }}”.</p>
+            }
+          }
+        </details>
       }
       @if (codexLinks().length) {
         <p class="codex-links">
@@ -161,6 +174,10 @@ export class EventWindow {
   readonly showHistorical = input(false);
   /** The country whose decision led here, when it was not the player's own. */
   readonly causeBy = input<string | null>(null);
+  /** What led to this event. */
+  readonly earlier = input<Earlier[]>([]);
+  protected readonly month = formatYearMonth;
+  protected readonly endsSentence = (text: string) => /[?!.]$/.test(text);
   readonly contentVersion = input('');
   readonly chose = output<string>();
   readonly expandedChange = output<boolean>();

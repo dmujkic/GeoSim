@@ -24,6 +24,7 @@ events:
         The second civil war lasted from 1983 to 2005, and about two million people or more died of it. In Darfur, in the west, Bashir's government has been fighting since 2003. The court has charged him with genocide there; he does not recognise it.
     historiansDebate: >-
       Was independence prepared too quickly? The vote was nearly unanimous. But the new state had few roads and schools and many armed men, and in December 2013 its leaders went to war with each other. Others answer that after such a war nobody had the right to tell the south to wait.
+    before: [darfur_2004]
     inShort: 'In January 2011 almost 99 per cent of southern Sudanese voted for independence, and South Sudan became a state in July.'
     whatHappened: >-
       From 9 to 15 January 2011 almost 99 per cent voted for independence. Bashir had promised to respect the result, and the south was let go. South Sudan became a state on 9 July 2011, and the United States recognised it the same day. The status of Abyei was left open. The court's warrants against Bashir remained.
@@ -103,6 +104,7 @@ events:
         Mubarak has ruled since 1981, always under a state of emergency. Many Egyptians are young, without work, and afraid of the police. For decades the army has dominated politics and the economy, and it has more to lose than an ally.
     historiansDebate: >-
       Was it a revolution or a coup with a crowd? The army gave way to the square and kept the power. Some say that the protesters went home too early. Others say that the elections of 2012 were a real chance, and that both the elected president and the generals who overthrew him destroyed it.
+    before: [camp_david]
     inShort: 'In February 2011 mass protests in Egypt brought down President Mubarak; at least 846 people were killed. His elected successor, Mohamed Morsi, was removed by the army in 2013 after new mass protests.'
     whatHappened: >-
       On 11 February 2011 Mubarak resigned and handed power to the army's supreme council. At least 846 people had been killed. Egyptians elected Mohamed Morsi of the Muslim Brotherhood in June 2012. A year later, after mass protests, the army under Abdel Fattah el-Sisi removed him, and Sisi became president. Mubarak was convicted, retried and acquitted of the deaths.
@@ -182,12 +184,21 @@ events:
       whyNow: >-
         The protests began in Benghazi in February, and soldiers fired into the crowds. Parts of the army changed sides. The Arab League has asked the Security Council for a ban on flights over Libya. Gaddafi called the rebels rats and said that he would go from house to house.
       actors: [Barack Obama, Muammar Gaddafi, Nicolas Sarkozy, David Cameron, the National Transitional Council, the people of Benghazi]
+      background: >-
+        Gaddafi took power in a coup in 1969 and has ruled for 41 years. His country was under sanctions
+        for years, because Libyan agents had blown up an American airliner over Scotland in 1988 and
+        killed 270 people. In January mass protests overthrew the ruler of neighbouring Tunisia, and
+        they spread through the Arab world.
     historiansDebate: >-
       Did the bombing prevent a massacre? Obama said that one more day would have been too late. A committee of the British parliament found in 2016 that the danger had been overstated and the rebels poorly understood. Others ask what the committee would have written if Benghazi had fallen. Moscow said that a mandate to protect had been used to overthrow.
-    inShort: 'In March 2011 the UN allowed force to protect civilians in Libya, where people had risen against Muammar Gaddafi. NATO bombed his forces until October, when rebels captured him and he was killed. Counts of the dead go up to 30,000, and new civil wars followed.'
+    before: [libya_2003, tahrir_2011]
+    inShort: 'In March 2011 the UN allowed force to protect civilians in Libya, where people had risen against Muammar Gaddafi. NATO bombed his forces until October, when rebels captured him and he was killed. Counts of the dead by October go up to 30,000, and new civil wars followed.'
     whatHappened: >-
       On 17 March 2011 the Security Council allowed "all necessary measures" to protect civilians, by ten votes to none; Russia, China, India, Brazil and Germany abstained. Bombing began on 19 March, and NATO took command. Tripoli fell in August. Gaddafi was captured and killed on 20 October. Libya's new authorities spoke of 30,000 dead; other counts are much lower. Libya fell into new civil wars.
     sources:
+      - citation: 'Wikipedia, "Arab Spring"'
+        url: https://en.wikipedia.org/wiki/Arab_Spring
+        accessed: 2026-12-24
       - citation: 'The White House, "Remarks by the President in Address to the Nation on Libya", 28 March 2011'
         url: https://obamawhitehouse.archives.gov/the-press-office/2011/03/28/remarks-president-address-nation-libya
         accessed: 2026-12-23
@@ -261,12 +272,20 @@ events:
       whyNow: >-
         For years the CIA followed a courier, and he led to this house. Some of Obama's advisers doubt that bin Laden is there at all. The nights around the end of April will be dark. Every week more people know.
       actors: [Barack Obama, Admiral William McRaven, Leon Panetta, Robert Gates, Joe Biden, Pakistan's government and army]
+      background: >-
+        Bin Laden founded al-Qaeda and ordered the attacks of 11 September 2001. In December 2001 he
+        escaped from American and Afghan troops in the mountains of Tora Bora and crossed into Pakistan.
+        For more than nine years nobody in Washington knew where he was.
     historiansDebate: >-
       Did anyone in Pakistan's army know? No proof has been published, and its government denied it. Lawyers disagree about whether killing him instead of capturing him was lawful, and whether it was ever planned to take him alive. Pakistan called the raid a breach of its sovereignty.
+    before: [embassies_1998, september_11_2001, afghanistan_2009]
     inShort: 'In May 2011 American commandos killed Osama bin Laden in a house in Abbottabad in Pakistan.'
     whatHappened: >-
       In the night of 2 May 2011 American commandos flew to Abbottabad in helicopters and killed bin Laden, three other men and a woman. One helicopter crashed; no American died. His body was buried at sea. Pakistan was told afterwards.
     sources:
+      - citation: 'Wikipedia, "Battle of Tora Bora"'
+        url: https://en.wikipedia.org/wiki/Battle_of_Tora_Bora
+        accessed: 2026-12-24
       - citation: 'The White House, "Remarks by the President on Osama Bin Laden", 2 May 2011'
         url: https://obamawhitehouse.archives.gov/the-press-office/2011/05/02/remarks-president-osama-bin-laden
         accessed: 2026-12-23
@@ -336,12 +355,23 @@ events:
       whyNow: >-
         By the end of July about 2,000 people had been killed and thousands had disappeared. Officers who have deserted have founded a Free Syrian Army. Turkey's foreign minister has been in Damascus for hours of talks, and the shooting goes on.
       actors: [Barack Obama, Bashar al-Assad, the protesters of Daraa, Homs and Hama, the Arab League, Turkey, Iran]
+      background: >-
+        The Assad family has ruled Syria since 1970. In 1982 Bashar al-Assad's father Hafez had a rising
+        in the town of Hama crushed. At least 10,000 people were killed, by other estimates 40,000. Most
+        Syrians are Sunni Muslims; the family belongs to the Alawite minority.
     historiansDebate: >-
       Could the war have been prevented? Some say that Washington should have armed the opposition early, before others did. Others answer that more weapons would only have meant more dead, and that calling for Assad to go, without a plan to bring it about, closed the door to talks. Assad's government answered peaceful marches with bullets first.
+    before: [tahrir_2011, benghazi_2011]
     inShort: 'In 2011 Syria''s president Assad had soldiers shoot at protesters. The rising became a war in which more than half a million people died, and Assad fled in December 2024.'
     whatHappened: >-
       On 18 August 2011 Obama said that the time had come for Assad to step aside, and imposed sanctions with the European Union. In October Russia and China vetoed a resolution against Damascus. The rising became a war in which Iran, Russia, Turkey, the Gulf states and the United States all took sides. Estimates of the dead run from more than 580,000 (UN, to May 2021) to about 657,000 (Syrian Observatory for Human Rights, to March 2025). Assad fled to Moscow in December 2024.
     sources:
+      - citation: 'Wikipedia, "1982 Hama massacre"'
+        url: https://en.wikipedia.org/wiki/1982_Hama_massacre
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Hafez al-Assad"'
+        url: https://en.wikipedia.org/wiki/Hafez_al-Assad
+        accessed: 2026-12-24
       - citation: 'The White House, "Statement by President Obama on the Situation in Syria", 18 August 2011'
         url: https://obamawhitehouse.archives.gov/the-press-office/2011/08/18/statement-president-obama-situation-syria
         accessed: 2026-12-23
@@ -416,8 +446,12 @@ events:
       whyNow: >-
         Fewer than 50,000 American soldiers are left. There is less violence than in 2007, but bombs still go off. The talks have stuck on one point: Iraq will not give foreign soldiers immunity.
       actors: [Barack Obama, Nouri al-Maliki, the American generals, Iraq's parliament, the Kurdish leaders]
+      background: >-
+        President Bush signed the agreement on the withdrawal at the end of 2008. Obama had opposed the
+        war from the beginning and had promised to end it.
     historiansDebate: >-
       Did the departure open the door to the Islamic State? Leon Panetta, then secretary of defence, said in 2014 that failing to keep a force there had created a vacuum. Others answer that Iraq would not accept the soldiers on Washington's terms. The group advanced into Iraq from Syria.
+    before: [iraq_2003, iraq_army_2003, iraq_2007]
     inShort: 'In December 2011 the last American soldiers left Iraq. Nearly 4,500 Americans and more than 100,000 Iraqi civilians had died. In 2014 the Islamic State took Mosul.'
     whatHappened: >-
       On 21 October 2011 Obama announced that all soldiers would be home by the end of the year. The last convoy crossed into Kuwait on 18 December. Nearly 4,500 Americans had died. Iraq Body Count's yearly totals for 2003 to 2011 add up to about 120,000 civilians killed by violence; all estimates are disputed. In 2014 the Islamic State took Mosul, and American forces came back.
@@ -586,6 +620,7 @@ events:
       actors: [the leadership of the Union, the students and pensioners in the square, the presidents of the republics, the army]
     historiansDebate: >-
       This is a speculative variant. The Soviet Union ended in December 1991. Whether it could have become a free country without falling apart is the oldest question about it.
+    before: [soviet_end_1991, union_oil_2004, union_network_2009]
     whatHappened: >-
       This did not happen. The Soviet Union was dissolved in December 1991. In December 2011 tens of thousands of Russians protested in Moscow against the results of an election to their parliament, which journalists, activists and many voters called rigged.
     sources:
