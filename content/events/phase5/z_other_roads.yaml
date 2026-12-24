@@ -36,7 +36,7 @@ events:
         plausibility: real
         plausibilityNote: Allende planned this. The coup came on the very day. Whether the officers would have waited for the vote is doubtful.
         outcomeText: >-
-          He gives it at the Technical University, with one hand on the lectern. In November 52 of a hundred Chileans vote for him to go, and he goes, on foot, across the square, with his hat in his hand. The officers who had been meeting in the evenings are invited to the inauguration of his successor. They come in uniform and stand at the back.
+          He gives it at the Technical University, with one hand on the lectern. In November 52 of a hundred Chileans vote for him to go, and he goes. He hands his successor a pen, because the drawer is empty. The officers who had been meeting in the evenings are invited to the inauguration of his successor. They come in uniform and stand at the back.
         effects: { CHL.stability: 12, CHL.freedom: 5, CHL.economy: 3, world.tension: -2 }
         setFlags: [chile_voted_1973]
         setCountry: { CHL: { government: democracy, alignment: west, alignmentStrength: 40 } }
@@ -135,6 +135,8 @@ events:
     summary: >-
       Nobody overthrew Mosaddegh in your world. Iran has had twenty-five years of loud elections, short governments and its own oil. Since the price of oil rose fourfold, money has poured into Tehran, and with it corruption, concrete and rents that nobody can pay. This winter the clergy, the students and the bazaar are marching, and not together. The prime minister has to choose a direction.
     inYourWorld:
+      - if: { flag: iran_soviet_sphere }
+        text: 'Tabriz and Mahabad have looked to Moscow since 1946, and send deputies to Tehran only when it suits them.'
       - if: { flag: iran_mosaddegh_supported }
         text: Washington helped Mosaddegh to a deal in 1953. His portrait hangs in every school, and every party says that it is his heir.
       - if: { flag: iran_no_coup }

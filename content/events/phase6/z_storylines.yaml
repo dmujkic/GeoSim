@@ -189,3 +189,50 @@ events:
           Slovenia is occupied in three days, and Croatia rises in five. By the autumn the army has left Slovenia again, because it is needed in Croatia. Moscow puts its divisions on alert and watches with great interest. By the winter there are villages that nobody will ever move back into, and lists of names with a question mark after each.
         effects: { YUG.stability: -16, YUG.economy: -10, world.tension: 6 }
         setFlags: [yugoslav_wars]
+
+  - id: wall_and_free_prague_1989
+    slot: berlin_1989
+    type: variant
+    window: { from: 1989-11, to: 1989-11 }
+    location: { country: DDR, point: [13.38, 52.52] }
+    decider: DDR
+    requires: { all: [{ flag: gorbachev_leader }, { flag: berlin_wall }, { flag: germany_divided }, { not: { flag: czech_coup } }] }
+    title: The holiday that does not end
+    summary: >-
+      Czechoslovakia has been a free country since 1948 in your world. East Germans may spend their holidays there, with a stamp, and most of them used to come back. This autumn they do not. The camp sites around Prague are full in November, and at home hundreds of thousands are marching. The party leadership in East Berlin must decide what to do about its own people.
+    context:
+      whyNow: >-
+        Erich Honecker has been replaced by Egon Krenz, but the protests go on. Moscow has let it be known that its soldiers will stay in their barracks. In Prague the government has asked how many more are coming, because it has to order blankets.
+      actors: [Egon Krenz, Günter Schabowski, Mikhail Gorbachev, the campers in Prague, the marchers in Leipzig]
+    historiansDebate: >-
+      This is a speculative variant. In history the way out led through Hungary and through a communist Prague, and the pressure on both governments was part of the drama. With a free neighbour the drain might have come much sooner, or East Germany might have fenced that border off as well.
+    whatHappened: >-
+      This did not happen: the Communists ruled in Prague from 1948 to 1989. In real history East Germans fled in 1989 through Hungary and through the West German embassy in Prague. On the evening of 9 November Günter Schabowski announced by mistake that people could leave at once. Crowds gathered, and the guards opened the Wall.
+    sources:
+      - citation: 'Wikipedia, "Fall of the Berlin Wall"'
+        url: https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "1948 Czechoslovak coup d''état"'
+        url: https://en.wikipedia.org/wiki/1948_Czechoslovak_coup_d%27%C3%A9tat
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: open_the_wall
+        label: Open the Wall
+        description: Let people go where they like, straight to West Berlin too, and hope that some come back.
+        plausibility: speculative
+        plausibilityNote: Speculative in this world.
+        outcomeText: >-
+          The gates open on a Thursday, and by midnight people are standing on the Wall with hammers. In Prague they ring the church bells, and then count the blankets. On Monday there are more East Germans at work than anyone had expected, and all of them are talking.
+        effects: { DDR.freedom: 25, DDR.stability: -15, world.tension: -6 }
+        setFlags: [berlin_wall_open]
+      - id: stop_the_stamps
+        label: Stop the holidays
+        description: Close the border with Czechoslovakia from tonight, and send the police to the marches.
+        plausibility: speculative
+        plausibilityNote: Speculative in this world; East Germany did close that border for some weeks in October 1989.
+        outcomeText: >-
+          The country is shut on all sides. Families are divided by a holiday that one half of them took. The marches grow from week to week, and the guards at the Wall ask one another what they will do.
+        effects: { DDR.freedom: -8, DDR.stability: -18, world.tension: 3 }
+        setFlags: [gdr_borders_sealed]
+

@@ -195,7 +195,7 @@ events:
     location: { point: [-3.7, 40.42] }
     decider: USA
     requires: { all: [{ flag: nato_founded }, { flag: soviet_union_dissolved }, { var: POL.government, eq: democracy }, { var: HUN.government, eq: democracy }] }
-    title: NATO moves east
+    title: The summit in Madrid
     summary: >-
       At the NATO summit in Madrid President Clinton must say which countries of the old Soviet bloc may join the alliance, or whether any should.
     inYourWorld:
@@ -271,7 +271,7 @@ events:
           that Washington had begun to play down by the autumn of 1994.
         outcomeText: >-
           In Moscow they open champagne. In Warsaw nobody does. The Partnership holds large manoeuvres in which Poles and Russians dig latrines together, and
-          Polish officers quietly ask the Germans what they would do if.
+          Polish officers quietly ask the Germans what they would do if it came to the worst.
         effects: { POL.stability: -4, HUN.stability: -2, relations.POL:USA: -15, relations.SUN:USA: 12, world.tension: -3 }
         setFlags: [nato_partnership_only]
       - id: invite_five

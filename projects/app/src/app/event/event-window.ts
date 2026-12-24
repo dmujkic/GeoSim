@@ -72,10 +72,6 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
             <p><app-linked-text [text]="background" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
           }
         }
-        @if (event().historiansDebate; as debate) {
-          <h3>Historians debate</h3>
-          <p><app-linked-text [text]="debate" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
-        }
         <h3>Your options</h3>
       }
 

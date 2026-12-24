@@ -20,7 +20,7 @@ events:
         progress. Planners have studied coercing Hanoi with "short, sharp blows" from the air and sea.
       actors: [Richard Nixon, Henry Kissinger]
       background: >-
-        Any real negotiation with Hanoi would have to happen in private.
+        The official talks in Paris have brought nothing.
     historiansDebate: >-
       In real history the public peace talks in Paris had become propaganda theatre for both sides. Whether the South Vietnamese could build the combat capability, logistics and leadership to face the
       North on their own remained a constant question for the rest of the administration.
@@ -41,7 +41,7 @@ events:
     options:
       - id: vietnamize
         label: Withdraw slowly and build up the South
-        description: Keep withdrawing American troops while training and arming South Vietnam's forces, and negotiate in private.
+        description: Keep withdrawing American troops while training and arming South Vietnam's forces, and keep talking to Hanoi.
         proposedBy: Richard Nixon
         historical: true
         plausibility: real
@@ -71,7 +71,7 @@ events:
     title: War on the Ussuri?
     summary: Chinese and Soviet troops have fought on the Ussuri River and in Xinjiang. The world's two largest communist states are close to war.
     inYourWorld:
-      - if: { flag: china_rectification }
+      - if: { all: [{ flag: china_rectification }, { not: { flag: china_steady } }] }
         text: >-
           China's party kept Mao's campaign against "bourgeois elements" inside its own channels in 1966. The
           country has been spared upheaval in the streets, and Moscow faces a steadier government in Beijing.
@@ -120,7 +120,7 @@ events:
         plausibility: real
         plausibilityNote: In October 1969 the Soviet Union contemplated a massive nuclear strike on China.
         outcomeText: >-
-          The strike wipes out China's bomb, and with it any trust in Moscow's word. The world recoils, and
+          The strike wipes out China's bomb, and with it any trust in Moscow's word. Nobody can count the dead in Xinjiang. The world recoils, and
           Beijing vows revenge.
         effects: { world.tension: 15, world.nuclearRisk: 20, relations.CHN:SUN: -50, relations.SUN:USA: -15, CHN.stability: -10 }
         setFlags: [soviet_strike_on_china]

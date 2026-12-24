@@ -67,14 +67,13 @@ events:
       - id: join_pact
         label: Join the Baghdad Pact
         description: >-
-          Become a full member of the alliance of Turkey, Iraq, Iran, Pakistan and Britain.
+          Become a full member of the alliance of Britain and its friends from Turkey to Iran.
         plausibility: speculative
         plausibilityNote: >-
           Speculative; Washington had pressed for the pact but stayed outside it, and only joined
           its military committee in 1958.
         outcomeText: >-
-          The flag goes up beside Britain's at the pact's headquarters. Turkey, Iran and Pakistan
-          are delighted. Nasser calls the pact a leash on the Arabs, and in Baghdad young officers
+          The flag goes up beside Britain's at the pact's headquarters. Turkey and Iran are delighted. Nasser calls the pact a leash on the Arabs, and in Baghdad young officers
           agree with him.
         effects: { world.tension: 3, relations.EGY:USA: -12, relations.EGY:SUN: 8, relations.GBR:USA: 5, TUR.alignmentStrength: 5, PAK.alignmentStrength: 5 }
         setFlags: [us_in_baghdad_pact]

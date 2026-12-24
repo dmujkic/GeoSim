@@ -26,8 +26,7 @@ events:
         In the late 1950s debates between Beijing and Moscow over de-Stalinisation and peaceful coexistence
         with the West turned into open disputes. At the Romanian party congress in June 1960 Khrushchev called
         Mao an ultra-leftist and a dogmatist, and the Chinese delegate Peng Zhen called Khrushchev a
-        revisionist and a tyrant. Mao had expected Khrushchev to deal aggressively with Eisenhower after the U-2
-        was shot down.
+        revisionist and a tyrant. Mao wants Khrushchev to be harder on Eisenhower.
       actors: [Nikita Khrushchev, Mao Zedong, Peng Zhen]
       background: >-
         Earlier in the decade the two countries had signed trade agreements and exchanged about 10,000
@@ -137,7 +136,7 @@ events:
     options:
       - id: embargo
         label: Embargo trade with Cuba
-        description: Ban American exports to Cuba except medical supplies and food.
+        description: Ban American exports to Cuba except medical supplies and food, and make Castro pay for the firms that he has seized.
         proposedBy: Under Secretary Dillon, for the Eisenhower administration
         historical: true
         plausibility: real
@@ -149,7 +148,7 @@ events:
         setCountry: { CUB: { alignment: east, alignmentStrength: 40, government: revolutionary government } }
       - id: negotiate
         label: Offer a sugar quota for compensation
-        description: Keep buying Cuban sugar in exchange for a claims commission and payments, so that Castro cannot blame Washington for Cuba's troubles.
+        description: Keep buying Cuban sugar, in exchange for a commission on claims and payments for the seized firms.
         proposedBy: Ambassador Philip Bonsal
         plausibility: real
         plausibilityNote: In August 1960 Bonsal proposed a negotiating attitude on sugar, warning that Castro's expected downfall should not be blamed on American sanctions.

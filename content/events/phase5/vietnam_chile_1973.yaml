@@ -128,13 +128,6 @@ events:
           relationship.
         effects: { CHL.freedom: -30, CHL.stability: 5, relations.CHL:USA: 30 }
         setFlags: [chile_junta_backed]
-        branches:
-          - if: { flag: chile_result_accepted }
-            outcomeText: >-
-              Washington welcomes Chile back to the fold, and after three years of correct relations with Allende
-              the speed of the turn draws criticism across Latin America. Reports of human-rights violations soon
-              cloud the relationship.
-            effects: { USA.stability: -1, relations.CHL:USA: -5 }
         setCountry: { CHL: { government: military junta, alignment: west, alignmentStrength: 60 } }
       - id: distance
         label: Wait a few days, keep a low profile

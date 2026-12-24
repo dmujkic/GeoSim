@@ -45,12 +45,6 @@ events:
           against the regime's reforms.
         effects: { relations.AFG:USA: -10, AFG.stability: -10 }
         setFlags: [saur_revolution]
-        branches:
-          - if: { flag: daoud_backed }
-            outcomeText: >-
-              An American ambassador presents his credentials in Kabul, but the new rulers remember who backed
-              Daoud. Within months the countryside is in revolt against the regime's reforms.
-            effects: { relations.AFG:USA: -10 }
         setCountry: { AFG: { government: communist (PDPA), alignment: east, alignmentStrength: 60 } }
       - id: cut_ties
         label: Cut ties
@@ -71,7 +65,7 @@ events:
     decider: USA
     requires: { flag: nixon_china }
     title: Recognising Beijing
-    summary: Secret talks in Beijing are ready to conclude. Full relations with the People's Republic mean ending recognition of Taiwan and its defence treaty.
+    summary: Secret talks in Beijing are ready to conclude. Full relations with the People's Republic mean ending recognition of Taiwan and any promise to defend it.
     inYourWorld:
       - if: { flag: jiang_qing_ruled }
         text: >-
@@ -153,6 +147,8 @@ events:
     title: A lesson for Vietnam
     summary: Vietnam has invaded Cambodia and overthrown the Khmer Rouge, China's ally. Deng Xiaoping wants to punish Hanoi. President Carter has urged him not to.
     inYourWorld:
+      - if: { any: [{ flag: vietnam_sides_beijing }, { flag: vietnam_neutral_1960 }] }
+        text: 'A united Vietnam stood by Beijing or between the two giants in 1960. After China took the Paracel Islands in 1974, Hanoi turned to Moscow for protection.'
       - if: { any: [{ flag: china_normalization_delayed }, { not: { flag: nixon_china } }] }
         text: >-
           Washington put off normalising ties with Beijing in your world. Deng Xiaoping has no new American
@@ -269,7 +265,7 @@ events:
     options:
       - id: sign
         label: Sign in Vienna
-        description: Sign the treaty and send it to the Senate.
+        description: Accept equal limits for both sides, sign the treaty in Vienna and send it to the Senate for approval.
         proposedBy: Jimmy Carter
         historical: true
         plausibility: real
@@ -286,7 +282,7 @@ events:
             effects: { relations.SUN:USA: -3 }
       - id: no_treaty
         label: Hold off, and make the case
-        description: Refuse further concessions and argue publicly that Moscow's terms would jeopardise national security, postponing the treaty.
+        description: Postpone the treaty, and argue in public that Moscow's terms would endanger national security.
         plausibility: real
         plausibilityNote: In November 1978 Brzezinski set out two basic options for Carter, to get an agreement quickly or to make publicly the case that he would not make concessions that jeopardised national security.
         outcomeText: >-

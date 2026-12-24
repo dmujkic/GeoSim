@@ -303,7 +303,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; in real history Moscow stood aside in 1989, but under a reforming leadership.
         outcomeText: >-
-          The news spreads quickly. Free elections are promised from Warsaw to Prague, and communist leaders start
+          The news spreads quickly. Free elections are promised from Warsaw to Sofia, and communist leaders start
           to negotiate their own exits. In Moscow the marshals call it a betrayal.
         effects: { world.tension: -5, POL.freedom: 20, CSK.freedom: 15, DDR.freedom: 10, SUN.stability: -5, relations.SUN:USA: 10 }
         setFlags: [bloc_released_1990]
@@ -388,7 +388,7 @@ events:
         plausibility: speculative
         plausibilityNote: Speculative; in real history Soviet troops used force in Lithuania and Latvia in January 1991, and hardliners tried a coup in August.
         outcomeText: >-
-          Tanks stand in Vilnius, Riga and Tallinn, and the strike leaders are arrested. The Union holds together
+          Tanks stand in Vilnius, Riga and Tallinn. Soldiers fire into the crowds, and the strike leaders are arrested. The Union holds together
           by force, poorer, angrier and isolated, and the Cold War goes on.
         effects: { world.tension: 2, SUN.stability: -4, SUN.freedom: -8, SUN.economy: -3, relations.SUN:USA: -10 }
         setFlags: [union_held_by_force_1991]

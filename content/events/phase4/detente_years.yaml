@@ -68,6 +68,8 @@ events:
     title: War over East Pakistan
     summary: Pakistan's army has crushed protests in East Pakistan, refugees have fled to India, and India and Pakistan are at war. What should Washington do?
     inYourWorld:
+      - if: { flag: india_western_pact }
+        text: 'India and Pakistan both belong to the Western camp. Washington must choose between two allies.'
       - if: { flag: indopak_1965_us_backs_pakistan }
         text: >-
           Washington kept arming Pakistan through the war of 1965, and India's government has leaned on Moscow
@@ -84,7 +86,7 @@ events:
         Pakistani army, and after Pakistani air attacks on India, open war began on 3 December 1971.
       actors: [Richard Nixon, Henry Kissinger, Yahya Khan, Indira Gandhi]
       background: >-
-        India signed a treaty with the Soviet Union in August 1971, and China was friendly to Pakistan. Pakistan
+        In real history India signed a treaty with the Soviet Union in August 1971, and China was friendly to Pakistan. Pakistan
         was a valuable diplomatic partner of the United States.
     historiansDebate: >-
       Estimates of civilian deaths vary widely, from about 125,000 (independent researchers) to 3 million
@@ -280,8 +282,7 @@ events:
       whyNow: >-
         The Soviet Union has built up its intercontinental missiles to reach parity with the United States and
         begun an anti-ballistic missile defence around Moscow. Formal talks began in Helsinki in November 1969;
-        the sides haggled over missile defences, verification and American concern about Soviet submarine-
-        launched missiles.
+        the sides haggled over missile defences, verification and American concern about Soviet submarine-launched missiles.
       actors: [Richard Nixon, Leonid Brezhnev, Henry Kissinger]
       background: >-
         In 1967 Johnson had called for strategic arms talks, and Defense Secretary McNamara argued that each side

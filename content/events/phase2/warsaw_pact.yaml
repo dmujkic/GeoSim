@@ -22,8 +22,7 @@ events:
       background: >-
         After the war the Soviet Union had signed bilateral treaties with each Eastern European state except
         East Germany, which was still Soviet-occupied territory. After the
-        European Defence Community failed in 1954, the London and Paris Conferences opened the way for West
-        Germany to join it. In 1954 Foreign Minister Molotov had proposed a general European
+        European Defence Community failed in 1954, the London and Paris Conferences opened the way for West Germany to join NATO. In 1954 Foreign Minister Molotov had proposed a general European
         collective-security treaty, which the Western governments rejected.
     historiansDebate: >-
       The pact promised mutual defence, non-interference and collective decisions, but the Soviet Union
@@ -128,8 +127,7 @@ events:
         plausibility: real
         plausibilityNote: Moscow already had bilateral treaties with each Eastern European state; in history the pact was founded in answer to a rearmed German state joining NATO.
         outcomeText: >-
-          The East stays tied to Moscow treaty by treaty. Europe has one formal alliance rather than two armed
-          blocs facing each other.
+          The East stays tied to Moscow treaty by treaty. Europe is spared two armed blocs facing each other.
         effects: { world.tension: -2, POL.alignmentStrength: -3, CSK.alignmentStrength: -3 }
         setFlags: [no_warsaw_pact]
         clearFlags: [warsaw_pact]

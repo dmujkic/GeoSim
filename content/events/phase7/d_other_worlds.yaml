@@ -304,7 +304,7 @@ events:
     options:
       - id: african_force
         label: Ask for an African force
-        description: Let soldiers from South Africa and its neighbours separate the armed men from the families.
+        description: Let soldiers from Tanzania, Ethiopia and their neighbours separate the armed men from the families.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -356,7 +356,7 @@ events:
           Beijing and Moscow were allies until somebody in Washington looked for the crack between them. In Beijing they know by now who it was.
       - if: { flag: nixon_china }
         text: Nixon went to China in 1972 and shook Mao's hand. The embassy that was to follow was put off by one president after another.
-      - if: { not: { flag: nixon_china } }
+      - if: { all: [{ not: { flag: nixon_china } }, { not: { flag: us_envoy_beijing_1996 } }] }
         text: No American president has been to China since Mao took power. The two governments talk in Warsaw, when they talk.
       - if: { flag: taiwan_vote_postponed }
         text: Taiwan put off its first vote for a president in 1996 because Washington asked. It has been held at last, and nobody there has forgotten.
@@ -364,7 +364,7 @@ events:
         text: Clinton's envoy talked to China's leaders for nine hours in 1996. Since then both sides have had a telephone number.
       - if: { flag: taiwan_vote_guarded }
         text: American ships guarded Taiwan's vote in 1996. In Beijing nobody has forgotten which side they pointed their guns at.
-      - if: { flag: china_kept_maos_course }
+      - if: { all: [{ flag: china_kept_maos_course }, { not: { flag: china_trade_1971 } }] }
         text: China has kept to Mao's teachings since his death. American businessmen who ask for a visa are handed a book.
       - if: { flag: china_early_reforms }
         text: China has been opening its economy since Mao died. The factories on its coast work for Japan and Europe.

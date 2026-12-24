@@ -5,7 +5,7 @@ events:
     location: { country: IRN, point: [51.39, 35.69] }
     decider: USA
     requires: { flag: hostage_crisis }
-    title: The rescue mission
+    title: Five months in Tehran
     summary: Americans have been held hostage in Tehran for five months, and talks have failed. Brzezinski says it is time to act. Should Carter send in a military rescue team?
     inYourWorld:
       - if: { flag: iran_coalition_tried }

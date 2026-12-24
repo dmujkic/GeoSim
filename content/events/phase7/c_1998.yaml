@@ -114,7 +114,7 @@ events:
     options:
       - id: test
         label: Test
-        description: Set off the devices and declare India a nuclear power.
+        description: Set off the devices under the desert, declare India a nuclear power and accept the sanctions that may follow.
         proposedBy: Prime Minister Vajpayee
         historical: true
         plausibility: real
@@ -348,7 +348,7 @@ events:
       - if: { flag: russia_vote_cancelled }
         text: Moscow, which has not elected a president since 1991, says that it will not be lectured about Saddam Hussein.
       - if: { flag: bin_laden_raid_1998 }
-        text: The failed raid in Afghanistan is four months old. Congress would like something that is done from a great height.
+        text: The failed raid in Afghanistan is four months old. Congress does not want to see soldiers on the ground again.
       - if: { not: { flag: soviet_union_dissolved } }
         text: The Union in Moscow still has friends and unpaid loans in Baghdad, and it has told Washington so.
     context:

@@ -140,7 +140,7 @@ events:
         plausibility: real
         plausibilityNote: They demanded a referendum, which Sharon refused. The Knesset voted the demand down.
         outcomeText: >-
-          The buses drive away empty. In Gush Katif they dance, and plant tomatoes for another year. A brigade guards each of the longer roads. In the spring a soldier writes home that he is protecting eleven families, and has counted them.
+          The buses drive away empty. In Gush Katif they dance, and plant tomatoes for another year. A brigade guards each of the longer roads. In the spring a soldier writes home that he is protecting nine families, and has counted them.
         effects: { ISR.stability: 2, ISR.economy: -3, relations.EGY:ISR: -8, relations.ISR:USA: -10, world.tension: 2 }
         setFlags: [gaza_kept_2005]
 
@@ -271,7 +271,7 @@ events:
     options:
       - id: great_war
         label: Go to war against Hezbollah
-        description: Bomb its positions, the airport and the roads of Lebanon, and go in on the ground if need be.
+        description: Bomb its positions, the airport and the roads, and go in on the ground.
         proposedBy: Prime Minister Ehud Olmert and Chief of Staff Dan Halutz
         historical: true
         plausibility: real
@@ -335,7 +335,7 @@ events:
     options:
       - id: mild_sanctions
         label: Vote for sanctions, and soften them
-        description: Join the others in New York, keep military force out of the text, and bring everyone back to the table in Beijing.
+        description: Join the others in New York, keep military force out of the text, and go on talking.
         proposedBy: The Chinese government
         historical: true
         plausibility: real
@@ -346,7 +346,7 @@ events:
         setCountry: { PRK: { nuclear: true } }
       - id: turn_off_oil
         label: Turn off the oil
-        description: Close the pipeline until the inspectors are back.
+        description: Close the pipeline to the north until the inspectors are back at the reactor.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

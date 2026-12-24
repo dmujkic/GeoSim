@@ -66,6 +66,9 @@ events:
     requires: { all: [{ flag: india_partitioned }, { not: { flag: kashmir_to_pakistan } }] }
     title: War over Kashmir again
     summary: Pakistan's army has tried to take Kashmir by force, and India has struck back. Both sides have received American military supplies. What should Washington do?
+    inYourWorld:
+      - if: { flag: india_western_pact }
+        text: 'India has belonged to a Western alliance since 1955. Both armies are Washington''s friends, and use its weapons against each other.'
     context:
       whyNow: >-
         Fighting along the border flared in early 1965, and in August the Pakistani army tried to take Kashmir
@@ -74,7 +77,7 @@ events:
       background: >-
         The United States saw Pakistan, a member of SEATO and the Baghdad Pact, as an ally, and had supplied it
         with arms. After China's victory over India in their border war of 1962, the United States and Britain
-        sent military supplies to India too, and India also turned to the Soviet Union.
+        sent military supplies to India too, and in real history India also turned to the Soviet Union.
     historiansDebate: >-
       The war engaged the United States and the Soviet Union in ways that shaped later superpower involvement in
       South Asia; it did not resolve the dispute over Kashmir.

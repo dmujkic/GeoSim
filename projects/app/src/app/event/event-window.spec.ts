@@ -102,13 +102,14 @@ describe('EventWindow', () => {
     expect(codexOpened).toEqual(['harry_truman']);
   });
 
-  it('expands to full screen with context, debate, option details and sources', async () => {
+  it('expands to full screen with context, option details and sources, but not the debate, which would tell what history chose', async () => {
     await setup();
     await click('.read-more');
     expect(el.querySelector('section.event-window')?.classList.contains('expanded')).toBe(true);
-    for (const text of ['Why now?', 'Germany has surrendered.', 'Harry Truman · Henry Morgenthau Jr.', 'Historians debate', 'Proposed by Henry Morgenthau Jr.', 'Seriously debated in 1944.', 'Test source A']) {
+    for (const text of ['Why now?', 'Germany has surrendered.', 'Harry Truman · Henry Morgenthau Jr.', 'Proposed by Henry Morgenthau Jr.', 'Seriously debated in 1944.', 'Test source A']) {
       expect(el.textContent).toContain(text);
     }
+    expect(el.textContent).not.toContain('Historians debate');
     expect(el.querySelector('.sources a')?.getAttribute('href')).toBe('https://example.org/b');
     await click('.icon-btn');
     expect(el.querySelector('section.event-window')?.classList.contains('expanded')).toBe(false);
