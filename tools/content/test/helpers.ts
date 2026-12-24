@@ -52,6 +52,7 @@ historicalStart:
     context:
       whyNow: Germany surrendered in May 1945 and is divided into four occupation zones.
       actors: [Harry Truman, Henry Morgenthau Jr., James Byrnes]
+    inShort: In 1946 something happened.
     whatHappened: The United States moved toward rebuilding the western zones.
     sources:
       - { citation: Test source A }
@@ -88,6 +89,7 @@ historicalStart:
     context:
       whyNow: A new currency in the western zones alarms Moscow.
       actors: [Harry Truman, Joseph Stalin, Lucius Clay]
+    inShort: In 1946 something happened.
     whatHappened: The Western powers supplied the city by air.
     sources:
       - { citation: Test source C }

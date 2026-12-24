@@ -166,6 +166,8 @@ export interface EventDef {
   /** Lines shown with the summary in the worlds where their condition holds (all that hold are shown). */
   inYourWorld?: WorldNote[];
   historiansDebate?: string;
+  /** What history did, in one or two sentences that stand on their own; told where the event does not come in the player's world. */
+  inShort?: string;
   whatHappened?: string;
   sources: Source[];
   codexLinks?: string[];

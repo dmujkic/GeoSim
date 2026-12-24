@@ -193,6 +193,11 @@ export function validateStructure(b: ContentBundle): Issue[] {
     if (e.type === 'anchor' || e.type === 'variant') {
       if (!e.context) error('Needs "context"', e.id);
       if (!e.whatHappened) error('Needs "whatHappened"', e.id);
+      // Told on its own in the family tree, so it must say when it was.
+      if (e.options.some((o) => o.historical)) {
+        if (!e.inShort) error('An event of history needs "inShort"', e.id);
+        else if (!/\b(19|20)\d\d\b/.test(e.inShort)) error('"inShort" must name the year', e.id);
+      } else if (e.inShort) error('"inShort" tells history, but history never had this event', e.id);
     }
 
     const optionIds = new Set<string>();

@@ -11,6 +11,8 @@ export interface Prevented {
   title: string;
   /** When it would have come. */
   date: YearMonth;
+  /** What history did, in short. */
+  inShort?: string;
 }
 
 /** A decision, with what followed from it: events that history never had, and events of history that did not come. */
@@ -21,6 +23,8 @@ export interface FamilyNode {
   optionLabel: string;
   /** Whether history never had this event. */
   own: boolean;
+  /** What history did here, if the player decided otherwise. */
+  inShort?: string;
   prevented: Prevented[];
   children: FamilyNode[];
 }
@@ -93,7 +97,7 @@ function preventedList(content: ContentBundle, events: Map<string, YearMonth>): 
   return [...events]
     .flatMap(([eventId, date]) => {
       const event = byId.get(eventId);
-      return event && isHistory(event) ? [{ eventId, title: event.title, date }] : [];
+      return event && isHistory(event) ? [{ eventId, title: event.title, date, ...(event.inShort ? { inShort: event.inShort } : {}) }] : [];
     })
     .sort((a, b) => compareYM(a.date, b.date));
 }
@@ -139,6 +143,7 @@ export function* traceFamily(content: ContentBundle, steps: Step[]): Generator<u
     title: event.title,
     optionLabel: event.options.find((o) => o.id === optionId)?.label ?? optionId,
     own: !isHistory(event),
+    ...(event.inShort && !event.options.find((o) => o.id === optionId)?.historical ? { inShort: event.inShort } : {}),
     prevented: preventedList(content, prevented[i]!),
     children: [],
   }));
