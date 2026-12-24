@@ -14,9 +14,11 @@ transition:
   # Hungary under Kádár had become quiet again; the great amnesty came in 1963.
   effects: { JPN.economy: 10, DEU.economy: 5, ITA.economy: 5, HUN.stability: 20 }
   setCountry:
-    FRA: { nuclear: true }
     PAK: { government: military rule }
   conditional:
+    # France tested its bomb in 1960, unless it has taken two promises instead (never in history).
+    - if: { not: { flag: two_promises_1957 } }
+      setCountry: { FRA: { nuclear: true } }
     # A united Korea counts the people of both halves (never in history).
     - if: { flag: korea_unified_north }
       setCountry: { PRK: { population: 38.5 } }

@@ -10,9 +10,10 @@ events:
     title: 'Nobody to be afraid of'
     summary: >-
       Yuri Andropov rules from a hospital bed. Every autumn his generals report how strong the West is. This
-      year a young colonel has reported something else: between the Elbe and the Atlantic there has never
-      been an alliance with America. What should Moscow do with that?
+      year a young colonel has reported something else: between the Elbe and the Rhine no alliance with America has ever stood. What should Moscow do with that?
     inYourWorld:
+      - if: { flag: western_union_pact }
+        text: 'America is bound to Britain, France and the Low Countries by the small pact of 1949. West Germany is not in it.'
       - if: { flag: europe_answered_1977 }
         text: 'Western Europe has had rockets of its own on lorries since last year. The colonel has a paragraph on them. It says that they are few, well made and called Hermes.'
       - if: { flag: bonn_bought_lorries }
@@ -33,10 +34,16 @@ events:
       Budapest and Prague, where it moved because nobody would stop it.
     whatHappened: >-
       This did not happen. In November 1983 the Western alliance rehearsed the release of nuclear weapons in
-      the exercise Able Archer, and some in Moscow feared that it was meant seriously. At the same time
+      the exercise Able Archer, and some in Moscow feared that it was meant seriously; how many, and how seriously, is disputed. At the same time
       American missiles were stationed in West Germany, and the Soviet delegation left the talks in Geneva.
       Andropov died in February 1984.
     sources:
+      - citation: 'Wikipedia, "Soviet Army"'
+        url: https://en.wikipedia.org/wiki/Soviet_Army
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "NATO Double-Track Decision"'
+        url: https://en.wikipedia.org/wiki/NATO_Double-Track_Decision
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Able Archer 83"'
         url: https://en.wikipedia.org/wiki/Able_Archer_83
         accessed: 2026-12-24
@@ -47,18 +54,18 @@ events:
     options:
       - id: use_it
         label: 'Use the advantage'
-        description: 'Tell Bonn, Brussels and The Hague what gas, transit to Berlin and quiet nights will cost from now on.'
+        description: 'Tell Bonn, Brussels and The Hague what gas, trade and quiet nights will cost from now on.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          The letters are friendly, and there is a price list in each. Bonn pays for the transit, Brussels
+          The letters are friendly, and there is a price list in each. Bonn pays, Brussels
           closes a radio station, and The Hague does not answer. By the spring Moscow has more influence
-          west of the Elbe than ever before. In Paris the budget for the bomb is doubled in one evening.
+          west of the Elbe than ever before. In Paris the budget for the army is doubled in one evening.
         effects: { SUN.stability: 4, SUN.economy: 3, DEU.alignmentStrength: -10, DEU.stability: -4, FRA.military: 5, relations.DEU:SUN: -10, relations.FRA:SUN: -12, world.tension: 4 }
         setFlags: [moscow_price_list_1983]
       - id: send_them_home
-        label: 'Send half the army home'
-        description: 'Four hundred thousand men fewer, and a hall full of tanks melted down for tractors.'
+        label: 'Bring half the army back from Europe'
+        description: 'Three hundred thousand men fewer between the Elbe and the Bug, and a hall full of tanks melted down for tractors.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Gorbachev announced a cut of half a million men in December 1988.'
         outcomeText: >-

@@ -13,10 +13,10 @@ events:
       Mikheil Saakashvili has had four letters drafted: to Ankara, to Brussels, to Washington and to Moscow.
       The shooting around South Ossetia has begun again. Which one should be sent?
     inYourWorld:
+      - if: { flag: alliance_between_the_seas }
+        text: 'The countries between Germany and Russia have defended each other since 1997. Georgia has asked whether there is room for one more. The nearest of them is on the other side of the Black Sea.'
       - if: { flag: germans_guard_poland }
         text: 'German and French soldiers have been guarding Poland since 1997. In Tbilisi they have read the treaty. It ends at the river Bug.'
-      - if: { flag: alliance_between_the_seas }
-        text: 'Seven countries between Germany and Russia have defended each other since 1997. Georgia has asked whether there is room for an eighth. The nearest of them is on the other side of the Black Sea.'
       - if: { flag: poland_neutral_1997 }
         text: 'Poland has been neutral since 1997, with three signatures under it. Tbilisi has asked Warsaw for the text.'
     context:
@@ -31,10 +31,12 @@ events:
       is worth watching what happens all the same.
     whatHappened: >-
       This did not happen. In April 2008 the Western alliance declared in Bucharest that Georgia and Ukraine
-      would become members one day, without saying when. In August there was war: Georgian troops attacked
-      the capital of South Ossetia, and Russia's army came in and pushed far into Georgia. Moscow then
+      would become members one day, without saying when. In August, after days of shooting on both sides and the shelling of Georgian villages, Georgian troops attacked the capital of South Ossetia, and Russia's army came in and pushed far into Georgia. Moscow then
       recognised the two regions as states.
     sources:
+      - citation: 'Wikipedia, "European Union Monitoring Mission in Georgia"'
+        url: https://en.wikipedia.org/wiki/European_Union_Monitoring_Mission_in_Georgia
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Russo-Georgian War"'
         url: https://en.wikipedia.org/wiki/Russo-Georgian_War
         accessed: 2026-12-24
@@ -45,7 +47,7 @@ events:
     options:
       - id: to_ankara
         label: 'To Ankara'
-        description: 'Ask Turkey for a treaty: it needs the pipeline, and it has the largest army in the neighbourhood.'
+        description: 'Ask Turkey for a treaty: it needs the pipeline, and it has the largest army in the neighbourhood after Russia''s.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

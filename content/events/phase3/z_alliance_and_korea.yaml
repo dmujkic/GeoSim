@@ -9,10 +9,12 @@ events:
     requires: { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }
     title: 'Whose bomb?'
     summary: >-
-      No treaty binds America to Western Europe in your world. Since October a Soviet satellite has been
+      America has promised West Germany nothing in your world. Since October a Soviet satellite has been
       circling overhead, and the ministers in Paris have understood what else such a rocket could carry. The
       physicists say that they could have a bomb in three years. Should France share it?
     inYourWorld:
+      - if: { flag: western_union_pact }
+        text: 'America is bound to Britain, France and the Low Countries by the small pact of 1949. West Germany is not in it.'
       - if: { flag: edc_ratified }
         text: 'Since 1954 there has been a European army, with German soldiers in it. It has everything that an army needs, except for the weapon that everyone is talking about.'
       - if: { flag: france_blocks_german_army }
@@ -26,14 +28,19 @@ events:
         would like to be asked.
       actors: ['Félix Gaillard', 'Franz Josef Strauss', 'Paolo Emilio Taviani']
     historiansDebate: >-
-      How serious the real plan was is disputed. Some historians see a first European defence policy, others
-      three ministers who each wanted something different from the other two.
+      How serious the real plan was is disputed. Bonn hoped to have a share in nuclear weapons through it, Paris wanted money for its own, and de Gaulle ended it within months.
     whatHappened: >-
       This did not happen in this form, because the North Atlantic Treaty of 1949 bound America to Western
       Europe. Within it the defence ministers of France, West Germany and Italy did agree in 1957 and 1958
       to develop modern weapons together, nuclear ones among them. General de Gaulle ended this when he came
       to power in 1958. France tested its first bomb alone in February 1960.
     sources:
+      - citation: 'Wikipedia, "Rapacki Plan"'
+        url: https://en.wikipedia.org/wiki/Rapacki_Plan
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "France and weapons of mass destruction"'
+        url: https://en.wikipedia.org/wiki/France_and_weapons_of_mass_destruction
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Force de dissuasion"'
         url: https://en.wikipedia.org/wiki/Force_de_dissuasion
         accessed: 2026-12-24
@@ -46,7 +53,7 @@ events:
         label: 'Build it with Bonn and Rome'
         description: 'Three countries pay, one laboratory builds, and none may use it without the others.'
         plausibility: speculative
-        plausibilityNote: 'Speculative in this world; the three defence ministers did sign secret papers of this kind.'
+        plausibilityNote: 'Speculative in this world; in history the three countries did sign agreements of this kind.'
         outcomeText: >-
           The laboratory stands in Alsace, and the canteen has three kitchens. Moscow calls the paper a
           declaration of war and does nothing about it. In Bonn a minister who had been a lieutenant on the
@@ -60,7 +67,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; it is what France did in the end.'
         outcomeText: >-
-          It costs more than the schools and less than Algeria. When it is ready, a French general draws a
+          It costs more than the schools and less than the army. When it is ready, a French general draws a
           circle on the map, and it reaches Kiev. Bonn sends its congratulations and asks whether the circle
           also has an inside.
         effects: { FRA.military: 7, FRA.economy: -4, FRA.stability: 4, relations.DEU:FRA: -6, DEU.alignmentStrength: -4, world.nuclearRisk: 2, world.tension: 1 }
