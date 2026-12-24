@@ -147,6 +147,8 @@ events:
     summary: >-
       Gunmen attacked India's parliament in December and soldiers' families near Jammu in May. India blames groups backed by Pakistan, and Pakistan denies it. Two armies stand face to face, and Prime Minister Vajpayee must decide whether his should move.
     inYourWorld:
+      - if: { flag: pakistan_showed_tunnel }
+        text: 'In 1998 Pakistan showed the cameras a tunnel and did not use it. Delhi''s generals have the photographs. They can say exactly how thick the door is, but not whether anybody is behind it.'
       - if: { flag: pakistan_held_back_1998 }
         text: Pakistan has never tested a bomb. India's generals argue about what that means, and none of them would bet a city on it.
       - if: { flag: india_signed_test_ban }
@@ -216,6 +218,8 @@ events:
     summary: >-
       In your world India was never divided. One in five people on earth is its citizen, and it has no permanent seat in the Security Council. Delhi must decide how hard to knock.
     inYourWorld:
+      - if: { flag: one_india_drawer }
+        text: 'India has all the parts of a bomb and has never put them together. The five powers on the Council ask whether it is one of them. The ambassador smiles.'
       - if: { flag: bengal_voted_1971 }
         text: Bengal voted in 1971 on whether to stay in India, and stayed. Delhi's diplomats mention it in every speech.
       - if: { flag: bengal_under_governor }

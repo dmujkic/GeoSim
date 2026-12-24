@@ -73,3 +73,13 @@ events:
           voice, and the anti-apartheid movement claims a victory.
         effects: { USA.stability: 1 }
         setFlags: [anti_apartheid_act, sanctions_signed]
+      - id: an_order_of_his_own
+        label: 'Offer an order of his own'
+        description: 'Veto the bill, and put half of its sanctions into force yourself on the same day.'
+        plausibility: real
+        plausibilityNote: 'The President did offer such an order to win votes for his veto, and Congress outvoted him.'
+        outcomeText: >-
+          The President signs his order in the morning and his veto at noon. Congress says thank you for the first and outvotes the second. So there are now sanctions twice, and the customs officers in Baltimore ask which form they should use. In Pretoria they had been told that he was a friend.
+        effects: { USA.stability: -1 }
+        setFlags: [sanctions_twice, anti_apartheid_act]
+

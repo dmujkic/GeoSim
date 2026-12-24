@@ -81,6 +81,15 @@ events:
         effects: { world.tension: 1, SUN.stability: 1, SUN.economy: -2 }
         setFlags: [grishin_leader]
         clearFlags: [brezhnev_leader]
+      - id: gorbachev_on_a_leash
+        label: 'Choose Gorbachev, and tie his hands'
+        description: 'Give him the title, and let three older members sign every important decision with him.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; the older members of the Politburo chose him without such conditions.'
+        outcomeText: >-
+          He agrees at once, which should have made them suspicious. In the first year he collects signatures, and in the second the three signatories fall ill one after another. He sends flowers. What he wanted to do in spring happens in autumn, and he has learned to wait with a smile.
+        effects: { world.tension: -1, SUN.stability: 4, SUN.economy: -1 }
+        setFlags: [gorbachev_watched, gorbachev_leader]
 
   - id: soviet_old_guard
     type: echo
@@ -105,6 +114,9 @@ events:
       This did not happen. In real history Mikhail Gorbachev became General Secretary in March 1985, and Grishin
       lost his post as Moscow party chief in December 1985.
     sources:
+      - citation: 'Wikipedia, "Reform and opening up"'
+        url: https://en.wikipedia.org/wiki/Reform_and_opening_up
+        accessed: 2026-12-24
       - citation: 'Foreign Relations of the United States, 1981–1988, Volume V, Soviet Union, March 1985–October 1986, Document 3 (Lenczowski to McFarlane, 12 March 1985)'
         url: https://history.state.gov/historicaldocuments/frus1981-88v05/d3
         accessed: 2026-12-22
@@ -133,3 +145,13 @@ events:
         setFlags: [soviet_late_succession]
         later:
           - { in: 6m, setFlags: [gorbachev_leader], clearFlags: [grishin_leader], effects: { world.tension: -2, SUN.stability: 2 } }
+      - id: markets_and_silence
+        label: 'Markets, and silence'
+        description: 'Let farmers and shopkeepers earn money as in China, and let nobody write about it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; it was the path that China had taken since 1978.'
+        outcomeText: >-
+          In the first summer there are tomatoes in Leningrad, at a price. The police do not know whether to arrest the man who sells them or to queue. The old men in the ministries queue. Nothing appears in the newspapers. The missiles are still built, and they still cost more than all the tomatoes bring in.
+        effects: { SUN.economy: 3, SUN.stability: -1, SUN.freedom: -1, world.tension: 1 }
+        setFlags: [soviet_tomatoes]
+

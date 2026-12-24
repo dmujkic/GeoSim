@@ -10,6 +10,8 @@ events:
     summary: >-
       Yeltsin has dissolved the parliament, which he had no right to do. The parliament has removed him and named his vice president in his place. Hundreds of deputies are barricaded in the White House. Yeltsin must decide how to end it.
     inYourWorld:
+      - if: { flag: union_voted_away }
+        text: 'In the spring of 1992 Gorbachev lost a vote and left the Kremlin the same evening. Both presidents in Moscow quote him this week, and neither of them mentions the evening.'
       - if: { flag: russia_privatise_first }
         text: >-
           Prices were freed slowly in your Russia. Factory managers have grown rich on cheap credit from the central bank, and many of them
@@ -179,6 +181,8 @@ events:
       Ukraine was left with some 1,900 strategic warheads when the Soviet Union fell apart. President Kravchuk must decide whether to give
       them up, and what to ask in return.
     inYourWorld:
+      - if: { flag: codes_under_gorbachev }
+        text: 'For five months in 1992 Gorbachev kept the codes for all the republics. The lists from that time are very exact. Ukraine knows every warhead by its number, and so does Moscow.'
       - if: { flag: russia_double_elections }
         text: >-
           Russia's president and parliament will both face the voters in March. Kiev hopes that a Russia with a strong parliament will be a quieter

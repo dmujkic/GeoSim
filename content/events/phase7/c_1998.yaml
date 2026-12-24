@@ -10,6 +10,8 @@ events:
       After thirty years of killing, Northern Ireland's parties have an agreement almost ready. One question could still sink it: when must the paramilitaries give up their guns? Tony Blair must decide
       how hard to press.
     inYourWorld:
+      - if: { flag: two_empty_chairs }
+        text: 'In Warsaw in 1989 two chairs at the table stayed empty for three weeks, because one side did not like the guests. The photograph hangs in the corridor in Belfast. Nobody admits to having hung it there.'
       - if: { flag: britain_held_erm }
         text: Britain paid dearly for the pound in the winter of 1992, and voters have not forgiven the men who did it. Blair has a majority that nobody can threaten.
       - if: { flag: erm_realigned }
@@ -154,6 +156,9 @@ events:
     title: Pakistan's answer
     summary: >-
       India has tested five nuclear devices. Pakistan has its own, ready to be flown to a mountain in Balochistan. Prime Minister Nawaz Sharif is told by Washington to hold back, and by his people not to.
+    inYourWorld:
+      - if: { flag: pakistan_judges_ruled }
+        text: 'Judges governed Pakistan for a year after Zia''s death, and have never quite got used to stopping. The Prime Minister has two cases before them. A bang in the mountains would be heard in the courtroom too.'
     context:
       whyNow: >-
         Indian politicians have sharpened their tone since the tests. President Clinton has sent envoys and offers a large package of aid if Pakistan does not follow. Sharif's advisers point out how little the sanctions seem to trouble
@@ -193,6 +198,15 @@ events:
           The aid arrives slowly and the insults quickly. Sharif is called a coward in every bazaar. But the world has only one culprit, and it is India that has to explain itself.
         effects: { PAK.stability: -8, PAK.economy: 5, relations.PAK:USA: 20, relations.IND:PAK: 3, relations.IND:USA: -5, world.nuclearRisk: 1 }
         setFlags: [pakistan_held_back_1998]
+      - id: show_the_tunnel
+        label: 'Show the tunnel'
+        description: 'Invite the world''s cameras into the mountain, show them what is ready, and close it again.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in history the tests of 28 May were announced only after they had happened.'
+        outcomeText: >-
+          The journalists are driven through the desert for nine hours and may photograph a door, a cable and a colonel. Nobody doubts the rest. In Lahore the crowd wanted a bang and got a slide show. Washington pays half of what it had offered. The colonel stays there with the key.
+        effects: { PAK.stability: -4, PAK.economy: 2, relations.PAK:USA: 6, relations.IND:PAK: -2, world.nuclearRisk: 2, world.tension: 1 }
+        setFlags: [pakistan_showed_tunnel]
 
   - id: one_india_1998
     slot: india_bomb_1998
@@ -256,6 +270,15 @@ events:
           The speech is quoted for years. No great power scraps a single warhead because of it, but four smaller ones that had been thinking about building some stop thinking.
         effects: { IND.stability: 3, relations.IND:USA: 10, relations.CHN:IND: 8, world.nuclearRisk: -5, world.tension: -2 }
         setFlags: [one_india_no_bomb]
+      - id: leave_it_in_the_drawer
+        label: 'Leave it in the drawer'
+        description: 'Build everything that is needed, put nothing together, and answer no questions about it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; India did keep such a silence for many years after its test of 1974.'
+        outcomeText: >-
+          The screws lie in Bombay and the cores in Trombay, which is the same city, but nobody says so. The minister smiles when he is asked. Beijing takes the smile for a yes, and Washington takes it for a no. It is the cheapest army that India has ever had, and it consists of a smile.
+        effects: { IND.stability: 1, IND.economy: -1, relations.CHN:IND: -6, relations.IND:USA: -2, world.nuclearRisk: 1, world.tension: 0 }
+        setFlags: [one_india_drawer]
 
   - id: embassies_1998
     slot: embassies_1998

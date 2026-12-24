@@ -10,6 +10,8 @@ events:
     summary: >-
       Yeltsin is ill, unpopular and afraid of what will happen to him and his family when he leaves office. Next year Russians will elect a new president. He must decide whom to put in his place, or whether to stay out of it.
     inYourWorld:
+      - if: { flag: tatarstan_was_asked }
+        text: 'Tatarstan was allowed to vote on leaving, and is still negotiating. In the Kremlin they are looking for a successor who will not go to cold halls.'
       - if: { flag: russia_vote_cancelled }
         text: Yeltsin called off the election of 1996 and has ruled by decree since. Whoever follows him will need votes, or soldiers.
       - if: { flag: russia_double_elections }
@@ -104,6 +106,8 @@ events:
     summary: >-
       The Union has outlived the crisis of 1991, but its leader is failing. Who comes next will decide what the Union is in the new century: a federation of free republics, a great power with an army, or a memory.
     inYourWorld:
+      - if: { flag: tatarstan_was_asked }
+        text: 'Tatarstan was allowed to vote on leaving, and is still negotiating. Its president has been asked whom he would like in the Kremlin. He said: somebody who answers questions until midnight.'
       - if: { flag: union_defaulted_1998 }
         text: The Union stopped paying its debts last summer and paid its miners instead. Abroad nobody lends it anything. At home the leader has been forgiven a good deal for it.
       - if: { flag: union_sold_silver }

@@ -95,7 +95,16 @@ events:
           voices its disappointment, and a new period of military rule begins in Pakistan.
         effects: { PAK.freedom: -6, PAK.stability: -4, relations.PAK:USA: -5 }
         setFlags: [pakistan_martial_law_1988]
-
+      - id: a_year_for_the_judges
+        label: 'Give the judges a year'
+        description: 'Let the highest court govern, hold trials for corruption first, and elections afterwards.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; accountability first and elections later had been promised under General Zia as well.'
+        outcomeText: >-
+          The judges begin with two ministers and end with half of the last parliament. They are thorough, and nobody had told them to hurry. The army is praised for its patience, by newspapers that it has asked to do so. When the vote comes, more than a year later, the best-known names are still in court.
+        effects: { PAK.stability: -1, PAK.freedom: -2, relations.PAK:USA: -2 }
+        setFlags: [pakistan_judges_ruled]
+        later: [{ in: 15m, effects: { PAK.freedom: 10 }, setCountry: { PAK: { government: "civilian government" } } }]
   - id: pakistan_aid_cut_1990
     type: echo
     window: { from: 1990-10, to: 1990-10 }
@@ -178,6 +187,9 @@ events:
       56 percent. In July 1989 voters approved 54 constitutional amendments,
       and in December 1989 the Christian Democrat Patricio Aylwin was elected president with 55 percent. He took office on 11 March 1990, the formal end of military rule. Chile's later truth commissions found that at least 3,200 people were killed or disappeared under military rule, and some 28,000 were arrested, most of them imprisoned and many tortured.
     sources:
+      - citation: 'Wikipedia, "1988 Chilean presidential referendum"'
+        url: https://en.wikipedia.org/wiki/1988_Chilean_presidential_referendum
+        accessed: 2026-12-24
       - citation: 'National Security Archive, Electronic Briefing Book No. 413, "Oscars: Declassified Documents Tell History behind Best Foreign Film Nomination, ''NO''", ed. Peter Kornbluh, 22 February 2013 (includes DIA, "Chilean Junta Meeting, the Night of the Plebiscite")'
         url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB413/
         accessed: 2026-12-22
@@ -224,6 +236,16 @@ events:
           back to protest and strikes.
         effects: { CHL.stability: -8, CHL.freedom: -8, CHL.economy: -3, relations.CHL:USA: -15, world.tension: 1 }
         setFlags: [chile_plebiscite_annulled]
+      - id: he_goes_tonight
+        label: 'Accept it, and send him home'
+        description: 'Recognise the No, and tell Pinochet that he is to give up the army as well.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in history the commanders accepted the result, and Pinochet stayed head of the army until 1998.'
+        outcomeText: >-
+          It becomes very quiet in the office. Pinochet looks at the three commanders one after another and asks whether they have children. In the morning he is a pensioner with two bodyguards. The army obeys the new man, and does not greet the other three commanders. In the streets they dance until noon.
+        effects: { CHL.stability: -3, relations.CHL:USA: 6, CHL.freedom: 3 }
+        setFlags: [pinochet_pensioned, chile_plebiscite_respected]
+        later: [{ in: 17m, setCountry: { CHL: { government: democracy } }, effects: { CHL.freedom: 15 } }]
 
   - id: chile_pinochet_stays
     type: echo

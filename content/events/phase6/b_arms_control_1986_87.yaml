@@ -8,6 +8,8 @@ events:
     title: Reykjavík
     summary: In a house in Iceland's capital, Reagan and Gorbachev are talking about getting rid of nuclear weapons altogether. One condition stands in the way. Will Reagan confine his missile defence to the laboratory?
     inYourWorld:
+      - if: { flag: chernobyl_help_asked }
+        text: 'In April Moscow asked the West for help with the burning reactor, and got it. Gorbachev has brought the American surgeon''s report on the wounded. He has read it to Reagan, slowly.'
       - if: { flag: salt_ii_by_word }
         text: 'The limits of 1979 were never signed. Both sides have kept to them for seven years, by word alone. The two men in Iceland are discussing what a word is worth when it is about everything.'
       - if: { flag: salt_delayed }
@@ -77,6 +79,15 @@ events:
         setFlags: [reykjavik_summit, sdi_confined]
         later:
           - { in: 14m, setFlags: [inf_treaty], effects: { world.tension: -3, world.nuclearRisk: -3 } }
+      - id: open_the_laboratory
+        label: 'Open the laboratory to them'
+        description: 'Keep the missile defence, and invite Soviet scientists into it, from the first day and in writing.'
+        plausibility: real
+        plausibilityNote: 'At Reykjavík Reagan did offer to share the defence; Gorbachev answered that America would not even share milking machines.'
+        outcomeText: >-
+          Gorbachev laughs, because America does not even sell him milking machines. Then he asks for it in writing. There is no treaty that night. But in spring six Soviet physicists stand in a hall in California in borrowed overalls, and report home that the wonder weapon does not work yet. It is the most calming report of the year.
+        effects: { world.tension: -4, world.nuclearRisk: -2, relations.SUN:USA: 9, USA.stability: -3, USA.military: -1 }
+        setFlags: [sdi_shared, reykjavik_summit]
 
   - id: inf_untie_1987
     type: anchor
@@ -87,6 +98,8 @@ events:
     title: Untying the package
     summary: Since Reykjavík, Moscow has insisted that missiles in Europe, strategic arms and space defence be settled together. The Politburo must decide whether to offer a separate deal on the European missiles.
     inYourWorld:
+      - if: { flag: sdi_shared }
+        text: 'Six Soviet physicists have been in the American laboratory. They say that the shield will not work for twenty years. The Politburo asks why one should go on tying everything to it.'
       - if: { flag: euromissiles_half }
         text: 'There are no Pershings in West Germany, only slow missiles, and fewer than planned. The formula comes from two negotiators on a log. In Moscow one of them has been asked to dig out his notes.'
       - if: { flag: able_archer_phoned }
@@ -125,6 +138,9 @@ events:
       ranges between 500 and 5,500 km; by June 1991 the two sides had destroyed 2,692 of them, under inspections more
       intrusive than any before.
     sources:
+      - citation: 'Wikipedia, "Intermediate-Range Nuclear Forces Treaty"'
+        url: https://en.wikipedia.org/wiki/Intermediate-Range_Nuclear_Forces_Treaty
+        accessed: 2026-12-24
       - citation: 'National Security Archive, briefing book on the INF Treaty, 1987–2019 (2 August 2019)'
         url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2019-08-02/inf-treaty-1987-2019
         accessed: 2026-12-22
@@ -162,3 +178,13 @@ events:
           package, and the missiles stay in Europe.
         effects: { world.tension: 1, relations.SUN:USA: -3 }
         setFlags: [inf_package_kept]
+      - id: a_hundred_each
+        label: 'A hundred for each side'
+        description: 'Offer a separate treaty that leaves both sides a hundred warheads, theirs in Alaska and ours in Siberia.'
+        plausibility: real
+        plausibilityNote: 'At Reykjavík both sides had agreed in principle on a hundred such warheads each.'
+        outcomeText: >-
+          It is signed in December, with inspectors for the hundred. The Japanese look at the map and ask what they have done. In Alaska a base is built for missiles that may never be used, near a town with one bar. Europe is rid of its rockets, and buys champagne for the inspectors.
+        effects: { world.tension: -2, world.nuclearRisk: -3, relations.SUN:USA: 9, SUN.economy: -1 }
+        setFlags: [inf_hundred_left]
+

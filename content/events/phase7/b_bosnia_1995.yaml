@@ -199,6 +199,8 @@ events:
     summary: >-
       At the NATO summit in Madrid President Clinton must say which countries of the old Soviet bloc may join the alliance, or whether any should.
     inYourWorld:
+      - if: { flag: nato_paper_1990 }
+        text: 'There is a paper of 1990 that says that no step to the east is intended. Moscow has sent copies. NATO''s lawyers explain that one may change one''s intentions. In Warsaw they were not asked in 1990.'
       - if: { flag: ukraine_kept_missiles }
         text: >-
           Ukraine still has part of its missiles and belongs to nobody's alliance. For its neighbours to the west that is one more reason to join, and for some in Washington one more reason to wait.
@@ -298,6 +300,8 @@ events:
     summary: >-
       The Union in Moscow has not gone away, but it is poorer and weaker than it was. NATO's leaders meet in Madrid and must decide whether to arm, to grow or to talk.
     inYourWorld:
+      - if: { flag: nato_paper_1990 }
+        text: 'In a safe in Moscow lies a paper of 1990 that says that NATO does not intend to grow. The Union takes it out for every visitor. It has been framed twice.'
       - if: { flag: union_free_vote_1996 }
         text: The Union held a free election last year. It is hard to be afraid of voters.
       - if: { flag: union_managed_vote_1996 }

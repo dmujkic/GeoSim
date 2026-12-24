@@ -11,6 +11,8 @@ events:
       North Korea's reactor at Yongbyon makes material that could be used for bombs, and inspectors have been shut out of
       part of the site. President Clinton must choose between a deal, sanctions and an attack.
     inYourWorld:
+      - if: { flag: korea_parliament_1987 }
+        text: 'South Korea has had seven prime ministers since 1987. This one took office in March. Washington has asked him what he thinks of the reactor, and has asked the next one, to be safe.'
       - if: { flag: somalia_reinforced }
         text: >-
           The war in Mogadishu has left Congress and the army in no mood for another one.

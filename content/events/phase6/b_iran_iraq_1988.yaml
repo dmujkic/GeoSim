@@ -89,3 +89,14 @@ events:
         setFlags: [iran_fought_on_1988]
         later:
           - { in: 12m, endWar: iran_iraq_war, setFlags: [iran_iraq_ceasefire], effects: { world.tension: -2, IRN.stability: 2 } }
+      - id: who_began
+        label: 'First ask who began'
+        description: 'Accept the cease-fire on one condition: that judges find out who started the war.'
+        plausibility: real
+        plausibilityNote: 'Tehran demanded this for a year; the resolution did provide for an impartial body on the question.'
+        outcomeText: >-
+          The guns fall silent six weeks later than they could have, and in those weeks people still die on both sides. Then a commission of three jurists travels with a map. Its report has forty pages and one important sentence. Iraq calls it an insult. In Iran it is read out in the cemeteries.
+        effects: { world.tension: -2, IRN.stability: 4, IRQ.stability: -2, relations.IRN:IRQ: 4 }
+        setFlags: [iran_war_guilt_found, iran_iraq_ceasefire]
+        endWar: iran_iraq_war
+

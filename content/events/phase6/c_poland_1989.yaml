@@ -79,6 +79,16 @@ events:
           govern a country that has stopped listening to them.
         effects: { POL.stability: -10, POL.economy: -3, POL.freedom: -3, relations.POL:USA: -5, world.tension: 1 }
         setFlags: [solidarity_kept_banned]
+      - id: without_two_of_them
+        label: 'Talk, but not with everybody'
+        description: 'Sit down with Solidarity, if it leaves its two most hated advisers at home.'
+        plausibility: real
+        plausibilityNote: 'The party did object to Jacek Kuroń and Adam Michnik; Wałęsa insisted on them.'
+        outcomeText: >-
+          Wałęsa says that he chooses his own guests, and has two empty chairs put at the table. The newspapers photograph the chairs. After three weeks the interior minister asks, a little tired, whether the two gentlemen would like to sit down. The spring is lost, but the vote takes place in the autumn.
+        effects: { POL.freedom: 6, POL.stability: -2, relations.POL:USA: 3, world.tension: 0 }
+        setFlags: [two_empty_chairs, poland_round_table]
+        later: [{ in: 7m, setFlags: [poland_solidarity_government], effects: { POL.freedom: 30, POL.alignmentStrength: -40, SUN.stability: -2, "relations.POL:USA": 10 }, setCountry: { POL: { government: "Solidarity-led coalition" } } }, { in: 30m, setCountry: { POL: { alignment: west, alignmentStrength: 25 } } }]
 
   - id: poland_1989_variant
     slot: poland_1989
@@ -143,3 +153,15 @@ events:
           The shops fill slowly as prices soar. The party keeps its grip, and the street keeps its anger.
         effects: { POL.economy: 3, POL.stability: -5, POL.freedom: 3 }
         setFlags: [poland_reform_from_above]
+      - id: a_third_of_the_seats
+        label: 'A third of the seats'
+        description: 'Let everyone stand for a third of parliament, and keep the rest for the party and its friends.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; the Round Table agreed on such a vote in history.'
+        outcomeText: >-
+          The opposition wins every seat that it is allowed to win. Now the party's friends in the other two thirds look at the numbers, and discover that they were never really friends. By the end of August a man from the opposition is prime minister. The party still has the police and the army, and nobody to give them orders.
+        effects: { POL.freedom: 20, POL.stability: 0, POL.alignmentStrength: -30, relations.POL:USA: 9 }
+        setFlags: [poland_third_of_seats]
+        later: [{ in: 30m, setCountry: { POL: { alignment: west, alignmentStrength: 25 } } }]
+        setCountry: { POL: { government: democracy } }
+

@@ -142,6 +142,15 @@ events:
           new leader's critics say he is no different from the old guard.
         effects: { world.tension: 1, relations.SUN:USA: -3 }
         setFlags: [late_arms_link_kept_1987]
+      - id: a_hundred_each
+        label: 'A hundred for each side'
+        description: 'Drop the link to space defence, and offer a treaty that leaves both sides a hundred warheads outside Europe.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world; a hundred for each side was also discussed at Reykjavík.'
+        outcomeText: >-
+          It takes until the next summer, because each side counts the other's hundred twice. The missiles in Europe are cut up. In Siberia and in Alaska a few remain, with a fence and a visitors' book. Gorbachev has been in office for eighteen months and has something to show.
+        effects: { world.tension: -2, world.nuclearRisk: -2, relations.SUN:USA: 7, SUN.economy: -1 }
+        setFlags: [late_arms_hundred]
 
   - id: old_guard_afghanistan_1988
     slot: old_guard_afghanistan_1988
@@ -242,6 +251,8 @@ events:
       A year after Moscow decided how to hold Eastern Europe together, prices are rising, debts are unpaid and
       workers are striking again. Warsaw and other capitals ask Moscow what they may do.
     inYourWorld:
+      - if: { flag: bloc_got_the_bill }
+        text: 'Since January Moscow has been selling its allies oil at the world''s price. The allies have found out what the friendship was worth, to the barrel.'
       - if: { flag: bloc_held_by_force_1989 }
         text: >-
           Last year Moscow warned that it would defend every communist government by force. The strikes were
@@ -334,6 +345,8 @@ events:
       Viktor Grishin, now 77, is too ill to rule. Miners strike, the shops are empty, and in the Baltic
       republics crowds demand independence. The Politburo must choose a successor and a course for the Union.
     inYourWorld:
+      - if: { flag: soviet_tomatoes }
+        text: 'For five years one has been able to buy tomatoes in Moscow, if one had the money. The people with the money have none for the state now, and the people without it have stopped being quiet.'
       - if: { flag: old_guard_arms_buildup }
         text: Four years of a renewed arms race have drained the budget, and the army wants still more.
       - if: { flag: old_guard_missile_deal }

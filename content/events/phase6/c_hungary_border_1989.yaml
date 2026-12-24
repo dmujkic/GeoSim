@@ -11,6 +11,8 @@ events:
       Thousands of East Germans are camped in Hungary, hoping to reach Austria. East Berlin wants them sent
       back. Miklós Németh's government must decide what to do with them.
     inYourWorld:
+      - if: { flag: poland_third_of_seats }
+        text: 'In June the Poles were allowed to choose a third of their parliament, and chose the opposition everywhere. In Budapest the ministers are counting how many thirds they have.'
       - if: { flag: solidarity_kept_banned }
         text: >-
           In Poland the party refused to bring Solidarity back, and the country is sinking into strikes. Budapest's

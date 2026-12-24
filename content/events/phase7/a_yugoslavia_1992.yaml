@@ -12,6 +12,8 @@ events:
       Bosnia has voted for independence, and war has broken out the moment it was recognised. Sarajevo is under fire.
       President Bush must decide how far America will go.
     inYourWorld:
+      - if: { flag: romania_hospital_train }
+        text: 'In December 1989 a Soviet and French hospital train stood outside Bucharest. The surgeons have written to both governments from their retirement. A train could not reach Sarajevo, they say, but one should at least ask the question.'
       - if: { flag: yugoslavia_full_offensive }
         text: >-
           The army that bombed Slovenia's towns last summer has moved its guns to the hills of Bosnia. Nobody in
