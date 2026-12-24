@@ -440,6 +440,15 @@ describe('validateContent', () => {
     expect(errors(units({}))).toContain('Map unit 999: an entry without a country needs "ifFlag" or "shapeAt" (units the game does not model are left out)');
   });
 
+  it('lets "before" name only earlier events, and for history only those of history', () => {
+    const named = (id: string, ...before: string[]) => errors(edit((b) => { event(b, id).before = before; })).filter((m) => m.includes('"before"'));
+    expect(named('berlin_crisis', 'occupation_policy')).toEqual([]);
+    expect(named('neutrality_talks', 'occupation_policy')).toEqual([]);
+    expect(named('berlin_crisis', 'nope')).toEqual(['"before" names an unknown event "nope"']);
+    expect(named('occupation_policy', 'berlin_crisis')).toEqual(['"before" names "berlin_crisis", which is not earlier']);
+    expect(named('berlin_crisis', 'neutrality_talks')).toEqual(['"before" of an event of history may name only events of history, not "neutrality_talks"']);
+  });
+
   it('lets a country be playable only with enough decisions of history in every phase', () => {
     const found = errors(edit((b) => { b.countries[0]!.playable = true; })).filter((e) => e.includes('is playable'));
     expect(found[0]).toMatch(/^Country "[A-Z]{3}" is playable but has only \d+ decisions of history in phase 1 \(at least 5\)$/);

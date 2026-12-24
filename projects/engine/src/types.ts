@@ -168,6 +168,8 @@ export interface EventDef {
   historiansDebate?: string;
   /** What history did, in one or two sentences that stand on their own; told where the event does not come in the player's world. */
   inShort?: string;
+  /** Earlier events that led to this one (at most three); an event of history names only events of history. */
+  before?: string[];
   whatHappened?: string;
   sources: Source[];
   codexLinks?: string[];

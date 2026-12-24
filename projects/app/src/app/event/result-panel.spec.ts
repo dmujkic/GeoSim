@@ -91,4 +91,15 @@ describe('ResultPanel', () => {
     await fixture.whenStable();
     expect(count()).toBe(1);
   });
+
+  it('tells what came of the event later in history, unless the choice has ruled it out', async () => {
+    const later = { ...testContent.events.find((e) => e.id === 'aid_question')!, inShort: 'In 1947 Congress paid for the recovery.', before: ['occupation_policy'] };
+    const content = { ...testContent, events: [...testContent.events.filter((e) => e.id !== 'aid_question'), later] };
+    const { el, fixture } = await setup();
+    expect(el.querySelector('.earlier')).toBeNull();
+    fixture.componentRef.setInput('content', content);
+    await fixture.whenStable();
+    expect(el.querySelector('.earlier summary')?.textContent).toBe('What came of it later in history');
+    expect(el.querySelector('.earlier p')?.textContent?.trim()).toBe('In 1947 Congress paid for the recovery.');
+  });
 });

@@ -1,5 +1,5 @@
 import { afterNextRender, Component, computed, ElementRef, input, output, viewChild } from '@angular/core';
-import { outcomeText, ruledOut, worldChanges, type ContentBundle } from '@geosim/engine';
+import { cameLater, outcomeText, ruledOut, worldChanges, type ContentBundle } from '@geosim/engine';
 import type { ChoiceResult } from '../game/game.service';
 import { valueChanges } from '../game/value-changes';
 import { focusFromTop } from '../shared/focus';
@@ -54,6 +54,14 @@ import { reportErrorUrl } from '../shared/report-url';
         @if (result().event.whatHappened; as whatHappened) {
           <p><app-linked-text [text]="whatHappened" [entries]="content().codex" (open)="openCodex.emit($event)" /></p>
         }
+        @if (later().length) {
+          <details class="earlier">
+            <summary>What came of it later in history</summary>
+            @for (e of later(); track e.eventId) {
+              <p><app-linked-text [text]="e.inShort ?? ''" [entries]="content().codex" (open)="openCodex.emit($event)" /></p>
+            }
+          </details>
+        }
         @if (result().event.historiansDebate; as debate) {
           <h3>Historians debate</h3>
           <p><app-linked-text [text]="debate" [entries]="content().codex" (open)="openCodex.emit($event)" /></p>
@@ -100,6 +108,11 @@ export class ResultPanel {
   protected readonly changes = computed(() => valueChanges(this.result().before, this.result().after, this.content()));
   /** Events of history that this choice has ruled out, if everything else goes as it did. */
   protected readonly closed = computed(() => ruledOut(this.content(), this.result()));
+  /** What the event led to in history, unless the choice has just ruled it out: then it is told above. */
+  protected readonly later = computed(() => {
+    const gone = new Set(this.closed().map((e) => e.eventId));
+    return cameLater(this.content(), this.result().event).filter((e) => !gone.has(e.eventId));
+  });
   protected readonly shown = 4;
   protected readonly passage = passage;
   protected readonly reportUrl = computed(() => reportErrorUrl(this.content().version, this.result().event));

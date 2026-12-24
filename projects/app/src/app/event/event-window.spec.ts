@@ -449,4 +449,21 @@ describe('EventWindow', () => {
     await key('1');
     expect(el.querySelector('.confirm')).not.toBeNull();
   });
+
+  it('tells how it came to the event: history in its short text, the player\'s own world as a decision', async () => {
+    await setup(berlinEvent);
+    expect(el.querySelector('.earlier')).toBeNull();
+    fixture.componentRef.setInput('earlier', [
+      { eventId: 'a', title: 'A', date: '1945-10', inShort: 'In 1945 Harry Truman decided.' },
+      { eventId: 'b', title: 'What now?', date: '1946-01', decision: 'Wait' },
+    ]);
+    await fixture.whenStable();
+    const details = el.querySelector<HTMLDetailsElement>('.earlier')!;
+    expect(details.open).toBe(false);
+    expect([...details.querySelectorAll('p')].map((p) => p.textContent?.replace(/\s+/g, ' ').trim())).toEqual(['In 1945 Harry Truman decided.', 'In your world January 1946, What now? “Wait”.']);
+    (details.querySelector('button, a') as HTMLElement).click();
+    expect(codexOpened).toEqual(['harry_truman']);
+    await click('.icon-btn');
+    expect(details.open).toBe(true);
+  });
 });
