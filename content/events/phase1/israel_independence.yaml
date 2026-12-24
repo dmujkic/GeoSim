@@ -35,8 +35,11 @@ events:
       14 May 1948 David Ben-Gurion proclaimed the State of Israel; the declaration did not define its borders.
       Truman recognised the new state the same day. Arab armies from Egypt, Syria, Iraq and Lebanon, joined
       by forces from Transjordan, invaded. Israeli forces gained the offensive, and armistice agreements in
-      1949 left Israel with more territory than the partition plan had given it, while Egypt and Jordan held Gaza and the West Bank. More than 700,000 Palestinian Arabs fled or were driven from their homes in the war, and most were never allowed back. More than 6,000 Israelis were killed, about one in a hundred.
+      1949 left Israel with more territory than the partition plan had given it, while Egypt and Jordan held Gaza and the West Bank. More than 700,000 Palestinian Arabs fled or were driven from their homes in the war, and most were never allowed back. About 6,000 Israelis, roughly one in a hundred, were killed, and between 5,000 and 20,000 Arabs; the number is disputed.
     sources:
+      - citation: 'Wikipedia, "1948 Arab–Israeli War"'
+        url: https://en.wikipedia.org/wiki/1948_Arab%E2%80%93Israeli_War
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Nakba"'
         url: https://en.wikipedia.org/wiki/Nakba
         accessed: 2026-12-24
@@ -66,7 +69,7 @@ events:
           hundreds of thousands of Palestinian Arabs flee or are driven from their homes in the war that follows.
         effects: { ISR.stability: 10, ISR.military: 20, ISR.freedom: 20, EGY.stability: -5, world.tension: 3, world.decolonization: 4 }
         setFlags: [israel_founded]
-        setCountry: { ISR: { government: democracy, alignment: nonaligned, alignmentStrength: 20 } }
+        setCountry: { ISR: { population: 0.8, government: democracy, alignment: nonaligned, alignmentStrength: 20 } }
         startWar: { id: arab_israeli_war_1948, sides: [[ISR], [EGY]], casualties: 10000 }
         later:
           - { in: 9m, endWar: arab_israeli_war_1948, setFlags: [israel_armistice], effects: { world.tension: -2 } }
@@ -93,6 +96,6 @@ events:
         effects: { ISR.stability: 6, ISR.military: 18, ISR.freedom: 20, EGY.stability: -5, relations.ISR:USA: 10, world.tension: 3, world.decolonization: 4 }
         setFlags: [israel_borders_named, israel_founded]
         later: [{ in: 9m, endWar: arab_israeli_war_1948, setFlags: [israel_armistice], effects: { world.tension: -2 } }]
-        setCountry: { ISR: { government: democracy, alignment: nonaligned, alignmentStrength: 20 } }
+        setCountry: { ISR: { population: 0.8, government: democracy, alignment: nonaligned, alignmentStrength: 20 } }
         startWar: { id: arab_israeli_war_1948, sides: [[ISR], [EGY]], casualties: 10000 }
 

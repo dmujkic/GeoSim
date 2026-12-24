@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-24:** of the five proposals after plan 11, first the visible world, then more options in the older events, then the remaining gaps of "Living history". Short games and goals come later.
 
-**Status:** approved by the owner on 2026-12-24. 0.26.0 to 0.28.1 are released; 0.29.0 is built. Baseline: `main` at content 0.25.0, 362 events.
+**Status:** approved by the owner on 2026-12-24. 0.26.0 to 0.29.0 are released; 0.30.0 is built. Baseline: `main` at content 0.25.0, 362 events.
 
 ## Where the game stands (measured on 0.25.0)
 
@@ -49,7 +49,8 @@
 | **0.28.0** | A third option, 1973–2001 |
 | **0.28.1** | Fair outcomes, for every kind of decision and every side (added at the owner's word) |
 | **0.29.0** | No NATO; Korea united by the South; more causes |
-| **0.30.0** | No Israel; the atom under international control; more causes |
+| **0.30.0** | A Palestine in which no state was proclaimed in 1948 |
+| **0.31.0** | The atom under international control (split off: some 68 events are about bombs or missiles, and about half of them would go differently or not come at all) |
 
 **0.26.0 as built**
 
@@ -94,6 +95,13 @@
 - **Two events of history got causes:** the treaty of 1968 (another one if three European states share a bomb) and Angola in 1975 (a vote if the United Nations set the dates). For the other 22 of 1956 to 1991 without a cause no earlier decision was found that could believably prevent them.
 - **France has no bomb** in a world in which it took two promises instead.
 - **`content:check` takes 24 seconds instead of 54.** Ends of a phase go on as one when their values lie about equally far from everything that later events ask about. On the content of 0.28.1 it reports exactly the same as before, and it still finds old mistakes that were put back on purpose.
+
+**0.30.0 as built**
+
+- **Four events between 1950 and 1987** for a world in which Israel was not proclaimed: who may land (1950), a house for two peoples (1959), the river is not enough (1974), born under a blue flag (1987). The events of 1993 to 2005 remember them, and the end of phase 7 tells what became of the choice of 1993.
+- **Three readers instead of two,** one of them only for fairness. The first draft was rewritten after their reports, and all three read it again.
+- **The country is called Palestine until Israel is proclaimed,** from 1945 on. Without Israel it counts all its people, Arabs and Jews.
+- **Known limit:** the map data knows only real borders. In a world without the war of 1967 the map still shows Israel (or Palestine) with the Sinai from 1967 to 1979.
 
 Each release goes through the steps of plan 11: sources, draft, two independent fact-checks with a re-check, simulated games, all tests, saves of the last release, and the owner's word before a pull request.
 

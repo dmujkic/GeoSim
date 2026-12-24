@@ -14,6 +14,8 @@ events:
       only there and now in Haifa and Tel Aviv too. For once the young of both peoples have the same enemy.
       What should Washington tell New York?
     inYourWorld:
+      - if: { flag: palestine_hundred_thousand }
+        text: 'The camps around Nablus and Gaza have stood since 1948. The third generation is growing up there, a day''s walk from the houses that its grandparents left.'
       - if: { flag: palestine_districts }
         text: 'The eleven districts have schools and policemen of their own. The money, the courts and the last word still belong to the mission, and the stones are for the last word.'
       - if: { flag: palestine_equal_seats }
@@ -29,8 +31,7 @@ events:
     context:
       whyNow: >-
         Every five years the mission is extended. Its officials live behind the same fence as their
-        predecessors. In the camps where Arab families have waited since 1948, and in the housing blocks
-        where Jewish families had been promised something better, the young sing songs about people whom
+        predecessors. In the crowded quarters of Gaza and in the housing blocks of Haifa, where Arab and Jewish families had been promised something better, the young sing songs about people whom
         nobody asks, in two languages and to nearly the same tune.
       actors: ['the students of both universities', 'the Secretary-General', 'the soldiers from Fiji and Norway']
     historiansDebate: >-
@@ -49,7 +50,7 @@ events:
       - citation: 'Wikipedia, "First Intifada"'
         url: https://en.wikipedia.org/wiki/First_Intifada
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by three independent readers (real history, the world itself, fairness) that saw only the drafts, the guidelines, the sources and the game; the rewritten texts were read again by all three. See docs/research/living-events-fact-check.md (0.30.0).' }
     options:
       - id: name_the_day
         label: 'Name the day'
@@ -75,7 +76,7 @@ events:
         setFlags: [palestine_songs_forbidden]
       - id: hand_over_the_offices
         label: 'Hand over the offices'
-        description: 'From January the police, the taxes and the courts belong to those who live there. The soldiers stay at the borders.'
+        description: 'From January the offices belong to those who live there: the taxes, the courts, and the police wherever it is still foreign. The soldiers stay at the borders.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -86,4 +87,4 @@ events:
         setFlags: [palestine_offices_1988]
         branches:
           - if: { flag: palestine_districts }
-            outcomeText: 'On the first of January six thousand foreigners clear their desks. The taxes, the courts and the ports go to the council of the districts, which had only been asked about roads until then. In some towns the new men are better than the old ones, and in some they are cousins. The stones stop. Whoever is dissatisfied now has to throw them at somebody he knows, and some do.'
+            outcomeText: 'On the first of January six thousand foreigners clear their desks. The taxes, the courts and the last word go to the council of the districts, which had decided about ports, roads and stamps until then. In some towns the new men are better than the old ones, and in some they are cousins. The stones stop. Whoever is dissatisfied now has to throw them at somebody he knows, and some do.'

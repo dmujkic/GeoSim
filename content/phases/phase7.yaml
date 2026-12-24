@@ -383,6 +383,17 @@ epilogue:
       - if: { flag: east_timor_kept }
         text: >-
           Indonesia still holds East Timor and still fights there. Few governments accept that the ballot is void, and none has forgotten it, and the soldiers who are sent there no longer tell their mothers.
+  - title: Palestine
+    texts:
+      - if: { flag: palestine_one_state_1993 }
+        text: >-
+          The single state of 1993 still has one parliament and two sets of school books. Its fifth government is being formed.
+      - if: { flag: palestine_two_states_1993 }
+        text: >-
+          The two states of 1993 argue about water, roads and three kilometres of Jerusalem. The border is open on most days.
+      - if: { flag: palestine_postponed_1993 }
+        text: >-
+          The United Nations still governs Palestine. The last letter of extension did not name a date.
   - title: Korea
     texts:
       - if: { flag: korea_americans_left }

@@ -21,8 +21,7 @@ events:
         text: 'The lines that British troops held until May 1948 are still painted on the roads. Nobody has decided what they divide.'
     context:
       whyNow: >-
-        The Jews remember six million dead and the doors that stayed closed. The Arabs remember a promise of
-        independence, and the houses that they lost in the last war. Each people has also buried men, women
+        The Jews remember six million dead and the doors that stayed closed. The Arabs remember that Britain promised an independent Palestine in 1939, and the houses that they lost in the fighting of 1948. Each people has also buried men, women
         and children killed by the other. In Baghdad and Cairo Jews are asking whether they can stay. The
         United Nations has a harbour master, eleven hundred soldiers and no law on immigration. Washington
         pays most of the bill.
@@ -34,13 +33,16 @@ events:
       plan. It was never carried out.
     whatHappened: >-
       This did not happen. Germany and its helpers had murdered six million Jews, and many survivors had
-      nowhere to return to. Israel was proclaimed on 14 May 1948, and from 1950 on its law gave every Jew
-      the right to come. Arab armies invaded the day after the proclamation. In the war, which had begun in
-      Palestine months before, between 700,000 and 750,000 Palestinian Arabs fled or were driven out, and
-      most were never allowed back. In the following years hundreds of thousands of Jews left the Arab
+      nowhere to return to. Israel was proclaimed on 14 May 1948, and Arab armies invaded the next day. In the war, which had begun in Palestine months before, between 700,000 and 750,000 Palestinian Arabs fled or were driven out, and most were never allowed back. From 1950 on Israel's law gave every Jew the right to come. In the following years hundreds of thousands of Jews left the Arab
       countries. Some went by choice, and many fled or were driven out and lost what they owned. Most went
       to Israel.
     sources:
+      - citation: 'Wikipedia, "The Holocaust"'
+        url: https://en.wikipedia.org/wiki/The_Holocaust
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "White Paper of 1939"'
+        url: https://en.wikipedia.org/wiki/White_Paper_of_1939
+        accessed: 2026-12-24
       - citation: 'Wikipedia, "Nakba"'
         url: https://en.wikipedia.org/wiki/Nakba
         accessed: 2026-12-24
@@ -65,11 +67,11 @@ events:
       - citation: 'Wikipedia, "1948 Palestine war"'
         url: https://en.wikipedia.org/wiki/1948_Palestine_war
         accessed: 2026-12-24
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by three independent readers (real history, the world itself, fairness) that saw only the drafts, the guidelines, the sources and the game; the rewritten texts were read again by all three. See docs/research/living-events-fact-check.md (0.30.0).' }
     options:
       - id: a_hundred_thousand
         label: 'Let a hundred thousand in'
-        description: 'Jews from the camps, all of them within a year, the sick and the old first, and then a pause.'
+        description: 'Jews from the camps, all of them within a year, the sick and the old first, and then a pause. The return of the Arab families is put off.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; the British and American committee of 1946 recommended this number.'
         outcomeText: >-
@@ -84,13 +86,13 @@ events:
         label: 'Open other doors'
         description: 'America, Britain and France take the survivors in, and Palestine takes back those who fled from it.'
         plausibility: speculative
-        plausibilityNote: 'Speculative. The American law of 1948 on displaced persons admitted two hundred thousand people, but its cut-off date shut out most Jewish survivors until it was changed in 1950.'
+        plausibilityNote: 'Speculative. The American law of 1948 on displaced persons allowed up to two hundred thousand people in, but its cut-off date shut out most Jewish survivors until it was changed in 1950.'
         outcomeText: >-
           Forty thousand Jews land in New York that winter, and more in Marseille and Harwich. Many are
           glad, and some say that they had been asked where they wanted to go and answered something else.
-          Around Haifa Arab families unlock their doors, and some find other people behind them. In the
+          Around Haifa Arab families unlock their doors, and some find other people behind them. In the quarrels over houses that spring more than a hundred people are killed, Arabs and Jews. In the
           Jewish towns the flags hang at half mast, and people learn to bring boats ashore at night.
-        effects: { ISR.stability: 0, ISR.economy: 1, USA.stability: -2, USA.economy: 1, relations.EGY:USA: 6, world.tension: 1 }
+        effects: { ISR.stability: -2, ISR.economy: 1, USA.stability: -2, USA.economy: 1, relations.EGY:USA: 6, world.tension: 1 }
         setFlags: [survivors_other_doors]
       - id: one_number
         label: 'Fix one number a year together'

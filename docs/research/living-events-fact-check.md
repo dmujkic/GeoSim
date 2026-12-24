@@ -118,3 +118,15 @@ Two independent readers checked 11 events, one new option and the sentences in l
 - **Tilt.** The vote of the United Nations won everything in Angola; American promises were the joke every time.
 - **Sources** that did not show what they were cited for, among them those on land reform in Korea and on the French, German and Italian plans of 1957.
 
+## 0.30.0: a Palestine in which no state was proclaimed
+
+Three independent readers checked four events and the sentences in later ones: one the real history, one the world itself, one only fairness (reading as a Palestinian Arab whose family lost its home, as a Jew whose family survived the Holocaust or was driven from an Arab country, and as somebody who knows nothing about it). They did not know of each other. The events were rewritten, and all three read them again (20 smaller points, corrected mostly in their wording and not read again).
+
+- **One people's loss was a fact, the other's a fear.** More than 250,000 Palestinian Arabs had fled or been driven out before the middle of May 1948. The draft of the event of 1950 did not mention them. Now both peoples stand at the harbour.
+- **A sentence that sounded fair and was false:** that neither people had done anything to the other.
+- **What each people wanted** was missing in 1959: one state with majority rule, and a state of one's own.
+- **A false picture:** Jews who export oranges and Arabs who grow wheat for themselves.
+- **Jokes** beside the dead and the displaced are gone.
+- **The dead on both sides** are now given in the older events of 1948 and 1993 too, as disputed where they are.
+- **No solution wins.** In 1993 one state and two states now cost about the same.
+
