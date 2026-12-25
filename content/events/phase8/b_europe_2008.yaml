@@ -11,6 +11,8 @@ events:
     summary: >-
       For almost nine years the UN has governed Kosovo. On 17 February its parliament declared it an independent state. Serbia and Moscow say that this breaks international law. President Bush must decide whether to recognise it.
     inYourWorld:
+      - if: { var: YUG.nuclear, eq: true }
+        text: 'Serbia still has a few atomic bombs. Its ministers have said that they have nothing to do with Kosovo, and that they are saying so without having been asked.'
       - if: { flag: kosovo_joint_patrols }
         text: 'In Kosovo Russian and NATO soldiers have patrolled together since 1999. The Russian colonel has asked Moscow what he is to do on Monday, and has had no answer.'
       - if: { flag: russian_sector_kosovo }
@@ -65,7 +67,7 @@ events:
         plausibility: real
         outcomeText: >-
           The letter to Pristina goes out on Monday. In Belgrade hundreds of thousands protest, and rioters set the American embassy on fire. Moscow speaks of retaliation.
-        effects: { YUG.stability: -6, relations.USA:YUG: -25, relations.SUN:USA: -12, world.tension: 1, world.decolonization: 1 }
+        effects: { YUG.stability: -6, relations.USA:YUG: -25, relations.SUN:USA: -7, world.tension: 1, world.decolonization: 1 }
         setFlags: [kosovo_independent_2008, serbia_alone]
       - id: partition
         label: Divide it at the river
@@ -99,6 +101,8 @@ events:
     summary: >-
       In your world the UN never governed Kosovo. Belgrade has had to live with what was done there in 1999. Now some of its neighbours are growing richer beside Western Europe, and Belgrade must decide what it will give to follow them.
     inYourWorld:
+      - if: { var: YUG.nuclear, eq: true }
+        text: 'The country still has a few atomic bombs from earlier times. Every guest offers to take them away, and none offers the same price.'
       - if: { flag: kosovo_talks_only }
         text: Hundreds of thousands of Kosovo's Albanians are still in camps abroad. Western Europe has put their return at the top of its list.
       - if: { flag: kosovo_coalition_war }
@@ -227,7 +231,7 @@ events:
         plausibility: real
         outcomeText: >-
           The sentence is agreed on 3 April. Everyone can go home with it. In Tbilisi they read the first half aloud, and in Moscow too.
-        effects: { relations.SUN:USA: -10, relations.DEU:USA: -2, relations.GEO:SUN: -12, relations.SUN:UKR: -10, world.tension: 1 }
+        effects: { relations.SUN:USA: -6, relations.DEU:USA: -2, relations.GEO:SUN: -12, relations.SUN:UKR: -10, world.tension: 1 }
         setFlags: [nato_someday_2008]
       - id: plan_now
         label: Give them the plan
@@ -237,7 +241,7 @@ events:
         plausibilityNote: Bush pressed for it until the summit. Germany and France prevented it.
         outcomeText: >-
           There is applause, and the Russian president's aircraft turns around over the Black Sea. In Kiev one half of the parliament sings the anthem, and the other half blocks the rostrum. NATO's planners order maps of the Caucasus.
-        effects: { relations.SUN:USA: -20, relations.DEU:SUN: -20, relations.DEU:USA: 8, relations.GEO:SUN: -20, relations.SUN:UKR: -18, UKR.stability: -4, world.tension: 4 }
+        effects: { relations.SUN:USA: -14, relations.DEU:SUN: -20, relations.DEU:USA: 8, relations.GEO:SUN: -20, relations.SUN:UKR: -18, UKR.stability: -4, world.tension: 4 }
         setFlags: [nato_plan_2008]
       - id: say_no
         label: Say no, plainly
@@ -400,7 +404,7 @@ events:
         plausibility: real
         outcomeText: >-
           Transport aircraft land in Tbilisi with blankets. Sarkozy brings a paper with six points to both presidents. The tanks stop twenty-five miles from the capital. They leave the main road in October, and the two regions not at all.
-        effects: { GEO.stability: -10, GEO.economy: -4, GEO.military: -3, relations.SUN:USA: -15, relations.GEO:SUN: -40, relations.GEO:USA: 5, world.tension: 3 }
+        effects: { GEO.stability: -10, GEO.economy: -4, GEO.military: -3, relations.SUN:USA: -10, relations.GEO:SUN: -40, relations.GEO:USA: 5, world.tension: 3 }
         setFlags: [georgia_ceasefire_2008]
       - id: strike_tunnel
         label: Close the tunnel

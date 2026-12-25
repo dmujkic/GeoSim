@@ -92,6 +92,34 @@ describe('the real content', () => {
     }
   });
 
+  it("counts history's wars and friendships roughly as they were", async () => {
+    const { bundle } = await loadContent(root('content'));
+    const content = bundle as ContentBundle;
+    const dead: Record<string, number> = {};
+    const relations: Record<number, Record<string, number>> = {};
+    let world: ReturnType<typeof createWorld> | undefined;
+    for (let phase = 1; phase <= 8; phase++) {
+      world = createWorld(content, phase, world);
+      for (let next = findNextEvent(world, content); next; next = findNextEvent(world, content)) {
+        const { event } = next;
+        world = choose(next.world, event, (event.options.find((o) => o.historical) ?? event.options.find((o) => optionAvailable(next!.world, o))!).id);
+      }
+      world = endPhase(world, content);
+      for (const w of world.wars) dead[w.id] = w.casualties;
+      relations[phase] = world.relations;
+    }
+    expect(dead['korean_war']).toBeGreaterThan(1_500_000);
+    expect(dead['vietnam_war']).toBeGreaterThan(1_000_000);
+    expect(dead['first_indochina_war']).toBeGreaterThan(400_000);
+    expect(dead['algerian_war']).toBeGreaterThan(300_000);
+    expect(dead['soviet_afghan_war']).toBeGreaterThan(500_000);
+    // Colder in 2011 than when the Union ended, and not colder than after the missiles in Cuba.
+    expect(relations[8]!['SUN:USA']).toBeLessThan(relations[6]!['SUN:USA']!);
+    expect(relations[8]!['SUN:USA']).toBeGreaterThan(relations[3]!['SUN:USA']!);
+    for (const ally of ['DEU:USA', 'JPN:USA', 'KOR:USA', 'GBR:USA']) expect(relations[8]![ally]).toBeGreaterThan(20);
+    expect(relations[8]!['PRK:USA']).toBeLessThan(-40);
+  });
+
   it("lets the answers to Moscow's moves come only if Moscow made them, and has another event if not", async () => {
     const { bundle } = await loadContent(root('content'));
     const content = bundle as ContentBundle;

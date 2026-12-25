@@ -53,7 +53,7 @@ events:
           negotiate.
         effects: { FRA.stability: -5, VNM.stability: 5, world.tension: -1 }
         setFlags: [dien_bien_phu_fallen]
-        addCasualties: { first_indochina_war: 20000 }
+        addCasualties: { first_indochina_war: 150000 }
       - id: vulture
         label: Launch Operation Vulture
         description: Send American bombers to strike the Viet Minh positions around the fortress.
@@ -65,7 +65,7 @@ events:
           and the United States is now a party to the war.
         effects: { world.tension: 6, world.nuclearRisk: 3, USA.stability: -3, relations.CHN:USA: -10 }
         setFlags: [vulture_launched]
-        addCasualties: { first_indochina_war: 30000 }
+        addCasualties: { first_indochina_war: 170000 }
       - id: ground_troops
         label: Send American ground troops
         description: Commit divisions to Indochina to save the French position.
@@ -75,6 +75,6 @@ events:
           American divisions land in Vietnam. The war becomes an American war, years before its time.
         effects: { world.tension: 8, USA.stability: -8, USA.economy: -3, relations.CHN:USA: -15 }
         setFlags: [us_troops_indochina]
-        addCasualties: { first_indochina_war: 50000 }
+        addCasualties: { first_indochina_war: 250000 }
         requires: { var: USA.stability, gte: 65 }
         unavailableNote: Support at home has fallen too low in your world for an American ground war in Indochina.

@@ -30,7 +30,7 @@ export function indicators(world: WorldState): Indicators {
   const casualties = world.wars.reduce((s, w) => s + w.casualties, 0);
   const nuclearPowers = Object.values(world.countries).filter((c) => c.nuclear).length;
   return {
-    peace: score(100 - 0.5 * world.world.tension - Math.min(40, casualties / 250_000) - 5 * activeWars),
+    peace: score(100 - 0.5 * world.world.tension - Math.min(40, casualties / 1_000_000) - 5 * activeWars),
     prosperity: score(weighted(world, 'economy')),
     stability: score(weighted(world, 'stability') - 3 * activeWars),
     freedom: score(weighted(world, 'freedom')),

@@ -218,6 +218,8 @@ events:
         outcomeText: >-
           The draft stays unsigned. The war goes on, and so do the funerals and the bills.
         effects: { world.tension: 1, SUN.stability: -3, SUN.economy: -2, AFG.stability: -3 }
+        startWar: { id: soviet_afghan_war, sides: [[SUN, AFG], [AFG]], casualties: 1300000 }
+        endWar: soviet_afghan_war
         setFlags: [old_guard_afghan_war_on]
       - id: sign_and_leave
         label: Sign at Geneva and leave
@@ -228,6 +230,8 @@ events:
           The accords are signed, and within a year the last Soviet columns cross the Amu Darya home. Kabul's
           government is left to fight alone, with Soviet weapons.
         effects: { world.tension: -2, SUN.stability: 1, relations.SUN:USA: 3 }
+        startWar: { id: soviet_afghan_war, sides: [[SUN, AFG], [AFG]], casualties: 1100000 }
+        endWar: soviet_afghan_war
         setFlags: [old_guard_afghan_exit]
         later:
           - { in: 10m, clearFlags: [soviet_afghan_war], setFlags: [soviet_withdrawal_afghanistan], effects: { world.tension: -3, SUN.stability: 2, relations.CHN:SUN: 5, relations.SUN:USA: 5, AFG.stability: -5 } }
@@ -239,6 +243,8 @@ events:
         outcomeText: >-
           More divisions go south and close some of the passes to Pakistan. By the next summer Kabul is quiet, and the resistance counts its rockets. Thousands of Soviet soldiers have died for it. Whole valleys have been bombed empty, and many of the people who lived there are dead or in camps across the border.
         effects: { world.tension: 3, SUN.stability: -4, SUN.economy: -5, AFG.stability: 3, PAK.stability: -3, relations.SUN:USA: -8 }
+        startWar: { id: soviet_afghan_war, sides: [[SUN, AFG], [AFG]], casualties: 1400000 }
+        endWar: soviet_afghan_war
         setFlags: [old_guard_afghan_escalation]
 
   - id: old_guard_bloc_1990

@@ -51,7 +51,7 @@ events:
         effects: { CHN.stability: -5 }
         setFlags: [china_mediation]
         later:
-          - { in: 6m, startWar: { id: chinese_civil_war, sides: [[CHN], [CHN]], casualties: 100000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }
+          - { in: 6m, startWar: { id: chinese_civil_war, sides: [[CHN], [CHN]], casualties: 2500000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }
       - id: back_nationalists
         label: Back the Nationalists without conditions
         description: Give Chiang Kai-shek the arms, money and advisers he asks for, and drop the push for a coalition.
@@ -65,7 +65,7 @@ events:
         effects: { CHN.military: 5, CHN.alignmentStrength: 10, world.tension: 2, relations.SUN:USA: -5 }
         setFlags: [china_full_backing]
         later:
-          - { in: 3m, startWar: { id: chinese_civil_war_us_backed, sides: [[CHN], [CHN]], casualties: 150000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }
+          - { in: 3m, startWar: { id: chinese_civil_war_us_backed, sides: [[CHN], [CHN]], casualties: 2700000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }
       - id: pull_out
         label: Stay out of China's quarrel
         description: Bring the remaining American forces home and leave the Chinese to settle their own future.
@@ -79,4 +79,4 @@ events:
         effects: { CHN.alignmentStrength: -15, USA.stability: -2 }
         setFlags: [china_us_withdrawal]
         later:
-          - { in: 4m, startWar: { id: chinese_civil_war, sides: [[CHN], [CHN]], casualties: 100000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }
+          - { in: 4m, startWar: { id: chinese_civil_war, sides: [[CHN], [CHN]], casualties: 2500000 }, effects: { CHN.stability: -10, CHN.economy: -5 } }

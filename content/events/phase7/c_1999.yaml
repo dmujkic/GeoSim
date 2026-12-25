@@ -11,6 +11,8 @@ events:
     summary: >-
       Serbian forces are burning villages in Kosovo and driving out the Albanians who live there. Slobodan Milošević has refused to sign a peace that would bring in foreign troops. President Clinton and his allies must decide whether to go to war without the consent of the UN.
     inYourWorld:
+      - if: { var: YUG.nuclear, eq: true }
+        text: 'Milošević has a few atomic bombs. The allies have been told where they are believed to lie. The word "believed" is underlined.'
       - if: { flag: mark_kept_1991 }
         text: 'Because Germany kept its mark, it gave France a common army instead. It has a flag and a band, and this spring for the first time orders.'
       - if: { flag: human_rights_court }
@@ -70,7 +72,13 @@ events:
         plausibility: real
         outcomeText: >-
           It was to last days, and it lasts eleven weeks. While the bombs fall on Belgrade, Kosovo is emptied of its people. Then Milošević gives in, and hundreds of thousands walk home to burnt houses, and more than a hundred thousand Serbs leave in their turn. Thousands of Albanians have been killed, and at least five hundred civilians under NATO's bombs. NATO has lost no soldier in combat, and has not asked the UN.
-        effects: { YUG.stability: -10, YUG.economy: -12, YUG.military: -10, relations.USA:YUG: -40, relations.SUN:USA: -18, relations.CHN:USA: -15, world.tension: 4 }
+        effects: { YUG.stability: -10, YUG.economy: -12, YUG.military: -10, relations.USA:YUG: -40, relations.SUN:USA: -12, relations.CHN:USA: -15, world.tension: 4 }
+        branches:
+          - if: { var: YUG.nuclear, eq: true }
+            outcomeText: >-
+              It was to last days, and it lasts eleven weeks. On the ninth night instruments in six countries record a tremor in a mountain in southern Serbia. Nobody is hurt, and everybody has understood. For two days no aircraft flies. Then the bombing goes on, further from Belgrade. Kosovo is emptied of its people. Milošević gives in when Moscow offers to look after the bombs. Hundreds of thousands walk home to burnt houses, and more than a hundred thousand Serbs leave in their turn. Thousands of Albanians have been killed, and at least five hundred civilians under NATO's bombs.
+            effects: { world.nuclearRisk: 10, world.tension: 6 }
+            setCountry: { YUG: { nuclear: false } }
         setFlags: [kosovo_war_nato, kosovo_un_rule]
         startWar: { id: kosovo_war, sides: [[USA, GBR, FRA, ITA], [YUG]], casualties: 13500 }
         later:
@@ -93,7 +101,13 @@ events:
         plausibilityNote: Speculative in March; Clinton discussed ground troops with his service chiefs only in June, and France and Germany opposed it.
         outcomeText: >-
           The army is ready by July. It loses men in the mountain passes, and the Serbs lose more. By September the Yugoslav army has left Kosovo, and Belgrade is not taken. The Albanians walk home, and many of Kosovo's Serbs leave in the other direction. The coffins go to small towns in Ohio and in Kent.
-        effects: { YUG.stability: -14, YUG.economy: -8, YUG.military: -20, USA.stability: -1, relations.USA:YUG: -45, relations.SUN:USA: -22, relations.CHN:USA: -8, world.tension: 6, world.nuclearRisk: 2 }
+        effects: { YUG.stability: -14, YUG.economy: -8, YUG.military: -20, USA.stability: -1, relations.USA:YUG: -45, relations.SUN:USA: -16, relations.CHN:USA: -8, world.tension: 6, world.nuclearRisk: 2 }
+        branches:
+          - if: { var: YUG.nuclear, eq: true }
+            outcomeText: >-
+              The army is ready by July. Before the first tank crosses the border, instruments in six countries record a tremor in a mountain in southern Serbia. The tanks wait for nine days, while telephones ring in Moscow. Then they drive, and no bomb falls on them. Many soldiers die in the passes, and more Serbs. By September the Yugoslav army has left Kosovo, and Russian officers have fetched the bombs. The Albanians walk home, and many of Kosovo's Serbs leave in the other direction.
+            effects: { world.nuclearRisk: 14, world.tension: 8 }
+            setCountry: { YUG: { nuclear: false } }
         setFlags: [kosovo_war_nato, kosovo_ground_war, kosovo_un_rule]
         startWar: { id: kosovo_war, sides: [[USA, GBR, FRA, ITA], [YUG]], casualties: 16000 }
         later: [{ in: 6m, endWar: kosovo_war, effects: { world.tension: -5, world.nuclearRisk: -2 } }]
@@ -109,6 +123,8 @@ events:
     summary: >-
       Yugoslavia escaped the wars that people feared in 1991. One question was never answered: whose is Kosovo? Its Albanians have waited for ten years, and some of the young have stopped waiting.
     inYourWorld:
+      - if: { var: YUG.nuclear, eq: true }
+        text: 'Belgrade has a few atomic bombs. In Western capitals they speak about Kosovo more quietly than they would otherwise.'
       - if: { flag: germany_blue_helmets }
         text: Neutral Germany sent soldiers under the flag of the United Nations in 1995. The Albanians have asked for the same battalion.
       - if: { flag: germany_bridges }

@@ -53,7 +53,7 @@ events:
           Washington threatens to cut off aid.
         effects: { IDN.stability: -8, NLD.stability: -5, NLD.alignmentStrength: -5, world.decolonization: 3, world.tension: 1, relations.NLD:USA: -15 }
         setFlags: [dutch_second_offensive]
-        addCasualties: { indonesian_revolution: 20000 }
+        addCasualties: { indonesian_revolution: 40000 }
         later:
           - { in: 12m, endWar: indonesian_revolution, setFlags: [indonesia_independent], effects: { IDN.stability: 8, world.decolonization: 8 }, setCountry: { IDN: { government: republic, alignment: nonaligned, alignmentStrength: 30 } } }
       - id: negotiate

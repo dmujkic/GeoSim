@@ -351,6 +351,8 @@ events:
     summary: >-
       In your world the United States has never opened an embassy in Beijing. For Washington the government of China still sits in Taipei. Before he leaves office President Clinton must decide whether that can go on in a new century.
     inYourWorld:
+      - if: { var: TWN.nuclear, eq: true }
+        text: 'Taiwan has an atomic bomb. Beijing says that it will speak about anything with Washington, but about this first.'
       - if: { flag: two_chinas_1971 }
         text: 'In 1971 Washington wanted two Chinas in the United Nations and lost the vote. The chair that was left over stands in a corridor in New York. Somebody has put a plant on it.'
       - if: { flag: china_letters_page }
@@ -526,6 +528,9 @@ events:
     title: The other China's ballot
     summary: >-
       In your world Washington still calls the government in Taipei the government of China. Now Taiwan wants to vote for a president of its own, and Beijing is firing missiles into the sea nearby. President Clinton must decide what America stands for there.
+    inYourWorld:
+      - if: { var: TWN.nuclear, eq: true }
+        text: 'Taiwan has an atomic bomb of its own. Beijing says that it does not believe in it. Its missiles fall into the sea a little further from the coast than the generals had planned.'
     context:
       whyNow: >-
         A president elected only by the people of Taiwan can hardly claim to speak for all of China. Some in Taipei say openly that this is the point. Beijing has no embassy in Washington through which to complain, and has chosen another way.

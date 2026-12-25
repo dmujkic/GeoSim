@@ -72,7 +72,7 @@ events:
         effects: { ISR.stability: 10, ISR.military: 20, ISR.freedom: 20, EGY.stability: -5, world.tension: 3, world.decolonization: 4 }
         setFlags: [israel_founded]
         setCountry: { ISR: { population: 0.8, government: democracy, alignment: nonaligned, alignmentStrength: 20 } }
-        startWar: { id: arab_israeli_war_1948, sides: [[ISR], [EGY]], casualties: 10000 }
+        startWar: { id: arab_israeli_war_1948, sides: [[ISR], [EGY]], casualties: 17000 }
         later:
           - { in: 9m, endWar: arab_israeli_war_1948, setFlags: [israel_armistice], effects: { world.tension: -2 } }
       - id: truce
@@ -99,5 +99,5 @@ events:
         setFlags: [israel_borders_named, israel_founded]
         later: [{ in: 9m, endWar: arab_israeli_war_1948, setFlags: [israel_armistice], effects: { world.tension: -2 } }]
         setCountry: { ISR: { population: 0.8, government: democracy, alignment: nonaligned, alignmentStrength: 20 } }
-        startWar: { id: arab_israeli_war_1948, sides: [[ISR], [EGY]], casualties: 10000 }
+        startWar: { id: arab_israeli_war_1948, sides: [[ISR], [EGY]], casualties: 17000 }
 

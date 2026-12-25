@@ -52,9 +52,9 @@ events:
           and a long colonial war begins.
         effects: { VNM.stability: -15, VNM.economy: -5, FRA.economy: -3, world.tension: 2 }
         setFlags: [indochina_war]
-        startWar: { id: first_indochina_war, sides: [[FRA], [VNM]], casualties: 10000 }
+        startWar: { id: first_indochina_war, sides: [[FRA], [VNM]], casualties: 50000 }
         later:
-          - { in: 2y, addCasualties: { first_indochina_war: 40000 }, effects: { FRA.stability: -3 } }
+          - { in: 2y, addCasualties: { first_indochina_war: 300000 }, effects: { FRA.stability: -3 } }
       - id: keep_accords
         label: Return to the March 1946 accords
         description: Order a ceasefire and reopen talks on the basis of the agreement with Hồ Chí Minh, including a vote in Cochinchina.

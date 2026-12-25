@@ -52,9 +52,9 @@ events:
           fought among Kenyans as well as against the British.
         effects: { GBR.stability: -2, GBR.economy: -2, world.decolonization: -2, world.tension: 1 }
         setFlags: [kenya_emergency]
-        startWar: { id: mau_mau_war, sides: [[GBR], [GBR]], casualties: 2000 }
+        startWar: { id: mau_mau_war, sides: [[GBR], [GBR]], casualties: 5000 }
         later:
-          - { in: 3y, addCasualties: { mau_mau_war: 9000 } }
+          - { in: 3y, addCasualties: { mau_mau_war: 20000 } }
       - id: policing
         label: Keep to ordinary policing
         description: Treat the attacks as crimes for the police and courts, without emergency powers.

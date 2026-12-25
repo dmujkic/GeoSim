@@ -422,7 +422,7 @@ events:
         plausibility: real
         outcomeText: >-
           For four nights missiles and bombs fall on Iraq. When it is over Saddam is still there, the inspectors are not, and nobody knows any longer what is behind the walls.
-        effects: { IRQ.military: -5, IRQ.stability: -3, relations.IRQ:USA: -10, relations.SUN:USA: -6, relations.CHN:USA: -4, world.tension: 2 }
+        effects: { IRQ.military: -5, IRQ.stability: -3, relations.IRQ:USA: -10, relations.SUN:USA: -4, relations.CHN:USA: -4, world.tension: 2 }
         setFlags: [iraq_bombed_1998]
       - id: trade_sanctions
         label: Trade the oil embargo for inspections

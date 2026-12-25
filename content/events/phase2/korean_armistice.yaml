@@ -73,7 +73,7 @@ events:
           turns against the war.
         effects: { world.tension: 5, USA.stability: -5, KOR.stability: -5 }
         setFlags: [korea_war_continues]
-        addCasualties: { korean_war: 150000 }
+        addCasualties: { korean_war: 500000 }
         requires: { var: USA.stability, gte: 60 }
         unavailableNote: Americans are too weary of the war in your world to keep fighting for Rhee's aims.
       - id: atomic_ultimatum

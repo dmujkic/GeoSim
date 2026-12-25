@@ -55,7 +55,7 @@ events:
           London and Paris.
         effects: { world.tension: 4, relations.EGY:GBR: -30, relations.EGY:FRA: -30, relations.GBR:USA: -15, EGY.stability: -5 }
         setFlags: [suez_invasion]
-        startWar: { id: suez_war, sides: [[GBR, FRA, ISR], [EGY]], casualties: 2000 }
+        startWar: { id: suez_war, sides: [[GBR, FRA, ISR], [EGY]], casualties: 4000 }
         branches:
           - if: { var: GBR.economy, lte: 47 }
             outcomeText: >-
@@ -127,7 +127,7 @@ events:
           and Paris.
         effects: { world.tension: 9, relations.EGY:GBR: -35, relations.EGY:FRA: -35, relations.GBR:USA: -20, world.decolonization: 3 }
         setFlags: [suez_invasion]
-        startWar: { id: suez_war, sides: [[GBR, FRA], [EGY]], casualties: 1500 }
+        startWar: { id: suez_war, sides: [[GBR, FRA], [EGY]], casualties: 3000 }
       - id: negotiate
         label: Keep negotiating
         description: Work through the canal users' association and the United Nations.

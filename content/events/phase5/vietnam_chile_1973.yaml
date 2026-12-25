@@ -56,7 +56,7 @@ events:
           that promise the bombers will come back.
         effects: { USA.stability: 5, world.tension: -4, relations.CHN:USA: 3, relations.SUN:USA: 3 }
         endWar: vietnam_war
-        startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 10000 }
+        startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 80000 }
         setFlags: [paris_accords]
       - id: reject
         label: Reject it publicly
@@ -68,7 +68,7 @@ events:
           promises of support leave with them.
         effects: { USA.stability: 3, world.tension: -3, RVN.stability: -8, relations.RVN:USA: -30 }
         endWar: vietnam_war
-        startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 10000 }
+        startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 80000 }
         setFlags: [paris_accords, paris_rejected_by_saigon]
       - id: council_in_saigon
         label: 'Sign, and share a table in Saigon'
@@ -79,7 +79,7 @@ events:
           The council meets in a former casino. The Viet Cong send a lawyer and a poet, and the generals send people who report on both. It does not agree on anything. But for a year each side knows where the other one has lunch, and in some provinces the shooting stops for the harvest.
         effects: { USA.stability: 5, world.tension: -5, RVN.stability: -4, RVN.freedom: 4, relations.CHN:USA: 3, relations.SUN:USA: 3 }
         setFlags: [saigon_council_1973, paris_accords]
-        startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 10000 }
+        startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 80000 }
         endWar: vietnam_war
 
   - id: chile_coup_1973

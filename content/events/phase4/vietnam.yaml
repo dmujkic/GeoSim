@@ -201,7 +201,7 @@ events:
           The bombers fly north, and the Marines land at Da Nang. America is at war in Vietnam.
         effects: { world.tension: 4, USA.stability: -2, USA.economy: -2, relations.CHN:USA: -5, relations.SUN:USA: -5 }
         setFlags: [vietnam_war_american]
-        startWar: { id: vietnam_war, sides: [[USA, RVN], [VNM]], casualties: 5000 }
+        startWar: { id: vietnam_war, sides: [[USA, RVN], [VNM]], casualties: 500000 }
         branches:
           - if: { flag: tonkin_investigated }
             outcomeText: >-
