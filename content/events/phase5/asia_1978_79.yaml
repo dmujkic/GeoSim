@@ -63,8 +63,8 @@ events:
         setFlags: [saur_revolution, afghan_ties_cut]
         setCountry: { AFG: { government: communist (PDPA), alignment: east, alignmentStrength: 75 } }
       - id: price_for_neutrality
-        label: 'Pay for neutrality'
-        description: 'Recognise Taraki, and offer him the old aid and more if he signs no treaty with Moscow.'
+        label: 'Offer aid in return for neutrality'
+        description: 'Recognise Taraki, and give him the old aid and more if he signs no treaty with Moscow.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history Washington kept its embassy and hoped that its presence would limit Soviet influence.'
         outcomeText: >-
@@ -160,8 +160,8 @@ events:
         effects: { relations.CHN:USA: -5, relations.SUN:USA: 2 }
         setFlags: [china_normalization_delayed]
       - id: an_office_in_taipei
-        label: 'Recognise Beijing, and keep an office'
-        description: 'Move the embassy, but leave an official American office in Taipei, with a flag.'
+        label: 'Recognise Beijing, but keep an official office in Taipei'
+        description: 'Move the embassy, and leave American officials in Taiwan under an American flag.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history Beijing accepted only an unofficial institute.'
         outcomeText: >-
@@ -225,8 +225,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by independent fact-check agents that saw only this file, the guidelines and the sources; fixes were re-checked. See docs/research/phase5-fact-check.md." }
     options:
       - id: attack
-        label: Teach Vietnam a lesson
-        description: Strike across the border, then withdraw.
+        label: 'Attack Vietnam briefly'
+        description: 'Strike across the border to punish Hanoi, and then withdraw.'
         proposedBy: Deng Xiaoping
         historical: true
         plausibility: real
@@ -256,8 +256,8 @@ events:
         effects: { relations.CHN:USA: 3, relations.CHN:SUN: -2 }
         setFlags: [china_restraint_1979]
       - id: stand_at_the_border
-        label: 'Stand at the border'
-        description: 'March two hundred thousand men up to the frontier, leave them there, and send the Cambodian resistance weapons through Thailand.'
+        label: 'Threaten Vietnam from the border'
+        description: 'Station two hundred thousand men there, and send the Cambodian resistance weapons through Thailand.'
         plausibility: speculative
         plausibilityNote: 'Speculative as the only answer; China did arm the resistance in Cambodia for years, the Khmer Rouge above all.'
         outcomeText: >-
@@ -357,8 +357,8 @@ events:
         effects: { world.nuclearRisk: 2, world.tension: 2, relations.SUN:USA: -5 }
         setFlags: [salt_ii_held]
       - id: word_for_word
-        label: 'Agree by word of mouth'
-        description: 'Tell Brezhnev that America will keep to the limits as long as he does, and spare the Senate the vote.'
+        label: 'Keep to the limits without a treaty'
+        description: 'Promise Brezhnev that America observes them as long as he does, and spare the Senate the vote.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a plan; in history both sides kept to the signed but unratified treaty for years.'
         outcomeText: >-

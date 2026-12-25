@@ -57,8 +57,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: for_ever
-        label: 'Extend it for ever'
-        description: 'No date any more. What has worked for sixty years does not need an alarm clock.'
+        label: 'Extend the atomic treaty for ever'
+        description: 'What has worked for sixty years needs no end date.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -68,8 +68,8 @@ events:
         effects: { world.nuclearRisk: -4, world.tension: -2, USA.stability: 1, relations.SUN:USA: 5 }
         setFlags: [atom_for_ever]
       - id: elect_them
-        label: 'Change it'
-        description: 'Every country gets a vote, and inspectors may be inspected. Nothing is secret any more except the drawings.'
+        label: 'Reform the Authority'
+        description: 'Every country gets a vote, the inspectors can be inspected themselves, and all reports except the drawings are published.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -79,8 +79,8 @@ events:
         effects: { world.nuclearRisk: -1, world.tension: -3, relations.IND:USA: 5, relations.CHN:USA: 4, USA.stability: -2 }
         setFlags: [atom_reformed]
       - id: let_it_run_out
-        label: 'Let it run out'
-        description: 'Free countries can look after their own reactors. Nobody has wanted a bomb for years.'
+        label: 'Let the atomic treaty expire'
+        description: 'Free countries can look after their own reactors, and nobody has wanted a bomb for years.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -141,8 +141,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: go_and_look
-        label: 'Go and look'
-        description: 'Send the Authority''s inspectors by land, with journalists, Chinese officers and no announcement.'
+        label: 'Send inspectors at once'
+        description: 'They travel by land with journalists and Chinese officers, and without an announcement.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -152,8 +152,8 @@ events:
         effects: { PRK.stability: -3, relations.PRK:USA: -10, relations.CHN:USA: 8, USA.stability: 1, world.nuclearRisk: -3, world.tension: 2 }
         setFlags: [atom_korea_tunnel]
       - id: let_seoul_speak
-        label: 'Let Seoul speak with him'
-        description: 'They have the same language and the same dead. America signs whatever they agree on.'
+        label: 'Let South Korea negotiate'
+        description: 'America accepts whatever the two Korean states agree on.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -163,8 +163,8 @@ events:
         effects: { KOR.stability: 2, PRK.economy: 4, PRK.stability: 2, relations.KOR:PRK: 20, relations.KOR:USA: -5, world.nuclearRisk: 4, world.tension: -4, USA.stability: -2 }
         setFlags: [atom_korea_railway]
       - id: close_the_ring
-        label: 'Close the ring'
-        description: 'No oil, no banks, no ships, until the letter has been taken back.'
+        label: 'Cut North Korea off completely'
+        description: 'No oil, no banks and no ships, until it takes the letter back.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

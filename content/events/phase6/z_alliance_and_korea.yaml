@@ -54,8 +54,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: use_it
-        label: 'Use the advantage'
-        description: 'Tell Bonn, Brussels and The Hague what gas, trade and quiet nights will cost from now on.'
+        label: 'Put pressure on Western Europe'
+        description: 'Tell Bonn, Brussels and The Hague what they have to do from now on for gas, trade and peace.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -65,8 +65,8 @@ events:
         effects: { SUN.stability: 4, SUN.economy: 3, DEU.alignmentStrength: -10, DEU.stability: -4, FRA.military: 5, relations.DEU:SUN: -10, relations.FRA:SUN: -12, world.tension: 4 }
         setFlags: [moscow_price_list_1983]
       - id: send_them_home
-        label: 'Bring half the army back from Europe'
-        description: 'Three hundred thousand men fewer between the Elbe and the Bug, and a hall full of tanks melted down for tractors.'
+        label: 'Withdraw half the army from Europe'
+        description: 'Bring three hundred thousand men home, and scrap their tanks.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Gorbachev announced a cut of half a million men in December 1988.'
         outcomeText: >-
@@ -76,8 +76,8 @@ events:
         effects: { SUN.military: -10, SUN.economy: 5, SUN.stability: -3, POL.stability: -3, DDR.stability: -4, relations.DEU:SUN: 14, relations.SUN:USA: 8, world.tension: -5, world.nuclearRisk: -2 }
         setFlags: [soviet_half_army_1983]
       - id: change_nothing
-        label: 'Thank the colonel'
-        description: 'File the report. An enemy who does not exist yet can still come into being.'
+        label: 'Leave the army as it is'
+        description: 'Thank the colonel for the report, and stay prepared for an enemy who may still appear.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

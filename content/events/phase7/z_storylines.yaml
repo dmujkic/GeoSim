@@ -117,8 +117,8 @@ events:
         effects: { SUN.economy: -8, SUN.stability: -3, relations.SUN:USA: -8, relations.DEU:SUN: -6 }
         setFlags: [union_defaulted_1998]
       - id: sell_the_silver
-        label: Sell the silver
-        description: Pay everyone, with the oil fields, the nickel and the telephone network.
+        label: 'Sell state companies to pay everyone'
+        description: 'Give up the oil fields, the nickel mines and the telephone network, and pay lenders and workers.'
         plausibility: speculative
         plausibilityNote: Speculative here; Russia did hand over many of its best firms for loans, in 1995.
         outcomeText: >-
@@ -126,8 +126,8 @@ events:
         effects: { SUN.economy: 2, SUN.stability: -6, SUN.freedom: 2, relations.SUN:USA: 5 }
         setFlags: [union_sold_silver]
       - id: ask_the_republics
-        label: Ask the republics
-        description: Go to the presidents of the republics, hat in hand, and offer them power for money.
+        label: 'Trade power for the republics'' money'
+        description: 'Ask the presidents of the republics to pay, and give them more rights in return.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -181,8 +181,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: open_the_gate
-        label: Open the gate
-        description: Release him without conditions, lift the ban on his party, and ask him to sit down.
+        label: 'Release Mandela without conditions'
+        description: 'Lift the ban on his party, and invite him to negotiate.'
         plausibility: real
         plausibilityNote: This is what de Klerk did in February 1990, in a different world.
         outcomeText: >-
@@ -192,8 +192,8 @@ events:
         later:
           - { in: 36m, effects: { ZAF.freedom: 57, ZAF.stability: 8, world.decolonization: 6, relations.GBR:ZAF: 10 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 30 } } }
       - id: ask_him_to_sign
-        label: Release him, if he signs
-        description: He may go home at once, if he renounces violence. It is the offer of 1985 again.
+        label: 'Release him, if he renounces violence'
+        description: 'Repeat the offer of 1985. He may go home at once if he signs.'
         plausibility: real
         plausibilityNote: The government made Mandela such an offer in 1985, and he refused.
         outcomeText: >-
@@ -203,8 +203,8 @@ events:
         later:
           - { in: 48m, effects: { ZAF.freedom: 55, ZAF.stability: -2, world.decolonization: 6 }, setCountry: { ZAF: { government: democracy, alignment: nonaligned, alignmentStrength: 40 } } }
       - id: hold_the_line
-        label: Hold the line
-        description: Prolong the state of emergency, and wait until Washington needs an ally again.
+        label: 'Keep Mandela in prison'
+        description: 'Prolong the state of emergency, and wait until Washington needs South Africa again.'
         plausibility: speculative
         plausibilityNote: Speculative for 1992; it was the government's course in the second half of the 1980s.
         outcomeText: >-

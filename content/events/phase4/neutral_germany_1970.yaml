@@ -52,7 +52,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (what-if worlds of the polish pass)." }
     options:
       - id: recognise
-        label: Recognise the border
+        label: 'Recognise the border with Poland'
         description: >-
           Sign a treaty with Poland that accepts the Oder–Neisse line as final.
         plausibility: speculative
@@ -66,7 +66,7 @@ events:
         effects: { world.tension: -5, DEU.stability: -3, POL.stability: 4, POL.alignmentStrength: -8, relations.DEU:POL: 25, relations.DEU:SUN: 5 }
         setFlags: [neutral_germany_border_recognised]
       - id: keep_open
-        label: Leave it to a peace treaty
+        label: 'Leave the border question open'
         description: >-
           Repeat that only a final peace settlement can fix Germany's borders.
         plausibility: speculative
@@ -78,8 +78,8 @@ events:
         effects: { world.tension: 2, POL.alignmentStrength: 5, relations.DEU:POL: -15, relations.DEU:SUN: -5 }
         setFlags: [neutral_germany_border_open]
       - id: door_in_the_line
-        label: 'Recognise it, and ask for a door in it'
-        description: 'Accept the border for good, if those who were born behind it may visit, and be buried there.'
+        label: 'Recognise it, if expelled Germans may visit'
+        description: 'Accept the border for good. In return those who were born behind it may travel there, and be buried there.'
         plausibility: speculative
         plausibilityNote: 'Speculative; after the treaty of 1970 such visits became possible in history too, but they stayed difficult.'
         outcomeText: >-

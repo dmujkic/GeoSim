@@ -44,8 +44,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: together_or_alone
-        label: 'Together, or else alone'
-        description: 'Write to Nixon: soldiers from both countries. If he does not want to, we shall have to consider it by ourselves.'
+        label: 'Threaten to send troops alone'
+        description: 'Propose to Nixon that both powers send soldiers, and warn that Moscow may otherwise act by itself.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Brezhnev did.'
@@ -54,8 +54,8 @@ events:
         effects: { relations.SUN:USA: -3, world.tension: 1 }
         setFlags: [soviet_letter_1973]
       - id: fly_them_in
-        label: 'Fly them in'
-        description: 'Two airborne divisions to Cairo tonight. Whoever stands between the armies decides about the ceasefire.'
+        label: 'Fly Soviet troops to Egypt at once'
+        description: 'Send two airborne divisions to Cairo tonight, to stand between the armies.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the divisions were on alert.'
         outcomeText: >-
@@ -66,8 +66,8 @@ events:
         effects: { relations.SUN:USA: -14, relations.EGY:SUN: 18, relations.ISR:SUN: -8, SUN.economy: -1, world.tension: 7, world.nuclearRisk: 5 }
         setFlags: [soviet_troops_cairo_1973]
       - id: leave_it_to_kissinger
-        label: 'Leave it to Kissinger'
-        description: 'No letter and no threat. Whoever sold the Israelis their tanks may stop them.'
+        label: 'Leave it to the Americans'
+        description: 'Write no letter and make no threat. Washington armed Israel, and Washington can stop it.'
         plausibility: speculative
         plausibilityNote: 'Speculative; some in Moscow were tired of paying for Arab defeats.'
         outcomeText: >-
@@ -120,8 +120,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: put_him_on_a_plane
-        label: 'Put him on an aircraft'
-        description: 'Take away his passport, and give him to the West. There he will soon be forgotten.'
+        label: 'Expel him to the West'
+        description: 'Take away his citizenship, and fly him out. Abroad, it is hoped, he will soon be forgotten.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what the Politburo decided.'
@@ -132,7 +132,7 @@ events:
         setFlags: [solzhenitsyn_expelled]
       - id: put_him_on_trial
         label: 'Put him on trial'
-        description: 'He has broken the law, and the law is the same for everyone.'
+        description: 'Charge him with anti-Soviet propaganda, and send him to a camp.'
         plausibility: speculative
         plausibilityNote: 'Several members of the Politburo demanded this.'
         outcomeText: >-
@@ -143,8 +143,8 @@ events:
         effects: { SUN.stability: 1, SUN.freedom: -2, relations.SUN:USA: -10, relations.FRA:SUN: -8, relations.DEU:SUN: -8, world.tension: 2 }
         setFlags: [solzhenitsyn_imprisoned]
       - id: print_it_here
-        label: 'Print it here'
-        description: 'A small edition, with a preface. Whoever has nothing to hide does not need to burn anything.'
+        label: 'Publish the book in the Soviet Union'
+        description: 'Print a small edition with a critical preface, to show that the state has nothing to hide.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the first edition at home came in 1989.'
         outcomeText: >-
@@ -204,8 +204,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: carry_the_cubans
-        label: 'Carry the Cubans'
-        description: 'Large aircraft, tanks and rocket launchers. Whoever wins in Luanda is to know who helped him.'
+        label: 'Fly Cuban soldiers in and arm them'
+        description: 'Send large aircraft, tanks and rocket launchers, so that the MPLA wins and knows who helped it.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did, after some hesitation.'
@@ -214,8 +214,8 @@ events:
         effects: { AGO.stability: 0, relations.CUB:SUN: 2, relations.SUN:USA: -2 }
         setFlags: [cubans_in_angola, soviet_airlift_angola]
       - id: only_weapons
-        label: 'Weapons, and no more'
-        description: 'What has been promised is delivered. Castro may see how he gets his soldiers there, and back.'
+        label: 'Send weapons, but no transport'
+        description: 'Deliver what has been promised to the MPLA. Castro has to bring his own soldiers there, and back.'
         plausibility: speculative
         plausibilityNote: 'Moscow kept to something like this until the end of 1975.'
         outcomeText: >-
@@ -225,8 +225,8 @@ events:
         effects: { AGO.stability: -6, AGO.economy: -2, relations.CUB:SUN: -14, relations.SUN:USA: 7, world.tension: -2 }
         setFlags: [angola_split_1976]
       - id: one_government
-        label: 'Press for one government'
-        description: 'Tell Neto that there will be tanks only for a cabinet with all three movements.'
+        label: 'Press for a government of all three movements'
+        description: 'Tell Neto that he gets tanks only if he shares power with his two rivals.'
         plausibility: speculative
         plausibilityNote: 'The Organisation of African Unity asked for this; Moscow had favoured it at the beginning of the year.'
         outcomeText: >-
@@ -283,8 +283,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: replace_quietly
-        label: 'Replace the old ones'
-        description: 'One after another, without announcing it. The West will find out from its satellites.'
+        label: 'Replace the old missiles without announcing it'
+        description: 'Deploy the new ones one after another. The West will find out from its satellites.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
@@ -294,8 +294,8 @@ events:
         effects: { SUN.military: 1, world.nuclearRisk: 1 }
         setFlags: [ss20_deployed]
       - id: count_openly
-        label: 'One for two, in public'
-        description: 'For every new rocket two old ones go, and Western officers may watch.'
+        label: 'Scrap two old missiles for each new one'
+        description: 'Do it in public, and let Western officers watch.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow did not allow such inspections until 1987.'
         outcomeText: >-
@@ -305,8 +305,8 @@ events:
         effects: { SUN.stability: -1, relations.DEU:SUN: 8, relations.SUN:USA: 5, world.tension: -4, world.nuclearRisk: -2 }
         setFlags: [ss20_deployed, ss20_counted]
       - id: leave_it_in_the_shed
-        label: 'Leave it in the shed'
-        description: 'Offer it for the American aircraft in Europe. As long as there are talks, none is deployed.'
+        label: 'Hold the new missile back as a bargaining chip'
+        description: 'Deploy none as long as there are talks about American aircraft in Europe.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow had failed to bring these aircraft into the talks.'
         outcomeText: >-
@@ -366,8 +366,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: save_ethiopia
-        label: 'Save Ethiopia'
-        description: 'It was attacked, it is large, and it calls itself Marxist. Weapons, advisers and Cubans.'
+        label: 'Side with Ethiopia'
+        description: 'Send weapons, advisers and Cuban soldiers. Ethiopia was attacked, is far larger, and calls itself Marxist.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow decided.'
@@ -378,8 +378,8 @@ events:
         effects: { relations.SUN:USA: -3, world.tension: 1 }
         setFlags: [soviet_airlift_ethiopia]
       - id: stay_with_somalia
-        label: 'Stay with Somalia'
-        description: 'One does not leave an old friend, and one does not give up a harbour.'
+        label: 'Side with Somalia'
+        description: 'Stay with the old friend, and keep the navy''s harbour at Berbera.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -389,8 +389,8 @@ events:
         effects: { SUN.economy: -1, SUN.military: 1, relations.SUN:USA: -2, world.tension: 2 }
         setFlags: [somalia_kept_1977]
       - id: no_shells_for_either
-        label: 'No shells for either'
-        description: 'Whoever goes on shooting gets no more ammunition. Castro may try his federation again.'
+        label: 'Give ammunition to neither side'
+        description: 'Stop deliveries to whoever goes on shooting, and let Castro propose his federation of the two once more.'
         plausibility: speculative
         plausibilityNote: 'Moscow and Havana had tried to mediate until the summer.'
         outcomeText: >-
@@ -438,8 +438,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: arm_mengistu
-        label: 'Send weapons'
-        description: 'He is a murderer, but the border is a border, and Somalia crossed it.'
+        label: 'Send Ethiopia weapons'
+        description: 'Mengistu is a murderer, but Somalia crossed the border, and borders in Africa should not be changed by force.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -449,8 +449,8 @@ events:
         effects: { USA.stability: -5, relations.SUN:USA: -6, world.tension: 2 }
         setFlags: [mengistu_armed_by_us]
       - id: food_for_prisoners
-        label: 'Grain for prisoners'
-        description: 'No weapons. Wheat, trade and credit, and for each shipload a list of people who are released.'
+        label: 'Offer grain in return for prisoners'
+        description: 'Send no weapons. Give wheat, trade and credit, and demand the release of prisoners for each shipload.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -460,8 +460,8 @@ events:
         effects: { USA.stability: 1, USA.economy: -1, relations.SUN:USA: 1, world.tension: -1 }
         setFlags: [ethiopia_lists_1978]
       - id: stay_away_horn
-        label: 'Stay away'
-        description: 'Two dictators, one desert. Whoever takes sides there will be sorry.'
+        label: 'Stay out of the war'
+        description: 'Help neither of the two dictators.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -516,8 +516,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: building_of_the_century
-        label: 'The building project of the century'
-        description: 'Call up the young. Triple pay, a car after three years, and songs.'
+        label: 'Build the new line with young volunteers'
+        description: 'Call up the youth league, and offer triple pay and a car after three years.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
@@ -528,8 +528,8 @@ events:
         effects: { SUN.economy: -1 }
         setFlags: [siberian_railway_built]
       - id: japanese_partners
-        label: 'With Japanese money'
-        description: 'Japan lends the machines and gets coal and copper for it for twenty years.'
+        label: 'Build the new line with Japanese money'
+        description: 'Japan lends the machines, and gets coal and copper for them for twenty years.'
         plausibility: speculative
         plausibilityNote: 'Moscow and Tokyo did talk about Siberian coal, gas and oil in these years.'
         outcomeText: >-
@@ -539,8 +539,8 @@ events:
         effects: { SUN.economy: 3, SUN.stability: -1, relations.JPN:SUN: 14, relations.CHN:SUN: -4 }
         setFlags: [siberia_with_japan]
       - id: mend_the_old_one
-        label: 'Mend the old one'
-        description: 'Electric wires, new bridges and new wagons, for half the money. It still runs close to the Chinese border.'
+        label: 'Modernise the existing line instead'
+        description: 'Electrify it, and buy new bridges and wagons for half the money. It still runs close to the Chinese border.'
         plausibility: speculative
         plausibilityNote: 'Speculative; railway engineers did complain that the old lines were worn out.'
         outcomeText: >-
@@ -589,8 +589,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: pay_his_price
-        label: 'Pay his price'
-        description: 'Missiles and tanks. A fleet without a harbour is an excursion.'
+        label: 'Give Syria missiles and tanks'
+        description: 'Pay what Assad asks, so that the Soviet fleet has a safe harbour in the Mediterranean.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -600,8 +600,8 @@ events:
         effects: { SUN.military: 3, SUN.economy: -3, relations.SUN:USA: -5, world.tension: 3 }
         setFlags: [syria_armed_by_moscow_1973]
       - id: a_dam_and_a_school
-        label: 'A dam and a school'
-        description: 'Engineers and doctors, no missiles. For that the ships may take on water.'
+        label: 'Send engineers and doctors instead of weapons'
+        description: 'Help Syria with a dam and with schools. In return the ships may take on water and fuel.'
         plausibility: speculative
         plausibilityNote: 'The Soviet Union did help to build a great dam on the Euphrates in these years.'
         outcomeText: >-
@@ -611,8 +611,8 @@ events:
         effects: { SUN.economy: -1, relations.SUN:USA: 3, world.tension: -1 }
         setFlags: [syria_dam_1973]
       - id: fleet_goes_home
-        label: 'Take the fleet home'
-        description: 'If the Americans also withdraw theirs. The Mediterranean is a sea for bathing.'
+        label: 'Propose that both fleets leave the Mediterranean'
+        description: 'Withdraw the Soviet ships if the Americans withdraw theirs.'
         plausibility: speculative
         plausibilityNote: 'Moscow did propose several times that both fleets should leave the Mediterranean.'
         outcomeText: >-
@@ -660,8 +660,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: send_the_instructors
-        label: 'Weapons and instructors'
-        description: 'Rocket launchers, and four hundred men to show how they are used. They wear no badges.'
+        label: 'Send weapons and instructors'
+        description: 'Deliver rocket launchers, and four hundred men without badges to show how they are used.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -672,8 +672,8 @@ events:
         effects: { SUN.military: 1, SUN.economy: -2, AGO.stability: -8, relations.AGO:SUN: 14, relations.SUN:USA: -8, world.tension: 3 }
         setFlags: [soviet_instructors_angola]
       - id: buy_the_diamonds
-        label: 'A ship with flour and drivers'
-        description: 'No shells. Engine drivers, doctors and a contract for the diamonds, with whoever governs.'
+        label: 'Send food and engine drivers, not weapons'
+        description: 'Help with doctors and drivers, and sign a contract for diamonds with whoever governs in the end.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -684,8 +684,8 @@ events:
         setFlags: [neto_exiled_1976]
         setCountry: { AGO: { government: coalition government, alignment: west, alignmentStrength: 30 } }
       - id: africans_decide
-        label: 'Let the Africans decide'
-        description: 'Pay for soldiers of the Organisation of African Unity: Nigerians, Algerians, Tanzanians, between all three.'
+        label: 'Pay for African peacekeepers'
+        description: 'Let the Organisation of African Unity send Nigerians, Algerians and Tanzanians to stand between the three armies.'
         plausibility: speculative
         plausibilityNote: 'The Organisation of African Unity did try to bring the three movements together.'
         outcomeText: >-
@@ -735,8 +735,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: gas_and_a_bridge
-        label: 'A bridge over the river'
-        description: 'Pay a fair price for the gas, and build the bridge on the Amu Darya. A friend who is not bought stays longer.'
+        label: 'Pay fairly for Afghan gas and build a bridge'
+        description: 'Win Daoud over with a fair price and a bridge across the border river, without asking for his loyalty.'
         plausibility: speculative
         plausibilityNote: 'Moscow paid Afghanistan less for its gas than others, and a bridge was built in 1982.'
         outcomeText: >-
@@ -745,8 +745,8 @@ events:
         effects: { SUN.economy: -1, AFG.economy: 6, AFG.stability: 4, relations.AFG:SUN: 14, world.tension: -2 }
         setFlags: [friendship_bridge_1979]
       - id: answer_the_letters
-        label: 'Answer the letters'
-        description: 'Not with an army. With money and radios, for the officers who think as we do.'
+        label: 'Support a coup against Daoud'
+        description: 'Send no army. Give money and radios to the Afghan officers who think as Moscow does.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -758,8 +758,8 @@ events:
         setFlags: [kabul_coup_1980]
         setCountry: { AFG: { government: "communist (PDPA)", alignment: east, alignmentStrength: 60 } }
       - id: neutral_like_finland
-        label: 'Neutral like Finland'
-        description: 'A treaty with Kabul and Washington: no foreign soldiers, no foreign weapons, and trade with everybody.'
+        label: 'Agree with Washington on a neutral Afghanistan'
+        description: 'Sign a treaty: no foreign soldiers, no foreign weapons, and trade with everybody.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-

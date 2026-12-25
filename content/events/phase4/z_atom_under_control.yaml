@@ -45,8 +45,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: send_them_to_the_fields
-        label: 'Send a million to the fields'
-        description: 'Whoever carries a rifle can also drive a tractor. The marshals will have to get used to it.'
+        label: 'Discharge a million soldiers'
+        description: 'They are to work on farms and in factories. The marshals will have to accept it.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -56,8 +56,8 @@ events:
         effects: { SUN.economy: 6, SUN.military: -7, SUN.stability: -3, relations.SUN:USA: 6, world.tension: -4 }
         setFlags: [soviet_army_to_the_fields]
       - id: give_them_the_men
-        label: 'Give the marshals their men'
-        description: 'Bread one can buy. Whoever is weak in Europe cannot buy anything any more.'
+        label: 'Keep the army at four million'
+        description: 'Buy grain abroad if necessary. A country that looks weak in Europe gets nothing there.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -67,8 +67,8 @@ events:
         effects: { SUN.military: 6, SUN.economy: -7, SUN.stability: 3, USA.military: 3, USA.economy: -2, relations.SUN:USA: -8, world.tension: 5 }
         setFlags: [soviet_army_grew_1963]
       - id: talk_about_numbers
-        label: 'Offer Washington a number'
-        description: 'Three million on each side, counted by people from Austria and Sweden.'
+        label: 'Propose equal limits to Washington'
+        description: 'Three million soldiers on each side, counted by observers from Austria and Sweden.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

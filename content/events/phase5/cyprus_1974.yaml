@@ -56,8 +56,8 @@ events:
         setFlags: [cyprus_divided]
         setCountry: { GRC: { government: democracy } }
       - id: diplomacy
-        label: Accept Sisco's package
-        description: Hold back the troops while Washington presses Athens for a return to constitutional order, with Glafcos Clerides as acting president of Cyprus.
+        label: 'Accept America''s compromise'
+        description: 'Hold back the troops while Washington presses Athens to restore lawful government, with Glafcos Clerides as acting president of Cyprus.'
         proposedBy: Joseph Sisco, the American envoy
         plausibility: real
         plausibilityNote: On 19 July 1974 Sisco put together a "return to constitutional arrangements" proposal with Clerides as acting president, and asked for Turkish assurances not to take military action.
@@ -69,8 +69,8 @@ events:
         setFlags: [cyprus_diplomacy]
         setCountry: { GRC: { government: democracy } }
       - id: land_with_london
-        label: 'Land together with the British'
-        description: 'Fly to London and ask Britain, the other guarantor, to restore the lawful government with Turkish and British troops.'
+        label: 'Intervene together with Britain'
+        description: 'Ask Britain, the other guarantor, to restore the lawful government with Turkish and British troops.'
         plausibility: real
         plausibilityNote: 'Prime Minister Ecevit did ask Britain for joint action, and Britain declined.'
         outcomeText: >-

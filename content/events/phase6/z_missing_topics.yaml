@@ -48,8 +48,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: loans_and_cuts_1982
-        label: 'New loans, and cuts'
-        description: 'Lend Mexico enough to go on paying, together with the Monetary Fund, and make it save.'
+        label: 'Lend Mexico more, in return for cuts'
+        description: 'Together with the Monetary Fund, give it enough to go on paying its debts, and make it save.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Washington did.'
@@ -59,8 +59,8 @@ events:
         effects: { USA.stability: 1, USA.economy: 1, CHL.economy: -2, ARG.economy: -2 }
         setFlags: [debt_rescued_1982]
       - id: write_off_1982
-        label: 'Write off a third'
-        description: 'Call in the banks, and make them give up a third of what they are owed. The rest will be paid.'
+        label: 'Cancel a third of Mexico''s debt'
+        description: 'Make the banks give up a third of what they are owed. Mexico pays the rest.'
         plausibility: speculative
         plausibilityNote: 'Speculative for 1982; a plan of this kind came in 1989.'
         outcomeText: >-
@@ -71,8 +71,8 @@ events:
         effects: { USA.economy: -4, USA.stability: -2, CHL.economy: 3, ARG.economy: 3 }
         setFlags: [debt_cut_1982]
       - id: let_it_fail_1982
-        label: 'Let them settle it alone'
-        description: 'The banks lent the money, and Mexico took it. Taxpayers did neither.'
+        label: 'Let Mexico and the banks settle it alone'
+        description: 'Spend no public money. The banks lent it, and Mexico took it.'
         plausibility: speculative
         plausibilityNote: 'Speculative; some in Washington thought that the market should decide.'
         outcomeText: >-
@@ -132,8 +132,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: food_now
-        label: 'Food, through the government'
-        description: 'Send grain and aircraft at once. There is no time to choose who unloads them.'
+        label: 'Send food through the Ethiopian government'
+        description: 'Fly grain in at once, and do not ask who distributes it.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is broadly what Britain did; a smaller part went through private agencies, also into the rebels'' regions.'
@@ -144,8 +144,8 @@ events:
         effects: { GBR.stability: 1, world.tension: 0 }
         setFlags: [ethiopia_fed_1984]
       - id: over_the_border
-        label: 'Over the border from Sudan as well'
-        description: 'Send half of the food by night to the regions that the rebels hold, and tell nobody.'
+        label: 'Send food secretly to the rebel regions too'
+        description: 'Take half of it by night across the border from Sudan, to areas that the government does not supply.'
         plausibility: speculative
         plausibilityNote: 'Private agencies did this on a smaller scale; governments helped them quietly.'
         outcomeText: >-
@@ -155,7 +155,7 @@ events:
         effects: { GBR.stability: 1, relations.GBR:SUN: -5, world.tension: 1 }
         setFlags: [ethiopia_fed_both_1984]
       - id: stop_the_war_first
-        label: 'Only with a ceasefire'
+        label: 'Send food only after a ceasefire'
         description: 'Food for everybody, as soon as the guns are silent for a hundred days. Whoever sends Mengistu weapons is to see to it.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow was Mengistu''s supplier of weapons.'
@@ -217,8 +217,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: state_sues
-        label: 'The state sues for all of them'
-        description: 'One plaintiff and one claim. No lawyer is to earn money from this, and no victim is to stand alone.'
+        label: 'Sue the company on behalf of all victims'
+        description: 'The Indian state brings one claim for everybody, so that no victim stands alone and no lawyer profits.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what India did.'
@@ -227,8 +227,8 @@ events:
         effects: { IND.stability: 1 }
         setFlags: [bhopal_state_sued]
       - id: settle_at_once
-        label: 'Settle at once'
-        description: 'Take what the company offers now. The sick need money this year and not in ten.'
+        label: 'Accept a quick settlement'
+        description: 'Take what the company offers now. The sick need money this year, and not in ten.'
         plausibility: speculative
         plausibilityNote: 'The company did make early offers; India refused them.'
         outcomeText: >-
@@ -239,8 +239,8 @@ events:
         effects: { IND.economy: 2, IND.stability: -2, relations.IND:USA: 6 }
         setFlags: [bhopal_settled_1985]
       - id: put_them_on_trial
-        label: 'Put the managers on trial'
-        description: 'No money is to be discussed before the head of the company stands in court in Bhopal.'
+        label: 'Put the managers on trial first'
+        description: 'Discuss no money before the head of the company stands before a court in Bhopal.'
         plausibility: speculative
         plausibilityNote: 'Speculative; an Indian court later asked for Anderson, and Washington refused.'
         outcomeText: >-
@@ -292,8 +292,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: cut_by_half
-        label: 'Cut it by half'
-        description: 'A treaty with fixed steps, which can be tightened when more is known.'
+        label: 'Cut the gases by half'
+        description: 'Sign a treaty with fixed steps, which can be tightened when more is known.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Washington supported.'
@@ -304,8 +304,8 @@ events:
         effects: { world.tension: -1 }
         setFlags: [ozone_treaty_1987]
       - id: ban_it_now
-        label: 'A ban within five years'
-        description: 'No halves. Whoever wants to sell refrigerators in America must build them without this gas.'
+        label: 'Ban the gases within five years'
+        description: 'Allow no refrigerators or spray cans with them on the American market, wherever they are made.'
         plausibility: speculative
         plausibilityNote: 'American environmental groups asked for something like this; the government had first proposed a cut of 95 per cent.'
         outcomeText: >-
@@ -316,8 +316,8 @@ events:
         effects: { USA.economy: -2, USA.stability: -2, relations.FRA:USA: -3, relations.JPN:USA: -4 }
         setFlags: [ozone_ban_1987]
       - id: wait_for_proof
-        label: 'Wait for the proof'
-        description: 'The aircraft will be back in October. Until then companies are to save voluntarily.'
+        label: 'Wait for clearer proof'
+        description: 'Sign nothing before the research flights over the Antarctic are back in October. Until then companies save voluntarily.'
         plausibility: speculative
         plausibilityNote: 'Several companies and ministers were in favour of this.'
         outcomeText: >-
@@ -455,8 +455,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: give_up_the_mark
-        label: 'Give up the mark'
-        description: 'One currency for all who are fit for it, with a central bank on the German model.'
+        label: 'Replace the mark with a common currency'
+        description: 'One currency for all countries that qualify, with a central bank on the German model.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Kohl agreed to.'
@@ -465,8 +465,8 @@ events:
         effects: { relations.DEU:FRA: 4, DEU.stability: -1 }
         setFlags: [euro_agreed]
       - id: thirteenth_currency
-        label: 'A thirteenth currency'
-        description: 'Let the mark, the franc and the pound stay, and add one that everybody may use beside them.'
+        label: 'Add a European currency beside the national ones'
+        description: 'The mark, the franc and the pound stay, and everybody may use the new money as well.'
         plausibility: speculative
         plausibilityNote: 'Britain had proposed something like this in 1990.'
         outcomeText: >-
@@ -478,7 +478,7 @@ events:
         setFlags: [euro_beside_the_mark]
       - id: keep_the_mark
         label: 'Keep the mark'
-        description: 'Offer France anything else: a common army, a stronger parliament. This money stays German.'
+        description: 'Offer France something else, such as a common army and a stronger European Parliament.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the Bundesbank had grave doubts, and many Germans shared them.'
         outcomeText: >-

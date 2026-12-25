@@ -37,8 +37,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: machines_only
-        label: 'Machines, but no weapons'
-        description: 'Offer more factories and engineers, and say that China is safe beside the Soviet army.'
+        label: 'Give China factories, but no nuclear weapons'
+        description: 'Send more machines and engineers, and tell Mao that the Soviet army protects China as well.'
         plausibility: speculative
         plausibilityNote: Speculative in this world.
         outcomeText: >-
@@ -46,8 +46,8 @@ events:
         effects: { "relations.CHN:SUN": 12, CHN.economy: 6, world.tension: 1 }
         setFlags: [moscow_beijing_allied]
       - id: share_the_bomb
-        label: Give him the bomb
-        description: Send the blueprints and a model, and bind China to Moscow for a generation.
+        label: 'Help China build the bomb'
+        description: 'Send blueprints and a model, and bind China to Moscow for a generation.'
         requires: { not: { flag: atom_under_control } }
         unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
@@ -57,8 +57,8 @@ events:
         effects: { "relations.CHN:SUN": 25, CHN.military: 10, relations.SUN:USA: -12, relations.CHN:USA: -8, world.nuclearRisk: 7, world.tension: 6 }
         setFlags: [moscow_beijing_allied]
       - id: cool_down
-        label: Keep him at a distance
-        description: Postpone every answer, and look for quiet with the West.
+        label: 'Put Mao off'
+        description: 'Delay every answer to China, and seek better relations with the West instead.'
         plausibility: speculative
         plausibilityNote: Speculative; in history Moscow and Beijing fell out over this and much else.
         outcomeText: >-
@@ -106,7 +106,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: treaty_with_castro
-        label: Make a treaty with him
+        label: 'Make a treaty with Castro'
         description: Fix the price of sugar for ten years, promise not to invade, and ask that no foreign soldiers are stationed in Cuba.
         plausibility: speculative
         plausibilityNote: Speculative; a promise not to invade was part of the bargain that ended the missile crisis of 1962.
@@ -116,8 +116,8 @@ events:
         setFlags: [cuba_treaty_1961]
         setCountry: { CUB: { alignment: nonaligned, alignmentStrength: 35 } }
       - id: ask_for_votes
-        label: Ask for an election
-        description: Tie the sugar to a date for free elections.
+        label: 'Demand elections in return for sugar'
+        description: 'Go on buying Cuban sugar only if Castro names a date for free elections.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -126,8 +126,8 @@ events:
         setFlags: [cuba_vote_1961]
         setCountry: { CUB: { alignment: nonaligned, alignmentStrength: 25 } }
       - id: quiet_plan
-        label: Let the plan go on
-        description: Let the CIA go on with its plan, but slowly, and without telling anyone.
+        label: 'Go on with the secret plan against Castro'
+        description: 'Let the CIA prepare his overthrow slowly, without telling anyone.'
         plausibility: speculative
         plausibilityNote: Speculative in this world; in history the plan went ahead in April 1961.
         outcomeText: >-

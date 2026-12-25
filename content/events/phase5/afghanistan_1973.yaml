@@ -69,7 +69,7 @@ events:
         setFlags: [daoud_republic]
         setCountry: { AFG: { government: republic (Daoud) } }
       - id: back_daoud
-        label: Answer Naim's plea
+        label: 'Support Daoud openly'
         description: Promise Daoud's government continued and visible American economic and political support.
         proposedBy: Prince Naim, Daoud's brother
         plausibility: real
@@ -81,8 +81,8 @@ events:
         setFlags: [daoud_republic, daoud_backed]
         setCountry: { AFG: { government: republic (Daoud), alignment: nonaligned, alignmentStrength: 20 } }
       - id: let_the_shah_pay
-        label: 'Let the Shah pay'
-        description: 'Say little in public, and ask Iran to give Daoud the money that would keep him away from Moscow.'
+        label: 'Let Iran support Daoud'
+        description: 'Say little in public, and ask the Shah to give Daoud the money that would keep him away from Moscow.'
         requires: { flag: iran_coup_1953 }
         unavailableNote: 'The Shah does not hold the purse in Tehran in your world.'
         plausibility: speculative

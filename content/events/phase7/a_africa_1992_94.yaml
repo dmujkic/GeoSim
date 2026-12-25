@@ -156,7 +156,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: set_a_date
-        label: Send cover, and set a date to leave
+        label: 'Reinforce briefly, and set a date to leave'
         description: Reinforce for a few months, stop the hunt for Aidid, and be out by the end of March.
         historical: true
         plausibility: real
@@ -285,8 +285,8 @@ events:
         setFlags: [rwanda_genocide, rwanda_reinforced]
         setCountry: { RWA: { government: UN-backed transitional government, population: 7.2 } }
       - id: jam_and_shelter
-        label: Silence the radio and guard the shelters
-        description: Jam the stations that direct the killing, and keep the peacekeepers at the places where people have fled.
+        label: 'Jam the hate radio and guard the shelters'
+        description: 'Silence the stations that direct the killing, and keep the peacekeepers at the places where people have fled.'
         proposedBy: Human rights groups and members of Congress, who asked for the jamming
         plausibility: real
         plausibilityNote: >-

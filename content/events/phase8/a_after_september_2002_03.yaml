@@ -274,7 +274,7 @@ events:
         effects: { IND.stability: 1, relations.CHN:IND: -12, relations.IND:USA: -5, world.tension: 2 }
         setFlags: [india_seat_demanded]
       - id: lead_the_south
-        label: Build a table of its own
+        label: 'Found a council of the great southern countries'
         description: Invite Brazil, South Africa, Indonesia and Nigeria to meet every year, and let the Council come to them.
         plausibility: speculative
         plausibilityNote: Speculative; Brazil, Russia, India and China began to hold summits of this kind in 2009.
@@ -283,7 +283,7 @@ events:
         effects: { IND.stability: 2, IND.economy: 2, relations.IND:ZAF: 20, world.decolonization: 2 }
         setFlags: [india_southern_table]
       - id: wait
-        label: Wait, and look after the villages
+        label: 'Give up the seat, and invest in villages'
         description: Leave the seat to others, and spend the energy on roads, wells and schools.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -417,7 +417,7 @@ events:
         effects: { PRK.economy: 3, PRK.stability: 2, relations.PRK:USA: 20, relations.KOR:PRK: 10, world.nuclearRisk: -4, world.tension: -3 }
         setFlags: [korea_direct_deal]
       - id: let_seoul
-        label: Let Seoul lead
+        label: 'Let South Korea lead'
         description: Stand behind South Korea while it offers trains, factories and family visits.
         plausibility: speculative
         plausibilityNote: Speculative; the real South Korea followed such a "sunshine policy" from 1998.
@@ -477,7 +477,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: china_road
-        label: Take China's road
+        label: 'Reform the economy as China did'
         description: Let the farmers keep their land, the traders their shops, and the party its power.
         plausibility: speculative
         plausibilityNote: Speculative; the real North Korea tried small steps of this kind in 2002.
@@ -486,7 +486,7 @@ events:
         effects: { PRK.economy: 10, PRK.stability: 3, PRK.freedom: 5, KOR.economy: 10, KOR.freedom: 5, relations.CHN:PRK: 15, world.tension: -2 }
         setFlags: [one_korea_markets]
       - id: army_first
-        label: Give the army everything
+        label: 'Give the army all resources'
         description: Close the river, shoot the smugglers, and let the generals run the mines.
         plausibility: speculative
         plausibilityNote: Speculative; the real North Korea followed a policy that it called "army first".
@@ -495,7 +495,7 @@ events:
         effects: { PRK.economy: -5, PRK.stability: -2, PRK.military: 6, PRK.freedom: -3, KOR.freedom: -3, world.tension: 3, world.nuclearRisk: 3 }
         setFlags: [one_korea_army_first]
       - id: ask_america
-        label: Write to Washington
+        label: 'Offer America relations'
         description: Offer embassies, and a full list of the Americans who disappeared in Korea in the 1950s.
         plausibility: speculative
         plausibilityNote: Speculative.

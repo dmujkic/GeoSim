@@ -40,8 +40,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: accept_the_man
-        label: Accept him
-        description: Join his government, and keep the ministries of defence and of railways.
+        label: 'Accept a prime minister from the west'
+        description: 'Join his government, and keep the ministries of defence and of railways for your own party.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -49,8 +49,8 @@ events:
         effects: { IND.stability: 3, IND.freedom: 6, IND.economy: 2, world.tension: -1 }
         setFlags: [india_lahore_premier]
       - id: take_turns
-        label: Take turns
-        description: Two years for them, two for us, and a contract with a stamp.
+        label: 'Share the office in turns'
+        description: 'Two years for them and two for us, fixed in a contract.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -58,7 +58,7 @@ events:
         effects: { IND.stability: 6, IND.freedom: 4, world.tension: -1 }
         setFlags: [india_took_turns]
       - id: vote_again
-        label: Have them vote again
+        label: 'Call another election'
         description: Dissolve parliament, and warn the voters against the man from Lahore.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -110,8 +110,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: let_it_run
-        label: Let the torch run
-        description: Pusan, Daegu, Seoul, Pyongyang, with journalists, and with fresh paint only where it was planned anyway.
+        label: 'Open the country for the Olympic torch'
+        description: 'Let it pass through Pusan, Seoul and Pyongyang, with foreign journalists beside it.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -119,8 +119,8 @@ events:
         effects: { PRK.freedom: 5, PRK.stability: -4, PRK.economy: 2, relations.JPN:PRK: 15, world.tension: -2 }
         setFlags: [one_korea_torch]
       - id: only_the_team
-        label: Send only the athletes
-        description: No torch, but the largest team that Korea has ever had, with two guards for each runner.
+        label: 'Send athletes, but let nobody in'
+        description: 'Refuse the torch relay, and send Korea''s largest team ever, with two guards for each athlete.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -128,8 +128,8 @@ events:
         effects: { PRK.freedom: -4 }
         setFlags: [one_korea_medals]
       - id: own_games
-        label: Hold your own games
-        description: Invite the youth of the world to Pyongyang, and build a stadium that is larger.
+        label: 'Boycott, and hold rival games'
+        description: 'Invite the youth of the world to Pyongyang instead, and build a larger stadium.'
         plausibility: speculative
         plausibilityNote: Speculative; the North did hold a world festival of youth in 1989, with a new stadium for it.
         outcomeText: >-

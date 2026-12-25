@@ -52,8 +52,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: all_together
-        label: 'March up together'
-        description: 'Soldiers from thirty countries, among them Russians and Chinese, on both borders, and one letter.'
+        label: 'Threaten North Korea with a joint army'
+        description: 'Put soldiers from thirty countries, Russians and Chinese among them, on both of its borders.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -63,8 +63,8 @@ events:
         effects: { PRK.stability: -5, PRK.economy: -4, KOR.economy: -4, relations.PRK:USA: -15, relations.CHN:USA: 8, relations.SUN:USA: 8, USA.economy: -1, world.nuclearRisk: -4, world.tension: 2 }
         setFlags: [atom_thirty_flags]
       - id: pay_him
-        label: 'Pay him'
-        description: 'Oil, rice and a promise not to attack, for every rod of fuel in the building without windows.'
+        label: 'Buy the nuclear fuel'
+        description: 'Offer oil, rice and a promise not to attack, in return for every rod of fuel in the hidden building.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -75,8 +75,8 @@ events:
         effects: { PRK.stability: 4, PRK.economy: 3, KOR.stability: 3, USA.stability: -3, relations.PRK:USA: 12, world.nuclearRisk: -2, world.tension: -3 }
         setFlags: [atom_boxes_paid]
       - id: use_the_island
-        label: 'Give the Authority a bomb'
-        description: 'If somebody has one, somebody else has to have one too. Make the Authority build and keep what is needed to answer.'
+        label: 'Let the Authority build bombs of its own'
+        description: 'If one state has the bomb, the Authority must be able to answer. It builds and keeps what is needed.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

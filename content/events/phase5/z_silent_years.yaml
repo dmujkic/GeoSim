@@ -37,8 +37,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: basket_of_people
-        label: Leave out the borders
-        description: Speak only of letters, visits, weddings and newspapers, and put the maps back into their tubes.
+        label: 'Agree on human contacts, not on borders'
+        description: 'Talk only about letters, visits, marriages and newspapers, and leave the question of borders out.'
         plausibility: speculative
         plausibilityNote: Speculative; in history Moscow accepted such promises in exchange for its borders.
         outcomeText: >-
@@ -46,8 +46,8 @@ events:
         effects: { SUN.freedom: 2, world.tension: -3, relations.SUN:USA: 4, USA.economy: 1 }
         setFlags: [helsinki_aunts]
       - id: recognise_the_lines
-        label: Recognise the borders yourself
-        description: Give Moscow what it wants, with or without the Germans, and ask for human rights in return.
+        label: 'Recognise Europe''s borders'
+        description: 'Give Moscow what it wants, with or without the Germans, and ask for human rights in return.'
         plausibility: speculative
         plausibilityNote: Speculative without the Germans; this exchange was the heart of the real conference.
         outcomeText: >-
@@ -59,8 +59,8 @@ events:
             outcomeText: >-
               The delegation from Berlin leaves the hall, and comes back for dessert. In Chicago the Poles march, some for it and some against it. The act is signed by everyone else. In Prague and Moscow people read the page on human rights, and cannot believe who has signed it.
       - id: only_coffee
-        label: Drink the coffee and go home
-        description: Send an ambassador, and wait until the Germans are ready.
+        label: 'Postpone the conference'
+        description: 'Send an ambassador who agrees to nothing, and wait until the Germans are ready.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -107,8 +107,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: count_together
-        label: Count first
-        description: Agree on nothing but the counting. Each side tells the other how many it has, and may look from above.
+        label: 'Agree to count each other''s missiles'
+        description: 'Set no limits yet. Each side tells the other how many it has, and may check by satellite.'
         plausibility: speculative
         plausibilityNote: Speculative; the real treaties relied on satellites for checking.
         outcomeText: >-
@@ -116,8 +116,8 @@ events:
         effects: { world.nuclearRisk: -5, world.tension: -3, relations.SUN:USA: 8 }
         setFlags: [missiles_counted_1979]
       - id: freeze_now
-        label: Stop where we are
-        description: No new intercontinental missiles on either side from the first of January, and no new questions.
+        label: 'Freeze the number of missiles'
+        description: 'Neither side builds new intercontinental missiles from the first of January.'
         plausibility: speculative
         plausibilityNote: Speculative; a freeze became the demand of a large American movement from 1980 on.
         outcomeText: >-
@@ -125,8 +125,8 @@ events:
         effects: { world.nuclearRisk: -3, world.tension: -1, relations.SUN:USA: 4, USA.economy: 2, SUN.economy: 2 }
         setFlags: [missiles_frozen_1979]
       - id: build_on
-        label: Go to the opera
-        description: Agree on nothing, and trust that Moscow will run out of money first.
+        label: 'Agree on nothing'
+        description: 'Go on building, and trust that Moscow will run out of money first.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

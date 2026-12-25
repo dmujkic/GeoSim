@@ -48,8 +48,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: stop_for_now
-        label: 'Stop for the time being'
-        description: 'The centrifuges stand still while there are talks. The inspectors may see more.'
+        label: 'Pause the nuclear programme'
+        description: 'Stop the centrifuges while there are talks with the Europeans, and let inspectors see more.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Iran did.'
@@ -60,8 +60,8 @@ events:
         effects: { relations.IRN:USA: 2, IRN.stability: 0, world.nuclearRisk: -1 }
         setFlags: [iran_enrichment_paused_2003]
       - id: put_all_on_the_table
-        label: 'Offer Washington everything'
-        description: 'The atom, Hezbollah, recognition, the sanctions: one big bargain, and not with the Europeans.'
+        label: 'Offer Washington a deal about everything'
+        description: 'The nuclear programme, Hezbollah, recognition and sanctions in one bargain, without the Europeans.'
         plausibility: speculative
         plausibilityNote: 'An unofficial paper with such ideas had reached Washington through the Swiss in May 2003; who stood behind it is disputed.'
         outcomeText: >-
@@ -72,8 +72,8 @@ events:
         effects: { IRN.economy: 6, IRN.stability: -5, relations.IRN:USA: 35, world.nuclearRisk: -3, world.tension: -3 }
         setFlags: [iran_grand_bargain_2003]
       - id: close_the_doors
-        label: 'Close the doors'
-        description: 'Leave the treaty, and send the inspectors home.'
+        label: 'Leave the treaty against nuclear weapons'
+        description: 'Send the inspectors home, and go on with the programme.'
         plausibility: speculative
         plausibilityNote: 'Speculative; hardliners in Tehran demanded it.'
         outcomeText: >-

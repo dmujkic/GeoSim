@@ -148,8 +148,8 @@ events:
         effects: { YUG.stability: 2, YUG.economy: 2, relations.SUN:YUG: 25, relations.USA:YUG: -10, world.tension: 1 }
         setFlags: [belgrade_with_moscow]
       - id: neither
-        label: Belong to nobody
-        description: Trade with everyone, and join nothing.
+        label: 'Stay neutral'
+        description: 'Trade with everyone, and join nothing.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -159,8 +159,8 @@ events:
         branches:
           - { if: { flag: tito_split }, outcomeText: "An old actor is hired to play Marshal Tito at the anniversary. Delegations come from Algiers, Delhi and Havana, a little frail. It is a good party. The next morning the line for visas begins at four." }
       - id: hand_over_names
-        label: Hand over the men who gave the orders
-        description: Send those who are wanted for crimes to a court, and open the archives.
+        label: 'Hand over the war crimes suspects'
+        description: 'Send them to a court, and open the archives, to move closer to Europe.'
         requires: { any: [{ flag: yugoslav_wars }, { flag: kosovo_crushed_1999 }] }
         unavailableNote: There was no war, and nobody in Belgrade is wanted for one.
         plausibility: speculative
@@ -301,8 +301,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: build_together
-        label: Build it with them
-        description: Offer Moscow a radar of its own in the system, and a chair in the control room.
+        label: 'Build the missile shield together with Moscow'
+        description: 'Offer it a radar of its own in the system, and officers in the control room.'
         plausibility: speculative
         plausibilityNote: Speculative; the real Putin proposed in 2007 to share a radar in Azerbaijan.
         outcomeText: >-
@@ -310,7 +310,7 @@ events:
         effects: { relations.SUN:USA: 22, relations.IRN:USA: -5, world.nuclearRisk: -7, world.tension: -5 }
         setFlags: [shield_shared]
       - id: build_alone
-        label: Build it anyway
+        label: 'Build the shield without Moscow'
         description: Pour the concrete, and tell Moscow that it is none of its business.
         plausibility: speculative
         plausibilityNote: Speculative in this world.
@@ -319,7 +319,7 @@ events:
         effects: { relations.SUN:USA: -22, relations.SUN:POL: -15, USA.military: 2, world.nuclearRisk: 7, world.tension: 4 }
         setFlags: [shield_built]
       - id: drop_it
-        label: Drop it, at a price
+        label: 'Give up the shield in return for help with Iran'
         description: Give up the site if Moscow stops helping Iran.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -407,8 +407,8 @@ events:
         effects: { GEO.stability: -10, GEO.economy: -4, GEO.military: -3, relations.SUN:USA: -10, relations.GEO:SUN: -40, relations.GEO:USA: 5, world.tension: 3 }
         setFlags: [georgia_ceasefire_2008]
       - id: strike_tunnel
-        label: Close the tunnel
-        description: Bomb the Roki tunnel through which the Russian columns come, and warn Moscow an hour before.
+        label: 'Bomb the tunnel the Russians use'
+        description: 'Destroy the Roki tunnel through which their columns come, and warn Moscow an hour before.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -416,8 +416,8 @@ events:
         effects: { GEO.stability: -8, USA.stability: -5, SUN.military: -2, relations.SUN:USA: -45, relations.GEO:SUN: -45, relations.DEU:USA: -15, world.tension: 11, world.nuclearRisk: 14 }
         setFlags: [georgia_tunnel_struck]
       - id: trade_it_away
-        label: Bargain with Moscow over Georgia's head
-        description: Promise that Georgia will join no Western alliance, if the tanks go back to the old lines.
+        label: 'Promise Moscow that Georgia stays out of NATO'
+        description: 'In return the tanks go back to the old lines. Georgia is not asked.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -475,8 +475,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: go_between
-        label: Put soldiers between them
-        description: Occupy the road and the tunnel, disarm both sides, and bring them to a table in Moscow.
+        label: 'Separate the two sides with Union troops'
+        description: 'Occupy the road and the tunnel, disarm both sides, and bring them to a table in Moscow.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -484,8 +484,8 @@ events:
         effects: { GEO.stability: 3, relations.GEO:SUN: -5, SUN.stability: -1, world.tension: 1 }
         setFlags: [ossetia_soldiers_between]
       - id: march_to_tbilisi
-        label: March to Tbilisi
-        description: Use the shooting to settle the question of Georgia once and for all.
+        label: 'Occupy Georgia'
+        description: 'Use the fighting as a reason to take Tbilisi and end the question of Georgia''s independence.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -493,8 +493,8 @@ events:
         effects: { GEO.stability: -15, GEO.freedom: -20, relations.GEO:SUN: -50, relations.SUN:USA: -30, SUN.stability: -3, world.tension: 5, world.nuclearRisk: 3 }
         setFlags: [union_took_tbilisi]
       - id: let_them_choose
-        label: Let every valley vote
-        description: Hold votes under foreign eyes, in South Ossetia and in Georgia too, and accept both answers.
+        label: 'Let South Ossetia and Georgia vote'
+        description: 'Hold votes on their future with foreign observers, and accept both answers.'
         requires: { not: { flag: union_refounded_1992 } }
         unavailableNote: Georgia has not belonged to the Union since 1991. Moscow cannot hold a vote there.
         plausibility: speculative

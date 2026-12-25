@@ -88,8 +88,8 @@ events:
         later:
           - { in: 9m, clearFlags: [hostage_crisis], setFlags: [hostages_freed], effects: { USA.stability: 3, relations.IRN:USA: 8 } }
       - id: close_the_harbours
-        label: 'Close the harbours'
-        description: 'Lay mines before Iran''s ports, and say that they will be cleared when the hostages are out.'
+        label: 'Blockade Iran''s ports with mines'
+        description: 'Clear them only when the hostages are free.'
         plausibility: real
         plausibilityNote: 'Carter told his advisers on 7 April that he had leaned towards mining for months; Secretary of State Vance warned that it could cost the hostages their lives.'
         outcomeText: >-
@@ -197,8 +197,8 @@ events:
         startWar: { id: iran_iraq_war, sides: [[IRQ], [IRN]], casualties: 100000 }
         setFlags: [gulf_strict_neutrality]
       - id: name_the_attacker
-        label: 'Say who attacked'
-        description: 'Move in the Security Council that Iraq go back behind the border, whatever one thinks of Tehran.'
+        label: 'Condemn Iraq as the attacker'
+        description: 'Demand in the Security Council that Iraq withdraw behind the border, whatever America thinks of Tehran.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the Council called on both sides to stop, and did not ask Iraq to go back.'
         outcomeText: >-

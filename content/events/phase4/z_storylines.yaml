@@ -37,8 +37,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: stop_the_clock
-        label: Stop the clock
-        description: Decide that murder is never too old for a court, and give the prosecutor more people and a dry room.
+        label: 'Let Nazi murders be prosecuted for ever'
+        description: 'Abolish the time limit for murder, and give the prosecutors more people.'
         plausibility: real
         plausibilityNote: West Germany lengthened the time limit for murder in 1969 and abolished it in 1979.
         outcomeText: >-
@@ -46,8 +46,8 @@ events:
         effects: { DEU.stability: -3, DEU.freedom: 6, relations.DEU:POL: 12, relations.DEU:FRA: 6, world.tension: -1 }
         setFlags: [germany_faced_past]
       - id: hand_over_files
-        label: Give the files to a court of the neighbours
-        description: Ask the neighbours to send judges, and let a court of all of them sit in Nuremberg once more.
+        label: 'Let an international court judge them'
+        description: 'Invite judges from the countries that Germany attacked, and let a joint court sit in Nuremberg once more.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -55,8 +55,8 @@ events:
         effects: { DEU.stability: -2, DEU.freedom: 2, relations.DEU:POL: 16, relations.DEU:FRA: 8, relations.DEU:NLD: 8, world.tension: -2 }
         setFlags: [germany_faced_past, court_of_neighbours]
       - id: let_it_pass
-        label: Let the date pass
-        description: Say that twenty years are enough, and speak of the future.
+        label: 'Let the time limit expire'
+        description: 'No new trials after twenty years. Speak of the future instead.'
         plausibility: speculative
         plausibilityNote: Speculative; in history the limit was put off until it was abolished.
         outcomeText: >-

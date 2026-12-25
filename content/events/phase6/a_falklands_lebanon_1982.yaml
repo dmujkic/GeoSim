@@ -50,10 +50,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: fight
-        label: Refuse the terms
-        description: >-
-          Reject any deal that leaves Argentina a foothold won by force, and keep
-          the task force sailing.
+        label: 'Reject the compromise and send the fleet on'
+        description: 'Accept no deal that leaves Argentina a foothold won by force.'
         proposedBy: Margaret Thatcher, with John Nott's procedural way out
         historical: true
         plausibility: real
@@ -82,8 +80,8 @@ events:
         effects: { world.tension: -1, GBR.stability: -10, ARG.stability: 8, relations.ARG:GBR: 5, relations.ARG:USA: 10 }
         setFlags: [falklands_haig_deal]
       - id: blue_flag
-        label: 'Put the UN flag on it'
-        description: 'Both forces go home, and the United Nations govern the islands until there is an agreement.'
+        label: 'Hand the islands to the United Nations'
+        description: 'Both forces go home, and the UN governs the islands until there is an agreement.'
         plausibility: real
         plausibilityNote: 'In May 1982 Britain itself offered a UN administrator for the islands, and Argentina refused.'
         outcomeText: >-
@@ -188,8 +186,8 @@ events:
         effects: { world.tension: 1, relations.ISR:USA: -1 }
         setFlags: [lebanon_mnf_declined]
       - id: blue_helmets_instead
-        label: 'Ask for blue helmets'
-        description: 'Send no Marines, and move the United Nations'' soldiers from the south of Lebanon into the capital.'
+        label: 'Send UN soldiers instead of Marines'
+        description: 'Move the United Nations'' troops from the south of Lebanon into the capital.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the UN already had a force in the south of Lebanon.'
         outcomeText: >-

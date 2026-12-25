@@ -82,7 +82,7 @@ events:
         effects: { USA.stability: -5, IRQ.stability: 3, relations.FRA:USA: 10, relations.DEU:USA: 10, relations.SUN:USA: 8, world.tension: -4 }
         setFlags: [iraq_inspected_2003]
       - id: exile
-        label: Buy him out
+        label: 'Offer Saddam exile'
         description: Let Arab governments offer Saddam and his sons a safe house abroad, and keep the army at the border until they have gone.
         proposedBy: The United Arab Emirates
         plausibility: real
@@ -310,8 +310,8 @@ events:
         effects: { IRQ.stability: -4, IRQ.freedom: 4, relations.TUR:USA: -15, relations.IRQ:USA: -8, world.tension: 1 }
         setFlags: [kurdish_state_built]
       - id: palace_coup
-        label: Look for a general
-        description: Let it be known in the right places that a new man in Baghdad would find America a friend within the week.
+        label: 'Encourage a coup in Baghdad'
+        description: 'Let Iraqi generals know that a new leader would find a friend in America within the week.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -319,7 +319,7 @@ events:
         effects: { IRQ.stability: -3, IRQ.freedom: -2, relations.IRQ:USA: -10, world.tension: 1 }
         setFlags: [saddam_coup_failed]
       - id: wait_him_out
-        label: Wait for nature
+        label: 'Wait until Saddam dies'
         description: Keep the borders watched, and plan quietly for the day after.
         plausibility: speculative
         plausibilityNote: Speculative.

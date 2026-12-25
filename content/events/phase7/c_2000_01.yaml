@@ -129,7 +129,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: one_summit
-        label: Stake everything on one summit
+        label: 'Try to settle everything at one summit'
         description: Bring all the last questions to one table, make an offer, and declare the conflict over if it is accepted.
         proposedBy: Prime Minister Ehud Barak
         historical: true
@@ -150,8 +150,8 @@ events:
         effects: { ISR.stability: -3, relations.EGY:ISR: 6, world.tension: -4 }
         setFlags: [final_talks_continue]
       - id: draw_the_line
-        label: Withdraw alone
-        description: Do in the West Bank what was done in Lebanon, and draw the border without an agreement.
+        label: 'Withdraw from the West Bank without an agreement'
+        description: 'Do there what was done in Lebanon, and let Israel draw the border alone.'
         plausibility: speculative
         plausibilityNote: Speculative; Barak withdrew from Lebanon in this way in May 2000.
         outcomeText: >-
@@ -222,8 +222,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: try_it
-        label: Try, whatever they say
-        description: Invite both sides to Maryland and do not let them leave.
+        label: 'Hold a peace summit all the same'
+        description: 'Invite both sides to Maryland, and do not let them leave without a result.'
         plausibility: speculative
         plausibilityNote: Speculative; it is what Clinton did in real history.
         outcomeText: >-
@@ -231,8 +231,8 @@ events:
         effects: { world.tension: -2, USA.stability: 1 }
         setFlags: [holy_land_page_2000]
       - id: work_quietly
-        label: Leave it to the small rooms
-        description: Pay for schools, water and secret talks, and expect nothing before the winter.
+        label: 'Work on small steps in secret'
+        description: 'Pay for schools, water and confidential talks, and expect no quick result.'
         plausibility: speculative
         plausibilityNote: Speculative; the talks at Oslo in real history began in this way.
         outcomeText: >-
@@ -240,8 +240,8 @@ events:
         effects: { world.tension: -1 }
         setFlags: [holy_land_small_rooms]
       - id: leave_it
-        label: Leave it to his successor
-        description: Spend the last months on things that can be finished.
+        label: 'Leave it to the next president'
+        description: 'Spend the last months in office on things that can still be finished.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -406,7 +406,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: weapons
-        label: Fewer weapons
+        label: 'Propose deep nuclear cuts'
         description: Offer to cut America's nuclear warheads to a fraction if the others will follow.
         requires: { not: { flag: atom_under_control } }
         unavailableNote: 'In your world nobody has nuclear weapons.'
@@ -417,7 +417,7 @@ events:
         effects: { world.nuclearRisk: -8, world.tension: -5, USA.military: -3 }
         setFlags: [century_of_disarmament]
       - id: poverty
-        label: A plan for the poor
+        label: 'Propose a great aid plan for poor countries'
         description: Propose a Marshall Plan for Africa and the poorest countries of Asia.
         plausibility: speculative
         plausibilityNote: Speculative; it is modelled on the plan of 1947 for Europe.
@@ -426,8 +426,8 @@ events:
         effects: { RWA.economy: 5, COD.economy: 4, GHA.economy: 5, AGO.economy: 4, BGD.economy: 4, USA.stability: 1, world.tension: -3 }
         setFlags: [century_of_aid]
       - id: home
-        label: America first
-        description: Say that the world has had its turn, and that America will now look after itself.
+        label: 'Put America first'
+        description: 'Say that America has done enough for the world, and will now spend its money at home.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

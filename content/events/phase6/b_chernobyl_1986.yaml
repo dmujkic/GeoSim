@@ -101,8 +101,8 @@ events:
         effects: { SUN.stability: -5, SUN.economy: -3, SUN.freedom: 4, relations.SUN:USA: 3, relations.DEU:SUN: 2 }
         setFlags: [chernobyl_disaster, chernobyl_full_disclosure]
       - id: ask_the_neighbours_for_help
-        label: 'Ask abroad for help'
-        description: 'Say little, but ring up Stockholm and Bonn tonight and ask how one puts out burning graphite.'
+        label: 'Ask Western countries for help'
+        description: 'Say little in public, but ask Stockholm and Bonn tonight how to put out burning graphite.'
         plausibility: real
         plausibilityNote: 'Moscow did ask Stockholm and Bonn for help in the first days, quietly.'
         outcomeText: >-

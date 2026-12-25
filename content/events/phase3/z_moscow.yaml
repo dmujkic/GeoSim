@@ -42,8 +42,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: dig_the_canals
-        label: 'Dig the canals'
-        description: 'Water for the fields, work for millions, and foreign money for cotton. The sea is the price.'
+        label: 'Divert the rivers to the cotton fields'
+        description: 'Water for the fields, work for millions, and foreign money for the cotton. The Aral Sea will shrink.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
@@ -54,8 +54,8 @@ events:
         effects: { SUN.economy: 1 }
         setFlags: [aral_drained]
       - id: half_and_lined
-        label: 'Half as much, and in concrete'
-        description: 'Line the canals, plant half of it, and leave the sea as much as it needs to stay where it is.'
+        label: 'Build half as much, with sealed canals'
+        description: 'Line the canals with concrete, plant half as much cotton, and leave the sea enough water to keep its level.'
         plausibility: speculative
         plausibilityNote: 'Engineers did ask for lined canals; it was considered too slow and too expensive.'
         outcomeText: >-
@@ -66,8 +66,8 @@ events:
         effects: { SUN.economy: -2, SUN.stability: 1 }
         setFlags: [aral_saved]
       - id: buy_the_cotton
-        label: 'Buy the cotton'
-        description: 'Egypt and India have cotton and want machines. Central Asia grows fruit and grain on the old fields.'
+        label: 'Buy cotton from Egypt and India'
+        description: 'Pay for it with machines. Central Asia goes on growing fruit and grain on its old fields.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow did buy Egyptian cotton in return for arms.'
         outcomeText: >-
@@ -123,8 +123,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: the_simple_ball
-        label: 'Let him launch the small one'
-        description: 'A ball with a radio. It costs little, and the rocket has to be tested anyway.'
+        label: 'Launch a small, simple satellite first'
+        description: 'Only a ball with a radio in it. It costs little, and the rocket has to be tested anyway.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
@@ -136,8 +136,8 @@ events:
         effects: { SUN.stability: 1 }
         setFlags: [sputnik_flew]
       - id: wait_for_the_laboratory
-        label: 'Wait for the laboratory'
-        description: 'No beeping toy. The first Soviet satellite is to be one that science can use.'
+        label: 'Wait for the large research satellite'
+        description: 'Launch nothing before the satellite of more than a ton is ready, with instruments that science can use.'
         plausibility: speculative
         plausibilityNote: 'The big satellite had been approved first, and the Academy of Sciences wanted it.'
         outcomeText: >-
@@ -147,8 +147,8 @@ events:
         effects: { SUN.economy: 1, relations.SUN:USA: 2 }
         setFlags: [soviet_laboratory_1958]
       - id: the_warhead_only
-        label: 'The army''s rocket and nothing else'
-        description: 'The rocket belongs to the army. Whoever wants to look at the stars can buy a telescope.'
+        label: 'Use the rocket only for the army'
+        description: 'Allow no satellites. All rockets and engineers are to work on the long-range weapon.'
         plausibility: speculative
         plausibilityNote: 'Speculative; some in the army did see satellites as a distraction.'
         outcomeText: >-
@@ -192,8 +192,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: everybodys_sky
-        label: 'A sky for everybody'
-        description: 'No weapons up there, and every country may launch and look.'
+        label: 'Propose a treaty for peaceful use of space'
+        description: 'No weapons in space, and every country may launch satellites and observe the earth.'
         plausibility: speculative
         plausibilityNote: 'Eisenhower did propose to Moscow in January 1958 that space be used only for peace.'
         outcomeText: >-
@@ -203,8 +203,8 @@ events:
         effects: { USA.stability: 1, USA.military: -1, relations.SUN:USA: 8, world.tension: -4, world.nuclearRisk: -2 }
         setFlags: [open_sky_treaty_1958]
       - id: eyes_for_the_generals
-        label: 'Eyes for the generals'
-        description: 'The next one carries a camera. Nobody has to know more than that.'
+        label: 'Build spy satellites'
+        description: 'The next satellite carries a camera to photograph the Soviet Union. The public is not told.'
         plausibility: speculative
         plausibilityNote: 'America did begin to photograph the Soviet Union from space in 1960.'
         outcomeText: >-
@@ -214,8 +214,8 @@ events:
         effects: { USA.military: 3, relations.SUN:USA: -3, world.tension: 1, world.nuclearRisk: -1 }
         setFlags: [us_spy_satellites_1959]
       - id: back_to_the_laboratory
-        label: 'Science, and no fuss'
-        description: 'It was a year of research, and it was successful. The money goes back to the schools and the roads.'
+        label: 'Spend no more on space'
+        description: 'The satellite was a success for science. The money now goes back into schools and roads.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-

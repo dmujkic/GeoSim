@@ -35,7 +35,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: lay_it
-        label: Lay the pipe
+        label: 'Build the gas pipeline through the sea'
         description: Take the cheap gas, and tell the neighbours that it is only business.
         plausibility: real
         plausibilityNote: The real pipeline was agreed in September 2005.
@@ -48,8 +48,8 @@ events:
             outcomeText: >-
               Divers clear old mines from its path, and some of the mines are German. The gas is cheap and the kitchens are warm. In Warsaw, Moscow's ally, nobody says anything in public. The German ambassador is not invited to supper any more.
       - id: through_the_neighbours
-        label: Through the neighbours, with their hand on the tap
-        description: Build the pipe on land, through Poland and the Baltic countries, and let them own a third of it.
+        label: 'Build the pipeline through Poland instead'
+        description: 'Lay it on land through Poland and the Baltic countries, and let them own a third of it.'
         requires: { flag: baltic_independent }
         unavailableNote: The Baltic republics still belong to the Union in your world. There are no governments there to ask.
         plausibility: speculative
@@ -59,8 +59,8 @@ events:
         effects: { DEU.economy: 3, POL.economy: 5, SUN.economy: 3, relations.DEU:POL: 22, relations.DEU:SUN: -4, world.tension: -3 }
         setFlags: [pipe_with_neighbours]
       - id: no_second_pipe
-        label: No pipe under the sea
-        description: Say that nobody should hold Germany on a leash, and pay for wind, wool and ships.
+        label: 'Build no new pipeline'
+        description: 'Do not depend further on Russian gas, and pay for wind power, insulation and gas from ships.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -110,7 +110,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: build_the_wall
-        label: Build a wall
+        label: 'Cut the Union off from the internet'
         description: Close the exits, and give every village a network of its own.
         plausibility: speculative
         plausibilityNote: Speculative; in real history Russia has since worked with China on similar controls.
@@ -119,7 +119,7 @@ events:
         effects: { SUN.freedom: -10, SUN.stability: 2, relations.SUN:USA: -6, world.tension: 1 }
         setFlags: [union_net_wall]
       - id: answer_her
-        label: Answer her
+        label: 'Answer the complaint in public'
         description: Go to the hospital, film the reply, and set up a page where everyone may show what does not work.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -128,8 +128,8 @@ events:
         effects: { SUN.freedom: 10, SUN.stability: 3, SUN.economy: 1, world.tension: -2 }
         setFlags: [union_net_open]
       - id: drown_it
-        label: Drown it
-        description: Let everyone talk, and pay ten thousand people to talk louder.
+        label: 'Flood the internet with propaganda'
+        description: 'Allow all posts, and pay ten thousand people to write against the critics.'
         plausibility: speculative
         plausibilityNote: Speculative in this world.
         outcomeText: >-

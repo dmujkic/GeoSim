@@ -82,8 +82,8 @@ events:
         effects: { GRC.stability: -6, YUG.economy: -3, world.tension: 1 }
         setFlags: [yugoslavia_aids_greek_rebels]
       - id: sell_the_border
-        label: 'Sell the border'
-        description: 'Close it, but only when Washington has paid, in dollars and in wheat.'
+        label: 'Close the border in return for American aid'
+        description: 'Close it only when Washington has paid, in dollars and in wheat.'
         plausibility: speculative
         plausibilityNote: 'Speculative as an open bargain; in history Washington decided on aid in February 1949 and asked in return for an end to the help for the guerrillas.'
         outcomeText: >-

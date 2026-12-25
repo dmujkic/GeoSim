@@ -58,8 +58,8 @@ events:
         effects: { RVN.stability: -5, RVN.freedom: -5 }
         setFlags: [diem_kept]
       - id: send_the_brother_away
-        label: 'He may stay, if his brother goes'
-        description: 'Stop part of the aid until Diệm sends his brother Nhu abroad, and tell the generals to wait.'
+        label: 'Demand that Diệm dismiss his brother'
+        description: 'Stop part of the aid until he sends his brother Nhu, the head of the secret police, abroad, and tell the generals to wait.'
         plausibility: real
         plausibilityNote: 'Washington did cut some aid and pressed Diệm to part with his brother Ngô Đình Nhu; Diệm refused.'
         outcomeText: >-
@@ -129,8 +129,8 @@ events:
         effects: { USA.stability: -3, world.tension: -1 }
         setFlags: [tonkin_investigated]
       - id: conference
-        label: 'Answer once, and call a conference'
-        description: 'Bomb the boats that fired, and invite everyone who sat in Geneva ten years ago to sit there again.'
+        label: 'Strike once, then call a peace conference'
+        description: 'Bomb the boats that fired, and invite everyone who negotiated in Geneva in 1954 to meet there again.'
         plausibility: speculative
         plausibilityNote: 'Speculative; President de Gaulle had publicly proposed to make Vietnam neutral.'
         outcomeText: >-

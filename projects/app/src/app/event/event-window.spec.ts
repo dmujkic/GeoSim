@@ -43,6 +43,8 @@ describe('EventWindow', () => {
     expect(el.textContent).toContain('Rebuild Germany, or strip its industry?');
     expect([...el.querySelectorAll('.option .label')].map((e) => e.textContent)).toEqual(['Rebuild Germany', 'Deindustrialize Germany']);
     expect(el.textContent).not.toContain('Why now?');
+    // What an option means is told at once, not only in the full context.
+    expect([...el.querySelectorAll('.option-desc')].map((e) => e.textContent?.trim()).sort()).toEqual(occupationEvent.options.map((o) => o.description).sort());
   });
 
   it('shows an option the world rules out as closed, with the reason, and will not choose it', async () => {

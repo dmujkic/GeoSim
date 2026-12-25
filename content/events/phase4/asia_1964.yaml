@@ -62,8 +62,8 @@ events:
         later:
           - { in: 24m, setFlags: [china_bomb], setCountry: { CHN: { nuclear: true } }, effects: { world.nuclearRisk: 2 } }
       - id: ask_moscow
-        label: 'Ask Moscow to stop it with us'
-        description: 'Send the Secretary of State to the Soviet ambassador, in private, with one question.'
+        label: 'Ask Moscow to stop it together'
+        description: 'Let the Secretary of State ask the Soviet ambassador in private whether both countries should act against China''s test site.'
         plausibility: real
         plausibilityNote: 'President Johnson''s advisers agreed in September 1964 that Dean Rusk should explore this with the Soviet ambassador.'
         outcomeText: >-

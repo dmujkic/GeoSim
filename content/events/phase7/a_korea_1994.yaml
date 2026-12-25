@@ -157,8 +157,8 @@ events:
         effects: { PRK.stability: 3, PRK.economy: 1, relations.PRK:USA: 12, world.nuclearRisk: -2, world.tension: -2 }
         setFlags: [one_korea_food_for_reactor]
       - id: bomb_first
-        label: Tighten belts and build the bomb
-        description: Tell the people nothing, guard the grain, and give the reactor all the power it needs.
+        label: 'Hide the famine and build the bomb'
+        description: 'Tell the people nothing, guard the grain, and give the reactor all the power it needs.'
         requires: { not: { flag: atom_under_control } }
         unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative

@@ -177,8 +177,8 @@ events:
         effects: { YUG.stability: -6, YUG.freedom: 6, relations.USA:YUG: 20, world.tension: -2 }
         setFlags: [kosovo_independent_1999]
       - id: crush
-        label: Give the army a free hand
-        description: Clear the rebel villages before the summer.
+        label: 'Crush the uprising in Kosovo'
+        description: 'Let the army clear the rebel villages before the summer.'
         plausibility: speculative
         plausibilityNote: Speculative; it follows what Belgrade's forces did in real history in 1998 and 1999.
         outcomeText: >-
@@ -328,8 +328,8 @@ events:
         effects: { DDR.freedom: 6, DDR.economy: 4, DDR.stability: 3, DEU.stability: 1, relations.DDR:DEU: 18, world.tension: -2 }
         setFlags: [two_germanys_confederation]
       - id: carry_on
-        label: Carry on as before
-        description: Congratulate the other side, sign another transit treaty and leave the rest to time.
+        label: 'Change nothing'
+        description: 'Congratulate the other state, sign another transit treaty, and leave the rest to time.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

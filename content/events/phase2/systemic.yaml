@@ -38,8 +38,8 @@ events:
         effects: { world.tension: -10, world.nuclearRisk: -3, USA.stability: -2, relations.SUN:USA: 10 }
         setFlags: [summit_1950s]
       - id: ask_delhi
-        label: 'Ask Delhi to speak to both'
-        description: 'Give India a sealed letter for Moscow, and let it say that it wrote the letter itself.'
+        label: 'Ask India to mediate'
+        description: 'Give India a secret proposal for Moscow, and let it present the proposal as its own.'
         plausibility: speculative
         outcomeText: >-
           The Indian ambassador delivers it with a straight face. Moscow answers in the same way. For two months the most dangerous negotiation in the world is conducted by a man on a bicycle. Then the bombers go back to their hangars, and in Delhi they begin to think that they are good at this.
@@ -88,8 +88,8 @@ events:
         effects: { USA.economy: 5, USA.stability: 2 }
         setFlags: [stimulus_1950s]
       - id: sell_to_the_east
-        label: 'Sell to the other side'
-        description: 'Lift the ban on trade with the East for everything that cannot be shot with.'
+        label: 'Lift the ban on trade with the East'
+        description: 'Sell the Soviet bloc everything that is not a weapon, to give American factories work.'
         plausibility: speculative
         outcomeText: >-
           Tractors, stockings and a whole factory for tinned peaches go to Odessa. The unions in Detroit are for it, and the senator from Wisconsin is not. After a year there is a little more work. In Moscow people learn to read English from the peaches.
@@ -142,8 +142,8 @@ events:
         effects: { world.decolonization: 8, GBR.stability: -1 }
         setFlags: [independence_timetables]
       - id: give_to_the_un
-        label: 'Hand the worst to the United Nations'
-        description: 'Keep the quiet colonies, and let New York govern three of the ones that are burning.'
+        label: 'Hand the worst trouble spots to the United Nations'
+        description: 'Keep the quiet colonies, and let the UN govern three of those in revolt.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the United Nations did supervise some territories, but single states went on governing them.'
         outcomeText: >-

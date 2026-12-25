@@ -47,8 +47,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: show_the_hall
-        label: 'Open the hall'
-        description: 'Show the inspectors the three bombs, and have them destroyed before their eyes.'
+        label: 'Admit the hidden bombs and destroy them'
+        description: 'Show the inspectors the three British bombs, and have them destroyed before their eyes.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -59,8 +59,8 @@ events:
         effects: { GBR.stability: -7, GBR.military: -2, relations.GBR:USA: -5, relations.GBR:SUN: 6, world.nuclearRisk: -3, world.tension: -1 }
         setFlags: [atom_britain_confessed]
       - id: say_it_is_power
-        label: 'Say that it is for electricity'
-        description: 'The fire was an accident in a power station. The hall in Berkshire is a store for furniture.'
+        label: 'Deny everything'
+        description: 'Say that the fire was an accident in a power station, and that the hall in Berkshire is a furniture store.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -70,7 +70,7 @@ events:
         effects: { GBR.stability: 2, GBR.military: 1, world.nuclearRisk: 3, world.tension: 0 }
         setFlags: [atom_britain_hid_it]
       - id: demand_a_key
-        label: 'Offer to guard them'
+        label: 'Hand the bombs over, under a British guard'
         description: 'Admit it, and offer the three bombs to the Authority, if a British officer guards them.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
@@ -122,8 +122,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: count_them
-        label: 'Let them stay, and count them'
-        description: 'Say publicly how many there may be, and send an aircraft every morning to count.'
+        label: 'Accept the Soviet troops, but watch them'
+        description: 'Say publicly how many soldiers America will tolerate, and send an aircraft every morning to count them.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -133,8 +133,8 @@ events:
         effects: { USA.stability: -6, CUB.stability: 6, CUB.alignmentStrength: 15, relations.SUN:USA: 4, relations.CUB:USA: -5, world.tension: 1 }
         setFlags: [cuba_soviet_garrison]
       - id: blockade
-        label: 'Close the sea'
-        description: 'No ship reaches Cuba until the last regiment has left it.'
+        label: 'Blockade Cuba'
+        description: 'Let no ship through until the last Soviet regiment has left the island.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -146,8 +146,8 @@ events:
         setFlags: [cuba_sea_closed]
         later: [{ in: 3m, effects: { world.tension: -6 } }]
       - id: land
-        label: 'Land'
-        description: 'There is no bomb to be afraid of. Two hundred thousand men, before the next convoy arrives.'
+        label: 'Invade Cuba'
+        description: 'There are no nuclear weapons to fear. Land two hundred thousand men before the next Soviet convoy arrives.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

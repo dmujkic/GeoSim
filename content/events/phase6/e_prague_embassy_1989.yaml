@@ -41,8 +41,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; see docs/research/phase7-fact-check.md." }
     options:
       - id: let_trains_go
-        label: Put them on trains to the West
-        description: Agree with Bonn on special trains, and be rid of the tents.
+        label: 'Send the refugees west by train'
+        description: 'Agree with Bonn on special trains, and get the embassy garden cleared.'
         plausibility: speculative
         plausibilityNote: Speculative in this form; trains took the refugees from Prague to West Germany in real history.
         outcomeText: >-
@@ -50,8 +50,8 @@ events:
         effects: { CSK.freedom: 5, CSK.alignmentStrength: -10, DDR.stability: -10, relations.CSK:DEU: 10, relations.CSK:DDR: -15 }
         setFlags: [prague_trains_1989]
       - id: hand_over
-        label: Send them home
-        description: Close the streets around the embassy, and return everyone who is caught to East Germany.
+        label: 'Return them to East Germany'
+        description: 'Close the streets around the embassy, and send back everyone who is caught.'
         plausibility: speculative
         plausibilityNote: Speculative; it is what East Berlin asked of Hungary in real history.
         outcomeText: >-

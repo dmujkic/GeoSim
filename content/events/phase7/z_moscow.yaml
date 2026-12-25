@@ -46,8 +46,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: both_at_once
-        label: 'Let go of everything'
-        description: 'Devalue, and stop paying. Better one terrible Monday than another year like this.'
+        label: 'Devalue the rouble and stop paying debts'
+        description: 'Take both blows at once, instead of running out of money slowly.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what the government did.'
@@ -59,8 +59,8 @@ events:
         effects: { SUN.stability: -1 }
         setFlags: [rouble_fell_1998]
       - id: devalue_and_pay
-        label: 'Let the rouble fall, but pay'
-        description: 'Cheaper money, and every creditor gets what he was promised, only later and in roubles.'
+        label: 'Devalue the rouble, but go on paying'
+        description: 'All creditors get their money, only later and in cheaper roubles.'
         plausibility: speculative
         plausibilityNote: 'Economists such as Andrei Illarionov had urged the government to let the rouble go.'
         outcomeText: >-
@@ -71,8 +71,8 @@ events:
         effects: { SUN.stability: 4, SUN.economy: -3, relations.SUN:USA: 2 }
         setFlags: [rouble_slid_1998]
       - id: the_oil_men_pay
-        label: 'The oil men pay'
-        description: 'They got the wells for next to nothing. Now they pay their taxes, all of them, this month.'
+        label: 'Make the oil companies pay their taxes'
+        description: 'Collect everything they owe this month, by force if necessary, and defend the rouble with it.'
         plausibility: speculative
         plausibilityNote: 'The government had tried in vain to collect the tax debts of the big companies.'
         outcomeText: >-
@@ -127,8 +127,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: drive_through_the_night
-        label: 'Drive there tonight'
-        description: 'Be at the airport before them. Then they will have to talk to us.'
+        label: 'Occupy Pristina airport before NATO arrives'
+        description: 'Send the soldiers from Bosnia tonight, so that the West has to negotiate with Russia.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
@@ -139,8 +139,8 @@ events:
         effects: { SUN.stability: 1, world.tension: 1 }
         setFlags: [pristina_airport_1999]
       - id: land_two_regiments
-        label: 'Fly in two regiments as well'
-        description: 'The aircraft are ready. A sector in the north, whether they like it or not.'
+        label: 'Seize a sector in northern Kosovo'
+        description: 'Send the soldiers from Bosnia, and fly in two regiments of paratroopers, with or without NATO''s consent.'
         plausibility: speculative
         plausibilityNote: 'Paratroopers had been put on standby; neighbouring countries closed their skies.'
         outcomeText: >-
@@ -150,8 +150,8 @@ events:
         effects: { SUN.military: 1, SUN.economy: -2, SUN.stability: 2, relations.SUN:USA: -14, relations.SUN:YUG: 10, world.tension: 7, world.nuclearRisk: 2 }
         setFlags: [russian_sector_kosovo]
       - id: come_in_with_them
-        label: 'Come in together with them'
-        description: 'No race. Our battalion drives in beside theirs, on the same morning, with the same orders.'
+        label: 'Enter Kosovo together with NATO'
+        description: 'The Russian battalion moves in on the same morning, and under the same orders.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Russian and American soldiers did serve together in Bosnia.'
         outcomeText: >-

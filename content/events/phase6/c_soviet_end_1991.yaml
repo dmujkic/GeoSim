@@ -132,8 +132,8 @@ events:
         setFlags: [coup_white_house_stormed]
         setCountry: { SUN: { government: emergency committee } }
       - id: ask_him_back
-        label: 'Fly to the Crimea'
-        description: 'Stop everything tonight, before the first shot, and ask Gorbachev to return and forgive everybody.'
+        label: 'End the coup and bring Gorbachev back'
+        description: 'Stop everything tonight before the first shot, fly to the Crimea, and ask Gorbachev to return and forgive the plotters.'
         plausibility: real
         plausibilityNote: 'Several of them did fly to the Crimea on 21 August, when the assault had already been called off; he refused to see them.'
         outcomeText: >-
@@ -233,8 +233,8 @@ events:
         effects: { SUN.stability: -10, SUN.economy: -3, world.tension: 2 }
         setFlags: [union_fight_1991]
       - id: keep_the_suitcase
-        label: 'Resign, and keep the suitcase'
-        description: 'Accept the end of the Union, if a joint command under your name keeps the nuclear weapons for all the republics.'
+        label: 'Resign, but keep control of the nuclear weapons'
+        description: 'Accept the end of the Union, if a joint command under Gorbachev keeps the weapons for all the republics.'
         requires: { not: { flag: atom_under_control } }
         unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative

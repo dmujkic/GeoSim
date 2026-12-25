@@ -71,7 +71,7 @@ events:
         addCasualties: { vietnam_war: 400000 }
         setFlags: [vietnam_escalation_1969]
       - id: fixed_date
-        label: 'Name a date, and leave'
+        label: 'Announce a date for leaving'
         description: 'Tell the country that the last American combat troops will be home by the end of 1970.'
         plausibility: speculative
         plausibilityNote: 'Speculative for Nixon; Senator Charles Goodell was among those in his own party who called for a withdrawal.'
@@ -155,8 +155,8 @@ events:
         setFlags: [soviet_strike_on_china]
         setCountry: { CHN: { nuclear: false } }
       - id: dig_in
-        label: 'Dig in'
-        description: 'No strike and no visit. Put forty divisions on the border, and build fortifications.'
+        label: 'Fortify the border'
+        description: 'Neither attack nor negotiate. Station forty divisions on the Chinese border, and build fortifications.'
         plausibility: speculative
         plausibilityNote: 'Speculative as the only answer; Moscow did move many divisions to the border in these years.'
         outcomeText: >-

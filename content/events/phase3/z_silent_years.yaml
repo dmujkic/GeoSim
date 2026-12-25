@@ -33,8 +33,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: tell_him_to_pack
-        label: Tell him to pack
-        description: Let the ambassador explain that one term is one term, and offer to help with a successor whom both sides can bear.
+        label: 'Tell the president to leave when his term ends'
+        description: 'Let the ambassador explain that America will not support a second term, and help to find a successor whom both sides can accept.'
         plausibility: speculative
         plausibilityNote: Speculative; in real history an American envoy helped to find such a successor after the landing.
         outcomeText: >-
@@ -42,8 +42,8 @@ events:
         effects: { relations.EGY:USA: 6, world.tension: -2, USA.stability: 1 }
         setFlags: [beirut_kept_its_word]
       - id: send_the_fleet
-        label: Send the fleet to look
-        description: Three aircraft carriers off the coast, and nobody ashore.
+        label: 'Show the fleet off the coast'
+        description: 'Send three aircraft carriers to Lebanon as a warning, and land nobody.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -51,8 +51,8 @@ events:
         effects: { relations.EGY:USA: -6, world.tension: 2, USA.military: -1 }
         setFlags: [beirut_president_stayed]
       - id: ask_nasser
-        label: Ask Nasser
-        description: Let the man who builds his dam with our money have a word with his friends in Beirut.
+        label: 'Ask Nasser to calm his supporters'
+        description: 'America is paying for his dam. In return he is to talk to his friends in Beirut.'
         requires: { flag: aswan_funded }
         unavailableNote: Washington does not pay for Nasser's dam in your world, and has nothing to remind him of.
         plausibility: speculative
@@ -101,8 +101,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: photograph_each_other
-        label: Let us photograph each other
-        description: Bring out the old plan of the open skies. Each side may fly over the other, with notice and with a passenger from there.
+        label: 'Propose mutual reconnaissance flights'
+        description: 'Revive the "open skies" plan: each side may fly over the other, after notice and with an observer on board.'
         plausibility: speculative
         plausibilityNote: Speculative; Eisenhower proposed it in 1955 and Moscow refused. A treaty of this kind was signed in 1992.
         outcomeText: >-
@@ -113,8 +113,8 @@ events:
           - if: { flag: atom_under_control }
             outcomeText: 'Khrushchev calls it spying with a timetable. Then he agrees, because he would like to see whether the Americans have as many bombers as they say. The first aircraft takes off in October with two crews, two cameras and one packed lunch too few. The pictures show that Moscow has far fewer bombers than Washington had feared. It takes some time before anyone dares to say so aloud, because factories depend on the fear.'
       - id: end_the_tests
-        label: No more test explosions
-        description: Turn the pause in nuclear tests that has lasted since 1958 into a promise, with twenty inspections a year.
+        label: 'Propose a treaty against nuclear tests'
+        description: 'Turn the pause in testing that has lasted since 1958 into a permanent ban, with twenty inspections a year.'
         requires: { not: { flag: atom_under_control } }
         unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
@@ -124,8 +124,8 @@ events:
         effects: { world.nuclearRisk: -6, world.tension: -5, relations.SUN:USA: 10 }
         setFlags: [tests_ended_1960]
       - id: talk_berlin
-        label: Berlin
-        description: Offer Khrushchev talks about the divided city that he would like the Western powers to leave.
+        label: 'Offer talks about Berlin'
+        description: 'Negotiate with Khrushchev about the divided city that he wants the Western powers to leave.'
         requires: { all: [{ flag: germany_divided }, { not: { flag: berlin_withdrawal } }, { not: { flag: berlin_free_city } }] }
         unavailableNote: The question of Berlin has already been settled in your world.
         plausibility: speculative
@@ -169,8 +169,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: keep_them_all
-        label: Keep them all, and English too
-        description: Let every province use its own language, and let Delhi answer in whichever it is asked in.
+        label: 'Allow all languages, and keep English'
+        description: 'Every province uses its own language, and the capital answers in the language in which it is addressed.'
         plausibility: speculative
         plausibilityNote: Speculative here; divided India kept English beside Hindi by a law of 1963.
         outcomeText: >-
@@ -178,8 +178,8 @@ events:
         effects: { IND.stability: 6, IND.economy: -1, IND.freedom: 3 }
         setFlags: [india_many_languages]
       - id: one_language
-        label: One country, one language
-        description: Hindi in every office by 1965, with free courses in the evening.
+        label: 'Make Hindi the only official language'
+        description: 'Every office is to use Hindi by 1965. The state offers free evening courses.'
         plausibility: speculative
         plausibilityNote: Speculative here; divided India's constitution did plan the change for 1965.
         outcomeText: >-
@@ -187,8 +187,8 @@ events:
         effects: { IND.stability: -10, IND.freedom: -3 }
         setFlags: [india_one_language]
       - id: ask_the_provinces
-        label: Let the provinces decide, and pay
-        description: Drop the clause, leave language to the provinces for good, and give them a share of Delhi's taxes.
+        label: 'Leave language to the provinces'
+        description: 'Give up a national language policy for good, and let the provinces have a share of the national taxes as well.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -224,8 +224,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: gallop
-        label: Let it gallop
-        description: Collective farms everywhere by the new year, and every village its brigade.
+        label: 'Turn the south into collective farms at once'
+        description: 'Every village in the south is to have its collective farm by the new year, as in the north.'
         plausibility: speculative
         plausibilityNote: Speculative for the south; it is what was done in the North.
         outcomeText: >-
@@ -233,8 +233,8 @@ events:
         effects: { PRK.economy: -4, PRK.stability: -8, PRK.freedom: -4 }
         setFlags: [one_korea_gallop]
       - id: leave_the_rice
-        label: Leave the southern rice alone
-        description: Collect a third of the harvest, and let the farmers keep the fields and the rest.
+        label: 'Let southern farmers keep their land'
+        description: 'They deliver a third of the harvest to the state, and keep their fields and the rest.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -242,8 +242,8 @@ events:
         effects: { PRK.economy: 6, PRK.stability: 5, PRK.freedom: 2 }
         setFlags: [one_korea_south_fields]
       - id: move_the_capital
-        label: Send the ministries to Seoul
-        description: Show the south that it has not been conquered, and send the ministers to live there.
+        label: 'Move the government to Seoul'
+        description: 'Show the south that it has not been conquered, and send the ministers to live there.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

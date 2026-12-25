@@ -62,8 +62,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by three independent readers (real history, the world itself, fairness) that saw only the drafts, the guidelines, the sources and the game; the rewritten texts were read again by all three. See docs/research/living-events-fact-check.md (0.30.0).' }
     options:
       - id: one_tap
-        label: 'One authority, one price'
-        description: 'One office owns every well and sells the water to all at the same price.'
+        label: 'Create one water authority for both peoples'
+        description: 'One office owns every well, and sells the water to all at the same price.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -74,8 +74,8 @@ events:
         effects: { ISR.stability: 4, ISR.economy: -2, ISR.freedom: -1, USA.economy: -1, world.tension: -1 }
         setFlags: [palestine_one_tap]
       - id: each_his_wells
-        label: 'To each his own wells'
-        description: 'Draw a line through the water under the hills, and let each side pump on its own.'
+        label: 'Divide the wells between the two peoples'
+        description: 'Draw a line through the groundwater under the hills, and let each side pump on its own.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -86,8 +86,8 @@ events:
         setFlags: [palestine_two_pumps]
         later: [{ in: 8y, effects: { ISR.economy: -5, ISR.stability: -4 } }]
       - id: gulf_money
-        label: 'Water from the sea'
-        description: 'Let the oil states build a plant at Gaza that turns the sea into drinking water.'
+        label: 'Turn sea water into drinking water'
+        description: 'Let the oil states pay for a desalination plant at Gaza.'
         plausibility: speculative
         plausibilityNote: 'Speculative. In 1967 former President Eisenhower and his former atomic energy chief Lewis Strauss proposed three nuclear plants of this kind for the Middle East.'
         outcomeText: >-

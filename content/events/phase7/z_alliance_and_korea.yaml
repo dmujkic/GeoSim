@@ -52,7 +52,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: from_sea_to_sea
-        label: 'Found an alliance of those in between'
+        label: 'Found an alliance of Eastern Europe''s states'
         description: 'Poland, the Baltic states, the Czechs, Slovaks, Hungarians and Romanians promise to defend each other.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Józef Piłsudski dreamed of such a league between the seas after the First World War.'
@@ -63,8 +63,8 @@ events:
         effects: { POL.stability: 4, POL.military: 7, POL.economy: -3, HUN.stability: 2, relations.POL:SUN: -14, relations.HUN:POL: 10, world.tension: 2 }
         setFlags: [alliance_between_the_seas]
       - id: with_germany
-        label: 'Ask Berlin'
-        description: 'A treaty with Germany and France: their soldiers in Poland, and Polish officers in their staffs.'
+        label: 'Ask Germany and France for protection'
+        description: 'Sign a treaty that brings their soldiers to Poland, and Polish officers into their staffs.'
         requires: { all: [{ flag: germany_unified }, { not: { flag: united_germany_neutral } }] }
         unavailableNote: 'In your world there is no united Germany that may send soldiers abroad.'
         plausibility: speculative
@@ -77,8 +77,8 @@ events:
         effects: { POL.stability: -1, POL.military: 4, POL.economy: 4, relations.DEU:POL: 18, relations.FRA:POL: 8, relations.POL:SUN: -8, world.tension: 1 }
         setFlags: [germans_guard_poland]
       - id: belong_to_nobody
-        label: 'Belong to nobody'
-        description: 'Declare Poland neutral for good, and ask Moscow, the Germans and Washington to sign it.'
+        label: 'Declare Poland neutral'
+        description: 'Join no alliance for good, and ask Moscow, the Germans and Washington to guarantee it.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

@@ -153,8 +153,8 @@ events:
         later:
           - { in: 3m, endWar: korean_war, effects: { world.tension: -2 } }
       - id: a_strip_without_americans
-        label: 'Stay out, for a strip without Americans'
-        description: 'Let India carry a message: China sends nobody, if no American soldier comes closer to the river than fifty miles.'
+        label: 'Stay out, if the Americans keep their distance'
+        description: 'Tell Washington through India that China sends nobody as long as no American soldier comes within fifty miles of the river.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a bargain; Zhou Enlai did warn Washington through the Indian ambassador K. M. Panikkar, and Washington did not act on it.'
         outcomeText: >-

@@ -143,8 +143,8 @@ events:
         later:
           - { in: 8m, setFlags: [vietnam_unified], clearFlags: [south_vietnam_holding], setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } } }
       - id: bring_them_out
-        label: 'Bring out everyone who trusted us'
-        description: 'Send no soldiers, but every ship and aircraft that there is, and take the people who worked for America.'
+        label: 'Evacuate all who worked for America'
+        description: 'Send no soldiers to fight, but every ship and aircraft that there is.'
         plausibility: speculative
         plausibilityNote: 'Speculative on this scale; in history about 130,000 Vietnamese left in the spring of 1975.'
         outcomeText: >-
@@ -273,8 +273,8 @@ events:
         later:
           - { in: 9m, setFlags: [helsinki_final_act], effects: { world.tension: -3, SUN.freedom: 2 } }
       - id: sign_and_count
-        label: 'Sign it, and count'
-        description: 'Go to Helsinki, and set up an office in Washington that writes down every broken promise.'
+        label: 'Sign, and monitor every promise'
+        description: 'Sign in Helsinki, and open an office in Washington that records every broken promise.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a plan of the President; Congress set up such a commission in 1976, and Ford signed the law.'
         outcomeText: >-

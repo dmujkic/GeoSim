@@ -326,8 +326,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: helicopters
-        label: Send the helicopters
-        description: Fly commandos into the house at night, and tell Pakistan when they are out again.
+        label: 'Raid the house with commandos'
+        description: 'Fly them in at night, and tell Pakistan only when they are out again.'
         proposedBy: Most of Obama's advisers
         historical: true
         plausibility: real
@@ -546,7 +546,7 @@ events:
         effects: { IRQ.stability: 3, IRQ.military: 4, USA.stability: -3, relations.IRQ:USA: 8, relations.IRN:USA: -8, world.tension: 1 }
         setFlags: [iraq_small_force_2011]
       - id: regional_guard
-        label: Ask the neighbours
+        label: 'Leave, with guarantees from the neighbours'
         description: Leave on time, and get Turkey, Iran and the Arab states to sign that nobody will march in.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -599,8 +599,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: lights_first
-        label: Promise light by the summer
-        description: Open the oil accounts, hang them on the ministry's door, and buy power stations with the money.
+        label: 'Publish the oil accounts and buy power stations'
+        description: 'Show the people where the money goes, and promise electricity by the summer.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -608,8 +608,8 @@ events:
         effects: { IRQ.stability: 8, IRQ.economy: 6, IRQ.freedom: 5, world.tension: -2 }
         setFlags: [iraq_lights_2011]
       - id: go_down_to_them
-        label: Go down to the square
-        description: Talk to them without guards, and offer six of them a seat in the cabinet.
+        label: 'Talk to the protesters'
+        description: 'Go to the square without guards, and offer six of them a seat in the cabinet.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -617,7 +617,7 @@ events:
         effects: { IRQ.stability: 4, IRQ.freedom: 12, world.tension: -2 }
         setFlags: [iraq_square_heard_2011]
       - id: clear_it
-        label: Send everyone home
+        label: 'Break up the protests'
         description: Declare a curfew, switch off the telephones, and let the army stand on the bridges.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -705,7 +705,7 @@ events:
         effects: { SUN.freedom: 8, SUN.stability: 2, SUN.military: -4, world.tension: -3 }
         setFlags: [union_loosened_2011]
       - id: wait_for_frost
-        label: Wait for the frost
+        label: 'Wait until the cold ends the protest'
         description: Send tea and policemen without helmets, promise a commission, and let the winter do the rest.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -762,7 +762,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: speak_of_debts
-        label: Speak about what is owed
+        label: 'Speak about the financial crisis and justice'
         description: Say who paid for the crash and who did not, and promise to put it right.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -771,7 +771,7 @@ events:
         effects: { USA.stability: 6, USA.economy: 1, world.tension: -1 }
         setFlags: [evening_debts_2011]
       - id: speak_of_world
-        label: Speak about the others
+        label: 'Promise a decade of international cooperation'
         description: Announce that America will give the next ten years to what no country can do alone.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -780,8 +780,8 @@ events:
         effects: { relations.CHN:USA: 8, relations.SUN:USA: 6, relations.IND:USA: 6, world.tension: -7, world.nuclearRisk: -3 }
         setFlags: [evening_world_2011]
       - id: say_little
-        label: Say little, and count down
-        description: Thank the police and the cooks, and leave the rest to the clock.
+        label: 'Give only a short greeting'
+        description: 'Thank the police and the cooks, and make no promises.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

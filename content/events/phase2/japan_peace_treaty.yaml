@@ -65,7 +65,7 @@ events:
               trial, and the treaty is signed amid protests. Moscow and Beijing denounce it.
             effects: { JPN.stability: -6, JPN.alignmentStrength: -10 }
       - id: general_peace
-        label: Meet the Soviet objections
+        label: 'Seek a peace that Moscow and Beijing can sign'
         description: Invite China, add guarantees against Japanese militarism and keep Japan out of military alliances, in the hope of a peace all the Allies can sign.
         proposedBy: Andrei Gromyko, for the Soviet Union
         plausibility: real
@@ -149,7 +149,7 @@ events:
         setFlags: [japan_treaty]
         setCountry: { JPN: { government: democracy } }
       - id: general_peace
-        label: Meet the Soviet objections
+        label: 'Seek a peace that Moscow and Beijing can sign'
         description: Invite China, add guarantees against Japanese militarism and keep Japan out of military alliances, in the hope of a peace all the Allies can sign.
         proposedBy: Andrei Gromyko, for the Soviet Union
         plausibility: speculative

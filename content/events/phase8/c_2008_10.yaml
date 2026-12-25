@@ -66,7 +66,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: let_it_fall
-        label: Let it fall
+        label: 'Let the bank go bankrupt'
         description: Give Lehman no public money, and deal with whatever follows when it comes.
         proposedBy: Henry Paulson, the Secretary of the Treasury
         historical: true
@@ -76,7 +76,7 @@ events:
         effects: { USA.economy: -10, USA.stability: -4, GBR.economy: -5, DEU.economy: -4, FRA.economy: -4, JPN.economy: -4, GRC.economy: -4, world.tension: 1 }
         setFlags: [crash_2008]
       - id: guarantee_it
-        label: Save it with a guarantee
+        label: 'Rescue the bank with a state guarantee'
         description: Have the state carry the worst losses, as it did for Bear Stearns, so that a buyer can be found.
         proposedBy: Bankers who bid for Lehman and asked for public help
         plausibility: real
@@ -86,7 +86,7 @@ events:
         effects: { USA.economy: -6, USA.stability: -6, GBR.economy: -3, DEU.economy: -2, FRA.economy: -2, JPN.economy: -2, GRC.economy: -2 }
         setFlags: [banks_guaranteed_2008]
       - id: take_it_over
-        label: Take the banks over
+        label: 'Nationalise the weakest banks'
         description: Put the weakest banks under the state, throw out their managers, and sell them again when they are well.
         plausibility: speculative
         plausibilityNote: Speculative for the government of September 2008. William Seidman, a critic of the rescue, recalled that failed savings banks had been taken over in this way in the 1980s.
@@ -229,8 +229,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: small_office
-        label: Offer an office, not an embassy
-        description: Take the list, send grain, and open one room in Kandahar, with a sign on the door.
+        label: 'Open a small office in Kandahar'
+        description: 'Accept the letter''s list, send grain, and set up a mission that is not an embassy.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -238,8 +238,8 @@ events:
         effects: { AFG.stability: 3, AFG.economy: 3, USA.stability: 1, world.tension: -3 }
         setFlags: [taliban_office_2009]
       - id: schools_first
-        label: Schools first
-        description: Answer that every ship of grain will be matched by a school for girls, and wait.
+        label: 'Offer grain in return for girls'' schools'
+        description: 'For every shipload, one school for girls has to open.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -247,8 +247,8 @@ events:
         effects: { AFG.freedom: 5, AFG.economy: 1, world.tension: -1 }
         setFlags: [taliban_schools_2009]
       - id: no_answer
-        label: Do not answer
-        description: Whoever hid the murderers of 2001 gets no letter from an American president.
+        label: 'Do not answer the letter'
+        description: 'America does not negotiate with those who sheltered the murderers of 2001.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -334,8 +334,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: short_accord
-        label: Take the short accord
-        description: Agree on two degrees and on promises that each country writes down for itself, and leave the law for later.
+        label: 'Accept a short agreement without binding targets'
+        description: 'Agree on a limit of two degrees and on promises that each country writes down for itself.'
         proposedBy: President Barack Obama, with China, India, Brazil and South Africa
         historical: true
         plausibility: real
@@ -344,7 +344,7 @@ events:
         effects: { relations.CHN:USA: 4, relations.IND:USA: 4, world.tension: -1 }
         setFlags: [climate_accord_2009]
       - id: binding_law
-        label: Hold out for a law
+        label: 'Insist on a binding treaty'
         description: 'Offer deeper American cuts and more money, if China and India accept strict targets as well.'
         plausibility: speculative
         plausibilityNote: Speculative; the European Union and the island states wanted a binding treaty, and America's Congress had not passed a law of its own.
@@ -353,8 +353,8 @@ events:
         effects: { USA.stability: -4, USA.economy: -2, CHN.economy: -2, relations.CHN:USA: 6, world.tension: -3 }
         setFlags: [climate_law_2009]
       - id: with_the_islands
-        label: Side with the islands
-        description: Refuse the small room, go back to the great hall, and vote there with everyone.
+        label: 'Side with the island states'
+        description: 'Leave the small group of large countries, and let the whole conference vote on what the islands demand.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -460,7 +460,7 @@ events:
         effects: { relations.SUN:USA: 24, world.nuclearRisk: -7, world.tension: -6 }
         setFlags: [arms_treaty_2010]
       - id: go_to_a_thousand
-        label: Go to a thousand
+        label: 'Offer cuts to a thousand warheads'
         description: Offer a much deeper cut that includes the short-range weapons, and share the warnings of both sides.
         plausibility: speculative
         plausibilityNote: Speculative; Obama spoke of further cuts, short-range weapons included, as a next step.
@@ -540,8 +540,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: thin_folder
-        label: Open the thin folder
-        description: Agree to build no new missiles for ten years, and to let the old ones rust together.
+        label: 'Agree only on missiles'
+        description: 'Build no new ones for ten years, and let the old ones go out of service together.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -549,7 +549,7 @@ events:
         effects: { relations.SUN:USA: 15, USA.economy: 2, SUN.economy: 3, world.nuclearRisk: -8, world.tension: -7 }
         setFlags: [union_truce_2010]
       - id: thick_folder
-        label: Open the thick folder
+        label: 'Offer trade in return for free elections'
         description: Offer trade, credit and an end to the arms race for free elections and open borders in the Union.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -558,7 +558,7 @@ events:
         effects: { relations.SUN:USA: 10, SUN.freedom: 6, SUN.stability: -4, world.tension: -4, world.nuclearRisk: -3 }
         setFlags: [union_opened_2010]
       - id: no_folder
-        label: Leave both closed
+        label: 'Agree on nothing'
         description: Shake hands, promise to meet again, and order the new missiles.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -708,7 +708,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: drachma_debts
-        label: Take the debts in drachmas
+        label: 'Accept repayment in Greek money'
         description: Let Greece repay in its own money, and make good the banks at home.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -717,7 +717,7 @@ events:
         effects: { GRC.economy: 5, GRC.stability: 6, DEU.economy: -2, relations.DEU:GRC: 20, world.tension: -2 }
         setFlags: [drachmas_accepted_2010]
       - id: harbour_for_debts
-        label: Take a harbour
+        label: 'Take the port of Piraeus instead of the money'
         description: Cancel the debts for a long lease on the port of Piraeus.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -764,8 +764,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: tell_them
-        label: Tell the other side
-        description: Send the other nuclear powers the report as it is, and ask for theirs.
+        label: 'Tell the other nuclear powers'
+        description: 'Send them the report on the false alarm as it is, and ask for theirs.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -773,8 +773,8 @@ events:
         effects: { world.tension: -7, world.nuclearRisk: -7, relations.SUN:USA: 8, relations.CHN:USA: 6 }
         setFlags: [alarm_shared_2009]
       - id: more_time
-        label: Buy more time
-        description: Take the missiles off their shortest leash, so that a president has a day to decide and not a few minutes.
+        label: 'Give presidents more time to decide'
+        description: 'Change the missiles so that they cannot be launched within minutes, but only after a day.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -782,8 +782,8 @@ events:
         effects: { world.tension: -4, world.nuclearRisk: -7, USA.military: -1 }
         setFlags: [alarm_slowed_2009]
       - id: better_screens
-        label: Buy better screens
-        description: Keep it secret, replace the machines, and transfer the officer.
+        label: 'Keep it secret and buy better equipment'
+        description: 'Replace the machines, and transfer the officer who reported it.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

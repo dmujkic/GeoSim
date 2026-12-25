@@ -48,8 +48,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
     options:
       - id: sign_in_rome
-        label: 'Sign'
-        description: 'One market, one tariff to the outside, and good prices for French farmers.'
+        label: 'Sign the treaty for a common market'
+        description: 'One market with a common tariff towards the outside, and good prices for French farmers.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what France did.'
@@ -60,8 +60,8 @@ events:
         effects: { FRA.economy: 1, DEU.economy: 1, relations.DEU:FRA: 3 }
         setFlags: [eec_founded]
       - id: londons_offer
-        label: 'Take up London''s offer'
-        description: 'A large free trade area with Britain and the north, without a common authority.'
+        label: 'Join Britain''s free trade area instead'
+        description: 'A larger area without tariffs, together with Britain and northern Europe, but without common institutions.'
         plausibility: speculative
         plausibilityNote: 'Britain proposed such an area in 1956; France preferred the common market of the six.'
         outcomeText: >-
@@ -71,8 +71,8 @@ events:
         effects: { FRA.stability: -4, FRA.economy: -1, GBR.economy: 3, DEU.economy: 2, relations.FRA:GBR: 10, relations.DEU:GBR: 5, relations.DEU:FRA: -5 }
         setFlags: [free_trade_area_1957]
       - id: only_the_atom
-        label: 'Only the atom'
-        description: 'Sign Euratom, and leave the common market in the drawer. French industry needs protection.'
+        label: 'Agree only on nuclear energy'
+        description: 'Sign the treaty on atomic energy, and drop the common market, because French industry needs protection.'
         plausibility: speculative
         plausibilityNote: 'Euratom was the part that France wanted most; it signed both.'
         outcomeText: >-
@@ -133,8 +133,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
     options:
       - id: shelter
-        label: 'Shelter, and no government'
-        description: 'Let him in as a religious guest who does not make politics on Indian soil.'
+        label: 'Grant asylum, but no political role'
+        description: 'Let the Dalai Lama in as a religious guest who may not form a government on Indian soil.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what India did.'
@@ -144,8 +144,8 @@ events:
         effects: { IND.stability: 1, relations.CHN:IND: -12, world.tension: 1 }
         setFlags: [dalai_lama_sheltered]
       - id: recognise_him
-        label: 'Recognise his government'
-        description: 'Treat Tibet as an occupied country, and let help pass to its fighters.'
+        label: 'Recognise a Tibetan government in exile'
+        description: 'Treat Tibet as an occupied country, and let help reach its fighters.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Nehru ruled this out.'
         outcomeText: >-
@@ -155,8 +155,8 @@ events:
         effects: { IND.stability: 3, IND.economy: -3, IND.military: 2, relations.CHN:IND: -30, relations.IND:USA: 12, relations.CHN:USA: -3, world.tension: 4 }
         setFlags: [tibet_government_recognised]
       - id: ask_him_to_go_on
-        label: 'Ask him to travel on'
-        description: 'Give him a doctor and an aircraft to Switzerland. India has a long border and a small army.'
+        label: 'Send him on to another country'
+        description: 'Give him a doctor and an aircraft to Switzerland. India has a long border with China and a small army.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -218,7 +218,7 @@ events:
     options:
       - id: abstain
         label: 'Abstain'
-        description: 'Regret the dead, and say that the laws of South Africa are the business of South Africa.'
+        description: 'Regret the deaths, and say that South Africa''s laws are its own affair.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Britain did.'
@@ -229,8 +229,8 @@ events:
         effects: { GBR.stability: 0, relations.GBR:IND: -2, relations.GBR:GHA: -3 }
         setFlags: [britain_abstained_1960]
       - id: vote_and_stop_arms
-        label: 'Vote for it, and stop the arms'
-        description: 'Raise a hand in New York, and sell no more armoured cars.'
+        label: 'Condemn South Africa and stop arms sales'
+        description: 'Vote for the resolution, and sell Pretoria no more armoured cars.'
         plausibility: speculative
         plausibilityNote: 'Speculative for 1960; Britain stopped most sales of arms in 1964.'
         outcomeText: >-
@@ -241,7 +241,7 @@ events:
         setFlags: [britain_stopped_arms_1960]
       - id: veto_it
         label: 'Veto the resolution'
-        description: 'If the Council may judge the laws of a member, it will judge Britain''s colonies next.'
+        description: 'If the Council may judge a member''s laws, it will judge Britain''s colonies next.'
         plausibility: speculative
         plausibilityNote: 'Speculative; London did worry about this.'
         outcomeText: >-

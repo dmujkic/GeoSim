@@ -53,8 +53,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: at_any_price
-        label: 'At any price'
-        description: 'Whatever Kurchatov asks for he gets: factories, money and people.'
+        label: 'Build the bomb as fast as possible'
+        description: 'Give Kurchatov every factory, all the money and all the people he asks for, prisoners included.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Stalin decided.'
@@ -65,8 +65,8 @@ events:
         effects: { SUN.economy: -1, SUN.stability: 0 }
         setFlags: [bomb_at_any_price]
       - id: bread_first
-        label: 'Houses and bread first'
-        description: 'The bomb gets laboratories, but no towns of its own. The country has to be able to stand first.'
+        label: 'Rebuild houses and farms first'
+        description: 'Let research on the bomb go on slowly, and put factories and steel into homes, tractors and food.'
         plausibility: speculative
         plausibilityNote: 'Speculative; nobody in the leadership is known to have proposed it openly.'
         outcomeText: >-
@@ -76,8 +76,8 @@ events:
         effects: { SUN.economy: 4, SUN.stability: 2, SUN.military: -4 }
         setFlags: [bread_before_bomb]
       - id: let_scientists_lead
-        label: 'Let the scientists lead'
-        description: 'No Beria and no prisoners. Kurchatov and Pyotr Kapitsa are to build a bomb of their own design.'
+        label: 'Put the scientists in charge'
+        description: 'No secret police and no prison labour. Kurchatov and Pyotr Kapitsa are to build a bomb of their own design.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Kapitsa complained to Stalin about Beria and was dismissed in 1946.'
         outcomeText: >-
@@ -128,8 +128,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: stay_for_oil
-        label: 'Stay until there is oil'
-        description: 'The soldiers remain beyond the deadline, and Qavam is to pay for their departure.'
+        label: 'Stay until Iran grants oil'
+        description: 'Keep the soldiers in Iran beyond the deadline, and let Prime Minister Qavam pay for their departure with an oil concession.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Stalin did.'
@@ -139,8 +139,8 @@ events:
         effects: { SUN.stability: 0 }
         setFlags: [soviets_stayed_iran]
       - id: leave_on_time
-        label: 'Leave on time'
-        description: 'A promise is a promise, and the West is to see it kept.'
+        label: 'Withdraw on the agreed day'
+        description: 'Keep the promise, so that the West can see that Moscow''s word counts.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the treaty of 1942 demanded it, and Britain did leave on time.'
         outcomeText: >-
@@ -150,8 +150,8 @@ events:
         effects: { SUN.stability: 1, SUN.economy: -1, relations.SUN:USA: 10, relations.GBR:SUN: 6, relations.IRN:SUN: 15, world.tension: -3 }
         setFlags: [soviets_left_iran]
       - id: let_them_vote_iran
-        label: 'Let the north vote'
-        description: 'Under the eyes of the soldiers: with Iran, on their own, or with the brothers across the river.'
+        label: 'Let northern Iran vote on its future'
+        description: 'Hold a vote while the Soviet soldiers are still there: stay with Iran, become independent, or join Soviet Azerbaijan.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the party leader in Baku wanted to unite the two Azerbaijans.'
         outcomeText: >-
@@ -202,8 +202,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: count_it_for_them
-        label: 'See to the result'
-        description: 'Send advisers. What the lists say is decided beforehand.'
+        label: 'Fix the result'
+        description: 'Send advisers to Warsaw, intimidate the opposition, and decide beforehand what the count will say.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Stalin allowed to happen.'
@@ -213,8 +213,8 @@ events:
         effects: { POL.stability: 1, relations.SUN:USA: -2 }
         setFlags: [polish_vote_rigged]
       - id: one_list_with_seats
-        label: 'One list, and real seats'
-        description: 'Offer Mikołajczyk a third of parliament, and leave him the ministry of agriculture.'
+        label: 'Share the seats before the vote'
+        description: 'One common list for all parties. Mikołajczyk''s peasants get a third of parliament and the ministry of agriculture.'
         plausibility: speculative
         plausibilityNote: 'Warsaw did offer a common list; Mikołajczyk refused the share that he was offered.'
         outcomeText: >-
@@ -224,8 +224,8 @@ events:
         effects: { POL.stability: 5, POL.economy: 2, SUN.stability: -2, relations.SUN:USA: 3, relations.POL:SUN: 6, world.tension: -1 }
         setFlags: [polish_peasants_in_office]
       - id: let_them_count
-        label: 'Let them count'
-        description: 'The army stays in the country, and that must be enough. Poland may elect whom it likes.'
+        label: 'Allow a free election'
+        description: 'Accept whatever government Poland elects. The Red Army stays in the country, and that must be enough.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Stalin accepted something like it in Finland.'
         outcomeText: >-
@@ -275,8 +275,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: letters_and_expulsion
-        label: 'Withdraw the advisers and accuse him'
-        description: 'In writing, before all the other parties. His own people will remove him.'
+        label: 'Withdraw the advisers and accuse Tito'
+        description: 'Charge him in letters to all the other communist parties, and expect his own party to remove him.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Stalin did.'
@@ -286,8 +286,8 @@ events:
         effects: { SUN.stability: 0 }
         setFlags: [tito_charged]
       - id: swallow_it
-        label: 'Swallow it'
-        description: 'Let him play king in the Balkans. He is a nuisance, but he is our nuisance.'
+        label: 'Tolerate Tito''s independence'
+        description: 'Let him go his own way in the Balkans, as long as he remains an ally.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow later did tolerate stubborn allies such as Romania.'
         outcomeText: >-
@@ -297,8 +297,8 @@ events:
         effects: { SUN.stability: -3, relations.SUN:YUG: 20, YUG.economy: 4, relations.USA:YUG: -8 }
         setFlags: [tito_left_alone]
       - id: divisions_at_the_border
-        label: 'Divisions at the border'
-        description: 'Give him three days: resign, or the army marches in through Hungary, Romania and Bulgaria.'
+        label: 'Threaten to invade Yugoslavia'
+        description: 'Give Tito three days to resign. Otherwise the army marches in from Hungary, Romania and Bulgaria.'
         plausibility: speculative
         plausibilityNote: 'Speculative at this point; Yugoslavia feared an invasion for years. Whether one was ever planned is disputed.'
         outcomeText: >-
@@ -351,8 +351,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: close_the_roads
-        label: 'Close the roads'
-        description: 'No trains, no lorries and no barges. The West is to talk about Germany, or leave the city.'
+        label: 'Block the roads to Berlin'
+        description: 'Stop all trains, lorries and barges, so that the West either negotiates about Germany or leaves the city.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Stalin ordered.'
@@ -362,8 +362,8 @@ events:
         effects: { world.tension: 0 }
         setFlags: [berlin_roads_closed]
       - id: change_the_money
-        label: 'Leave the roads, change the money'
-        description: 'A currency of our own for the whole city. Whoever works in the East is paid in it, and whoever buys there needs it.'
+        label: 'Leave the roads open, and bring in a Soviet currency'
+        description: 'Introduce a currency for the whole city. Everybody who works or shops in the East will need it.'
         plausibility: speculative
         plausibilityNote: 'Speculative as the only answer; the Soviet zone did get a currency of its own.'
         outcomeText: >-
@@ -374,8 +374,8 @@ events:
         effects: { SUN.economy: -1, DDR.stability: -4, DDR.economy: -2, relations.SUN:USA: 6, world.tension: -5 }
         setFlags: [berlin_roads_open]
       - id: everybody_leaves
-        label: 'Propose that everybody leaves'
-        description: 'All four armies out of Germany within a year, one government, no alliances. In public, this week.'
+        label: 'Propose that all four armies leave Germany'
+        description: 'Offer in public this week: all troops out within a year, one German government, and no alliances.'
         plausibility: speculative
         plausibilityNote: 'Speculative instead of a blockade. On 24 June 1948 Moscow and its allies did demand in Warsaw a peace treaty and the withdrawal of all armies within a year after it.'
         outcomeText: >-
@@ -422,8 +422,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: march_in_now
-        label: 'March in'
-        description: 'The army goes north before anybody can think it over.'
+        label: 'Send the army north at once'
+        description: 'Retake Tabriz and Mahabad by force before anybody can organise resistance.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -433,8 +433,8 @@ events:
         effects: { IRN.stability: 3, IRN.freedom: -3, relations.IRN:SUN: -12 }
         setFlags: [tabriz_retaken_1946]
       - id: give_them_schools
-        label: 'Give them schools and a council'
-        description: 'The provinces elect councils and teach in their own language. Army, money and foreign affairs stay in Tehran.'
+        label: 'Offer the north self-government'
+        description: 'The provinces elect councils and teach in their own languages. The army, money and foreign affairs stay with Tehran.'
         plausibility: speculative
         plausibilityNote: 'Qavam did sign an agreement of this kind with Tabriz in June 1946, and did not keep it.'
         outcomeText: >-
@@ -444,8 +444,8 @@ events:
         effects: { IRN.stability: -3, IRN.freedom: 4, relations.IRN:SUN: 6 }
         setFlags: [iran_provinces_1946]
       - id: oil_for_quiet
-        label: 'Buy quiet from Moscow'
-        description: 'A share in the northern oil after all. In return Moscow tells its friends to go home.'
+        label: 'Give Moscow a share of the oil'
+        description: 'Let Moscow share in the northern oil after all, if it tells its friends in Tabriz to give up.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -490,8 +490,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: found_the_federation
-        label: 'Found the federation'
-        description: 'Belgrade, Sofia and Tirana get one parliament and one army. Macedonia lies in the middle.'
+        label: 'Unite Yugoslavia, Bulgaria and Albania'
+        description: 'Found one Balkan state with one parliament and one army, with Macedonia in the middle.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -502,8 +502,8 @@ events:
         effects: { YUG.stability: -4, YUG.military: 5, relations.SUN:YUG: -10, relations.USA:YUG: -8, world.tension: 3 }
         setFlags: [balkan_federation_1948]
       - id: guns_for_greece
-        label: 'Guns for the Greeks'
-        description: 'The war there can still be won, before the Americans have finished unloading.'
+        label: 'Arm the Greek communists'
+        description: 'Send weapons for the civil war in Greece, before American aid decides it.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -514,8 +514,8 @@ events:
         effects: { YUG.economy: -4, GRC.stability: -8, relations.USA:YUG: -15, relations.GRC:YUG: -20, world.tension: 5 }
         setFlags: [tito_armed_greeks_1948]
       - id: build_at_home
-        label: 'Build at home'
-        description: 'No federation and no war. Roads, power stations, and trade with whoever pays.'
+        label: 'Concentrate on Yugoslavia''s own economy'
+        description: 'No federation and no war. Build roads and power stations, and trade with East and West.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -560,8 +560,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: shop_window
-        label: 'A shop window'
-        description: 'Fill the shops, pay for the theatres, and let everybody come and look.'
+        label: 'Make West Berlin a showcase'
+        description: 'Pay for full shops and theatres, and let everybody from the East come and see them.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -571,7 +571,7 @@ events:
         effects: { USA.economy: -1, DEU.stability: 3, DDR.stability: -5, relations.SUN:USA: -4 }
         setFlags: [berlin_shop_window_1948]
       - id: one_free_city
-        label: 'A city for itself'
+        label: 'Make Berlin one free city'
         description: 'One Berlin with one mayor and one currency of its own, guaranteed by all four powers.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
@@ -582,8 +582,8 @@ events:
         effects: { DEU.stability: -1, DDR.stability: 1, relations.SUN:USA: 9, world.tension: -5 }
         setFlags: [berlin_free_city, berlin_free_city_1948]
       - id: trade_it
-        label: 'Trade it for something'
-        description: 'The garrisons leave Berlin. In return the West gets Thuringia, which its soldiers took in 1945.'
+        label: 'Exchange West Berlin for Thuringia'
+        description: 'The Western garrisons leave Berlin. In return the West gets Thuringia, which its soldiers took in 1945.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -629,8 +629,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: offer_a_deal_now
-        label: 'Offer a treaty now'
-        description: 'While we are alone we can be generous: inspection for all, and our bombs into a common store.'
+        label: 'Offer Moscow a treaty now'
+        description: 'While only America has the bomb, propose inspections for everybody and put the American bombs into a common store.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -641,8 +641,8 @@ events:
         setFlags: [atom_list_1950]
         later: [{ in: 24m, setFlags: [soviet_bomb], setCountry: { SUN: { nuclear: true } }, effects: { SUN.military: 5, world.nuclearRisk: 4 } }]
       - id: stay_ahead
-        label: 'Stay ahead'
-        description: 'Build the stronger one before the others have the weaker.'
+        label: 'Build the hydrogen bomb'
+        description: 'Develop a much stronger bomb before any other country has even the first one.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -651,8 +651,8 @@ events:
         setFlags: [hbomb_program, america_raced_alone_1949]
         later: [{ in: 24m, setFlags: [soviet_bomb], setCountry: { SUN: { nuclear: true } }, effects: { SUN.military: 5, world.nuclearRisk: 4 } }]
       - id: say_what_it_is_for
-        label: 'Say what it is for'
-        description: 'Let Moscow know where the lines run, and that the bomb stands behind them.'
+        label: 'Threaten to use the bomb if lines are crossed'
+        description: 'Tell Moscow publicly which countries America will defend, if necessary with atomic bombs.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-

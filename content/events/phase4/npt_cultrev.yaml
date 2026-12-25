@@ -160,8 +160,8 @@ events:
         effects: { CHN.stability: -20, CHN.economy: -8, CHN.freedom: -10, relations.CHN:SUN: -10 }
         setFlags: [cultural_revolution]
       - id: party_rectification
-        label: Keep it an academic and party matter
-        description: Uphold the "February Outline", which treated the criticism of the historian Wu Han as an academic discussion, and keep the matter inside the party's own channels.
+        label: 'Keep the dispute inside the party'
+        description: 'Treat the criticism of the historian Wu Han as an academic discussion, as the "February Outline" did, and call nobody onto the streets.'
         proposedBy: Peng Zhen's Five-Person Group, approved by the Politburo Standing Committee under Liu Shaoqi
         plausibility: real
         plausibilityNote: The Politburo Standing Committee approved the outline in February 1966; Mao attacked it, and the notification of 16 May 1966 revoked it.
@@ -170,8 +170,8 @@ events:
         effects: { CHN.stability: 2, CHN.economy: 3 }
         setFlags: [china_rectification]
       - id: retire_with_honours
-        label: 'Let yourself be honoured'
-        description: 'Become chairman for life, swim in the great rivers, and leave the government to Liu Shaoqi and Deng Xiaoping.'
+        label: 'Retire as an honoured figurehead'
+        description: 'Become chairman for life without power, and leave the government to Liu Shaoqi and Deng Xiaoping.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Mao had already handed over the presidency to Liu in 1959, but he kept the party, and in 1966 he turned on Liu.'
         outcomeText: >-

@@ -93,8 +93,8 @@ events:
         effects: { world.nuclearRisk: 10, world.tension: 6, relations.SUN:USA: -10 }
         setFlags: [able_archer_escalated]
       - id: tell_them
-        label: 'Tell them what it is'
-        description: 'Leave the forces as they are, and let an officer ring up the Soviet mission and say that this is an exercise and when it ends.'
+        label: 'Tell Moscow that it is an exercise'
+        description: 'Leave the forces as they are, and let an officer inform the Soviet mission when the exercise ends.'
         plausibility: speculative
         plausibilityNote: 'Speculative; it was learned only later how seriously some in Moscow had taken the exercise.'
         outcomeText: >-
@@ -213,7 +213,7 @@ events:
         effects: { world.nuclearRisk: -1, world.tension: -2, relations.DEU:USA: -12, relations.DEU:SUN: 5, DEU.stability: -2 }
         setFlags: [euromissiles_rejected]
       - id: half_of_them
-        label: 'Station half, and no Pershings'
+        label: 'Station only half of the missiles'
         description: 'Approve only the slow cruise missiles, seventy-five launchers in all of Europe, and ask Moscow to come down to the same number.'
         plausibility: real
         plausibilityNote: 'The negotiators Nitze and Kvitsinsky worked out this formula on a walk in the woods in 1982; both capitals rejected it.'

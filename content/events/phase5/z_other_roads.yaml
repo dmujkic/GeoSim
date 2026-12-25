@@ -34,8 +34,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: give_the_speech
-        label: Give the speech
-        description: Let the people decide the quarrel in a vote in November, and accept what they say.
+        label: 'Announce a referendum'
+        description: 'Let the people decide in November whether the president stays, and accept the result.'
         plausibility: real
         plausibilityNote: Allende planned this. The coup came on the very day. Whether the officers would have waited for the vote is doubtful.
         outcomeText: >-
@@ -44,8 +44,8 @@ events:
         setFlags: [chile_voted_1973]
         setCountry: { CHL: { government: democracy, alignment: west, alignmentStrength: 40 } }
       - id: dismiss_officers
-        label: Dismiss the officers first
-        description: Retire Pinochet and twenty others tonight, and give the speech next week.
+        label: 'Dismiss the suspect officers first'
+        description: 'Retire Pinochet and twenty others tonight, and announce the referendum next week.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -54,8 +54,8 @@ events:
         setFlags: [chile_voted_1973, coup_defeated]
         setCountry: { CHL: { government: democracy, alignment: nonaligned, alignmentStrength: 40 } }
       - id: hold_out
-        label: Hold out until 1976
-        description: Keep the speech in the pocket. The term is six years, and the people chose him for six.
+        label: 'Stay in office until 1976'
+        description: 'Make no speech and hold no referendum. The president was elected for six years.'
         plausibility: speculative
         plausibilityNote: Speculative in this world.
         outcomeText: >-
@@ -97,8 +97,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: trial_and_reform
-        label: Put them on trial, and begin the reforms
-        description: Let a court judge the officers in public, and call back the parliament that he dissolved in 1973.
+        label: 'Try the officers in court, and begin reforms'
+        description: 'Hold a public trial, and call back the parliament that Daoud dissolved in 1973.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -107,8 +107,8 @@ events:
         setFlags: [kabul_held_1978]
         setCountry: { AFG: { government: elected president and parliament, alignment: nonaligned, alignmentStrength: 30 } }
       - id: deal_with_moscow
-        label: Send them to Moscow
-        description: Put the officers on an aircraft, and ask Brezhnev in return to leave Afghanistan alone.
+        label: 'Deport the officers to Moscow'
+        description: 'Ask Brezhnev in return to leave Afghanistan alone.'
         plausibility: speculative
         plausibilityNote: Speculative; Daoud had complained to Brezhnev about Soviet interference a year earlier.
         outcomeText: >-
@@ -117,8 +117,8 @@ events:
         setFlags: [kabul_held_1978]
         setCountry: { AFG: { government: Daoud's republic, alignment: nonaligned, alignmentStrength: 40 } }
       - id: finish_them
-        label: Strike down everyone who helped
-        description: Arrest every officer and teacher who ever took a book from the Soviet embassy.
+        label: 'Purge everyone with ties to Moscow'
+        description: 'Arrest every officer and teacher who ever had dealings with the Soviet embassy.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -172,8 +172,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: share_the_oil
-        label: Pay the oil money out
-        description: Give every family a share of the oil in cash, and let the contractors wait.
+        label: 'Pay oil money to every family'
+        description: 'Give each household a share in cash, and stop the great building projects.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -181,8 +181,8 @@ events:
         effects: { IRN.stability: 14, IRN.economy: -3, IRN.freedom: 3, world.tension: -2 }
         setFlags: [iran_kept_parliament]
       - id: clergy_in_government
-        label: Bring the clergy into the government
-        description: Offer the mosques the ministry of justice and the schools, and keep the rest.
+        label: 'Bring the clergy into the government'
+        description: 'Give religious leaders the ministry of justice and the schools, and keep the rest.'
         plausibility: speculative
         plausibilityNote: Speculative; in 1979 the first cabinet after the Shah was formed by moderates who soon lost to the clergy.
         outcomeText: >-
@@ -190,7 +190,7 @@ events:
         effects: { IRN.stability: 8, IRN.freedom: -8, relations.IRN:USA: -8 }
         setFlags: [iran_kept_parliament, iran_clergy_in_office]
       - id: call_the_army
-        label: Call the army
+        label: 'Declare martial law'
         description: Declare martial law, forbid the marches, and arrest the preachers.
         plausibility: real
         plausibilityNote: The Shah declared martial law in September 1978, and soldiers fired into the crowd in Tehran.
@@ -200,8 +200,8 @@ events:
         setFlags: [iran_kept_parliament, iran_martial_law_1978]
         setCountry: { IRN: { government: authoritarian cabinet } }
       - id: new_election
-        label: Dissolve the parliament and vote
-        description: Let the marchers count themselves.
+        label: 'Call a new election'
+        description: 'Dissolve parliament, and let the voters decide how strong the protesters are.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

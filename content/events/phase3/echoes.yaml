@@ -240,8 +240,8 @@ events:
         later:
           - { in: 24m, endWar: korean_war, setFlags: [korean_armistice_late], effects: { world.tension: -3 } }
       - id: line_for_a_vote
-        label: 'Swap the line for a vote'
-        description: 'Stop shooting where the armies stand, and promise all Koreans an election within ten years, under foreign eyes.'
+        label: 'Stop fighting in return for a promised election'
+        description: 'End the war where the armies stand, and promise all Koreans an internationally supervised election within ten years.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history a vote in all of Korea was discussed at Geneva in 1954, and the two sides could not agree on who should watch over it.'
         outcomeText: >-

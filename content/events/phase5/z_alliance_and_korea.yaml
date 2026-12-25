@@ -53,8 +53,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: answer_in_kind
-        label: 'Build an answer in Europe'
-        description: 'Pay with Paris and London for rockets on lorries that reach as far in the other direction.'
+        label: 'Build European missiles'
+        description: 'West Germany pays with Paris and London for mobile missiles that can reach the Soviet Union.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Western Europe never built such a missile together.'
         outcomeText: >-
@@ -65,8 +65,8 @@ events:
         setFlags: [europe_answered_1977]
         later: [{ in: 5y, effects: { world.nuclearRisk: -4, world.tension: -3 } }]
       - id: ask_the_price
-        label: 'Ask Moscow for its price'
-        description: 'Go to Moscow, and offer credits and pipes for a limit on the rockets that stand west of the Urals.'
+        label: 'Buy a limit from Moscow'
+        description: 'Offer credits and pipelines if Moscow limits the missiles that are aimed at Western Europe.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Bonn did sell pipes for gas, without such a condition.'
         outcomeText: >-
@@ -74,8 +74,8 @@ events:
         effects: { DEU.economy: 2, SUN.economy: 3, relations.DEU:SUN: 14, relations.DEU:FRA: -5, relations.DEU:USA: -6, DEU.alignmentStrength: -8, world.nuclearRisk: -2, world.tension: -3, DEU.stability: -3 }
         setFlags: [bonn_bought_lorries]
       - id: ask_washington
-        label: 'Ask Washington after all'
-        description: 'Fly to President Carter and ask for a promise with soldiers behind it.'
+        label: 'Ask America for protection after all'
+        description: 'Fly to President Carter, and ask for a promise that is backed by soldiers.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -133,8 +133,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: speak_with_zhou
-        label: 'Speak with Zhou Enlai'
-        description: 'Offer China to keep the Americans out of sight of the river, if it recognises the border and the government.'
+        label: 'Seek an agreement with China'
+        description: 'Promise to keep American troops away from the border river, if Beijing recognises the border and the government.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Seoul and Beijing took up relations only in 1992.'
         outcomeText: >-
@@ -145,8 +145,8 @@ events:
           - if: { flag: korea_river_strip }
             outcomeText: 'The delegations meet on an island in the Yalu, in a boathouse. The strip of 1950 is written into a treaty at last, and the border is drawn with stones, one for each kilometre. Taipei closes its embassy and calls it treason. In Washington some ask why the divisions should stay at all.'
       - id: own_bomb
-        label: 'Build a bomb in secret'
-        description: 'A small one, in a cave in the Kaema highlands, before the last American has packed.'
+        label: 'Build a nuclear bomb in secret'
+        description: 'Hide the work in a cave in the northern highlands, and finish it before the last American leaves.'
         requires: { not: { flag: atom_under_control } }
         unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
@@ -157,8 +157,8 @@ events:
         effects: { KOR.military: 6, KOR.economy: -3, KOR.stability: 3, relations.CHN:KOR: -14, relations.KOR:USA: -6, world.nuclearRisk: 3, world.tension: 2 }
         setFlags: [korea_cave_1973]
       - id: pay_them
-        label: 'Pay for them'
-        description: 'Offer Washington money, bases and two divisions of its own for wherever they may be needed.'
+        label: 'Pay the Americans to stay'
+        description: 'Offer Washington money, bases and two Korean divisions for use elsewhere.'
         plausibility: speculative
         plausibilityNote: 'Speculative; other allies did pay a share for American troops.'
         outcomeText: >-
@@ -206,8 +206,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: hold_the_vote
-        label: 'Pay for the election'
-        description: 'Ships for the ballot boxes, and money for ten thousand blue helmets until the winter.'
+        label: 'Pay for the election and for peacekeepers'
+        description: 'Provide ships for the ballot boxes, and money for ten thousand UN soldiers until the winter.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -216,8 +216,8 @@ events:
         setFlags: [angola_voted_1975, angola_independent]
         setCountry: { AGO: { alignment: nonaligned, alignmentStrength: 20, government: coalition government } }
       - id: postpone_it
-        label: 'Postpone it by a year'
-        description: 'Let the Portuguese stay until the three armies have become one.'
+        label: 'Postpone independence by a year'
+        description: 'Let the Portuguese stay until the three rival armies have become one.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -226,8 +226,8 @@ events:
         setFlags: [angola_date_missed]
         later: [{ in: 9m, setFlags: [angola_independent], effects: { AGO.stability: -4 }, setCountry: { AGO: { alignment: east, alignmentStrength: 45, government: "MPLA one-party state" } } }]
       - id: help_one_side
-        label: 'Help one list to win'
-        description: 'Money, loudspeakers and lorries for the two who are not friends of Moscow.'
+        label: 'Help Moscow''s opponents win the vote'
+        description: 'Give money, loudspeakers and lorries to the two movements that are not friends of Moscow.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history Washington armed them in secret.'
         outcomeText: >-

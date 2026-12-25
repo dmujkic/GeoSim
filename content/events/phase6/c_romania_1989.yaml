@@ -81,8 +81,8 @@ events:
         effects: { world.tension: 1, SUN.stability: -2, SUN.military: -1, relations.SUN:USA: 5, POL.stability: -1, HUN.stability: -1 }
         setFlags: [romania_revolution, soviet_troops_romania]
       - id: a_hospital_train
-        label: 'Send doctors, together with the French'
-        description: 'No soldiers. A hospital train, with Soviet and French surgeons on it, and both flags.'
+        label: 'Send a joint hospital train with France'
+        description: 'Send no soldiers, but Soviet and French surgeons under both flags.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow did send medicine and food.'
         outcomeText: >-
