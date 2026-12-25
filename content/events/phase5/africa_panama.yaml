@@ -196,7 +196,7 @@ events:
         text: 'Angola voted in 1975, with ships full of ballot boxes. In the State Department somebody asks whether one could not send some to the Horn of Africa. Nobody laughs, but nobody orders any either.'
       - if: { flag: angola_embargo_tried }
         text: 'In 1975 Washington asked everyone to send no weapons to Angola, and kept a list of those who did. The same ships are now calling at the ports of Ethiopia.'
-      - if: { flag: angola_stayed_out }
+      - if: { all: [{ flag: angola_stayed_out }, { not: { flag: angola_shared_1976 } }] }
         text: >-
           Washington stayed out of Angola's war in 1975 and pressed Moscow to do the same. Moscow kept arming the
           MPLA, and Carter's critics now say that leaving Angola alone taught Moscow it could act in Africa freely.
@@ -216,7 +216,7 @@ events:
       feared a pattern was emerging. Brzezinski and later Carter suggested that Soviet behaviour in the Horn was undermining support in Congress
       for a new strategic arms treaty; Vance feared it was their own rhetoric that linked the two. Brzezinski
       later said that "SALT lies buried in the sands of the Ogaden."
-    before: [angola_1975]
+    before: [horn_1977, angola_1975]
     inShort: 'In 1977 Somalia invaded Ethiopia to take the Ogaden, where ethnic Somalis lived. In 1978 Ethiopia drove it out with Soviet and Cuban help. The United States protested and sent no forces.'
     whatHappened: >-
       Vance won the initial arguments and the United States did not send a carrier task force, though officials kept

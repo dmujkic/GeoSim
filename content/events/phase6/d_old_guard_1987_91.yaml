@@ -5,7 +5,7 @@ events:
     window: { from: 1987-10, to: 1987-10 }
     location: { country: SUN, point: [37.62, 55.75] }
     decider: SUN
-    requires: { all: [{ not: { flag: atom_under_control } }, { flag: grishin_leader }] }
+    requires: { all: [{ all: [{ not: { flag: atom_under_control } }, { flag: grishin_leader }] }, { not: { flag: europe_without_rockets_1985 } }] }
     title: Missiles without a reformer
     summary: >-
       In this world Viktor Grishin's Politburo still rules in Moscow. The nuclear arms talks in Geneva have gone
@@ -93,7 +93,7 @@ events:
     window: { from: 1987-10, to: 1987-10 }
     location: { country: SUN, point: [37.62, 55.75] }
     decider: SUN
-    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: soviet_late_succession }, { flag: gorbachev_leader }, { not: { flag: reykjavik_summit } }] }] }
+    requires: { all: [{ all: [{ not: { flag: atom_under_control } }, { all: [{ flag: soviet_late_succession }, { flag: gorbachev_leader }, { not: { flag: reykjavik_summit } }] }] }, { not: { flag: europe_without_rockets_1985 } }] }
     title: A late start on the missiles
     summary: >-
       In this world Mikhail Gorbachev took over in Moscow only at the end of 1986, and there was no summit at

@@ -189,3 +189,13 @@ Two independent readers as before, one for facts and one for fairness, consequen
 - **The dead.** In six events history's own option left them out while the inventions counted them.
 - **Sources.** Four events cite the Digital Archive of the Cold War International History Project from the summaries that a search engine shows, because the site refuses automated access.
 
+## 0.38.0: what Moscow decided, 1960 to 2011
+
+Two independent readers as before, one for facts and one for fairness, consequences and language; both read the corrected texts a second time.
+
+- **Facts.** Ustinov was not yet minister of defence when the first SS-20 were deployed. Cuba brought most of its first soldiers to Angola by itself. The aircraft before Beslan were blown up a week earlier, and the commission of parliament did not clear the authorities. Yulia Tymoshenko was no longer prime minister in January 2006.
+- **Living people.** Invented figures about real events (points in opinion polls, minutes of applause) and statements that no source carries were taken out of the events from 2003 on. What is disputed is called disputed: who entered South Ossetia first, whether the case against Khodorkovsky was political.
+- **Changed worlds.** Egypt's army was surrounded in worlds in which nobody had surrounded it. Libya was bombed in Moscow's text before Washington had decided. The arms talks bargained over missiles that had been scrapped.
+- **Giving away.** Three titles or summaries named history's choice or Washington's answer.
+- **The dead** are now named in history's option in Georgia and Angola as in the inventions.
+- **Sources.** The report on the war in Georgia for the European Union could not be opened and is cited from Wikipedia.

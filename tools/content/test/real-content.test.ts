@@ -112,6 +112,8 @@ describe('the real content', () => {
       [1, 'berlin_road_1948', 'change_the_money', 'berlin_blockade', 'berlin_two_moneys_1948'],
       [1, 'stalin_bomb_1946', 'bread_first', 'soviet_bomb', 'monopoly_1949'],
       [2, 'kim_request_1950', 'refuse_again', 'korean_war', 'korea_quiet_1950'],
+      [5, 'horn_1977', 'stay_with_somalia', 'ogaden_war', 'horn_without_moscow_1978'],
+      [8, 'georgia_moscow_2008', 'not_through_the_tunnel', 'georgia_2008', 'tbilisi_after_2008'],
     ] as const) {
       const history = met(phase, {});
       expect(history.indexOf(move)).toBeGreaterThanOrEqual(0);

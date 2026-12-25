@@ -9,9 +9,9 @@ events:
     summary: In a house in Iceland's capital, Reagan and Gorbachev are talking about getting rid of nuclear weapons altogether. One condition stands in the way. Will Reagan confine his missile defence to the laboratory?
     inYourWorld:
       - if: { flag: old_rockets_kept_1983 }
-        text: 'In Europe the old missiles are standing where they always stood. Two have caught fire. It is the first thing on which both delegations agree.'
+        text: 'In Europe the old missiles are standing where they always stood. One has caught fire in Swabia and killed three soldiers. It is the first thing on which both delegations agree.'
       - if: { flag: europe_without_rockets_1985 }
-        text: 'Last year the old missiles in Europe were cut up under the eyes of inspectors. Both men have seen the photographs, and both have begun to like the idea.'
+        text: 'Last year the old missiles in Europe were cut up under the eyes of inspectors. Both men have seen the photographs, and both have begun to like the idea. On these missiles the package that Gorbachev has brought says only that it must stay that way.'
       - if: { flag: missiles_after_all_1983 }
         text: 'The new missiles in Europe have been standing for only three years, on both sides. Neither side has got used to them.'
       - if: { flag: chernobyl_help_asked }
@@ -85,6 +85,10 @@ events:
           The missiles in Europe go first.
         effects: { world.tension: -6, world.nuclearRisk: -5, relations.SUN:USA: 15, USA.stability: -3 }
         setFlags: [reykjavik_summit, sdi_confined]
+        branches:
+          - if: { flag: europe_without_rockets_1985 }
+            outcomeText: >-
+              The two leaders agree in principle to deep cuts and to keep missile defence in the laboratory. Allies are stunned, hawks in Washington protest, and negotiators begin years of work to turn the words into treaties. The missiles in Europe are gone already.
         later:
           - { in: 14m, setFlags: [inf_treaty], effects: { world.tension: -3, world.nuclearRisk: -3 } }
       - id: open_the_laboratory
@@ -102,7 +106,7 @@ events:
     window: { from: 1987-02, to: 1987-02 }
     location: { country: SUN, point: [37.62, 55.75] }
     decider: SUN
-    requires: { all: [{ flag: ss20_deployed }, { all: [{ flag: gorbachev_leader }, { flag: reykjavik_summit }, { not: { flag: sdi_confined } }] }] }
+    requires: { all: [{ any: [{ flag: ss20_deployed }, { flag: missiles_after_all_1983 }] }, { all: [{ flag: gorbachev_leader }, { flag: reykjavik_summit }, { not: { flag: sdi_confined } }] }] }
     title: Untying the package
     summary: Since Reykjavík, Moscow has insisted that missiles in Europe, strategic arms and space defence be settled together. The Politburo must decide whether to offer a separate deal on the European missiles.
     inYourWorld:
@@ -135,7 +139,7 @@ events:
         on a "package" basis. On 26 February 1987 the Politburo considers untying it.
       actors: [Mikhail Gorbachev, Sergei Akhromeyev, Yegor Ligachev, Sergei Sokolov]
       background: >-
-        Since the seventies the Soviet Union had aimed SS-20 missiles at Western Europe. Each carries
+        For years the Soviet Union has aimed SS-20 missiles at Western Europe. Each carries
         three warheads and can reach its target within minutes. In the early eighties the quarrel over
         nuclear missiles in Europe brought millions of people into the streets.
     historiansDebate: >-

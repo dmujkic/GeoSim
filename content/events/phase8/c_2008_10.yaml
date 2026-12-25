@@ -366,7 +366,7 @@ events:
     requires: { all: [{ not: { flag: atom_under_control } }, { flag: soviet_union_dissolved }] }
     title: Counting missiles
     summary: >-
-      The last treaty that let Americans and Russians count each other's long-range missiles has run out. President Obama wants a new one, and a better start with Moscow. After the war in Georgia many in Washington think that it is too soon. What will he sign?
+      The last treaty that let Americans and Russians count each other's long-range missiles has run out. President Obama wants a new one, and a better start with Moscow. Many in Washington think that it is too soon. What will he sign?
     inYourWorld:
       - if: { flag: georgia_us_treaty_2008 }
         text: 'Since 2008 America has had a treaty with Georgia, and a radar on a hill there. The Russians have begun every session with the hill.'
@@ -467,6 +467,8 @@ events:
       - id: georgia_first
         label: Not before Moscow leaves Georgia
         description: Refuse to sign anything as long as Russian soldiers stand in Georgia.
+        requires: { not: { flag: russia_stayed_out_of_georgia } }
+        unavailableNote: Moscow sent no troops into Georgia in 2008.
         plausibility: speculative
         plausibilityNote: Speculative; critics spoke of concessions to Moscow.
         outcomeText: >-

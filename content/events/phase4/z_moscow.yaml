@@ -422,8 +422,7 @@ events:
       leadership must decide what the country is to do with its steel and its roads.
     context:
       whyNow: >-
-        Ministers have been to Turin and have been driven round a test track on the roof of a factory. The
-        generals ask why the country needs family cars when it is short of trucks. Alexei Kosygin, who is
+        Ministers have been to Turin and have looked at the factories there. Some ask why the country needs family cars when it is short of trucks. Alexei Kosygin, who is
         responsible for the economy, thinks that people work better if there is something to buy.
       actors: ['Alexei Kosygin', 'Vittorio Valletta of Fiat', 'people on the waiting lists']
       background: >-
@@ -436,9 +435,9 @@ events:
       time, with doors that close. Others point to the waiting lists, the bribes and the spare parts, from
       which a whole second economy grew.
     before: [kosygin_reform_1965]
-    inShort: 'In May 1966 the Soviet Union had Fiat build it a car factory in Tolyatti on the Volga. From 1970 on hundreds of thousands of cars a year were made there. People still waited for years to get one.'
+    inShort: 'In 1966 the Soviet Union agreed with Fiat on a car factory in Tolyatti on the Volga. From 1970 on hundreds of thousands of cars a year were made there. People still waited for years to get one.'
     whatHappened: >-
-      On 4 May 1966 Moscow signed the contract with Fiat. A giant factory was built in Tolyatti, and in
+      In May 1966 Moscow and Fiat signed a protocol in Turin, and in August the contract in Moscow. A giant factory was built in Tolyatti, and in
       April 1970 the first cars left it, heavier than the Italian ones and with a crank for cold mornings.
       By 1975 there were 750,000 a year. People waited for years for one, and paid several annual wages.
       Under the name of Lada they were sold in the West as well.
@@ -449,7 +448,7 @@ events:
       - citation: 'Wikipedia, "VAZ-2101"'
         url: https://en.wikipedia.org/wiki/VAZ-2101
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: sign_with_fiat
         label: 'Sign with Fiat'
@@ -478,7 +477,7 @@ events:
         label: 'Trucks first'
         description: 'Half of the harvest rots because nothing can carry it. The steel goes into trucks and roads.'
         plausibility: speculative
-        plausibilityNote: 'The ministry of agriculture and the generals argued in this direction.'
+        plausibilityNote: 'Speculative.'
         outcomeText: >-
           The trucks roll, and so does the harvest. In the shops there is bread every day and meat twice a
           week. The generals take every third truck. At the car dealer's the waiting list is nine years
