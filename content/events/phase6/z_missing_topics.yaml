@@ -1,0 +1,481 @@
+# 0.36.0: topics that had no event of their own.
+events:
+  - id: debt_1982
+    type: anchor
+    window: { from: 1982-08, to: 1982-08 }
+    location: { point: [-99.13, 19.43] }
+    decider: USA
+    title: 'Mexico cannot pay'
+    summary: >-
+      Mexico's finance minister has flown to Washington and said that his country cannot pay its debts. It
+      owes the money to banks all over the world, and the largest are American. If Mexico stops paying,
+      others may follow. President Reagan's government must decide what to do by the time the banks open on
+      Monday.
+    context:
+      whyNow: >-
+        Interest rates have risen steeply, and the price of oil, on which Mexico lives, has fallen. Paul
+        Volcker of the Federal Reserve fears for the American banks. Some of them have lent Latin America
+        more than everything they own.
+      actors: ['Jesús Silva-Herzog', 'Paul Volcker', 'the banks', 'the Monetary Fund']
+      background: >-
+        In the seventies the oil countries put their money into Western banks, and the banks lent it to
+        Latin America. Governments of every kind took it, elected ones and military ones. Some of it built
+        dams and roads, and some of it went abroad again into private accounts.
+    historiansDebate: >-
+      Who should pay for bad loans? Critics say that the poor of Latin America paid for the mistakes of
+      governments and banks. Defenders of the rescue say that a collapse of the banks would have hit
+      everybody, the poor first.
+    before: [gold_1971, oil_embargo]
+    inShort: 'In August 1982 Mexico could no longer pay its debts, and other countries of Latin America followed. They got new loans and had to cut their spending. The region calls the years that followed its lost decade.'
+    whatHappened: >-
+      Washington and the Monetary Fund put together new loans for Mexico, and the banks gave it more time.
+      In return it had to cut spending and wages. Other countries followed. Latin America sent more money
+      north than it received, and speaks of a lost decade. Only in 1989 did a plan by Treasury Secretary
+      Nicholas Brady write off a part of the debts.
+    sources:
+      - citation: 'Wikipedia, "Latin American debt crisis"'
+        url: https://en.wikipedia.org/wiki/Latin_American_debt_crisis
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Brady Bonds"'
+        url: https://en.wikipedia.org/wiki/Brady_Bonds
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Economic history of Mexico"'
+        url: https://en.wikipedia.org/wiki/Economic_history_of_Mexico
+        accessed: 2026-12-25
+    codexLinks: [ronald_reagan, monetary_fund]
+    review: { status: draft }
+    options:
+      - id: loans_and_cuts_1982
+        label: 'New loans, and cuts'
+        description: 'Lend Mexico enough to go on paying, together with the Monetary Fund, and make it save.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Washington did.'
+        outcomeText: >-
+          By Monday the money has been found. The banks are paid with it, and so are safe. In Mexico the
+          price of bread rises, and wages do not. Over the next years sixteen more countries come to the
+          same office with the same folder.
+        effects: { USA.stability: 1, USA.economy: 1 }
+        setFlags: [debt_rescued_1982]
+      - id: write_off_1982
+        label: 'Write off a third'
+        description: 'Call in the banks, and make them give up a third of what they are owed. The rest will be paid.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative for 1982; a plan of this kind came in 1989.'
+        outcomeText: >-
+          The bankers call it robbery, and sign after eleven hours. Two large banks have to be propped up by
+          the state, and credit is short in America all winter. Mexico recovers within three years. Then
+          nobody wants to lend to anyone south of the Rio Grande, neither to the careful nor to the
+          careless.
+        effects: { USA.economy: -4, USA.stability: -2, CHL.economy: 3, ARG.economy: 3 }
+        setFlags: [debt_cut_1982]
+      - id: let_it_fail_1982
+        label: 'Let them settle it alone'
+        description: 'The banks lent the money, and Mexico took it. Taxpayers did neither.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; some in Washington thought that the market should decide.'
+        outcomeText: >-
+          On Monday Mexico stops paying. By Friday Argentina has stopped as well, and later Chile. Three
+          American banks close their doors, and for a year there are lines outside others. Latin America
+          keeps its money at home and can buy nothing abroad with it. After four years both sides sit down
+          at a table, poorer and rather better informed.
+        effects: { USA.economy: -7, USA.stability: -4, GBR.economy: -3, CHL.economy: -4, ARG.economy: -2, CHL.stability: -5, world.tension: 1 }
+        setFlags: [debt_default_1982]
+
+  - id: ethiopia_1984
+    type: anchor
+    window: { from: 1984-10, to: 1984-10 }
+    location: { point: [39.47, 13.5] }
+    decider: GBR
+    title: 'The camp at Korem'
+    summary: >-
+      In the north of Ethiopia hundreds of thousands are starving, and a BBC film from the camp at Korem has
+      shown it to Britain. The government in Addis Ababa is at war with rebels in the same hills. Margaret
+      Thatcher must decide how help is to get there.
+    context:
+      whyNow: >-
+        In a single evening more people telephoned the relief agencies than in the whole year before.
+        Ethiopia's harbours and roads belong to the government. Many of the hungry live where the rebels
+        rule, and no food gets to them from there.
+      actors: ['Margaret Thatcher', 'Mengistu Haile Mariam', 'the rebels in Tigray and Eritrea', 'the relief agencies']
+      background: >-
+        The rains have failed for several years. But the war is starving people as well: the army burns
+        fields and bombs markets, and the rebels attack transports. Mengistu Haile Mariam, a Marxist
+        officer, has ruled since the seventies and gets his weapons from Moscow. He has just celebrated ten
+        years of the revolution.
+    historiansDebate: >-
+      Did the aid save lives or prolong the war? Both, many say. It fed millions. The army also used it: it
+      lured people to the food and drove them away to the south. Human Rights Watch holds the war
+      responsible for more than half of the dead.
+    before: [ogaden_war]
+    inShort: 'Between 1983 and 1985 between 300,000 and 1.2 million people died in a famine in Ethiopia, which the government''s war against rebels made worse. Many states sent food, and concerts collected millions.'
+    whatHappened: >-
+      Britain and many other states sent food, and from November the Royal Air Force dropped it over the
+      highlands. Most of it went through the government. Musicians led by Bob Geldof collected millions.
+      Estimates of the dead reach from 300,000 to 1.2 million. Mengistu had hundreds of thousands of people
+      resettled by force, and tens of thousands died of it. Rebels overthrew him in 1991.
+    sources:
+      - citation: 'Hansard, House of Commons, Written Answers, 24 October 1984, "Ethiopia (Famine Relief)"'
+        url: https://api.parliament.uk/historic-hansard/written_answers/1984/oct/24/ethiopia-famine-relief
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "1983–1985 famine in Ethiopia"'
+        url: https://en.wikipedia.org/wiki/1983%E2%80%931985_famine_in_Ethiopia
+        accessed: 2026-12-25
+    codexLinks: [margaret_thatcher, mengistu_haile_mariam]
+    review: { status: draft }
+    options:
+      - id: food_now
+        label: 'Food, through the government'
+        description: 'Send grain and aircraft at once. There is no time to choose who unloads them.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Britain did.'
+        outcomeText: >-
+          The transport planes land on a runway of gravel, between Soviet helicopters. Millions are fed.
+          Where the rebels rule, much less arrives. In some places the army stands beside the sacks with
+          lorries, and whoever comes for food is driven to the south.
+        effects: { GBR.stability: 1, world.tension: 0 }
+        setFlags: [ethiopia_fed_1984]
+      - id: over_the_border
+        label: 'Over the border from Sudan as well'
+        description: 'Send half of the food by night to the regions that the rebels hold, and tell nobody.'
+        plausibility: speculative
+        plausibilityNote: 'Private agencies did this on a smaller scale; governments helped them quietly.'
+        outcomeText: >-
+          Lorries without lights drive through the mountains, and some are bombed. In the rebels' country
+          fewer people starve, and fewer flee to Sudan. The rebels take their share of the sacks. Addis
+          Ababa finds out and closes the airfield to the British for two months, in the worst season of the
+          year.
+        effects: { GBR.stability: 1, relations.GBR:SUN: -5, world.tension: 1 }
+        setFlags: [ethiopia_fed_both_1984]
+      - id: stop_the_war_first
+        label: 'Only with a ceasefire'
+        description: 'Food for everybody, as soon as the guns are silent for a hundred days. Moscow is to see to it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Moscow was Mengistu''s supplier of weapons.'
+        outcomeText: >-
+          Moscow does see to it, after five weeks. During these weeks tens of thousands die. Then a hundred
+          quiet days follow, and the food reaches both sides of the front. On the hundred and first day the
+          war goes on. Both sides are better fed.
+        effects: { GBR.stability: -4, relations.GBR:SUN: 6, world.tension: -2 }
+        setFlags: [ethiopia_truce_1984]
+
+  - id: bhopal_1985
+    type: anchor
+    window: { from: 1985-03, to: 1985-03 }
+    location: { point: [77.41, 23.26] }
+    decider: IND
+    requires: { flag: india_partitioned }
+    title: 'The factory in Bhopal'
+    summary: >-
+      In December poison gas escaped at night from an American company's factory in Bhopal. Thousands of
+      people have died, and many more can hardly breathe or see. American lawyers are flying in and
+      collecting signatures. Prime Minister Rajiv Gandhi must decide who speaks for the victims, and against
+      whom.
+    context:
+      whyNow: >-
+        The company, Union Carbide, says that it was sabotage. Workers and engineers speak of leaking valves
+        and safety systems that had been switched off to save money. India needs foreign factories and wants
+        to attract more of them.
+      actors: ['Rajiv Gandhi', 'Warren Anderson', 'the people of Bhopal']
+      background: >-
+        The factory made a pesticide for India's farmers. Around it lived the poorest people in the city.
+        The head of the company, Warren Anderson, flew to Bhopal after the disaster, was arrested, and was
+        allowed to leave again after a few hours.
+    historiansDebate: >-
+      Was the settlement a betrayal? Many of the victims think so: most of them got a few hundred dollars.
+      The company and India's supreme court called the sum fair. Nobody disputes that the soil is still
+      poisoned.
+    inShort: 'In December 1984 poison gas from an American company''s factory killed thousands of people in Bhopal in India. In 1989 the company paid 470 million dollars. Many of those who survived are ill to this day.'
+    whatHappened: >-
+      In March 1985 parliament passed a law under which only the government could sue for the victims. It
+      went to court in America, and the judges sent the case back to India. In 1989 the two sides settled
+      for 470 million dollars. The state counted 2,259 deaths at first; others estimate 8,000 and more in
+      the first weeks alone. In 2010 a court in Bhopal convicted seven Indian managers. Anderson never came
+      back.
+    sources:
+      - citation: 'Wikipedia, "Bhopal disaster"'
+        url: https://en.wikipedia.org/wiki/Bhopal_disaster
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Rajiv Gandhi"'
+        url: https://en.wikipedia.org/wiki/Rajiv_Gandhi
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Union Carbide"'
+        url: https://en.wikipedia.org/wiki/Union_Carbide
+        accessed: 2026-12-25
+    codexLinks: [rajiv_gandhi]
+    review: { status: draft }
+    options:
+      - id: state_sues
+        label: 'The state sues for all of them'
+        description: 'One plaintiff and one claim. No lawyer is to earn money from this, and no victim is to stand alone.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what India did.'
+        outcomeText: >-
+          The law is passed in an afternoon. The files fill a hall. The state sues for three billion dollars
+          and does not ask those for whom it speaks. In Bhopal they stand in line for certificates which say
+          how ill they are.
+        effects: { IND.stability: 1 }
+        setFlags: [bhopal_state_sued]
+      - id: settle_at_once
+        label: 'Settle at once'
+        description: 'Take what the company offers now. The sick need money this year and not in ten.'
+        plausibility: speculative
+        plausibilityNote: 'The company did make early offers; India refused them.'
+        outcomeText: >-
+          The money comes by the summer: 350 million dollars, and an open bill for a hospital. Most families
+          are paid within a year, and many widows can keep their houses. There is no trial. What had been
+          known about the valves stays in a cabinet in Connecticut. New factories are built, with the same
+          safety officers.
+        effects: { IND.economy: 2, IND.stability: -2, relations.IND:USA: 6 }
+        setFlags: [bhopal_settled_1985]
+      - id: put_them_on_trial
+        label: 'Put the managers on trial'
+        description: 'No money is to be discussed before the head of the company stands in court in Bhopal.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; an Indian court later asked for Anderson, and Washington refused.'
+        outcomeText: >-
+          Washington does not extradite him. India seizes the company's other thirteen factories. The trial
+          takes place in front of an empty chair, and every valve is explained in it, in four languages. It
+          becomes a textbook. The families get their first money in 1991. For some years hardly any foreign
+          company builds in India.
+        effects: { IND.stability: 4, IND.economy: -4, relations.IND:USA: -14 }
+        setFlags: [bhopal_trial_1985]
+
+  - id: ozone_1987
+    type: anchor
+    window: { from: 1987-09, to: 1987-09 }
+    location: { point: [-73.57, 45.5] }
+    decider: USA
+    title: 'A hole above the Antarctic'
+    summary: >-
+      Gases from refrigerators and spray cans are eating away the layer that protects the earth from
+      ultraviolet light. In Montreal the states are negotiating about a treaty. Not everything has been
+      proved yet. President Reagan must decide how far America goes.
+    context:
+      whyNow: >-
+        Two years ago British researchers reported a hole in the ozone layer above the Antarctic, which had
+        not been expected. American aircraft are up there this very month to find out the cause. The largest
+        producer, DuPont, speaks against hasty rules.
+      actors: ['Ronald Reagan', 'DuPont', 'Mostafa Tolba', 'the chemists']
+      background: >-
+        In 1974 the chemists Mario Molina and Sherwood Rowland warned that these gases, called CFCs, destroy
+        ozone high above the earth. America banned them from most spray cans in 1978, and much of Europe did
+        not. Reagan's own ministers disagree. One of them recommends hats and sunglasses.
+    historiansDebate: >-
+      Why did it work here, and not with the climate? There were few producers, there were substitutes, and
+      the largest company could earn money with them. Others point out that governments acted before the
+      last proof, and helped poor countries with the costs.
+    inShort: 'In September 1987 states agreed in Montreal to cut the production of gases that destroy the ozone layer by half. The treaty was tightened several times, and every state has joined it. The ozone layer is slowly recovering.'
+    whatHappened: >-
+      On 16 September 1987 in Montreal the first states agreed to cut the production of the main CFCs by
+      half within twelve years. When the cause of the hole had been proved, they tightened the treaty again
+      and again, up to a full ban. Every state in the world has joined it. The ozone layer is slowly
+      recovering and should be as thick as in 1980 by about the middle of the century.
+    sources:
+      - citation: 'United Nations, "International Day for the Preservation of the Ozone Layer"'
+        url: https://www.un.org/en/observances/ozone-day
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Montreal Protocol"'
+        url: https://en.wikipedia.org/wiki/Montreal_Protocol
+        accessed: 2026-12-25
+    codexLinks: [ronald_reagan]
+    review: { status: draft }
+    options:
+      - id: cut_by_half
+        label: 'Cut it by half'
+        description: 'A treaty with fixed steps, which can be tightened when more is known.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Washington supported.'
+        outcomeText: >-
+          Halfway through the night the last bracket disappears from the text. It is an agreement on a
+          danger that nobody has seen, about a gas that nobody can smell. DuPont's chemists get a larger
+          laboratory.
+        effects: { world.tension: -1 }
+        setFlags: [ozone_treaty_1987]
+      - id: ban_it_now
+        label: 'A ban within five years'
+        description: 'No halves. Whoever wants to sell refrigerators in America must build them without this gas.'
+        plausibility: speculative
+        plausibilityNote: 'American environmental groups asked for something like this; the government had first proposed a cut of 95 per cent.'
+        outcomeText: >-
+          Half of the states do not sign. America goes ahead with Scandinavia, and for two summers there are
+          too few air conditioners in Texas. The new gases are expensive and American, and soon everybody
+          needs them. Tokyo and Paris call it the cleverest trade war of the century. In India the old
+          refrigerators run on.
+        effects: { USA.economy: -2, USA.stability: -2, relations.FRA:USA: -3, relations.JPN:USA: -4 }
+        setFlags: [ozone_ban_1987]
+      - id: wait_for_proof
+        label: 'Wait for the proof'
+        description: 'The aircraft will be back in October. Until then companies are to save voluntarily.'
+        plausibility: speculative
+        plausibilityNote: 'Several companies and ministers were in favour of this.'
+        outcomeText: >-
+          The aircraft come back, and they have found chlorine. By then the delegates have gone home. The
+          next conference is called for 1990. It is stricter than the first would have been, and comes three
+          years later. In southern Chile teachers have been telling children since then at which hours they
+          may play outside.
+        effects: { USA.economy: 1, USA.stability: 1, CHL.stability: -1 }
+        setFlags: [ozone_waited_1987]
+
+  - id: panama_1989
+    type: anchor
+    window: { from: 1989-12, to: 1989-12 }
+    location: { point: [-79.52, 8.98] }
+    decider: USA
+    title: 'The general in Panama'
+    summary: >-
+      General Manuel Noriega rules Panama. He was paid by the CIA for years and is wanted in Florida for
+      smuggling cocaine. In May he had an election annulled that he had lost. Now his soldiers have shot an
+      American officer. President Bush must decide what happens to him.
+    context:
+      whyNow: >-
+        The Americans run the canal and have some 13,000 soldiers beside it. Noriega's parliament has
+        declared that the two countries are in a state of war. In October officers tried to overthrow him,
+        and Washington looked on.
+      actors: ['George H. W. Bush', 'Manuel Noriega', 'Guillermo Endara']
+      background: >-
+        By a treaty of 1977 Panama will get the canal at the end of 1999. American economic sanctions have
+        made the country poor and left Noriega in power. Guillermo Endara, who won the election in May, was
+        beaten bloody in the street by Noriega's men.
+    historiansDebate: >-
+      Was it a rescue or a breach of law? Most Panamanians were glad to be rid of Noriega, according to
+      polls. The UN General Assembly and the Organization of American States condemned the invasion. The
+      number of dead is disputed.
+    inShort: 'In December 1989 American troops invaded Panama and overthrew General Noriega, who was wanted for drug smuggling. By the Pentagon''s count 516 Panamanians were killed. The UN General Assembly condemned the invasion.'
+    whatHappened: >-
+      On 20 December 1989 more than 20,000 American soldiers attacked. Endara became president. In the poor
+      district of El Chorrillo thousands lost their homes in the fire. The Pentagon counted 516 dead
+      Panamanians, 202 of them civilians; human rights groups named higher numbers. 23 American soldiers
+      were killed. Noriega gave himself up on 3 January and was in prison until shortly before his death.
+    sources:
+      - citation: 'Hansard, House of Commons, 20 December 1989, "Panama"'
+        url: https://api.parliament.uk/historic-hansard/commons/1989/dec/20/panama
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "United States invasion of Panama"'
+        url: https://en.wikipedia.org/wiki/United_States_invasion_of_Panama
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Manuel Noriega"'
+        url: https://en.wikipedia.org/wiki/Manuel_Noriega
+        accessed: 2026-12-25
+    codexLinks: [george_hw_bush, manuel_noriega, cia]
+    review: { status: draft }
+    options:
+      - id: invade_panama
+        label: 'Invade'
+        description: 'Take the capital in one night, arrest him, and swear in the man who won the election.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Bush ordered.'
+        outcomeText: >-
+          By the morning the general's army no longer exists. El Chorrillo is on fire, and hundreds of
+          people are dead. Endara is sworn in on an American base. Noriega sits in the Pope's embassy, and
+          American soldiers play loud music outside it.
+        effects: { USA.stability: 2, relations.CUB:USA: -3, world.tension: 1 }
+        setFlags: [panama_invaded_1989]
+      - id: let_him_go
+        label: 'Offer him a way out'
+        description: 'Drop the charges if he is on an aircraft to Spain by New Year.'
+        plausibility: speculative
+        plausibilityNote: 'Washington had negotiated about this in 1988, and it came to nothing.'
+        outcomeText: >-
+          He boards the aircraft with nineteen suitcases. His officers stay. They invite Endara into the
+          palace and explain to him which offices are already taken. In Miami a prosecutor resigns. Nobody
+          has been shot, and in Panama nobody is quite sure who has won.
+        effects: { USA.stability: -4, relations.CUB:USA: 1, world.tension: -1 }
+        setFlags: [panama_deal_1989]
+      - id: the_neighbours_decide
+        label: 'Leave it to the neighbours'
+        description: 'Ask the Organization of American States to close the borders until he recognises the election.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; it had condemned Noriega and could not agree on more.'
+        outcomeText: >-
+          The neighbours argue until March and then do what nobody expected of them. No oil comes and no
+          ships are loaded. In May the general's own guard arrests him. By then there have been five months
+          of hunger and three American soldiers more are dead. Latin America is proud, and Congress is
+          furious.
+        effects: { USA.stability: -5, relations.CUB:USA: 2, relations.CHL:USA: 5, relations.ARG:USA: 5, world.tension: -2 }
+        setFlags: [panama_neighbours_1990]
+
+  - id: euro_1991
+    type: anchor
+    window: { from: 1991-12, to: 1991-12 }
+    location: { point: [5.69, 50.85] }
+    decider: DEU
+    requires: { all: [{ flag: eec_founded }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] }
+    title: 'The mark'
+    summary: >-
+      In Maastricht the twelve states of the European Community are negotiating about a common currency.
+      France wants it. For the Germans the mark is what remained when everything else had been destroyed.
+      Chancellor Helmut Kohl must decide whether to give it up.
+    context:
+      whyNow: >-
+        Germany has just been united and is now the largest country in the Community. Its neighbours
+        remember earlier times. Today the central bank in Frankfurt decides about interest, and Paris and
+        Rome have to follow. President Mitterrand wants a seat at that table.
+      actors: ['Helmut Kohl', 'François Mitterrand', 'John Major', 'the Bundesbank']
+      background: >-
+        Twice within a lifetime German money had become worthless, in 1923 and after the war. The mark of
+        1948 was followed by the recovery. Many economists warn that countries as different as Germany,
+        Italy and Greece cannot share one currency without a common budget.
+    historiansDebate: >-
+      Was the euro the price of German unity? Mitterrand's advisers have said so, and Kohl always denied it.
+      Supporters say that it ties the continent together. Critics say that it gave weak countries cheap
+      credit and then took away their means of helping themselves.
+    before: [rome_1957, german_unification, schuman_plan]
+    inShort: 'In December 1991 the states of the European Community agreed in Maastricht on a common currency and on the European Union. Germany gave up its mark. Since 2002 people have paid with the euro.'
+    whatHappened: >-
+      In Maastricht the governments agreed on a common currency by 1999 at the latest, with strict limits
+      for debts and a central bank modelled on Germany's. Britain and later Denmark were allowed to stay
+      out. The treaty was signed on 7 February 1992 and created the European Union. In France only 51 per
+      cent voted for it. Euro coins and notes came in 2002.
+    sources:
+      - citation: 'Hansard, House of Commons, 11 December 1991, "European Council (Maastricht)"'
+        url: https://api.parliament.uk/historic-hansard/commons/1991/dec/11/european-council-maastricht
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Maastricht Treaty"'
+        url: https://en.wikipedia.org/wiki/Maastricht_Treaty
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "History of the euro"'
+        url: https://en.wikipedia.org/wiki/History_of_the_euro
+        accessed: 2026-12-25
+    codexLinks: [helmut_kohl, francois_mitterrand, john_major, euro]
+    review: { status: draft }
+    options:
+      - id: give_up_the_mark
+        label: 'Give up the mark'
+        description: 'One currency for all who are fit for it, with a central bank on the German model.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Kohl agreed to.'
+        outcomeText: >-
+          Kohl puts his hand on the table and says that it cannot be undone now. The bank will be in
+          Frankfurt, and the rules are German. In Germany most people are against it, according to the
+          polls, and nobody asks them. In Paris they open a bottle.
+        effects: { relations.DEU:FRA: 4, DEU.stability: -1 }
+        setFlags: [euro_agreed]
+      - id: thirteenth_currency
+        label: 'A thirteenth currency'
+        description: 'Let the mark, the franc and the pound stay, and add one that everybody may use beside them.'
+        plausibility: speculative
+        plausibilityNote: 'Britain had proposed something like this in 1990.'
+        outcomeText: >-
+          The new money is printed, and traders like it. Lorry drivers and tourists pay with it, and
+          grandmothers do not. Every country can still help itself by making its own money cheaper, and most
+          of them do. Frankfurt goes on deciding about interest. Mitterrand says that he has been given a
+          coin and had asked for a chair.
+        effects: { DEU.stability: 2, relations.DEU:FRA: -5, relations.DEU:GBR: 6, FRA.stability: -2 }
+        setFlags: [euro_beside_the_mark]
+      - id: keep_the_mark
+        label: 'Keep the mark'
+        description: 'Offer France anything else: a common army, a common parliament. This money stays German.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; the Bundesbank had grave doubts, and many Germans shared them.'
+        outcomeText: >-
+          There are three days of silence between Bonn and Paris. Then they agree on a common corps and a
+          common foreign minister, who gets an office and a telephone. The mark rises and rises, and German
+          cars become expensive. In Italy they print money, and in the south of Europe the hotels are full.
+        effects: { DEU.stability: 4, DEU.economy: -2, relations.DEU:FRA: -14, FRA.stability: -3, FRA.military: 2 }
+        setFlags: [mark_kept_1991]

@@ -114,6 +114,9 @@ events:
     title: Three weeks in Dayton
     summary: >-
       On an air base in Ohio the presidents of Serbia, Croatia and Bosnia are bargaining over a map. The American mediators must decide what kind of peace to ask for.
+    inYourWorld:
+      - if: { flag: algeria_power_shared }
+        text: 'In Algeria enemies have shared a government for three years. One of the American lawyers has the text of it with him, with many notes in the margin.'
     context:
       whyNow: >-
         A ceasefire has held since 12 October. Holbrooke has shut the three delegations up at Dayton, Ohio, since 1 November, away from the press. Nobody knows how long that will last if they

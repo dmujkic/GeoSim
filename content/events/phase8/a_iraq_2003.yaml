@@ -176,6 +176,8 @@ events:
     summary: >-
       Saddam Hussein's rule is over, and Iraq has no government, no police and no power in the lines. Its soldiers have gone home. Paul Bremer, the new American administrator, must say what will become of them.
     inYourWorld:
+      - if: { flag: algeria_islamists_governed }
+        text: 'In Algeria Islamists have sat in the government for years, and the army has remained in its barracks. In Baghdad an old officer has asked whether that would be possible here too.'
       - if: { flag: britain_out_of_iraq }
         text: There are no British soldiers in Basra. The Americans there have a map on which most streets have no names.
       - if: { flag: britain_bases_only }

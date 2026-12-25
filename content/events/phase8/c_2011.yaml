@@ -8,6 +8,10 @@ events:
     summary: >-
       In a week the people of southern Sudan will vote on whether to leave. After two civil wars nobody doubts the answer. Nobody knows whether Khartoum will let them go. President Obama must decide what to offer its president, Omar al-Bashir, who is wanted by an international court.
     inYourWorld:
+      - if: { flag: kinshasa_fell_1998 }
+        text: 'Since Rwanda put a president of its choice into Kinshasa, everybody in Africa has kept an eye on borders. Nobody likes to be the first to draw a new one.'
+      - if: { flag: ethiopia_fed_both_1984 }
+        text: 'In 1984 the food for Ethiopia''s rebels came through Sudan, and Khartoum looked the other way. In Juba there are people in office who drove the lorries.'
       - if: { flag: darfur_un_force }
         text: The UN has had a force in Darfur since 2005. Khartoum says that it has seen what foreigners in blue helmets leave behind, and wants no more of them in the south.
       - if: { flag: darfur_soft_words }
@@ -86,6 +90,12 @@ events:
     summary: >-
       For seventeen days crowds, at times hundreds of thousands, have filled Tahrir Square in Cairo and demanded that President Hosni Mubarak go. Last night everyone expected him to resign, and he did not. The generals command the tanks around the square. The decision is theirs now.
     inYourWorld:
+      - if: { flag: algeria_power_shared }
+        text: 'In Algeria generals and Islamists have shared power since 1992. It has been neither peace nor war. Egypt''s generals have sent for the contract, and are reading the paragraph about the police.'
+      - if: { flag: algeria_islamists_governed }
+        text: 'In Algeria the Islamists won an election in 1992 and were allowed to govern. In Cairo everybody has an uncle who went there to look. The generals and the Muslim Brothers quote two different uncles.'
+      - if: { flag: panama_deal_1989 }
+        text: 'In 1989 Washington let a general fly from Panama to Spain with his suitcases. Everybody in Cairo''s palace has heard the story, and one of them has asked how many suitcases.'
       - if: { flag: pinochet_pensioned }
         text: 'In Chile the commanders once sent their general home in a single night. One of them, who is very old now, has been asked by a newspaper in Cairo how it is done. One must not sit down, he said.'
       - if: { all: [{ flag: israel_founded }, { not: { any: [{ flag: egypt_israel_peace }, { flag: israel_refugee_deal }, { flag: israel_refugees_postponed }] } }] }
@@ -261,6 +271,10 @@ events:
     summary: >-
       In a Pakistani town, near the military academy, stands a house with high walls and no telephone. A tall man walks in its garden every day. The CIA thinks that he is Osama bin Laden, and cannot prove it. President Obama has to decide with a map, a model and a guess.
     inYourWorld:
+      - if: { flag: mumbai_joint_trial_2008 }
+        text: 'Indian and Pakistani judges have been working together since the attacks in Mumbai. One of them could be asked whose house that is. He would have to report the question.'
+      - if: { flag: lahore_struck_2008 }
+        text: 'India bombed a camp near Lahore in 2008. Pakistan has watched its sky better since then, but it looks to the east.'
       - if: { flag: guantanamo_geneva }
         text: The prisoners of the war have been treated as prisoners of war. The trace to this house came from years of patient work and a telephone call.
       - if: { flag: guantanamo_courts }

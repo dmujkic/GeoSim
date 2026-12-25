@@ -96,6 +96,8 @@ events:
       Traders are selling pounds faster than the Bank of England can buy them. Britain has promised to hold the pound's
       value against the other currencies of Europe. John Major's government has until the evening to decide whether to keep that promise.
     inYourWorld:
+      - if: { flag: euro_beside_the_mark }
+        text: 'Since Maastricht there is to be a European money beside the pound. London had proposed it, and now it is the pound that everybody is selling.'
       - if: { flag: dollar_devalued_together }
         text: 'The large currencies are still tied to gold and to each other, as was agreed in 1971. For a trader this is an invitation: he knows exactly which promises he can bet against.'
       - if: { not: { flag: germany_unified } }
@@ -115,7 +117,7 @@ events:
       Major told Parliament that there had been no choice, because no mechanism could have survived such an attack. John Smith, the
       leader of the opposition, answered that an orderly change of rates agreed in Europe had been possible and had not been tried. Some later called it "White Wednesday": lower interest
       rates and a cheaper pound helped the economy to recover.
-    before: [schuman_plan, german_unification]
+    before: [schuman_plan, euro_1991]
     inShort: 'In September 1992 speculators sold so many pounds that Britain had to leave Europe''s system of fixed exchange rates, which it had joined in 1990. Raising interest rates from 10 to 12 per cent in one day had not helped.'
     whatHappened: >-
       That evening Chancellor Norman Lamont announced that Britain was leaving the mechanism, and the next day interest rates were back at 10 per

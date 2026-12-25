@@ -425,6 +425,8 @@ events:
     summary: >-
       Indonesia's currency has lost most of its value in six months, and people are buying up rice and oil in panic. President Suharto, in power for more than thirty years, must decide whose advice to take.
     inYourWorld:
+      - if: { flag: debt_cut_1982 }
+        text: 'In 1982 the banks had to give up a part of Mexico''s debts. Since then they have wanted higher interest from everyone, and Indonesia has paid it for sixteen years.'
       - if: { flag: taiwan_quiet_talks }
         text: Money has been nervous in Asia ever since America kept its ships away from Taiwan in 1996.
       - if: { flag: one_korea_opens }

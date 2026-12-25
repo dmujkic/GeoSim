@@ -8,6 +8,12 @@ events:
     summary: >-
       Lehman Brothers, one of the great investment banks of New York, will be out of money on Monday. For a weekend the heads of Wall Street have sat in one building and looked for a buyer. There is none left. President Bush's government must decide whether to let it fall.
     inYourWorld:
+      - if: { flag: bank_of_england_freed_1992 }
+        text: 'The Bank of England has decided by itself since 1992. Its governor is on the telephone tonight, and for once he would like to have a minister beside him.'
+      - if: { flag: carbon_tax_1998 }
+        text: 'Cars in America have been smaller since the tax of 1998, and the factories in Detroit are doing a little better than the banks. This is no comfort tonight.'
+      - if: { flag: debt_default_1982 }
+        text: 'In 1982 Washington let three large banks fail over Mexico''s debts. Everyone in this room was young then, and every one of them has read about the lines.'
       - if: { flag: us_built_1980s }
         text: 'In the eighties America came out of a slump by building bridges on credit. The bridges are still there. In the Treasury somebody has asked tonight what will still be there of this one.'
       - if: { flag: america_insured_2002 }
@@ -96,6 +102,10 @@ events:
     summary: >-
       America has been at war in Afghanistan for eight years, and the Taliban are stronger than at any time since they fell. The general in command asks for up to 40,000 more soldiers. President Obama has asked his advisers what more soldiers would change. Now he must decide.
     inYourWorld:
+      - if: { flag: mumbai_joint_trial_2008 }
+        text: 'India and Pakistan have been investigating the murders of Mumbai together since last winter. It is the first time that anybody in the region has had something good to report.'
+      - if: { flag: lahore_struck_2008 }
+        text: 'Since India''s air raid last year Pakistan has moved its soldiers from the Afghan border to the Indian one. The Taliban have noticed it before Washington did.'
       - if: { flag: iraq_inspected_2003 }
         text: America never went to Iraq. More soldiers were free for Afghanistan, and it was still not enough.
       - if: { flag: iraq_leaving_2007 }
@@ -250,6 +260,18 @@ events:
     summary: >-
       Almost all the states of the world are in Copenhagen to agree on how to slow the warming of the earth. It is the last evening, and there is no agreement. President Obama walks into a room where the leaders of China, India, Brazil and South Africa are already sitting. What will he settle for?
     inYourWorld:
+      - if: { flag: aids_mothers_first }
+        text: 'South Africa began with the mothers in 2000, and with the rest three years later. Its president knows what it means when somebody proposes a first step.'
+      - if: { flag: aids_drugs_copied }
+        text: 'In 2000 South Africa copied the drugs against AIDS without asking anybody. Its president reminds the room of it when the talk turns to patents on solar cells.'
+      - if: { flag: carbon_tax_1998 }
+        text: 'America has taxed coal and oil since 1998 and never signed the Kyoto treaty. Obama has a falling curve to show. The others have a treaty, and would like to know which of the two is worth more.'
+      - if: { flag: kyoto_for_all }
+        text: 'Since Kyoto every country has had a target of its own, China and India too. All of them have been met, and it has not grown any cooler. Tonight it is about figures that hurt.'
+      - if: { flag: ozone_ban_1987 }
+        text: 'In 1987 America went ahead alone over the ozone layer, and nobody could buy a refrigerator without asking it. In the small room they remember that this is also a way of negotiating.'
+      - if: { flag: bhopal_settled_1985 }
+        text: 'India''s delegation knows from Bhopal how fast one can be paid if one asks no questions. It has come with questions.'
       - if: { flag: us_saved_energy_1970s }
         text: 'America learned to save energy in the seventies, by law and with a good deal of swearing. The Americans in Copenhagen have a figure to show for it, and others are asking how it was done.'
       - if: { all: [{ flag: germany_windmills }, { not: { any: [{ flag: baltic_pipe }, { flag: pipe_with_neighbours }] } }] }
@@ -266,15 +288,15 @@ events:
         text: The Union's delegation has said that a little warmth would do Siberia good. It was the only joke of the evening.
     context:
       whyNow: >-
-        The promises of the Kyoto Protocol run out in 2012. They asked little of the poorer countries, and America stayed on the sidelines. The largest countries wait for one another. Small island states ask for a stricter target. The aircraft are waiting, and bad weather is coming to Washington.
+        What was agreed in Kyoto in 1997 runs out in 2012, and the air has not noticed much of it. The largest countries wait for one another. Small island states ask for a stricter target. The aircraft are waiting, and bad weather is coming to Washington.
       actors: [Barack Obama, "the leaders of China, India, Brazil and South Africa", the small island states, the governments of Europe]
       background: >-
         In 1992 the states of the world had agreed in Rio de Janeiro to limit dangerous climate change.
-        The Kyoto Protocol of 1997 bound only the industrial countries to targets. The United States
-        signed it and never ratified it. Since then China has overtaken the United States as the largest
+        In Kyoto in 1997 the first figures were agreed. Since then China has overtaken the United States as the largest
         producer of greenhouse gases. How much weight past emissions should have is disputed.
     historiansDebate: >-
       Was it a failure or a beginning? Many called it a collapse behind closed doors. Others say that for the first time the large poorer countries named goals of their own, and that this opened the way to the agreement of Paris in 2015. Each side blamed the other for what was missing.
+    before: [ozone_1987, kyoto_1997]
     inShort: 'In December 2009 the climate conference in Copenhagen ended with a short accord that bound nobody. It named a limit of two degrees.'
     whatHappened: >-
       On 18 December 2009 the United States, China, India, Brazil and South Africa drafted a short accord. It named a limit of two degrees and promised 100 billion dollars a year by 2020 to help poorer countries. It was not binding, and the conference only "took note" of it.
@@ -340,6 +362,10 @@ events:
     summary: >-
       The last treaty that let Americans and Russians count each other's long-range missiles has run out. President Obama wants a new one, and a better start with Moscow. After the war in Georgia many in Washington think that it is too soon. What will he sign?
     inYourWorld:
+      - if: { flag: iran_left_npt_2003 }
+        text: 'Iran left the treaty on nuclear weapons in 2003, and since then nobody has seen its centrifuges. The generals of both sides ask whether this is the time for counting downwards.'
+      - if: { flag: iran_grand_bargain_2003 }
+        text: 'Iran has kept a hundred centrifuges behind glass since 2003, and an American checks them every month. Both delegations have been to look, on different days.'
       - if: { flag: late_arms_hundred }
         text: 'By the treaty of 1988 a hundred medium-range warheads are still in Alaska and a hundred in Siberia. Nobody remembers what they were kept for.'
       - if: { flag: inf_hundred_left }
@@ -527,12 +553,14 @@ events:
     window: { from: 2010-05, to: 2010-05 }
     location: { country: GRC, point: [23.73, 37.98] }
     decider: DEU
-    requires: { all: [{ flag: eec_founded }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] }
+    requires: { all: [{ flag: euro_agreed }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] }
     regardless: [west_germany_in_nato]
     title: The Greek accounts
     summary: >-
       Greece cannot pay its debts. It uses the euro, like Germany, so it cannot print money of its own. If it falls, banks in Paris and Frankfurt may fall with it. Many in Germany do not want to pay. What will Chancellor Angela Merkel agree to?
     inYourWorld:
+      - if: { flag: debt_cut_1982 }
+        text: 'In 1982 Washington made the banks give up a third of what Mexico owed them. In Athens they have had the old contract translated.'
       - if: { flag: banks_guaranteed_2008 }
         text: Washington guaranteed its banks in 2008. The banks of Europe have asked for the same, in the same words.
       - if: { flag: banks_nationalised_2008 }
@@ -549,7 +577,7 @@ events:
         the country lives.
     historiansDebate: >-
       Whom did the rescue save? Critics, some of them inside the Monetary Fund, said that it saved the banks which had lent to Greece, and that Greece should have been freed of part of its debts at once. Defenders say that Europe had to gain time, or Portugal, Ireland and Spain would have fallen too.
-    before: [schuman_plan, lehman_2008]
+    before: [rome_1957, euro_1991, lehman_2008]
     inShort: 'In May 2010 Greece, deep in debt, got loans of 110 billion euros from the euro countries and the International Monetary Fund, and had to cut wages and pensions. Its economy shrank for years. It kept the euro as its currency.'
     whatHappened: >-
       On 2 May 2010 the euro countries and the Monetary Fund agreed on loans of 110 billion euros. In return Greece cut wages and pensions and raised taxes. Three people were reported killed in protests in Athens on 5 May. The economy shrank for years. In 2011 private lenders agreed, under pressure, to give up half of what they were owed, and two more loan programmes followed. Greece kept the euro.
@@ -605,11 +633,21 @@ events:
     window: { from: 2010-05, to: 2010-05 }
     location: { country: GRC, point: [23.73, 37.98] }
     decider: DEU
-    requires: { not: { all: [{ flag: eec_founded }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] } }
+    requires: { not: { all: [{ flag: euro_agreed }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] } }
     title: Everybody's own money
     summary: >-
       In your world Europe never got one currency. Since the banking crisis of 2008 Greece has printed drachmas day and night, and they are worth less every week. It owes most of its debts in German marks. A minister from Athens has come to ask the German banks and their government for time, and he has brought olives.
     inYourWorld:
+      - if: { flag: pound_let_down_1992 }
+        text: 'In 1992 Britain let its pound fall and lived on it for years. The minister from Athens says that he is only doing what London did.'
+      - if: { flag: pound_tied_to_mark_1992 }
+        text: 'Britain has tied its pound to the mark since 1992, without asking anybody. The British ambassador has advised Athens against it, and will not say why.'
+      - if: { flag: mark_kept_1991 }
+        text: 'In 1991 Germany kept its mark. In Berlin they say this week that they had known why, and in Athens they say the same.'
+      - if: { flag: euro_beside_the_mark }
+        text: 'There has been a thirteenth currency in Europe since the nineties, which everybody may use and nobody has to. Greek shipowners keep their accounts in it. The state gets its taxes in drachmas.'
+      - if: { flag: debt_cut_1982 }
+        text: 'In 1982 Washington made the banks give up a third of what Mexico owed them. The minister from Athens has the old contract with him, in a clear folder.'
       - if: { flag: euratom_only_1957 }
         text: 'France refused a common market in 1957. The six still run a joint authority for reactors, and it has politely declined to deal with Greece.'
       - if: { flag: free_trade_area_1957 }

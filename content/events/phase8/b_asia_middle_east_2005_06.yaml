@@ -10,6 +10,8 @@ events:
     summary: >-
       On 26 December the sea rose over Aceh. More than 160,000 people died in Indonesia, most of them there. The province had been at war with Indonesia for almost thirty years. Rebels and government are talking in Helsinki. President Yudhoyono must decide what Aceh may have.
     inYourWorld:
+      - if: { flag: congo_kept_apart_1998 }
+        text: 'In Congo a war was ended at one table in 1999, and those who had not been invited went on fighting. The mediators in Helsinki have asked twice who is missing.'
       - if: { flag: east_timor_kept }
         text: Indonesia kept East Timor by force in 1999, and is still fighting there. The generals say that a promise to Aceh would be heard in Dili.
       - if: { flag: east_timor_martial_law }
@@ -239,6 +241,10 @@ events:
     summary: >-
       Fighters of the Lebanese movement Hezbollah have crossed the border, killed three Israeli soldiers and carried off two. Five more died trying to get them back. Prime Minister Ehud Olmert must decide tonight how Israel answers.
     inYourWorld:
+      - if: { flag: iran_left_npt_2003 }
+        text: 'Iran left the treaty on nuclear weapons three years ago. Israel''s generals are looking at Lebanon and thinking about Natanz.'
+      - if: { flag: iran_grand_bargain_2003 }
+        text: 'Since the bargain between Tehran and Washington Hezbollah has been getting less money and more advice. It has not asked Tehran about the two soldiers, and Tehran is saying so in public.'
       - if: { flag: beirut_blue_helmets }
         text: 'UN soldiers have stood in Beirut since 1982, beside those in the south. They have seen every army come and go, and each has asked them for the way.'
       - if: { flag: gaza_handed_over_2005 }
@@ -317,6 +323,11 @@ events:
     title: The bomb next door
     summary: >-
       North Korea has exploded a nuclear device under a mountain. China was told twenty minutes before. It feeds and fuels its small neighbour, and is asked by the whole world to punish it. Beijing must decide how far to go.
+    inYourWorld:
+      - if: { flag: iran_left_npt_2003 }
+        text: 'Three years ago Iran followed North Korea out of the treaty on nuclear weapons. If a test has no consequences, Tehran will be the first to know.'
+      - if: { flag: iran_grand_bargain_2003 }
+        text: 'Tehran traded its atomic programme for peace with Washington. Pyongyang has studied the contract. It has concluded that one gets more if one has already tested.'
     context:
       whyNow: >-
         The explosion of 9 October was small, perhaps a failure, and it is a bomb all the same. Beijing has called it a "flagrant and brazen" violation of international opinion. Washington and Tokyo want the Security Council to act within days.
