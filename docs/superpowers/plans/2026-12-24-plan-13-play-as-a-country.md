@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-24:** "the roles idea is not bad, a player could play as a specific country". Shorter games are not wanted; this replaces that proposal of plan 12.
 
-**Status:** 0.32.0 approved by the owner on 2026-12-24; whether other countries follow is decided after it. Baseline: `main` at content 0.31.0, 389 events.
+**Status:** 0.32.0 approved by the owner on 2026-12-24; 0.32.0 is released. On 2026-12-25 the owner chose the Soviet Union as the next country: see plan 15, which replaces the releases below from 0.33.0 on. Baseline: `main` at content 0.31.0, 389 events.
 
 ## Where the game stands (measured on 0.31.0)
 
