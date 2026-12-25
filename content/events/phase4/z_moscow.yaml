@@ -44,8 +44,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: vote_him_out
-        label: 'Vote him out'
-        description: 'Call him back, accuse him, and send him into retirement. He is to be left in peace.'
+        label: 'Remove Khrushchev now'
+        description: 'Call him back from holiday, accuse him before the party leadership, and send him into retirement unharmed.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what they did.'
@@ -57,8 +57,8 @@ events:
         clearFlags: [khrushchev_leader]
         setFlags: [khrushchev_voted_out, brezhnev_leader]
       - id: two_more_years
-        label: 'Give him two years'
-        description: 'He keeps the title until the congress of 1966, and no reform without a vote. Then he may go with flowers.'
+        label: 'Let him stay until 1966, with less power'
+        description: 'He keeps his title until the next party congress, and may decide nothing without a vote of the others.'
         plausibility: speculative
         plausibilityNote: 'Mikoyan proposed that he keep one of his offices.'
         outcomeText: >-
@@ -70,8 +70,8 @@ events:
         setFlags: [khrushchev_left_with_flowers]
         later: [{ in: 18m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]
       - id: shelepin
-        label: 'Take the young one'
-        description: 'Not Brezhnev. Alexander Shelepin, 46 years old, wants discipline, less corruption and a firmer hand.'
+        label: 'Replace him with Alexander Shelepin'
+        description: 'Choose the ambitious 46-year-old instead of Brezhnev. He wants discipline, less corruption and a firmer hand.'
         plausibility: speculative
         plausibilityNote: 'Shelepin helped to overthrow Khrushchev and was thought to want the post himself.'
         outcomeText: >-
@@ -137,8 +137,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: half_a_reform
-        label: 'Half of it'
-        description: 'Profit counts, but prices and plans still come from Moscow.'
+        label: 'Let factories earn profits, but keep state prices'
+        description: 'Managers get more freedom, while Moscow still sets the prices and the plan.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what the Central Committee decided.'
@@ -149,8 +149,8 @@ events:
         effects: { SUN.economy: 1 }
         setFlags: [kosygin_half_reform]
       - id: real_prices
-        label: 'All of it, prices too'
-        description: 'What nobody buys is not made any more. Factories may close, and small workshops may open.'
+        label: 'Introduce real market prices'
+        description: 'Factories that make things nobody buys may close, and small private workshops may open.'
         plausibility: speculative
         plausibilityNote: 'Economists such as Liberman did not go this far; Hungary went part of the way in 1968.'
         outcomeText: >-
@@ -161,8 +161,8 @@ events:
         effects: { SUN.economy: 6, SUN.stability: -6, SUN.freedom: 3, SUN.military: -3, relations.CHN:SUN: -5 }
         setFlags: [soviet_market_1965]
       - id: the_great_machine
-        label: 'A machine for everything'
-        description: 'No market. Glushkov is to connect every factory by computer, and the plan becomes as quick as the telephone.'
+        label: 'Run the planned economy by computer'
+        description: 'No market. Viktor Glushkov is to connect every factory to a computer network, so that the plan can react within a day.'
         plausibility: speculative
         plausibilityNote: 'Glushkov really proposed it; the ministries got the project cut down.'
         outcomeText: >-
@@ -223,8 +223,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: replace_everything
-        label: 'Replace everything'
-        description: 'Aircraft, tanks and thousands of advisers, at once. The fleet gets harbours for it.'
+        label: 'Replace all of Egypt''s lost weapons'
+        description: 'Send aircraft, tanks and thousands of advisers at once. In return the Soviet fleet may use Egypt''s harbours.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
@@ -235,8 +235,8 @@ events:
         effects: { relations.EGY:SUN: 5, SUN.economy: -1, EGY.military: 2 }
         setFlags: [egypt_rearmed_1967]
       - id: weapons_for_talks
-        label: 'Weapons only for talks'
-        description: 'Enough for defence. More when Cairo is ready to talk about recognising Israel.'
+        label: 'Tie weapons to peace talks'
+        description: 'Deliver enough for defence now, and more when Cairo is ready to talk about recognising Israel.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow did support a political solution in the UN.'
         outcomeText: >-
@@ -247,8 +247,8 @@ events:
         effects: { relations.EGY:SUN: -8, relations.EGY:ISR: 8, relations.SUN:USA: 6, EGY.military: -1, world.tension: -3 }
         setFlags: [egypt_armed_for_talks]
       - id: soldiers_at_the_canal
-        label: 'Our own soldiers at the canal'
-        description: 'Two divisions and an air wing, in our own uniforms. Then nobody will cross it.'
+        label: 'Send Soviet troops to the canal'
+        description: 'Station two divisions and an air wing in Soviet uniforms, so that nobody dares to cross it.'
         plausibility: speculative
         plausibilityNote: 'Soviet pilots and missile crews did come in 1970, without saying so.'
         outcomeText: >-
@@ -310,8 +310,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: let_some_go
-        label: 'Let some go'
-        description: 'The loudest first, then a fixed number each month. The others are to wait and be quiet.'
+        label: 'Let a limited number leave'
+        description: 'Give visas to the loudest first, and then to a fixed number each month. The others must wait.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is roughly what happened.'
@@ -322,8 +322,8 @@ events:
         effects: { relations.SUN:USA: 1, relations.ISR:SUN: 1 }
         setFlags: [soviet_jews_quota]
       - id: open_the_door
-        label: 'Open the door to all'
-        description: 'Whoever wants to go may go, Jew or German or Russian. Whoever stays has decided to.'
+        label: 'Let everybody leave who wants to'
+        description: 'Jews, Germans and Russians alike may emigrate, without giving a reason.'
         plausibility: speculative
         plausibilityNote: 'Speculative; nobody in the leadership is known to have proposed it.'
         outcomeText: >-
@@ -333,8 +333,8 @@ events:
         effects: { SUN.stability: -5, SUN.economy: -4, SUN.freedom: 5, relations.SUN:USA: 14, relations.ISR:SUN: 12, world.tension: -3 }
         setFlags: [soviet_door_open]
       - id: close_it_tight
-        label: 'Shut it'
-        description: 'No visas. Whoever applies is a traitor, and the Leningrad trial was the last warning.'
+        label: 'Allow nobody to leave'
+        description: 'Refuse all visas, and treat everybody who applies as a traitor.'
         plausibility: speculative
         plausibilityNote: 'Parts of the secret police and the party were in favour of it.'
         outcomeText: >-
@@ -379,8 +379,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: the_quiet_one
-        label: 'Take the quiet one'
-        description: 'Brezhnev offends nobody. After these years that is worth something.'
+        label: 'Choose Brezhnev'
+        description: 'He offends nobody, and after these years the leadership wants calm.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -390,8 +390,8 @@ events:
         effects: { SUN.stability: 4, SUN.economy: -1 }
         setFlags: [brezhnev_leader, brezhnev_quiet_1964]
       - id: write_a_rule
-        label: 'Write a rule first'
-        description: 'Two terms of five years, a secret vote, and a pension. Brezhnev begins.'
+        label: 'Limit the leader''s term first'
+        description: 'Two terms of five years, a secret vote and a pension, beginning with Brezhnev.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -401,8 +401,8 @@ events:
         effects: { SUN.stability: 1, SUN.freedom: 3 }
         setFlags: [brezhnev_leader, soviet_terms_1964]
       - id: ask_the_party
-        label: 'Let the party vote'
-        description: 'Three candidates, and the whole Central Committee behind a curtain.'
+        label: 'Let the Central Committee elect the leader'
+        description: 'Three candidates and a secret ballot of all its members.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -453,8 +453,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: sign_with_fiat
-        label: 'Sign with Fiat'
-        description: 'One giant factory with foreign machines. Who works well is to be able to buy one.'
+        label: 'Build a car factory with Fiat'
+        description: 'One giant plant with Italian machines, so that people who work well can buy a car.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
@@ -465,8 +465,8 @@ events:
         effects: { SUN.stability: 1 }
         setFlags: [soviet_cars_1966]
       - id: buses_and_metros
-        label: 'Buses and metros'
-        description: 'No private cars. For the same money every town gets trams, buses and hired cars for holidays.'
+        label: 'Invest in public transport instead'
+        description: 'No private cars. For the same money the towns get trams, metros and buses, and people can hire a car for the holidays.'
         plausibility: speculative
         plausibilityNote: 'Khrushchev had wanted something like this; most Soviet citizens did travel by public transport.'
         outcomeText: >-
@@ -476,8 +476,8 @@ events:
         effects: { SUN.economy: 1, SUN.stability: -2 }
         setFlags: [soviet_metros_1966]
       - id: trucks_first
-        label: 'Trucks first'
-        description: 'Half of the harvest rots because nothing can carry it. The steel goes into trucks and roads.'
+        label: 'Build lorries and roads first'
+        description: 'Half of the harvest rots because nothing can carry it. The steel goes into transport for goods.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -538,8 +538,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: two_programmes
-        label: 'Both of them, in secret'
-        description: 'Chelomei flies round it, Korolev lands on it. If it works, the world will hear of it.'
+        label: 'Start two secret Moon programmes'
+        description: 'Chelomei is to fly round the Moon, and Korolev is to land on it. The world hears of it only if it works.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
@@ -550,8 +550,8 @@ events:
         effects: { SUN.economy: -1 }
         setFlags: [moon_two_rockets]
       - id: together_with_them
-        label: 'Together with the Americans'
-        description: 'Take up the offer that Kennedy made. One ship, two flags, half the bill.'
+        label: 'Fly to the Moon together with the Americans'
+        description: 'Accept the offer that Kennedy made: one spaceship, two flags, and half the cost for each.'
         plausibility: speculative
         plausibilityNote: 'Kennedy proposed it at the UN in 1963. Whether Khrushchev wanted to accept is disputed.'
         outcomeText: >-
@@ -561,8 +561,8 @@ events:
         effects: { SUN.economy: 1, SUN.military: -2, SUN.stability: 2, relations.SUN:USA: 12, world.tension: -5 }
         setFlags: [moon_together]
       - id: a_house_in_orbit
-        label: 'A house in orbit'
-        description: 'Leave the Moon to them. We build a station round the earth, where people can stay.'
+        label: 'Build a space station instead'
+        description: 'Leave the Moon to the Americans, and build a station round the earth in which people can live for months.'
         plausibility: speculative
         plausibilityNote: 'Moscow took this road later: its first space station flew in 1971.'
         outcomeText: >-
@@ -608,8 +608,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: middle_of_the_river
-        label: 'The middle of the river'
-        description: 'Draw the line where the water is deepest. What lies on the other side is theirs.'
+        label: 'Draw the border in the middle of the river'
+        description: 'Use the deepest channel as the line, and give China the islands on its side.'
         plausibility: speculative
         plausibilityNote: 'This is how the border was drawn in 1991.'
         outcomeText: >-
@@ -620,8 +620,8 @@ events:
         effects: { SUN.stability: -1, SUN.military: -1, relations.CHN:SUN: 14, world.tension: -3 }
         setFlags: [amur_border_drawn]
       - id: dam_together
-        label: 'Build a dam together'
-        description: 'Not a word about lines. A power station that belongs to both, with lights on both banks.'
+        label: 'Build a joint power station on the river'
+        description: 'Leave the border question aside, and build a dam that belongs to both and lights both banks.'
         plausibility: speculative
         plausibilityNote: 'Both countries had studied dams on the Amur together in the fifties.'
         outcomeText: >-
@@ -631,8 +631,8 @@ events:
         effects: { SUN.economy: 2, CHN.economy: 4, relations.CHN:SUN: 10, world.tension: -2 }
         setFlags: [amur_dam_1969]
       - id: guard_the_islands
-        label: 'Guard the islands'
-        description: 'The treaties are valid. A tower on each island, and tea for whoever comes in peace.'
+        label: 'Keep all the islands and guard them'
+        description: 'Insist on the old treaties, and put a watchtower on every island.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-

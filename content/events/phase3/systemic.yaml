@@ -46,8 +46,8 @@ events:
               ended the recession, and Congress starts to ask where it ends.
             effects: { USA.stability: -1 }
       - id: open_the_sheds
-        label: 'Let each side look into the sheds'
-        description: 'Offer inspections at once and without conditions: ten of theirs with us, ten of ours with them.'
+        label: 'Offer mutual inspections'
+        description: 'Without conditions: ten Soviet inspections in America, and ten American ones in the Soviet Union.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Eisenhower had offered in 1955 to let each side fly over the other, and Moscow had refused.'
         outcomeText: >-
@@ -100,8 +100,8 @@ events:
         effects: { SUN.stability: 4, SUN.economy: -3, SUN.freedom: 5, POL.stability: 3, world.tension: -2 }
         setFlags: [soviet_reform_course]
       - id: one_table
-        label: 'Call the allies to one table'
-        description: 'Let the allies say in Moscow what they want, all of them, with the minutes taken.'
+        label: 'Call the allies to a conference'
+        description: 'Let all the allies say openly in Moscow what they want, and write it down.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the protests of 1956 in Poland and Hungary were dealt with separately, one by a bargain and one by tanks.'
         outcomeText: >-
@@ -160,8 +160,8 @@ events:
               After a decade of emergencies Britain holds some of its colonies and loses others. Sterling wobbles, Moscow and Beijing arm the rebels, and in the villages behind the wire people die whom nobody counts.
             effects: { GBR.stability: -2 }
       - id: un_timetable
-        label: 'Let New York draw up the timetable'
-        description: 'Ask the United Nations to set the dates, for all empires at once, and promise to keep them.'
+        label: 'Let the United Nations set the dates'
+        description: 'Ask the UN to fix the dates of independence for all empires at once, and promise to keep them.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in November 1961 the United Nations did set up a committee of seventeen states for the end of the colonies, without the power to fix dates.'
         outcomeText: >-

@@ -295,8 +295,8 @@ events:
         effects: { SUN.freedom: 15, SUN.stability: -2, relations.SUN:USA: 8, world.tension: -2 }
         setFlags: [union_free_vote_1996]
       - id: managed_vote
-        label: Hold one that cannot be lost
-        description: Choose the candidates, own the television and count the votes behind closed doors.
+        label: 'Hold a rigged election'
+        description: 'Choose the candidates, control the television, and count the votes behind closed doors.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -304,7 +304,7 @@ events:
         effects: { SUN.freedom: -3, SUN.stability: -3, SUN.economy: -2, relations.SUN:USA: -4 }
         setFlags: [union_managed_vote_1996]
       - id: no_vote
-        label: Put it off
+        label: 'Postpone the election'
         description: Announce that the situation does not allow an election this year.
         plausibility: speculative
         plausibilityNote: Speculative; in real history members of Yeltsin's entourage urged this on him in 1996.

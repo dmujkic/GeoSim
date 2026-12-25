@@ -38,8 +38,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: show_strength
-        label: Show him the air force
-        description: Fly along the river every morning at eight, and say nothing.
+        label: 'Deter Iraq with the air force'
+        description: 'Fly along the border every morning, and make no public threat.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -47,7 +47,7 @@ events:
         effects: { IRN.stability: 5, IRN.military: 3, IRQ.stability: -4, "relations.IRN:IRQ": -10, world.tension: 1 }
         setFlags: [gulf_kept_peace_1980]
       - id: share_the_river
-        label: Ask Algeria again
+        label: 'Ask Algeria to mediate again'
         description: Bring back the mediator of 1975, leave the border where it is, and offer to run the river together.
         plausibility: speculative
         plausibilityNote: Speculative in 1980; Algeria had mediated the treaty of 1975.
@@ -56,8 +56,8 @@ events:
         effects: { IRN.economy: 4, IRQ.economy: 4, "relations.IRN:IRQ": 25, world.tension: -5 }
         setFlags: [gulf_kept_peace_1980]
       - id: strike_first
-        label: Strike first
-        description: Destroy his bridges and aircraft before he uses them.
+        label: 'Attack Iraq first'
+        description: 'Destroy its bridges and aircraft before it can use them.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -121,8 +121,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: build_the_road
-        label: Build it, and take tolls from everyone
-        description: Let Moscow build the north, Washington the south, and keep the middle and the money.
+        label: 'Build the road with both powers'' money'
+        description: 'Moscow builds the north and Washington the south. Afghanistan controls the middle, and collects the tolls.'
         plausibility: speculative
         plausibilityNote: Speculative; Soviet engineers had built the Salang road and Americans the one from Kabul to Kandahar by the 1960s.
         outcomeText: >-
@@ -130,8 +130,8 @@ events:
         effects: { AFG.economy: 12, AFG.stability: 6, relations.SUN:USA: 5, world.tension: -3 }
         setFlags: [afghan_road_built]
       - id: wells_and_schools
-        label: Wells and schools first
-        description: Tell the engineers to come back later, and spend the little that there is in the villages.
+        label: 'Spend the money on villages instead'
+        description: 'Postpone the road, and build wells and schools with what little there is.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -139,8 +139,8 @@ events:
         effects: { AFG.stability: 10, AFG.freedom: 8, AFG.economy: 3 }
         setFlags: [afghan_wells]
       - id: sell_to_one
-        label: Sell the way to Moscow
-        description: Take the largest offer, and the garrison that comes with it.
+        label: 'Let Moscow build and guard the road'
+        description: 'Take the largest offer, and accept the Soviet garrison that comes with it.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

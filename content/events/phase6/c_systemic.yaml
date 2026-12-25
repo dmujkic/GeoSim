@@ -45,8 +45,8 @@ events:
         setFlags: [nuclear_alert_1980s]
         later: [{ in: 12m, effects: { world.nuclearRisk: -7, world.tension: -4 } }]
       - id: one_room
-        label: 'Put both sides in one room'
-        description: 'Set up an office with Soviet and American officers at the same desks, who tell each other day and night what is flying.'
+        label: 'Set up a joint warning centre'
+        description: 'Soviet and American officers work in one room, and tell each other day and night what their radar shows.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a shared room; centres that were linked by wire were agreed in 1987.'
         outcomeText: >-
@@ -96,8 +96,8 @@ events:
         effects: { SUN.stability: 4, SUN.freedom: 5, world.tension: -2 }
         setFlags: [soviet_power_shared_1980s]
       - id: clean_the_house
-        label: 'Begin with the thieves'
-        description: 'Leave the critics alone, and put the shop directors, the ministers and their sons-in-law on trial.'
+        label: 'Prosecute corrupt officials'
+        description: 'Leave the critics alone, and put ministers, shop directors and their relatives on trial.'
         plausibility: speculative
         plausibilityNote: 'Speculative as the answer to this crisis; from 1982 on Yuri Andropov did begin such trials.'
         outcomeText: >-
@@ -160,8 +160,8 @@ events:
               takes longer to fade.
             effects: { USA.economy: -2 }
       - id: build_something
-        label: 'Build something'
-        description: 'Put a million people to work on bridges, railways and water pipes, on credit.'
+        label: 'Create jobs with public works'
+        description: 'Borrow money, and put a million people to work on bridges, railways and water pipes.'
         plausibility: speculative
         plausibilityNote: 'Speculative; it follows the example of the public works of the 1930s.'
         outcomeText: >-

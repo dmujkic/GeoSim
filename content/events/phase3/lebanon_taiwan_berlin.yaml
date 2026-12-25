@@ -189,8 +189,8 @@ events:
         effects: { world.tension: -2, relations.TWN:USA: -15, TWN.stability: -8, CHN.stability: 3 }
         setFlags: [offshore_islands_given_up]
       - id: fewer_soldiers
-        label: 'Resupply them, and thin them out'
-        description: 'Bring food and shells to the islands, and bring two thirds of the soldiers back on the same ships.'
+        label: 'Supply the islands, but reduce the garrison'
+        description: 'Bring food and shells to the islands, and take two thirds of the soldiers back on the same ships.'
         plausibility: real
         plausibilityNote: 'Washington wanted fewer soldiers there; in October 1958 Chiang agreed in principle, for a time when the shooting had stopped.'
         outcomeText: >-

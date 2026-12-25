@@ -120,8 +120,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: leave_alone
-        label: Leave, without an agreement
-        description: Clear the settlements by the army, and hand the key to nobody.
+        label: 'Leave Gaza without an agreement'
+        description: 'Clear the settlements with the army, and hand the area over to nobody.'
         proposedBy: Prime Minister Ariel Sharon
         historical: true
         plausibility: real
@@ -140,8 +140,8 @@ events:
         effects: { ISR.stability: -6, ISR.economy: 2, relations.EGY:ISR: 12, relations.ISR:USA: 10, world.tension: -3, world.decolonization: 2 }
         setFlags: [gaza_handed_over_2005]
       - id: stay
-        label: Stay
-        description: Call the operation off, or put it to a referendum that will bury it.
+        label: 'Stay in Gaza'
+        description: 'Cancel the withdrawal, or let a referendum reject it.'
         proposedBy: Benjamin Netanyahu and the opponents of the plan in Likud
         plausibility: real
         plausibilityNote: They demanded a referendum, which Sharon refused. The Knesset voted the demand down.
@@ -295,8 +295,8 @@ events:
         effects: { ISR.stability: -8, ISR.economy: -3, relations.EGY:ISR: -10, relations.ISR:SYR: -8, relations.ISR:USA: 3, world.tension: 2 }
         setFlags: [lebanon_war_2006]
       - id: short_reply
-        label: Hit back hard, and stop
-        description: Bomb Hezbollah's positions for two days, and then let others talk.
+        label: 'Strike back hard for two days'
+        description: 'Bomb Hezbollah''s positions, then stop and let others negotiate.'
         plausibility: real
         plausibilityNote: The commission of inquiry named "a short, painful and unexpected blow on Hezbollah" as one of two courses that had been open, and criticised that Israel went to war without choosing.
         outcomeText: >-
@@ -304,7 +304,7 @@ events:
         effects: { ISR.stability: -3, relations.EGY:ISR: -3, relations.ISR:SYR: -3 }
         setFlags: [lebanon_short_reply_2006]
       - id: exchange
-        label: Bargain for the two
+        label: 'Exchange prisoners for the two soldiers'
         description: Use go-betweens, and trade prisoners for soldiers.
         plausibility: speculative
         plausibilityNote: Speculative in July 2006; Israel had made such exchanges before, and made one for the two soldiers in 2008.
@@ -425,8 +425,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: pay
-        label: Pay, and ask to see more
-        description: Send what the letter asks for, and one more demand each time.
+        label: 'Send aid, and demand more access'
+        description: 'Deliver what the letter asks for, and ask for one more inspection each time.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -434,7 +434,7 @@ events:
         effects: { PRK.economy: 4, KOR.stability: -2, relations.KOR:PRK: 12, world.nuclearRisk: -3, world.tension: -2 }
         setFlags: [seoul_paid_2006]
       - id: people_first
-        label: Ask for people, not for bombs
+        label: 'Offer food in return for visits and prisoners'
         description: Offer food for visits, letters and the release of prisoners, and leave the weapons to others.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -443,7 +443,7 @@ events:
         effects: { PRK.freedom: 2, PRK.stability: 1, relations.KOR:PRK: 10, relations.KOR:USA: -5, world.tension: -1 }
         setFlags: [seoul_people_first]
       - id: silence
-        label: Leave the letter unanswered
+        label: 'Do not answer the letter'
         description: Send nothing, and wait for a better one.
         plausibility: speculative
         plausibilityNote: Speculative.

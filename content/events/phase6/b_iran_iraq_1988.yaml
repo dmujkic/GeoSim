@@ -94,7 +94,7 @@ events:
         later:
           - { in: 12m, endWar: iran_iraq_war, setFlags: [iran_iraq_ceasefire], effects: { world.tension: -2, IRN.stability: 2 } }
       - id: who_began
-        label: 'First ask who began'
+        label: 'Accept, if judges establish who began the war'
         description: 'Accept the cease-fire on one condition: that judges find out who started the war.'
         plausibility: real
         plausibilityNote: 'Tehran demanded this for a year; the resolution did provide for an impartial body on the question.'

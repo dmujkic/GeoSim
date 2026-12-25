@@ -33,8 +33,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: into_the_ground
-        label: Take the tests underground
-        description: Offer Moscow a treaty that needs no inspectors. No more tests in the air, in the sea or in space.
+        label: 'Ban all tests except underground ones'
+        description: 'Offer Moscow a treaty against tests in the air, in the sea and in space, which needs no inspectors.'
         plausibility: real
         plausibilityNote: This is what the treaty of August 1963 agreed on.
         outcomeText: >-
@@ -42,8 +42,8 @@ events:
         effects: { world.nuclearRisk: -4, world.tension: -3, relations.SUN:USA: 8 }
         setFlags: [test_ban_treaty]
       - id: ban_them_all
-        label: End them altogether
-        description: Ban every test, and let Moscow have as few inspections as it wants, if it is not none.
+        label: 'Ban all nuclear tests'
+        description: 'Offer Moscow a complete ban, with as few inspections as it wants, but not none.'
         plausibility: real
         plausibilityNote: A full ban had been the aim of the talks since 1958, and failed over the inspections.
         outcomeText: >-
@@ -51,8 +51,8 @@ events:
         effects: { world.nuclearRisk: 1, relations.SUN:USA: -2, USA.stability: -2 }
         setFlags: [test_ban_stalled]
       - id: receive_the_mothers
-        label: Receive the mothers
-        description: Ask them in, listen to the figures, and stop the tests in the air on your own. Then wait for Moscow.
+        label: 'Stop American tests in the air at once'
+        description: 'Receive the mothers, listen to their figures, stop without a treaty, and wait for Moscow to follow.'
         plausibility: speculative
         plausibilityNote: Speculative; Kennedy did stop the tests in the air on his own in June 1963, but receiving the mothers is invented.
         outcomeText: >-
@@ -102,8 +102,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: accept_the_points
-        label: Accept five of the six
-        description: Give Bengal its own taxes, its own trade and its own militia, and keep the army and the foreign ministry.
+        label: 'Give Bengal wide self-government'
+        description: 'Accept five of its six demands: its own taxes, trade and militia. The army and foreign policy stay with Delhi.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -111,8 +111,8 @@ events:
         effects: { IND.stability: 5, IND.economy: 1, IND.freedom: 3, world.tension: -1 }
         setFlags: [bengal_terms_1971]
       - id: let_bengal_vote
-        label: Ask Bengal
-        description: Hold a vote, in or out, and promise to respect it.
+        label: 'Let Bengal vote on independence'
+        description: 'Hold a referendum, in or out, and promise to respect the result.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -120,8 +120,8 @@ events:
         effects: { IND.stability: 2, IND.freedom: 7, world.tension: -1 }
         setFlags: [bengal_voted_1971]
       - id: send_the_governor
-        label: Suspend the government in Dhaka
-        description: Send a governor with emergency powers and two divisions, and talk afterwards.
+        label: 'Put Bengal under emergency rule'
+        description: 'Dismiss the government in Dhaka, send a governor and two divisions, and talk afterwards.'
         plausibility: speculative
         plausibilityNote: Speculative here; in divided India Delhi has often dismissed the government of a state and ruled it directly.
         outcomeText: >-
@@ -177,8 +177,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: take_the_money
-        label: Take the money
-        description: Accept it as a debt that is being paid, and let the engineers in, though not the newspapers.
+        label: 'Accept Japan''s money'
+        description: 'Treat it as the payment of an old debt, and let the engineers in, but not the newspapers.'
         plausibility: speculative
         plausibilityNote: Speculative here; South Korea made this bargain in 1965.
         outcomeText: >-
@@ -186,8 +186,8 @@ events:
         effects: { PRK.economy: 12, PRK.freedom: 3, PRK.stability: 2, relations.JPN:PRK: 25, world.tension: -2 }
         setFlags: [one_korea_steel]
       - id: refuse_the_money
-        label: Refuse it, loudly
-        description: Demand an apology first, and tell the people that Korea needs nobody.
+        label: 'Refuse it, and demand an apology'
+        description: 'Tell the people that Korea needs nobody, least of all Japan.'
         plausibility: speculative
         plausibilityNote: Speculative; self-reliance was the North's official creed.
         outcomeText: >-
@@ -195,8 +195,8 @@ events:
         effects: { PRK.economy: -3, PRK.stability: -2, PRK.freedom: -3, relations.JPN:PRK: -15 }
         setFlags: [one_korea_self_reliant]
       - id: families_first
-        label: Families first
-        description: Ask Japan for no money, but let the relatives visit, with as much luggage as they can carry.
+        label: 'Ask for family visits instead of money'
+        description: 'Koreans in Japan may visit their relatives, and bring as much luggage as they can carry.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -240,8 +240,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: for_good
-        label: Make it a treaty, for good
-        description: Put the promise into a treaty without an end, and keep the twelve inspections.
+        label: 'Make the test ban permanent'
+        description: 'Turn the promise into a treaty without an end date, and keep the twelve inspections a year.'
         plausibility: speculative
         plausibilityNote: Speculative; a full ban had been the aim of the talks since 1958.
         outcomeText: >-
@@ -249,8 +249,8 @@ events:
         effects: { world.nuclearRisk: -5, world.tension: -3, relations.SUN:USA: 8 }
         setFlags: [test_ban_treaty, tests_ended_for_good]
       - id: underground_only
-        label: Allow them under the ground
-        description: Keep the air clean, send the inspectors home, and let the laboratories have their desert.
+        label: 'Allow underground tests again'
+        description: 'Keep the ban on tests in the air, and do without inspectors.'
         plausibility: real
         plausibilityNote: This is what the treaty of August 1963 agreed on.
         outcomeText: >-
@@ -258,8 +258,8 @@ events:
         effects: { world.nuclearRisk: 1, relations.SUN:USA: 2 }
         setFlags: [test_ban_treaty]
       - id: let_it_lapse
-        label: Let it lapse
-        description: Say that Moscow will break it anyway, and be the first.
+        label: 'Resume all tests'
+        description: 'Say that Moscow will break the promise anyway, and be the first to test.'
         plausibility: speculative
         plausibilityNote: Speculative; in history it was Moscow that ended the pause, in 1961.
         outcomeText: >-

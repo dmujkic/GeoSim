@@ -36,8 +36,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: take_the_new_ones
-        label: 'Take the new ones'
-        description: 'An ally does not say no when Washington asks. It is only replacement.'
+        label: 'Accept new American missiles'
+        description: 'Replace the old ones, as Washington asks of an ally.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -47,8 +47,8 @@ events:
         effects: { DEU.stability: -4, relations.DEU:USA: 8, relations.DEU:SUN: -14, relations.SUN:USA: -8, world.tension: 6, world.nuclearRisk: 5 }
         setFlags: [missiles_after_all_1983, euromissiles_deployed]
       - id: make_it_a_treaty
-        label: 'Make a treaty of it'
-        description: 'Nothing new on either side, and the old ones go. In writing, with inspectors.'
+        label: 'Negotiate a treaty to scrap the old missiles'
+        description: 'Neither side deploys new ones, and both destroy the old ones under inspection.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -58,8 +58,8 @@ events:
         effects: { DEU.stability: 2, relations.DEU:USA: -6, relations.DEU:SUN: 12, relations.SUN:USA: 5, world.tension: -6, world.nuclearRisk: -5 }
         setFlags: [europe_without_rockets_1985]
       - id: leave_as_it_is
-        label: 'Leave everything as it is'
-        description: 'No new ones, and no paper either. What holds should not be touched.'
+        label: 'Keep the old missiles'
+        description: 'Accept no new ones and sign no treaty, so that nothing changes on either side.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-

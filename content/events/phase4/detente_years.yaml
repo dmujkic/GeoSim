@@ -66,8 +66,8 @@ events:
         setFlags: [chile_result_accepted]
         setCountry: { CHL: { government: socialist democracy, alignment: nonaligned, alignmentStrength: 30 } }
       - id: offer_terms
-        label: 'Offer him terms'
-        description: 'Recognise him, and let the ambassador say what America can live with: pay for the mines, no foreign bases.'
+        label: 'Recognise Allende on conditions'
+        description: 'Accept his election, and let the ambassador say what America expects: payment for the mines, and no foreign bases.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the quarrel over what the American mines were worth was one of the first between the two governments.'
         outcomeText: >-
@@ -167,8 +167,8 @@ events:
             effects: { relations.PAK:USA: 5 }
         setCountry: { BGD: { government: parliamentary republic, alignment: nonaligned, alignmentStrength: 30 } }
       - id: free_mujib
-        label: 'Get Mujib out first'
-        description: 'Tell Islamabad that there will be no more dollars until the man who won the election is out of prison.'
+        label: 'Press for the release of Bengal''s elected leader'
+        description: 'Tell Pakistan that there will be no more American money until Mujib, who won the election, is out of prison.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history Mujib was a prisoner in Pakistan throughout the war.'
         outcomeText: >-
@@ -278,8 +278,8 @@ events:
         effects: { relations.CHN:USA: 10, world.tension: -1 }
         setFlags: [china_slow_talks]
       - id: two_chinas
-        label: 'Two Chinas in New York'
-        description: 'Offer Beijing a seat in the United Nations, and keep Taipei in its own.'
+        label: 'Propose seats for both Chinas at the UN'
+        description: 'Offer Beijing a seat in the United Nations, and let Taipei keep its own.'
         plausibility: real
         plausibilityNote: 'Washington did propose this in the autumn of 1971, alongside Kissinger''s trips to Beijing.'
         outcomeText: >-
@@ -393,8 +393,8 @@ events:
         effects: { world.nuclearRisk: 2, relations.SUN:USA: -5 }
         setFlags: [salt_delayed]
       - id: one_rocket_one_warhead
-        label: 'One rocket, one warhead'
-        description: 'Sign, but only if both sides give up rockets that carry several warheads.'
+        label: 'Allow only one warhead per missile'
+        description: 'Sign, but only if both sides give up missiles that carry several warheads.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the treaty of 1972 left multiple warheads out.'
         outcomeText: >-

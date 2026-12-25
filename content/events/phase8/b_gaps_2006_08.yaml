@@ -189,7 +189,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: let_them_in
-        label: Let them in, all at once
+        label: 'Admit all Eastern democracies to NATO at once'
         description: Offer membership to every democracy between Germany and Russia, and defend them all.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -198,7 +198,7 @@ events:
         effects: { relations.SUN:USA: -25, relations.POL:USA: 20, relations.SUN:POL: -20, POL.stability: 4, world.tension: 6, world.nuclearRisk: 3 }
         setFlags: [nato_late_door]
       - id: belt_of_treaties
-        label: Offer a belt of neutral states
+        label: 'Agree with Moscow on a neutral zone'
         description: Have both sides guarantee the borders of everyone in between, in one treaty.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -207,8 +207,8 @@ events:
         effects: { relations.SUN:USA: 18, relations.POL:USA: -12, POL.stability: -3, world.tension: -5 }
         setFlags: [neutral_belt_2008]
       - id: one_more_study
-        label: Commission another study
-        description: Thank everybody for their patience, and report next year.
+        label: 'Postpone the decision'
+        description: 'Thank the applicants for their patience, and commission another report for next year.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

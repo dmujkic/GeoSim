@@ -48,8 +48,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
     options:
       - id: send_the_fleet
-        label: 'Send the fleet'
-        description: 'Tankers, destroyers and an aircraft carrier, and recognition as soon as it is over.'
+        label: 'Support the coup with the navy'
+        description: 'Send tankers, destroyers and an aircraft carrier, and recognise the generals as soon as it is over.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Johnson decided.'
@@ -59,8 +59,8 @@ events:
         effects: { USA.stability: 1, world.tension: 1, relations.CUB:USA: -2 }
         setFlags: [brazil_coup_backed]
       - id: stay_in_port
-        label: 'Stay out of it'
-        description: 'No petrol and no ships. Whoever governs in the end will be judged by what he does.'
+        label: 'Stay neutral'
+        description: 'Send no fuel and no ships, and judge the next government by what it does.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -70,7 +70,7 @@ events:
         effects: { USA.stability: -2, world.tension: 0, relations.CUB:USA: 3 }
         setFlags: [brazil_coup_alone]
       - id: warn_the_generals
-        label: 'Warn the generals'
+        label: 'Warn the generals against a coup'
         description: 'Tell them that a government that comes out of a coup will get neither recognition nor credit.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Kennedy had refused at first to recognise a coup in Peru in 1962.'
@@ -122,8 +122,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
     options:
       - id: close_the_window
-        label: 'Close the gold window'
-        description: 'No more gold for dollars, a freeze on prices, and a tax on imports. The allies will hear it on television.'
+        label: 'Stop exchanging dollars for gold'
+        description: 'End the promise of 1944 without asking the allies, freeze prices at home, and tax imports.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Nixon did.'
@@ -133,8 +133,8 @@ events:
         effects: { USA.economy: 1, USA.stability: 1, relations.DEU:USA: -2, relations.JPN:USA: -3, relations.FRA:USA: -2 }
         setFlags: [gold_window_closed]
       - id: new_price
-        label: 'A new price, together'
-        description: 'Call the allies to a conference, make the dollar cheaper, and keep the gold.'
+        label: 'Agree on a new gold price with the allies'
+        description: 'Call a conference, make the dollar cheaper, and go on exchanging it for gold.'
         plausibility: speculative
         plausibilityNote: 'Economists had proposed this; Washington feared that the run would not wait.'
         outcomeText: >-
@@ -144,8 +144,8 @@ events:
         effects: { USA.economy: -1, USA.stability: -3, SUN.economy: 2, relations.DEU:USA: 5, relations.FRA:USA: 7, relations.JPN:USA: 4 }
         setFlags: [dollar_devalued_together]
       - id: defend_it
-        label: 'Defend it'
-        description: 'High interest, fewer expenses, and two divisions fewer overseas. The promise is kept.'
+        label: 'Defend the old gold price'
+        description: 'Raise interest rates, cut spending, and bring two divisions home, so that the promise can be kept.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Arthur Burns of the Federal Reserve wanted to keep the gold window open.'
         outcomeText: >-

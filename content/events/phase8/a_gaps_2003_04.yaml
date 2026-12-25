@@ -194,7 +194,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: warrants
-        label: Only with a judge
+        label: 'Hunt them only with court warrants'
         description: Arrest, charge and try them, and ask each country before acting on its soil.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -203,7 +203,7 @@ events:
         effects: { USA.freedom: 2, USA.stability: -3, relations.DEU:USA: 6, relations.GBR:USA: 4, world.tension: 0 }
         setFlags: [hunt_by_law]
       - id: from_the_air
-        label: Kill them from the air
+        label: 'Kill suspects from the air'
         description: Let the CIA fire at anyone on a list that the president signs.
         plausibility: speculative
         plausibilityNote: Speculative in this world; the real United States carried out such killings.
@@ -212,8 +212,8 @@ events:
         effects: { USA.freedom: -3, relations.PAK:USA: -15, relations.AFG:USA: -10, world.tension: 2, USA.stability: 2 }
         setFlags: [hunt_from_the_air]
       - id: secret_prisons
-        label: Take them where nobody asks
-        description: Hand the captured to friendly governments that are known to torture, and ask no questions.
+        label: 'Hand suspects to states that torture'
+        description: 'Let friendly governments question them in secret, and ask no questions about how.'
         plausibility: speculative
         plausibilityNote: Speculative in this world; the real United States took prisoners to secret places abroad, and some were tortured.
         outcomeText: >-
@@ -270,7 +270,7 @@ events:
         effects: { PRK.stability: -5, KOR.freedom: 2, relations.KOR:PRK: -15, world.tension: 2 }
         setFlags: [korea_took_them_in]
       - id: settle
-        label: Settle down as two countries
+        label: 'Recognise each other as two states'
         description: Exchange ambassadors, agree on the border, and stop calling it temporary.
         plausibility: speculative
         plausibilityNote: Speculative.

@@ -47,8 +47,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: invite_her_to_the_board
-        label: 'Offer India a seat on the board'
-        description: 'Whoever can do it had better help to forbid it. In return the second device is to be taken apart.'
+        label: 'Give India a seat in the Authority'
+        description: 'A country that can build the bomb should help to forbid it. In return India takes its second device apart.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -58,8 +58,8 @@ events:
         effects: { IND.stability: 4, relations.IND:USA: 14, relations.CHN:USA: -4, world.nuclearRisk: 2, world.tension: 0 }
         setFlags: [atom_india_on_the_board]
       - id: apply_the_rule
-        label: 'Apply the rule'
-        description: 'No fuel, no credit, no grain ships, until inspectors have seen every reactor in India.'
+        label: 'Punish India with sanctions'
+        description: 'Stop fuel, credit and grain until inspectors have seen every Indian reactor.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -70,8 +70,8 @@ events:
         effects: { IND.economy: -8, IND.stability: -4, relations.IND:USA: -30, relations.IND:SUN: 12, USA.stability: 1, world.nuclearRisk: -4, world.tension: 2 }
         setFlags: [atom_rule_applied]
       - id: believe_her
-        label: 'Believe her'
-        description: 'Allow peaceful explosions, under supervision, for harbours, canals and gas.'
+        label: 'Permit peaceful nuclear explosions'
+        description: 'Accept India''s explanation, and allow such explosions under supervision, for harbours, canals and gas.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

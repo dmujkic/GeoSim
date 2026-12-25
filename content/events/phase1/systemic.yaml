@@ -40,8 +40,8 @@ events:
         effects: { world.tension: -5, world.nuclearRisk: -3, USA.stability: -3, relations.SUN:USA: 10 }
         setFlags: [war_scare_talks]
       - id: ask_neutrals
-        label: 'Ask the small countries'
-        description: 'Invite Sweden, Switzerland and Ireland to look at both sides of the line and to say in public what they see.'
+        label: 'Invite neutral observers'
+        description: 'Ask Sweden, Switzerland and Ireland to inspect the troops on both sides, and to report in public what they see.'
         plausibility: speculative
         outcomeText: >-
           Moscow agrees, because it expects the Americans to refuse. The three commissions travel for a month and a half, and report that both armies are smaller than the newspapers of the other side have written. Nobody apologises. But on the stock exchanges it is a good Monday.

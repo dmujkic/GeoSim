@@ -137,7 +137,7 @@ events:
         effects: { world.tension: -3, relations.SUN:USA: 5 }
         setFlags: [checkpoint_backchannel]
       - id: push_through
-        label: Tear down the barriers
+        label: 'Break through the barriers'
         description: Send bulldozer tanks to knock down the wire and barricades at the crossing.
         proposedBy: The American command in West Berlin, backed by General Lucius Clay
         plausibility: real
@@ -147,8 +147,8 @@ events:
         effects: { world.tension: 4, world.nuclearRisk: 4, USA.stability: 3, DEU.alignmentStrength: 5, relations.SUN:USA: -10 }
         setFlags: [checkpoint_forced]
       - id: ours_first
-        label: 'Pull back our tanks first'
-        description: 'Order the American tanks ten metres back, in plain sight, and wait.'
+        label: 'Pull our tanks back first'
+        description: 'Order the American tanks back ten metres in plain sight, and wait for the Soviets to do the same.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the Soviet tanks rolled back first, by a few metres.'
         outcomeText: >-

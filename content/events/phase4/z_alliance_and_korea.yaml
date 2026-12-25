@@ -45,8 +45,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: bring_them_home
-        label: 'Bring them home'
-        description: 'Two divisions by Christmas, the rest by next summer. The Channel is wide enough.'
+        label: 'Withdraw the British army from Germany'
+        description: 'Two divisions leave by Christmas, and the rest by next summer.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history London made the Rhine army smaller to save money, and never brought all of it home.'
         outcomeText: >-
@@ -59,8 +59,8 @@ events:
           - if: { flag: france_blocks_german_army }
             outcomeText: 'The bands play, and in Celle and Osnabrück thousands of marriages have to decide where they live. The pound recovers. Moscow praises the step, and moves nothing. In Bonn the parliament votes for an army of its own, and does not ask Paris.'
       - id: send_the_bill
-        label: 'Let Bonn pay'
-        description: 'They stay as long as West Germany pays for them, to the last pair of boots.'
+        label: 'Make West Germany pay for the troops'
+        description: 'They stay as long as Bonn covers the whole cost.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -70,8 +70,8 @@ events:
         effects: { GBR.economy: 3, DEU.economy: -3, DEU.stability: 1, relations.DEU:GBR: -3, GBR.stability: -1 }
         setFlags: [bonn_paid_for_the_watch]
       - id: one_army
-        label: 'Put them all under one command'
-        description: 'British, French, Dutch and German divisions under a single general, and he changes every two years.'
+        label: 'Form a joint Western European army'
+        description: 'British, French, Dutch and German divisions serve under one general, who changes every two years.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history a common European army failed in the French parliament in 1954.'
         outcomeText: >-
@@ -128,8 +128,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: sign_it
-        label: 'Sign it'
-        description: 'Take the money, and declare all claims from the colonial years settled.'
+        label: 'Accept Japan''s money'
+        description: 'Sign the treaty, and declare all claims from the colonial years settled.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; it is what Seoul did in history.'
         outcomeText: >-
@@ -140,8 +140,8 @@ events:
         effects: { KOR.economy: 10, PRK.economy: 6, KOR.stability: -3, relations.JPN:KOR: 18, relations.KOR:USA: 5 }
         setFlags: [korea_tokyo_money]
       - id: first_the_word
-        label: 'First the word'
-        description: 'No signature before Japan has said in public what it did, whatever it may cost.'
+        label: 'Demand an apology first'
+        description: 'Sign nothing before Japan has publicly admitted what it did in Korea, whatever the delay costs.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -152,8 +152,8 @@ events:
         setFlags: [korea_waited_for_the_word]
         later: [{ in: 9y, effects: { relations.JPN:KOR: 25, KOR.economy: 4 } }]
       - id: across_the_river
-        label: 'Sell across the river'
-        description: 'Let the Japanese wait. Offer China coal and ore from the north for grain, quietly, over the bridge at Sinuiju.'
+        label: 'Trade with China instead'
+        description: 'Let the Japanese wait. Quietly sell China coal and ore from the north in exchange for grain.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -207,8 +207,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines, the sources and the game; fixes were re-checked. See docs/research/living-events-fact-check.md (0.29.0).' }
     options:
       - id: count_them_as_one
-        label: 'Count the three as one'
-        description: 'Write six powers into the treaty, and call the sixth one Europe.'
+        label: 'Treat Europe''s shared bomb as one power'
+        description: 'Name six nuclear powers in the treaty, and call the sixth one Europe.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -218,8 +218,8 @@ events:
         effects: { world.nuclearRisk: -2, world.tension: 1, relations.SUN:USA: 1, relations.FRA:USA: 10, relations.DEU:USA: 8, relations.IND:USA: -5 }
         setFlags: [npt_signed, npt_sixth_power]
       - id: ask_them_to_stop
-        label: 'Ask the three to give it up'
-        description: 'Offer Bonn and Rome an American guarantee in return, and leave Paris the laboratory.'
+        label: 'Ask Paris, Bonn and Rome to give up their bomb'
+        description: 'Offer West Germany and Italy an American guarantee in return, and let France keep its laboratory.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -228,8 +228,8 @@ events:
         setFlags: [npt_signed, european_bomb_dissolved]
         setCountry: { DEU: { nuclear: false }, ITA: { nuclear: false } }
       - id: leave_it
-        label: 'Leave it at that'
-        description: 'Do not offend Paris, Bonn and Rome. Let the draft rest until somebody has a better idea.'
+        label: 'Let the treaty rest'
+        description: 'Do not offend Paris, Bonn and Rome, and wait until somebody has a better idea.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

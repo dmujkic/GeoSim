@@ -50,7 +50,7 @@ events:
     options:
       - id: cancel_the_vote
         label: 'Cancel the election'
-        description: 'There will be no second round. The president goes, and the army stays.'
+        description: 'There is no second round. The president resigns, and the army takes control.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what the generals did.'
@@ -61,8 +61,8 @@ events:
         setFlags: [algeria_vote_cancelled]
         setCountry: { DZA: { government: army-backed presidency } }
       - id: let_them_vote
-        label: 'Let them vote'
-        description: 'The second round takes place, and whoever wins governs. The army keeps its barracks and its weapons.'
+        label: 'Hold the second round'
+        description: 'Let whoever wins govern. The army stays in its barracks.'
         plausibility: speculative
         plausibilityNote: 'Speculative; President Chadli was ready for it.'
         outcomeText: >-
@@ -74,8 +74,8 @@ events:
         setFlags: [algeria_islamists_governed]
         setCountry: { DZA: { government: government led by Islamists } }
       - id: share_the_country
-        label: 'Share the power'
-        description: 'A second round, but the army keeps the president, the police and foreign policy for ten years.'
+        label: 'Hold the vote, but keep power over security'
+        description: 'The winners govern, while the army keeps the president, the police and foreign policy for ten years.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in 1995 Algerian parties, the FIS among them, agreed in Rome on a way back to elections, and the army rejected it.'
         outcomeText: >-
@@ -136,8 +136,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: sign_and_see
-        label: 'Sign, and see about the Senate later'
-        description: 'Promise seven per cent less. The Senate can be asked when the time is better.'
+        label: 'Sign, and ask the Senate later'
+        description: 'Promise to cut emissions by seven per cent, although the Senate would reject the treaty today.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Washington did.'
@@ -147,8 +147,8 @@ events:
         effects: { USA.stability: -1, relations.CHN:USA: -1 }
         setFlags: [kyoto_signed]
       - id: everyone_or_nobody
-        label: 'Everyone, or nobody'
-        description: 'A smaller figure for the rich, and a smaller one still for China and India, but in the same treaty.'
+        label: 'Insist on targets for all countries'
+        description: 'Accept smaller cuts for the rich states, if China and India have targets in the same treaty.'
         plausibility: speculative
         plausibilityNote: 'The Senate had asked for this; China and India refused.'
         outcomeText: >-
@@ -159,8 +159,8 @@ events:
         effects: { USA.stability: 1, relations.CHN:USA: -8, relations.IND:USA: -6, relations.FRA:USA: -3, world.tension: -1 }
         setFlags: [kyoto_for_all]
       - id: tax_at_home
-        label: 'A tax instead of a treaty'
-        description: 'No figures. Every ton of coal and oil gets a price at home, and whoever sells to America pays it too.'
+        label: 'Tax coal and oil instead of signing'
+        description: 'Put a price on every ton at home, and on imports as well, and accept no treaty.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Clinton''s energy tax had failed in Congress in 1993.'
         outcomeText: >-
@@ -220,8 +220,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: march_to_kinshasa
-        label: 'Send the army'
-        description: 'Save Kabila, and close the border to UNITA from the other side.'
+        label: 'Send the army to save Kabila'
+        description: 'Defend his government in Kinshasa, and cut Angola''s own rebels, UNITA, off from their bases in Congo.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Angola did.'
@@ -231,8 +231,8 @@ events:
         effects: { AGO.economy: -3, AGO.stability: 1, COD.stability: -7, COD.economy: -3, world.tension: 2 }
         setFlags: [congo_war_1998]
       - id: stay_home
-        label: 'Stay at home'
-        description: 'Close the border and let Kabila fall. His successor will need Angola too.'
+        label: 'Stay out of Congo''s war'
+        description: 'Close the border, and accept whoever follows Kabila.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Luanda distrusted Kabila as well.'
         outcomeText: >-
@@ -244,8 +244,8 @@ events:
         setFlags: [kinshasa_fell_1998]
         setCountry: { COD: { government: president installed by Rwanda } }
       - id: force_between_them
-        label: 'Stand between them'
-        description: 'Send the army to the capital, but not for Kabila: as a barrier, until everyone sits at one table.'
+        label: 'Send the army as a neutral peacekeeper'
+        description: 'Occupy the capital to separate both sides, until everyone negotiates.'
         plausibility: speculative
         plausibilityNote: 'Speculative; South Africa was urging talks at the time.'
         outcomeText: >-
@@ -304,8 +304,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: ask_questions
-        label: 'Ask questions first'
-        description: 'Poverty kills more people than a virus. No drugs until it is clear what they do.'
+        label: 'Delay the drugs'
+        description: 'Question whether the virus is the main cause, point to poverty, and hand out no drugs until their effects are clear.'
         historical: true
         plausibility: real
         plausibilityNote: 'This was Mbeki''s policy.'
@@ -316,8 +316,8 @@ events:
         effects: { ZAF.stability: -3, ZAF.economy: -2, relations.USA:ZAF: -2 }
         setFlags: [aids_drugs_withheld]
       - id: copy_the_drugs
-        label: 'Copy the drugs'
-        description: 'Tear up the patents, build a factory, and treat everybody who is ill.'
+        label: 'Produce cheap copies of the drugs'
+        description: 'Ignore the patents, build a factory, and treat everybody who is ill.'
         plausibility: speculative
         plausibilityNote: 'Speculative for 2000; India''s factories offered cheap copies a few months later.'
         outcomeText: >-
@@ -328,8 +328,8 @@ events:
         effects: { ZAF.stability: 5, ZAF.economy: -4, relations.USA:ZAF: -9 }
         setFlags: [aids_drugs_copied]
       - id: mothers_first
-        label: 'The mothers first'
-        description: 'Take the free drug, begin in every maternity ward this year, and negotiate about the rest.'
+        label: 'Treat pregnant women first'
+        description: 'Take the free drug for every maternity ward this year, and negotiate about the rest.'
         plausibility: speculative
         plausibilityNote: 'Doctors and the Treatment Action Campaign asked for this first step.'
         outcomeText: >-
@@ -381,8 +381,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: tie_to_the_mark
-        label: 'Tie it to the mark'
-        description: 'One pound for 2.80 marks, whatever it costs. Germany is not asked.'
+        label: 'Fix the pound to the German mark'
+        description: 'Defend a rate of 2.80 marks, whatever it costs, without asking Germany.'
         plausibility: speculative
         plausibilityNote: 'Speculative here; in the eighties the Treasury did follow the mark quietly.'
         outcomeText: >-
@@ -390,8 +390,8 @@ events:
         effects: { GBR.stability: -5, GBR.economy: -1, relations.DEU:GBR: 6 }
         setFlags: [pound_tied_to_mark_1992]
       - id: free_the_bank
-        label: 'Set the bank free'
-        description: 'The Bank of England sets interest rates, and no minister may telephone.'
+        label: 'Make the Bank of England independent'
+        description: 'It sets interest rates, and ministers may no longer interfere.'
         plausibility: speculative
         plausibilityNote: 'Speculative for 1992; it was done in 1997.'
         outcomeText: >-
@@ -401,8 +401,8 @@ events:
         effects: { GBR.stability: -4, GBR.economy: 3 }
         setFlags: [bank_of_england_freed_1992]
       - id: let_it_sink
-        label: 'Let it sink'
-        description: 'A cheap pound sells British goods. Interest goes down, and the rest will follow.'
+        label: 'Let the pound fall'
+        description: 'A cheap pound helps British exports. Lower interest rates, and accept higher prices.'
         plausibility: speculative
         plausibilityNote: 'Speculative; something like it happened after the real crisis.'
         outcomeText: >-

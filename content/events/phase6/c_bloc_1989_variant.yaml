@@ -70,8 +70,8 @@ events:
           - if: { not: { flag: hungary_neutral } }
             effects: { HUN.stability: 3, HUN.freedom: 5 }
       - id: send_them_the_bill
-        label: 'Send them the bill'
-        description: 'Sell the allies oil for dollars only from January on, and let them see how they manage.'
+        label: 'Make the allies pay full price for oil'
+        description: 'From January on Moscow sells only for dollars, and the allies have to manage without its help.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; in history trade in the bloc went over to hard currency on 1 January 1991.'
         outcomeText: >-

@@ -44,8 +44,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: allow_it
-        label: 'Allow it'
-        description: 'Tanks, advisers and a plan. Mao must agree, and no Soviet soldier is to be seen.'
+        label: 'Approve the attack'
+        description: 'Give Kim tanks, advisers and a plan. Mao must agree, and no Soviet soldier may be seen.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Stalin decided.'
@@ -56,8 +56,8 @@ events:
         effects: { relations.PRK:SUN: 3 }
         setFlags: [kim_allowed_1950]
       - id: refuse_again
-        label: 'Refuse again'
-        description: 'The Americans might come, and the country needs ten years of peace.'
+        label: 'Refuse the attack'
+        description: 'The Americans might step in, and the Soviet Union needs ten years of peace.'
         plausibility: speculative
         plausibilityNote: 'Stalin had refused in 1949: the North was not strong enough, and the Americans might come.'
         outcomeText: >-
@@ -67,8 +67,8 @@ events:
         effects: { SUN.economy: 2, relations.PRK:SUN: -12, PRK.stability: -2, world.tension: -5 }
         setFlags: [kim_refused_1950]
       - id: partisans_only
-        label: 'Only partisans'
-        description: 'No tanks across the border. Weapons and men for the uprising in the South, and radio stations.'
+        label: 'Support only partisans in the South'
+        description: 'No tanks cross the border. Send weapons, fighters and radio stations for an uprising instead.'
         plausibility: speculative
         plausibilityNote: 'The North had been supporting an uprising in the South since 1948.'
         outcomeText: >-
@@ -117,8 +117,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: print_it
-        label: 'Let Pravda print it'
-        description: 'The whole country is to know what kind of people they are. The trial will follow.'
+        label: 'Announce the plot in Pravda'
+        description: 'Tell the whole country that the doctors are murderers, and prepare a public trial.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Stalin did.'
@@ -128,8 +128,8 @@ events:
         effects: { SUN.stability: -2, relations.ISR:SUN: -10 }
         setFlags: [doctors_accused]
       - id: close_the_case
-        label: 'Close the case'
-        description: 'The confessions are worthless. Release the doctors and arrest the interrogators.'
+        label: 'Release the doctors'
+        description: 'Declare the confessions worthless, and arrest the interrogators who forced them.'
         plausibility: speculative
         plausibilityNote: 'Speculative under Stalin; his heirs did it in April.'
         outcomeText: >-
@@ -140,8 +140,8 @@ events:
         effects: { SUN.stability: -1, SUN.freedom: 1, relations.ISR:SUN: 4 }
         setFlags: [doctors_released]
       - id: no_newspapers
-        label: 'No newspapers'
-        description: 'A trial in secret, as with the poets. The world need not know.'
+        label: 'Try them in secret'
+        description: 'Hold the trial behind closed doors, as with the Jewish poets last year, and publish nothing.'
         plausibility: speculative
         plausibilityNote: 'This is how the Jewish committee had been dealt with in 1952.'
         outcomeText: >-
@@ -194,8 +194,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: neutral_and_free
-        label: 'Neutral and free'
-        description: 'All four armies leave, and Austria joins no alliance. It pays for its factories in goods.'
+        label: 'Leave, if Austria becomes neutral'
+        description: 'All four armies go home, and Austria joins no alliance. It pays for its factories in goods.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
@@ -206,8 +206,8 @@ events:
         effects: { relations.SUN:USA: 3, world.tension: -2 }
         setFlags: [austria_neutral_1955]
       - id: stay_in_vienna
-        label: 'Stay'
-        description: 'What has been paid for with blood is not handed back. The West would put rockets there.'
+        label: 'Keep the Soviet zone of Austria'
+        description: 'The Red Army stays where it is, so that the West can never put rockets there.'
         plausibility: speculative
         plausibilityNote: 'Foreign minister Molotov argued along these lines.'
         outcomeText: >-
@@ -218,8 +218,8 @@ events:
         effects: { SUN.economy: 1, relations.SUN:USA: -8, relations.DEU:SUN: -5, world.tension: 5 }
         setFlags: [austria_divided_1955]
       - id: ask_for_germany_too
-        label: 'Only together with Germany'
-        description: 'Austria can have its treaty on the day on which the West gives up the plan for a West German army.'
+        label: 'Leave only if West Germany stays unarmed'
+        description: 'Austria gets its treaty on the day on which the West gives up its plan for a West German army.'
         plausibility: speculative
         plausibilityNote: 'Moscow had linked the two questions for years, and dropped the link in February 1955.'
         outcomeText: >-
@@ -264,8 +264,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: tanks_with_a_key
-        label: 'Tanks, and we keep the petrol'
-        description: 'A treaty and heavy weapons, but no fuel for more than two days.'
+        label: 'Give South Korea tanks, but little fuel'
+        description: 'Sign a treaty and send heavy weapons, but never more fuel than for two days, so that Rhee cannot attack.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -275,8 +275,8 @@ events:
         effects: { KOR.military: 5, KOR.stability: 2, relations.PRK:USA: -5, world.tension: 2 }
         setFlags: [korea_armed_1950]
       - id: fields_not_tanks
-        label: 'Fields, not tanks'
-        description: 'Money only for land reform, schools and an honest election.'
+        label: 'Pay for reforms, not weapons'
+        description: 'Give money only for land reform, schools and an honest election.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -287,8 +287,8 @@ events:
         effects: { KOR.economy: 5, KOR.stability: 3, KOR.freedom: 6, USA.economy: -1, world.tension: -2 }
         setFlags: [korea_land_reform_1950]
       - id: let_koreans_talk
-        label: 'Let the Koreans talk'
-        description: 'Ask the UN to put both governments at one table: post, trains and trade first.'
+        label: 'Bring North and South Korea to the table'
+        description: 'Ask the UN to arrange talks, beginning with post, trains and trade.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -333,8 +333,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: vienna_for_oil
-        label: 'Leave, for oil'
-        description: 'Ten years of oil from the wells near Vienna, and the soldiers go home this year.'
+        label: 'Leave Austria in return for oil'
+        description: 'The soldiers go home this year, and Austria delivers oil from the wells near Vienna for ten years.'
         plausibility: speculative
         plausibilityNote: 'In the real treaty Austria did pay with oil and goods.'
         outcomeText: >-
@@ -345,8 +345,8 @@ events:
         effects: { SUN.economy: 2, SUN.military: -1, relations.SUN:USA: 4, relations.DEU:SUN: 2, world.tension: -3 }
         setFlags: [austria_free_1955]
       - id: city_of_treaties
-        label: 'Stay in Vienna only'
-        description: 'The zones go, the city stays with all four. Whoever wants to talk to the other side can do it there.'
+        label: 'Leave Austria, but keep all four powers in Vienna'
+        description: 'The occupation zones end. The capital stays under all four powers, as a place where East and West can negotiate.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -356,8 +356,8 @@ events:
         effects: { SUN.stability: 1, relations.SUN:USA: 3, world.tension: -2 }
         setFlags: [vienna_four_powers]
       - id: keep_the_zone
-        label: 'Keep the zone'
-        description: 'Where the Red Army is, it stays. Oil is oil.'
+        label: 'Keep the Soviet zone'
+        description: 'The Red Army stays in the east of Austria and keeps the oil wells.'
         plausibility: speculative
         plausibilityNote: 'Molotov had argued for years against giving up the zone.'
         outcomeText: >-
@@ -403,8 +403,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: one_command
-        label: 'One command'
-        description: 'A treaty, one staff, and it sits in Moscow.'
+        label: 'Found an alliance under Soviet command'
+        description: 'Bind all of Eastern Europe by one treaty, and put its armies under one staff in Moscow.'
         plausibility: speculative
         plausibilityNote: 'It was what Moscow did in history, for another reason.'
         outcomeText: >-
@@ -414,8 +414,8 @@ events:
         effects: { SUN.military: 3, POL.alignmentStrength: 8, CSK.alignmentStrength: 8, relations.SUN:USA: -5, world.tension: 3 }
         setFlags: [warsaw_pact, pact_without_reason]
       - id: market_not_marshals
-        label: 'Coal instead of marshals'
-        description: 'No common army. A common market, with prices that both sides agree on.'
+        label: 'Found a common market instead'
+        description: 'No common army. Moscow and its neighbours trade at prices that both sides agree on.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -425,8 +425,8 @@ events:
         effects: { SUN.economy: -3, SUN.stability: 1, POL.economy: 4, CSK.economy: 3, POL.stability: 4, world.tension: -2 }
         setFlags: [no_warsaw_pact, eastern_market_1955]
       - id: troops_go_home
-        label: 'Bring some of them home'
-        description: 'Treaties are enough. Of four soldiers abroad, one comes back this year and helps with the harvest.'
+        label: 'Withdraw a quarter of the soldiers'
+        description: 'Rely on the existing treaties, and bring one in four Soviet soldiers abroad home this year.'
         plausibility: speculative
         plausibilityNote: 'Moscow did reduce its army by hundreds of thousands of men in these years.'
         outcomeText: >-

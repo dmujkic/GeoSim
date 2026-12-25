@@ -38,8 +38,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: take_the_gas
-        label: Take the gas
-        description: Sign for thirty years, and let the steelworks run day and night.
+        label: 'Buy Soviet gas for thirty years'
+        description: 'Sign the contract, and give the German steelworks the order for the pipes.'
         plausibility: real
         plausibilityNote: West German firms and banks took part in the real pipeline.
         outcomeText: >-
@@ -47,8 +47,8 @@ events:
         effects: { DEU.economy: 8, SUN.economy: 6, relations.DEU:SUN: 15, relations.DEU:USA: -12, world.tension: -2 }
         setFlags: [germany_siberian_gas]
       - id: gas_for_silence
-        label: Gas, if the rockets go
-        description: Offer both sides a bargain. Moscow gets its pipes and Washington its trade, and neither aims through German sky.
+        label: 'Buy the gas only if both sides withdraw missiles'
+        description: 'Moscow gets its pipeline and Washington its trade, if neither aims missiles across Germany.'
         plausibility: speculative
         plausibilityNote: Speculative; in real history both powers gave up their medium-range missiles by treaty in 1987.
         outcomeText: >-
@@ -56,8 +56,8 @@ events:
         effects: { DEU.economy: 5, SUN.economy: 3, relations.SUN:USA: 5, relations.DEU:SUN: 5, world.nuclearRisk: -4, world.tension: -4 }
         setFlags: [germany_siberian_gas, german_corridor]
       - id: wool_and_windmills
-        label: Do without
-        description: Buy no gas from anyone who aims at us. Insulate the houses, and let the engineers think of something.
+        label: 'Refuse the gas and save energy instead'
+        description: 'Do not depend on a country that aims missiles at Germany. Insulate houses, and develop other sources.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -103,8 +103,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: go_out_with_tea
-        label: Go out to them with tea
-        description: Send two old ministers without guards, and ask what the newspapers should write.
+        label: 'Talk to the students on the square'
+        description: 'Send two respected ministers without guards, and ask what the students want to read in the newspapers.'
         plausibility: speculative
         plausibilityNote: Speculative; the party leader Zhao Ziyang did go out to the students in May 1989, when it was too late.
         outcomeText: >-
@@ -112,8 +112,8 @@ events:
         effects: { CHN.freedom: 14, CHN.stability: 4, relations.CHN:USA: 6, world.tension: -3 }
         setFlags: [china_letters_page]
       - id: wait_for_exams
-        label: Wait for the examinations
-        description: Promise a commission, and let June do the rest.
+        label: 'Wait until the protest dies down'
+        description: 'Promise a commission, and count on the students going home for their examinations in June.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -165,8 +165,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: divide_the_furniture
-        label: Divide the furniture
-        description: Let the Slovenes go, item by item, and offer the others a new treaty.
+        label: 'Negotiate Slovenia''s departure'
+        description: 'Let the Slovenes leave peacefully, divide the common property, and offer the other republics a new treaty.'
         plausibility: speculative
         plausibilityNote: Speculative; Slovenia's own war of independence in 1991 lasted ten days.
         outcomeText: >-
@@ -174,8 +174,8 @@ events:
         effects: { YUG.stability: 4, YUG.economy: -4, world.tension: -1 }
         setFlags: [yugoslav_loose_federation_talks]
       - id: raise_the_rent
-        label: Offer them their own money
-        description: Halve what the rich republics pay, let each keep its own schools and police, and let Slovenia have the name of a state.
+        label: 'Offer Slovenia far more autonomy'
+        description: 'Halve what the rich republics pay to the others, and let each run its own schools and police, if Slovenia stays.'
         plausibility: speculative
         plausibilityNote: Speculative; a loose federation was proposed in 1990 and failed.
         outcomeText: >-
@@ -183,8 +183,8 @@ events:
         effects: { YUG.stability: 6, YUG.economy: 2, YUG.freedom: 4, world.tension: -1 }
         setFlags: [yugoslav_loose_federation_talks]
       - id: answer_with_tanks
-        label: Answer with tanks
-        description: Close Slovenia's borders and arrest whoever signed the letter.
+        label: 'Stop Slovenia by force'
+        description: 'Close its borders with the army, and arrest whoever signed the letter.'
         plausibility: speculative
         plausibilityNote: Speculative in this world; the Yugoslav army did move against Slovenia in June 1991.
         outcomeText: >-
@@ -237,8 +237,8 @@ events:
         later:
           - { in: 4m, effects: { DDR.freedom: 40, DDR.alignmentStrength: -30 }, setCountry: { DDR: { government: democracy } } }
       - id: stop_the_stamps
-        label: Stop the holidays
-        description: Close the border with Czechoslovakia from tonight, and send the police to the marches.
+        label: 'Close the border with Czechoslovakia'
+        description: 'Stop all travel there from tonight, and send the police to the marches.'
         plausibility: speculative
         plausibilityNote: Speculative in this world; in real history East Germany sealed that border in the autumn of 1989 and reopened it on 1 November.
         outcomeText: >-
@@ -246,8 +246,8 @@ events:
         effects: { DDR.freedom: -8, DDR.stability: -18, world.tension: 3 }
         setFlags: [gdr_borders_sealed]
       - id: a_train_every_hour
-        label: 'Lay on trains'
-        description: 'Let everybody who wants to leave go through Prague, with a ticket and without coming back.'
+        label: 'Let people leave for good through Prague'
+        description: 'Lay on trains for everybody who wants to go, but let nobody come back.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; in history special trains did take people from the embassy in Prague to the West.'
         outcomeText: >-

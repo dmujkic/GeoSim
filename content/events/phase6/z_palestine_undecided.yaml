@@ -54,8 +54,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by three independent readers (real history, the world itself, fairness) that saw only the drafts, the guidelines, the sources and the game; the rewritten texts were read again by all three. See docs/research/living-events-fact-check.md (0.30.0).' }
     options:
       - id: name_the_day
-        label: 'Name the day'
-        description: 'The mission ends in the summer of 1993, whatever happens. Until then the two peoples have time.'
+        label: 'Set a date for the end of UN rule'
+        description: 'The mission ends in the summer of 1993, whatever happens. Until then the two peoples can agree.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -76,8 +76,8 @@ events:
         effects: { ISR.stability: 4, ISR.freedom: -8, ISR.economy: -1, USA.stability: -2, relations.EGY:USA: -5, world.tension: 1 }
         setFlags: [palestine_songs_forbidden]
       - id: hand_over_the_offices
-        label: 'Hand over the offices'
-        description: 'From January the offices belong to those who live there: the taxes, the courts, and the police wherever it is still foreign. The soldiers stay at the borders.'
+        label: 'Hand the administration over now'
+        description: 'From January Arabs and Jews run the taxes, the courts and all of the police themselves. UN soldiers stay only at the borders.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

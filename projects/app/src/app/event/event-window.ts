@@ -109,8 +109,8 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
             @if (!isOpen(option)) {
               <p class="closed" [id]="'closed-' + option.id">Not possible in your world: {{ option.unavailableNote }}</p>
             }
+            <p class="option-desc"><app-linked-text [text]="option.description" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
             @if (expanded()) {
-              <p class="option-desc"><app-linked-text [text]="option.description" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
               @if (!hintsGiveAway() && option.proposedBy; as proposedBy) {
                 <p class="proposed">Proposed by <app-linked-text [text]="proposedBy" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
               }

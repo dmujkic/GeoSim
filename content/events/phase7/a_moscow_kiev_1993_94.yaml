@@ -75,8 +75,8 @@ events:
         effects: { SUN.stability: -3, SUN.freedom: 8, SUN.economy: -3, relations.SUN:USA: -2 }
         setFlags: [russia_double_elections]
       - id: withdraw_decree
-        label: Withdraw the decree
-        description: Accept the court's ruling, put things back as they were, and start talking again.
+        label: 'Withdraw the decree and negotiate'
+        description: 'Accept the court''s ruling, let parliament meet again, and resume talks.'
         plausibility: speculative
         plausibilityNote: >-
           Speculative. The Constitutional Court ruled that the decree broke the constitution, but Yeltsin did not take it back.

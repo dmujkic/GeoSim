@@ -97,8 +97,8 @@ events:
         effects: { PAK.freedom: -8, PAK.stability: 3, relations.PAK:USA: -4 }
         setFlags: [pakistan_martial_law_1988]
       - id: a_year_for_the_judges
-        label: 'Give the judges a year'
-        description: 'Let the highest court govern, hold trials for corruption first, and elections afterwards.'
+        label: 'Let judges govern for a year'
+        description: 'The highest court rules first, tries corrupt politicians, and holds elections afterwards.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the army chief did leave the government to civilians within hours.'
         outcomeText: >-
@@ -244,7 +244,7 @@ events:
         effects: { CHL.stability: -8, CHL.freedom: -8, CHL.economy: -3, relations.CHL:USA: -15, world.tension: 1 }
         setFlags: [chile_plebiscite_annulled]
       - id: he_goes_tonight
-        label: 'Accept it, and send him home'
+        label: 'Accept the result, and make Pinochet leave the army too'
         description: 'Recognise the No, and tell Pinochet that he is to give up the army as well.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the commanders accepted the result, and Pinochet stayed head of the army until 1998.'

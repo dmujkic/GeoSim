@@ -91,8 +91,8 @@ events:
         later:
           - { in: 26m, addCasualties: { bosnian_war: 40000 }, endWar: bosnian_war, effects: { BIH.stability: 6 } }
       - id: hold_gorazde
-        label: Draw a line around what is left
-        description: Reinforce Goražde and Sarajevo, threaten air strikes if they are attacked, and go no further.
+        label: 'Defend only the remaining safe areas'
+        description: 'Reinforce Goražde and Sarajevo, threaten air strikes if they are attacked, and go no further.'
         proposedBy: Governments that wanted to protect the remaining safe areas
         plausibility: real
         plausibilityNote: The British defence secretary set out reinforcement, withdrawal and air power as the choices for Goražde on 19 July.
@@ -266,8 +266,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: invite_three
-        label: Invite three
-        description: Ask Poland, Hungary and Prague to join, and leave the door open for others.
+        label: 'Invite Poland, Hungary and the Czechs'
+        description: 'Offer them membership now, and leave the door open for others.'
         proposedBy: President Clinton
         historical: true
         plausibility: real
@@ -290,8 +290,8 @@ events:
         effects: { POL.stability: -4, HUN.stability: -2, relations.POL:USA: -15, relations.SUN:USA: 12, world.tension: -3 }
         setFlags: [nato_partnership_only]
       - id: invite_five
-        label: Invite five
-        description: Take in Romania and Slovenia as well, as the southern allies ask.
+        label: 'Invite five countries'
+        description: 'Take in Romania and Slovenia too, as the southern allies ask.'
         proposedBy: France, for Romania, and Italy, for Slovenia
         plausibility: real
         plausibilityNote: Both were considered in 1997, each with the backing of a leading member; the allies did not agree.

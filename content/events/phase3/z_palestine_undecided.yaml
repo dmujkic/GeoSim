@@ -63,7 +63,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by three independent readers (real history, the world itself, fairness) that saw only the drafts, the guidelines, the sources and the game; the rewritten texts were read again by all three. See docs/research/living-events-fact-check.md (0.30.0).' }
     options:
       - id: cantons
-        label: 'A federation of districts'
+        label: 'Divide Palestine into self-governing districts'
         description: 'Eleven districts with their own schools and police, and a small council above them.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; a minority of the committee proposed a federation in 1947.'
@@ -76,8 +76,8 @@ events:
         effects: { ISR.stability: 2, ISR.freedom: 5, ISR.economy: 1, USA.economy: -1, world.tension: 0 }
         setFlags: [palestine_districts]
       - id: equal_seats
-        label: 'One parliament, with equal seats'
-        description: 'Sixty Arabs and sixty Jews, whatever the census says, and no law without a majority in both halves.'
+        label: 'Give Arabs and Jews equal seats in parliament'
+        description: 'Sixty seats each, whatever the census says, and no law without a majority on both sides.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the party Ihud argued for equal political shares, whatever the numbers.'
         outcomeText: >-
@@ -89,8 +89,8 @@ events:
         setFlags: [palestine_equal_seats]
         setCountry: { ISR: { government: parliament under a mandate of the United Nations } }
       - id: governor_stays
-        label: 'Find a new governor'
-        description: 'Neither people wants what the other one can accept. Ten more years, more schools, and fewer promises.'
+        label: 'Continue the UN''s rule for ten years'
+        description: 'Neither people accepts what the other wants. Appoint a new governor, build schools, and postpone self-government.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

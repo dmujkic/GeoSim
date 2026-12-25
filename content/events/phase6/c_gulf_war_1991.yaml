@@ -119,8 +119,8 @@ events:
         effects: { world.tension: 2, USA.stability: -6, IRQ.economy: -8, relations.IRQ:USA: -5 }
         setFlags: [kuwait_occupied]
       - id: one_last_paper
-        label: 'One last paper from Paris'
-        description: 'Take up the French plan: Iraq begins to leave, and a conference about the whole Middle East follows.'
+        label: 'Try France''s peace plan first'
+        description: 'If Iraq begins to leave Kuwait, a conference about the whole Middle East follows.'
         plausibility: real
         plausibilityNote: 'France did put forward such a plan on the last day before the deadline; Washington and London rejected it.'
         outcomeText: >-

@@ -71,8 +71,8 @@ events:
         startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 80000 }
         setFlags: [paris_accords, paris_rejected_by_saigon]
       - id: council_in_saigon
-        label: 'Sign, and share a table in Saigon'
-        description: 'Accept the agreement, and really set up the council with the Viet Cong and the neutralists that it describes.'
+        label: 'Sign, and share power with the Viet Cong'
+        description: 'Accept the agreement, and really set up the joint council that it describes.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the agreement provided for such a council of reconciliation, but the fighting went on almost at once.'
         outcomeText: >-
@@ -167,8 +167,8 @@ events:
         setFlags: [chile_junta_distanced]
         setCountry: { CHL: { government: military junta, alignment: west, alignmentStrength: 40 } }
       - id: open_the_gates
-        label: 'Stop the money, open the gates'
-        description: 'Give the junta no aid, and let people who are hunted into the American embassy.'
+        label: 'Refuse aid and shelter the hunted'
+        description: 'Give the junta no money, and let people who are being hunted into the American embassy.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Washington in fact raised its credits to the junta. It was Sweden''s ambassador, Harald Edelstam, who helped more than a thousand people to escape.'
         outcomeText: >-

@@ -237,8 +237,8 @@ events:
         effects: { world.tension: 2, SUN.economy: -3, relations.DEU:SUN: -10, relations.SUN:USA: -5 }
         setFlags: [germany_neutrality_demanded]
       - id: get_it_in_writing
-        label: 'Let it, but get it in writing'
-        description: 'Accept a united Germany in NATO, if the West signs that the alliance will not grow any further to the east.'
+        label: 'Accept NATO, if it never expands further east'
+        description: 'Agree to a united Germany in the alliance, and have the West sign a promise not to take in more eastern countries.'
         plausibility: speculative
         plausibilityNote: 'Speculative; people still argue about what was said in 1990 about growth to the east, but nothing of the kind was signed.'
         outcomeText: >-

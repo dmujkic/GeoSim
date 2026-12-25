@@ -101,7 +101,7 @@ events:
         setFlags: [grishin_leader]
         clearFlags: [brezhnev_leader]
       - id: gorbachev_on_a_leash
-        label: 'Choose Gorbachev, and tie his hands'
+        label: 'Choose Gorbachev, but limit his power'
         description: 'Give him the title, and let three older members sign every important decision with him.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the older members of the Politburo chose him without such conditions.'
@@ -168,8 +168,8 @@ events:
         later:
           - { in: 6m, setFlags: [gorbachev_leader], clearFlags: [grishin_leader], effects: { world.tension: -2, SUN.stability: 2 } }
       - id: markets_and_silence
-        label: 'Allow small markets'
-        description: 'Let farmers and shopkeepers earn money as in China, and let nobody write about it.'
+        label: 'Allow private farms and shops'
+        description: 'Let people earn money as in China, but permit no political freedom and no public debate.'
         plausibility: speculative
         plausibilityNote: 'Speculative; it was the path that China had taken since 1978.'
         outcomeText: >-

@@ -82,8 +82,8 @@ events:
         effects: { POL.stability: -10, POL.economy: -3, POL.freedom: -3, relations.POL:USA: -5, world.tension: 1 }
         setFlags: [solidarity_kept_banned]
       - id: without_two_of_them
-        label: 'Talk, but not with everybody'
-        description: 'Sit down with Solidarity, if it leaves its two most hated advisers at home.'
+        label: 'Talk to Solidarity, but exclude two advisers'
+        description: 'Sit down with the union, if it leaves its two advisers whom the party hates most at home.'
         plausibility: speculative
         plausibilityNote: 'Speculative for these weeks; Jacek Kuroń and Adam Michnik, two of the party''s oldest opponents, did sit at the table.'
         outcomeText: >-
@@ -156,7 +156,7 @@ events:
         effects: { POL.economy: 3, POL.stability: -5, POL.freedom: 3 }
         setFlags: [poland_reform_from_above]
       - id: a_third_of_the_seats
-        label: 'A third of the seats'
+        label: 'Allow free elections for a third of the seats'
         description: 'Let everyone stand for a third of parliament, and keep the rest for the party and its friends.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; the Round Table agreed on such a vote in history.'

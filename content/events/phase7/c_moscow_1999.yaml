@@ -84,8 +84,8 @@ events:
         effects: { SUN.stability: 12, SUN.freedom: -6, SUN.economy: 3, SUN.military: 2, relations.SUN:USA: -2, world.tension: 1 }
         setFlags: [putin_president]
       - id: aksyonenko
-        label: Name Nikolai Aksyonenko
-        description: Put a railwayman, now first deputy prime minister, in the prime minister's chair, and make him the heir.
+        label: 'Name Nikolai Aksyonenko'
+        description: 'Make the first deputy prime minister, a former railway manager, prime minister and heir.'
         proposedBy: People close to Yeltsin in May 1999, by some accounts, among them his daughter Tatyana Dyachenko
         plausibility: real
         plausibilityNote: Yeltsin considered Aksyonenko for prime minister in May 1999, and he was rumoured to be the heir. By the same accounts Anatoly Chubais and his allies opposed him.
@@ -175,7 +175,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: reformer
-        label: A reformer from the republics
+        label: 'Choose a reformer from the republics'
         description: Back someone who has governed a republic well, and let the centre become smaller.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -184,7 +184,7 @@ events:
         effects: { SUN.stability: 5, SUN.freedom: 10, SUN.economy: 5, SUN.military: -8, relations.SUN:USA: 12, world.tension: -4 }
         setFlags: [union_reformer_1999]
       - id: general
-        label: A general
+        label: 'Choose a general'
         description: Back a soldier whom the people trust, and give him a free hand against crime and separatists.
         plausibility: speculative
         plausibilityNote: Speculative; a retired general came third in Russia's election of 1996.
@@ -193,7 +193,7 @@ events:
         effects: { SUN.stability: 8, SUN.freedom: -8, SUN.military: 6, relations.SUN:USA: -10, world.tension: 4 }
         setFlags: [union_general_1999]
       - id: policeman
-        label: A man from the security service
+        label: 'Choose a man from the secret service'
         description: Back someone who knows everybody's files and owes his rise to the leader.
         plausibility: speculative
         plausibilityNote: Speculative; in real history Yeltsin chose a former head of the security service as his heir.

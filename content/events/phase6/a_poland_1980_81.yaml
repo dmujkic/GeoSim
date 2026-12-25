@@ -90,8 +90,8 @@ events:
         setFlags: [gdansk_crushed_1980]
         later: [{ in: 10m, effects: { POL.stability: 5 } }]
       - id: money_not_a_union
-        label: 'Raise their pay'
-        description: 'Give the strikers everything that costs money, and nothing that is called free.'
+        label: 'Offer higher wages, but no free union'
+        description: 'Meet every demand that costs money, and none that gives up the party''s control.'
         plausibility: real
         plausibilityNote: 'The first offers to the strikers were of this kind, and a raise in pay nearly ended the strike in August.'
         outcomeText: >-
@@ -190,8 +190,8 @@ events:
         effects: { POL.freedom: 5, POL.stability: -8, POL.economy: -5, world.tension: 2, relations.POL:SUN: -15, relations.SUN:USA: -3 }
         setFlags: [poland_national_accord]
       - id: a_winter_without_strikes
-        label: 'A winter without strikes'
-        description: 'Ask parliament and Solidarity for ninety days without strikes, and share out the food together meanwhile.'
+        label: 'Agree on ninety days without strikes'
+        description: 'Ask parliament and Solidarity for a truce, and let both distribute the scarce food together.'
         plausibility: speculative
         plausibilityNote: 'Speculative in December; earlier in the year Jaruzelski had asked for three months without strikes, and they had not lasted.'
         outcomeText: >-

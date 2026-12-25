@@ -43,8 +43,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; see docs/research/phase7-fact-check.md." }
     options:
       - id: thank_and_part
-        label: Thank them, and let them go
-        description: Agree on a timetable, and ask China to pull its divisions back from the border as well.
+        label: 'Ask the American troops to leave'
+        description: 'Agree on a timetable, and ask China to pull its divisions back from the border as well.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -61,8 +61,8 @@ events:
         effects: { KOR.stability: 3, KOR.economy: 1, relations.CHN:KOR: 8, world.tension: -1 }
         setFlags: [korea_americans_moved]
       - id: stay_on_river
-        label: 'Keep them in the north'
-        description: Tell China that nothing changes as long as its army is as large as it is.
+        label: 'Keep them at the Chinese border'
+        description: 'Tell China that nothing changes as long as its army there is as large as it is.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -106,8 +106,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; see docs/research/phase7-fact-check.md." }
     options:
       - id: vote_together
-        label: One election, forty-six years late
-        description: Hold the vote in both halves that was meant for 1948, under the eyes of the UN.
+        label: 'Hold one election in both halves'
+        description: 'Let all Koreans vote together under the eyes of the UN, as was planned for 1948.'
         plausibility: speculative
         plausibilityNote: Speculative; the UN had wanted elections in the whole of Korea in 1948.
         outcomeText: >-
@@ -115,8 +115,8 @@ events:
         effects: { KOR.stability: 3, KOR.freedom: 10, PRK.freedom: 15, PRK.economy: 4, relations.KOR:PRK: 40, world.tension: -5 }
         setFlags: [korea_voted_together]
       - id: open_gates
-        label: Open ten gates in the line
-        description: Let families, traders and grain through, and leave the great question for later.
+        label: 'Open the border for people and trade'
+        description: 'Set up ten crossings for families, traders and grain, and leave reunification for later.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -322,8 +322,8 @@ events:
         effects: { COD.stability: 1, COD.freedom: 2, RWA.stability: 6, world.tension: -1 }
         setFlags: [goma_camps_cleared]
       - id: let_rwanda
-        label: Let Rwanda's army in for a month
-        description: Agree on a zone and a date, and look away.
+        label: 'Let Rwanda''s army into the camps'
+        description: 'Agree on an area and a date, and do not look closely at what it does there.'
         plausibility: speculative
         plausibilityNote: Speculative; in real history Rwanda's army came without being asked.
         outcomeText: >-
@@ -490,8 +490,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; see docs/research/phase7-fact-check.md." }
     options:
       - id: coalition
-        label: Gather whoever is willing
-        description: Bomb with Britain, France and Italy until Belgrade pulls out, whatever the UN says.
+        label: 'Bomb Serbia with willing allies'
+        description: 'Strike with Britain, France and Italy until Belgrade pulls out of Kosovo, without the UN''s approval.'
         plausibility: speculative
         plausibilityNote: Speculative; it is close to what NATO did in real history.
         outcomeText: >-
@@ -517,8 +517,8 @@ events:
         effects: { YUG.stability: -4, YUG.freedom: -4, relations.SUN:USA: 6, relations.USA:YUG: -10, world.tension: 2 }
         setFlags: [kosovo_talks_only]
       - id: open_doors
-        label: Take the people in
-        description: Send no soldiers, and fly out every Albanian who wants to leave.
+        label: 'Take the refugees in'
+        description: 'Send no soldiers, and fly out every Albanian who wants to leave.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -561,8 +561,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; see docs/research/phase7-fact-check.md." }
     options:
       - id: ships_and_vote
-        label: Send ships, and cheer the vote
-        description: Put the fleet between the island and the mainland, and congratulate whoever wins.
+        label: 'Protect the vote with warships'
+        description: 'Put the fleet between the island and the mainland, and congratulate whoever wins.'
         plausibility: speculative
         plausibilityNote: Speculative; in real history Washington sent ships to an island that it did not officially recognise.
         outcomeText: >-
@@ -570,8 +570,8 @@ events:
         effects: { TWN.freedom: 8, TWN.stability: 2, relations.TWN:USA: 10, relations.CHN:USA: -15, world.tension: 4 }
         setFlags: [taiwan_vote_guarded]
       - id: old_fiction
-        label: Ask Taipei to wait
-        description: Persuade the government to put off the vote, so that nobody has to say out loud what Taiwan is.
+        label: 'Ask Taiwan to postpone the vote'
+        description: 'Persuade its government to wait, so that nobody has to say openly whether Taiwan is a country.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

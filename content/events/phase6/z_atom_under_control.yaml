@@ -56,8 +56,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: ring_moscow
-        label: 'Ring up Moscow'
-        description: 'Tell Andropov where his regiment is, and that it will be shown the way.'
+        label: 'Inform Moscow by telephone'
+        description: 'Tell Andropov where his lost regiment is, and that it will be shown the way back.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -66,8 +66,8 @@ events:
         effects: { relations.SUN:USA: 10, world.tension: -5, USA.stability: -3 }
         setFlags: [fulda_moped]
       - id: raise_the_alert
-        label: 'Raise the alert'
-        description: 'Aircraft to the runways, bridges ready for blasting. Then one can still talk.'
+        label: 'Put the army on alert'
+        description: 'Get aircraft ready to start and bridges ready to be blown up, and then negotiate.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -79,8 +79,8 @@ events:
         setFlags: [werra_bridge]
         later: [{ in: 6m, effects: { world.tension: -5 } }]
       - id: take_the_regiment
-        label: 'Capture the regiment'
-        description: 'Ninety-four tanks on Western soil. Surround them, and negotiate afterwards.'
+        label: 'Capture the Soviet regiment'
+        description: 'Surround the ninety-four tanks on Western soil, and negotiate afterwards.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -137,8 +137,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: strike_the_bargain
-        label: 'Strike the bargain'
-        description: 'Half the tanks against half the soldiers, within five years, and inspectors in every barracks.'
+        label: 'Accept Moscow''s offer to halve the armies'
+        description: 'Moscow gives up half of its tanks and the West half of its soldiers within five years, with inspectors in every barracks.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -149,8 +149,8 @@ events:
         effects: { SUN.military: -12, SUN.economy: 5, SUN.stability: -3, USA.military: -8, USA.economy: 3, USA.stability: -2, DEU.stability: -3, relations.SUN:USA: 18, world.tension: -9 }
         setFlags: [tanks_halved_1986]
       - id: let_him_pay
-        label: 'Let him go on paying'
-        description: 'He offers because he must. In three years he will offer more.'
+        label: 'Reject the offer and wait'
+        description: 'Gorbachev offers it because his country is short of money. In three years he may offer more.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -160,8 +160,8 @@ events:
         effects: { SUN.economy: -6, SUN.stability: -6, USA.economy: -3, USA.military: 2, relations.SUN:USA: -6, world.tension: 2, USA.stability: 3 }
         setFlags: [gorbachev_went_home_empty]
       - id: only_their_tanks
-        label: 'Ask for the tanks alone'
-        description: 'They have twice as many. Let them come down to our number first, and then we shall see.'
+        label: 'Demand that Moscow cut its tanks first'
+        description: 'It has twice as many. Let it come down to the West''s number before anything else is discussed.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -223,7 +223,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: equal_numbers
-        label: 'Offer equal numbers'
+        label: 'Offer equal numbers of tanks'
         description: 'The same number of tanks on both sides, and inspectors to count them.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
@@ -234,8 +234,8 @@ events:
         effects: { SUN.military: -10, SUN.economy: 4, SUN.stability: -4, USA.military: -3, relations.SUN:USA: 14, world.tension: -7 }
         setFlags: [vienna_equal_numbers]
       - id: sell_the_garrisons
-        label: 'Let the allies pay'
-        description: 'The army stays. Whoever is protected by it pays for its bread.'
+        label: 'Make the allies pay for Soviet troops'
+        description: 'The army stays in Eastern Europe, and the countries where it is stationed cover the cost.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -245,8 +245,8 @@ events:
         effects: { SUN.economy: 5, SUN.military: 1, relations.SUN:USA: -3, world.tension: 2, DDR.economy: -3, DDR.stability: -3, POL.economy: -2, POL.stability: -4 }
         setFlags: [garrisons_paid_by_allies]
       - id: go_on_talking
-        label: 'Go on talking'
-        description: 'A delegation in Vienna costs less than a division. Offer nothing and stay polite.'
+        label: 'Continue the talks without offering anything'
+        description: 'A delegation in Vienna costs little. Stay polite, and change nothing.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

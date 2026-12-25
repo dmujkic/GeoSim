@@ -43,8 +43,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
     options:
       - id: twelve_trials
-        label: 'Judge them alone'
-        description: 'Hold trials of our own in Nuremberg, against doctors, judges, industrialists and generals.'
+        label: 'Hold further trials alone'
+        description: 'American judges try doctors, judges, industrialists and generals in Nuremberg.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what the United States did.'
@@ -55,8 +55,8 @@ events:
         effects: { DEU.stability: -1, relations.SUN:USA: -1 }
         setFlags: [nuremberg_twelve_trials]
       - id: one_more_together
-        label: 'One more trial together'
-        description: 'Put the industrialists before the court of all four powers, with the Russians on the bench.'
+        label: 'Hold one more trial with all four powers'
+        description: 'Put the industrialists before a joint court, with Soviet judges on the bench as well.'
         plausibility: speculative
         plausibilityNote: 'The four powers had planned further joint trials; this one never took place.'
         outcomeText: >-
@@ -66,8 +66,8 @@ events:
         effects: { DEU.stability: -2, DEU.economy: -2, USA.stability: -3, relations.SUN:USA: 8, world.tension: -2 }
         setFlags: [nuremberg_joint_trial]
       - id: german_courts
-        label: 'Let Germans judge Germans'
-        description: 'Hand over the files, and let German courts deal with German crimes.'
+        label: 'Leave further trials to German courts'
+        description: 'Hand over the files, and let Germans judge German crimes.'
         plausibility: speculative
         plausibilityNote: 'Speculative for 1946; German courts did take over most cases in the fifties.'
         outcomeText: >-
@@ -121,8 +121,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
     options:
       - id: declare_it
-        label: 'A declaration first'
-        description: 'Vote for the thirty articles now, and leave the treaty for later.'
+        label: 'Vote for the declaration only'
+        description: 'Adopt the thirty articles now as a statement that binds nobody, and leave a treaty for later.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what the United States did.'
@@ -133,8 +133,8 @@ events:
         effects: { world.tension: -1 }
         setFlags: [human_rights_declared]
       - id: bind_us
-        label: 'Bind us too'
-        description: 'Finish the treaty now and sign it together with the declaration, with a court to which people may turn against their own state.'
+        label: 'Sign a binding treaty with a court'
+        description: 'Finish the treaty now and sign it with the declaration, with a court to which people can take their own state.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Australia proposed a court, and Washington wanted the declaration first.'
         outcomeText: >-
@@ -143,8 +143,8 @@ events:
         effects: { USA.stability: -5, USA.freedom: 3, relations.SUN:USA: -4, relations.FRA:USA: 3 }
         setFlags: [human_rights_court]
       - id: leave_it_to_states
-        label: 'Leave it to the states'
-        description: 'Ask for more time. Every country has a constitution of its own, and nobody needs a world parliament.'
+        label: 'Leave human rights to each state'
+        description: 'Ask for more time. Every country has a constitution of its own, and should not be judged from outside.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in Washington there was a good deal of distrust of the project.'
         outcomeText: >-

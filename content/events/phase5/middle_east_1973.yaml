@@ -83,8 +83,8 @@ events:
         effects: { world.tension: 2, relations.EGY:USA: 5, ISR.stability: -10, relations.ISR:USA: -20 }
         setFlags: [yom_kippur_war, yom_kippur_no_airlift]
       - id: come_and_fetch_it
-        label: 'Let Israel fetch the weapons'
-        description: 'Give it what it asks for, but only in its own aircraft, with the numbers on the tails painted over.'
+        label: 'Give Israel weapons, if it fetches them itself'
+        description: 'Deliver what it asks for, but only in Israeli aircraft with painted-over markings, to keep America in the background.'
         plausibility: real
         plausibilityNote: 'In the first days Kissinger did let Israel''s airline fetch supplies from a naval base in Virginia.'
         outcomeText: >-
@@ -152,8 +152,8 @@ events:
         effects: { world.nuclearRisk: 4, world.tension: 2 }
         setFlags: [october_alert]
       - id: bread_for_the_army
-        label: 'Feed the surrounded army'
-        description: 'Answer Brezhnev by letter, call no alert, and make Israel let food and water through to the Egyptians in the Sinai.'
+        label: 'Get supplies to the surrounded Egyptians'
+        description: 'Answer Brezhnev by letter, call no alert, and make Israel let food and water through to the army in the Sinai.'
         plausibility: speculative
         plausibilityNote: 'Speculative without the alert; in history Washington did both, and Kissinger told Israel that destroying the surrounded army was no option.'
         outcomeText: >-
@@ -238,8 +238,8 @@ events:
         effects: { USA.economy: -10, GBR.economy: -4, FRA.economy: -4, JPN.economy: -6, world.tension: 1, relations.ISR:USA: 5 }
         setFlags: [consumers_front]
       - id: ration_it
-        label: 'Ration the petrol'
-        description: 'So many gallons a week for everyone, with coupons, until the tankers come again.'
+        label: 'Ration petrol'
+        description: 'A fixed number of gallons a week for everyone, with coupons, until the tankers come again.'
         plausibility: real
         plausibilityNote: 'Rationing was prepared, and the coupons were printed; they were never used.'
         outcomeText: >-

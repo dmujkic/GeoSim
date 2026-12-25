@@ -35,7 +35,7 @@ events:
         effects: { world.nuclearRisk: -10, world.tension: -2, relations.SUN:USA: 5, USA.economy: -1 }
         setFlags: [loose_warheads_bought]
       - id: close_borders
-        label: Close the borders and threaten
+        label: 'Threaten states that lose nuclear material'
         description: Announce that whoever lets a bomb out will be treated as if he had used it.
         plausibility: speculative
         plausibilityNote: Speculative.
@@ -103,8 +103,8 @@ events:
         effects: { SUN.stability: 5, SUN.freedom: -7, SUN.economy: 1, SUN.military: -3, world.tension: 3, world.nuclearRisk: 1 }
         setFlags: [republics_occupied]
       - id: let_them_vote
-        label: 'Let them vote, and speak there'
-        description: 'Allow the ballot, and send the best speaker in Moscow to Kazan to argue against it.'
+        label: 'Allow the vote, and campaign against leaving'
+        description: 'Let Tatarstan hold its ballot, and send Moscow''s best speaker to Kazan.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; Tatarstan did hold such a vote in 1992, and a treaty with Moscow followed in 1994.'
         outcomeText: >-

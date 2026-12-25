@@ -53,8 +53,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
     options:
       - id: help_the_moderates
-        label: 'Help the moderates'
-        description: 'Send credit and wheat, talk to Soares, and wait for the election.'
+        label: 'Support the democratic parties'
+        description: 'Send credit and wheat, back the socialist Mário Soares, and wait for the election.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is the line that Ambassador Carlucci won Washington over to.'
@@ -65,8 +65,8 @@ events:
         effects: { USA.stability: 0, world.tension: -1 }
         setFlags: [portugal_helped]
       - id: write_it_off
-        label: 'Write it off'
-        description: 'Shut Portugal out of NATO''s secrets and stop all aid. The others will see what comes of it.'
+        label: 'Isolate Portugal'
+        description: 'Shut it out of NATO''s secrets, and stop all aid, as a warning to others.'
         plausibility: speculative
         plausibilityNote: 'Some in Washington thought that a Communist Portugal would frighten the rest of Europe enough.'
         outcomeText: >-
@@ -77,8 +77,8 @@ events:
         effects: { USA.stability: 1, relations.SUN:USA: -5, relations.FRA:USA: -4, relations.DEU:USA: -4, world.tension: 4 }
         setFlags: [portugal_written_off]
       - id: back_the_generals
-        label: 'Back a general'
-        description: 'General Spínola has fled to Spain and offers to come back, if somebody pays for the lorries.'
+        label: 'Support a coup by General Spínola'
+        description: 'He has fled to Spain, and offers to come back if somebody pays for his troops.'
         plausibility: speculative
         plausibilityNote: 'Spínola did lead a right-wing movement from exile; Washington did not back it.'
         outcomeText: >-
@@ -136,8 +136,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
     options:
       - id: be_quick
-        label: 'Tell him to be quick'
-        description: 'We wish you success. Whatever has to be done should be done before Congress takes an interest.'
+        label: 'Tell him to finish quickly'
+        description: 'Wish the generals success, and advise them to do what they must before Congress takes an interest.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what the minutes of the talk and later reports show.'
@@ -148,8 +148,8 @@ events:
         effects: { USA.stability: -1 }
         setFlags: [argentina_green_light]
       - id: say_it_in_public
-        label: 'Say it in public'
-        description: 'Name the disappeared before the assembled ministers, and stop the arms at once.'
+        label: 'Condemn the disappearances in public'
+        description: 'Speak of the kidnapped before the assembled ministers, and stop all arms sales at once.'
         plausibility: speculative
         plausibilityNote: 'Speculative for 1976; President Carter cut the military aid in 1977.'
         outcomeText: >-
@@ -159,8 +159,8 @@ events:
         effects: { USA.stability: 2, relations.SUN:USA: -2, world.tension: 0 }
         setFlags: [argentina_named_in_public]
       - id: ask_for_the_list
-        label: 'Ask for a list'
-        description: 'No speech. For each shipment of arms ask privately for names, and for people alive.'
+        label: 'Trade arms for prisoners in private'
+        description: 'Make no speech. For each shipment of weapons, demand names and the release of people alive.'
         plausibility: speculative
         plausibilityNote: 'Speculative; it is roughly what Ambassador Hill was trying to do.'
         outcomeText: >-
@@ -229,7 +229,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
     options:
       - id: arms_only
-        label: 'Stop the arms'
+        label: 'Ban arms sales to South Africa'
         description: 'Make the embargo on weapons binding for every state, and leave trade alone.'
         historical: true
         plausibility: real
@@ -241,8 +241,8 @@ events:
         effects: { USA.stability: 0, world.tension: 0 }
         setFlags: [south_africa_arms_embargo]
       - id: trade_as_well
-        label: 'Stop the trade as well'
-        description: 'No loans, no oil, no new factories, until the bans are lifted.'
+        label: 'Ban arms and trade'
+        description: 'Stop loans, oil and new factories as well, until South Africa lifts its bans on black organisations.'
         plausibility: speculative
         plausibilityNote: 'The African states asked for this; Washington, London and Paris refused.'
         outcomeText: >-
@@ -250,8 +250,8 @@ events:
         effects: { USA.economy: -2, USA.stability: -2, GBR.economy: -3, relations.GBR:USA: -6, relations.SUN:USA: 1 }
         setFlags: [south_africa_trade_stopped]
       - id: talk_to_vorster
-        label: 'Talk to Vorster'
-        description: 'No binding embargo. Whoever does business with him can also ask him for something.'
+        label: 'Negotiate with South Africa''s government'
+        description: 'Oppose a binding embargo, and use business ties to ask Prime Minister Vorster for concessions.'
         plausibility: speculative
         plausibilityNote: 'Roughly the line of Nixon and Ford, and of Reagan after Carter; Washington had limited arms sales itself since 1963.'
         outcomeText: >-
@@ -305,8 +305,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.35.0)." }
     options:
       - id: march_in
-        label: 'March to Phnom Penh'
-        description: 'Overthrow the Khmer Rouge, and set up a government that is a friend of Vietnam.'
+        label: 'Invade and overthrow the Khmer Rouge'
+        description: 'March to Phnom Penh, and set up a government that is friendly to Vietnam.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Vietnam did.'
@@ -328,8 +328,8 @@ events:
         effects: { VNM.economy: 1, VNM.stability: 2, relations.CHN:VNM: 6, world.tension: 0 }
         setFlags: [khmer_rouge_left_alone]
       - id: ask_the_world
-        label: 'Bring them before the UN'
-        description: 'Take the refugees to New York, let them speak, and ask for a force under a blue flag.'
+        label: 'Accuse the Khmer Rouge before the UN'
+        description: 'Let refugees speak in New York, and ask for a UN force.'
         plausibility: speculative
         plausibilityNote: 'Speculative; hardly any government wanted to listen to Vietnam at that time.'
         outcomeText: >-
@@ -379,8 +379,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: strike_anyway
-        label: 'Strike all the same'
-        description: 'Cross the border, take three towns, and leave them again after a month.'
+        label: 'Attack Vietnam all the same'
+        description: 'Cross the border, take three towns, and withdraw after a month.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history China did this over Cambodia as well.'
         outcomeText: >-
@@ -390,8 +390,8 @@ events:
         effects: { CHN.military: -2, VNM.stability: -4, relations.CHN:VNM: -20, relations.SUN:VNM: 5, relations.CHN:SUN: -5, world.tension: 3 }
         setFlags: [china_struck_over_minority_1979]
       - id: open_the_border
-        label: 'Open the border'
-        description: 'Whoever comes gets a house, a field and papers. The world is to see the pictures.'
+        label: 'Take the refugees in'
+        description: 'Give everybody who comes a house, a field and papers, and show the world the pictures.'
         plausibility: speculative
         plausibilityNote: 'Speculative as the whole answer; China did settle about a quarter of a million of them on state farms.'
         outcomeText: >-
@@ -401,8 +401,8 @@ events:
         effects: { CHN.economy: -2, CHN.stability: 1, VNM.economy: -5, relations.CHN:USA: 5, world.tension: -1 }
         setFlags: [china_took_them_in_1979]
       - id: islands_for_people
-        label: 'Talk about everything'
-        description: 'The border, the islands, the minority and the treaty with Moscow: one table, no conditions.'
+        label: 'Offer Vietnam talks about everything'
+        description: 'Discuss the border, the islands, the minority and the treaty with Moscow at one table, without conditions.'
         plausibility: speculative
         plausibilityNote: 'Speculative; talks between the two broke down in 1978.'
         outcomeText: >-

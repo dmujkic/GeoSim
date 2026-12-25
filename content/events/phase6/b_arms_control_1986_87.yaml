@@ -92,8 +92,8 @@ events:
         later:
           - { in: 14m, setFlags: [inf_treaty], effects: { world.tension: -3, world.nuclearRisk: -3 } }
       - id: open_the_laboratory
-        label: 'Open the laboratory to them'
-        description: 'Keep the missile defence, and invite Soviet scientists into it, from the first day and in writing.'
+        label: 'Share the missile defence with Moscow'
+        description: 'Go on building it, and invite Soviet scientists to take part from the first day.'
         plausibility: real
         plausibilityNote: 'At Reykjavík Reagan did offer to share the defence; Gorbachev answered that America would not even share milking machines.'
         outcomeText: >-
@@ -197,8 +197,8 @@ events:
         effects: { world.tension: 1, relations.SUN:USA: -3 }
         setFlags: [inf_package_kept]
       - id: a_hundred_each
-        label: 'A hundred for each side'
-        description: 'Offer a separate treaty that leaves both sides a hundred warheads, theirs in Alaska and ours in Siberia.'
+        label: 'Allow each side a hundred missiles'
+        description: 'Offer a separate treaty that leaves both sides a hundred warheads, the American ones in Alaska and the Soviet ones in Siberia.'
         plausibility: real
         plausibilityNote: 'At Reykjavík both sides had agreed in principle on a hundred such warheads each.'
         outcomeText: >-

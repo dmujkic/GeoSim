@@ -409,8 +409,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only these drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (thin worlds)." }
     options:
       - id: iron_hand
-        label: A hard man and a state of emergency
-        description: Choose a hardliner, send troops into the Baltic capitals and ban strikes across the Union.
+        label: 'Choose a hardliner and declare a state of emergency'
+        description: 'Send troops into the Baltic capitals, and ban strikes across the Union.'
         plausibility: speculative
         plausibilityNote: Speculative; in real history Soviet troops used force in Lithuania and Latvia in January 1991, and hardliners tried a coup in August.
         outcomeText: >-
@@ -419,8 +419,8 @@ events:
         effects: { world.tension: 2, SUN.stability: -4, SUN.freedom: -8, SUN.economy: -3, relations.SUN:USA: -10 }
         setFlags: [union_held_by_force_1991]
       - id: new_treaty
-        label: A younger leader and a new union treaty
-        description: Hand over to a younger man who offers the republics far more power in a looser, renewed Union.
+        label: 'Choose a reformer and offer a looser Union'
+        description: 'Hand over to a younger man who gives the republics far more power in a new treaty.'
         plausibility: speculative
         plausibilityNote: Speculative; it resembles the New Union Treaty prepared in real history in 1991.
         outcomeText: >-

@@ -98,8 +98,8 @@ events:
         setFlags: [angola_independent, angola_stayed_out]
         setCountry: { AGO: { government: MPLA one-party state, alignment: east, alignmentStrength: 45 } }
       - id: nobody_sends_arms
-        label: 'Ask everyone to send no weapons'
-        description: 'Send none, and work with the Africans and the Portuguese for a stop to all deliveries, Soviet and South African ones too.'
+        label: 'Propose an arms embargo for everybody'
+        description: 'Send no weapons, and work with African states and Portugal to stop Soviet and South African deliveries too.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this form; American diplomats did propose a campaign against Soviet arms for the MPLA, and the President decided against it.'
         outcomeText: >-
@@ -171,7 +171,7 @@ events:
         effects: { USA.stability: 1, world.tension: 2 }
         setFlags: [canal_zone_kept]
       - id: run_it_together
-        label: 'Run it together'
+        label: 'Run the canal jointly with Panama'
         description: 'Give Panama its flag and half of the board, and set no date for leaving.'
         plausibility: speculative
         plausibilityNote: 'Speculative for Carter; an earlier treaty of 1967 had failed in Panama, and General Torrijos rejected it.'
@@ -257,8 +257,8 @@ events:
           - if: { flag: atom_under_control }
             outcomeText: 'An American carrier group steams into the Indian Ocean. The Ethiopians and their Cuban allies retake the Ogaden and stop at the Somali border, exactly on the line. Moscow says that this had always been the plan, and nobody can prove the opposite. The talks on troops in Vienna lose half a year.'
       - id: arm_siad
-        label: 'Arm the Somalis'
-        description: 'Forget who began, and send President Siad Barre rifles and radar as soon as his army is back behind the border.'
+        label: 'Arm Somalia'
+        description: 'Overlook that Somalia began the war, and send President Siad Barre rifles and radar as soon as his army is back behind the border.'
         plausibility: real
         plausibilityNote: 'Washington had offered Somalia arms in 1977 and withdrew the offer because of the invasion; from 1980 on it did send some.'
         outcomeText: >-

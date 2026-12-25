@@ -44,8 +44,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: talk_to_plo_late
-        label: Talk to the PLO after all
-        description: Send for the old paper and offer self-government in Gaza first.
+        label: 'Negotiate with the PLO after all'
+        description: 'Take up the plan of 1993 again, and offer self-government in Gaza first.'
         plausibility: speculative
         plausibilityNote: Speculative; it is what Israel did in real history in 1993.
         outcomeText: >-
@@ -63,7 +63,7 @@ events:
         effects: { ISR.stability: -1, relations.EGY:ISR: -5, world.tension: 1, world.decolonization: 1 }
         setFlags: [gaza_left_1996]
       - id: hold_on
-        label: Hold on
+        label: 'Fight the uprising'
         description: Send more soldiers, arrest the leaders and wait for a better partner.
         plausibility: speculative
         plausibilityNote: Speculative; it continues Israel's policy of the first years of the uprising.
@@ -125,8 +125,8 @@ events:
         effects: { world.tension: -3, relations.EGY:USA: 5, world.decolonization: 1 }
         setFlags: [jerusalem_international_1996]
       - id: religious_council
-        label: Leave it to the religions
-        description: Hand the holy places to a council of rabbis, imams and priests, and the streets to local police.
+        label: 'Let religious leaders run the holy places'
+        description: 'Hand them to a council of rabbis, imams and priests, and leave the streets to local police.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

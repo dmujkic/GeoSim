@@ -49,8 +49,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: arrest_him
-        label: 'Arrest him'
-        description: 'The law is the same for the rich, and nobody may buy a parliament. The others will understand.'
+        label: 'Arrest Khodorkovsky for fraud and tax evasion'
+        description: 'Show that the law is the same for the rich, and warn others not to buy influence in parliament.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what happened under Putin.'
@@ -60,8 +60,8 @@ events:
         effects: { SUN.stability: 2, SUN.economy: -1, SUN.freedom: -3 }
         setFlags: [khodorkovsky_arrested]
       - id: tax_them_all
-        label: 'A bill for everybody'
-        description: 'All who bought cheaply in the nineties pay once, half of what it was worth. After that nobody asks any more.'
+        label: 'Make all oligarchs pay once'
+        description: 'Everybody who bought state property cheaply in the nineties pays half of what it was worth. After that the matter is closed.'
         plausibility: speculative
         plausibilityNote: 'Economists and politicians proposed a tax of this kind, on the British model.'
         outcomeText: >-
@@ -72,8 +72,8 @@ events:
         effects: { SUN.economy: 4, SUN.stability: -4, SUN.freedom: 6, relations.SUN:USA: 5 }
         setFlags: [russia_taxed_the_rich_2003]
       - id: a_seat_at_the_table
-        label: 'A seat at the table'
-        description: 'Khodorkovsky becomes minister of energy, and his shares go into a trust. In here he can do less harm.'
+        label: 'Make Khodorkovsky minister of energy'
+        description: 'He gives up control of his company and serves the state, where the Kremlin can watch him.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -128,8 +128,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: one_hand
-        label: 'One hand for the whole country'
-        description: 'The governors are no longer elected but appointed. In a war there can be only one command.'
+        label: 'Appoint the governors from Moscow'
+        description: 'They are no longer elected, so that the whole country follows one command in the fight against terrorism.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Putin did.'
@@ -139,8 +139,8 @@ events:
         effects: { SUN.stability: 3, SUN.freedom: -4 }
         setFlags: [russian_governors_appointed]
       - id: ask_what_went_wrong
-        label: 'Ask what went wrong'
-        description: 'An independent inquiry, in public, with the mothers in the first row.'
+        label: 'Hold an independent public inquiry'
+        description: 'Find out why so many died, and let the mothers of Beslan attend.'
         plausibility: speculative
         plausibilityNote: 'The parents demanded it; parliament set up a commission of its own.'
         outcomeText: >-
@@ -151,8 +151,8 @@ events:
         effects: { SUN.stability: -7, SUN.freedom: 6, SUN.military: -1 }
         setFlags: [beslan_inquiry]
       - id: talk_to_maskhadov
-        label: 'Talk to Maskhadov'
-        description: 'Not with those who murder children. With the others, about an end to the war.'
+        label: 'Offer peace talks to moderate Chechens'
+        description: 'Not to those who took the school, but to the elected president Aslan Maskhadov, about an end to the war.'
         plausibility: speculative
         plausibilityNote: 'The committee of soldiers'' mothers and some deputies called for it.'
         outcomeText: >-
@@ -208,8 +208,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: close_the_tap
-        label: 'Close the tap'
-        description: 'The full price from New Year on. Whoever wants to belong to the West may pay like the West.'
+        label: 'Cut off the gas until Ukraine pays the full price'
+        description: 'From New Year on it pays what Western customers pay, or gets nothing.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
@@ -221,8 +221,8 @@ events:
         effects: { relations.SUN:UKR: -10, relations.DEU:SUN: -3, SUN.economy: 1 }
         setFlags: [gas_cut_2006]
       - id: five_years_time
-        label: 'Five years'' time'
-        description: 'The world price for everybody, friend or not, but in steps until 2011. It is written down and published.'
+        label: 'Raise the price in steps over five years'
+        description: 'All former Soviet republics, friendly or not, reach the world price by 2011, by a published plan.'
         plausibility: speculative
         plausibilityNote: 'Kiev had proposed steps; Moscow offered a delay of three months at the last minute.'
         outcomeText: >-
@@ -232,8 +232,8 @@ events:
         effects: { relations.SUN:UKR: 8, relations.DEU:SUN: 6, SUN.economy: 2, UKR.economy: -3, world.tension: -2 }
         setFlags: [gas_by_steps_2006]
       - id: gas_for_the_pipes
-        label: 'Cheap gas for the pipes'
-        description: 'Fifty dollars for twenty years. In return Gazprom gets half of the Ukrainian pipelines.'
+        label: 'Keep the gas cheap in return for the pipelines'
+        description: 'Fifty dollars for twenty years. Gazprom gets half of the Ukrainian pipelines for it.'
         plausibility: speculative
         plausibilityNote: 'Moscow had wanted this since the nineties; Ukraine''s parliament had forbidden it.'
         outcomeText: >-
@@ -296,8 +296,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: march_on
-        label: 'Through the tunnel, and on'
-        description: 'Drive the Georgians out, and then destroy their army where it stands.'
+        label: 'Drive the Georgians out and enter Georgia'
+        description: 'Take back Tskhinvali, and then pursue and destroy the Georgian army on its own soil.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
@@ -307,8 +307,8 @@ events:
         effects: { relations.GEO:SUN: -10, SUN.military: 0 }
         setFlags: [russia_marched_into_georgia]
       - id: stop_at_the_line
-        label: 'Only to the old line'
-        description: 'Free Tskhinvali, relieve the peacekeepers, and stop where the line was in July.'
+        label: 'Free South Ossetia, and stop at its border'
+        description: 'Drive the Georgian army out, relieve the peacekeepers, and do not enter Georgia itself.'
         plausibility: speculative
         plausibilityNote: 'The European inquiry later considered the defence of the peacekeepers lawful, and what followed not.'
         outcomeText: >-
@@ -319,7 +319,7 @@ events:
         effects: { relations.GEO:SUN: -4, relations.SUN:USA: 4, relations.DEU:SUN: 6, SUN.stability: -1, GEO.stability: -5, world.tension: -2 }
         setFlags: [russia_stopped_at_the_line]
       - id: not_through_the_tunnel
-        label: 'Not through the tunnel'
+        label: 'Send no troops, and go to the UN'
         description: 'Bring out the peacekeepers, call the Security Council, and ask it for blue helmets.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
@@ -384,7 +384,7 @@ events:
     options:
       - id: abstain_2011
         label: 'Abstain'
-        description: 'Let it happen, and say that one had doubts. Nobody is to be able to say that we stood by Gaddafi.'
+        description: 'Let the resolution pass without supporting it, so that nobody can say that Moscow protects Gaddafi.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Russia did.'
@@ -394,8 +394,8 @@ events:
         effects: { relations.SUN:USA: 2, SUN.stability: -1 }
         setFlags: [moscow_abstained_libya]
       - id: veto_2011
-        label: 'Veto'
-        description: 'No blank cheque. Whoever wants to bomb may do it without our name.'
+        label: 'Veto the resolution'
+        description: 'Refuse a UN mandate for any war. If the West bombs, it does so without the Council.'
         plausibility: speculative
         plausibilityNote: 'Speculative. The Russian ambassador in Tripoli was dismissed around the time of the vote; newspapers wrote that he had criticised Moscow''s course.'
         outcomeText: >-
@@ -405,8 +405,8 @@ events:
         effects: { relations.SUN:USA: -10, relations.FRA:SUN: -12, relations.LBY:SUN: 15, world.tension: 3 }
         setFlags: [moscow_vetoed_libya]
       - id: soldiers_of_the_council
-        label: 'Yes, but under our eyes'
-        description: 'Vote for it, if officers of the Council choose the targets, and Russian ones are among them.'
+        label: 'Vote for it, if Moscow helps to choose the targets'
+        description: 'Demand that officers of the Council, Russian ones among them, control the air strikes.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -466,8 +466,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: change_places
-        label: 'Change places'
-        description: 'Putin returns, and Medvedev becomes prime minister. The country knows what it gets.'
+        label: 'Putin returns as president'
+        description: 'Medvedev becomes prime minister, and the two exchange their offices.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what the two announced.'
@@ -477,8 +477,8 @@ events:
         effects: { SUN.stability: -1, SUN.freedom: -1 }
         setFlags: [putin_returned_2012]
       - id: a_second_term
-        label: 'A second term for Medvedev'
-        description: 'Putin stays where he is, and lets the younger man learn it.'
+        label: 'Medvedev stands for a second term'
+        description: 'Putin remains prime minister, and the younger man goes on.'
         plausibility: speculative
         plausibilityNote: 'Medvedev had said in the summer that he could imagine it.'
         outcomeText: >-
@@ -489,8 +489,8 @@ events:
         effects: { SUN.stability: -4, SUN.freedom: 5, SUN.economy: 1, relations.SUN:USA: 6 }
         setFlags: [medvedev_stayed_2012]
       - id: open_the_race
-        label: 'Neither of us'
-        description: 'Both withdraw. Whoever collects 100,000 signatures may stand, and the television gives everybody the same time.'
+        label: 'Neither of the two stands'
+        description: 'Everybody who collects 100,000 signatures may run, and television gives all candidates the same time.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -537,8 +537,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: monitors_from_both
-        label: 'Monitors from both sides'
-        description: 'American and Russian officers in the same jeep, for five years.'
+        label: 'Send American and Russian observers together'
+        description: 'They patrol South Ossetia in the same vehicles for five years.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -549,8 +549,8 @@ events:
         effects: { relations.SUN:USA: 12, relations.GEO:USA: -4, GEO.stability: 4, world.tension: -5 }
         setFlags: [georgia_joint_patrols]
       - id: fast_lane_to_nato
-        label: 'The fast lane to NATO'
-        description: 'Moscow has shown weakness. Now is the time.'
+        label: 'Bring Georgia into NATO quickly'
+        description: 'Moscow has held back, and that makes this the best moment.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -560,8 +560,8 @@ events:
         effects: { relations.GEO:USA: 15, relations.SUN:USA: -18, relations.DEU:USA: -6, GEO.military: 3, world.tension: 7 }
         setFlags: [georgia_us_treaty_2008]
       - id: tell_him_off
-        label: 'Tell him what he has done'
-        description: 'No praise, no weapons. First an inquiry, and the villages rebuilt.'
+        label: 'Condemn Georgia''s attack'
+        description: 'Give Saakashvili no weapons and no praise. Demand an inquiry, and have the villages rebuilt.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -607,8 +607,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: more_police
-        label: 'More police'
-        description: 'Whoever hides them goes with them. Order first, and then we shall see.'
+        label: 'Send more police'
+        description: 'Treat everybody who hides militants as one of them, and restore order by force.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -618,8 +618,8 @@ events:
         effects: { SUN.military: 1, SUN.stability: 1, SUN.freedom: -5, relations.SUN:USA: -1 }
         setFlags: [mountains_policed_2004]
       - id: work_first
-        label: 'Hotels and orchards'
-        description: 'A road, a university and ski lifts. A man who has to get up in the morning does not go into the forest.'
+        label: 'Create jobs in the mountains'
+        description: 'Build a road, a university and ski resorts, so that young men have something to lose.'
         plausibility: speculative
         plausibilityNote: 'Moscow did found a company for ski resorts in the Caucasus in 2010.'
         outcomeText: >-
@@ -630,7 +630,7 @@ events:
         effects: { SUN.economy: -2, SUN.stability: 4, SUN.freedom: 0 }
         setFlags: [mountains_orchards_2004]
       - id: judges_and_elections
-        label: 'Judges from elsewhere'
+        label: 'Punish police violence and allow honest elections'
         description: 'Count the votes for governor honestly, and try policemen before a court in another city.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
@@ -677,8 +677,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: gas_for_the_fleet
-        label: 'Cheap gas for the harbour'
-        description: 'The price stays. For that the fleet may stay in Sevastopol for another 25 years.'
+        label: 'Keep the gas cheap in return for the naval base'
+        description: 'The price stays at 50 dollars. In return the Russian fleet may stay in Sevastopol for another 25 years.'
         plausibility: speculative
         plausibilityNote: 'In 2010 the two countries did make such a bargain.'
         outcomeText: >-
@@ -688,8 +688,8 @@ events:
         effects: { SUN.economy: -3, SUN.military: 2, relations.SUN:UKR: 8, UKR.economy: 3, UKR.stability: -4, relations.SUN:USA: -3 }
         setFlags: [fleet_for_gas_2006]
       - id: same_price_for_all
-        label: 'The same price for everybody'
-        description: '230 dollars, for friends too. Business is business.'
+        label: 'Charge Ukraine the full price'
+        description: '230 dollars from now on, for friends as well, because Gazprom needs the money.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
@@ -699,8 +699,8 @@ events:
         effects: { SUN.economy: 4, relations.SUN:UKR: -14, UKR.economy: -5, UKR.stability: -3 }
         setFlags: [friends_pay_too_2006]
       - id: meters_at_the_border
-        label: 'Meters at the border'
-        description: 'Up to now nobody has known how much gets lost. Put in meters, publish the figures, and then raise the price a little each year.'
+        label: 'Measure the gas first, then raise the price slowly'
+        description: 'Install meters at the border, publish how much is lost, and add a little to the price each year.'
         plausibility: speculative
         plausibilityNote: 'Speculative in 2006; in the dispute of 2009 the European Union sent observers to watch the gas flow.'
         outcomeText: >-
@@ -744,8 +744,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: name_an_heir
-        label: 'Name an heir'
-        description: 'One of the three, on television, at the desk. Then people know whom to vote for.'
+        label: 'Choose a successor and present him on television'
+        description: 'Back one of the three candidates with all the power of the state.'
         plausibility: speculative
         plausibilityNote: 'This is how Yeltsin did it in 1999.'
         outcomeText: >-
@@ -755,8 +755,8 @@ events:
         effects: { SUN.stability: 3, SUN.freedom: -4, relations.SUN:USA: -1 }
         setFlags: [russia_heir_2012]
       - id: one_more_time
-        label: 'One more time'
-        description: 'The constitution was written by people, and people can change it.'
+        label: 'Change the constitution and stay'
+        description: 'Let parliament abolish the limit of one term, and stand again.'
         plausibility: speculative
         plausibilityNote: 'Rulers in several countries of the former Soviet Union have done this.'
         outcomeText: >-
@@ -765,8 +765,8 @@ events:
         effects: { SUN.stability: -6, SUN.economy: 2, SUN.freedom: -8, relations.SUN:USA: -5, world.tension: 1 }
         setFlags: [russia_no_limit_2012]
       - id: empty_chair_open
-        label: 'Leave the chair empty'
-        description: 'No heir and no advice. He goes on holiday until the election.'
+        label: 'Allow an open election without a favourite'
+        description: 'Name no successor, give no advice, and stay out of the campaign.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-

@@ -72,8 +72,8 @@ templates:
           Their colonel reads the paper twice and signs. The caretaker is a retired judge who sleeps in his office. The election is held in the eleventh month. The officers have their own candidate, and he comes third.
         effects: { "{c}.stability": 9, "{c}.freedom": 3 }
       - id: give_way
-        label: Give way
-        description: Leave by the back door, and spare the city a battle.
+        label: Resign and leave the country to the army
+        description: Give up without a fight, and spare the city a battle.
         plausibility: real
         plausibilityNote: In South Korea the prime minister hid for three days in 1961 and then resigned.
         outcomeText: >-
@@ -123,7 +123,7 @@ templates:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: round_table
-        label: Sit down with them
+        label: Negotiate and allow an election
         description: Invite the strikers and the critics to a table, and agree on an election in which they may stand.
         plausibility: real
         plausibilityNote: Poland's government did this in February 1989, when Moscow no longer stood in the way.
@@ -145,7 +145,7 @@ templates:
             setFlags: [square_heard]
             setCountry: { "{c}": { government: democracy } }
       - id: bread_and_promises
-        label: Lower the prices, and change the faces
+        label: Lower prices and replace the government
         description: Send the head of the government into retirement, bring back the old price of bread, and promise reforms.
         plausibility: real
         plausibilityNote: In 1989 East Germany and Hungary both replaced their old leaders.
@@ -156,7 +156,7 @@ templates:
           - if: { any: [{ flag: square_heard }, { flag: square_cleared }] }
             outcomeText: "The price of food is halved in the evening news, and the head of the government is ill from the next morning on. The new one walks through the crowd without a bodyguard and shakes hands for two hours. People go home and count what they have been given. It is less than they had shouted for and more than they had expected."
       - id: clear_the_square
-        label: Clear the square
+        label: Clear the square by force
         description: Send in the army at night, and arrest whoever has made a speech.
         plausibility: real
         plausibilityNote: Soviet tanks did it in East Berlin in 1953, and China's army in Beijing in June 1989.
@@ -243,7 +243,7 @@ templates:
             outcomeText: "The lenders pick up their hats. An airliner of {country} is held at a foreign airport, with its crew, until somebody pays for the landing. For three years everything is bought for cash. The hospitals stay open. Then a younger banker comes and asks whether one might begin again."
         setFlags: [state_did_not_pay]
       - id: another_friend
-        label: Ask the other side
+        label: Ask the rival power for money
         description: Send the foreign minister to the power that {country} has not been friends with, and ask what help would cost.
         requires: { all: [{ not: { var: "{c}.alignment", eq: nonaligned } }, { not: { flag: soviet_union_dissolved } }] }
         unavailableNote: "Nobody would pay {country} to change sides now."
@@ -314,8 +314,8 @@ templates:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: stand_firm
-        label: Show him to the door
-        description: Say no, publish the offer, and call the country together.
+        label: Reject the offer
+        description: Send the envoy home, publish what he offered, and prepare the country for hard times.
         plausibility: real
         plausibilityNote: Yugoslavia did this in 1948.
         outcomeText: >-
@@ -336,8 +336,8 @@ templates:
           - if: { any: [{ var: "{c}.code", eq: AGO }, { var: "{c}.code", eq: EGY }] }
             outcomeText: "On Friday the hospital is packed up. Nurses from {capital} carry the patients into a school. In the following months eleven of them die who might have lived, and the newspapers of both sides print their names, for different reasons. {country} begins to train more doctors of its own."
       - id: take_from_both
-        label: Take from both
-        description: Accept help from one side and from the other, and promise both to think about it.
+        label: Accept help from both powers
+        description: Take what each of them offers, and commit to neither.
         plausibility: speculative
         plausibilityNote: Speculative; Yugoslavia stayed a communist state after 1948 and took American help, but no longer Moscow's.
         outcomeText: >-
@@ -355,8 +355,8 @@ templates:
         setCountry: { "{c}": { alignment: nonaligned, alignmentStrength: 30 } }
         setFlags: [small_state_took_from_both]
       - id: go_along
-        label: Go along, quietly
-        description: Accept what is offered, and change sides without calling it that.
+        label: Change sides quietly
+        description: Accept what {oldCapital} offers, and join its side without saying so openly.
         plausibility: speculative
         plausibilityNote: Speculative for {country}.
         outcomeText: >-
@@ -413,7 +413,7 @@ templates:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: squeeze
-        label: Stop it with pressure
+        label: Force {country} to stop
         description: Show {capital} the photograph in private, and threaten to end what America gives and buys.
         plausibility: real
         plausibilityNote: Washington did this with Taiwan, twice.
@@ -430,7 +430,7 @@ templates:
             setFlags: [another_bomb_built]
             setCountry: { "{c}": { nuclear: true } }
       - id: protect_instead
-        label: Offer protection
+        label: Offer protection in return for the programme
         description: Promise to defend {country}, or station troops there to prove an old promise, in return for the drawings and the machines.
         requires: { all: [{ not: { var: "{c}.alignment", eq: east } }, { not: { var: "{c}.government", eq: Islamic republic } }, { var: "relations.{c}:USA", gte: -29 }, { not: { all: [{ var: "{c}.code", eq: YUG }, { flag: yugoslav_wars }] } }, { not: { all: [{ var: "{c}.code", eq: TWN }, { flag: us_china_relations }] } }] }
         unavailableNote: In your world there is no agreement about protection to be had between Washington and {capital}.
@@ -445,7 +445,7 @@ templates:
         setCountry: { "{c}": { alignment: west, alignmentStrength: 60 } }
         setFlags: [bomb_stopped]
       - id: live_with_it
-        label: Live with it
+        label: Tolerate the bomb
         description: Say nothing, and ask only that it is never tested.
         plausibility: speculative
         plausibilityNote: Speculative as an open choice.
@@ -500,8 +500,8 @@ templates:
         effects: { "relations.{c}:{d}": 14, world.tension: -7, world.nuclearRisk: -3 }
         setFlags: [line_at_sea]
       - id: very_sorry
-        label: Regret it, and explain nothing
-        description: Send a letter in which one can read an apology, if one wants to.
+        label: Express regret, but admit no guilt
+        description: Write a letter that the other side can read as an apology and America need not call one.
         plausibility: real
         plausibilityNote: Washington did this after the collision near Hainan in 2001.
         outcomeText: >-
@@ -509,7 +509,7 @@ templates:
         effects: { "relations.{c}:{d}": 4, world.tension: -1 }
       - id: send_more_ships
         label: Send more ships
-        description: Keep the destroyer where it is, and send a carrier to keep it company.
+        description: Keep the destroyer where it is, and add an aircraft carrier as a show of strength.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -555,7 +555,7 @@ templates:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: great_conference
-        label: Invite everybody
+        label: Host a great conference
         description: Send the invitation to all sides, with borders, trade and the rights of people on the agenda.
         plausibility: real
         plausibilityNote: A conference with these three subjects led to the Helsinki Final Act of 1975.
@@ -564,8 +564,8 @@ templates:
         effects: { "{c}.stability": 3, "relations.SUN:USA": 8, world.tension: -8 }
         setFlags: [small_state_mediated]
       - id: quiet_messenger
-        label: Carry messages, and tell nobody
-        description: Offer both sides a quiet house by a lake, and a messenger who cannot be photographed.
+        label: Mediate in secret
+        description: Offer both sides a secret meeting place, and carry messages between them.
         plausibility: real
         plausibilityNote: Algeria mediated between Washington and Tehran, and the agreement was signed in January 1981.
         outcomeText: >-
@@ -573,8 +573,8 @@ templates:
         effects: { "relations.SUN:USA": 10, world.tension: -5, world.nuclearRisk: -3 }
         setFlags: [state_carried_messages]
       - id: mind_our_own
-        label: Look after our own
-        description: Keep out of it. {country} is quiet because it has kept out of things.
+        label: Stay out of it, and invest at home
+        description: Send no invitation. {country} is stable because it has kept out of the quarrel.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -612,7 +612,7 @@ templates:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: ask_a_third
-        label: Ask somebody whom both believe
+        label: Let a neutral judge decide
         description: Leave the soldiers in their barracks, and let the Pope, a king or a court look at the map.
         plausibility: real
         plausibilityNote: Argentina and Chile accepted the Pope's mediation in 1979.
@@ -621,8 +621,8 @@ templates:
         effects: { "{c}.stability": -2, "relations.{c}:{d}": 25, world.tension: -4 }
         setFlags: [border_settled]
       - id: take_the_strip
-        label: March in
-        description: Take the strip in one night, before anyone can object.
+        label: Seize the disputed strip
+        description: Occupy it in one night, before anyone can object.
         plausibility: real
         plausibilityNote: El Salvador marched into Honduras in 1969.
         outcomeText: >-
@@ -630,8 +630,8 @@ templates:
         effects: { "{c}.stability": -8, "{c}.economy": -5, "{c}.military": -6, "{d}.stability": -3, "relations.{c}:{d}": -40, world.tension: 6 }
         setFlags: [border_war_lost]
       - id: put_it_away
-        label: Hang the map in a museum
-        description: Send the reservists home, and speak about bread again.
+        label: Drop the claim
+        description: Send the reservists home, and turn back to the country's own problems.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -683,7 +683,7 @@ templates:
         effects: { "{c}.stability": 12, "{c}.freedom": 8, "{c}.economy": -2, world.tension: -1 }
         setFlags: [province_stayed]
       - id: offer_half
-        label: Offer half of it
+        label: Offer self-government instead
         description: Give the province a parliament, a police force and a share of the taxes, if it leaves the ballot papers in their boxes.
         plausibility: speculative
         plausibilityNote: Speculative here. In 2005 self-government instead of independence ended the war in Aceh.
@@ -692,8 +692,8 @@ templates:
         effects: { "{c}.stability": 10, "{c}.freedom": 4, "{c}.economy": -1 }
         setFlags: [province_stayed]
       - id: part_as_friends
-        label: Part as friends
-        description: Divide the railway, the debts and the army by the number of people, and shake hands.
+        label: Agree on a peaceful separation
+        description: Let the province go, and divide the railway, the debts and the army by the number of people.
         plausibility: real
         plausibilityNote: The leaders of the Czechs and Slovaks did this in 1992.
         outcomeText: >-
@@ -701,7 +701,7 @@ templates:
         effects: { "{c}.stability": 9, "{c}.economy": -7, "{c}.military": -6, world.tension: 1 }
         setFlags: [province_left]
       - id: seize_the_boxes
-        label: Seize the ballot boxes
+        label: Stop the vote by force
         description: Send in the police, arrest the governor, and close the roads.
         plausibility: real
         plausibilityNote: Katanga's secession was ended by force, in that case by troops of the United Nations.
@@ -738,8 +738,8 @@ templates:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: propose_a_limit
-        label: Propose a limit for both
-        description: Offer {otherCapital} a treaty that stops both sides at what they have, and do not say why.
+        label: Propose a treaty that limits both sides
+        description: Offer {otherCapital} to stop at what both have, without admitting that the money has run out.
         plausibility: real
         plausibilityNote: The treaties of 1972 limited the missiles of both sides.
         outcomeText: >-
@@ -747,8 +747,8 @@ templates:
         effects: { "{c}.economy": 7, "{d}.economy": 4, "relations.{c}:{d}": 14, world.tension: -6, world.nuclearRisk: -8 }
         setFlags: [missiles_limited_early]
       - id: cut_in_silence
-        label: Cut them in silence
-        description: Leave the old missiles where they are, paint them, and show them more often.
+        label: Build fewer missiles in secret
+        description: Keep the old ones in service, show them at parades, and tell nobody that the new ones were cancelled.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -760,8 +760,8 @@ templates:
             outcomeText: >-
               A film is made for television, and it lasts an hour. Some of the missiles are in it twice. In the forty towns the factories begin to make refrigerators, and they are the heaviest refrigerators in the world. {otherCapital} counts, wonders, and counts again.
       - id: pay_it
-        label: Pay it
-        description: Build them all. A country that cannot afford missiles cannot afford to say so.
+        label: Build all the planned missiles
+        description: Pay whatever they cost, and hide that the country cannot afford them.
         plausibility: real
         plausibilityNote: Both sides went on enlarging their nuclear forces after the treaties of 1972.
         outcomeText: >-
@@ -796,7 +796,7 @@ templates:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: end_a_disease
-        label: End a disease together
+        label: Fight a disease together
         description: Offer {otherCapital} to send doctors of both sides to every village on earth, until one disease is gone.
         plausibility: speculative
         plausibilityNote: Speculative. The World Health Organization ran such a campaign against smallpox in the middle of the Cold War, but this joint offer is invented.
@@ -805,8 +805,8 @@ templates:
         effects: { relations.SUN:USA: 12, world.tension: -5, USA.stability: 2 }
         setFlags: [disease_ended_together]
       - id: schools_at_home
-        label: Schools at home
-        description: Turn a tenth of the army into teachers.
+        label: Turn soldiers into teachers
+        description: Discharge a tenth of the army, and spend the money on schools.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -814,8 +814,8 @@ templates:
         effects: { USA.stability: 6, USA.economy: 4, USA.military: -5 }
         setFlags: [quiet_years_schools]
       - id: stay_ready
-        label: Stay ready
-        description: Quiet is what it is before a storm. Keep the money where it is.
+        label: Keep the army as large as it is
+        description: The quiet may not last. Spend as much on defence as before.
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

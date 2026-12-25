@@ -50,8 +50,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: take_the_deal
-        label: 'Take it, with inspectors who may come unannounced'
-        description: 'Give up the ownership of mines and reactors, and insist on one sentence: any place, any day.'
+        label: 'Accept, if inspectors may come unannounced'
+        description: 'Give up the demand to own all mines and reactors, and insist in return that inspectors may go to any place on any day.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -61,8 +61,8 @@ events:
         effects: { world.tension: -6, world.nuclearRisk: -8, relations.SUN:USA: 15, USA.stability: -6, USA.military: -5 }
         setFlags: [atom_treaty_1947]
       - id: take_it_as_it_is
-        label: 'Take it as it stands'
-        description: 'Inspectors at set times are better than none. Sign before anybody changes his mind.'
+        label: 'Accept Moscow''s offer as it stands'
+        description: 'Inspectors at agreed times are better than none. Sign at once, before either side changes its mind.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -73,8 +73,8 @@ events:
         effects: { world.tension: -7, world.nuclearRisk: -6, relations.SUN:USA: 18, USA.stability: -9, USA.military: -5, SUN.stability: 2 }
         setFlags: [atom_treaty_1947, atom_set_times]
       - id: say_no
-        label: 'Say no'
-        description: 'Whoever keeps his own reactors keeps the way to the bomb. End the talks, and keep what there is.'
+        label: 'Reject the offer'
+        description: 'A country that keeps its own reactors can still build a bomb in secret. End the talks, and keep the American bombs.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; it is how the Western states answered in history.'
         outcomeText: >-
@@ -129,8 +129,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-24, notes: 'Checked by two independent readers (real history, the world itself) that saw only the drafts, the guidelines, the sources and the game; corrected and read again by both. See docs/research/living-events-fact-check.md (0.31.0).' }
     options:
       - id: put_it_on_the_list
-        label: 'Put it on the list'
-        description: 'No punishment and no speech. The reactor is entered, and an inspector moves in beside it for good.'
+        label: 'Inspect the hidden reactor, without punishment'
+        description: 'Add the reactor to the treaty''s list, and station an inspector there for good.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -142,8 +142,8 @@ events:
         setFlags: [atom_under_control, kyshtym_forgiven]
         setCountry: { USA: { nuclear: false } }
       - id: three_bombs_in_a_safe
-        label: 'Lock the last three away'
-        description: 'The last three American bombs go to the Authority, on an island, for the case that somebody cheats again.'
+        label: 'Give the last American bombs to the Authority'
+        description: 'The last three bombs go to an island under the Authority''s guard, in case somebody cheats again.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in the early plans the Authority itself was to own all dangerous material.'
         outcomeText: >-
@@ -155,8 +155,8 @@ events:
         setFlags: [atom_under_control, atom_island]
         setCountry: { USA: { nuclear: false } }
       - id: end_the_treaty
-        label: 'End the treaty'
-        description: 'A treaty that one side breaks binds nobody. Put the bombs together again, and more of them.'
+        label: 'Leave the treaty and rebuild the bombs'
+        description: 'If one side breaks the treaty, it binds nobody. Put the American bombs together again, and build more.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-

@@ -37,8 +37,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: thank_him
-        label: Thank him, and build him a museum
-        description: Praise the text, send the students back to their books, and give Mao a birthday that lasts all year.
+        label: 'Honour Mao, but change nothing'
+        description: 'Praise his text, send the students back to their books, build him a museum, and keep the present course.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -46,8 +46,8 @@ events:
         effects: { CHN.stability: 12, CHN.economy: 10, CHN.freedom: 2, world.tension: -2 }
         setFlags: [china_rectification, china_steady]
       - id: let_them_write
-        label: Let the students write
-        description: Allow the wall newspapers for one summer, as long as nobody is beaten.
+        label: 'Allow student criticism for one summer'
+        description: 'Permit critical wall newspapers, as long as nobody is beaten.'
         plausibility: speculative
         plausibilityNote: Speculative; the party had invited criticism once before, in 1957, and then punished the critics.
         outcomeText: >-
@@ -55,8 +55,8 @@ events:
         effects: { CHN.freedom: 10, CHN.stability: -5, world.tension: -1 }
         setFlags: [china_wall_summer]
       - id: his_last_campaign
-        label: Follow him once more
-        description: Let the students loose against the accountants. He was right in 1949, after all.
+        label: 'Let Mao lead one more campaign'
+        description: 'Allow him to turn the students against the officials whom he thinks too cautious.'
         plausibility: real
         plausibilityNote: This is what Mao launched in 1966 in real history.
         outcomeText: >-
@@ -108,7 +108,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: trade_first
-        label: Begin with trade
+        label: 'Begin trading with China'
         description: Lift the ban on trade, sell wheat and aircraft, and leave politics for later.
         plausibility: speculative
         plausibilityNote: Speculative as a first step; Nixon did ease the restrictions on travel and trade before his visit.
@@ -117,8 +117,8 @@ events:
         effects: { "relations.CHN:USA": 20, CHN.economy: 5, USA.economy: 2, world.tension: -3 }
         setFlags: [china_trade_1971]
       - id: talk_to_both
-        label: Invite both to one table
-        description: Propose a conference of three on Asia, and treat the alliance as one partner.
+        label: 'Invite Moscow and Beijing to a joint conference'
+        description: 'Propose talks of all three about Asia, and treat the two allies as one partner.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -126,8 +126,8 @@ events:
         effects: { "relations.CHN:USA": 10, relations.SUN:USA: 8, world.tension: -5 }
         setFlags: [asia_table_of_three]
       - id: stand_by_taipei
-        label: Leave it as it is
-        description: Stand by Taipei, keep the ban on trade, and wait for a government in Beijing that calls first.
+        label: 'Continue to ignore Beijing'
+        description: 'Stand by Taipei, keep the ban on trade, and wait for a government in Beijing that calls first.'
         plausibility: speculative
         plausibilityNote: Speculative as a decision; it had been American policy for twenty years, until Nixon began to ease it.
         outcomeText: >-
@@ -135,8 +135,8 @@ events:
         effects: { "relations.CHN:USA": -8, "relations.TWN:USA": 15, world.tension: 2 }
         setFlags: [china_left_alone_1971]
       - id: pull_them_apart
-        label: Look for the crack
-        description: Offer each of them in secret what the other must not know, and wait.
+        label: 'Try to split Moscow and Beijing'
+        description: 'Offer each of them secret advantages at the other''s expense, and wait for mistrust to grow.'
         plausibility: speculative
         plausibilityNote: Speculative; playing one communist power against the other was Washington's policy after 1971.
         outcomeText: >-

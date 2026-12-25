@@ -40,10 +40,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase6-fact-check.md (what-if worlds of the polish pass)." }
     options:
       - id: lean_west
-        label: Stay out of alliances, but trade with the West
-        description: >-
-          Keep a small army, leave the Polish plan unanswered, and tie the economy to Western
-          Europe.
+        label: 'Stay neutral, but tie the economy to the West'
+        description: 'Keep a small army, leave the Polish plan unanswered, and trade mainly with Western Europe.'
         plausibility: speculative
         plausibilityNote: >-
           Speculative; neutral Austria too stayed out of alliances but kept up trade across the Cold
@@ -54,7 +52,7 @@ events:
         effects: { world.tension: 1, DEU.economy: 6, DDR.economy: 6, FRA.economy: 2, relations.DEU:USA: 6, relations.DEU:SUN: -5 }
         setFlags: [neutral_germany_leans_west]
       - id: join_zone
-        label: Join the zone without nuclear weapons
+        label: 'Join a zone without nuclear weapons'
         description: 'Accept the Polish plan for a zone without nuclear weapons, and with it inspections on German soil.'
         requires: { not: { flag: atom_under_control } }
         unavailableNote: 'In your world nobody has nuclear weapons.'
