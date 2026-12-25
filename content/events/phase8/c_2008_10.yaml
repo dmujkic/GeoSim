@@ -13,7 +13,7 @@ events:
       - if: { flag: carbon_tax_1998 }
         text: 'Cars in America have been smaller since the tax of 1998, and the factories in Detroit are doing a little better than the banks. This is no comfort tonight.'
       - if: { flag: debt_default_1982 }
-        text: 'In 1982 Washington let three large banks fail over Mexico''s debts. Everyone in this room was young then, and every one of them has read about the lines.'
+        text: 'In 1982 Washington let three large banks fail over Mexico''s debts. Everyone in this room is old enough to remember the lines outside the others.'
       - if: { flag: us_built_1980s }
         text: 'In the eighties America came out of a slump by building bridges on credit. The bridges are still there. In the Treasury somebody has asked tonight what will still be there of this one.'
       - if: { flag: america_insured_2002 }
@@ -103,9 +103,9 @@ events:
       America has been at war in Afghanistan for eight years, and the Taliban are stronger than at any time since they fell. The general in command asks for up to 40,000 more soldiers. President Obama has asked his advisers what more soldiers would change. Now he must decide.
     inYourWorld:
       - if: { flag: mumbai_joint_trial_2008 }
-        text: 'India and Pakistan have been investigating the murders of Mumbai together since last winter. It is the first time that anybody in the region has had something good to report.'
+        text: 'India and Pakistan have been investigating the murders of Mumbai together since last winter. Three Pakistani officers have been named, and Pakistan''s generals want no more of it.'
       - if: { flag: lahore_struck_2008 }
-        text: 'Since India''s air raid last year Pakistan has moved its soldiers from the Afghan border to the Indian one. The Taliban have noticed it before Washington did.'
+        text: 'Since India''s air raid last year Pakistan has moved soldiers from the Afghan border to the Indian one. The Taliban noticed it before Washington did.'
       - if: { flag: iraq_inspected_2003 }
         text: America never went to Iraq. More soldiers were free for Afghanistan, and it was still not enough.
       - if: { flag: iraq_leaving_2007 }
@@ -288,7 +288,7 @@ events:
         text: The Union's delegation has said that a little warmth would do Siberia good. It was the only joke of the evening.
     context:
       whyNow: >-
-        What was agreed in Kyoto in 1997 runs out in 2012, and the air has not noticed much of it. The largest countries wait for one another. Small island states ask for a stricter target. The aircraft are waiting, and bad weather is coming to Washington.
+        What was agreed in Kyoto in 1997 runs out in 2012. The world's emissions have gone on rising since then. The largest countries wait for one another. Small island states ask for a stricter target. The aircraft are waiting, and bad weather is coming to Washington.
       actors: [Barack Obama, "the leaders of China, India, Brazil and South Africa", the small island states, the governments of Europe]
       background: >-
         In 1992 the states of the world had agreed in Rio de Janeiro to limit dangerous climate change.
@@ -334,7 +334,7 @@ events:
         setFlags: [climate_accord_2009]
       - id: binding_law
         label: Hold out for a law
-        description: Offer deeper American cuts and more money, if China and India accept targets that bind them.
+        description: 'Offer deeper American cuts and more money, if China and India accept strict targets as well.'
         plausibility: speculative
         plausibilityNote: Speculative; the European Union and the island states wanted a binding treaty, and America's Congress had not passed a law of its own.
         outcomeText: >-
@@ -636,12 +636,12 @@ events:
     requires: { not: { all: [{ flag: euro_agreed }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] } }
     title: Everybody's own money
     summary: >-
-      In your world Europe never got one currency. Since the banking crisis of 2008 Greece has printed drachmas day and night, and they are worth less every week. It owes most of its debts in German marks. A minister from Athens has come to ask the German banks and their government for time, and he has brought olives.
+      In your world the states of Europe never gave up their own currencies. Since the banking crisis of 2008 Greece has printed drachmas day and night, and they are worth less every week. It owes most of its debts in German marks. A minister from Athens has come to ask the German banks and their government for time, and he has brought olives.
     inYourWorld:
       - if: { flag: pound_let_down_1992 }
         text: 'In 1992 Britain let its pound fall and lived on it for years. The minister from Athens says that he is only doing what London did.'
       - if: { flag: pound_tied_to_mark_1992 }
-        text: 'Britain has tied its pound to the mark since 1992, without asking anybody. The British ambassador has advised Athens against it, and will not say why.'
+        text: 'Britain has tied its pound to the mark since 1992, without asking anybody. In Athens some say that Greece should do the same, and others have counted the closed British shipyards.'
       - if: { flag: mark_kept_1991 }
         text: 'In 1991 Germany kept its mark. In Berlin they say this week that they had known why, and in Athens they say the same.'
       - if: { flag: euro_beside_the_mark }
@@ -707,13 +707,18 @@ events:
         setFlags: [piraeus_leased_2010]
       - id: common_money
         label: Propose a common currency
-        description: Say that this will happen again and again, and invite the neighbours to talk about one money for all.
+        description: 'Say that this will happen again and again, and invite the neighbours to talk about one money for all, in place of their own.'
         plausibility: speculative
         plausibilityNote: Speculative in this world; most of Western Europe had one from 1999.
         outcomeText: >-
           Eleven finance ministers meet in a castle. They agree on the name of the coin on the first evening. On the second they discuss who pays if somebody cannot, and the castle has to be booked for another week.
         effects: { DEU.stability: -2, GRC.stability: 2, relations.DEU:FRA: 8, relations.DEU:GRC: 6, world.tension: -2 }
         setFlags: [common_money_planned_2010]
+        branches:
+          - if: { flag: euro_beside_the_mark }
+            outcomeText: >-
+              Eleven finance ministers meet in a castle. The coin exists already, and on the first evening they agree to keep its name. On the second they discuss who pays if somebody cannot, and the castle has to be booked for another week.
+            effects: { DEU.stability: -2, GRC.stability: 2, relations.DEU:FRA: 8, relations.DEU:GRC: 6, world.tension: -2 }
 
   - id: false_alarm_2009
     type: systemic

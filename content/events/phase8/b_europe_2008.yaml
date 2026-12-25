@@ -252,6 +252,8 @@ events:
     summary: >-
       The Union in Moscow is still there, and so is NATO. Washington wants to put interceptors on the edge of the Union's sphere, against missiles from the south, it says. Moscow does not believe a word. The president must decide how many of his friends' nerves they are worth.
     inYourWorld:
+      - if: { flag: iran_grand_bargain_2003 }
+        text: 'Washington and Tehran made peace in 2003. The bargain said nothing about rockets, and Iran has gone on testing them.'
       - if: { flag: alliances_joint_council }
         text: Generals of both sides have met in one council since 1997. They have asked to see the plans, and it was thought a joke.
       - if: { flag: alliances_open_door }

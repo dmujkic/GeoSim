@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-24:** explore how the game could become more complete, give events more context, and let the family tree tell in a historical summary what did not happen, instead of a list of events.
 
-**Status:** 0.33.0 and 0.34.0 are released. 0.35.0 approved by the owner on 2026-12-24, including pull request and merge.
+**Status:** 0.33.0 to 0.35.0 are released. 0.36.0 approved by the owner on 2026-12-25 (building it; the pull request needs a word of its own).
 
 ## What was found (measured on 0.32.0)
 
@@ -82,6 +82,14 @@ Example, for a player who asked for a UN trusteeship in Palestine in 1947:
 - **Encyclopedia:** ten new entries. The 167 older ones were read again for the rule that crimes and victims are named alike for everyone; 54 say more now.
 - **A rare living event** (`bill_for_the_missiles`) came up in about 2 of 100 random games, and now in about 10.
 - **Known limits:** the wars of 1979 and the crisis of 1992 have no counterpart of their own when they do not come. Several topics of the table are still open (Iran 1963, Spain after Franco, the Six and Britain).
+
+**0.36.0 as built**
+
+- **Twelve new events of history**, seven of them decided outside Washington: Mexico's debts (1982), the famine in Ethiopia (1984), Bhopal (1985), the ozone layer (1987), Panama (1989), the common currency of Europe (1991), Algeria's cancelled election (1992), Kyoto (1997), the great Congo war (1998), AIDS in South Africa (2000), Iran's nuclear programme (2003) and Mumbai (2008).
+- **Two counterparts that 0.35.0 had left open:** `boats_1979` comes where China has no reason of Cambodia to attack Vietnam, `pound_alone_1992` where there is no common market.
+- **Causes and effects:** the Greek crisis of 2010 needs the common currency agreed on in 1991; Copenhagen no longer takes for granted how Kyoto went; Algeria's government follows the decision of 1992.
+- **Encyclopedia:** eight new entries.
+- **Known limits:** Bhopal has only Wikipedia as a source that could be opened. Burma, Sri Lanka, Venezuela, Namibia and the enlargement of the EU are still open.
 
 Later, as the owner likes: aims for a country and more playable countries (plan 13), answers of their own for important moments.
 

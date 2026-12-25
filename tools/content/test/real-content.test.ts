@@ -70,7 +70,7 @@ describe('the real content', () => {
     }
   }, 60_000); // 500 paths per phase; several seconds on CI
 
-  it('lets China attack Vietnam in 1979 only if Vietnam marched into Cambodia', async () => {
+  it('lets China attack Vietnam in 1979 only if Vietnam marched into Cambodia, and has another event for the other worlds', async () => {
     const { bundle } = await loadContent(root('content'));
     const content = bundle as ContentBundle;
     const titles = (pick: string) => {
@@ -84,9 +84,11 @@ describe('the real content', () => {
       return met;
     };
     expect(titles('march_in')).toContain('sino_vietnamese_war');
+    expect(titles('march_in')).not.toContain('boats_1979');
     for (const other of ['hold_the_border', 'ask_the_world']) {
       expect(titles(other)).toContain('cambodia_1978');
       expect(titles(other)).not.toContain('sino_vietnamese_war');
+      expect(titles(other)).toContain('boats_1979');
     }
   });
 

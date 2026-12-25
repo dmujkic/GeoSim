@@ -169,3 +169,13 @@ Two independent readers: one for facts, against the sources and beyond them; one
 - **The dead.** History's own option in Brazil, Argentina and Cambodia named fewer victims than the inventions beside it. The UN force in Cambodia cost nothing and was too good to be true.
 - **Older encyclopedia entries.** Beria's and Suharto's victims were named, those of Mao, Stalin, Pinochet, Truman's bombs, Kissinger's policies and others were not. 54 entries were completed from their Wikipedia pages. The second reading found that Putin, Yeltsin, Nixon, Begin and Blair were still treated more gently than others, and that some numbers covered a whole war and not one leader's part; this was corrected afterwards, with the numbers checked on the pages, but not read a third time.
 
+## 0.36.0: twelve more topics, 1982 to 2008
+
+Two independent readers as before, one for facts and one for fairness, consequences and language; both read the corrected texts a second time, together with the two counterparts for 1979 and 1992.
+
+- **Facts.** One source was about something else (American aircraft, not Iran). Angola had itself helped Kabila to power in 1997. The seat of the European central bank was not decided in 1991. Some of Britain's aid to Ethiopia did reach the rebels' regions. Union Carbide spoke of sabotage only later. The lowest estimate of Algeria's dead now stands beside the others.
+- **Changed worlds.** An automatic rule at the start of phase 8 made Algeria an army state in every world. The Panama Canal, the treaty on nuclear weapons and a common army corps were taken for granted where they need not be.
+- **The dead.** In eight events the invented options named more dead than history's own. All now do.
+- **Verdicts and cryptic endings** were taken out of eleven notes.
+- **Second reading.** Mostly the two counterparts: Soviet ships came to Cam Ranh only after China's attack, and a fixed pound had been drawn as plainly the worst choice. These last corrections were not read a third time.
+
