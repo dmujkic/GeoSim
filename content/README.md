@@ -22,3 +22,15 @@ npm run content:build   # build production content (ai-verified events only) to 
 ```
 
 Only events with `review.status: ai-verified` reach players.
+
+## Croatian
+
+`translations/hr/` holds the Croatian texts: one line per text, `"key": ["fingerprint of the English", "Croatian"]`. The build writes a
+second content file, `content.hr.json`, with the same ids, conditions and effects, so that saves work in both languages. A text that has no
+translation, or one of an older English text, is shown in English; the check says how many there are.
+
+- `npm run content:translate -- todo event 2` prints what is missing in phase 2 (`key|English`); other prefixes are `codex`, `flag`, `phase/7`.
+- `npm run content:translate -- add <file>` takes lines of the form `key|Croatian`.
+- When an English text changes, its Croatian one has to be made again.
+
+How to translate is in `docs/superpowers/plans/2026-12-25-plan-16-croatian.md`.

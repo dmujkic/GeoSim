@@ -54,7 +54,7 @@ export const hr: Texts = {
     progress: (month, of) => `Napredak faze: ${month}. mjesec od ${of}`,
     tension: 'Napetost',
     divergence: (percent) => `Odstupanje ${percent} %`,
-    decided: (decided, remaining) => `Donesene odluke: ${decided} · preostalo oko ${remaining}`,
+    decided: (decided, remaining) => `Odluke: ${decided} · još oko ${remaining}`,
     followed: (followed, of) => `Kao u povijesti: ${followed} od ${of}`,
     menu: 'Izbornik igre',
   },
@@ -94,7 +94,7 @@ export const hr: Texts = {
     researchHow:
       'Svaki događaj istražuje i piše model umjetne inteligencije na temelju navedenih izvora: službenih povijesti poput one Ureda povjesničara američkog State Departmenta, dokumenata UN-a i arhiva, znanstvenih radova i pouzdanih enciklopedija. Zatim se u zasebnoj provjeri, koju također obavlja umjetna inteligencija, svaki izvor ponovno otvara i provjerava se svaka tvrdnja. Tvrdnje bez potpore u izvorima ispravljaju se ili brišu, a one o kojima se povjesničari ne slažu prelaze u odjeljak „O čemu se povjesničari spore”. Na ovu stranicu dospijevaju samo događaji koji prođu tu provjeru. Obavljaju je zasebni agenti umjetne inteligencije koji vide samo nacrte i njihove izvore, a svaki se ispravak ponovno provjerava na isti način.',
     researchSources: (version) =>
-      `Uz svaki događaj navedeni su izvori. Mogućnosti s oznakom „Što da” nagađanja su; o ostalima se u ono vrijeme doista raspravljalo. Gdje se raspravljalo samo o jednoj, događaj to kaže i ne označava je. Kad se prijavi pogreška, ispravak se provjerava na isti način i objavljuje kao nova inačica sadržaja. Igraš inačicu sadržaja ${version}.`,
+      `Uz svaki događaj navedeni su izvori. Mogućnosti s oznakom „Što ako” nagađanja su; o ostalima se u ono vrijeme doista raspravljalo. Gdje se raspravljalo samo o jednoj, događaj to kaže i ne označava je. Kad se prijavi pogreška, ispravak se provjerava na isti način i objavljuje kao nova inačica sadržaja. Igraš inačicu sadržaja ${version}.`,
     translation: 'Hrvatski prijevod izradio je model umjetne inteligencije iz engleskog izvornika. Izvori su navedeni na jeziku na kojem su objavljeni. Ako ti neka rečenica zvuči čudno ili je netočna, prijavi je.',
     map: 'Podaci o karti',
     mapFrom: ['Granice zemalja preuzete su iz skupa podataka ', ' istraživačke skupine International Conflict Research s ETH-a Zürich:'],
@@ -176,7 +176,7 @@ export const hr: Texts = {
     options: 'Tvoje mogućnosti',
     onlyOne: 'Prema našim izvorima u ono se vrijeme ozbiljno razmatrala samo jedna od ovih mogućnosti. Ne kažemo koja, jer bi to odalo što je izabrala povijest.',
     historical: 'Povijesna odluka',
-    whatIf: 'Što da',
+    whatIf: 'Što ako',
     closed: 'U tvojem svijetu to nije moguće:',
     proposedBy: 'Tko je to predlagao:',
     peek: 'Zaviri što je izabrala povijest',

@@ -135,7 +135,8 @@ export function translate(source: ContentBundle, translation: Translation, langu
   const known = new Set<string>();
   const english = new Set<number>();
   let total = 0;
-  for (const t of textsOf(content)) {
+  // All of them first: some are made from others, which `set` changes.
+  for (const t of [...textsOf(content)]) {
     total++;
     known.add(t.key);
     const entry = translation[t.key];

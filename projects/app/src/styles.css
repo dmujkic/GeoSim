@@ -122,6 +122,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .report .kicker, .report .decided { margin: 0 0 0.3em; }
 .report h4 { margin: 0.8em 0 0.2em; }
 .report details > summary { cursor: pointer; padding: 0.3em 0; }
+.start-screen .language { border: 0; margin: 0.6em 0; padding: 0; }
+.start-screen .language legend { float: left; margin-right: 0.8em; padding: 0; font-weight: bold; }
+.start-screen .language label { margin-right: 1.2em; }
 .answer, .role { border: 1px solid var(--paper-edge); margin: 0.6em 0; padding: 0.6em 0.9em; }
 .answer legend, .role legend { font-weight: bold; padding: 0 0.3em; }
 .answer label, .role label { display: block; padding: 0.35em 0 0.35em 1.7em; text-indent: -1.7em; }
