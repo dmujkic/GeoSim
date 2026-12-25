@@ -94,6 +94,12 @@ events:
     title: A peace treaty with Japan, without a UN war in Korea
     summary: In this world no UN army fought in Korea. Japan is still occupied. What kind of peace should end the occupation?
     inYourWorld:
+      - if: { flag: korea_post_1950 }
+        text: 'Letters have been crossing the border in Korea since last winter. Japan would like to know whether trade will follow them.'
+      - if: { flag: korea_land_reform_1950 }
+        text: 'In South Korea America has been paying for land reform and not for tanks. In Tokyo they read that with interest.'
+      - if: { flag: kim_refused_1950 }
+        text: 'No war came in Korea, because Stalin refused it. America is in less of a hurry with Japan, and Japan notices it in the prices.'
       - if: { flag: korea_unified_north }
         text: >-
           With all of Korea under Kim Il Sung, Japan is now the front line of American power in Asia, and

@@ -55,7 +55,6 @@ events:
           Secretary when he needs somebody, and gets to very few names.
         effects: { SUN.economy: 6, SUN.military: -7, SUN.stability: -3, relations.SUN:USA: 6, world.tension: -4 }
         setFlags: [soviet_army_to_the_fields]
-        later: [{ in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]
       - id: give_them_the_men
         label: 'Give the marshals their men'
         description: 'Bread one can buy. Whoever is weak in Europe cannot buy anything any more.'
@@ -67,7 +66,6 @@ events:
           boots are doing very well.
         effects: { SUN.military: 6, SUN.economy: -7, SUN.stability: 3, USA.military: 3, USA.economy: -2, relations.SUN:USA: -8, world.tension: 5 }
         setFlags: [soviet_army_grew_1963]
-        later: [{ in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]
       - id: talk_about_numbers
         label: 'Offer Washington a number'
         description: 'Three million on each side, counted by people from Austria and Sweden.'
@@ -79,4 +77,3 @@ events:
           little wrong on both sides by the same amount. It is the first treaty that saves bread.
         effects: { SUN.military: -3, SUN.economy: 3, SUN.stability: -1, USA.military: -3, USA.economy: 2, USA.stability: -3, relations.SUN:USA: 12, world.tension: -5 }
         setFlags: [soldiers_counted_1963]
-        later: [{ in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]

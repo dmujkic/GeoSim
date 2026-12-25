@@ -7,6 +7,12 @@ events:
     title: A new General Secretary
     summary: Konstantin Chernenko has died after barely a year in office. The Politburo must choose his successor, and fast.
     inYourWorld:
+      - if: { flag: soviet_vote_1964 }
+        text: 'In 1964 the Central Committee once chose the leader by secret vote. The curtain is still in the cellar, and somebody has asked for the key.'
+      - if: { flag: soviet_terms_1964 }
+        text: 'Since 1964 a Soviet leader has been allowed two terms. The rule was changed twice so that nobody had to notice it. Tonight somebody reads the first version aloud.'
+      - if: { flag: khrushchev_left_with_flowers }
+        text: 'In 1966 a Soviet leader once retired and lived on. It has not happened since. One of the younger men has reminded the others of it.'
       - if: { flag: ethiopia_truce_1984 }
         text: 'This winter London and Moscow arranged a ceasefire of a hundred days in Ethiopia. Mikhail Gorbachev, the youngest man in the Politburo, handled the talks with London.'
       - if: { flag: soviet_thieves_tried }
@@ -106,6 +112,8 @@ events:
     title: The old guard's Kremlin
     summary: In this world the Politburo chose Viktor Grishin in 1985. A year on, the economy is stagnating, the arms race grinds on, and younger officials grumble.
     inYourWorld:
+      - if: { flag: soviet_market_1965 }
+        text: 'Since the sixties there have been free prices and small shops in the Union. The old guard does not know whether to close them or to have its shoes mended there.'
       - if: { flag: soviet_afghan_war }
         text: The war in Afghanistan goes on, and Grishin has promised no change there either.
     context:

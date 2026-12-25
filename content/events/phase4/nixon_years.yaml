@@ -89,6 +89,8 @@ events:
     title: War on the Ussuri?
     summary: Chinese and Soviet troops have fought on the Ussuri River and in Xinjiang. The world's two largest communist states are close to war.
     inYourWorld:
+      - if: { flag: shelepin_led }
+        text: 'Shelepin had begun to talk with Beijing before he was overthrown. The Chinese ask with whom they are dealing now.'
       - if: { flag: asked_moscow_1964 }
         text: 'In 1964 Washington asked whether the two powers should stop China''s bomb together. The question is still in the safe in Moscow. Somebody has taken it out this week.'
       - if: { all: [{ flag: china_rectification }, { not: { flag: china_steady } }] }

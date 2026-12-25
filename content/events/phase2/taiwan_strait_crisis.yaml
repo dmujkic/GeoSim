@@ -8,6 +8,8 @@ events:
     title: Shelling in the Taiwan Strait
     summary: The People's Republic has begun shelling Jinmen, an island held by Chiang Kai-shek's forces two miles off the mainland. How far will the United States go to defend Taiwan?
     inYourWorld:
+      - if: { flag: korea_armed_1950 }
+        text: 'In Korea America has kept the fuel for its friend''s tanks since 1950. Chiang Kai-shek has heard of it, and has filled his own stores.'
       - if: { flag: china_last_aid }
         text: >-
           Because Washington poured its last aid into Chiang's armies in 1949, Beijing sees the United States

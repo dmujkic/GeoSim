@@ -1,0 +1,414 @@
+# 0.37.0: what Moscow decided (plan 15).
+events:
+  - id: khrushchev_fall_1964
+    slot: soviet_1964
+    type: anchor
+    window: { from: 1964-10, to: 1964-10 }
+    location: { point: [37.62, 55.76] }
+    decider: SUN
+    requires: { flag: khrushchev_leader }
+    title: 'A holiday by the Black Sea'
+    summary: >-
+      Nikita Khrushchev is on holiday by the Black Sea. In Moscow the men whom he promoted have agreed to
+      get rid of him. Leonid Brezhnev, his deputy in the party, has their votes and is afraid. The
+      leadership must decide what to do with a leader who no longer listens.
+    context:
+      whyNow: >-
+        Khrushchev reorganises something every few months, and officials do not know in the morning which
+        office they will have in the evening. The head of the secret police is on the side of the plotters.
+        A bodyguard has given a warning, and Khrushchev does not believe it.
+      actors: ['Nikita Khrushchev', 'Leonid Brezhnev', 'Alexander Shelepin', 'Anastas Mikoyan']
+      background: >-
+        Under Stalin nobody left the leadership except dead or in disgrace. Khrushchev denounced this and
+        let millions out of the camps. He also sent the tanks to Budapest. In 1962 soldiers shot protesting
+        workers in Novocherkassk, and in 1963 the country had to buy grain in America.
+    historiansDebate: >-
+      Was it a coup or the first orderly change of power? Khrushchev himself is said to have counted it as
+      his success that he could be voted out and was not shot. The officials got what they wanted: twenty
+      years in which hardly anyone was dismissed.
+    before: [secret_speech]
+    inShort: 'In October 1964 the Soviet leadership forced Nikita Khrushchev to resign. Leonid Brezhnev took his place and led the country until 1982. Khrushchev lived on as a pensioner.'
+    whatHappened: >-
+      On 12 October he was called to Moscow. Colleagues spoke against him for a day, and only Mikoyan stood
+      up for him a little. On 14 October 1964 he resigned, officially for reasons of age and health. He got
+      a pension, a house and a guard who noted down his visitors. Leonid Brezhnev became head of the party
+      and remained so until his death in 1982.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1964–1968, Volume XIV, Document 62, October 22, 1964'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v14/d62
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Nikita Khrushchev"'
+        url: https://en.wikipedia.org/wiki/Nikita_Khrushchev
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Leonid Brezhnev"'
+        url: https://en.wikipedia.org/wiki/Leonid_Brezhnev
+        accessed: 2026-12-25
+    codexLinks: [nikita_khrushchev, leonid_brezhnev, anastas_mikoyan]
+    review: { status: draft }
+    options:
+      - id: vote_him_out
+        label: 'Vote him out'
+        description: 'Call him back, accuse him, and send him into retirement. He is to be left in peace.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what they did.'
+        outcomeText: >-
+          The aircraft lands, and only one man is waiting. For a day he hears what they have never told him.
+          In the evening he telephones Mikoyan and says that the fear is gone, and that this is his
+          contribution. The portraits are taken down overnight. In the offices they breathe out.
+        effects: { SUN.stability: 1 }
+        clearFlags: [khrushchev_leader]
+        setFlags: [khrushchev_voted_out, brezhnev_leader]
+      - id: two_more_years
+        label: 'Give him two years'
+        description: 'He keeps the title until the congress of 1966, and no reform without a vote. Then he may go with flowers.'
+        plausibility: speculative
+        plausibilityNote: 'Mikoyan proposed that he keep one of his offices.'
+        outcomeText: >-
+          Khrushchev signs, and shouts, and signs. For two years there are votes in the leadership, and some
+          of them are even counted. At the congress he makes a speech of four hours and is cheered. For the
+          first time a Soviet leader sits in the audience of his successor. Brezhnev, who has had to wait,
+          has learned to count votes too.
+        effects: { SUN.stability: -2, SUN.freedom: 3, SUN.economy: 1 }
+        setFlags: [khrushchev_left_with_flowers]
+        later: [{ in: 18m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]
+      - id: shelepin
+        label: 'Take the young one'
+        description: 'Not Brezhnev. Alexander Shelepin, 46 years old, wants discipline, quicker trials and no more jokes.'
+        plausibility: speculative
+        plausibilityNote: 'Shelepin helped to overthrow Khrushchev and was thought to want the post himself.'
+        outcomeText: >-
+          Shelepin rises at six and expects it of the others. Bribes become dangerous, and so do poems. The
+          camps get new prisoners, thousands and not millions. Factories deliver on time for a while. In
+          1967 the old men in the leadership have had enough of being woken, and put Brezhnev in his place.
+          People sleep longer again.
+        effects: { SUN.stability: -3, SUN.economy: 2, SUN.freedom: -4, relations.CHN:SUN: 4, relations.SUN:USA: -5, world.tension: 2 }
+        clearFlags: [khrushchev_leader]
+        setFlags: [shelepin_led]
+        later: [{ in: 30m, setFlags: [brezhnev_leader] }]
+
+  - id: kosygin_reform_1965
+    type: anchor
+    window: { from: 1965-09, to: 1965-09 }
+    location: { point: [37.64, 55.75] }
+    decider: SUN
+    regardless: [brezhnev_leader]
+    title: 'Nails by weight'
+    summary: >-
+      A factory that is paid by weight makes heavy nails, and one that is paid by number makes tiny ones.
+      Economists propose to let the factories decide more themselves and to measure them by profit. Alexei
+      Kosygin, who is responsible for the economy, wants to try it. The leadership must decide how far to
+      go.
+    inYourWorld:
+      - if: { flag: brezhnev_quiet_1964 }
+        text: 'Brezhnev was chosen a year ago because he offends nobody. This reform will offend somebody, whatever becomes of it.'
+    context:
+      whyNow: >-
+        The economy is growing more slowly than ten years ago. In a trial two clothing factories have been
+        allowed to make what the shops order, and nothing is left lying there. In the planning office they
+        fear for their work, and in the party for its power.
+      actors: ['Alexei Kosygin', 'Yevsei Liberman', 'Leonid Brezhnev', 'Viktor Glushkov']
+      background: >-
+        Since the late twenties an office in Moscow has decided what every factory makes, from tanks to
+        teapots. In this way a farming country became an industrial one within a few years, at the price of
+        a famine with millions of dead. The mathematician Viktor Glushkov would like to connect the whole
+        economy by computer.
+    historiansDebate: >-
+      Could the Soviet economy have been reformed? Some see 1965 as the last good chance before oil money
+      made everything comfortable. Others say that half a market does not work, because prices were still
+      made up by officials.
+    before: [khrushchev_fall_1964]
+    inShort: 'In September 1965 the Soviet Union gave its factories more freedom and a share of their profits. At first the economy grew faster. The officials took back most of it, and in the seventies the reform was dropped.'
+    whatHappened: >-
+      In September 1965 the Central Committee passed the reform. The factories got more freedom and a share
+      of the profits. The following five years were the best of the decade. But the ministries took back one
+      power after another, and after the Prague Spring of 1968 the word reform sounded dangerous. In the
+      seventies it was quietly dropped.
+    sources:
+      - citation: 'Wikipedia, "1965 Soviet economic reform"'
+        url: https://en.wikipedia.org/wiki/1965_Soviet_economic_reform
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Alexei Kosygin"'
+        url: https://en.wikipedia.org/wiki/Alexei_Kosygin
+        accessed: 2026-12-25
+      - citation: 'Foreign Relations of the United States, 1964–1968, Volume XIV, "Soviet Union"'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v14
+        accessed: 2026-12-25
+    codexLinks: [alexei_kosygin, leonid_brezhnev]
+    review: { status: draft }
+    options:
+      - id: half_a_reform
+        label: 'Half of it'
+        description: 'Profit counts, but prices and plans still come from Moscow.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what the Central Committee decided.'
+        outcomeText: >-
+          The nails become usable. Directors build holiday homes for their workers out of the profits. If a
+          factory earns too much, a letter comes from the ministry with a higher plan. After three years
+          most directors have stopped earning too much.
+        effects: { SUN.economy: 1 }
+        setFlags: [kosygin_half_reform]
+      - id: real_prices
+        label: 'All of it, prices too'
+        description: 'What nobody buys is not made any more. Factories may close, and small workshops may open.'
+        plausibility: speculative
+        plausibilityNote: 'Economists such as Liberman did not go this far; Hungary went part of the way in 1968.'
+        outcomeText: >-
+          In the first winter meat is there and nobody can pay for it. There are strikes in two cities, and
+          they are settled with money and not with soldiers. Then tailors, cafés and repair shops open.
+          There are rich people again, and letters to the newspapers about them. The army complains that
+          nobody wants to make its boots at the old price.
+        effects: { SUN.economy: 6, SUN.stability: -6, SUN.freedom: 3, SUN.military: -3, relations.CHN:SUN: -5 }
+        setFlags: [soviet_market_1965]
+      - id: the_great_machine
+        label: 'A machine for everything'
+        description: 'No market. Glushkov is to connect every factory by computer, and the plan becomes as quick as the telephone.'
+        plausibility: speculative
+        plausibilityNote: 'Glushkov really proposed it; the ministries got the project cut down.'
+        outcomeText: >-
+          Six thousand computer centres are begun, and four hundred are finished. Where they work, Moscow
+          learns within a day how many nails there are. It also learns how many were invented. Hundreds of
+          directors lose their posts. The engineers discover that one can write each other letters with it,
+          and at first nobody forbids it.
+        effects: { SUN.economy: 2, SUN.stability: -3, SUN.military: 2 }
+        setFlags: [soviet_computers_1965]
+
+  - id: egypt_rearmed_1967
+    type: anchor
+    window: { from: 1967-06, to: 1967-06 }
+    location: { point: [31.25, 30.06] }
+    decider: SUN
+    requires: { flag: six_day_war }
+    title: 'Six days and then'
+    summary: >-
+      Within six days Israel has destroyed the armies of Egypt, Syria and Jordan, and with them the Soviet
+      weapons that they had been given. President Gamal Abdel Nasser asks Moscow for new ones. The Soviet
+      leaders must decide what this friend is still worth to them.
+    context:
+      whyNow: >-
+        President Nikolai Podgorny is flying to Cairo. Egypt has lost most of its aircraft and more than ten
+        thousand men. In Arab cities people ask what Soviet friendship is good for. The Chinese ask it as
+        well, and louder. In Moscow some officers are ashamed, and others are asking about the bill.
+      actors: ['Leonid Brezhnev', 'Gamal Abdel Nasser', 'Nikolai Podgorny']
+      background: >-
+        In May Soviet officials passed on a false report of Israeli troops at the Syrian border, and the
+        crisis began with it. Moscow has broken off relations with Israel. Since 1955 it has armed Egypt and
+        built the great dam at Aswan. Its fleet would like to have harbours in the Mediterranean.
+    historiansDebate: >-
+      Did Soviet weapons keep the peace or prepare the next war? Moscow said that only a strong Egypt could
+      negotiate. Israel saw an army being built up at the canal. Egyptians still argue about whether the
+      advisers were guests or masters.
+    before: [six_day_war]
+    inShort: 'After Israel''s victory in June 1967 the Soviet Union quickly replaced the weapons that Egypt and Syria had lost and sent thousands of advisers. Egypt used these weapons in its attack of October 1973.'
+    whatHappened: >-
+      The first aircraft landed within days, and by the end of the year about four fifths of what had been
+      lost had been replaced. Thousands of Soviet advisers came. From 1969 to 1970 Egypt and Israel shelled
+      each other across the canal, and Soviet pilots flew missions; some were shot down. Moscow demanded
+      that Israel give back the occupied land, and voted for this in the UN. In 1972 Anwar Sadat sent most
+      of the advisers home. In 1973 he attacked with Soviet weapons.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1964–1968, Volume XIX, Summary'
+        url: https://history.state.gov/historicaldocuments/frus1964-68v19/summary
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "War of Attrition"'
+        url: https://en.wikipedia.org/wiki/War_of_Attrition
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Egypt–Russia relations"'
+        url: https://en.wikipedia.org/wiki/Egypt%E2%80%93Russia_relations
+        accessed: 2026-12-25
+    codexLinks: [leonid_brezhnev, gamal_abdel_nasser]
+    review: { status: draft }
+    options:
+      - id: replace_everything
+        label: 'Replace everything'
+        description: 'Aircraft, tanks and thousands of advisers, at once. The fleet gets harbours for it.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Moscow did.'
+        outcomeText: >-
+          The transport aircraft land in Cairo by day and by night. The advisers find soldiers without boots
+          and officers without soldiers, and begin at the beginning. In Alexandria Soviet sailors buy
+          leather. In Moscow a joke is going round about who is teaching whom to retreat. Nobody tells it to
+          Nasser.
+        effects: { relations.EGY:SUN: 5, SUN.economy: -1, EGY.military: 2 }
+        setFlags: [egypt_rearmed_1967]
+      - id: weapons_for_talks
+        label: 'Weapons only for talks'
+        description: 'Enough for defence. More when Cairo is ready to talk about recognising Israel.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Moscow did support a political solution in the UN.'
+        outcomeText: >-
+          Nasser is offended for a month and then hungry for tanks. In Khartoum the Arab leaders say no
+          three times, and Egypt says it more quietly than the others. In 1970 Egyptian and Israeli officers
+          sit in a tent at kilometre 101, a table between them and two translators. It comes to nothing. But
+          both sides know now where the tent is.
+        effects: { relations.EGY:SUN: -8, relations.EGY:ISR: 8, relations.SUN:USA: 6, EGY.military: -1, world.tension: -3 }
+        setFlags: [egypt_armed_for_talks]
+      - id: soldiers_at_the_canal
+        label: 'Our own soldiers at the canal'
+        description: 'Two divisions and an air wing, in our own uniforms. Then nobody will cross it.'
+        plausibility: speculative
+        plausibilityNote: 'Soviet pilots and missile crews did come in 1970, without saying so.'
+        outcomeText: >-
+          The red star stands at the Suez Canal, for everyone to see. Israel does not shoot, and Washington
+          counts days. Nobody crosses, in either direction. The canal stays closed, and in Cairo they
+          grumble about guests who do not leave. Forty Soviet soldiers die in accidents and of dysentery
+          before anything else happens.
+        effects: { relations.EGY:SUN: 10, relations.SUN:USA: -12, relations.ISR:SUN: -15, SUN.economy: -3, SUN.military: 1, world.tension: 6, world.nuclearRisk: 3 }
+        setFlags: [soviets_at_suez_1967]
+
+  - id: emigration_1971
+    type: anchor
+    window: { from: 1971-03, to: 1971-03 }
+    location: { point: [37.65, 55.77] }
+    decider: SUN
+    requires: { flag: israel_founded }
+    title: 'Those who want to leave'
+    summary: >-
+      Thousands of Soviet Jews have applied to leave for Israel. Whoever applies often loses their work. In
+      December two men were sentenced to death in Leningrad because they had planned to steal an aircraft
+      and flee; after protests from all over the world the sentences were changed. The leadership must
+      decide whether the door is to be opened.
+    inYourWorld:
+      - if: { flag: doctors_released }
+        text: 'In 1953 Stalin himself had the accused doctors released. Many Jewish families decided then that one could stay.'
+      - if: { flag: doctors_shot_in_secret }
+        text: 'In 1953 seven doctors were shot in secret. Their children are among those who have applied to leave.'
+    context:
+      whyNow: >-
+        Demonstrators are sitting in the reception room of the Supreme Soviet and do not leave. In Brussels
+        a world conference has just spoken about them. Moscow wants trade and a treaty on missiles with
+        Washington. The secret police warn that Germans, Lithuanians and Armenians will ask next.
+      actors: ['Leonid Brezhnev', 'Yuri Andropov', 'the applicants']
+      background: >-
+        No citizen has a right to leave the Soviet Union. Officially there is no hostility to Jews. In the
+        passport it says who is one, and at some universities it helps not to be. Since the war of 1967 many
+        have begun to learn Hebrew in secret.
+    historiansDebate: >-
+      Who opened the door? Some say the protests in the West, some the courage of the applicants, and some a
+      cool calculation in the Kremlin, which wanted to be rid of troublemakers. Israel gained doctors and
+      engineers, and the Soviet Union lost them.
+    before: [six_day_war]
+    inShort: 'In March 1971 the Soviet Union began to let more Jews emigrate. About 250,000 people left during the seventies. Many others were refused, lost their work and sometimes their freedom.'
+    whatHappened: >-
+      In March 1971 the authorities suddenly began to issue far more visas, up to a hundred a day. In 1972 a
+      tax was introduced for people with a university degree, and after protests it was no longer collected.
+      During the seventies about 250,000 people left, most of them Jews. Others were refused for years and
+      lost their work; some were sent to prison. After 1980 the door was almost closed again, until
+      Gorbachev opened it.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume XIII, Document 138, March 1971'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v13/d138
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Refusenik"'
+        url: https://en.wikipedia.org/wiki/Refusenik
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "1970s Soviet Union aliyah"'
+        url: https://en.wikipedia.org/wiki/1970s_Soviet_Union_aliyah
+        accessed: 2026-12-25
+    codexLinks: [leonid_brezhnev, yuri_andropov]
+    review: { status: draft }
+    options:
+      - id: let_some_go
+        label: 'Let some go'
+        description: 'The loudest first, then a fixed number each month. The others are to wait and be quiet.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is roughly what happened.'
+        outcomeText: >-
+          The loudest get their visas within a week and are at the airport with one suitcase. The number
+          becomes a kind of currency. It rises when Washington is friendly, and falls when it is not. Those
+          who are refused form a circle of friends, for lack of other friends.
+        effects: { relations.SUN:USA: 1, relations.ISR:SUN: 1 }
+        setFlags: [soviet_jews_quota]
+      - id: open_the_door
+        label: 'Open the door to all'
+        description: 'Whoever wants to go may go, Jew or German or Russian. Whoever stays has decided to.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; nobody in the leadership is known to have proposed it.'
+        outcomeText: >-
+          In the first year 300,000 go, and in the second 400,000. Hospitals in Leningrad look for surgeons.
+          Then it is mostly quiet, because most people do not want to leave their mothers. The newspapers
+          report on the homesick, and some of it is even true. In Prague and Sofia the leaders ask Moscow whether it has gone mad.
+        effects: { SUN.stability: -5, SUN.economy: -4, SUN.freedom: 5, relations.SUN:USA: 14, relations.ISR:SUN: 12, world.tension: -3 }
+        setFlags: [soviet_door_open]
+      - id: close_it_tight
+        label: 'Shut it'
+        description: 'No visas. Whoever applies is a traitor, and the Leningrad trial was the last warning.'
+        plausibility: speculative
+        plausibilityNote: 'Parts of the secret police and the party were in favour of it.'
+        outcomeText: >-
+          The reception room is cleared. Hundreds of applicants are sent to camps, and several die there. In
+          the synagogue in Moscow men with notebooks stand on both sides of the street. Washington postpones
+          the wheat. In the institutes nobody applies any more, and nobody trusts anybody any more either.
+        effects: { SUN.stability: 1, SUN.economy: -1, SUN.freedom: -3, relations.SUN:USA: -10, relations.ISR:SUN: -12, world.tension: 2 }
+        setFlags: [soviet_door_shut]
+
+  - id: kremlin_change_1964
+    slot: soviet_1964
+    type: variant
+    window: { from: 1964-10, to: 1964-10 }
+    location: { country: SUN, point: [37.62, 55.76] }
+    decider: SUN
+    requires: { not: { flag: khrushchev_leader } }
+    title: 'The next one'
+    summary: >-
+      In your world Nikita Khrushchev does not lead the Soviet Union. The men who took over after Stalin's
+      death are old, and the harvest was bad for the second time. In the leadership younger ones are asking
+      for their turn. It must be decided who comes next, and by what right.
+    context:
+      whyNow: >-
+        Nobody has ever written down how a Soviet leader is replaced. Leonid Brezhnev is popular with the
+        officials, because he lets them live. The secret police would like somebody stricter. In the shops
+        there is bread again only since the ships with foreign wheat arrived.
+      actors: ['the leadership', 'Leonid Brezhnev', 'Alexander Shelepin']
+    historiansDebate: >-
+      This is a speculative variant. In real history the Soviet Union never found a rule for changing its
+      leaders. Almost all of them died in office. Some see in this one reason why it grew so old.
+    whatHappened: >-
+      This did not happen in this way. Khrushchev led the Soviet Union from the fifties on. In October 1964
+      his colleagues voted him out and put Leonid Brezhnev in his place, who remained until his death in
+      1982.
+    sources:
+      - citation: 'Wikipedia, "Leonid Brezhnev"'
+        url: https://en.wikipedia.org/wiki/Leonid_Brezhnev
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Nikita Khrushchev"'
+        url: https://en.wikipedia.org/wiki/Nikita_Khrushchev
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: the_quiet_one
+        label: 'Take the quiet one'
+        description: 'Brezhnev offends nobody. After these years that is worth something.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          Brezhnev is elected unanimously and thanks each of them by name. He asks after wives and gall
+          bladders. In the offices they unpack their boxes again. Nothing is decided in the first year, and
+          most people find this pleasant.
+        effects: { SUN.stability: 4, SUN.economy: -1 }
+        setFlags: [brezhnev_leader, brezhnev_quiet_1964]
+      - id: write_a_rule
+        label: 'Write a rule first'
+        description: 'Two terms of five years, a secret vote, and a pension. Brezhnev begins.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          The rule has four paragraphs. The third, on the secret vote, is passed by a show of hands.
+          Brezhnev becomes the first Soviet leader who knows when he has to go. He begins at once to think
+          about how the rule could be changed. Others begin to think about how to defend it.
+        effects: { SUN.stability: 1, SUN.freedom: 3 }
+        setFlags: [brezhnev_leader, soviet_terms_1964]
+      - id: ask_the_party
+        label: 'Let the party vote'
+        description: 'Three candidates, and the whole Central Committee behind a curtain.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          Three hundred people stand in line in front of a curtain, and some of them see one for the first
+          time. Brezhnev wins in the second round, by eleven votes. The losers are allowed to stay in the
+          room. The result is in Pravda, with figures. In Prague and Warsaw it is cut out and kept.
+        effects: { SUN.stability: -3, SUN.freedom: 5, POL.stability: -1 }
+        setFlags: [brezhnev_leader, soviet_vote_1964]

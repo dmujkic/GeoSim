@@ -296,6 +296,10 @@ events:
     title: Limiting the missiles
     summary: After two and a half years of talks, Nixon and Brezhnev can sign agreements limiting nuclear missiles. Is it a good deal?
     inYourWorld:
+      - if: { flag: soviet_door_shut }
+        text: 'Since last year nobody has been allowed to leave the Soviet Union. In the Senate they ask how one checks missiles in a country in which one cannot even check the passengers.'
+      - if: { flag: soviet_computers_1965 }
+        text: 'The Soviet Union has connected its factories by computer. The Americans at the table would like to know what else is connected to them.'
       - if: { flag: skies_opened_1960 }
         text: American and Soviet crews have photographed each other's country from the air since 1960. Both sides know what they are counting.
       - if: { flag: missiles_limited_early }

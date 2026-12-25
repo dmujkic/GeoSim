@@ -208,6 +208,12 @@ events:
     title: Khrushchev's Berlin ultimatum
     summary: Khrushchev demands that the Western powers leave West Berlin within six months. How should Washington respond?
     inYourWorld:
+      - if: { flag: berlin_free_city_1948 }
+        text: 'Berlin has been a free city with its own banknotes for ten years. Khrushchev wants a new contract about it, with three signatures fewer.'
+      - if: { flag: austria_divided_1955 }
+        text: 'Vienna has been divided since 1955, like Berlin. Khrushchev has two cities to talk about, and mentions the smaller one first.'
+      - if: { flag: berlin_roads_open }
+        text: 'In 1948 Stalin left the roads to Berlin open and changed the money instead. Khrushchev has the figures: a thousand people a day have gone west since then.'
       - if: { flag: sheds_opened_1957 }
         text: 'American and Soviet officers have looked into each other''s sheds. Khrushchev''s generals therefore know exactly how many bombers he is talking to.'
     context:

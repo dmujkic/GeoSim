@@ -5,7 +5,7 @@ events:
     window: { from: 1950-06, to: 1950-06 }
     location: { country: KOR, point: [126.98, 37.57] }
     decider: USA
-    requires: { flag: korea_separate_elections }
+    requires: { all: [{ flag: kim_allowed_1950 }, { flag: korea_separate_elections }] }
     title: North Korea invades the South
     summary: North Korean troops have crossed the 38th parallel. Seoul is in danger. Will the United States fight for South Korea?
     context:
@@ -26,7 +26,7 @@ events:
       despite fearing American intervention, others that he never seriously challenged Kim. The State
       Department's historians add that Kim attacked assuming the United States did not consider South Korea a
       vital interest.
-    before: [korea_elections, china_white_paper, soviet_bomb]
+    before: [kim_request_1950, korea_elections, china_white_paper]
     ledTo: [china_enters_korea, edc_vote, korean_armistice]
     inShort: 'In June 1950 North Korea invaded the South. The United States and 20 other countries sent forces under the flag of the UN. The war lasted until July 1953 and killed about three million people, by estimate, most of them civilians.'
     whatHappened: >-

@@ -9,6 +9,8 @@ events:
     title: A ban on nuclear tests
     summary: Washington, Moscow and London are close to a treaty on nuclear tests. How far should it go?
     inYourWorld:
+      - if: { flag: bomb_by_scientists }
+        text: 'In Moscow the physicists have had a voice of their own since they built the bomb their way. They were for this treaty before the ministers were.'
       - if: { flag: two_promises_1957 }
         text: 'France has kept its word of 1957 and has no bomb. Its ambassador mentions it at every reception.'
       - if: { flag: u2_apology }
@@ -72,8 +74,6 @@ events:
               The treaty is signed in Moscow. After coming so close to war at sea, both sides sign with real relief,
               and the fallout stops falling.
             effects: { world.nuclearRisk: -2, world.tension: -2 }
-        later:
-          - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
       - id: comprehensive
         label: Hold out for a full ban with inspections
         description: Insist on a ban on all tests, verified by on-site inspections.
@@ -83,8 +83,6 @@ events:
           Moscow refuses the inspectors, and the talks stall again. The tests in the atmosphere go on.
         effects: { world.nuclearRisk: 2, relations.SUN:USA: -3 }
         setFlags: [test_ban_stalled]
-        later:
-          - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
       - id: no_treaty
         label: 'No treaty: go on testing'
         description: 'Listen to the weapons laboratories, and tell Moscow that America must stay ahead.'
@@ -94,5 +92,4 @@ events:
           The next explosion is announced for September. The laboratories have got what they wanted. In the milk of Minnesota there is more strontium than ever, and the figure stands in the newspaper. Moscow tests a week later, and Beijing has a good argument.
         effects: { world.nuclearRisk: 5, world.tension: 4, relations.SUN:USA: -10, USA.military: 2, USA.stability: -3 }
         setFlags: [testing_chosen_1963]
-        later: [{ in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]
 

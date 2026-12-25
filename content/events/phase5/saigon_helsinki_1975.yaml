@@ -163,6 +163,10 @@ events:
     title: The Helsinki bargain
     summary: After two years of talks, 35 nations are ready to sign the Final Act of the European security conference. Moscow gains recognition of its borders, and accepts human rights commitments. Should President Ford go to Helsinki and sign?
     inYourWorld:
+      - if: { flag: soviet_door_shut }
+        text: 'The chapter on human contacts has cost the negotiators more nights than all the borders. Moscow lets nobody out, and has explained in eleven drafts why this is no contradiction.'
+      - if: { flag: soviet_door_open }
+        text: 'Since 1971 anybody has been able to leave the Soviet Union. Brezhnev says that he can sign the chapter on freedom of movement with his eyes closed. His allies cannot.'
       - if: { flag: portugal_generals_back }
         text: 'Since May a general has governed in Lisbon who came back with American lorries. When Ford speaks about human rights, the delegates from the East look at the Portuguese chair.'
       - if: { flag: portugal_written_off }

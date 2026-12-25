@@ -10,6 +10,8 @@ events:
     title: An answer to NATO
     summary: West Germany has joined NATO. Moscow must decide how to bind its Eastern European allies to it.
     inYourWorld:
+      - if: { flag: atom_list_1950 }
+        text: 'Since 1950 Washington and Moscow have kept a common list of uranium mines. It is the only list on which both alliances still agree.'
       - if: { flag: yugoslavia_aids_greek_rebels }
         text: >-
           Because Tito kept supporting the Greek guerrillas in 1949, Yugoslavia won few friends in the West,

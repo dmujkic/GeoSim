@@ -5,7 +5,7 @@ events:
     window: { from: 1949-09, to: 1949-09 }
     location: { country: SUN, point: [77.8, 50.4] }
     decider: USA
-    requires: { not: { flag: atom_treaty_1947 } }
+    requires: { not: { any: [{ flag: atom_treaty_1947 }, { flag: bread_before_bomb }] } }
     title: The Soviet bomb
     summary: American aircraft have detected fallout from a Soviet atomic test. The monopoly is over years earlier than expected. What should the United States do?
     inYourWorld:
@@ -37,7 +37,7 @@ events:
       Oppenheimer, James Conant and Lilienthal saw it as a weapon of mass genocide that would threaten the
       future of humanity; the advisory committee wrote that its members all hoped its development "can be
       avoided". 
-    before: [baruch_plan]
+    before: [stalin_bomb_1946, baruch_plan]
     ledTo: [nsc68, test_ban_treaty, chinese_bomb]
     inShort: 'In August 1949 the Soviet Union tested its first atomic bomb. In January 1950 President Truman decided to build the hydrogen bomb, and the arms race sped up.'
     whatHappened: >-
