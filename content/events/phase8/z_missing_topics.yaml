@@ -5,7 +5,7 @@ events:
     window: { from: 2003-10, to: 2003-10 }
     location: { point: [51.39, 35.69] }
     decider: IRN
-    requires: { all: [{ var: IRN.government, eq: Islamic republic }, { not: { flag: atom_under_control } }] }
+    requires: { all: [{ var: IRN.government, eq: Islamic republic }, { not: { flag: atom_under_control } }, { not: { flag: nuclear_nato } }] }
     title: 'The halls under Natanz'
     summary: >-
       Inspectors have found traces of highly enriched uranium in Iran and halls for thousands of centrifuges
@@ -19,9 +19,9 @@ events:
         officers who think that only a bomb protects a country.
       actors: ['Ali Khamenei', 'Mohammad Khatami', 'Hassan Rouhani', 'the three foreign ministers']
       background: >-
-        In the eighties Iraq attacked Iran with poison gas, and the world kept silent. Iran signed the
+        In the eighties Iraq used poison gas against Iran, and no state punished it for that. Tehran has not forgotten. Iran signed the
         treaty against the spread of nuclear weapons long ago, and has a right under it to use atomic
-        energy. For eighteen years it did not tell the inspectors what it was building.
+        energy. For many years it did not tell the inspectors everything that it was building.
     historiansDebate: >-
       Did Iran want the bomb? American intelligence concluded in 2007 that there had been a weapons
       programme and that it had been stopped in the autumn of 2003. Iran denies that there ever was one.
@@ -32,20 +32,20 @@ events:
       On 21 October 2003 Iran promised the three ministers to stop enriching uranium for the time being and
       to allow stricter inspections. Its negotiator was Hassan Rouhani. In 2005 the talks failed, and under
       President Ahmadinejad the centrifuges started up again. The Security Council imposed sanctions from
-      2006 on. In 2009 American and Israeli software destroyed about a thousand centrifuges. An agreement of
-      2015 limited the programme, and President Trump left it in 2018.
+      2006 on. From 2009 on software destroyed about a thousand centrifuges; it is widely attributed to America and Israel. An agreement of
+      2015 limited the programme, and President Trump left it in 2018. In June 2025 and again in February 2026 Israel and the United States attacked Iran.
     sources:
+      - citation: 'Hansard, House of Commons, Written Statements, 23 October 2003, "Iran"'
+        url: https://api.parliament.uk/historic-hansard/written_statements/2003/oct/23/iran
+        accessed: 2026-12-25
       - citation: 'Wikipedia, "Nuclear program of Iran"'
         url: https://en.wikipedia.org/wiki/Nuclear_program_of_Iran
-        accessed: 2026-12-25
-      - citation: 'National Security Archive, "Iran"'
-        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB443/
         accessed: 2026-12-25
       - citation: 'Wikipedia, "Iran–United States relations"'
         url: https://en.wikipedia.org/wiki/Iran%E2%80%93United_States_relations
         accessed: 2026-12-25
     codexLinks: [hezbollah]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: stop_for_now
         label: 'Stop for the time being'
@@ -78,8 +78,7 @@ events:
         plausibilityNote: 'Speculative; hardliners in Tehran demanded it.'
         outcomeText: >-
           The inspectors are taken to the airport with their suitcases. By the spring oil has become a third
-          dearer, Russia has stopped work on the reactor, and Iranians are lining up for petrol, of which
-          their country has more than almost any other. The centrifuges turn. In several countries pilots practise flying long distances.
+          dearer, Moscow has slowed down work on the reactor, and Iranians are lining up for petrol, although their country has more oil than almost any other. The centrifuges turn. In several countries pilots practise flying long distances.
         effects: { IRN.economy: -8, IRN.stability: 2, relations.IRN:USA: -15, relations.IRN:SUN: -10, world.nuclearRisk: 6, world.tension: 5 }
         setFlags: [iran_left_npt_2003]
 
@@ -96,7 +95,7 @@ events:
       is a Pakistani. Prime Minister Manmohan Singh must decide how India answers.
     inYourWorld:
       - if: { flag: bhopal_trial_1985 }
-        text: 'India once tried a man in front of an empty chair, after Bhopal. It knows what such a trial is worth, and what it is not.'
+        text: 'After Bhopal India tried an American in front of an empty chair. This time the accused is in its hands, and those who sent him are not.'
     context:
       whyNow: >-
         The man says that he was trained by Lashkar-e-Taiba, a Pakistani group. India recorded the calls in
@@ -105,8 +104,7 @@ events:
       actors: ['Manmohan Singh', 'Asif Ali Zardari', 'Lashkar-e-Taiba', 'the people of Mumbai']
       background: >-
         Lashkar-e-Taiba fights against Indian rule in Kashmir, and Pakistan's intelligence service supported
-        it for years. Pakistan has had an elected government again since the spring. It is itself being
-        attacked by terrorists, and it does not control its generals.
+        it for years. Pakistan has had an elected government again since the spring. The country is itself being attacked by terrorists, and the government does not control the generals.
     historiansDebate: >-
       Was restraint wise or weak? India won sympathy and avoided a war. Critics say that those who gave the
       orders were hardly punished, and that others learned from it. In 2016, 2019 and 2025 India did strike
@@ -129,7 +127,7 @@ events:
         url: https://en.wikipedia.org/wiki/Lashkar-e-Taiba
         accessed: 2026-12-25
     codexLinks: [manmohan_singh]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.36.0)." }
     options:
       - id: show_the_evidence
         label: 'Show the evidence'
@@ -150,8 +148,7 @@ events:
         plausibilityNote: 'India''s air force offered plans; the government decided against them.'
         outcomeText: >-
           The bombs hit the camp and the street behind it. Forty fighters and nineteen villagers are dead.
-          Pakistan shoots down two aircraft and a town on the border is shelled. For six days the world
-          holds its breath. Then both sides announce that they have won. The group has a new address within
+          Pakistan shoots down two aircraft, and both armies shell the towns along the border. About a hundred more people are dead after six days. Then both governments announce that it is over. The group has a new address within
           a month. No attack of this size comes for some years.
         effects: { IND.stability: 4, IND.economy: -3, PAK.stability: -4, relations.IND:PAK: -25, relations.IND:USA: -5, relations.PAK:USA: -5, world.tension: 7, world.nuclearRisk: 4 }
         setFlags: [lahore_struck_2008]

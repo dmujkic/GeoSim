@@ -227,7 +227,7 @@ events:
         historical: true
         plausibility: real
         outcomeText: >-
-          Chinese columns take the border towns at heavy cost, then withdraw, declaring victory. Hanoi keeps
+          Chinese columns take the border towns and then withdraw, declaring victory. Tens of thousands of soldiers and villagers are dead on both sides, by most estimates. Hanoi keeps
           Cambodia, but Moscow did nothing to help it.
         effects: { CHN.military: -2, VNM.stability: -5, relations.CHN:SUN: -5, world.tension: 2 }
         startWar: { id: sino_vietnamese_war, sides: [[CHN], [VNM]], casualties: 20000 }
