@@ -61,6 +61,7 @@ events:
         outcomeText: >-
           The soldiers move out of the great bases and into the streets. The spring and summer are bloody. Then, month by month, fewer dead are counted. In Baghdad many of the mixed quarters are mixed no longer.
         effects: { IRQ.stability: 10, IRQ.economy: 3, USA.stability: -4, USA.economy: -2, world.tension: 0 }
+        addCasualties: { iraq_war_2003: 50000 }
         setFlags: [iraq_surge_2007]
       - id: baker_hamilton
         label: Begin to leave, and talk to the neighbours
@@ -71,6 +72,7 @@ events:
         outcomeText: >-
           The first brigades fly home in the summer. In Damascus an American and an Iranian sit at one table. In Baghdad the lines between the quarters are drawn in blood before the winter, and then they hold.
         effects: { IRQ.stability: -6, USA.stability: 4, USA.economy: 1, relations.IRN:USA: 15, relations.SYR:USA: 15, world.tension: -2 }
+        addCasualties: { iraq_war_2003: 60000 }
         setFlags: [iraq_leaving_2007]
       - id: three_regions
         label: Let Iraq become three
@@ -81,6 +83,7 @@ events:
         outcomeText: >-
           The Kurds have their flags ready. In Baghdad and Diyala, where everybody lives next to everybody, people load refrigerators onto handcarts. It is quieter afterwards. Whole streets have changed their people. Three police forces guard one pipeline.
         effects: { IRQ.stability: 2, IRQ.freedom: 2, IRQ.economy: -3, relations.TUR:USA: -15, relations.IRQ:USA: -10, world.tension: 2 }
+        addCasualties: { iraq_war_2003: 55000 }
         setFlags: [iraq_three_regions]
 
   - id: iraq_without_war_2007

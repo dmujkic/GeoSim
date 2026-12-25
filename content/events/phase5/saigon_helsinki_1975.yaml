@@ -75,7 +75,7 @@ events:
           The bombers slow the offensive for a few weeks while Congress and the White House fight over the war
           powers. Without money, Saigon's army cannot hold, and the end comes in the autumn.
         effects: { USA.stability: -12, world.tension: 5, relations.SUN:USA: -5, relations.CHN:USA: -5 }
-        addCasualties: { vietnam_final_war: 20000 }
+        addCasualties: { vietnam_final_war: 60000 }
         setFlags: [south_vietnam_holding]
         later:
           - { in: 6m, endWar: vietnam_final_war, setFlags: [vietnam_unified], clearFlags: [south_vietnam_holding], setCountry: { RVN: { government: occupied by North Vietnam, alignment: east, alignmentStrength: 80 } } }

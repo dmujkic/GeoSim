@@ -59,7 +59,7 @@ events:
           between the two new states begins.
         effects: { IND.stability: -5, PAK.stability: -5, IND.military: 3, world.tension: 2, relations.IND:PAK: -30 }
         setFlags: [kashmir_war]
-        startWar: { id: first_kashmir_war, sides: [[IND], [PAK]], casualties: 2000 }
+        startWar: { id: first_kashmir_war, sides: [[IND], [PAK]], casualties: 7500 }
         later:
           - { in: 14m, endWar: first_kashmir_war, setFlags: [kashmir_ceasefire], effects: { world.tension: -1 } }
       - id: go_to_un

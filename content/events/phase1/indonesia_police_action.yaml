@@ -55,7 +55,7 @@ events:
           countryside, and the case goes to the UN Security Council.
         effects: { IDN.stability: -12, IDN.economy: -5, NLD.economy: 2, NLD.stability: -3, world.decolonization: -3, world.tension: 1 }
         setFlags: [dutch_police_action]
-        startWar: { id: indonesian_revolution, sides: [[NLD], [IDN]], casualties: 20000 }
+        startWar: { id: indonesian_revolution, sides: [[NLD], [IDN]], casualties: 60000 }
       - id: keep_linggadjati
         label: Keep negotiating under Linggadjati
         description: Hold back the army and keep working toward the federation the agreement promised.

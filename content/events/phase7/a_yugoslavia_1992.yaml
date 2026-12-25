@@ -12,6 +12,8 @@ events:
       Bosnia has voted for independence, and war has broken out the moment it was recognised. Sarajevo is under fire.
       President Bush must decide how far America will go.
     inYourWorld:
+      - if: { var: YUG.nuclear, eq: true }
+        text: 'The army took Yugoslavia''s atomic bombs out of Bosnia in the winter, at night, to Serbia. The generals in Washington want to know exactly where before they fly anywhere.'
       - if: { flag: romania_hospital_train }
         text: 'In December 1989 a Soviet and French hospital train stood outside Bucharest. The surgeons have written to Paris and Moscow from their retirement. A train could not reach Sarajevo, they say, but one should at least ask the question.'
       - if: { flag: yugoslavia_full_offensive }
@@ -107,6 +109,9 @@ events:
     title: What is left of Yugoslavia?
     summary: >-
       Slovenia has gone in peace, and the other republics are still talking. In Kosovo the Albanians have built a parallel state of their own. Belgrade must decide what kind of country this will be.
+    inYourWorld:
+      - if: { var: YUG.nuclear, eq: true }
+        text: 'Yugoslavia has a few atomic bombs, in a mountain in Bosnia. No republic wants to leave them to the others. It is the one thing that all of them say in the same words.'
     context:
       whyNow: >-
         In your world the army stayed in its barracks in 1991. Months of talks have produced drafts and no treaty.

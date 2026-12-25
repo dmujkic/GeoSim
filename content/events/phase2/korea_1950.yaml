@@ -58,14 +58,14 @@ events:
           a shooting war in Asia.
         effects: { USA.military: 3, KOR.stability: -10, KOR.alignmentStrength: 10, world.tension: 3, world.nuclearRisk: 2 }
         setFlags: [korea_intervention]
-        startWar: { id: korean_war, sides: [[KOR, USA], [PRK]], casualties: 100000 }
+        startWar: { id: korean_war, sides: [[KOR, USA], [PRK]], casualties: 600000 }
         branches:
           - if: { flag: nsc68_rejected }
             outcomeText: >-
               Without the rearmament NSC-68 called for, American forces arrive late and short of men. The first months
               are even more costly, and the war divides Americans more deeply.
             effects: { USA.stability: -4, KOR.stability: -5 }
-            addCasualties: { korean_war: 30000 }
+            addCasualties: { korean_war: 400000 }
       - id: air_sea_only
         label: Send air and naval support only
         description: Help the South Korean army from the air and sea, but commit no American ground troops.
@@ -76,7 +76,7 @@ events:
           North has taken the whole peninsula.
         effects: { KOR.stability: -20, PRK.stability: 5, USA.stability: -3, world.tension: 3 }
         setFlags: [korea_limited_support]
-        startWar: { id: korean_war_limited, sides: [[KOR], [PRK]], casualties: 80000 }
+        startWar: { id: korean_war_limited, sides: [[KOR], [PRK]], casualties: 400000 }
         later:
           - { in: 5m, endWar: korean_war_limited, setFlags: [korea_unified_north], effects: { USA.stability: -3, world.tension: 2 }, setCountry: { KOR: { alignment: east, alignmentStrength: 40, government: communist }, PRK: { population: 28 } } }
       - id: stay_out
@@ -139,7 +139,7 @@ events:
           civil war. After a year of fighting, a ceasefire leaves the peninsula divided.
         effects: { USA.stability: -3, KOR.stability: -10, world.tension: 6, world.nuclearRisk: 2 }
         setFlags: [korea_us_alone]
-        startWar: { id: korean_war, sides: [[KOR, USA], [PRK]], casualties: 100000 }
+        startWar: { id: korean_war, sides: [[KOR, USA], [PRK]], casualties: 700000 }
         later:
           - { in: 13m, endWar: korean_war, setFlags: [korea_us_alone_ceasefire], effects: { world.tension: -3, USA.stability: -2 } }
       - id: let_it_go

@@ -58,6 +58,7 @@ events:
           The troops come home in steady increments, and South Vietnam's army grows. The war goes on, at a lower
           American cost, with no end yet in sight.
         effects: { USA.stability: 2, world.tension: -2 }
+        addCasualties: { vietnam_war: 350000 }
         setFlags: [vietnamization]
       - id: sharp_blows
         label: Strike hard to force a settlement
@@ -67,7 +68,7 @@ events:
         outcomeText: >-
           The bombers return to the North, and the harbour of Haiphong is closed for a month. Thousands of people are killed under the bombs. Hanoi does not bend, but it returns to the table with a shorter list. The campuses erupt, and in Saigon they breathe again.
         effects: { world.tension: 4, RVN.stability: 6, USA.stability: -4, relations.SUN:USA: -4, relations.CHN:USA: -3 }
-        addCasualties: { vietnam_war: 20000 }
+        addCasualties: { vietnam_war: 400000 }
         setFlags: [vietnam_escalation_1969]
       - id: fixed_date
         label: 'Name a date, and leave'
@@ -77,6 +78,7 @@ events:
         outcomeText: >-
           The date is painted on a wall in every barracks. Hanoi can read as well, and stops negotiating. Saigon recruits boys of seventeen. The combat troops come home, and are neither greeted nor blamed. The war goes on without them, in the evening news in third place.
         effects: { USA.stability: 4, RVN.stability: -12, world.tension: -3, relations.KOR:USA: -6, relations.SUN:USA: 3 }
+        addCasualties: { vietnam_war: 250000 }
         setFlags: [us_date_1970, vietnamization]
 
   - id: border_clash_1969

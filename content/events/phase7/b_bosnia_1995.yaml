@@ -11,6 +11,8 @@ events:
     summary: >-
       Bosnian Serb forces have taken Srebrenica, a town under UN protection, and are murdering its Bosniak men and boys. President Clinton and his allies must decide what to do now.
     inYourWorld:
+      - if: { var: YUG.nuclear, eq: true }
+        text: 'Belgrade has atomic bombs. It has never threatened anybody with them. It mentions at every meeting that it has never threatened anybody with them.'
       - if: { flag: nuremberg_joint_trial }
         text: 'In 1948 the four powers gave a second verdict together in Nuremberg. The tribunal in The Hague likes to quote it. It has no police.'
       - if: { flag: rwanda_reinforced }
@@ -271,7 +273,7 @@ events:
         plausibility: real
         outcomeText: >-
           Three countries have their invitation, and the others are told that the door stays open. Moscow protests, and keeps its seat in the new council.
-        effects: { POL.stability: 5, HUN.stability: 3, relations.POL:USA: 20, relations.SUN:USA: -10, relations.POL:SUN: -8, world.tension: 2 }
+        effects: { POL.stability: 5, HUN.stability: 3, relations.POL:USA: 20, relations.SUN:USA: -6, relations.POL:SUN: -8, world.tension: 2 }
         setFlags: [nato_enlarged]
         setCountry: { POL: { alignment: west, alignmentStrength: 65 }, HUN: { alignment: west, alignmentStrength: 60 } }
       - id: partnership_only
@@ -296,7 +298,7 @@ events:
         outcomeText: >-
           Bucharest celebrates for three days. The Senate asks how much it will cost and who will die for Transylvania, and passes it by a handful of votes. In Moscow those who said that this would never stop are
           believed.
-        effects: { POL.stability: 5, HUN.stability: 3, USA.stability: -1, relations.POL:USA: 20, relations.FRA:USA: 5, relations.SUN:USA: -16, relations.POL:SUN: -10, world.tension: 4 }
+        effects: { POL.stability: 5, HUN.stability: 3, USA.stability: -1, relations.POL:USA: 20, relations.FRA:USA: 5, relations.SUN:USA: -10, relations.POL:SUN: -10, world.tension: 4 }
         setFlags: [nato_enlarged, nato_invited_five]
         setCountry: { POL: { alignment: west, alignmentStrength: 65 }, HUN: { alignment: west, alignmentStrength: 60 } }
 

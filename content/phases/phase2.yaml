@@ -22,6 +22,9 @@ transition:
     CHN: { alignmentStrength: 80 }
   # RVN, the south of Vietnam, joins in this phase; where France recognised a united Vietnam in 1946 it is part of that state.
   conditional:
+    # What grew or healed between the events, where the reasons for it are given.
+    - if: { flag: nato_founded }
+      effects: { relations.GBR:SUN: -60 }
     # A Palestine without a state proclaimed in 1948 counts all its people, Arabs and Jews (never in history).
     - if: { not: { flag: israel_founded } }
       setCountry: { ISR: { population: 2.1 } }
@@ -38,9 +41,9 @@ transition:
 historicalStart:
   world: { tension: 57, nuclearRisk: 28, decolonization: 44 }
   flags: [baruch_plan, berlin_airlift, berlin_roads_closed, bomb_at_any_price, british_withdrawal_palestine, china_aid_ended, china_mediation, czech_coup, dutch_police_action, dutch_second_offensive, elysee_accords, germany_divided, germany_rebuilding, greek_border_closed, hbomb_program, human_rights_declared, india_partitioned, indochina_war, indonesia_independent, iran_crisis_un, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, kashmir_ceasefire, kashmir_war, korea_occupation_zones, korea_separate_elections, marshall_plan, marshall_soviet_boycott, nato_founded, nuremberg_twelve_trials, occupation_zones, polish_vote_rigged, prc_proclaimed, soviet_bomb, soviets_stayed_iran, tito_charged, tito_split, truman_doctrine]
-  relations: { "SUN:USA": -28, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": 35, "CHN:USA": -40, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": -15, "CHN:SUN": 70, "TWN:USA": 60 }
+  relations: { "SUN:USA": -28, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": -25, "CHN:USA": -40, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": -15, "CHN:SUN": 70, "TWN:USA": 60 }
   wars:
-    - { id: first_indochina_war, sides: [[FRA], [VNM]], start: 1946-11, casualties: 50000 }
+    - { id: first_indochina_war, sides: [[FRA], [VNM]], start: 1946-11, casualties: 350000 }
   countries:
     USA: { stability: 77, economy: 90, military: 90, freedom: 75, alignment: west, alignmentStrength: 100, government: democracy, population: 140, nuclear: true }
     SUN: { stability: 65, economy: 34, military: 95, freedom: 5, alignment: east, alignmentStrength: 100, government: communist, population: 170, nuclear: true }

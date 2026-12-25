@@ -457,7 +457,7 @@ events:
         plausibility: real
         outcomeText: >-
           The two presidents sign in Prague Castle. The Senate approves the treaty three days before Christmas. In the new year inspectors go back to each other's silos. Missile defence and the short-range weapons are left for another day.
-        effects: { relations.SUN:USA: 18, world.nuclearRisk: -7, world.tension: -6 }
+        effects: { relations.SUN:USA: 24, world.nuclearRisk: -7, world.tension: -6 }
         setFlags: [arms_treaty_2010]
       - id: go_to_a_thousand
         label: Go to a thousand
@@ -466,7 +466,7 @@ events:
         plausibilityNote: Speculative; Obama spoke of further cuts, short-range weapons included, as a next step.
         outcomeText: >-
           The generals of both countries are against it, which is the first thing on which they agree. The treaty takes another year. When it is signed, trucks begin to move at night on both sides, slowly, with a policeman in front.
-        effects: { relations.SUN:USA: 20, USA.stability: -2, SUN.stability: -2, world.nuclearRisk: -12, world.tension: -8 }
+        effects: { relations.SUN:USA: 26, USA.stability: -2, SUN.stability: -2, world.nuclearRisk: -12, world.tension: -8 }
         setFlags: [arms_deep_cuts_2010]
       - id: georgia_first
         label: Not before Moscow leaves Georgia

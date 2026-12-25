@@ -56,7 +56,7 @@ events:
         setFlags: [algerian_war]
         startWar: { id: algerian_war, sides: [[FRA], [FRA]], casualties: 1000 }
         later:
-          - { in: 1y, addCasualties: { algerian_war: 20000 }, effects: { FRA.stability: -3 } }
+          - { in: 1y, addCasualties: { algerian_war: 500000 }, effects: { FRA.stability: -3 } }
         branches:
           - if: { any: [{ flag: indochina_war_continues }, { flag: vulture_launched }, { flag: us_troops_indochina }] }
             outcomeText: >-
@@ -73,6 +73,7 @@ events:
           Reforms begin, but slowly. Settlers resist them and the FLN keeps fighting, but some Algerians wait to
           see what France offers.
         effects: { FRA.stability: -2, FRA.economy: -2, world.decolonization: 1 }
+        addCasualties: { algerian_war: 200000 }
         setFlags: [algeria_reforms]
         startWar: { id: algerian_war, sides: [[FRA], [FRA]], casualties: 1000 }
       - id: talks

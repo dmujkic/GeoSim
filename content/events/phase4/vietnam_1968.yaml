@@ -47,6 +47,7 @@ events:
           The bombing stops above the 20th parallel, and talks begin in Paris. Johnson steps aside; the war
           will be the next president's.
         effects: { world.tension: -3, USA.stability: -3, relations.SUN:USA: 3 }
+        addCasualties: { vietnam_war: 400000 }
         setFlags: [tet_de_escalation]
       - id: more_troops
         label: Send the troops the generals want
@@ -57,7 +58,7 @@ events:
         outcomeText: >-
           More troops sail for Vietnam. By the autumn the Viet Cong in the South have lost more men than they can replace, and Saigon governs provinces that it had given up. Thousands of villagers have died in the new offensives. The generals say that the war can be won now, and fewer people at home want to hear it.
         effects: { world.tension: 4, RVN.stability: 10, USA.stability: -8, USA.economy: -4, relations.SUN:USA: -4 }
-        addCasualties: { vietnam_war: 30000 }
+        addCasualties: { vietnam_war: 600000 }
         setFlags: [tet_escalation]
       - id: stop_all_the_bombs
         label: 'Stop all the bombing at once'
@@ -67,5 +68,6 @@ events:
         outcomeText: >-
           The aircraft stay on the ground from midnight on. In Hanoi people come out of the shelters and look up for a long time. The talks begin in Paris in May, with a chair for everyone, and the South's delegation refuses to sit on one of them. In the South the fighting goes on.
         effects: { world.tension: -5, USA.stability: -5, RVN.stability: -6, relations.SUN:USA: 6 }
+        addCasualties: { vietnam_war: 300000 }
         setFlags: [all_bombing_ended_1968, tet_de_escalation]
 

@@ -6,6 +6,9 @@ events:
     decider: TUR
     title: The coup in Cyprus
     summary: Greece's military junta has overthrown Cyprus's President Makarios to unite the island with Greece. Turkey, a guarantor of Cyprus, must decide what to do.
+    inYourWorld:
+      - if: { var: TUR.nuclear, eq: true }
+        text: 'Turkey has had an atomic bomb for some years. Nobody expects it to be used over an island. In Athens they talk about it all the same, and the American ambassador has asked for an appointment tonight.'
     context:
       whyNow: >-
         On 15 July 1974 the Cypriot National Guard, on the orders of the junta in Greece and with the EOKA B

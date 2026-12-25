@@ -234,7 +234,7 @@ events:
         outcomeText: >-
           More years of trench warfare follow, until exhaustion forces both sides to stop where they stand.
         effects: { USA.stability: -4, USA.economy: -3, world.tension: 2 }
-        addCasualties: { korean_war: 50000 }
+        addCasualties: { korean_war: 300000 }
         setFlags: [korea_fought_on]
         later:
           - { in: 24m, endWar: korean_war, setFlags: [korean_armistice_late], effects: { world.tension: -3 } }

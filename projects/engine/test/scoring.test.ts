@@ -9,14 +9,14 @@ describe('indicators', () => {
   });
 
   it('lowers peace and stability during wars', () => {
-    const w = makeWorld({ wars: [{ id: 'x', sides: [['USA'], ['SUN']], start: '1945-09', casualties: 1_000_000 }] });
+    const w = makeWorld({ wars: [{ id: 'x', sides: [['USA'], ['SUN']], start: '1945-09', casualties: 4_000_000 }] });
     const i = indicators(w);
     expect(i.peace).toBe(76); // 100 - 15 - 4 - 5
     expect(i.stability).toBe(66); // 68.5 - 3
   });
 
   it('keeps counting casualties of ended wars, but not their active-war penalty', () => {
-    const w = makeWorld({ wars: [{ id: 'x', sides: [['USA'], ['SUN']], start: '1945-09', end: '1946-01', casualties: 1_000_000 }] });
+    const w = makeWorld({ wars: [{ id: 'x', sides: [['USA'], ['SUN']], start: '1945-09', end: '1946-01', casualties: 4_000_000 }] });
     expect(indicators(w).peace).toBe(81); // 100 - 15 - 4
   });
 });

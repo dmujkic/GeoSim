@@ -242,7 +242,7 @@ events:
         plausibility: real
         outcomeText: >-
           The tanks burn on the road before the city. Benghazi does not fall. The war goes on for seven months. In October Gaddafi is captured in Sirte and killed. The aircraft go home. The armed groups do not.
-        effects: { LBY.stability: -25, LBY.economy: -12, LBY.freedom: 10, LBY.military: -8, relations.LBY:USA: 10, relations.SUN:USA: -8, relations.CHN:USA: -4, world.tension: 1 }
+        effects: { LBY.stability: -25, LBY.economy: -12, LBY.freedom: 10, LBY.military: -8, relations.LBY:USA: 10, relations.SUN:USA: -5, relations.CHN:USA: -4, world.tension: 1 }
         setFlags: [libya_bombed_2011]
         branches:
           - if: { flag: moscow_joined_libya }
@@ -439,7 +439,7 @@ events:
         plausibility: real
         outcomeText: >-
           The statement is published in the morning. London, Paris and Berlin say the same. Assad does not step aside. In the autumn the marches grow smaller, and the shooting is no longer from one side only.
-        effects: { SYR.stability: -20, SYR.economy: -14, relations.SYR:USA: -25, relations.SUN:USA: -5, world.tension: 2 }
+        effects: { SYR.stability: -20, SYR.economy: -14, relations.SYR:USA: -25, relations.SUN:USA: -3, world.tension: 2 }
         setFlags: [syria_sanctions_2011]
       - id: a_table_abroad
         label: Get everyone to one table
