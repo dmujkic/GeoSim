@@ -88,6 +88,10 @@ events:
     title: The U-2 is down
     summary: An American spy plane has been shot down over the Soviet Union, and its pilot is alive. The Paris summit is days away.
     inYourWorld:
+      - if: { flag: us_spy_satellites_1959 }
+        text: 'Since last year American satellites have been photographing the Soviet Union. The pictures are blurred, and so the aircraft fly as well.'
+      - if: { flag: rockets_only_1957 }
+        text: 'Moscow has used its big rocket only for the army. The aircraft over the Urals was looking for the four places where it stands.'
       - if: { flag: sputnik_downplayed }
         text: >-
           Since Washington played down Sputnik, critics have charged the President with letting a missile gap

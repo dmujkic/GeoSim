@@ -271,6 +271,8 @@ events:
     title: SALT II
     summary: After years of talks, a strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
     inYourWorld:
+      - if: { flag: twelve_ships_1975 }
+        text: 'Since 1975 each side has had only twelve warships in the Mediterranean. The admirals of both countries say that it is a disgrace, and the treasurers that it is a model.'
       - if: { flag: horn_peace_1978 }
         text: 'Last year Moscow stopped a war in the Horn of Africa by turning off the ammunition for both sides. In the Senate the friends of the treaty have found a use for it.'
       - if: { flag: angola_shared_1976 }
@@ -361,6 +363,7 @@ events:
         setFlags: [salt_ii_by_word]
 
   - id: soviet_invasion_afghanistan
+    slot: kabul_1979
     type: anchor
     window: { from: 1979-12, to: 1979-12 }
     location: { country: AFG, point: [69.17, 34.53] }
@@ -369,6 +372,10 @@ events:
     title: The decision on Afghanistan
     summary: Islamic rebels are nearing Kabul, the Afghan army is mutinying, and Amin, who murdered Taraki, rules alone. Should the Soviet Army go in?
     inYourWorld:
+      - if: { flag: soviet_instructors_angola }
+        text: 'In Angola four hundred instructors have become three thousand in four years. The general staff mentions it, and in the leadership nobody wants to hear the word instructors.'
+      - if: { flag: siberia_with_japan }
+        text: 'Japanese banks have lent Moscow two billion dollars for its railway. The minister of finance has asked what they will say if there is a war.'
       - if: { flag: soviet_trucks_1966 }
         text: 'Since 1966 the Soviet Union has built more trucks than any other country. The general staff has calculated that they can be in Kabul in three days.'
       - if: { flag: cotton_bought_1960 }

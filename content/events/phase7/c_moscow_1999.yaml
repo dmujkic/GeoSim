@@ -10,6 +10,12 @@ events:
     summary: >-
       Yeltsin is ill, unpopular and afraid of what will happen to him and his family when he leaves office. Next year Russians will elect a new president. He must decide whom to put in his place, or whether to stay out of it.
     inYourWorld:
+      - if: { flag: russian_sector_kosovo }
+        text: 'In June Russian paratroopers took the north of Kosovo. Yeltsin''s popularity has risen from two to six per cent. The generals have begun to give interviews.'
+      - if: { flag: oil_taxed_1998 }
+        text: 'Since last summer the oil companies have been paying taxes, and their owners have been Yeltsin''s enemies. They too are looking for a candidate.'
+      - if: { flag: rouble_slid_1998 }
+        text: 'Last summer Russia let the rouble fall and went on paying. People have become poorer and have not lost everything. Kiriyenko is still in office, to his own surprise.'
       - if: { flag: tatarstan_was_asked }
         text: 'Tatarstan was allowed to vote on leaving, and is still negotiating. In the Kremlin they are looking for a successor who will not go to cold halls.'
       - if: { flag: russia_vote_cancelled }
@@ -30,7 +36,7 @@ events:
         text: The great powers only talked about Kosovo this spring, and the villages there are still burning. Moscow's diplomats want the credit for the talks, and so does every man who hopes to be president.
     context:
       whyNow: >-
-        In a year and a half Yeltsin has dismissed three prime ministers. The state could not pay its debts in August 1998. In May he survived an attempt to impeach him. The men most likely to win, Yevgeny Primakov and Moscow's mayor Yuri Luzhkov, are his critics. Prosecutors are looking into his
+        In a year and a half Yeltsin has dismissed three prime ministers. In August 1998 the rouble fell. In May he survived an attempt to impeach him. The men most likely to win, Yevgeny Primakov and Moscow's mayor Yuri Luzhkov, are his critics. Prosecutors are looking into his
         household's money.
       actors: [Boris Yeltsin, Vladimir Putin, Yevgeny Primakov, Yuri Luzhkov, Nikolai Aksyonenko, Sergei Stepashin]
       background: >-

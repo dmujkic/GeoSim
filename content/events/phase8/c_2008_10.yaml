@@ -8,6 +8,8 @@ events:
     summary: >-
       Lehman Brothers, one of the great investment banks of New York, will be out of money on Monday. For a weekend the heads of Wall Street have sat in one building and looked for a buyer. There is none left. President Bush's government must decide whether to let it fall.
     inYourWorld:
+      - if: { flag: friends_pay_too_2006 }
+        text: 'Since 2006 everybody has paid Russia the same price for gas. Moscow has saved half a thousand billion dollars and is asked every day whether it wants to buy a bank.'
       - if: { flag: russia_taxed_the_rich_2003 }
         text: 'In 2003 Russia made its richest men pay once for what they had bought cheaply. In New York a banker calls it Bolshevism, and another has asked for the figures.'
       - if: { flag: bank_of_england_freed_1992 }
@@ -262,6 +264,8 @@ events:
     summary: >-
       Almost all the states of the world are in Copenhagen to agree on how to slow the warming of the earth. It is the last evening, and there is no agreement. President Obama walks into a room where the leaders of China, India, Brazil and South Africa are already sitting. What will he settle for?
     inYourWorld:
+      - if: { flag: gas_meters_2006 }
+        text: 'Since 2006 Russia and Ukraine have published each morning how much gas flows through their pipes. Somebody has proposed the same for smoke.'
       - if: { flag: soviet_metros_1966 }
         text: 'In the seventies Moscow built metros in thirty cities and no private cars. Its delegation has just discovered that this can be counted.'
       - if: { flag: aral_saved }

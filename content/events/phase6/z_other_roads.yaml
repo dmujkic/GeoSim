@@ -78,6 +78,12 @@ events:
     summary: >-
       Afghanistan has had no great war in your world, and few people elsewhere could find it on a map. Now it has something to sell: the way through. The Soviet Union would like a road to the sea, and the neighbours to the south would like the tolls. The government in Kabul has been offered a line on the map and a great deal of money.
     inYourWorld:
+      - if: { flag: afghanistan_like_finland }
+        text: 'Since 1980 Afghanistan has been neutral by treaty, with Moscow''s signature and Washington''s. Both have offered to build the road, and both want to see the other''s plans.'
+      - if: { flag: kabul_coup_1980 }
+        text: 'Daoud was shot in 1980, and officers who are friends of Moscow have governed since. They arrest each other. A road would be a good thing if anybody could drive on it safely.'
+      - if: { flag: friendship_bridge_1979 }
+        text: 'Since 1981 there has been a bridge over the river to the Soviet Union, with two lanes. Whoever builds a road now builds it to the bridge or away from it.'
       - if: { var: AFG.government, eq: elected president and parliament }
         text: >-
           The parliament that was called after the failed coup of 1978 is in its second term. It has passed nine laws, and four of them are obeyed.

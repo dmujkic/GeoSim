@@ -296,6 +296,10 @@ events:
     title: Limiting the missiles
     summary: After two and a half years of talks, Nixon and Brezhnev can sign agreements limiting nuclear missiles. Is it a good deal?
     inYourWorld:
+      - if: { flag: vienna_four_powers }
+        text: 'Much of the treaty was prepared in Vienna, where all four powers still have an office and each knows where the others eat.'
+      - if: { flag: moon_together }
+        text: 'Last year an American and a Russian walked on the Moon together. In the talks about missiles each side has people who know how the other one''s rockets are built.'
       - if: { flag: soviet_door_shut }
         text: 'Since last year nobody has been allowed to leave the Soviet Union. In the Senate they ask how one checks missiles in a country in which one cannot even check the passengers.'
       - if: { flag: soviet_computers_1965 }

@@ -7,6 +7,10 @@ events:
     title: A new General Secretary
     summary: Konstantin Chernenko has died after barely a year in office. The Politburo must choose his successor, and fast.
     inYourWorld:
+      - if: { flag: old_railways_mended }
+        text: 'Moscow repaired its old railways in the seventies. It was the last thing in the country that turned out cheaper than planned. The youngest member of the leadership would like to know who was in charge.'
+      - if: { flag: siberia_with_japan }
+        text: 'The new railway to the Pacific has been running for two years, with Japanese signals. In the leadership some call it a model, and some a mortgage.'
       - if: { flag: soviet_trucks_1966 }
         text: 'The harvest gets to the towns, because trucks and roads were built in the sixties. In the leadership they agree that this is something. The youngest member asks what people are to do on Sundays.'
       - if: { flag: solzhenitsyn_imprisoned }

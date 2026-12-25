@@ -8,6 +8,8 @@ events:
     title: Sadat and Begin
     summary: Sadat went to Jerusalem, but direct talks between Egypt and Israel are deadlocked over the West Bank and Gaza. Should Carter stake his presidency on a summit?
     inYourWorld:
+      - if: { flag: syria_armed_by_moscow_1973 }
+        text: 'Syria has a great army from Moscow and says that it will never sign anything. Sadat has asked the Americans what he is to do about his eastern friend.'
       - if: { flag: soviet_troops_cairo_1973 }
         text: 'In 1973 Soviet soldiers brought water to a surrounded Egyptian army. Sadat has not forgotten it, and that has not made him easier for the Americans to persuade.'
       - if: { flag: egypt_armed_for_talks }

@@ -7,6 +7,8 @@ events:
     title: Chernobyl
     summary: A reactor has exploded at the Chernobyl nuclear power plant in Soviet Ukraine, and radiation alarms are ringing in Sweden. What should Moscow tell its people and the world?
     inYourWorld:
+      - if: { flag: old_railways_mended }
+        text: 'Since the seventies the railways have been repaired and run on time. In Kiev thirty trains could be ready tonight, if somebody said what for.'
       - if: { flag: aral_saved }
         text: 'In 1960 Moscow listened to engineers who warned it, and there is still an Aral Sea because of that. Two of the men in the room remember what it cost.'
       - if: { flag: gulag_book_printed }
