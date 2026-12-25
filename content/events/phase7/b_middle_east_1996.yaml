@@ -13,7 +13,7 @@ events:
       - if: { flag: israel_syria_track }
         text: The talks with Syria have produced a thick file and no treaty. In Gaza nobody ever expected them to help.
       - if: { flag: oslo_refused }
-        text: The Norwegian channel was closed in 1993. The men who used it have written articles about it since, and are not much read.
+        text: 'Israel closed the secret channel in Norway in 1993. Those who negotiated there still have the draft, and say that it could be taken up again.'
     context:
       whyNow: >-
         Arafat is old, broke and far away, and the young men in the camps listen to Hamas. Israeli soldiers patrol towns that do not want them, as they have every day since 1967. An election is due in the
@@ -84,13 +84,13 @@ events:
       In your world nobody has ever settled who guards Jerusalem. Less than three years after the last decision on Palestine there is shooting around its holy places, and both sides ask America to act.
     inYourWorld:
       - if: { flag: palestine_districts }
-        text: 'In the federation of 1959 Jerusalem was the eleventh district, the one that belonged to nobody. It still thinks so.'
+        text: 'In the federation of 1959 Jerusalem was a district of its own that belonged to neither people. Many of its citizens would like to keep it so.'
       - if: { flag: palestine_one_state_1993 }
         text: The single state of 1993 has one parliament and two police forces. Each guards its own half of the city.
       - if: { flag: palestine_two_states_1993 }
         text: The two states of 1993 have agreed on every kilometre of their border except the last three, and those run through Jerusalem.
       - if: { flag: palestine_postponed_1993 }
-        text: The UN's mission was renewed in 1993 for five more years. Its observers have binoculars and no orders.
+        text: 'The UN''s mission was renewed in 1993 for five more years. Its soldiers in Jerusalem may watch and report, but have no orders to step in.'
     context:
       whyNow: >-
         A quarrel over a tunnel and a gate has turned into three days of fighting. Pilgrims are due at Easter, Passover and after Ramadan. King Hussein of Jordan has flown to Washington.

@@ -14,16 +14,13 @@ events:
       The shooting around South Ossetia has begun again. Which one should be sent?
     inYourWorld:
       - if: { flag: alliance_between_the_seas }
-        text: 'The countries between Germany and Russia have defended each other since 1997. Georgia has asked whether there is room for one more. The nearest of them is on the other side of the Black Sea.'
+        text: 'The countries between Germany and Russia have promised to defend each other since 1997. Georgia has asked to join them. But they lie on the other side of the Black Sea, and could hardly send help in time.'
       - if: { flag: germans_guard_poland }
-        text: 'German and French soldiers have been guarding Poland since 1997. In Tbilisi they have read the treaty. It ends at the river Bug.'
+        text: 'German and French soldiers have been guarding Poland since 1997. Tbilisi would like a treaty of that kind, but Berlin and Paris do not want to go further east.'
       - if: { flag: poland_neutral_1997 }
-        text: 'Poland has been neutral since 1997, with three signatures under it. Tbilisi has asked Warsaw for the text.'
+        text: 'Poland has been neutral since 1997, guaranteed by Moscow, the Germans and Washington, and it has lived well with that. Some in Tbilisi want the same for Georgia.'
     context:
-      whyNow: >-
-        Two regions of Georgia have governed themselves since the wars of the nineties, with Russian
-        soldiers in them. Tbilisi has a pipeline, a young army and a president in a hurry. Moscow has
-        recognised that nobody is responsible for this country.
+      whyNow: 'Two regions of Georgia have governed themselves since the wars of the nineties, with Russian soldiers in them. Georgia has a pipeline that Europe needs, a young army and a president in a hurry. Moscow knows that no state is obliged to defend it.'
       actors: ['Mikheil Saakashvili', 'Vladimir Putin', 'Recep Tayyip Erdoğan']
     historiansDebate: >-
       In real history people argue about whether the promise of April 2008 that Georgia would one day join

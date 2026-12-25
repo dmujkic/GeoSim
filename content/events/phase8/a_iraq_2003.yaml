@@ -17,13 +17,13 @@ events:
       - if: { flag: al_qaeda_hunted_2001 }
         text: The Taliban still rule in Kabul, because America hunted bin Laden's men and left them alone. Critics ask why Iraq should be next.
       - if: { flag: bin_laden_trial_sought_2001 }
-        text: America sought a trial for bin Laden and got none. Those who called it weakness are the loudest voices for this war.
+        text: 'America tried to have bin Laden brought before a court in 2001, and did not get him. Those who called that weakness are the strongest supporters of this war.'
       - if: { flag: iraq_contained }
         text: America did not bomb Iraq in 1998, and the inspectors left all the same. For four years nobody looked.
       - if: { flag: russia_zyuganov_president }
-        text: Moscow has promised Baghdad more than kind words. Nobody knows how much more.
+        text: 'Russia''s president promises Baghdad support. Nobody in Washington knows whether he means more than words.'
       - if: { flag: primakov_president }
-        text: Primakov, who once knew Saddam Hussein well, has flown to Baghdad himself. He came back alone.
+        text: 'Primakov, who has known Saddam Hussein for years, flew to Baghdad to persuade him to leave. He did not succeed.'
     context:
       whyNow: >-
         In November the Security Council gave Iraq a last chance, and inspectors under Hans Blix went back. France says that it will veto a new resolution. On 15 February millions of people marched against the war in hundreds of cities. The White House says that it will not wait much longer.
@@ -179,11 +179,11 @@ events:
       Saddam Hussein's rule is over, and Iraq has no government, no police and no power in the lines. Its soldiers have gone home. Paul Bremer, the new American administrator, must say what will become of them.
     inYourWorld:
       - if: { flag: algeria_islamists_governed }
-        text: 'In Algeria Islamists have sat in the government for years, and the army has remained in its barracks. In Baghdad an old officer has asked whether that would be possible here too.'
+        text: 'In Algeria the army let the Islamists govern after they had won an election, and stayed in its barracks. Some of Iraq''s officers say that they could serve an elected government in the same way.'
       - if: { flag: britain_out_of_iraq }
-        text: There are no British soldiers in Basra. The Americans there have a map on which most streets have no names.
+        text: 'There are no British soldiers in Basra. The Americans have to hold the south as well, and have too few people who know it.'
       - if: { flag: britain_bases_only }
-        text: Britain has sent hospital ships and no soldiers. The Americans hold the whole country, or say so.
+        text: 'Britain has sent hospital ships and no soldiers. The Americans are alone in the whole country, and are short of men to guard it.'
     context:
       whyNow: >-
         The ministries have been looted, and the National Museum too. Bremer arrived on 12 May. His first order has removed members of Saddam's Ba'ath party from public jobs. His second is lying on his desk.
@@ -265,10 +265,9 @@ events:
       Saddam Hussein is 65 and has ruled Iraq for almost a quarter of a century. In your world nobody is marching on Baghdad this spring. Washington must decide what it wants from Iraq when he is gone, and whether to help the day along.
     inYourWorld:
       - if: { flag: gulf_short_war_1980 }
-        text: 'Iran beat Iraq in two months in 1980. Saddam has forbidden the word. His veterans are given a watch every year, and it stops every year.'
+        text: 'Iran defeated Iraq within two months in 1980. Saddam has forbidden anyone to speak of it, and many of his veterans have never forgiven him.'
       - if: { flag: gulf_kept_peace_1980 }
-        text: >-
-          Iran faced Saddam down, or bought him off, in 1980, and there was no long war on the river. He has old tanks, a large army and few stories to tell.
+        text: 'There was no long war with Iran in 1980. Iraq has a large army that has never been worn down, and its tanks are old.'
       - if: { flag: iraq_sanctions_eased }
         text: The embargo was traded for inspections in 1998. Iraq sells its oil, and the inspectors see what they are shown.
       - if: { all: [{ flag: kuwait_liberated }, { not: { flag: iraq_sanctions_eased } }] }
@@ -276,12 +275,11 @@ events:
       - if: { flag: kuwait_given_up }
         text: Kuwait has been an Iraqi province for more than twelve years. There are officers in the garrison there who were at school when it was taken.
       - if: { flag: kuwait_bought_free }
-        text: Iraq left Kuwait in 1998 for oil and two islands. Its neighbours have not slept well since.
+        text: 'Iraq left Kuwait in 1998 in return for oil and two islands. Its neighbours fear that Saddam''s successor could try the same with them.'
       - if: { flag: kuwait_freed_1999 }
         text: Iraq lost its army in Kuwait in the winter of 1998–99. Saddam has built another one, smaller and more afraid of him.
     context:
-      whyNow: >-
-        He writes novels. One of his sons commands the Republican Guard and the other a militia, and each may hope to follow him. The Shia of the south and the Kurds of the north are waiting, as they have for years, for a word from outside.
+      whyNow: 'Saddam writes novels and leaves more and more to his sons. One commands the Republican Guard and the other a militia, and each may hope to follow him. The Shia of the south and the Kurds of the north have waited for years for help from outside.'
       actors: [the president of the United States, Saddam Hussein, his sons Qusay and Uday, Kurdish and Shia leaders]
     historiansDebate: >-
       This is a speculative variant. In real history the United States and Britain invaded Iraq in March 2003. Whether Saddam's rule would have ended by itself, and how many would have died then, is a question that the war's defenders and critics have both used.

@@ -15,20 +15,17 @@ events:
       is nothing that would make a war unthinkable. What does Reagan order?
     inYourWorld:
       - if: { flag: cuba_war_1962 }
-        text: 'Americans and Russians have fought each other openly once, in Cuba in 1962. Those who were lieutenants then are generals now. None of them talks about it with longing.'
+        text: 'Americans and Russians fought each other openly in Cuba in 1962, and tens of thousands of people died. Those who were lieutenants then are generals now, and they do not want to see it again.'
       - if: { flag: cuba_sea_closed }
         text: 'In 1962 a Soviet cruiser and an American destroyer went down off Cuba, because each had expected the other to stop. Both admirals'' reports are read again tonight.'
       - if: { flag: soviet_army_to_the_fields }
-        text: 'Khrushchev sent a million soldiers to the fields in 1963. His successors have fetched them back, and their sons as well.'
+        text: 'Khrushchev sent a million soldiers home to the fields in 1963. His successors have called them up again, and the army is as large as before.'
       - if: { flag: soldiers_counted_1963 }
-        text: 'Since 1963 each side may have three million soldiers. Austrians and Swedes count them every spring. They have not yet arrived this autumn.'
+        text: 'Since 1963 the number of soldiers on each side has been limited, and neutral officers count them every spring. This autumn nobody has checked how many have been called up.'
       - if: { flag: soviet_army_grew_1963 }
-        text: 'Every fourth young Russian has served since 1963. The regiment in the village has cooks, a band and a barber.'
+        text: 'Since 1963 every fourth young man in the Soviet Union has worn a uniform. Behind the regiment in the village stand far more soldiers than the West has in Germany.'
     context:
-      whyNow: >-
-        Without atomic bombs both general staffs have plans in which one can win. The one in the East takes
-        nine days to the Rhine, and the one in the West starts with the airfields. Both depend on being
-        first. In the village the landlord has opened, because it is cold.
+      whyNow: 'Without atomic bombs both general staffs have plans for a war that they think they could win. The Eastern plan is to reach the Rhine in nine days, and the Western one begins with an attack on the airfields. Both depend on being first. Whoever hesitates tonight may lose, and whoever does not may start the war.'
       actors: ['Ronald Reagan', 'Yuri Andropov', 'the landlord near Fulda']
     historiansDebate: >-
       Would the Cold War have turned hot without nuclear weapons? Some historians believe that the fear of them kept the peace between the great powers. Others think that the bomb made little difference. Nobody can repeat the experiment.
@@ -102,16 +99,13 @@ events:
       Is that a bargain?
     inYourWorld:
       - if: { flag: werra_bridge }
-        text: 'Soldiers from two countries died at a bridge over the Werra three years ago. Both delegations have the names with them.'
+        text: 'Three years ago nineteen soldiers from both sides died at a bridge over the Werra, because someone fired by mistake. Both leaders know how quickly it could happen again.'
       - if: { flag: fulda_moped }
-        text: 'Three years ago a policeman on a moped led a Soviet regiment home. The two men have mentioned it twice, and it was the only time that they laughed.'
+        text: 'Three years ago a policeman led a lost Soviet regiment back to the border, and nobody was hurt. Since then both sides have trusted each other a little more.'
       - if: { flag: fulda_regiment_captured }
-        text: 'Three years ago the Americans captured a Soviet regiment near Fulda. Its colonel lives in Ohio and has written a book. Gorbachev has read it.'
+        text: 'Three years ago the Americans captured a Soviet regiment near Fulda, and its colonel stayed in America. Gorbachev''s marshals have not forgiven it, and trust no American offer.'
     context:
-      whyNow: >-
-        Gorbachev cannot pay for his army any longer, and Reagan suspects it. In Bonn they are afraid of two
-        things: that the soldiers stay, and that they go. The talks in Vienna on the same question have
-        lasted for thirteen years. The delegates there have grandchildren now.
+      whyNow: 'Gorbachev cannot pay for his army any longer, and Reagan suspects it. In Bonn they are afraid that American soldiers will leave too soon, and also that the armies will stay for ever. The talks in Vienna on the same question have lasted for thirteen years without a result.'
       actors: ['Ronald Reagan', 'Mikhail Gorbachev', 'Helmut Kohl']
     historiansDebate: >-
       Who won the Cold War, the pressure of rearmament or the weakness that would have come anyway? Without
@@ -180,9 +174,9 @@ events:
       has to be fed all the same. Moscow must decide whether the talks are to have a result.
     inYourWorld:
       - if: { flag: werra_bridge }
-        text: 'Soldiers from two countries were killed at a bridge over the Werra in 1983. Since then the first item of every session has been a telephone line.'
+        text: 'Soldiers from both sides were killed at a bridge over the Werra in 1983, because someone fired by mistake. Since then a direct telephone line has been demanded at every session.'
       - if: { flag: soldiers_counted_1963 }
-        text: 'The agreement of 1963 limits the soldiers and says nothing about tanks. Both sides noticed this in the same year.'
+        text: 'The agreement of 1963 limits the number of soldiers and says nothing about tanks. Both sides have built thousands of tanks since then.'
     context:
       whyNow: >-
         Nobody has atomic bombs in your world, so everything depends on tanks, and Moscow has the most. The

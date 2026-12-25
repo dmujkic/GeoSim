@@ -10,7 +10,7 @@ events:
     summary: 'Yeltsin has dissolved the parliament, which he had no right to do. The parliament has removed him and named his vice president in his place. Hundreds of deputies are barricaded in the parliament building, which is known as the White House. Yeltsin must decide how to end it.'
     inYourWorld:
       - if: { flag: union_voted_away }
-        text: 'In the winter of 1992 Gorbachev lost a vote and left the Kremlin the same evening. Both presidents in Moscow quote him this week, and neither of them mentions the evening.'
+        text: 'In the winter of 1992 Gorbachev lost a vote on the Union and left the Kremlin at once. Yeltsin''s opponents ask why he does not let the voters decide about him as well.'
       - if: { flag: russia_privatise_first }
         text: >-
           Prices were freed slowly in your Russia. Factory managers have grown rich on cheap credit from the central bank, and many of them
@@ -180,13 +180,13 @@ events:
       them up, and what to ask in return.
     inYourWorld:
       - if: { flag: codes_under_gorbachev }
-        text: 'For five months in 1992 Gorbachev kept the codes for all the republics. The lists from that time are very exact. Ukraine knows every warhead by its number, and so does Moscow.'
+        text: 'For five months in 1992 Gorbachev kept control of the nuclear weapons for all the republics, and every warhead was counted. Both Kiev and Moscow know exactly what is there.'
       - if: { flag: russia_double_elections }
         text: >-
           Russia's president and parliament will both face the voters in March. Kiev hopes that a Russia with a strong parliament will be a quieter
           neighbour.
       - if: { flag: russia_dual_power }
-        text: In Moscow president and parliament still cancel each other's orders. Kiev wonders whose signature would count.
+        text: 'In Moscow president and parliament still cancel each other''s orders. Kiev does not know whether a promise signed by one of them would bind the other.'
       - if: { flag: union_refounded_1992 }
         text: >-
           Ukraine stayed out of the smaller union that Moscow built in 1992. Many in Kiev think that the missiles are the reason they were left in peace.

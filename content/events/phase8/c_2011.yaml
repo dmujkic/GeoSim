@@ -11,15 +11,15 @@ events:
       - if: { flag: kinshasa_fell_1998 }
         text: 'In 1998 Rwanda put a president of its choice into Kinshasa. Since then Africa''s governments have watched their borders closely, and they do not like to see a new one.'
       - if: { flag: ethiopia_fed_both_1984 }
-        text: 'In 1984 the food for Ethiopia''s rebels came through Sudan, and Khartoum looked the other way. The rebels of that time govern Ethiopia now, and both sides in Sudan listen to them.'
+        text: 'In 1984 the food for Ethiopia''s rebels came through Sudan. Those rebels govern Ethiopia now, and both sides in Sudan accept them as mediators.'
       - if: { flag: darfur_un_force }
-        text: The UN has had a force in Darfur since 2005. Khartoum says that it has seen what foreigners in blue helmets leave behind, and wants no more of them in the south.
+        text: 'The UN has had a force in Darfur since 2005, against Khartoum''s will. Khartoum does not want a second one in the south.'
       - if: { flag: darfur_soft_words }
-        text: In 2004 Washington put this peace before Darfur and kept its voice down. Now it is being asked what it got for that.
+        text: 'In 2004 Washington kept quiet about Darfur in order to get this peace treaty signed. If the vote fails now, that silence will have been for nothing.'
       - if: { flag: kosovo_unrecognised }
-        text: Washington did not recognise Kosovo in 2008. The south has asked, politely, whether it should print its passports.
+        text: 'Washington did not recognise Kosovo in 2008, because the Security Council had not agreed. The leaders of the south want to know whether it will recognise them.'
       - if: { flag: kosovo_partitioned }
-        text: In 2008 a line was drawn through Kosovo along a river. In Sudan there are several rivers, and somebody has brought the map.
+        text: 'In 2008 Kosovo was divided along a river, with American consent. Khartoum now asks for the same in the district of Abyei, where the oil is.'
     context:
       whyNow: >-
         The peace of 2005 gave the south six years of self-rule and then a vote. Most of the oil lies in the south, and the pipeline runs through the north. The district of Abyei was to vote as well, and that vote has been put off.
@@ -90,21 +90,21 @@ events:
       For seventeen days crowds, at times hundreds of thousands, have filled Tahrir Square in Cairo and demanded that President Hosni Mubarak go. Last night everyone expected him to resign, and he did not. The generals command the tanks around the square. The decision is theirs now.
     inYourWorld:
       - if: { flag: algeria_power_shared }
-        text: 'In Algeria generals and Islamists have shared power since 1992. The parliament has gone on sitting, and tens of thousands of people have been killed. Egypt''s generals have sent for the contract, and are reading the paragraph about the police.'
+        text: 'In Algeria generals and Islamists have shared power since 1992. The parliament has survived, but tens of thousands of people have been killed by those who would not accept it. Egypt''s generals are studying the agreement.'
       - if: { flag: algeria_islamists_governed }
-        text: 'In Algeria the Islamists won an election in 1992 and were allowed to govern. In Cairo everybody has an uncle who went there to look. The generals and the Muslim Brothers quote two different uncles.'
+        text: 'In Algeria the Islamists won an election in 1992 and were allowed to govern. There was no war, but bars were closed and many teachers and doctors left. In Cairo both the generals and the Muslim Brothers point to it.'
       - if: { flag: panama_deal_1989 }
-        text: 'In 1989 Washington let a general fly from Panama to Spain with his suitcases. Everybody in Cairo''s palace has heard the story, and one of them has asked how many suitcases.'
+        text: 'In 1989 Washington let Panama''s General Noriega fly into exile, and his trial was dropped. Some in the palace suggest the same way out for Mubarak.'
       - if: { flag: pinochet_pensioned }
-        text: 'In Chile the commanders once sent their general home in a single night. One of them, who is very old now, has been asked by a newspaper in Cairo how it is done. One must not sit down, he said.'
+        text: 'In 1988 Chile''s commanders sent General Pinochet home in a single night. Egypt''s generals have seen that an army can drop its leader and keep its place in the state.'
       - if: { all: [{ flag: israel_founded }, { not: { any: [{ flag: egypt_israel_peace }, { flag: israel_refugee_deal }, { flag: israel_refugees_postponed }] } }] }
-        text: Egypt never signed a peace with Israel. The generals say that a country at war cannot change its president. In the square they say that the war is older than they are.
+        text: 'Egypt never signed a peace with Israel. The generals say that a country at war cannot change its president. The people in the square answer that this has been the excuse for sixty years.'
       - if: { flag: iraq_voted_2007 }
-        text: Iraqis voted in 2007 without a foreign army having made them. There are posters in the square with a blue finger on them.
+        text: 'Iraqis voted freely in 2007 without a foreign invasion. Many people in the square say that Egypt can do the same.'
       - if: { flag: iraq_broke_up_2007 }
-        text: Everyone in Cairo has watched Iraq break into three. The president's television shows it every evening.
+        text: 'Everyone in Cairo has seen Iraq break into three parts since 2007. Mubarak''s television warns every evening that the same will happen to Egypt without him.'
       - if: { flag: gaza_handed_over_2005 }
-        text: Gaza was handed over by agreement in 2005, and trades through its crossing with Egypt. The traders there have closed their shops for the square.
+        text: 'Gaza was handed over by agreement in 2005 and trades through its crossing with Egypt. If Egypt falls into disorder, that crossing will close.'
     context:
       whyNow: >-
         In January Tunisia's president fled after weeks of protest. Egypt's began on 25 January. The police shot at the crowds and then vanished from the streets. The soldiers who replaced them have not fired on the crowd.
@@ -179,13 +179,13 @@ events:
       - if: { flag: moscow_vetoed_libya }
         text: 'Moscow has vetoed the resolution. Whoever bombs now does it without the Security Council.'
       - if: { flag: libya_refused }
-        text: Washington refused a deal with Gaddafi in 2003, and he kept his weapons programmes. In the Security Council somebody asks quietly what is still in the desert.
+        text: 'Washington refused a deal with Gaddafi in 2003, and he kept his weapons programmes. In the Security Council they ask what weapons he still has, and whether he would use them.'
       - if: { flag: libya_prisoners_freed }
-        text: Gaddafi had to free his prisoners in return for the end of the sanctions. Many of them lead the rising now, and one is a judge.
+        text: 'America made Gaddafi free his political prisoners in return for the end of the sanctions. Some of them are among the leaders of the rising now, and one is a judge.'
       - if: { flag: iraq_inspected_2003 }
-        text: America let the inspectors finish in Iraq in 2003. It is less afraid of its own aircraft than it might be.
+        text: 'America let the inspectors finish in Iraq in 2003, and there was no war there. Its army and its voters are less tired of war than they might be.'
       - if: { flag: egypt_square_cleared_2011 }
-        text: In Egypt the army cleared the square last month. Gaddafi has said on television that he took notes.
+        text: 'In Egypt the army cleared the square by force last month, and Mubarak is still in power. Gaddafi has seen that nobody stopped it.'
       - if: { flag: egypt_civilians_2011 }
         text: In Egypt judges and civilians govern since last month. They have opened the border for the wounded.
       - if: { all: [{ not: { flag: soviet_union_dissolved } }, { not: { flag: moscow_vetoed_libya } }] }
@@ -280,19 +280,19 @@ events:
       In a Pakistani town, near the military academy, stands a house with high walls and no telephone. A tall man walks in its garden every day. The CIA thinks that he is Osama bin Laden, and cannot prove it. President Obama has to decide with a map, a model and a guess.
     inYourWorld:
       - if: { flag: mumbai_joint_trial_2008 }
-        text: 'Indian and Pakistani judges have been working together since the attacks in Mumbai. One of them could be asked whose house that is. He would have to report the question.'
+        text: 'Indian and Pakistani judges have worked together since the attacks in Mumbai. One of them could be asked whose house it is. But he would have to report the question, and a warning could reach the man inside.'
       - if: { flag: lahore_struck_2008 }
-        text: 'India bombed a camp near Lahore in 2008. Pakistan has watched its sky better since then, but it looks to the east.'
+        text: 'India bombed a camp near Lahore in 2008. Pakistan has watched its sky more closely since then, but above all towards India. Aircraft from Afghanistan would come from the other side.'
       - if: { flag: guantanamo_geneva }
         text: The prisoners of the war have been treated as prisoners of war. The trace to this house came from years of patient work and a telephone call.
       - if: { flag: guantanamo_courts }
-        text: America has tried its prisoners in ordinary courts. A judge in New York has kept a date free, just in case.
+        text: 'America has tried its prisoners in ordinary courts, and it has worked. If bin Laden were taken alive, he could be tried in New York as well.'
       - if: { flag: afghan_small_force_2009 }
-        text: Since 2009 America has hunted al-Qaeda with a small force. This is what the small force was for.
+        text: 'Since 2009 America has hunted al-Qaeda with a small force instead of fighting for every village in Afghanistan. That force has practised raids of this kind for years.'
       - if: { flag: afghan_talks_2009 }
-        text: There is a truce in Afghanistan. The Taliban have let it be known that they do not wish to be asked about a certain house.
+        text: 'There is a truce in Afghanistan, and the Taliban are at the table. They have made it known that they do not want to be asked about bin Laden. A raid could put the talks at risk.'
       - if: { flag: kashmir_talks_2002 }
-        text: India and Pakistan have been talking since 2002. Pakistan's generals have fewer soldiers on that border, and more time to notice helicopters.
+        text: 'India and Pakistan have been talking since 2002. Pakistan''s generals need fewer soldiers on that border, and could watch the one with Afghanistan more closely.'
     context:
       whyNow: >-
         For years the CIA followed a courier, and he led to this house. Some of Obama's advisers doubt that bin Laden is there at all. The nights around the end of April will be dark. Every week more people know.
@@ -360,29 +360,29 @@ events:
       In March boys in the Syrian town of Daraa wrote on a wall that the regime must fall, and were tortured for it. Since then hundreds of thousands have marched, and soldiers have shot at them. President Bashar al-Assad speaks of terrorists. President Obama must decide what America will say, and what it will do.
     inYourWorld:
       - if: { flag: syria_dam_1973 }
-        text: 'Thousands of Syrian doctors and engineers studied in Moscow. Some are now treating the wounded in cellars, and some are ministers.'
+        text: 'Moscow sent Syria engineers and doctors after 1973, and seven thousand Syrians studied there. Some of them serve the government now, and others are secretly treating the wounded.'
       - if: { flag: syria_armed_by_moscow_1973 }
-        text: 'Assad''s father got his army from Moscow for a harbour in 1973. The tanks in front of Hama are the grandchildren of those tanks.'
+        text: 'In 1973 Moscow gave Assad''s father missiles and tanks in return for a harbour. It still has the harbour and still supplies the army, and will not easily drop Assad.'
       - if: { flag: georgia_rebuked_2008 }
-        text: 'In 2008 Washington told a friend publicly that he had begun a war. In Damascus they wonder what it says to those who are not its friends.'
+        text: 'In 2008 Washington publicly condemned Georgia, a friend, for starting a war. In Damascus they expect it to be harder on a government that is not its friend.'
       - if: { all: [{ flag: moscow_joined_libya }, { flag: libya_bombed_2011 }] }
         text: 'Since March Russian and American officers have chosen targets in Libya together. Moscow says that it will not do the same for Syria.'
       - if: { flag: moscow_vetoed_libya }
-        text: 'In March Moscow vetoed the resolution on Libya. Nobody in New York is wasting paper on Syria.'
+        text: 'In March Moscow vetoed the resolution on Libya. In New York nobody expects it to vote differently on Syria.'
       - if: { flag: contras_boots_only }
-        text: 'In 1984 America gave a rebel army boots and blankets, and no weapons. Some in the White House want to do the same for Syria. Others remember what can be done in boots.'
+        text: 'In 1984 America gave Nicaragua''s rebels boots and blankets, and no weapons. Some in the White House want to do the same in Syria. Others remember that those rebels went on burning villages.'
       - if: { flag: libya_divided_2011 }
         text: In Libya the tanks were stopped and the two sides have been talking since. The Arab League asks why that should not work here.
       - if: { flag: benghazi_fell_2011 }
-        text: Benghazi fell in March, and nobody came. In Homs they have written that on a wall as well.
+        text: 'Benghazi fell in March, and nobody came to help. In Homs people have learned from it that they may be left alone too.'
       - if: { flag: egypt_civilians_2011 }
-        text: In Cairo civilians quarrel over a constitution on live television. In Syria people watch it with the sound turned down.
+        text: 'In Cairo civilians are arguing freely about a new constitution. Many Syrians had hoped for the same when they began to march.'
       - if: { flag: lebanon_exchange_2006 }
-        text: There was no war between Israel and Hezbollah in 2006. Syria is not used to being the loudest place in the region.
+        text: 'There was no war between Israel and Hezbollah in 2006. Hezbollah is strong and rested, and could send fighters to help Assad.'
       - if: { flag: israel_syria_track }
         text: Israel and Syria nearly made peace in the 1990s. There are still people in both capitals who have the other side's telephone number.
       - if: { flag: iraq_general_2007 }
-        text: Since 2007 a general has governed Iraq next door. He has offered Assad advice and a house.
+        text: 'Since 2007 a general has governed Iraq next door. He supports Assad, and has offered him a safe house if he has to flee.'
       - if: { flag: iraq_broke_up_2007 }
         text: Iraq fell into three parts after 2007. Hundreds of thousands of its people fled to Syria and Jordan, and tell their neighbours how it began.
     context:
@@ -465,27 +465,27 @@ events:
       By an agreement of 2008 the last American soldier must leave Iraq by the end of this year. Washington has asked to keep some of them there. Iraq will not protect them from its courts. President Obama must decide whether to go on asking.
     inYourWorld:
       - if: { flag: russia_open_vote_2012 }
-        text: 'Russia''s president is leaving without naming an heir. In Baghdad an American general says that this is what he had hoped to see in Iraq.'
+        text: 'Russia''s president is leaving without naming a successor, and voters will choose freely. American generals had hoped for elections of that kind in Iraq, and ask whether they could survive without foreign soldiers.'
       - if: { flag: russia_no_limit_2012 }
-        text: 'In Russia the constitution has been changed so that the president can stay. People are standing on the squares every evening. The Kremlin says that Washington is paying for the drums.'
+        text: 'In Russia the constitution has been changed so that the president can stay, and people protest against it every evening. The Kremlin says that Washington is behind them, and accuses it of wanting bases everywhere.'
       - if: { flag: russia_heir_2012 }
-        text: 'In Russia the president has shown the country his heir on television. In Washington they are looking for somebody who has met the man.'
+        text: 'In Russia the president has presented a successor, and hardly anyone in Washington knows the man. Nobody can say how Moscow will treat Iraq once the Americans have left.'
       - if: { flag: russia_open_race_2012 }
-        text: 'In Russia both leaders have withdrawn, and anybody may stand for president. The Americans who are packing in Baghdad follow it on television.'
+        text: 'In Russia both leaders have withdrawn, and anybody may stand for president. Washington cannot know who will decide about Moscow''s friends in Syria and Iran next year.'
       - if: { flag: medvedev_stayed_2012 }
-        text: 'Medvedev will stand again in Russia. In Washington they have asked who is to be telephoned in future, and have been given two numbers.'
+        text: 'Medvedev will stand again in Russia, and Putin remains prime minister. Washington does not know which of the two will decide about Moscow''s policy towards Iraq''s neighbours.'
       - if: { flag: iraq_army_kept }
-        text: Iraq's army was not dissolved in 2003. It has officers who have served under three governments, and they say that they can count to thirty-one December.
+        text: 'Iraq''s army was not dissolved in 2003. Its officers have served under three governments, and say that they can keep order after 31 December without foreign help.'
       - if: { flag: iraq_early_handover }
-        text: Iraq was handed to a council of exiles in 2003. Their successors have learned to say no in excellent English.
+        text: 'Iraq was handed to a council of Iraqis in 2003. Their successors have eight years of practice in saying no to Washington.'
       - if: { flag: iraq_three_regions }
-        text: Iraq has been three regions since 2007. The one in the north would like the Americans to stay for ever, and the other two have each sent a calendar.
+        text: 'Iraq has been divided into three regions since 2007. The Kurds in the north would like the Americans to stay for good. The other two demand that they leave on time.'
       - if: { flag: britain_out_of_iraq }
-        text: Britain never sent soldiers. Its ambassador has offered to help with the packing.
+        text: 'Britain never sent soldiers to Iraq. If American soldiers stayed, they would stay without their closest ally.'
       - if: { flag: syria_table_2011 }
-        text: Talks about Syria are being prepared, and Iraq is invited. Baghdad would like to arrive there without foreign soldiers.
+        text: 'Talks about Syria are being prepared, and Iraq is invited. Baghdad wants to appear there as a sovereign state, without foreign soldiers on its soil.'
       - if: { flag: syria_armed_2011 }
-        text: American weapons are crossing Syria's border into one war. In Iraq's western desert they expect some to come out on the other side.
+        text: 'American weapons are going to the rebels in Syria. In Iraq''s western desert some of them may come back over the border, and nobody else is there to stop them.'
     context:
       whyNow: >-
         Fewer than 50,000 American soldiers are left. There is less violence than in 2007, but bombs still go off. The talks have stuck on one point: Iraq will not give foreign soldiers immunity.
@@ -558,17 +558,17 @@ events:
       This year crowds have filled the squares of Tunis, Cairo and Hama. Now they stand in the middle of Baghdad. There are no foreign soldiers in the city. Whoever governs Iraq must answer by himself.
     inYourWorld:
       - if: { flag: iraq_voted_2007 }
-        text: Iraq voted under the eyes of the UN in 2007. The crowd does not want to vote again. It wants electricity.
+        text: 'Iraq voted under the eyes of the UN in 2007. The crowd does not demand another election. It demands that the government it chose should deliver electricity.'
       - if: { flag: iraq_general_2007 }
-        text: A general has governed since 2007. He came with a clock tower and a promise, and the clock has stopped.
+        text: 'A general has governed since 2007. He promised order and electricity, and has delivered only order.'
       - if: { flag: iraq_broke_up_2007 }
-        text: Iraq broke into three parts after Saddam Hussein. The crowd in Baghdad is only asking about the middle one, and carries the old flag.
+        text: 'Iraq broke into three parts after Saddam Hussein. The government in Baghdad controls only the middle one, but many in the crowd carry the flag of the whole country.'
       - if: { flag: iraq_leaving_2007 }
-        text: The Americans began to leave in 2007, and were gone two years later. For the first time in a generation there is nobody else to blame.
+        text: 'The Americans began to leave in 2007, and were gone two years later. The government can no longer blame them for what does not work.'
       - if: { flag: kurdish_state_built }
-        text: The Kurds have had a state in all but name since 2003. They have closed their border for the week, and are watching television.
+        text: 'The Kurds have had a state in all but name since 2003. They have closed their border, so that the protests do not spread to them.'
       - if: { flag: egypt_square_cleared_2011 }
-        text: In Cairo the army cleared the square in February. The mothers in Baghdad have come along this time, and stand in front.
+        text: 'In Cairo the army cleared the square by force in February. People in Baghdad know what can happen to them, and have come all the same.'
     context:
       whyNow: >-
         The country is rich in oil, and in summer the electricity failed for much of the day. Many Iraqis are young. They have mobile telephones, and nothing to do.
@@ -630,31 +630,31 @@ events:
       Twenty years ago this Christmas the Union nearly ended. This December there are people in the snow on the square below the Kremlin, more of them each evening. They want an election in which they do not know the result. The leadership meets with the curtains drawn.
     inYourWorld:
       - if: { flag: union_net_wall }
-        text: The Union began a wall around its internet in 2009, and finished it this year. The crowd arranged to meet by paper aeroplane, and found it rather pleasant.
+        text: 'The Union began a wall around its internet in 2009 and finished it this year. The crowd has met all the same. People passed on the time and place by word of mouth and on slips of paper.'
       - if: { flag: union_net_open }
-        text: Since 2009 everyone may show on a public page what does not work. Tonight somebody has uploaded the election.
+        text: 'Since 2009 there has been a public page on which everyone may show what does not work. Tonight people are posting films of the rigged election there.'
       - if: { flag: union_net_drowned }
-        text: Ten thousand people are paid to write that the square is empty. Some of them are standing in it.
+        text: 'Since 2009 ten thousand people have been paid to praise the government on the internet. They write that the square is empty, and anyone who walks past can see that it is not.'
       - if: { flag: union_reformer_1999 }
-        text: The reformer who has led the Union since 1999 once promised to retire in 2006. The crowd has brought calendars.
+        text: 'The reformer has led the Union since 1999. He once promised to retire in 2006, and the crowd holds up his promise.'
       - if: { flag: union_general_1999 }
-        text: The general has governed the Union for twelve years. The streets are safe, and tonight they are full.
+        text: 'The general has governed the Union for twelve years. People have been grateful to him for safe streets. Now they also want to be asked.'
       - if: { flag: union_policeman_1999 }
         text: The man from the security service has governed for twelve years. He knows the names of most of the people in the square, and that no longer helps.
       - if: { flag: union_free_vote_1996 }
-        text: The Union voted freely in 1996. Those who were children then are standing outside, and say that they would like to try it.
+        text: 'The Union voted freely in 1996. Those who were children then have never been able to vote like that, and demand it now.'
       - if: { flag: kiev_union_troops }
-        text: In 2004 the Union's troops kept order in Kiev. The officers who gave the orders then have asked to be left out of it this time.
+        text: 'In 2004 the Union''s troops put down the protests in Kiev. Some of the officers who gave the orders then have asked not to be used in Moscow.'
       - if: { flag: kiev_counted_openly }
-        text: Kiev counted its votes in the open in 2004. Nothing terrible followed, and the crowd has a banner that says so.
+        text: 'Kiev counted its votes in the open in 2004, and there was no disorder. The crowd demands the same for the Union.'
       - if: { flag: kiev_shared_office }
-        text: In Kiev two rivals have governed in turns since 2004. In Moscow it was a joke for years. Now it is a proposal.
+        text: 'In Kiev two rivals have governed in turns since 2004, and it has held. Some in Moscow propose the same for the government and the opposition.'
       - if: { flag: union_opened_2010 }
         text: Since last year people may travel where they like. Many of those in the square have been away, and have come back.
       - if: { flag: union_race_2010 }
         text: The new missiles ordered in 2010 have been paid for with this winter's pensions.
       - if: { flag: union_truce_2010 }
-        text: The truce with Washington of 2010 has saved a great deal of money. The crowd would like to know where it is.
+        text: 'The truce with Washington of 2010 has saved a great deal of money. The crowd says that ordinary people have seen nothing of it.'
     context:
       whyNow: >-
         There was an election to the Union's parliament on Sunday, and somebody filmed how the ballot boxes were filled beforehand. In the Arab countries crowds have shaken one ruler after another this year. The students in Moscow have seen how it is done.
@@ -715,20 +715,19 @@ events:
       In your world two tall towers still stand at the tip of Manhattan. This autumn they were sold, because nobody rents that many offices any more. President Obama has to give a speech there on New Year's Eve. His writers want to know what the last ten years were for.
     inYourWorld:
       - if: { flag: century_of_disarmament }
-        text: In 2001 America promised to cut its warheads to a fraction. A school class from Kansas has sent a jar with earth from a field where a silo was.
+        text: 'In 2001 America promised to cut its nuclear warheads to a fraction. Many missile silos have been closed since then, and wheat grows over some of them.'
       - if: { flag: century_of_aid }
-        text: In 2001 America promised a great plan for the poorest countries. There are forty thousand clinics, and a third of them are open.
+        text: 'In 2001 America promised a great plan for the poorest countries. Forty thousand clinics have been built, but only a third of them have staff and medicine.'
       - if: { flag: century_of_distance }
-        text: In 2001 America turned to itself. It has been a good neighbour since then, of the kind that one seldom sees.
+        text: 'In 2001 America decided to look after itself first. It has kept out of other countries'' quarrels since then, and has fewer friends.'
       - if: { flag: america_insured_2002 }
-        text: Since 2002 almost everyone in America has been insured. It is argued about at every election, by people in good health.
+        text: 'Since 2002 almost everyone in America has had health insurance. It is still argued about at every election, because it is expensive.'
       - if: { flag: america_shield_2002 }
-        text: The shield of 2002 has cost a hundred billion dollars. It has never been needed, and each side of the argument says that this proves it right.
+        text: 'The missile shield of 2002 has cost a hundred billion dollars and has never been needed. Some say that it has kept enemies away, and others that it was never necessary.'
       - if: { flag: america_taxes_2002 }
-        text: The taxes were cut in 2002, and many of the houses that were bought with the money were lost after 2008. The writers have been asked to put it differently.
+        text: 'The taxes were cut in 2002, and many people bought houses with the money. After 2008 many of those houses were lost.'
     context:
-      whyNow: >-
-        People get on aircraft with their shoes on and say goodbye to each other at the gate. Nobody thinks of it as something that could be lost. Nothing in these ten years has hurt as much as the crisis of 2008.
+      whyNow: 'The ten years since 2001 have been peaceful for most Americans. They get on aircraft without being searched for long. Nothing in these years has hurt as much as the financial crisis of 2008, and many people still have no work.'
       actors: [Barack Obama, his writers, the night porter of the north tower, a million people in Times Square]
     historiansDebate: >-
       This is a speculative variant. Historians have often asked what the first decade of the century would have been without the attacks of 11 September 2001. The wars that followed them cost hundreds of thousands of lives. That other decade would have had its own mistakes.

@@ -9,7 +9,7 @@ events:
     summary: Soviet troops have overrun Afghanistan. Carter wants Moscow's adventure to be painful and brief. Should he cut off the grain the Soviet Union has ordered from American farmers?
     inYourWorld:
       - if: { flag: ss20_held_back }
-        text: 'Moscow kept its new rockets for Europe in the shed. In Bonn and Rome they say that one should not forget this now, and in Washington they ask what a shed has to do with Kabul.'
+        text: 'Moscow held back its new missiles for Europe in 1976. In Bonn and Rome they say that this restraint should not be forgotten now. In Washington they answer that it does not help the Afghans.'
       - if: { flag: salt_ii_held }
         text: >-
           Carter held off signing the strategic arms treaty in 1979, so there is no treaty in the Senate to
@@ -127,7 +127,7 @@ events:
     summary: In this world Moscow kept its army out of Afghanistan. The strategic arms treaty Carter signed with Brezhnev still waits for the Senate, where its critics are many.
     inYourWorld:
       - if: { flag: amin_removed_1979 }
-        text: 'Moscow did not keep quite out of Afghanistan. In December its special forces killed the president and flew home after a week. The treaty''s opponents have the date in their speeches, and its friends have the word home.'
+        text: 'In December Soviet special forces killed Afghanistan''s president, and flew home after a week. The treaty''s opponents say that Moscow cannot be trusted. Its friends answer that the soldiers have left.'
     context:
       whyNow: >-
         In this world the Soviet Army did not invade Afghanistan, and Carter must decide whether to push the

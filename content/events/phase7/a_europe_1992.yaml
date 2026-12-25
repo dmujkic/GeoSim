@@ -12,7 +12,7 @@ events:
       decide whether Czechoslovakia can be saved.
     inYourWorld:
       - if: { flag: trains_to_prague }
-        text: 'For one winter half of East Germany changed trains in Prague. The Czechs learned to run a very large station. Now Klaus and Mečiar are arguing about who will get the timetable.'
+        text: 'In the winter of 1989 hundreds of thousands of East Germans left for the West through Prague, and nobody was hurt. Many Czechs and Slovaks are proud of how the country managed it together.'
       - if: { flag: bosnia_lift_strike }
         text: American planes are over Bosnia. Nobody in Prague or Bratislava wants to be compared with Belgrade.
       - if: { all: [{ not: { flag: yugoslav_wars } }, { not: { flag: yugoslavia_serbian_grip } }] }
@@ -99,7 +99,7 @@ events:
       - if: { flag: euro_beside_the_mark }
         text: 'Since Maastricht there is to be a European money beside the pound. London had proposed it, and now it is the pound that everybody is selling.'
       - if: { flag: dollar_devalued_together }
-        text: 'The large currencies are still tied to gold and to each other, as was agreed in 1971. For a trader this is an invitation: he knows exactly which promises he can bet against.'
+        text: 'Under the agreement of 1971 the large currencies are still tied to gold and to one another. Traders know exactly which rates the governments have promised to defend, and can bet that they will fail.'
       - if: { not: { flag: germany_unified } }
         text: >-
           Germany was not united in 1990 in your world. But its central bank keeps interest rates high all the same, and everyone in Europe has to follow.

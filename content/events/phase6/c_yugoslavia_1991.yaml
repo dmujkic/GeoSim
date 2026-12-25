@@ -12,7 +12,7 @@ events:
       Yugoslavia's army leadership must decide how to answer.
     inYourWorld:
       - if: { var: YUG.nuclear, eq: true }
-        text: 'Yugoslavia has a few atomic bombs. They lie in a mountain in Bosnia, and officers from all the republics guard them. Each capital has telephoned them tonight.'
+        text: 'Yugoslavia has a few atomic bombs. They lie in a mountain in Bosnia, guarded by officers from all the republics. Tonight each republic is asking its officers whom they will obey.'
       - if: { flag: bloc_released_1990 }
         text: >-
           In 1990 Moscow told its allies it would no longer defend them against their own people. Slovenes and

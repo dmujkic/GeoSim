@@ -12,7 +12,7 @@ events:
       home. Egon Krenz's Politburo must decide whether to let its people go.
     inYourWorld:
       - if: { flag: soviet_door_open }
-        text: 'From Moscow one has been able to emigrate since 1971, and from here one has not. For eighteen years people have asked why, and now they are asking in the streets.'
+        text: 'Soviet citizens have been allowed to emigrate since 1971, and East Germans have not. For eighteen years people have asked why, and now they are asking in the streets.'
       - if: { flag: prague_trains_1989 }
         text: Trains have been taking East Germans from Prague to the West since September. Each one that leaves brings more people to the garden of the embassy there.
       - if: { flag: prague_refugees_returned }
@@ -141,7 +141,7 @@ events:
       - if: { flag: free_trade_area_1957 }
         text: 'There is no European Community into which a larger Germany could be bound, only a free trade area. In Paris they would like to have something stronger just now.'
       - if: { flag: wall_by_schirnding }
-        text: 'Last November East Berlin opened one gate in the far south, and the queue reached back to Plauen. Kohl likes to tell the story. One cannot open a country a little, he says.'
+        text: 'Last November East Berlin opened one crossing in the far south, and within days it had to open them all. Kohl says that a country cannot be opened only a little.'
       - if: { flag: nuclear_talks_1980s }
         text: >-
           The emergency talks that pulled the superpowers back from the nuclear brink in the 1980s left a habit of

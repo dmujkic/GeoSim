@@ -13,9 +13,9 @@ events:
       want to arrest him. Russia's president must decide how much power money may have.
     inYourWorld:
       - if: { flag: oil_taxed_1998 }
-        text: 'In 1998 the state made the oil companies pay once already. They have paid ever since. All the more people in the Kremlin wonder what one of them still wants with a parliament.'
+        text: 'In 1998 the state made the oil companies pay their taxes, and they have paid ever since. The Kremlin can hardly say that it needs their money. It is about who has power.'
       - if: { flag: rouble_slid_1998 }
-        text: 'Russia has not missed a payment since 1998. Its bonds are popular in London. The bankers ask what an arrest would do to them.'
+        text: 'Russia has not missed a payment since 1998, and foreigners lend it money again. Bankers in London warn that an arrest could frighten them away.'
     context:
       whyNow: >-
         In December a new parliament will be elected. In February Khodorkovsky contradicted the president in
@@ -173,7 +173,7 @@ events:
       happens if Kiev does not pay.
     inYourWorld:
       - if: { flag: khodorkovsky_minister }
-        text: 'Until last summer Khodorkovsky was the minister responsible for the pipelines. He left behind a price list that is the same for everyone. It is lying on the table, and nobody wants to have put it there.'
+        text: 'Until last summer Khodorkovsky was minister of energy. He worked out one price list for all customers, friends or not. It could be used at once, but he has left the government in anger.'
     context:
       whyNow: >-
         It is the middle of winter. Four fifths of the gas that Russia sells to Western Europe
@@ -257,13 +257,13 @@ events:
       - if: { flag: mountains_judges_2004 }
         text: 'Russia has tried its own policemen for what they did in the mountains. Some in Moscow say that one could demand the same of Tbilisi, before a court.'
       - if: { flag: mountains_orchards_2004 }
-        text: 'In Russia''s own mountains it has become quieter, since there is a road and some work. On the road the tanks could be at the tunnel in a night.'
+        text: 'Russia has built roads and created jobs in its own mountains, and it has become quieter there. The generals have soldiers to spare, and a good road to the tunnel.'
       - if: { flag: mountains_policed_2004 }
         text: 'In Russia''s own mountains the police and the underground have been killing each other for four years. The generals have few soldiers to spare, and say that this is one more reason to hurry.'
       - if: { flag: kosovo_joint_patrols }
         text: 'In Kosovo Russians and Americans guarded the same villages for years. Somebody in the ministry asks whether that could not be done here.'
       - if: { flag: chechnya_peace_2006 }
-        text: 'Since 2006 Chechnya has governed itself, by treaty. In Moscow the generals say that one gives away nothing more in the mountains. Others say that it has been quiet there for two years.'
+        text: 'Since 2006 Chechnya has governed itself, by treaty. Some generals say that Russia has given away enough in the mountains. Others point out that the treaty has brought two years of quiet.'
     context:
       whyNow: >-
         There has been shooting for a week, and Ossetian militias have fired on Georgian villages. It is the day on which the Olympic Games open in Beijing. President Mikheil Saakashvili wants to take Georgia into the West, and has American advisers and a new army.
@@ -425,9 +425,9 @@ events:
       The two of them must decide who stands.
     inYourWorld:
       - if: { flag: russia_taxed_the_rich_2003 }
-        text: 'There has been a real opposition in parliament since 2003, because nobody arrested the man who paid for it. It has a candidate, and even a chance.'
+        text: 'There has been a real opposition in parliament since 2003, because the man who paid for it was not arrested. Its candidate could win a free election.'
       - if: { flag: beslan_inquiry }
-        text: 'In 2005 mothers from Beslan questioned generals on television. Since then people in Russia have expected answers. The two men who are to decide about the presidency have been asked for theirs.'
+        text: 'In 2005 mothers from Beslan questioned generals on television, and a minister had to go. Since then many Russians have expected their leaders to explain themselves.'
       - if: { flag: russia_stayed_out_of_georgia }
         text: 'In 2008 Moscow left South Ossetia to the UN. The generals have not forgiven it to this day, and each of the two men says that it was the other''s idea.'
     context:
@@ -581,10 +581,7 @@ events:
       of three have no work. A bomb has gone off in the market of Nalchik, and eleven people are dead. The
       police have closed the mosques. The president in Moscow must decide what he sends to the mountains.
     context:
-      whyNow: >-
-        Preachers who have studied abroad say that the old men have sold themselves. The police beat people
-        whom they find with a beard, and some of them do not come home. The governors want money and ask
-        that nobody should enquire about it. Since 1991 Chechnya has been through more than any of the others, and everybody here has a cousin there.
+      whyNow: 'Preachers who have studied abroad win over young men who see no future. The police beat people because they wear a beard, and some of those arrested never come home. The governors want more money from Moscow and no questions about it. Everybody here has relatives in Chechnya, and has seen what a war does.'
       actors: ['the president in Moscow', 'the governors of the North Caucasus', 'the mothers of arrested men']
     historiansDebate: >-
       This is a speculative variant. In real history observers argue about whether poverty, religion or the
@@ -718,10 +715,7 @@ events:
     summary: >-
       In your world Russia's constitution has allowed a president only one term since 2008, so that nobody should feel at home in the Kremlin. The present one came in that year, and next spring his time is over. The people around him have three names and a proposal: that sentence could be struck out. He must decide by the party congress.
     context:
-      whyNow: >-
-        The price of oil is high, and there are more cars than ever in the streets. In the provinces people
-        complain about officials who own half a town. In the Arab countries several rulers did not want to
-        leave this year. The president has a dacha, a book that he has begun, and a son with a company.
+      whyNow: 'The price of oil is high, and many people are better off than ever. But in the provinces they complain about officials who own half a town. In the Arab countries several rulers were driven out this year because they would not go. The president also has to think of what would become of his family and his son''s company.'
       actors: ['the president', 'the governors', 'the voters']
     historiansDebate: >-
       This is a speculative variant. In real history political scientists argue about whether Russia lacked

@@ -93,11 +93,11 @@ events:
       Thatcher must decide how help is to get there.
     inYourWorld:
       - if: { flag: horn_left_alone_1978 }
-        text: 'The war for the Ogaden never ended, because nobody outside cared for it. The army that is needed there eats before the hungry do.'
+        text: 'The war between Ethiopia and Somalia over the Ogaden never ended, because no outside power tried to stop it. The army there is fed before the hungry are.'
       - if: { flag: ethiopia_lists_1978 }
         text: 'Since 1978 American grain has come to Ethiopia in return for prisoners. The lists are getting shorter, and the ships were never enough for a famine.'
       - if: { flag: mengistu_armed_by_us }
-        text: 'Mengistu''s army has had American weapons since 1978. In London they are asking why Washington does not see to the roads.'
+        text: 'Mengistu''s army has had American weapons since 1978. In London they ask why Washington does not press him to open the roads to the hungry.'
     context:
       whyNow: >-
         Since the broadcast the relief agencies have been flooded with calls and donations.

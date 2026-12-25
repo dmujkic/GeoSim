@@ -94,9 +94,9 @@ events:
       - if: { var: TWN.nuclear, eq: true }
         text: 'Taiwan has an atomic bomb of its own. Beijing says that this changes nothing. In Washington nobody wants to find out whether that is true.'
       - if: { flag: china_stood_at_border }
-        text: 'In 1979 China sent an army to the Vietnamese border and left it there for years without a shot. Taipei''s generals have studied it. Their conclusion has one line: it can last.'
+        text: 'In 1979 China did not attack Vietnam, but kept an army on its border for years. Taipei''s generals expect that this threat could last as long.'
       - if: { flag: flag_in_the_corridor }
-        text: 'America has kept an official office in Taipei since it recognised Beijing, with a flag in the corridor. This week the flag has been hung in the window, and Beijing has seen it.'
+        text: 'America has kept an official office in Taipei since it recognised Beijing. Beijing has always protested against it, and sees it as proof that Washington does not keep to one China.'
       - if: { flag: islands_thinned_1958 }
         text: 'Most of the soldiers left Jinmen and Mazu in 1958. This time nobody is shelling the islands. The missiles fall into the sea off the ports of the main island.'
       - if: { flag: yongbyon_bombed }
@@ -105,7 +105,7 @@ events:
       - if: { flag: north_korea_sanctioned }
         text: China let the sanctions on North Korea pass in 1994, and thinks that Washington owes it something.
       - if: { not: { flag: soviet_union_dissolved } }
-        text: Moscow watches with interest. For once the quarrel in Asia is not its own.
+        text: 'Moscow is watching. It hopes that a quarrel between Washington and Beijing will bring one of them closer to it.'
     context:
       whyNow: >-
         On 8 March 1996 missiles landed 20 to 30 miles from Keelung and Kaohsiung, the ports through which most of the island's trade passes. More tests and live-fire exercises have been announced for the days before the
@@ -174,11 +174,11 @@ events:
       to deal with it.
     inYourWorld:
       - if: { flag: afghan_quick_exit }
-        text: 'The Soviet army left Afghanistan in 1987 within five months, and left the depots full. Everyone who has ruled Kabul since then has fired from the same crates.'
+        text: 'The Soviet army left Afghanistan in 1987 within five months, and left its arms depots behind. Everyone who has fought for Kabul since then has used the same weapons.'
       - if: { flag: russia_vote_cancelled }
         text: Russia has no elected president any more, and its generals want to fight the Taliban on the border of Tajikistan.
       - if: { flag: pakistan_martial_law_1988 }
-        text: Pakistan's army has ruled its country without a break since 1977. Its secret service answers to nobody, least of all about the Taliban.
+        text: 'Pakistan''s army has ruled its country without a break since 1977. Its secret service helps the Taliban, and no elected government can stop it.'
     context:
       whyNow: >-
         The Taliban entered Kabul on 27 September 1996. The government's commander, Ahmad Shah Massoud, has withdrawn to the north and is still fighting. The State Department has told its embassy in Pakistan to get in touch with
@@ -256,11 +256,11 @@ events:
       The Union still keeps its allies in Kabul alive, at great cost. Around the city the civil war goes on, and a new movement of religious students is taking province after province. How long should Moscow go on?
     inYourWorld:
       - if: { flag: afghan_quick_exit }
-        text: 'The army went home from Afghanistan in 1987 within five months. What has held the front since then are pilots, advisers and money. The mothers have noticed that pilots have mothers too.'
+        text: 'The army went home from Afghanistan in 1987 within five months. Since then only Soviet pilots, advisers and money have held the front, and some of the pilots have been killed. Their families ask what for.'
       - if: { flag: soviet_afghan_war }
-        text: Soviet soldiers are still fighting there, seventeen years after the first of them crossed the river. Some of those who fall now were in the cradle then.
+        text: 'Soviet soldiers are still fighting there, seventeen years after the invasion. Some of those who are killed now were babies when it began.'
       - if: { flag: soviet_withdrawal_afghanistan }
-        text: The last Soviet soldiers left years ago. The transport planes never stopped flying.
+        text: 'The last Soviet soldiers left years ago. But transport planes have gone on bringing weapons, fuel and food, and without them Kabul could not hold out.'
       - if: { flag: caucasus_union_war }
         text: The army has a war of its own in Chechnya, and it needs the shells that go to Kabul.
     context:
@@ -340,9 +340,9 @@ events:
       - if: { flag: rwanda_shelters_held }
         text: Those who lived through 1994 in the UN's shelters are now officers in Rwanda's army. Some of them are in Zaire.
       - if: { flag: south_africa_majority_now }
-        text: South Africa's new government won power by strikes, without sharing it. Many of its men have a weakness for rebels.
+        text: 'South Africa''s new government won power by strikes, without sharing it. Many of its members sympathise with rebels, and trust Mobutu''s generals little.'
       - if: { flag: south_africa_federal_veto }
-        text: South Africa's own government can hardly agree on a budget. Its neighbours wonder what it has to teach them about sharing power.
+        text: 'South Africa''s own government is paralysed, because the regions block its laws. Its neighbours doubt that it can teach others how to share power.'
     context:
       whyNow: >-
         Laurent Kabila's rebels, with Rwandan and Ugandan troops, have crossed the whole country in seven months, and Mobutu's badly paid soldiers hardly resist. Mobutu is dying of cancer. A South African navy ship, the Outeniqua, lies
@@ -426,7 +426,7 @@ events:
       - if: { flag: debt_cut_1982 }
         text: 'In 1982 the banks had to give up a part of Mexico''s debts. Since then they have wanted higher interest from everyone, and Indonesia has paid it for sixteen years.'
       - if: { flag: taiwan_quiet_talks }
-        text: Money has been nervous in Asia ever since America kept its ships away from Taiwan in 1996.
+        text: 'America kept its ships away when China threatened Taiwan in 1996. Since then investors have been nervous about Asia, and have taken their money out quickly.'
       - if: { flag: one_korea_opens }
         text: The crisis has shut the new factories in Korea's southern ports, only four years after they opened.
       - if: { flag: yongbyon_bombed }

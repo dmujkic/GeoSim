@@ -8,19 +8,19 @@ events:
     summary: A reactor has exploded at the Chernobyl nuclear power plant in Soviet Ukraine, and radiation alarms are ringing in Sweden. What should Moscow tell its people and the world?
     inYourWorld:
       - if: { flag: old_railways_mended }
-        text: 'Since the seventies the railways have been repaired and run on time. In Kiev thirty trains could be ready tonight, if somebody said what for.'
+        text: 'Moscow modernised its old railways in the seventies, and they run on time. In Kiev thirty trains could be ready tonight to take people away. But somebody would have to say why.'
       - if: { flag: aral_saved }
-        text: 'In 1960 Moscow listened to engineers who warned it, and there is still an Aral Sea because of that. Two of the men in the room remember what it cost.'
+        text: 'In 1960 Moscow listened to engineers who warned it, and saved the Aral Sea. Two of the men in the room remember that a planner was demoted for it, and that he had been right.'
       - if: { flag: gulag_book_printed }
-        text: 'Since a book about the camps could be printed in 1974, people have been used to asking questions afterwards. This time they are asking on the first morning.'
+        text: 'Since a book about the camps was printed in 1974, people have been used to asking what the state has hidden from them. This time they are asking on the first morning.'
       - if: { flag: soviet_computers_1965 }
         text: 'The computers of the planning network have shown since half past one in the morning that a reactor is no longer delivering. Four hundred offices know it. All of them are waiting for somebody else to say it.'
       - if: { flag: bhopal_trial_1985 }
-        text: 'India has just shown in court, valve by valve, how a disaster comes about. Soviet engineers have read the record. Their ministers have been told that it concerns capitalism.'
+        text: 'India has shown in court, valve by valve, how the disaster of Bhopal came about. Soviet engineers have read the record and see their own faults in it. Their ministers say that only capitalist firms act like that.'
       - if: { flag: bhopal_settled_1985 }
-        text: 'After Bhopal the company paid within months, and nobody had to say what had gone wrong. In Moscow somebody has mentioned it, as an example.'
+        text: 'After Bhopal the company paid within months, and never had to say what had gone wrong. In Moscow some see it as an example: help the victims, and keep quiet about the cause.'
       - if: { flag: atom_under_control }
-        text: 'An inspector of the Atomic Authority has lived beside the plant for years. He has seen the roof, and his telephone has been out of order since Saturday.'
+        text: 'An inspector of the Atomic Authority lives beside the plant. He has seen the destroyed roof, and his telephone has been cut off since Saturday. If he gets through to anybody, the world will know at once.'
     context:
       whyNow: >-
         Reactor No. 4 at Chernobyl exploded at 01:23 on 26 April 1986. The neighbouring town of Pripyat was

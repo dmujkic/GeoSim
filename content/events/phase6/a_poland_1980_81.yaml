@@ -8,17 +8,17 @@ events:
     summary: Shipyard workers in Gdańsk and Szczecin are on strike and demand unions free of party control. Poland's leaders meet to decide whether to sign or to crush them.
     inYourWorld:
       - if: { flag: poland_voted_freely }
-        text: 'In 1947 Poland elected a government freely. It lasted two years. In the shipyard somebody has hung up a copy of the results, with the figures by district.'
+        text: 'In 1947 Poland elected a government freely, and two years later the Communists had arrested or driven out its ministers. The strikers want guarantees that cannot be taken back.'
       - if: { flag: bloc_on_credit_1970s }
-        text: 'Moscow let its allies buy on credit in the West. Now the interest is due, and the oranges are gone. The shipyard workers have been told that everybody must save.'
+        text: 'Moscow let its allies buy goods on credit in the West, and for some years the shops were fuller. Now the interest is due, and the government has raised prices to pay it.'
       - if: { flag: poland_kept_marshal }
-        text: 'In 1956 Poland got a leader of its own and had to keep a Soviet marshal beside him. The strikers know the story. That is why they want everything in writing.'
+        text: 'In 1956 Poland got a leader of its own, but had to accept a Soviet marshal who watched over him. The strikers have learned from it, and want everything in writing.'
       - if: { flag: helsinki_without_germans }
-        text: The Final Act of Helsinki was signed in 1975 without the Germans. The strikers have a copy. They say that thirty-odd states have promised to respect Poland's borders, and one could promise to respect its workers.
+        text: 'In 1975 almost all European states recognised each other''s borders in Helsinki, and signed a page on human rights as well. The strikers have a copy, and demand that Poland keep to that page.'
       - if: { flag: helsinki_only_coffee }
-        text: In 1975 all of Europe drank coffee in Helsinki and signed nothing. The strikers have asked for a room with a table and no coffee.
+        text: 'The conference in Helsinki ended in 1975 without a signature. There is no text on human rights to which the strikers could appeal. They have to win their rights alone.'
       - if: { flag: helsinki_aunts }
-        text: The page on aunts and newspapers that was signed in Helsinki in 1975 hangs at the gate of the shipyard. Somebody has underlined the word newspapers.
+        text: 'In 1975 the states of Europe signed a page in Helsinki on family visits and newspapers. It hangs at the gate of the shipyard. The strikers demand newspapers that may print what they say.'
     context:
       whyNow: >-
         Strikes began at the Lenin Shipyard in Gdańsk on 14 August and in Szczecin on 18 August. For the first
@@ -108,9 +108,9 @@ events:
     summary: Solidarity has millions of members, the economy is collapsing, and Moscow has pressed for more than a year for a crackdown. General Jaruzelski must choose.
     inYourWorld:
       - if: { flag: ss20_held_back }
-        text: 'There are no new rockets in Eastern Europe, neither in the forests nor on the posters. The marchers in Bonn have turned to Poland.'
+        text: 'Moscow has put no new missiles in Eastern Europe, and West Germans have less reason to march against American ones. Many of them demonstrate for Poland now.'
       - if: { flag: helsinki_office_1975 }
-        text: 'An office in Washington has counted the broken promises of Helsinki since 1975. It has a drawer for Poland, and it is a large one. The general''s lawyers have asked for a copy of the index.'
+        text: 'Since 1975 an office in Washington has recorded every broken promise of Helsinki. Whatever the general does to Solidarity will be known and counted there.'
       - if: { flag: grain_sales_kept }
         text: >-
           Carter kept the grain flowing to the Soviet Union after Afghanistan, and Moscow has not felt the

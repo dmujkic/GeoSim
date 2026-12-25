@@ -11,11 +11,11 @@ events:
       Muammar Gaddafi, whom America bombed in 1986, offers to give up Libya's chemical weapons and its secret nuclear programme. After nine months of secret talks President Bush must decide whether to take the hand that is held out.
     inYourWorld:
       - if: { flag: depots_counted_together }
-        text: 'Since the end of the nineties officers of two countries have counted the uranium together every month. Their number has been right for years. Whatever is in Gaddafi''s crates, it did not come from their cellars.'
+        text: 'Since the end of the nineties American and local officers have counted the uranium in the former Soviet depots together, and nothing has been missing for years. Whatever Gaddafi has must have come from somewhere else.'
       - if: { flag: iraq_inspected_2003 }
-        text: In Iraq America chose inspectors over war this spring. Gaddafi says that he prefers inspectors too.
+        text: 'In Iraq America chose inspectors over war this spring. Gaddafi has seen that a government can open its doors and survive.'
       - if: { flag: saddam_exile_2003 }
-        text: Saddam Hussein lives in a villa by the sea. Gaddafi has asked through friends what the house is like.
+        text: 'Saddam Hussein gave up power this year and lives in a villa abroad. Gaddafi does not want to end like him, and hopes that a deal will keep him in office.'
       - if: { flag: korea_direct_deal }
         text: America is making a deal with North Korea. Gaddafi's son follows it closely, and says that his father deserves a better one.
     context:
@@ -88,11 +88,11 @@ events:
       - if: { flag: aids_drugs_copied }
         text: 'South Africa treats its sick with drugs of its own, and sells them to its neighbours. The camps in Darfur are getting the first boxes. Khartoum has the lorries searched all the same.'
       - if: { flag: congo_kept_apart_1998 }
-        text: 'In Congo Angola''s army stood between two enemies in 1998 until they talked. It lost nine hundred men there. The African Union has asked it for advice, and it has sent the list of names.'
+        text: 'In 1998 Angola''s army separated the two sides in Congo until they talked, and lost nine hundred men there. It warns the African Union that such a force must be strong, and must expect losses.'
       - if: { flag: kinshasa_fell_1998 }
         text: 'In 1998 a neighbour conquered Congo''s capital, and nobody in Africa stopped it. The African Union has promised that it will not look on a second time, and has sent a few hundred men.'
       - if: { flag: ethiopia_truce_1984 }
-        text: 'In 1984 there was a ceasefire of a hundred days in Ethiopia, because food depended on it. Tens of thousands died in the five weeks before it began. Both facts are mentioned in New York.'
+        text: 'In 1984 the food for Ethiopia was sent only after a ceasefire of a hundred days. Tens of thousands died in the five weeks before it began. In New York both sides of the argument point to it.'
       - if: { flag: rwanda_reinforced }
         text: Ten years ago the UN sent soldiers to Rwanda. Hundreds of thousands were murdered all the same, and many thousands are alive because of it. Kofi Annan reminds the Council of both.
       - if: { flag: iraq_inspected_2003 }
@@ -169,17 +169,17 @@ events:
       Ukraine's election has been rigged for the government's man, Viktor Yanukovych. Hundreds of thousands stand in the centre of Kiev day and night and will not leave. President Leonid Kuchma, whose term is ending, must decide what happens now.
     inYourWorld:
       - if: { flag: ukraine_kept_missiles }
-        text: Part of the Soviet missiles have been in Ukrainian hands since 1994. In Washington and Moscow they ask tonight who has the keys.
+        text: 'Ukraine has kept part of the Soviet missiles since 1994. Washington and Moscow both ask tonight who will control them if the state falls apart.'
       - if: { flag: ukraine_treaty_1995 }
         text: A treaty of 1995 binds the great powers to meet if Ukraine's independence is in danger. Both sides in Kiev say that it is.
       - if: { flag: russia_zyuganov_president }
-        text: Russia had a communist president from 1996 to 2000, and he is remembered in the coalfields of Donetsk with affection.
+        text: 'Russia had a communist president from 1996 to 2000, and many miners in Donetsk remember him with affection. They distrust the crowd in Kiev.'
       - if: { flag: primakov_president }
-        text: President Primakov has congratulated nobody yet. He says that he will wait for the lawyers.
+        text: 'President Primakov of Russia has congratulated nobody yet. He says that Ukraine''s courts must decide first.'
       - if: { flag: aksyonenko_president }
-        text: President Aksyonenko of Russia has congratulated Yanukovych. It was done by telegram, and late.
+        text: 'President Aksyonenko of Russia has congratulated Yanukovych, but late and without warmth. Kuchma cannot be sure how far Moscow would support him.'
       - if: { flag: nato_partnership_only }
-        text: NATO has not moved east, and says that it is not asking. It makes the crowd's flags no less European.
+        text: 'NATO has not moved east and does not intend to. The crowd is asking for Europe and for honest elections, not for an alliance.'
     context:
       whyNow: >-
         The official count of the second round on 21 November gives Yanukovych a narrow win. Exit polls gave it to his rival Viktor Yushchenko, whose face is scarred by poison. Moscow is watching closely. In the east of the country officials talk of breaking away.
@@ -251,19 +251,19 @@ events:
       For fifteen years the Union in Moscow had too little of everything. Now a barrel of oil costs more every month, and the treasury is full. The leadership must decide what the money is for.
     inYourWorld:
       - if: { all: [{ flag: union_sold_silver }, { flag: union_policeman_1999 }] }
-        text: The oil fields were sold to eleven men in 1998. Seven of them are left. They owe everything to the leader, and have his telephone number.
+        text: 'The oil fields were sold to eleven men in 1998. The leader has driven out four of them, and the other seven do what he asks. He can decide how much of the money the state gets.'
       - if: { all: [{ flag: union_sold_silver }, { not: { flag: union_policeman_1999 } }] }
-        text: The oil fields were sold to eleven men in 1998. They have been asked to come to the Kremlin and to bring the receipts.
+        text: 'The oil fields were sold to eleven men in 1998, for a fraction of their worth. Now the state wants them to pay what they owe.'
       - if: { flag: union_reformer_1999 }
         text: The leader who came from the republics has kept the army small. The republics now ask why the oil money should pass through Moscow at all.
       - if: { flag: union_general_1999 }
-        text: The general in the Kremlin has a list. It begins with ships.
+        text: 'The general in the Kremlin wants the money for the army. He would begin with new ships.'
       - if: { all: [{ flag: union_policeman_1999 }, { not: { flag: union_sold_silver } }] }
-        text: The oil belongs to seven men who owe everything to the leader, and who have his telephone number.
+        text: 'The oil belongs to seven men who owe everything to the leader. They will pay whatever he demands, as long as he protects them.'
       - if: { flag: union_refounded_1992 }
         text: Most of the oil lies in Siberia and Kazakhstan. The other republics of the smaller union have asked politely how it will be shared.
       - if: { flag: ukraine_let_go_1994 }
-        text: The pipelines to Europe run through Ukraine, which left ten years ago. Each side holds one end of the tap.
+        text: 'The pipelines to Europe run through Ukraine, which left the Union ten years ago. The Union has the oil and Ukraine the way to the customers, and each needs the other.'
       - if: { flag: caucasus_union_war }
         text: The war in Chechnya has gone on for almost ten years. For the first time there is money enough to end it, in one way or the other.
     context:

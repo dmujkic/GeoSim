@@ -9,15 +9,15 @@ events:
     summary: In a house in Iceland's capital, Reagan and Gorbachev are talking about getting rid of nuclear weapons altogether. One condition stands in the way. Will Reagan confine his missile defence to the laboratory?
     inYourWorld:
       - if: { flag: old_rockets_kept_1983 }
-        text: 'In Europe the old missiles are standing where they always stood. One has caught fire in Swabia and killed three soldiers. It is the first thing on which both delegations agree.'
+        text: 'The old missiles are still standing in Europe. One caught fire in Swabia and killed three soldiers. Both delegations agree that these missiles are a danger to everyone.'
       - if: { flag: europe_without_rockets_1985 }
-        text: 'Last year the old missiles in Europe were cut up under the eyes of inspectors. Both men have seen the photographs, and both have begun to like the idea. On these missiles the package that Gorbachev has brought says only that it must stay that way.'
+        text: 'Last year the old missiles in Europe were cut up under inspection, and it worked. Both men are encouraged by it. The package that Gorbachev has brought only confirms that none will come back.'
       - if: { flag: missiles_after_all_1983 }
-        text: 'The new missiles in Europe have been standing for only three years, on both sides. Neither side has got used to them.'
+        text: 'Both sides have deployed new missiles in Europe within the last three years. They can reach their targets in minutes, and both leaders are worried by that.'
       - if: { flag: chernobyl_help_asked }
-        text: 'In April Moscow asked the West for help with the burning reactor, and got it. Gorbachev has brought the American doctor''s report on the injured. He has read it to Reagan, slowly.'
+        text: 'In April Moscow asked the West for help after Chernobyl, and got it. An American doctor treated the injured. Gorbachev tells Reagan what radiation did to them, and that a nuclear war would be far worse.'
       - if: { flag: salt_ii_by_word }
-        text: 'The limits of 1979 were never signed. Both sides have kept to them for seven years, by word alone. The two men in Iceland are discussing what a word is worth when it is about everything.'
+        text: 'The limits of 1979 were never written into a treaty, and both sides have kept to them for years on their word alone. Now it is about far more, and both want it in writing.'
       - if: { flag: salt_delayed }
         text: There has never been a treaty on missile defence in your world. Gorbachev wants the first one.
       - if: { flag: chernobyl_full_disclosure }
@@ -110,11 +110,11 @@ events:
     summary: Since Reykjavík, Moscow has insisted that missiles in Europe, strategic arms and space defence be settled together. The Politburo must decide whether to offer a separate deal on the European missiles.
     inYourWorld:
       - if: { flag: euromissiles_half }
-        text: 'There are no Pershings in West Germany, only slow missiles, and fewer than planned. The formula comes from two negotiators on a walk. One of them, a Soviet diplomat, has been asked to dig out his notes.'
+        text: 'West Germany took only the slow missiles in 1983, and no Pershings. The formula came from an American and a Soviet negotiator. It shows Moscow that a smaller deal on Europe is possible.'
       - if: { flag: sdi_shared }
         text: 'Six Soviet physicists have been in the American laboratory. They say that the shield will not work for twenty years. The Politburo asks why one should go on tying everything to it.'
       - if: { flag: able_archer_phoned }
-        text: 'In November 1983 an American officer rang up to say that it was only an exercise. In Moscow there is a file about the call. It is thin, and Gorbachev has read it.'
+        text: 'In November 1983 an American officer telephoned to say that Able Archer was only an exercise. Gorbachev has read the file on it, and knows how close to a war by mistake the two sides were.'
       - if: { flag: contras_cut_off }
         text: >-
           Reagan let the money for Nicaragua's Contras run out in 1984, and his White House has no secret network to

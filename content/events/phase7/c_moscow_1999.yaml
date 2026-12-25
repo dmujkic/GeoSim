@@ -11,13 +11,13 @@ events:
       Yeltsin is ill, unpopular and afraid of what will happen to him and his family when he leaves office. Next year Russians will elect a new president. He must decide whom to put in his place, or whether to stay out of it.
     inYourWorld:
       - if: { flag: russian_sector_kosovo }
-        text: 'In June Russian paratroopers took the north of Kosovo. Yeltsin''s popularity has risen from two to six per cent. The generals have begun to give interviews.'
+        text: 'In June Russian paratroopers took the north of Kosovo, and most Russians were proud of it. Yeltsin''s popularity has risen only from two to six per cent, but the generals have become popular.'
       - if: { flag: oil_taxed_1998 }
         text: 'Since last summer the oil companies have been paying taxes, and their owners have been Yeltsin''s enemies. They too are looking for a candidate.'
       - if: { flag: rouble_slid_1998 }
         text: 'Last summer Russia let the rouble fall and went on paying. People have become poorer and have not lost everything. Kiriyenko was dismissed all the same, some weeks later.'
       - if: { flag: tatarstan_was_asked }
-        text: 'Tatarstan was allowed to vote on leaving, and is still negotiating. In the Kremlin they are looking for a successor who will not go to cold halls.'
+        text: 'Tatarstan was allowed to vote on leaving in 1998, and is still negotiating. Many in the Kremlin want a successor who will be harder on the regions.'
       - if: { flag: russia_vote_cancelled }
         text: Yeltsin called off the election of 1996 and has ruled by decree since. Whoever follows him will need votes, or soldiers.
       - if: { flag: russia_double_elections }
@@ -29,9 +29,9 @@ events:
       - if: { flag: chechnya_blockade }
         text: Behind the blockade Chechnya has become a country of hostage-takers. This month its fighters crossed into Dagestan.
       - if: { flag: ukraine_treaty_1995 }
-        text: Ukraine's security treaty binds Moscow to meet and talk before anything else. Each candidate has promised to read it.
+        text: 'A treaty of 1995 obliges Moscow to talk within three days if Ukraine''s independence is in danger. Every candidate has had to say whether he will keep to it.'
       - if: { flag: nato_partnership_only }
-        text: NATO has not moved east. For once a candidate cannot win votes by shouting about it.
+        text: 'NATO has not moved east. The candidates have less reason to campaign against the West, and more to talk about wages and prices.'
       - if: { flag: kosovo_talks_only }
         text: The great powers only talked about Kosovo this spring, and the villages there are still burning. Moscow's diplomats want the credit for the talks, and so does every man who hopes to be president.
     context:
@@ -115,23 +115,23 @@ events:
       The Union has outlived the crisis of 1991, but its leader is failing. Who comes next will decide what the Union is in the new century: a federation of free republics, a great power with an army, or a memory.
     inYourWorld:
       - if: { flag: tatarstan_was_asked }
-        text: 'Tatarstan was allowed to vote on leaving, and is still negotiating. Its president has been asked whom he would like in the Kremlin. He said: somebody who answers questions until midnight.'
+        text: 'Tatarstan was allowed to vote on leaving in 1998, and is still negotiating. Its president says that he will support whoever talks to the republics instead of threatening them.'
       - if: { flag: union_defaulted_1998 }
         text: The Union stopped paying its debts last summer and paid its miners instead. Abroad nobody lends it anything. At home the leader has been forgiven a good deal for it.
       - if: { flag: union_sold_silver }
-        text: The oil has belonged to eleven men since last autumn. Each of them has a candidate, and some have two.
+        text: 'The oil has belonged to eleven men since last autumn. They have money and newspapers, and each of them supports a candidate who will leave them their companies.'
       - if: { flag: union_shared_power_1998 }
         text: The presidents of the republics paid the most urgent of the Union's debts last year. They want to be asked this time.
       - if: { flag: union_free_vote_1996 }
         text: The election of 1996 was free, and the next one will be too. That makes it hard to arrange anything.
       - if: { flag: union_managed_vote_1996 }
-        text: Everybody knows how the vote of 1996 was counted. A new leader will have to win twice, once behind the doors and once in the street.
+        text: 'Everybody knows that the vote of 1996 was rigged. A new leader who comes to power in the same way will have to reckon with protests.'
       - if: { flag: union_no_vote_1996 }
         text: The vote that was put off in 1996 has never been held.
       - if: { flag: caucasus_union_war }
-        text: The war in Chechnya is in its fifth year. Every candidate has a plan to end it, and none of them has been there.
+        text: 'The war in Chechnya is in its fifth year, and nobody has won it. Every candidate promises to end it, and none says how.'
       - if: { flag: caucasus_union_blockade }
-        text: Chechnya has been sealed off for five years. Everything about it is a rumour, except the kidnappings.
+        text: 'Chechnya has been sealed off for five years. Little is known about life there, except that hostages are taken and sold.'
       - if: { flag: kabul_abandoned_1996 }
         text: Moscow left Kabul to the Taliban in 1996. The border guards on the Amu Darya have new neighbours, and few reserves.
       - if: { flag: kabul_coalition_1996 }
@@ -149,10 +149,9 @@ events:
       - if: { flag: alliances_open_door }
         text: NATO has offered its membership to the whole of Eastern Europe. In Moscow that is the best argument the hard men have.
       - if: { flag: alliances_deep_cuts }
-        text: Half of the army has been sent home since the cuts of 1997. Its officers have time, and opinions.
+        text: 'Half of the army has been sent home since the cuts of 1997. Many officers have lost their posts, and want a leader who will bring the army back.'
     context:
-      whyNow: >-
-        The leader has not been seen for three weeks. Oil is cheap, the debts are high, and three men are already having their portraits painted.
+      whyNow: 'The leader has not been seen for three weeks. Oil is cheap and the debts are high. Three men want to follow him, and each has begun to look for allies among the generals and the republics.'
       actors: [the Union's leadership, the presidents of the republics, the army, the security service]
     historiansDebate: >-
       This is a speculative variant. In real history the Soviet Union had been gone for nearly eight years by then, and the question of a successor was Russia's.

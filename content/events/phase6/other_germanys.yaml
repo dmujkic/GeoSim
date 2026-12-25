@@ -125,11 +125,11 @@ events:
       there is no membership to keep or to give up. Bonn must say where the new Germany will stand.
     inYourWorld:
       - if: { flag: moscow_price_list_1983 }
-        text: 'In 1983 Moscow sent Bonn a list of prices for gas, trade and quiet nights. Kohl has kept it. He says that he knows by now what things cost in Moscow.'
+        text: 'In 1983 Moscow made Bonn pay for gas, trade and good relations. Kohl has not forgotten it, and expects that Moscow will have a price this time as well.'
       - if: { flag: soviet_half_army_1983 }
-        text: 'Moscow brought half its soldiers back from Eastern Europe in 1983. The other half is looking at timetables.'
+        text: 'Moscow brought half its soldiers back from Eastern Europe in 1983. The other half would have to leave as well, and Moscow wants money for that.'
       - if: { flag: trains_to_prague }
-        text: 'In the autumn trains full of East Germans left for Prague every hour. In March some of them came back, against the stream, to vote.'
+        text: 'In the autumn trains took East Germans to Prague and on to the West every hour. In March some of them came back to vote, and most of them voted for unity.'
       - if: { flag: gdr_treaty_community_1989 }
         text: >-
           East Berlin offered a partnership of two states last winter, and Bonn paid for it. The
@@ -252,9 +252,7 @@ events:
           Germany never recognised its border with Poland. Warsaw, freer by the month, says that
           this must be settled first.
       - if: { flag: neutral_germany_border_recognised }
-        text: >-
-          Germany recognised its border with Poland in 1970. Few neighbours in Europe trust each
-          other more today.
+        text: 'Germany recognised its border with Poland in 1970, and the two trust each other. That makes it easier for its neighbours to accept a German change of course.'
       - if: { flag: germany_armed_neutrality }
         text: >-
           The large army Germany built to guard its neutrality is still there. No one is sure any

@@ -12,19 +12,19 @@ events:
       For almost nine years the UN has governed Kosovo. On 17 February its parliament declared it an independent state. Serbia and Moscow say that this breaks international law. President Bush must decide whether to recognise it.
     inYourWorld:
       - if: { var: YUG.nuclear, eq: true }
-        text: 'Serbia has a few atomic bombs. It built them after it had lost the war of 1999. Its ministers say, without having been asked, that they have nothing to do with Kosovo.'
+        text: 'Serbia has a few atomic bombs. It built them after it had lost the war of 1999. Its ministers say that these have nothing to do with Kosovo, but everyone thinks of them.'
       - if: { flag: kosovo_joint_patrols }
-        text: 'In Kosovo Russian and NATO soldiers have patrolled together since 1999. The Russian colonel has asked Moscow what he is to do on Monday, and has had no answer.'
+        text: 'In Kosovo Russian and NATO soldiers have patrolled together since 1999, and the Serbs there trust the Russians. If America recognises the new state, Moscow may call its soldiers home.'
       - if: { flag: russian_sector_kosovo }
         text: 'Since 1999 Russian soldiers have stood north of the river Ibar and NATO''s south of it. The new flag flies only on one side.'
       - if: { flag: falklands_blue_flag }
-        text: 'The United Nations have governed longer elsewhere: on some cold islands in the South Atlantic, since 1982, until there is an agreement. In Pristina they have been shown the photographs.'
+        text: 'The Falkland Islands have been governed by the United Nations since 1982, because Britain and Argentina have never agreed. In Pristina they fear that they would have to wait as long.'
       - if: { flag: kosovo_ground_war }
-        text: Allied soldiers fought their way into Kosovo in 1999, and many died there. Nobody in Washington wants to tell their families that it was for a province of Serbia.
+        text: 'Allied soldiers fought their way into Kosovo in 1999, and many died there. Their families would find it hard to see it returned to Serbia.'
       - if: { flag: bosnia_three_republics }
         text: Bosnia was divided into three republics in 1995. The Serb one has already asked when it will be its turn.
       - if: { flag: primakov_president }
-        text: President Primakov has a long memory. He says that others can recognise provinces too.
+        text: 'President Primakov of Russia says that others can recognise breakaway provinces too. Many think of South Ossetia and Abkhazia in Georgia.'
     context:
       whyNow: >-
         The UN's envoy Martti Ahtisaari proposed independence under foreign supervision a year ago. Serbia rejected it, and Moscow would not let it through the Security Council. More talks brought nothing. Albanians have been dancing in the streets since Sunday, and in the north of Kosovo Serbs are protesting.
@@ -102,21 +102,21 @@ events:
       In your world the UN never governed Kosovo. Belgrade has had to live with what was done there in 1999. Now some of its neighbours are growing richer beside Western Europe, and Belgrade must decide what it will give to follow them.
     inYourWorld:
       - if: { var: YUG.nuclear, eq: true }
-        text: 'The country has a few atomic bombs. Every guest offers to take them away, and none offers the same price.'
+        text: 'The country has a few atomic bombs. Every power that wants to be its friend asks it to give them up, and offers something different in return.'
       - if: { flag: kosovo_talks_only }
         text: Hundreds of thousands of Kosovo's Albanians are still in camps abroad. Western Europe has put their return at the top of its list.
       - if: { flag: kosovo_coalition_war }
-        text: Four armies have had their zones in Kosovo since 1999. Nobody has told Belgrade what comes after them.
+        text: 'Four Western armies have occupied Kosovo since the war of 1999. Nobody has told Belgrade whether they will ever leave, or who will govern Kosovo then.'
       - if: { flag: kosovo_flown_out }
-        text: Most of Kosovo's Albanians live in Winnipeg, Leeds and Milwaukee now. Their children speak of going back, in English.
+        text: 'America and others flew most of Kosovo''s Albanians out in 1999, and they live in Winnipeg, Leeds and Milwaukee now. Western Europe asks Belgrade to let those who wish come home.'
       - if: { flag: kosovo_self_rule }
-        text: Kosovo has governed itself inside the common state for nine years. It now wants its own signature under the letter to Western Europe.
+        text: 'Kosovo has governed itself inside the common state for nine years. It now wants to negotiate with Western Europe in its own name.'
       - if: { flag: kosovo_independent_1999 }
         text: Kosovo has been a state since 1999, and has written to Western Europe before Belgrade did.
       - if: { flag: kosovo_crushed_1999 }
-        text: Several of the men who gave the orders in Kosovo in 1999 still live in Belgrade, at addresses that everybody knows.
+        text: 'Several of the men who gave the orders in Kosovo in 1999 still live undisturbed in Belgrade. Western Europe has asked for them by name.'
       - if: { flag: yugoslav_confederation }
-        text: The confederation of 1992 has five members and one football team. Croats are richer than they were, and would go west without the rest.
+        text: 'Five republics have shared a loose confederation since 1992. The Croats are richer than the others, and would join Western Europe without them if Belgrade hesitates.'
     context:
       whyNow: >-
         Young people stand in line for visas from four in the morning. Factories have closed. An envoy from the west has left a thick folder of conditions, and it is not a present.
@@ -182,13 +182,13 @@ events:
       Ukraine and Georgia want to join NATO, and President Bush wants to open the door for them at the summit in Bucharest. Chancellor Angela Merkel thinks that it is too early. Without Germany there is no agreement. What will she accept?
     inYourWorld:
       - if: { flag: ukraine_pipes_shared }
-        text: 'Half of Ukraine''s pipelines have belonged to Russia since 2006. In Bucharest they ask whether one can take half a country into an alliance.'
+        text: 'Half of Ukraine''s pipelines have belonged to Russia since 2006. In Bucharest some ask how independent of Moscow such a member could be.'
       - if: { flag: gas_by_steps_2006 }
-        text: 'Russia is raising the price of gas by the same table for all its neighbours. Merkel has the table with her, and it makes her case easier, and harder.'
+        text: 'Russia is raising the price of gas by the same published plan for all its neighbours. For Merkel this shows that Moscow keeps agreements. Others say that it shows how much everybody depends on it.'
       - if: { flag: ukraine_federation_2004 }
         text: Ukraine has been a federation since 2004. Its west has sent a delegation to Bucharest, and its east has sent a protest.
       - if: { flag: ukraine_kept_missiles }
-        text: Ukraine still has part of the Soviet missiles. NATO's lawyers cannot find a paragraph for that.
+        text: 'Ukraine has kept part of the Soviet nuclear missiles. No country has ever joined NATO with such weapons of its own from the other side, and nobody knows who would command them.'
       - if: { flag: britain_out_of_iraq }
         text: Britain has gone its own way since 2003. This time Bush cannot count on London to speak for him.
     context:
@@ -264,22 +264,21 @@ events:
       - if: { flag: iran_grand_bargain_2003 }
         text: 'Washington and Tehran made peace in 2003. The bargain said nothing about rockets, and Iran has gone on testing them.'
       - if: { flag: alliances_joint_council }
-        text: Generals of both sides have met in one council since 1997. They have asked to see the plans, and it was thought a joke.
+        text: 'Since 1997 generals of both sides have met in a joint council. Moscow''s generals have asked there to see the plans for the shield, and have not been given an answer.'
       - if: { flag: alliances_open_door }
         text: NATO opened its door to Eastern Europe in 1997. The interceptors would stand in countries that walked through it.
       - if: { flag: alliances_deep_cuts }
         text: Both sides have cut their armies by half since 1997. The interceptors would be the first new weapon in Europe for eleven years.
       - if: { flag: union_oil_arms }
-        text: The Union has been building missiles since 2004. For each interceptor it has nine.
+        text: 'The Union has been building new missiles since 2004, far more than ten interceptors could stop. Washington says that the shield is not meant for them.'
       - if: { flag: union_oil_saved }
         text: The Union has been saving its oil money. It could afford an answer, and would rather not.
       - if: { flag: union_oil_shared }
-        text: The Union's oil money goes to the republics. Its generals have been waiting for a reason to ask for some of it back.
+        text: 'The Union''s oil money goes to the republics, and its army gets little of it. The generals could use the shield as a reason to demand more.'
       - if: { flag: kiev_union_troops }
-        text: The Union's soldiers have been in Kiev since 2004. Poles say that they need no other argument.
+        text: 'The Union''s soldiers have been in Kiev since 2004. Many Poles want American soldiers on their soil for that reason alone.'
     context:
-      whyNow: >-
-        Iran has tested a rocket that flies a thousand miles. The site is a disused airfield with good drainage. The Union's leader has said in Munich what he thinks of it, for thirty-two minutes, and nobody has forgotten his face.
+      whyNow: 'Iran has tested a missile that flies a thousand miles. The interceptors would stand on a disused airfield near the Baltic. In a long speech in Munich the Union''s leader has called the plan a threat, and has announced an answer.'
       actors: [the president of the United States, the Union's leader, the governments of Eastern Europe, Iran]
     historiansDebate: >-
       This is a speculative variant. In real history Washington planned ten interceptors in Poland and a radar in the Czech Republic from 2007, against missiles from Iran. Russia saw itself as the target.
@@ -337,34 +336,34 @@ events:
       - if: { flag: ukraine_pipes_shared }
         text: 'Ukraine sold half of its pipelines for cheap gas. Only one line bypasses Russia, and it runs through Georgia.'
       - if: { flag: georgia_between_blocs }
-        text: 'In spring Georgia offered Moscow to belong to nobody. Two regiments left and a third did not. It was in the way of nobody until August.'
+        text: 'In spring Georgia offered Moscow to stay out of every bloc, and Moscow promised to withdraw. Two regiments left and a third stayed. It is now fighting in South Ossetia.'
       - if: { flag: georgia_and_ankara }
-        text: 'Since spring a Turkish battalion has guarded the pipeline. It has orders not to look at anything else. Moscow telephones Ankara every hour.'
+        text: 'Since spring a Turkish battalion has guarded the pipeline in Georgia. It has orders to stay out of the war. Moscow is in constant contact with Ankara, and not with Tbilisi.'
       - if: { flag: swallows_in_georgia }
         text: 'Two hundred European observers had been on the roads since spring. They have written down exactly who fired first, and both sides are asking for the page.'
       - if: { flag: georgia_promised_alone }
         text: >-
           In April NATO promised Georgia, and Georgia alone, that it would be a member one day. In Tbilisi some have understood this to mean soon.
       - if: { flag: nato_plan_2008 }
-        text: In April NATO gave Georgia the plan that leads to membership. Its president says that he had believed what he was told.
+        text: 'In April NATO gave Georgia the plan that leads to membership. Its president had believed that the alliance would now protect him.'
       - if: { flag: nato_no_2008 }
-        text: In April NATO told Georgia plainly that it would not be taken in. In Moscow and Tbilisi both sides remember the date.
+        text: 'In April NATO told Georgia plainly that it would not be taken in. Moscow knows that no ally is obliged to help, and Tbilisi knows it too.'
       - if: { flag: nato_late_door }
-        text: In April NATO let in every democracy between Germany and Russia. Georgia lies on the far side of the Black Sea, and was told so.
+        text: 'In April NATO let in every democracy between Germany and Russia. Georgia lies further away and was left out. It is now fighting without allies.'
       - if: { flag: neutral_belt_2008 }
-        text: The treaty of April guarantees the borders of the states between Russia and the West. Georgia had asked to be on the list.
+        text: 'The treaty of April guarantees the borders of the states between Russia and the West. Georgia had asked to be included and was not.'
       - if: { flag: kosovo_unrecognised }
-        text: America did not recognise Kosovo in February. Moscow cannot say that it is only doing the same, and says it all the same.
+        text: 'America did not recognise Kosovo in February, because the Security Council had not agreed. It can demand that Moscow respect borders in the same way.'
       - if: { flag: iraq_leaving_2007 }
         text: American soldiers have been leaving Iraq since last year. There are brigades at home that could go somewhere.
       - if: { all: [{ flag: iraq_invaded_2003 }, { flag: iraq_three_regions }] }
         text: Georgia has two thousand soldiers in Iraq, between the three regions. American aircraft are flying them home.
       - if: { flag: iraq_inspected_2003 }
-        text: The army that never went to Iraq is rested. That makes the question harder and not easier.
+        text: 'The American army never went to Iraq, and it is rested. Washington cannot say that it has no soldiers to send. It has to decide whether it wants to.'
       - if: { flag: primakov_president }
         text: Those who know Moscow say that Primakov's successor has something to prove.
       - if: { flag: maidan_cleared_2004 }
-        text: Kiev has offered Moscow the use of its harbours.
+        text: 'Since the protests of 2004 were crushed, Ukraine''s government has depended on Moscow. It has offered Russia the use of its harbours for this war.'
     context:
       whyNow: >-
         On the night of 7 August Georgia shelled Tskhinvali after days of fire from Ossetian militias. Two days later Russian aircraft were bombing Gori, and a second front opened in Abkhazia. President Saakashvili is asking his Western friends for help.
@@ -436,17 +435,17 @@ events:
       - if: { flag: union_refounded_1992 }
         text: Georgia did not join the smaller union of 1992. Its army has American boots now, and its president has American advisers.
       - if: { flag: ukraine_let_go_1994 }
-        text: Ukraine was let go in 1994. Every Georgian politician can recite the date.
+        text: 'Ukraine was allowed to leave the Union in 1994. Georgia''s politicians say that they ask for no more than that.'
       - if: { flag: ukraine_vote_forbidden }
-        text: Ukraine was forbidden to vote in 1994. In Tbilisi they have not tried it since, and have not stopped speaking of it.
+        text: 'Ukraine was forbidden to vote on leaving in 1994. Georgia has not tried to hold a vote since then, but many Georgians still want one.'
       - if: { flag: caucasus_union_war }
         text: The Union's army has been fighting in Chechnya, on the other side of the same mountains, for almost fourteen years.
       - if: { flag: kiev_union_troops }
         text: The Union's soldiers have kept the streets of Kiev since 2004. There are not many left for other streets.
       - if: { flag: shield_shared }
-        text: American officers sit in the common control room since this spring. They have asked, very politely, what all the traffic in the Caucasus is.
+        text: 'Since this spring American officers have sat in the missile defence centre together with the Union''s. They can see the troop movements in the Caucasus, and have asked what they are for.'
       - if: { flag: shield_built }
-        text: America has been building interceptors on the Baltic since this spring. The generals want to show somebody something.
+        text: 'America has been building interceptors on the Baltic since this spring. The Union''s generals could not prevent it, and want to show strength in the Caucasus.'
     context:
       whyNow: >-
         A shepherd was shot, then a policeman, then guests at a wedding. The road through the mountains has one tunnel, and two convoys are waiting at its mouth for orders that contradict each other.

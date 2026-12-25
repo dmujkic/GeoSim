@@ -15,9 +15,9 @@ events:
       - if: { flag: korea_americans_moved }
         text: The farmers of the north got the land of the American bases back in the nineties. They are still waiting for a road to it.
       - if: { flag: korea_americans_on_river }
-        text: American and Korean soldiers still stand on the river. Half of what the north receives goes to the roads that they use.
+        text: 'American and Korean soldiers still stand on the river. Half of the money for the north is spent on roads for the army, and people there ask when it will be their turn.'
       - if: { flag: korea_voted_together }
-        text: North and south have voted together since 1994. The party of the north holds the balance in parliament, and has just remembered it.
+        text: 'North and south have voted together since 1994. No government can be formed without the party of the north, and it demands more money.'
       - if: { flag: korea_gates_open }
         text: The gates in the line have been open since 1994. Every morning tens of thousands walk through them to work, and in the evening they walk back.
     context:
@@ -85,7 +85,7 @@ events:
       - if: { flag: ukraine_let_go_1994 }
         text: Ukraine left the Union in 1994. One of the two men wants a treaty with Moscow again, and the other wants to be rid of the last ones.
       - if: { flag: ukraine_special_status }
-        text: Ukraine has had a special place in the Union since 1994, with its own money and its own seat at the UN. One of the two men wants to keep it, and the other says that a guest should know when to go.
+        text: 'Ukraine has had a special place in the Union since 1994, with its own money and its own seat at the UN. One of the two men wants to keep it that way, and the other wants to leave the Union altogether.'
       - if: { flag: ukraine_vote_forbidden }
         text: The vote on independence that Moscow forbade in 1994 has never been forgotten. People on the square carry the old ballot papers.
       - if: { flag: union_refounded_1992 }
@@ -158,12 +158,11 @@ events:
       America did not go to war in Afghanistan. It is looking for the men behind September 11 in dozens of countries, with agents, bank clerks and unmanned aircraft. President Bush must decide what they are allowed to do.
     inYourWorld:
       - if: { flag: al_qaeda_hunted_2001 }
-        text: Small teams have been at work since last autumn. They have caught men in Pakistani cities, and do not know where to put them.
+        text: 'Small teams have hunted al-Qaeda since last autumn. They have caught men in Pakistani cities, and nobody has decided where these are to be held and by what law.'
       - if: { flag: bin_laden_trial_sought_2001 }
-        text: The court in a third country is still waiting for bin Laden. Every week without him makes those louder who never believed in it.
+        text: 'Washington offered last year to have bin Laden tried in a third country, and he disappeared before the Taliban agreed. Those who never believed in courts want harder methods now.'
     context:
-      whyNow: >-
-        An aircraft without a pilot has had a man in its camera for nine minutes. He may have been one of the planners. He may have been a dealer in scrap metal. The lawyers were still talking when he drove away.
+      whyNow: 'A drone has followed a man with its camera for nine minutes. He may have been one of the planners of September 11, or a dealer in scrap metal. The lawyers were still discussing whether he could be fired at when he drove away. The CIA wants a clear rule.'
       actors: [George W. Bush, George Tenet, Donald Rumsfeld, Colin Powell, the families of the victims, the people of the Afghan and Pakistani borderlands]
     historiansDebate: >-
       This is a speculative variant. In real history the United States fought a war in Afghanistan and at the same time hunted al-Qaeda's men elsewhere, with secret prisons and, in the years that followed, killings from the air. What that did to the law, and to the people caught in it, is still argued about.

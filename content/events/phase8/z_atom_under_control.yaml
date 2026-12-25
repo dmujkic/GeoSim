@@ -15,17 +15,17 @@ events:
       is still for. What does Obama propose in Vienna?
     inYourWorld:
       - if: { flag: atom_boxes_paid }
-        text: 'North Korea was paid by the box from 1994 on. An accountant in Vienna has worked out that the reactor would have had to be four times as large.'
+        text: 'From 1994 on North Korea was paid for every box of nuclear fuel that it handed over. An accountant in Vienna has worked out that it delivered four times as much as its reactor could have produced. The Authority was cheated.'
       - if: { flag: atom_korea_ring }
-        text: 'North Korea was cut off in 2003 until the inspectors were let in again. They have the same rooms as before, and somebody has changed the lamps.'
+        text: 'North Korea was cut off in 2003 until it let the inspectors in again. It worked, but many people went hungry for it.'
       - if: { flag: atom_korea_railway }
-        text: 'North Korea wrote in 2003 that it no longer needed the inspectors. The letter has not been answered to this day.'
+        text: 'North Korea declared in 2003 that it no longer needed the inspectors, and none have been there since. The Authority has not enforced its own rules, and critics say that so it is worth little.'
       - if: { flag: atom_korea_tunnel }
-        text: 'In 2003 two inspectors died on the way to a tunnel in North Korea with nothing in it. Their names stand on a board in the lobby, below those of three others.'
+        text: 'In 2003 two inspectors were killed on the way to a tunnel in North Korea, and the tunnel was empty. Their names stand in the entrance hall in Vienna, below those of three others who died on duty.'
       - if: { flag: atom_authority_armed }
         text: 'Since 1994 the Authority has had bombs of its own, under a blue flag. Nobody except the board knows how many.'
       - if: { flag: atom_thirty_flags }
-        text: 'In 1994 soldiers from thirty countries stood on Korea''s borders for the treaty. The photograph hangs in the lobby in Vienna. Not all of the thirty are on speaking terms today.'
+        text: 'In 1994 soldiers from thirty countries stood on Korea''s borders to defend the treaty. Not all of the thirty would do so again today.'
     context:
       whyNow: >-
         The oceans are getting warmer, and reactors make no smoke. Forty countries want to build new ones.
@@ -108,11 +108,11 @@ events:
       that he can do.
     inYourWorld:
       - if: { flag: atom_thirty_flags }
-        text: 'In 1994 thirty armies stood on Korea''s borders. Of the governments that sent them, fewer than half would do it again.'
+        text: 'In 1994 thirty states sent soldiers to Korea''s borders, and Pyongyang let the inspectors in. Fewer than half of those governments would be ready to do it again.'
       - if: { flag: atom_authority_armed }
-        text: 'Since 1994 the Authority has had bombs of its own. Kim Jong Il writes that he will let himself be inspected on the day on which it does.'
+        text: 'Since 1994 the Authority has had bombs of its own. Kim Jong Il writes that he will accept inspectors again when somebody inspects the Authority as well.'
       - if: { flag: atom_boxes_paid }
-        text: 'North Korea has been paid by the box since 1994. In the letter it says that the price has gone up.'
+        text: 'North Korea has been paid since 1994 for every box of nuclear fuel that it hands over. In the letter it asks for more.'
     context:
       whyNow: >-
         North Korea is poorer than it was nine years ago, and its army is as large. In Seoul there is a new government that wants to talk. In a world without atomic bombs a rumour of one is worth nearly

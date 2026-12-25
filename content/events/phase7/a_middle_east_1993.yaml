@@ -12,9 +12,9 @@ events:
       Minister Rabin must decide whether to recognise the organisation Israel has always refused to talk to.
     inYourWorld:
       - if: { flag: kuwait_conference_word }
-        text: 'In the winter of 1991 America promised a conference about the whole Middle East, to avoid a war, and the war came. But the promise was kept. In its corridors two men met who did not like conferences.'
+        text: 'In the winter of 1991 America promised a conference about the whole Middle East. It was held after the war over Kuwait. There Israelis and Palestinians met, and from those contacts the secret talks in Norway grew.'
       - if: { flag: sinai_peace_only }
-        text: 'The peace of 1979 was about sand, and the Palestinians were mentioned only in a speech. The two men who have met in Norway have written the word at the top of the page.'
+        text: 'The peace of 1979 gave Egypt back the Sinai and left the Palestinians out. The envoys in Norway want to begin with the question that was avoided then.'
       - if: { not: { flag: egypt_israel_peace } }
         text: Israel has no peace treaty with any Arab state. If this is signed, its first step to peace with an Arab people will be with the Palestinians.
       - if: { flag: geneva_revived }
@@ -171,17 +171,17 @@ events:
       ask the United Nations for an answer. Washington's vote will count for most.
     inYourWorld:
       - if: { flag: palestine_equal_seats }
-        text: 'Sixty Arabs and sixty Jews have sat in one parliament since 1959. It has passed few laws, and nobody has walked out for good.'
+        text: 'Sixty Arabs and sixty Jews have sat in one parliament since 1959. It has passed few laws, but both sides have stayed in it. Supporters of a single state point to that.'
       - if: { flag: palestine_districts }
-        text: 'Eleven districts have governed themselves since 1959, under a council that is good at roads. Both peoples know how to run a town. Neither has ever run the whole.'
+        text: 'Eleven districts have governed themselves since 1959, five Arab, five Jewish and Jerusalem. Both peoples know how to run a town, and neither has ever governed the whole country.'
       - if: { flag: palestine_offices_1988 }
-        text: 'Since 1988 the foreigners have been gone from the offices, and Arabs and Jews have run them alone. Some are shared, and some have two doors.'
+        text: 'In 1988 the foreign officials left, and Arabs and Jews have run the offices since. Some work together, and others have split into an Arab and a Jewish half.'
       - if: { flag: palestine_railway_governor }
-        text: 'There has never been a vote in Palestine. The trains run well.'
+        text: 'Under the UN''s governors railways and roads have been built, but there has never been a vote in Palestine. Both peoples want to choose their own government now.'
       - if: { flag: palestine_songs_forbidden }
-        text: 'The uprising of 1987 was put down, and its songs were forbidden. They have been sung at every school leaving party since then.'
+        text: 'The uprising of 1987 was put down by UN soldiers, and a hundred and forty people were killed. Its songs are forbidden, and the young still know them. They will not wait for another five years.'
       - if: { flag: palestine_clock_1993 }
-        text: 'In 1987 the United Nations named this summer as the end of their mission. The clock in the corridor in New York shows nine days.'
+        text: 'In 1987 the United Nations named this summer as the end of their mission. There are nine days left, and nothing has been agreed.'
     context:
       whyNow: >-
         For more than forty years committees, truces and mandates have been renewed in New York, because nobody could agree on anything

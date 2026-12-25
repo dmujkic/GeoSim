@@ -13,13 +13,13 @@ events:
       - if: { flag: korea_paid_for_americans }
         text: 'Korea has paid for the American divisions since the seventies. The sum is read out in parliament every year.'
       - if: { flag: korea_cave_1973 }
-        text: 'There was once a cave in the north with a railway into it. It has been closed for twenty years. The younger ministers would like to know what exactly was taken out.'
+        text: 'In the seventies Korea secretly worked on a bomb of its own, and Washington forced it to stop. In return the American divisions stayed. Some ministers ask what will protect Korea if they leave now.'
       - if: { flag: korea_stones_on_the_border }
-        text: 'Since the seventies the border has been marked with stones, one for each kilometre. The Americans stand behind the first hills. The Chinese have never complained about the hills.'
+        text: 'The Americans have stood behind the first hills since an agreement with China in the seventies, and the border has been quiet. Both sides know that such agreements can work.'
       - if: { flag: korea_parliament_1987 }
-        text: 'Since the protests of 1987 parliament has chosen Korea''s prime ministers, and it has chosen many. Each of them has promised to look into the question of the bases.'
+        text: 'Since the protests of 1987 parliament has chosen Korea''s prime ministers, and governments change often. None has dared to decide about the bases.'
       - if: { flag: korea_martial_law_1987 }
-        text: The generals who put down the protests of 1987 have never quite gone back to barracks. For them the American soldiers are also a kind of insurance.
+        text: 'The generals who put down the protests of 1987 still have great influence. They want the American soldiers to stay, because these protect their own position as well.'
       - if: { flag: korea_june_declaration }
         text: Koreans have elected their president directly since the protests of 1987. The question of the bases has been part of every campaign since.
     context:
@@ -351,20 +351,17 @@ events:
       - if: { var: TWN.nuclear, eq: true }
         text: 'Taiwan has an atomic bomb. Beijing says that it will speak about anything with Washington, but about this first.'
       - if: { flag: two_chinas_1971 }
-        text: 'In 1971 Washington wanted two Chinas in the United Nations and lost the vote. The chair that was left over stands in a corridor in New York. Somebody has put a plant on it.'
+        text: 'In 1971 Washington wanted seats for two Chinas in the United Nations and lost the vote. Beijing got the seat and Taipei was sent out. Neither has forgiven Washington.'
       - if: { flag: china_letters_page }
-        text: China's newspapers have printed their readers' letters since the spring of 1989. The embassy that America does not have there would have a great deal to read.
+        text: 'China''s newspapers have printed their readers'' complaints since the spring of 1989. Americans who want an embassy say that China is changing. Others answer that the party still decides what is printed.'
       - if: { flag: china_exams_1989 }
-        text: The students who took chairs to the great square in 1989 were given posts far apart from one another. They write to each other, and lately to Washington as well.
+        text: 'The students who sat in Beijing''s great square in 1989 were later sent to posts far apart from one another. They have kept in touch, and some have written to Washington to ask for its support.'
       - if: { flag: china_trade_1971 }
-        text: >-
-          Trade with China began at night in the seventies, and has long been done by day. Only the embassy is still missing.
+        text: 'Trade with China began in secret in the seventies, and has long been open. American firms ask why there is still no embassy to help them.'
       - if: { flag: asia_table_of_three }
-        text: >-
-          In 1971 Washington, Moscow and Beijing met at one table. Nothing came of it but an agreement on fish, and that is still kept.
+        text: 'In 1971 Washington, Moscow and Beijing met at one table. Little came of it except an agreement on fishing, but that has been kept to this day.'
       - if: { all: [{ flag: moscow_beijing_allied }, { flag: sino_soviet_frost }] }
-        text: >-
-          Beijing and Moscow were allies until somebody in Washington looked for the crack between them. In Beijing they know by now who it was.
+        text: 'In 1971 Washington tried to divide Beijing and Moscow. In Beijing they still suspect that every American offer is meant to do the same.'
       - if: { flag: nixon_china }
         text: Nixon went to China in 1972 and shook Mao's hand. The embassy that was to follow was put off by one president after another.
       - if: { all: [{ not: { flag: nixon_china } }, { not: { flag: us_envoy_beijing_1996 } }] }
@@ -372,11 +369,11 @@ events:
       - if: { flag: taiwan_vote_postponed }
         text: Taiwan put off its first vote for a president in 1996 because Washington asked. It has been held at last, and nobody there has forgotten.
       - if: { flag: us_envoy_beijing_1996 }
-        text: Clinton's envoy talked to China's leaders for nine hours in 1996. Since then both sides have had a telephone number.
+        text: 'Clinton''s envoy talked to China''s leaders for nine hours in 1996. Since then the two governments have been able to telephone each other, and that has helped more than once.'
       - if: { flag: taiwan_vote_guarded }
         text: American ships guarded Taiwan's vote in 1996. In Beijing nobody has forgotten which side they pointed their guns at.
       - if: { all: [{ flag: china_kept_maos_course }, { not: { flag: china_trade_1971 } }] }
-        text: China has kept to Mao's teachings since his death. American businessmen who ask for a visa are handed a book.
+        text: 'China has kept to Mao''s teachings since his death. It lets in few foreigners and hardly any foreign firms, so America''s companies expect little from an embassy.'
       - if: { flag: china_early_reforms }
         text: China has been opening its economy since Mao died. The factories on its coast work for Japan and Europe.
     context:
@@ -438,25 +435,25 @@ events:
       Serbian forces are burning villages in Kosovo and driving out the Albanians who live there. In your world there is no NATO, and no alliance of the whole West that could act as one. President Clinton must decide what America will do, and with whom.
     inYourWorld:
       - if: { var: YUG.nuclear, eq: true }
-        text: 'Milošević has a few atomic bombs. Washington has been told where they are believed to lie. The word "believed" is underlined.'
+        text: 'Milošević has a few atomic bombs. Washington has been told where they probably are, but nobody is certain. A mistake could cost a city.'
       - if: { flag: western_army_1966 }
-        text: 'Western Europe has had one command since 1966, for the case of a war on the Elbe. The general has looked for Priština in his plans. He commands divisions. The aircraft have stayed with their own governments.'
+        text: 'Western Europe has had a common army since 1966, but it was made for a war against Moscow. Its divisions have one commander. The aircraft belong to the single governments, and each decides for itself.'
       - if: { flag: alliance_between_the_seas }
         text: 'The countries between Germany and Russia have had an alliance since 1997. Some of them border on Yugoslavia. They have promised to defend each other, and Kosovo is not one of them.'
       - if: { flag: germany_blue_helmets }
         text: Neutral Germany sent soldiers to the United Nations in 1995, and might do so again if somebody asks.
       - if: { flag: germany_bridges }
-        text: Neutral Germany sent a hospital and engineers in 1995. It offers them again. It does not offer anyone to guard them.
+        text: 'Neutral Germany sent a hospital and engineers in 1995, and offers them again. Somebody else would have to protect them.'
       - if: { flag: germany_stayed_home }
-        text: Neutral Germany refused to send anyone in 1995, and has regretted it since the photographs came.
+        text: 'Neutral Germany refused to send anyone in 1995, and people were killed in the village that its soldiers should have protected. Many Germans have regretted it since.'
       - if: { flag: bosnia_three_republics }
-        text: In Bosnia the great powers gave each army a republic of its own. In Kosovo both sides have understood how such things are won.
+        text: 'In 1995 the great powers gave each army in Bosnia a republic of its own. In Kosovo both sides have learned that whoever holds land by force may be allowed to keep it.'
       - if: { flag: bosnia_frozen_1995 }
-        text: Bosnia still has only the truce of 1995. If Kosovo burns, it will not burn alone.
+        text: 'Bosnia still has only the truce of 1995. A war in Kosovo could spread there.'
       - if: { flag: bosnia_embargo_lifted_1995 }
-        text: Bosnia's war was left to the armies until 1997. Nobody in Europe wants to watch another one end that way.
+        text: 'In 1995 the UN left Bosnia, and the war went on for two more years. Whole towns were driven out. Nobody in Europe wants to watch that again.'
       - if: { flag: bosnia_gorazde_line }
-        text: Four years ago the outside powers let Srebrenica go and drew a line around what was left. Many of today's ministers have not forgiven themselves.
+        text: 'Four years ago the outside powers defended only the remaining safe areas in Bosnia, after the men of Srebrenica had been murdered. Many of today''s ministers do not want to come too late again.'
       - if: { flag: western_union_pact }
         text: The old pact with Britain, France and the Low Countries was made against Moscow. Nobody can say whether it covers Kosovo.
       - if: { not: { flag: soviet_union_dissolved } }

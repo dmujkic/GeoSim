@@ -9,27 +9,27 @@ events:
       Lehman Brothers, one of the great investment banks of New York, will be out of money on Monday. For a weekend the heads of Wall Street have sat in one building and looked for a buyer. There is none left. President Bush's government must decide whether to let it fall.
     inYourWorld:
       - if: { flag: friends_pay_too_2006 }
-        text: 'Since 2006 everybody has paid Russia the same price for gas. Moscow has saved five hundred billion dollars and is asked every day whether it wants to buy a bank.'
+        text: 'Since 2006 all of Russia''s neighbours have paid the full price for gas. Moscow has saved five hundred billion dollars, and Wall Street hopes that it will buy shares in the banks.'
       - if: { flag: russia_taxed_the_rich_2003 }
-        text: 'In 2003 Russia made its richest men pay once for what they had bought cheaply. In New York a banker calls it Bolshevism, and another has asked for the figures.'
+        text: 'In 2003 Russia made its richest men pay once for what they had bought cheaply. In Washington some ask whether the bankers should pay for this crisis in the same way.'
       - if: { flag: bank_of_england_freed_1992 }
-        text: 'The Bank of England has decided by itself since 1992. Its governor is on the telephone tonight, and for once he would like to have a minister beside him.'
+        text: 'The Bank of England has decided by itself about interest rates since 1992. It can act quickly tonight, but it cannot spend the taxpayers'' money to save a bank.'
       - if: { flag: carbon_tax_1998 }
-        text: 'Cars in America have been smaller since the tax of 1998, and the factories in Detroit are doing a little better than the banks. This is no comfort tonight.'
+        text: 'Since the tax of 1998 Americans have bought smaller cars, and the factories in Detroit are better prepared for bad times. The banks are not.'
       - if: { flag: debt_default_1982 }
-        text: 'In 1982 Washington let three large banks fail over Mexico''s debts. Everyone in this room is old enough to remember the lines outside the others.'
+        text: 'In 1982 Washington let the banks deal with Mexico''s debts alone, and three large ones failed. For a year people stood in line outside the others, afraid for their savings.'
       - if: { flag: us_built_1980s }
-        text: 'In the eighties America came out of a slump by building bridges on credit. The bridges are still there. In the Treasury somebody has asked tonight what will still be there of this one.'
+        text: 'In the eighties America came out of a slump by building bridges on credit. Some at the Treasury say that borrowed money should go into work of that kind, and not to the banks.'
       - if: { flag: america_insured_2002 }
         text: America has insured its uninsured since 2002. People may lose their houses this autumn, but not their doctors.
       - if: { flag: america_taxes_2002 }
         text: The tax cheques of 2002 went into houses. It is those houses that nobody can pay for now.
       - if: { flag: iraq_inspected_2003 }
-        text: Washington let the inspectors finish their work in Iraq in 2003. The Treasury has more room than it thinks, and the banks know it.
+        text: 'Washington let the inspectors finish their work in Iraq in 2003, and there was no expensive war. The Treasury has more money to spend than it would have had.'
       - if: { flag: union_oil_saved }
-        text: The Union saved its oil money after 2004. Its bankers have telephoned to ask what is for sale.
+        text: 'The Union in Moscow saved its oil money after 2004. Its bankers have asked whether they could buy a share in an American bank.'
       - if: { flag: china_yearly_review }
-        text: Congress still judges China's trade every year. This year China holds a part of Washington's debts, and is asked politely.
+        text: 'Congress still judges China''s trade every year. But China has lent Washington a great deal of money, and Washington needs it to go on doing so.'
     context:
       whyNow: >-
         American banks lent for years to people who could hardly pay for their houses, and sold the loans on around the world. Prices have fallen, and nobody knows who holds the losses. In March the government helped to save another bank, Bear Stearns. Since then Treasury Secretary Paulson has told Lehman not to expect the same.
@@ -107,19 +107,19 @@ events:
       America has been at war in Afghanistan for eight years, and the Taliban are stronger than at any time since they fell. The general in command asks for up to 40,000 more soldiers. President Obama has asked his advisers what more soldiers would change. Now he must decide.
     inYourWorld:
       - if: { flag: mumbai_joint_trial_2008 }
-        text: 'India and Pakistan have been investigating the murders of Mumbai together since last winter. Three Pakistani officers have been named, and Pakistan''s generals want no more of it.'
+        text: 'India and Pakistan have been investigating the murders in Mumbai together since last winter. Three Pakistani officers have been named. Pakistan''s generals are bitter about it, and less willing to help America.'
       - if: { flag: lahore_struck_2008 }
         text: 'Since India''s air raid last year Pakistan has moved soldiers from the Afghan border to the Indian one. The Taliban noticed it before Washington did.'
       - if: { flag: iraq_inspected_2003 }
         text: America never went to Iraq. More soldiers were free for Afghanistan, and it was still not enough.
       - if: { flag: iraq_leaving_2007 }
-        text: America began to leave Iraq in 2007. Nobody in the room wants to be the first to say that it felt like relief.
+        text: 'America began to leave Iraq in 2007, and many soldiers and voters were relieved. They will not easily accept a larger war in Afghanistan.'
       - if: { flag: guantanamo_geneva }
         text: The prisoners of this war have been treated as prisoners of war. Some have been exchanged, and one of them now speaks for the Taliban.
       - if: { flag: guantanamo_courts }
-        text: The first prisoners of this war were tried in ordinary courts. Most are in prison, two were acquitted, and it is still argued about.
+        text: 'The first prisoners of this war were tried in ordinary courts. Most are in prison, and two were acquitted. In Congress they still argue about whether that was right.'
       - if: { flag: kashmir_strike_2002 }
-        text: Since India's strike of 2002 Pakistan's best troops have stood on the wrong frontier for this war.
+        text: 'Since India''s strike of 2002 Pakistan has kept its best troops on the Indian border. They are missing on the Afghan one, where the Taliban come and go.'
     context:
       whyNow: >-
         The Taliban hold wide stretches of the south. In August Hamid Karzai claimed victory in an election, and more than 400,000 of his votes were struck out for fraud. Obama has been questioning his advisers since the vote, and they do not agree.
@@ -199,13 +199,13 @@ events:
       America never went to war with the Taliban, and they have ruled most of Afghanistan for thirteen years. Now a letter has come. They would like an embassy, and offer to say where Osama bin Laden's last men are. President Obama must decide what that is worth.
     inYourWorld:
       - if: { flag: bin_laden_trial_sought_2001 }
-        text: 'The Taliban split in 2001 over whether to give bin Laden up. The letter comes from the half that won.'
+        text: 'The Taliban split in 2001 over whether to give bin Laden up. Those who refused then are in power now, and it is they who have written the letter.'
       - if: { flag: hunt_by_law }
-        text: America has hunted al-Qaeda with judges and police since 2002. Forty-one trials are over, and the prosecutors would like to have the letter translated by somebody else.
+        text: 'America has hunted al-Qaeda with judges and police since 2002, and forty-one trials are over. The prosecutors would like to have the men on the list alive, as defendants or witnesses.'
       - if: { flag: hunt_from_the_air }
-        text: America has killed al-Qaeda's men from the air since 2002, and others who stood near them. The letter contains a list of the others.
+        text: 'America has killed al-Qaeda''s men from the air since 2002, and other people with them. The letter names those others, and asks for an apology.'
       - if: { flag: hunt_in_the_dark }
-        text: America has sent captured men to secret prisons since 2002. The letter asks after three of them by name.
+        text: 'America has handed captured men to states that torture since 2002. The letter asks what became of three of them.'
     context:
       whyNow: >-
         Afghanistan is poor, and the winter is hard. The Taliban need grain and doctors, and girls may still not go to school. In New York the families of the dead of 2001 have been waiting for eight years.
@@ -264,37 +264,37 @@ events:
       Almost all the states of the world are in Copenhagen to agree on how to slow the warming of the earth. It is the last evening, and there is no agreement. President Obama walks into a room where the leaders of China, India, Brazil and South Africa are already sitting. What will he settle for?
     inYourWorld:
       - if: { flag: gas_meters_2006 }
-        text: 'Since 2006 Russia and Ukraine have published each morning how much gas flows through their pipes. Somebody has proposed the same for smoke.'
+        text: 'Since 2006 Russia and Ukraine have published every morning how much gas flows through their pipes. Some delegates propose that countries should publish their emissions in the same way.'
       - if: { flag: soviet_metros_1966 }
-        text: 'In the seventies Moscow built metros in thirty cities and no private cars. Its delegation has just discovered that this can be counted.'
+        text: 'Moscow built metros in thirty cities instead of producing cars for everyone. Its cities emit less than those in the West, and its delegation wants that to be taken into account.'
       - if: { flag: aral_saved }
-        text: 'The Aral Sea is where it always was, because in 1960 somebody took less than he could have. The delegation from Kazakhstan has brought a photograph of it and holds it up at every opportunity.'
+        text: 'The Aral Sea is still there, because Moscow took only half as much water from its rivers as was planned in 1960. The delegation from Kazakhstan points to it as proof that restraint is worth its price.'
       - if: { flag: aids_mothers_first }
-        text: 'South Africa began with the mothers in 2000, and with the rest three years later. Its president knows what it means when somebody proposes a first step.'
+        text: 'South Africa treated pregnant women with AIDS first in 2000, and everyone else only years later. Many died in between. Its president knows what it means when somebody proposes a first step.'
       - if: { flag: aids_drugs_copied }
-        text: 'In 2000 South Africa copied the drugs against AIDS without asking anybody. Its president reminds the room of it when the talk turns to patents on solar cells.'
+        text: 'In 2000 South Africa copied the drugs against AIDS without asking the owners of the patents. Its president reminds the room of it when they discuss who may build solar cells.'
       - if: { flag: carbon_tax_1998 }
-        text: 'America has taxed coal and oil since 1998 and never signed the Kyoto treaty. Obama has a falling curve to show. The others have a treaty, and would like to know which of the two is worth more.'
+        text: 'America has taxed coal and oil since 1998 and never signed the Kyoto treaty. Its emissions are falling. Obama can ask why a treaty should be better than a tax, and the others ask why America will not commit itself.'
       - if: { flag: kyoto_for_all }
-        text: 'Since Kyoto every country has had a target of its own, China and India too. All of them have been met, and it has not grown any cooler. Tonight it is about figures that hurt.'
+        text: 'Since Kyoto every country has had a target of its own, China and India too. The targets were easy, and all of them have been met, but the earth goes on warming. Tonight it is about targets that cost something.'
       - if: { flag: ozone_ban_1987 }
-        text: 'In 1987 America went ahead alone over the ozone layer, and nobody could buy a refrigerator without asking it. In the small room they remember that this is also a way of negotiating.'
+        text: 'In 1987 America banned the gases that harm the ozone layer on its own, and the others had to follow in order to sell there. Some in the room fear that it could do the same with coal and oil.'
       - if: { flag: bhopal_settled_1985 }
-        text: 'India''s delegation knows from Bhopal how fast one can be paid if one asks no questions. It has come with questions.'
+        text: 'After Bhopal India took a quick settlement from an American company and never learned what had gone wrong. Its delegation does not want to be hurried into an agreement again.'
       - if: { flag: us_saved_energy_1970s }
-        text: 'America learned to save energy in the seventies, by law and with a good deal of swearing. The Americans in Copenhagen have a figure to show for it, and others are asking how it was done.'
+        text: 'America learned to save energy by law in the seventies. It uses less than it otherwise would, and other countries are asking how it was done.'
       - if: { all: [{ flag: germany_windmills }, { not: { any: [{ flag: baltic_pipe }, { flag: pipe_with_neighbours }] } }] }
-        text: Neutral Germany chose windmills over a pipe. Its delegate shows everyone the first bill, and then the latest one.
+        text: 'Neutral Germany refused Soviet gas in 1981 and paid for windmills instead. It was expensive at first, and is cheap now. Its delegate shows the figures to everyone.'
       - if: { flag: century_of_aid }
-        text: America's great plan of aid is eight years old. The poorest countries have learned to read the small print, and have brought their own lawyers.
+        text: 'America''s great plan of aid for the poorest countries is eight years old. They have learned that promises come with conditions, and have brought their own lawyers.'
       - if: { flag: india_southern_table }
-        text: India founded a table of southern states in 2002. Three of the four in the small room have sat at it for years, and there is no chair for Obama.
+        text: 'India founded a council of large southern countries in 2002. Three of the four countries in the small room have worked together in it for years, and Obama comes in as an outsider.'
       - if: { flag: india_seat_demanded }
-        text: India has asked for its seat in the Security Council since 2002. Tonight it lets everyone notice who is sitting in the small room.
+        text: 'India has demanded a permanent seat in the Security Council since 2002. Tonight it can show that nothing is decided without it.'
       - if: { flag: banks_nationalised_2008 }
         text: Washington has owned some of its banks since last autumn. It can hardly say that it does not interfere with industry.
       - if: { not: { flag: soviet_union_dissolved } }
-        text: The Union's delegation has said that a little warmth would do Siberia good. It was the only joke of the evening.
+        text: 'The Union''s delegation says that a little warmth would do Siberia good. It lives from oil, and expects nothing from a strict treaty.'
     context:
       whyNow: >-
         What was agreed in Kyoto in 1997 runs out in 2012. The world's emissions have gone on rising since then. The largest countries wait for one another. Small island states ask for a stricter target. The aircraft are waiting, and bad weather is coming to Washington.
@@ -370,48 +370,45 @@ events:
       The last treaty that let Americans and Russians count each other's long-range missiles has run out. President Obama wants a new one, and a better start with Moscow. Many in Washington think that it is too soon. What will he sign?
     inYourWorld:
       - if: { flag: georgia_us_treaty_2008 }
-        text: 'Since 2008 America has had a treaty with Georgia, and a radar on a hill there. The Russians have begun every session with the hill.'
+        text: 'Since 2008 America has had a treaty with Georgia, and a radar on a hill there that sees far into Russia. In every session the Russians demand that it should go.'
       - if: { flag: georgia_joint_patrols }
-        text: 'American and Russian officers have been driving through South Ossetia in one jeep since 2008. Two of them are in the delegations, and sit next to each other.'
+        text: 'American and Russian officers have patrolled South Ossetia together since 2008, and it has stayed quiet. Two of them are in the delegations, and vouch for each other.'
       - if: { flag: russia_stayed_out_of_georgia }
-        text: 'In 2008 Moscow kept its troops out of Georgia. In the Senate even old enemies of Russia say that one can sign something with these people.'
+        text: 'In 2008 Moscow kept its troops out of Georgia and went to the UN. In the Senate even old opponents of Russia say that such a government can be trusted with a treaty.'
       - if: { flag: russia_stopped_at_the_line }
-        text: 'In 2008 Russian tanks stopped at the last house of South Ossetia. The Americans have a photograph of it, with the driver looking at his watch.'
+        text: 'In 2008 Russian tanks stopped at the border of South Ossetia and did not enter Georgia. In Washington that is taken as a sign that Moscow can show restraint.'
       - if: { flag: iran_left_npt_2003 }
-        text: 'Iran left the treaty on nuclear weapons in 2003, and since then nobody has seen its centrifuges. The generals of both sides ask whether this is the time for counting downwards.'
+        text: 'Iran left the treaty on nuclear weapons in 2003, and nobody has seen its centrifuges since. The generals of both sides ask whether this is the time to have fewer warheads.'
       - if: { flag: iran_grand_bargain_2003 }
-        text: 'Iran has kept a hundred centrifuges behind glass since 2003, and an American checks them every month. Both delegations have been to look, on different days.'
+        text: 'Since the bargain of 2003 Iran has kept only a hundred centrifuges, and American inspectors check them every month. Both delegations have studied how that is done.'
       - if: { flag: late_arms_hundred }
-        text: 'By the treaty of 1988 a hundred medium-range warheads are still in Alaska and a hundred in Siberia. Nobody remembers what they were kept for.'
+        text: 'By the treaty of 1988 America still has a hundred medium-range warheads in Alaska, and Moscow a hundred in Siberia. The generals of both sides think that they could do without them.'
       - if: { flag: inf_hundred_left }
-        text: 'A hundred medium-range warheads are still in Alaska and a hundred in Siberia, by the treaty of 1987. Nobody has found a use for them. The inspectors have become fishing friends.'
+        text: 'By the treaty of 1987 America still has a hundred medium-range warheads in Alaska, and Moscow a hundred in Siberia. They have been inspected for over twenty years without a quarrel.'
       - if: { flag: alarm_shared_2009 }
-        text: >-
-          Last year the nuclear powers told each other about their false alarms. The telephone that came of it rings every morning at eight, and has made this meeting a good deal easier.
+        text: 'Last year the nuclear powers told each other about their false alarms, and set up a telephone line that is tested every morning. That has made these talks a good deal easier.'
       - if: { flag: alarm_slowed_2009 }
-        text: >-
-          Last year America took its missiles off their shortest leash, and Moscow followed without a word. The generals have found that one sleeps better.
+        text: 'Last year America changed its missiles so that they can no longer be launched within minutes, and Moscow followed. The generals of both sides have found that they are safer for it.'
       - if: { flag: alarm_hidden_2009 }
-        text: >-
-          Last year a false alarm was kept secret in Washington. Moscow has heard of it all the same, and would like to know what else there is.
+        text: 'Last year Washington kept a false alarm secret. Moscow has heard of it all the same, and asks what else it has not been told.'
       - if: { any: [{ var: YUG.nuclear, eq: true }, { var: TUR.nuclear, eq: true }, { var: TWN.nuclear, eq: true }, { var: EGY.nuclear, eq: true }, { var: ARG.nuclear, eq: true }, { var: IRN.nuclear, eq: true }, { var: KOR.nuclear, eq: true }] }
-        text: In your world the bomb has spread further than in history. The newcomers have asked what they will be offered.
+        text: 'In your world more countries have the bomb than in history. If the two largest powers disarm further, they want to know what these others will do.'
       - if: { flag: georgia_tunnel_struck }
-        text: American bombs fell on Russian soldiers in Georgia in 2008. Both sides have since looked at how close it was, and that is why they are here.
+        text: 'American bombs fell on Russian soldiers in Georgia in 2008, and for days a war was close. Both sides want to prevent that from happening again, and that is why they are here.'
       - if: { flag: georgia_traded_2008 }
-        text: In 2008 Washington bargained with Moscow over Georgia's head. Moscow has learned that one can talk to these people.
+        text: 'In 2008 Washington promised Moscow that Georgia would stay out of NATO, without asking Georgia. Moscow concludes that Washington is ready to make bargains.'
       - if: { flag: nato_plan_2008 }
-        text: Georgia has had NATO's plan for membership since 2008. The Russians put it on the table each morning before they put down their papers.
+        text: 'Georgia has had NATO''s plan for membership since 2008. The Russians object to it at the start of every session.'
       - if: { flag: neutral_belt_2008 }
-        text: The treaty about the neutral states of 2008 has held. This one was drafted by the same lawyers, in the same café.
+        text: 'The treaty of 2008, in which both sides guaranteed the neutral states between them, has held. Both have seen that such an agreement can work.'
       - if: { flag: nato_late_door }
         text: NATO took in the democracies between Germany and Russia in 2008. Moscow has moved short-range missiles west since then, and wants them left out of the count.
       - if: { flag: century_of_disarmament }
         text: America promised deep cuts at the United Nations in 2001. Half of them have been made, and since December the inspectors have had no treaty to travel on.
       - if: { flag: ukraine_kept_missiles }
-        text: Ukraine kept part of its missiles in 1994. It has asked whether there will be a third chair.
+        text: 'Ukraine kept part of its missiles in 1994. A treaty between only two powers does not count them, and critics in the Senate point that out.'
       - if: { flag: loose_warheads_bought }
-        text: Washington has bought Russian uranium since the end of the 1990s. One light bulb in ten in America burns with it.
+        text: 'Washington has bought Russian uranium since the end of the 1990s, and American power stations burn it. Both sides have earned from it, and trust each other''s figures.'
     context:
       whyNow: >-
         The START treaty expired in December 2009, and with it the inspections. Last year Obama said that he seeks a world without nuclear weapons. Both armies have far more warheads than they can say what for.
@@ -487,32 +484,29 @@ events:
     summary: 'The Cold War in your world is sixty-three years old. This spring the leaders of America and the Union meet in Vienna, and for once both of them are short of money. President Obama has two folders with him: a thin one with a short treaty on missiles, and a thick one about trade, free elections and open borders.'
     inYourWorld:
       - if: { flag: alarm_shared_2009 }
-        text: >-
-          Last year the nuclear powers told each other about their false alarms. The two leaders begin with that. It is the only subject on which both have been embarrassed.
+        text: 'Last year the nuclear powers told each other about their false alarms. Both leaders have learned from it that an accident is more likely than an attack.'
       - if: { flag: alarm_slowed_2009 }
-        text: >-
-          Last year America took its missiles off their shortest leash, and the Union followed without a word. Nobody has mentioned it since, for fear of spoiling it.
+        text: 'Last year America changed its missiles so that they can no longer be launched within minutes, and the Union followed without announcing it. Neither side has to fear a sudden attack as much as before.'
       - if: { flag: alarm_hidden_2009 }
-        text: >-
-          Last year a false alarm was kept secret in Washington. The Union's leader has the report in his folder, in a good translation.
+        text: 'Last year Washington kept a false alarm secret. The Union''s leader has found out, and has the report with him.'
       - if: { flag: shield_shared }
-        text: American and Soviet colonels have sat in one control room since 2008. They have sent a joint letter. It says that they are bored, and that this is a good sign.
+        text: 'American and Soviet officers have worked in one control room since 2008. They report that there has been no serious alarm since then, and that they trust each other.'
       - if: { flag: shield_built }
-        text: American interceptors stand in Poland, and Soviet missiles are aimed at them. Each side has shown the other the photographs.
+        text: 'American interceptors stand in Poland, and Soviet missiles are aimed at them. Each side says that it will only withdraw if the other begins.'
       - if: { flag: shield_traded }
-        text: Washington gave up its shield in Poland in 2008, and Moscow called its engineers home from Iran. Both sides kept their word, and are a little surprised.
+        text: 'In 2008 Washington gave up its shield in Poland, and Moscow called its engineers home from Iran. Both sides kept their word, and that helps now.'
       - if: { flag: union_took_tbilisi }
-        text: The Union's army marched to Tbilisi in 2008. Its soldiers are still there, and the subject is on page one of the thick folder.
+        text: 'The Union''s army occupied Georgia in 2008, and its soldiers are still there. Their withdrawal is the first demand in the thick folder.'
       - if: { flag: georgia_voted_2008 }
-        text: Georgia voted itself out of the Union in 2008, and Moscow let it go. In Washington they have not stopped wondering at it.
+        text: 'Georgia voted to leave the Union in 2008, and Moscow let it go. In Washington many now believe that the Union can change peacefully.'
       - if: { flag: ossetia_soldiers_between }
         text: The Union's soldiers have stood between Georgians and Ossetians since 2008. It has stayed quiet, and nobody has gone home.
       - if: { flag: union_oil_arms }
-        text: The Union spent its oil money on new missiles after 2004. Two of them have been driven through Red Square, and one of them flies.
+        text: 'The Union spent its oil money on new missiles after 2004. They are expensive, and not all of them work. It cannot go on like this for long.'
       - if: { flag: union_oil_shared }
-        text: The Union shared its oil money among the republics. They now have hospitals, airports and opinions, and four of them have sent observers.
+        text: 'The Union shared its oil money among the republics. They have grown stronger, and four of them have sent observers of their own to Vienna.'
       - if: { flag: alliances_deep_cuts }
-        text: The two alliances agreed on deep cuts in 1997. The cutting went well for ten years, and then stopped at the expensive part.
+        text: 'The two alliances agreed on deep cuts in 1997. For ten years tanks and guns were scrapped. The missiles were left for later, and now it is their turn.'
     context:
       whyNow: >-
         The banking crisis of 2008 has emptied the treasuries of the West, and oil is cheaper than it was that summer. Both armies ask for new missiles, because the old ones are older than the soldiers who guard them.
@@ -572,13 +566,13 @@ events:
       Greece cannot pay its debts. It uses the euro, like Germany, so it cannot print money of its own. If it falls, banks in Paris and Frankfurt may fall with it. Many in Germany do not want to pay. What will Chancellor Angela Merkel agree to?
     inYourWorld:
       - if: { flag: debt_cut_1982 }
-        text: 'In 1982 Washington made the banks give up a third of what Mexico owed them. In Athens they have had the old contract translated.'
+        text: 'In 1982 Washington made the banks give up a third of what Mexico owed them, and Mexico recovered within three years. In Athens they ask for the same.'
       - if: { flag: banks_guaranteed_2008 }
-        text: Washington guaranteed its banks in 2008. The banks of Europe have asked for the same, in the same words.
+        text: 'Washington rescued a bank with a state guarantee in 2008, and others asked for the same at once. Europe''s banks count on being rescued too if Greece cannot pay.'
       - if: { flag: banks_nationalised_2008 }
-        text: Washington took over its weakest banks in 2008 and threw out their managers. The managers of Europe's banks are unusually helpful.
+        text: 'Washington took over its weakest banks in 2008 and dismissed their managers. The managers of Europe''s banks fear the same, and are readier to give up part of what Greece owes them.'
       - if: { flag: erm_realigned }
-        text: Britain has kept its pound tied to Europe's currencies since 1992. It knows what it costs, and says so.
+        text: 'Britain has kept its pound tied to Europe''s currencies since 1992. It knows how hard it is to defend a rate that is too high, and warns that Greece faces the same.'
     context:
       whyNow: >-
         In October a new Greek government found that its deficit was far larger than the last one had said. Since then nobody will lend to Athens at a price it can pay. On 23 April it asked Europe and the Monetary Fund for a loan.
@@ -652,27 +646,27 @@ events:
       - if: { flag: pound_let_down_1992 }
         text: 'In 1992 Britain let its pound fall and lived on it for years. The minister from Athens says that he is only doing what London did.'
       - if: { flag: pound_tied_to_mark_1992 }
-        text: 'Britain has tied its pound to the mark since 1992, without asking anybody. In Athens some say that Greece should do the same, and others have counted the closed British shipyards.'
+        text: 'Britain has tied its pound to the mark since 1992. Prices there are stable, but many shipyards had to close. In Athens they argue about whether Greece could bear the same.'
       - if: { flag: mark_kept_1991 }
-        text: 'In 1991 Germany kept its mark. In Berlin they say this week that they had known why, and in Athens they say the same.'
+        text: 'In 1991 Germany kept its mark instead of sharing a currency with others. In Berlin they say that this was right. In Athens they say that the strong mark is the reason why nobody can repay it.'
       - if: { flag: euro_beside_the_mark }
-        text: 'There has been a thirteenth currency in Europe since the nineties, which everybody may use and nobody has to. Greek shipowners keep their accounts in it. The state gets its taxes in drachmas.'
+        text: 'There has been a common European currency beside the national ones since the nineties. Rich Greeks have moved their savings into it, while the state gets its taxes in drachmas.'
       - if: { flag: debt_cut_1982 }
-        text: 'In 1982 Washington made the banks give up a third of what Mexico owed them. The minister from Athens has the old contract with him, in a clear folder.'
+        text: 'In 1982 Washington made the banks give up a third of what Mexico owed them, and Mexico recovered. The minister from Athens asks for the same.'
       - if: { flag: euratom_only_1957 }
-        text: 'France refused a common market in 1957. The six still run a joint authority for reactors, and it has politely declined to deal with Greece.'
+        text: 'France refused a common market in 1957. The six states share only an authority for nuclear reactors, and there is no European office that could help Greece.'
       - if: { flag: free_trade_area_1957 }
-        text: 'Since 1957 Europe has had a free trade area with an office in London. It has rules about refrigerators and none about debts.'
+        text: 'Since 1957 Europe has had only a free trade area. It has rules for goods and none for debts, so Athens has to deal with Germany alone.'
       - if: { flag: two_germanys_confederation }
-        text: The two German states have a common council. It has discussed Greece for two days, and the eastern members know what it is to owe marks.
+        text: 'The two German states have a common council. Its eastern members remember what it is like to owe marks, and speak for more patience with Greece.'
       - if: { flag: two_germanys_open }
-        text: The border between the two German states has been open since 1999. That has been expensive, and patience for other people's debts is short.
+        text: 'Germans have been free to live in either German state since 1999, and the West pays for the East. Many West Germans do not want to pay for Greece as well.'
       - if: { flag: germany_neutral_1952 }
-        text: Germany has been neutral since 1952, and is the richest country in Europe. It lends to both sides, and is thanked by neither.
+        text: 'Germany has been neutral since 1952 and is the richest country in Europe. Many countries borrow from it, and few in Germany want to forgive their debts.'
       - if: { flag: neutral_germany_joins_europe }
-        text: Neutral Germany asked to join Europe's community in the 1990s. It still has its own mark, and everyone else has a wish.
+        text: 'Neutral Germany asked to join Europe''s community in the 1990s, and has kept its own mark. The members expect a country that wants to belong to help the others.'
       - if: { not: { flag: ecsc_founded } }
-        text: Europe never pooled its coal and steel after the war. There is no office in Brussels to send the minister to.
+        text: 'Europe never pooled its coal and steel after the war, and there are no common institutions. Athens can only turn to the German banks and their government.'
       - if: { flag: banks_guaranteed_2008 }
         text: Washington guaranteed its banks in 2008. The German banks that lent to Greece ask for nothing less.
     context:
