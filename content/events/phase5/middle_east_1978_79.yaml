@@ -9,7 +9,7 @@ events:
     summary: Sadat went to Jerusalem, but direct talks between Egypt and Israel are deadlocked over the West Bank and Gaza. Should Carter stake his presidency on a summit?
     inYourWorld:
       - if: { flag: egypt_armed_for_talks }
-        text: 'In 1970 Egyptians and Israelis once sat in a tent on the road to Suez. Two of them are here again.'
+        text: 'In 1970 Egyptians and Israelis sat in a tent beside the Suez Canal. Two of them are here again.'
       - if: { flag: third_army_fed }
         text: 'In October 1973 Washington had water sent through the Israeli lines to an Egyptian army that was dying of thirst. Sadat has not forgotten it. Neither have the Israeli officers who had to wave the lorries through.'
       - if: { flag: joint_force_egypt }

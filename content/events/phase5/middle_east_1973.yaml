@@ -9,7 +9,7 @@ events:
     summary: Egypt and Syria have attacked Israel's forces in the Sinai and the Golan Heights. Moscow is resupplying the Arabs, and Israel asks for American weapons.
     inYourWorld:
       - if: { flag: soviets_at_suez_1967 }
-        text: 'Soviet divisions stood at the canal until Sadat sent them home last year. He could not attack over their heads. Now he has.'
+        text: 'Soviet divisions stood at the canal until Sadat sent them home last year. As long as they were there he could not attack.'
       - if: { flag: egypt_armed_for_talks }
         text: 'Moscow had given Egypt fewer weapons since 1967 and asked for talks in return. Sadat has attacked with what he had. In Moscow they were told on the morning of the day.'
       - if: { flag: israel_green_lit_1967 }

@@ -11,21 +11,18 @@ events:
     summary: >-
       Nikita Khrushchev is on holiday by the Black Sea. In Moscow the men whom he promoted have agreed to
       get rid of him. Leonid Brezhnev, his deputy in the party, has their votes and is afraid. The
-      leadership must decide what to do with a leader who no longer listens.
+      leadership must decide what to do with him.
     context:
       whyNow: >-
         Khrushchev reorganises something every few months, and officials do not know in the morning which
         office they will have in the evening. The head of the secret police is on the side of the plotters.
-        A bodyguard has given a warning, and Khrushchev does not believe it.
+        A bodyguard of one of the plotters has given a warning, and Khrushchev does not believe it.
       actors: ['Nikita Khrushchev', 'Leonid Brezhnev', 'Alexander Shelepin', 'Anastas Mikoyan']
       background: >-
-        Under Stalin nobody left the leadership except dead or in disgrace. Khrushchev denounced this and
-        let millions out of the camps. He also sent the tanks to Budapest. In 1962 soldiers shot protesting
-        workers in Novocherkassk, and in 1963 the country had to buy grain in America.
+        Under Stalin nobody left the leadership except dead or in disgrace. Since 1953 most of the prisoners have come home from the camps. In 1962 soldiers shot more than twenty protesting workers in Novocherkassk. Meat and butter have become dearer, and the harvests disappoint.
     historiansDebate: >-
       Was it a coup or the first orderly change of power? Khrushchev himself is said to have counted it as
-      his success that he could be voted out and was not shot. The officials got what they wanted: twenty
-      years in which hardly anyone was dismissed.
+      his success that he could be voted out and was not shot. Others say that the officials got what they wanted: almost twenty years in which hardly anyone was dismissed.
     before: [secret_speech]
     inShort: 'In October 1964 the Soviet leadership forced Nikita Khrushchev to resign. Leonid Brezhnev took his place and led the country until 1982. Khrushchev lived on as a pensioner.'
     whatHappened: >-
@@ -44,7 +41,7 @@ events:
         url: https://en.wikipedia.org/wiki/Leonid_Brezhnev
         accessed: 2026-12-25
     codexLinks: [nikita_khrushchev, leonid_brezhnev, anastas_mikoyan]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: vote_him_out
         label: 'Vote him out'
@@ -74,7 +71,7 @@ events:
         later: [{ in: 18m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }]
       - id: shelepin
         label: 'Take the young one'
-        description: 'Not Brezhnev. Alexander Shelepin, 46 years old, wants discipline, quicker trials and no more jokes.'
+        description: 'Not Brezhnev. Alexander Shelepin, 46 years old, wants discipline, less corruption and a firmer hand.'
         plausibility: speculative
         plausibilityNote: 'Shelepin helped to overthrow Khrushchev and was thought to want the post himself.'
         outcomeText: >-
@@ -121,7 +118,7 @@ events:
     inShort: 'In September 1965 the Soviet Union gave its factories more freedom and a share of their profits. At first the economy grew faster. The officials took back most of it, and in the seventies the reform was dropped.'
     whatHappened: >-
       In September 1965 the Central Committee passed the reform. The factories got more freedom and a share
-      of the profits. The following five years were the best of the decade. But the ministries took back one
+      of the profits. In the following five years the economy grew faster than in the five years before. But the ministries took back one
       power after another, and after the Prague Spring of 1968 the word reform sounded dangerous. In the
       seventies it was quietly dropped.
     sources:
@@ -135,7 +132,7 @@ events:
         url: https://history.state.gov/historicaldocuments/frus1964-68v14
         accessed: 2026-12-25
     codexLinks: [alexei_kosygin, leonid_brezhnev]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: half_a_reform
         label: 'Half of it'
@@ -182,8 +179,7 @@ events:
     requires: { flag: six_day_war }
     title: 'Six days and then'
     summary: >-
-      Within six days Israel has destroyed the armies of Egypt, Syria and Jordan, and with them the Soviet
-      weapons that they had been given. President Gamal Abdel Nasser asks Moscow for new ones. The Soviet
+      Within six days Israel has defeated the armies of Egypt, Syria and Jordan, and has destroyed or captured a large part of the Soviet weapons that Egypt and Syria had been given. President Gamal Abdel Nasser asks Moscow for new ones. The Soviet
       leaders must decide what this friend is still worth to them.
     context:
       whyNow: >-
@@ -193,8 +189,7 @@ events:
       actors: ['Leonid Brezhnev', 'Gamal Abdel Nasser', 'Nikolai Podgorny']
       background: >-
         In May Soviet officials passed on a false report of Israeli troops at the Syrian border, and the
-        crisis began with it. Moscow has broken off relations with Israel. Since 1955 it has armed Egypt and
-        built the great dam at Aswan. Its fleet would like to have harbours in the Mediterranean.
+        crisis began with it. Moscow has broken off relations with Israel. It has armed Egypt since 1955. Its fleet would like to have harbours in the Mediterranean.
     historiansDebate: >-
       Did Soviet weapons keep the peace or prepare the next war? Moscow said that only a strong Egypt could
       negotiate. Israel saw an army being built up at the canal. Egyptians still argue about whether the
@@ -202,9 +197,8 @@ events:
     before: [six_day_war]
     inShort: 'After Israel''s victory in June 1967 the Soviet Union quickly replaced the weapons that Egypt and Syria had lost and sent thousands of advisers. Egypt used these weapons in its attack of October 1973.'
     whatHappened: >-
-      The first aircraft landed within days, and by the end of the year about four fifths of what had been
-      lost had been replaced. Thousands of Soviet advisers came. From 1969 to 1970 Egypt and Israel shelled
-      each other across the canal, and Soviet pilots flew missions; some were shot down. Moscow demanded
+      The first aircraft landed within days, and within about a year most of what had been lost had been replaced; the estimates differ. Thousands of Soviet advisers came. From 1969 to 1970 Egypt and Israel shelled
+      each other across the canal, and Soviet pilots flew missions; some were shot down. Several thousand Egyptians, by some estimates 10,000, and between about 700 and 1,400 Israelis were killed. Moscow demanded
       that Israel give back the occupied land, and voted for this in the UN. In 1972 Anwar Sadat sent most
       of the advisers home. In 1973 he attacked with Soviet weapons.
     sources:
@@ -217,8 +211,11 @@ events:
       - citation: 'Wikipedia, "Egypt–Russia relations"'
         url: https://en.wikipedia.org/wiki/Egypt%E2%80%93Russia_relations
         accessed: 2026-12-25
+      - citation: 'Digital Archive (University of Maryland, formerly Wilson Center), "The Six-Day War (1967)" (summary read)'
+        url: https://digitalarchive.umd.edu/topics/six-day-war-1967
+        accessed: 2026-12-25
     codexLinks: [leonid_brezhnev, gamal_abdel_nasser]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: replace_everything
         label: 'Replace everything'
@@ -229,8 +226,7 @@ events:
         outcomeText: >-
           The transport aircraft land in Cairo by day and by night. The advisers find soldiers without boots
           and officers without soldiers, and begin at the beginning. In Alexandria Soviet sailors buy
-          leather. In Moscow a joke is going round about who is teaching whom to retreat. Nobody tells it to
-          Nasser.
+          leather. Soon the guns are firing across the canal again. Thousands of Egyptians and hundreds of Israelis are killed in the next three years, and Soviet pilots die as well.
         effects: { relations.EGY:SUN: 5, SUN.economy: -1, EGY.military: 2 }
         setFlags: [egypt_rearmed_1967]
       - id: weapons_for_talks
@@ -241,7 +237,7 @@ events:
         outcomeText: >-
           Nasser is offended for a month and then hungry for tanks. In Khartoum the Arab leaders say no
           three times, and Egypt says it more quietly than the others. In 1970 Egyptian and Israeli officers
-          sit in a tent at kilometre 101, a table between them and two translators. It comes to nothing. But
+          sit in a tent beside the canal, a table between them and two translators. It comes to nothing. But
           both sides know now where the tent is.
         effects: { relations.EGY:SUN: -8, relations.EGY:ISR: 8, relations.SUN:USA: 6, EGY.military: -1, world.tension: -3 }
         setFlags: [egypt_armed_for_talks]
@@ -266,7 +262,7 @@ events:
     requires: { flag: israel_founded }
     title: 'Those who want to leave'
     summary: >-
-      Thousands of Soviet Jews have applied to leave for Israel. Whoever applies often loses their work. In
+      Thousands of Soviet Jews have applied to leave for Israel. People who apply often lose their jobs. In
       December two men were sentenced to death in Leningrad because they had planned to steal an aircraft
       and flee; after protests from all over the world the sentences were changed. The leadership must
       decide whether the door is to be opened.
@@ -278,23 +274,21 @@ events:
     context:
       whyNow: >-
         Demonstrators are sitting in the reception room of the Supreme Soviet and do not leave. In Brussels
-        a world conference has just spoken about them. Moscow wants trade and a treaty on missiles with
-        Washington. The secret police warn that Germans, Lithuanians and Armenians will ask next.
+        a world conference has just spoken about them. Moscow wants trade and better relations with Washington. The secret police warn that Germans, Lithuanians and Armenians will ask next.
       actors: ['Leonid Brezhnev', 'Yuri Andropov', 'the applicants']
       background: >-
         No citizen has a right to leave the Soviet Union. Officially there is no hostility to Jews. In the
-        passport it says who is one, and at some universities it helps not to be. Since the war of 1967 many
-        have begun to learn Hebrew in secret.
+        passport it says who is one, and at some universities it helps not to be. In recent years many have begun to learn Hebrew in secret.
     historiansDebate: >-
       Who opened the door? Some say the protests in the West, some the courage of the applicants, and some a
       cool calculation in the Kremlin, which wanted to be rid of troublemakers. Israel gained doctors and
       engineers, and the Soviet Union lost them.
     before: [six_day_war]
-    inShort: 'In March 1971 the Soviet Union began to let more Jews emigrate. About 250,000 people left during the seventies. Many others were refused, lost their work and sometimes their freedom.'
+    inShort: 'In March 1971 the Soviet Union began to let more Jews emigrate. About 250,000 Jews left during the seventies. Many others were refused, lost their work and sometimes their freedom.'
     whatHappened: >-
       In March 1971 the authorities suddenly began to issue far more visas, up to a hundred a day. In 1972 a
       tax was introduced for people with a university degree, and after protests it was no longer collected.
-      During the seventies about 250,000 people left, most of them Jews. Others were refused for years and
+      From 1971 to 1980 about 350,000 people got permission to leave, and about 250,000 of them were Jews. Others were refused for years and
       lost their work; some were sent to prison. After 1980 the door was almost closed again, until
       Gorbachev opened it.
     sources:
@@ -308,7 +302,7 @@ events:
         url: https://en.wikipedia.org/wiki/1970s_Soviet_Union_aliyah
         accessed: 2026-12-25
     codexLinks: [leonid_brezhnev, yuri_andropov]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: let_some_go
         label: 'Let some go'
@@ -319,7 +313,7 @@ events:
         outcomeText: >-
           The loudest get their visas within a week and are at the airport with one suitcase. The number
           becomes a kind of currency. It rises when Washington is friendly, and falls when it is not. Those
-          who are refused form a circle of friends, for lack of other friends.
+          who are refused form a circle of friends, for lack of other friends. Many of them lose their work, and some are sent to camps.
         effects: { relations.SUN:USA: 1, relations.ISR:SUN: 1 }
         setFlags: [soviet_jews_quota]
       - id: open_the_door
@@ -355,7 +349,7 @@ events:
     title: 'The next one'
     summary: >-
       In your world Nikita Khrushchev does not lead the Soviet Union. The men who took over after Stalin's
-      death are old, and the harvest was bad for the second time. In the leadership younger ones are asking
+      death are old, and last year's harvest was bad. In the leadership younger ones are asking
       for their turn. It must be decided who comes next, and by what right.
     context:
       whyNow: >-
@@ -365,7 +359,7 @@ events:
       actors: ['the leadership', 'Leonid Brezhnev', 'Alexander Shelepin']
     historiansDebate: >-
       This is a speculative variant. In real history the Soviet Union never found a rule for changing its
-      leaders. Almost all of them died in office. Some see in this one reason why it grew so old.
+      leaders. Most of them died in office. Some see in this one reason why it grew so old.
     whatHappened: >-
       This did not happen in this way. Khrushchev led the Soviet Union from the fifties on. In October 1964
       his colleagues voted him out and put Leonid Brezhnev in his place, who remained until his death in
@@ -377,7 +371,7 @@ events:
       - citation: 'Wikipedia, "Nikita Khrushchev"'
         url: https://en.wikipedia.org/wiki/Nikita_Khrushchev
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: the_quiet_one
         label: 'Take the quiet one'

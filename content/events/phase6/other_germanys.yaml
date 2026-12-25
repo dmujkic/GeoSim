@@ -11,6 +11,8 @@ events:
       No wall was ever built through Berlin in your world. Now East Germans are leaving by every road
       they can find, and huge crowds are marching. The Politburo must decide what is left to save.
     inYourWorld:
+      - if: { flag: berlin_free_city_1948 }
+        text: 'Berlin has been a free city with one mayor since 1948. For four decades East Germans have been able to reach it by train, and many have not gone back.'
       - if: { flag: berlin_access_handed_over }
         text: >-
           Moscow handed the access routes to East Germany in 1961, but no wall was built, and people
@@ -19,7 +21,7 @@ events:
         text: >-
           Moscow left the sector border in Berlin open in 1961. For almost three decades East
           Germany has lost its doctors, engineers and teachers through it, one train ride at a time.
-      - if: { flag: berlin_free_city }
+      - if: { all: [{ flag: berlin_free_city }, { not: { flag: berlin_free_city_1948 } }] }
         text: >-
           West Berlin has been a free city without Western garrisons since the Soviet ultimatum of
           1958. It has been a doorway that neither side dared to slam.

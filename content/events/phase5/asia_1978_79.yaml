@@ -271,6 +271,8 @@ events:
     title: SALT II
     summary: After years of talks, a strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
     inYourWorld:
+      - if: { flag: austria_divided_1955 }
+        text: 'The two leaders are to meet in divided Vienna, in a palace whose back door opens onto the other side.'
       - if: { flag: missile_pause_1970s }
         text: 'At one point in this decade America stopped building missiles, and the Soviet Union hardly built any either. The negotiators have the figures on the table. It is the only page on which nothing has been crossed out.'
       - if: { flag: helsinki_failed }

@@ -14,24 +14,29 @@ events:
       whyNow: >-
         Since August a special committee under Lavrentiy Beria has had the task. There is hardly any
         uranium, and there are too few physicists. Spies have brought drawings of the American bomb from New
-        Mexico. In the west of the country millions are living in holes in the ground.
+        Mexico. In the west of the country some 25 million people have lost their homes, and many are living in holes in the ground.
       actors: ['Joseph Stalin', 'Igor Kurchatov', 'Lavrentiy Beria', 'the people in the ruins']
       background: >-
         The Soviet Union has lost about 27 million people in the war. Some 1,700 towns are destroyed, and in
-        the villages women pull the ploughs themselves. The harvest of 1945 was poor. Soviet leaders
-        remember that they were attacked in 1941 without warning.
+        the villages women pull the ploughs themselves. The harvest of 1945 was poor. Soviet leaders remember that Germany attacked them in 1941 although it had signed a treaty not to.
     historiansDebate: >-
       Was the bomb worth its price? For many in Russia it is the reason why nobody has attacked since.
       Others count what it cost: towns without houses, prisoners in the uranium mines, and a famine while
       the billions went elsewhere. How far the famine could have been prevented is disputed.
     inShort: 'In 1946 Stalin gave the building of an atomic bomb priority over almost everything else, in a country destroyed by the war. Prisoners dug the uranium. The first Soviet bomb exploded in August 1949, years earlier than Washington had expected.'
     whatHappened: >-
-      On 25 January 1946 Stalin told Kurchatov to work on a grand scale and not to count the roubles. Beria
+      On 25 January 1946, according to Kurchatov's notes, Stalin told him to work on a grand scale and not to look at the costs. Beria
       used tens of thousands of prisoners in mines and on building sites, and scientists worked behind
       barbed wire. The first bomb, a copy of the American one, exploded in Kazakhstan on 29 August 1949. In
       1946 and 1947 a famine killed about 900,000 people by a recent estimate; during it the state went on
       exporting grain.
     sources:
+      - citation: 'Wikipedia, "Pyotr Kapitsa"'
+        url: https://en.wikipedia.org/wiki/Pyotr_Kapitsa
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Igor Kurchatov"'
+        url: https://en.wikipedia.org/wiki/Igor_Kurchatov
+        accessed: 2026-12-25
       - citation: 'Wikipedia, "Soviet atomic bomb project"'
         url: https://en.wikipedia.org/wiki/Soviet_atomic_bomb_project
         accessed: 2026-12-25
@@ -41,8 +46,11 @@ events:
       - citation: 'National Security Archive, "U.S. Intelligence and the Detection of the First Soviet Nuclear Test, September 1949"'
         url: https://nsarchive2.gwu.edu/nukevault/ebb286/index.htm
         accessed: 2026-12-25
+      - citation: 'Digital Archive (University of Maryland, formerly Wilson Center), "Notes on the discussion between I.V. Kurchatov, lead scientist for the Soviet nuclear effort, and Stalin", 25 January 1946 (summary read)'
+        url: https://digitalarchive.umd.edu/document/notes-discussion-between-iv-kurchatov-lead-scientist-soviet-nuclear-effort-and-stalin
+        accessed: 2026-12-25
     codexLinks: [joseph_stalin, igor_kurchatov, lavrentiy_beria]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: at_any_price
         label: 'At any price'
@@ -52,7 +60,7 @@ events:
         plausibilityNote: 'This is what Stalin decided.'
         outcomeText: >-
           Kurchatov gets three towns that are on no map. The scientists get cars, houses and guards.
-          Prisoners get picks. In the villages the grain is collected as before, and the harvest fails.
+          Prisoners get picks. In the villages the grain is collected as before. The harvest fails, and in the next winter hundreds of thousands starve while grain is exported.
           Nobody abroad learns how fast the work is going.
         effects: { SUN.economy: -1, SUN.stability: 0 }
         setFlags: [bomb_at_any_price]
@@ -63,12 +71,10 @@ events:
         plausibilityNote: 'Speculative; nobody in the leadership is known to have proposed it openly.'
         outcomeText: >-
           The grain exports are stopped, and the famine of the next winter kills tens of thousands and not
-          hundreds of thousands. Tractors roll out of the factories that were to make centrifuges. Kurchatov
-          reports every year that he needs two more. America remains the only country with the bomb until
-          1951, and does not know for how long.
-        effects: { SUN.economy: 4, SUN.stability: 4, SUN.military: -4 }
+          hundreds of thousands. Tractors roll out of the factories that were to make parts for reactors. Kurchatov
+          reports every year that he needs two more. America remains alone with the bomb, and does not know for how long. In Moscow the generals ask what would happen if it did not wait.
+        effects: { SUN.economy: 4, SUN.stability: 2, SUN.military: -4 }
         setFlags: [bread_before_bomb]
-        later: [{ in: 68m, setFlags: [soviet_bomb], effects: { SUN.military: 5, world.nuclearRisk: 4 } }]
       - id: let_scientists_lead
         label: 'Let the scientists lead'
         description: 'No Beria and no prisoners. Kurchatov and Pyotr Kapitsa are to build a bomb of their own design.'
@@ -76,8 +82,7 @@ events:
         plausibilityNote: 'Speculative; Kapitsa complained to Stalin about Beria and was dismissed in 1946.'
         outcomeText: >-
           There is quarrelling in the institutes, and it is loud and free. Miners are paid and leave when
-          they fall ill. In 1948 a test fails in front of the whole leadership. The next one succeeds a year
-          later, with half of the American weight. Several physicists have got used to saying what they
+          they fall ill. In the summer of 1949 a first test fails in front of the whole leadership. The next one succeeds a few weeks later, with half of the American weight. Several physicists have got used to saying what they
           think.
         effects: { SUN.economy: -3, SUN.stability: -1, SUN.freedom: 2 }
         setFlags: [bomb_by_scientists]
@@ -99,7 +104,7 @@ events:
         complained to the new United Nations.
       actors: ['Joseph Stalin', 'Ahmad Qavam', 'Jafar Pishevari', 'Qazi Muhammad']
       background: >-
-        Most of the food and weapons that America sent the Soviet Union in the war came through Iran. Its
+        A large part of the food, lorries and weapons that America sent the Soviet Union in the war came through Iran. Its
         northern provinces border on the Soviet oilfields around Baku. The Azerbaijanis there speak the same
         language as the people across the river, and in Tehran their schools were forbidden to teach in it.
     historiansDebate: >-
@@ -108,10 +113,7 @@ events:
       others a year of police and foreign tanks.
     inShort: 'In March 1946 Stalin kept his troops in northern Iran beyond the agreed date, to protect two friendly governments and to get oil. They left in May after protests and a promise of oil. Iran''s army then crushed both governments.'
     whatHappened: >-
-      The troops stayed beyond the deadline. The United Nations dealt with the matter, and Washington
-      protested. Qavam promised Stalin an oil company, and the soldiers left in May. In December the Iranian
-      army marched in and killed many of those who had taken part. Jafar Pishevari fled to Baku, and Qazi
-      Muhammad was hanged. In 1947 Iran's parliament rejected the oil agreement.
+      The troops stayed beyond the deadline, and new ones came. Stalin went on negotiating with Qavam about oil.
     sources:
       - citation: 'Wikipedia, "Iran crisis of 1946"'
         url: https://en.wikipedia.org/wiki/Iran_crisis_of_1946
@@ -119,8 +121,11 @@ events:
       - citation: 'Foreign Relations of the United States, 1946, Volume VII, "Efforts by the United States to secure removal of the armed forces of the Soviet Union from Iran"'
         url: https://history.state.gov/historicaldocuments/frus1946v07/ch11
         accessed: 2026-12-25
+      - citation: 'Digital Archive (University of Maryland, formerly Wilson Center), "The Iran/Azerbaijan Crisis, 1946" (summary read)'
+        url: https://digitalarchive.umd.edu/topics/iranazerbaijian-crisis-1946
+        accessed: 2026-12-25
     codexLinks: [joseph_stalin, ahmad_qavam, jafar_pishevari]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: stay_for_oil
         label: 'Stay until there is oil'
@@ -130,20 +135,19 @@ events:
         plausibilityNote: 'This is what Stalin did.'
         outcomeText: >-
           On 2 March the British lower their flags, and the Soviet tanks do not move. New ones arrive at
-          night. Qavam is given dinners and films in Moscow for two weeks. In New York the Security Council
-          gets the first quarrel of its history.
+          night. Qavam is given dinners and films in Moscow for two weeks. Iran's complaint lies before the new Security Council, and in Tehran they wait to see who will listen.
         effects: { SUN.stability: 0 }
         setFlags: [soviets_stayed_iran]
       - id: leave_on_time
         label: 'Leave on time'
         description: 'A promise is a promise, and the West is to see it kept.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; foreign ministry officials pointed out the legal position.'
+        plausibilityNote: 'Speculative; the treaty of 1942 demanded it, and Britain did leave on time.'
         outcomeText: >-
           The last lorry crosses the river on 1 March, with a band. In Washington those who had warned of
           the Russians have nothing to say for a week. In Tabriz Pishevari's men look at the road in both
           directions. Qavam sends his thanks, and says nothing about oil.
-        effects: { SUN.stability: 1, relations.SUN:USA: 10, relations.GBR:SUN: 6, relations.IRN:SUN: 15, world.tension: -3 }
+        effects: { SUN.stability: 1, SUN.economy: -1, relations.SUN:USA: 10, relations.GBR:SUN: 6, relations.IRN:SUN: 15, world.tension: -3 }
         setFlags: [soviets_left_iran]
       - id: let_them_vote_iran
         label: 'Let the north vote'
@@ -153,8 +157,7 @@ events:
         outcomeText: >-
           The soldiers stay and count. Eighty-nine per cent vote for a republic of their own, and nobody
           knows what they would have voted without the tanks. Tabriz gets a university in its own language.
-          In the villages the landlords disappear, some of them for ever. Washington sends a cruiser to the
-          Gulf, and Moscow does not hand back what it has.
+          In the villages the landlords are driven out, and some of them are killed. Washington calls the vote worthless, and Moscow calls it valid.
         effects: { SUN.economy: 1, relations.SUN:USA: -10, relations.GBR:SUN: -10, relations.IRN:SUN: -25, IRN.stability: -8, world.tension: 5 }
         setFlags: [soviets_stayed_iran, tabriz_voted]
 
@@ -170,7 +173,7 @@ events:
       Stalin must decide what is to happen to the votes.
     context:
       whyNow: >-
-        Bolesław Bierut, who leads the government in Warsaw, has asked for Soviet help with the election.
+        The Communist Bolesław Bierut, Poland's acting president, has asked for Soviet help with the election.
         The Polish police have already arrested thousands of Mikołajczyk's supporters. In Hungary, where
         people voted freely in 1945, the Communists got 17 per cent.
       actors: ['Joseph Stalin', 'Bolesław Bierut', 'Stanisław Mikołajczyk', 'the Polish voters']
@@ -196,7 +199,7 @@ events:
         url: https://history.state.gov/historicaldocuments/frus1947v04/comp6
         accessed: 2026-12-25
     codexLinks: [joseph_stalin, stanislaw_mikolajczyk]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: count_it_for_them
         label: 'See to the result'
@@ -206,21 +209,19 @@ events:
         plausibilityNote: 'This is what Stalin allowed to happen.'
         outcomeText: >-
           The advisers bring forms. In some villages people vote openly, in front of soldiers, because that
-          is said to be patriotic. The result is announced before the last boxes have arrived. Washington
-          sends a note, and it is filed.
+          is said to be patriotic. The result is announced before the last boxes have arrived. Tens of thousands of Mikołajczyk's supporters are in prison, and about a hundred have been murdered. Washington sends a note of protest.
         effects: { POL.stability: 1, relations.SUN:USA: -2 }
         setFlags: [polish_vote_rigged]
       - id: one_list_with_seats
         label: 'One list, and real seats'
-        description: 'Offer Mikołajczyk a third of parliament and the ministry of agriculture, and keep to it.'
+        description: 'Offer Mikołajczyk a third of parliament, and leave him the ministry of agriculture.'
         plausibility: speculative
         plausibilityNote: 'Warsaw did offer a common list; Mikołajczyk refused the share that he was offered.'
         outcomeText: >-
-          He signs, with a face like a man at the dentist's. The arrests stop. In the villages the land
+          He signs without looking up. The arrests stop. In the villages the land
           stays with those who till it. In the cabinet nobody trusts anybody, and important matters are
-          discussed in the corridor. After two years his party is swallowed, slowly and with minutes taken,
-          and he flies to London.
-        effects: { POL.stability: 5, POL.economy: 2, relations.SUN:USA: 3, relations.POL:SUN: 6, world.tension: -1 }
+          discussed in the corridor. After two years his party is swallowed step by step, and he flies to London.
+        effects: { POL.stability: 5, POL.economy: 2, SUN.stability: -2, relations.SUN:USA: 3, relations.POL:SUN: 6, world.tension: -1 }
         setFlags: [polish_peasants_in_office]
       - id: let_them_count
         label: 'Let them count'
@@ -230,7 +231,7 @@ events:
         outcomeText: >-
           Mikołajczyk gets sixty per cent and forms a government. The police and the army stay with the
           Communists, and Soviet garrisons stay in the west of the country. For a year the newspapers print
-          what they like. Then ministers are accused of spying, one after another, and in 1949 it is over.
+          what they like. Then the Communist police arrest one minister after another as spies, and in 1949 the Communists govern alone.
           Everybody in Warsaw can still say on which day.
         effects: { POL.stability: -3, POL.freedom: 2, SUN.stability: -1, relations.SUN:USA: 8, relations.GBR:SUN: 6, world.tension: -2 }
         setFlags: [poland_voted_freely]
@@ -242,30 +243,28 @@ events:
     decider: SUN
     title: 'The disobedient pupil'
     summary: >-
-      Yugoslavia's Communists freed their country largely by themselves, and it shows. Tito sends troops to
-      Albania, plans a union with Bulgaria and helps the rebels in Greece, and he does not ask first. Joseph
+      Yugoslavia's Communists freed their country largely by themselves, and it shows. Tito wants to send troops into Albania, has signed a treaty with Bulgaria and helps the rebels in Greece, and he does not ask first. Joseph
       Stalin must decide how one deals with a Communist who does not obey.
     context:
       whyNow: >-
         In February Stalin summoned the Yugoslavs and Bulgarians and told them that Greece was a lost cause.
-        He is said to have remarked that he need only move his little finger and there would be no more
-        Tito. Moscow's quarrel with the West over Germany is growing worse at the same time.
+        Moscow's quarrel with the West over Germany is growing worse at the same time.
       actors: ['Joseph Stalin', 'Josip Broz Tito', 'Vyacheslav Molotov', 'Georgi Dimitrov']
       background: >-
         In 1947 Belgrade was still the model pupil of the new bloc and the seat of its information bureau.
         Tito has an army of his own and a party that owes him everything. His secret police watch the Soviet
         advisers, as these watch them.
     historiansDebate: >-
-      Did Stalin make a mistake? He expected Tito to fall within weeks. Some historians see an old man's
+      Why did Stalin risk the quarrel? According to Khrushchev he said that he need only move his little finger and there would be no more Tito. Some historians see an old man's
       hurt pride. Others say that he could not let one country have its own way without losing the others.
     before: [marshall_plan]
     inShort: 'In March 1948 Stalin withdrew his advisers from Yugoslavia, and in June the Cominform expelled it, because Tito did not follow Moscow. Tito held on. In the other countries of the bloc supposed followers of his were executed.'
     whatHappened: >-
-      On 18 March 1948 Moscow withdrew its advisers and then sent letters with accusations. In June the
-      Cominform expelled Yugoslavia. Tito held on and imprisoned those who were for Moscow, thousands of
-      them on the island of Goli Otok. In Hungary, Bulgaria and Czechoslovakia leading Communists were
-      hanged as his supporters. Stalin had plans made to murder Tito; none was carried out.
+      On 18 March 1948 Moscow withdrew its advisers and then sent letters with accusations. In the following years leading Communists in Hungary, Bulgaria and Czechoslovakia were hanged as supporters of Tito.
     sources:
+      - citation: 'Wikipedia, "Josip Broz Tito"'
+        url: https://en.wikipedia.org/wiki/Josip_Broz_Tito
+        accessed: 2026-12-25
       - citation: 'Wikipedia, "Tito–Stalin split"'
         url: https://en.wikipedia.org/wiki/Tito%E2%80%93Stalin_split
         accessed: 2026-12-25
@@ -273,7 +272,7 @@ events:
         url: https://history.state.gov/historicaldocuments/frus1948v04/comp5
         accessed: 2026-12-25
     codexLinks: [joseph_stalin, josip_broz_tito, cominform]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: letters_and_expulsion
         label: 'Withdraw the advisers and accuse him'
@@ -283,8 +282,7 @@ events:
         plausibilityNote: 'This is what Stalin did.'
         outcomeText: >-
           The advisers leave Belgrade with their gramophones. Then the letters come, eight pages, and then
-          twenty-five. In Sofia, Budapest and Warsaw everybody learns the new word: Titoist. It is dangerous
-          to have been in Belgrade on holiday.
+          twenty-five. In Sofia, Budapest and Warsaw everybody learns the new word: Titoist. People are arrested because they once worked in Belgrade, and some of them are hanged.
         effects: { SUN.stability: 0 }
         setFlags: [tito_charged]
       - id: swallow_it
@@ -300,9 +298,9 @@ events:
         setFlags: [tito_left_alone]
       - id: divisions_at_the_border
         label: 'Divisions at the border'
-        description: 'Give him three days: resign, or the army comes from Hungary, Romania and Bulgaria.'
+        description: 'Give him three days: resign, or the army marches in through Hungary, Romania and Bulgaria.'
         plausibility: speculative
-        plausibilityNote: 'Speculative at this point; an invasion was feared for years and was practised in exercises.'
+        plausibilityNote: 'Speculative at this point; Yugoslavia feared an invasion for years. Whether one was ever planned is disputed.'
         outcomeText: >-
           Thirty divisions stand at the border, and Tito does not resign. He goes to the mountains again and
           has himself photographed there. On the third day Moscow declares that its demands were a basis for
@@ -321,11 +319,10 @@ events:
     title: 'The roads to Berlin'
     summary: >-
       The Western powers are bringing in a new currency in their zones of Germany, and preparing a state
-      there. Moscow was not asked. Berlin lies in the middle of the Soviet zone, and half of it belongs to
-      them. Joseph Stalin must decide what to make of that.
+      there. Moscow was not asked. Berlin lies in the middle of the Soviet zone, and the Western powers hold half of it. Joseph Stalin must decide what to make of that.
     inYourWorld:
-      - if: { flag: soviets_left_iran }
-        text: 'In 1946 Stalin left Iran on time. The oil never came. Molotov has not mentioned it since, and does not need to.'
+      - if: { all: [{ flag: soviets_left_iran }, { not: { flag: iran_oil_shared_1946 } }] }
+        text: 'In 1946 Stalin left Iran on time, and got no oil for it. Molotov has not mentioned it since.'
     context:
       whyNow: >-
         The new notes were printed in America and brought over in secret. If they circulate in Berlin, the
@@ -338,16 +335,11 @@ events:
         factories and forced the Social Democrats into one party with the Communists.
     historiansDebate: >-
       What did Stalin want: Berlin, or a halt to the West German state? In the talks in Moscow in August he
-      spoke mostly of the state and the money. The West saw an attempt to starve a city. In Berlin people
-      saw both, and carried coal up the stairs.
+      spoke mostly of the state and the money. The West saw an attempt to starve a city. In Berlin people saw both.
     before: [germany_policy, marshall_plan]
     inShort: 'In June 1948 Stalin had the roads and railways to West Berlin closed, to stop a new currency and a West German state. The West supplied the city by air, and in May 1949 he gave up. The West German state was founded all the same.'
     whatHappened: >-
-      On 24 June 1948 Soviet forces closed all roads, railways and canals to West Berlin. In August Stalin
-      told the Western ambassadors that he would open them if the new money was withdrawn and the West
-      German state postponed. The West supplied the city by air for almost a year; 101 people died in
-      accidents. Stalin did not have the aircraft shot at. On 12 May 1949 he lifted the blockade. Eleven
-      days later the Federal Republic had its constitution.
+      By 24 June 1948 Soviet forces had closed all roads, railways and canals to West Berlin. In August Stalin told the Western ambassadors that he would open them if the new money was withdrawn from Berlin. At first he also demanded that the West German state be postponed. In the end he called this only an urgent wish. 
     sources:
       - citation: 'Wikipedia, "Berlin Blockade"'
         url: https://en.wikipedia.org/wiki/Berlin_Blockade
@@ -356,7 +348,7 @@ events:
         url: https://history.state.gov/historicaldocuments/frus1948v02/d594
         accessed: 2026-12-25
     codexLinks: [joseph_stalin, vyacheslav_molotov, berlin_airlift]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: close_the_roads
         label: 'Close the roads'
@@ -366,8 +358,7 @@ events:
         plausibilityNote: 'This is what Stalin ordered.'
         outcomeText: >-
           Technical difficulties, says the notice at the barrier. The difficulties last. Two million people
-          have coal for 45 days and food for 36. Sokolovsky waits for a call from the Americans. What comes
-          is a noise in the sky.
+          have coal for 45 days and food for 36. Sokolovsky waits for a call from the Americans. 
         effects: { world.tension: 0 }
         setFlags: [berlin_roads_closed]
       - id: change_the_money
@@ -386,12 +377,12 @@ events:
         label: 'Propose that everybody leaves'
         description: 'All four armies out of Germany within a year, one government, no alliances. In public, this week.'
         plausibility: speculative
-        plausibilityNote: 'Speculative at this moment; Moscow proposed a withdrawal later in the year and again in 1952.'
+        plausibilityNote: 'Speculative instead of a blockade. On 24 June 1948 Moscow and its allies did demand in Warsaw a peace treaty and the withdrawal of all armies within a year after it.'
         outcomeText: >-
           The proposal is on every wall in Germany, in two colours. The Western powers call it a trick and
           need nine days to agree on the wording. In Paris many would like to say yes. In the end they talk
           in Vienna for the whole winter, while the trains run and both sides quietly build their states.
-          Germans on both sides have heard the sentence, and keep it.
+          Germans on both sides remember the offer.
         effects: { relations.SUN:USA: 5, relations.FRA:SUN: 8, relations.DEU:SUN: 10, DEU.alignmentStrength: -10, world.tension: -4 }
         setFlags: [berlin_roads_open, germany_offer_1948]
 
@@ -419,7 +410,7 @@ events:
       since.
     whatHappened: >-
       This did not happen in this way. In history Soviet troops stayed until May 1946. In December Iran's
-      army took the north back; many supporters of the two governments were killed, and Qazi Muhammad was
+      army took the north back; about 500 supporters of the government in Tabriz were killed, many of them by crowds, and Qazi Muhammad was
       hanged in March 1947.
     sources:
       - citation: 'Wikipedia, "Iran crisis of 1946"'
@@ -428,7 +419,7 @@ events:
       - citation: 'Wikipedia, "Azerbaijan People''s Government"'
         url: https://en.wikipedia.org/wiki/Azerbaijan_People%27s_Government
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: march_in_now
         label: 'March in'
@@ -487,7 +478,7 @@ events:
       left. Whether it would have calmed the old quarrels over Macedonia or brought them into one state is
       an open question.
     whatHappened: >-
-      This did not happen. In June 1948 the Cominform expelled Yugoslavia. Bulgaria gave up the federation,
+      This did not happen. In June 1948 the Cominform expelled Yugoslavia. The federation with Bulgaria came to nothing,
       Albania broke with Belgrade, and in 1949 Tito closed the border to the Greek rebels.
     sources:
       - citation: 'Wikipedia, "Tito–Stalin split"'
@@ -496,7 +487,7 @@ events:
       - citation: 'Wikipedia, "Balkan Federation"'
         url: https://en.wikipedia.org/wiki/Balkan_Federation
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: found_the_federation
         label: 'Found the federation'
@@ -504,8 +495,8 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
-          There are three languages in parliament and four opinions about Macedonia. The army is the largest
-          between Vienna and Istanbul. In Tirana Hoxha disappears from the photographs. Stalin sends a
+          There are five languages in parliament and four opinions about Macedonia. The army is the largest
+          between Vienna and Istanbul. In Tirana Hoxha is arrested and shot, and disappears from the photographs. Stalin sends a
           telegram of congratulation with one sentence. After two years Sofia notices that it has become a
           provincial town, and begins to do sums.
         effects: { YUG.stability: -4, YUG.military: 5, relations.SUN:YUG: -10, relations.USA:YUG: -8, world.tension: 3 }
@@ -566,7 +557,7 @@ events:
       - citation: 'Wikipedia, "Deutsche Mark"'
         url: https://en.wikipedia.org/wiki/Deutsche_Mark
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: shop_window
         label: 'A shop window'
@@ -576,7 +567,7 @@ events:
         outcomeText: >-
           By the autumn there are oranges on the Kurfürstendamm. On Sundays half of the East walks past
           them. The city costs more every month, and Congress asks what an orange costs. In the East
-          factories lose their best people at the weekend. Moscow counts them, and does nothing yet.
+          factories lose their best people at the weekend. Moscow counts them.
         effects: { USA.economy: -1, DEU.stability: 3, DDR.stability: -5, relations.SUN:USA: -4 }
         setFlags: [berlin_shop_window_1948]
       - id: one_free_city
@@ -589,7 +580,7 @@ events:
           council meets, with Communists and Social Democrats who cannot stand each other. Smugglers love
           the place. For both German states Berlin is now abroad, and in summer both like to go there.
         effects: { DEU.stability: -1, DDR.stability: 1, relations.SUN:USA: 9, world.tension: -5 }
-        setFlags: [berlin_free_city_1948]
+        setFlags: [berlin_free_city, berlin_free_city_1948]
       - id: trade_it
         label: 'Trade it for something'
         description: 'The garrisons leave Berlin. In return the West gets Thuringia, which its soldiers took in 1945.'
@@ -598,7 +589,7 @@ events:
         outcomeText: >-
           The exchange is done in a week, with lorries and lists. In Thuringia people wake up in the West.
           In Berlin two million wake up in the East, and four hundred thousand of them are gone before the
-          last train. Ernst Reuter speaks at the station and has to break off. The map looks tidier.
+          last train. Ernst Reuter speaks at the station and has to break off. 
         effects: { USA.stability: -4, DEU.economy: 3, DEU.stability: -4, DDR.economy: -2, relations.SUN:USA: 6, world.tension: -3 }
         setFlags: [berlin_withdrawal, berlin_traded_1948]
 
@@ -635,7 +626,7 @@ events:
       - citation: 'National Security Archive, "U.S. Intelligence and the Detection of the First Soviet Nuclear Test, September 1949"'
         url: https://nsarchive2.gwu.edu/nukevault/ebb286/index.htm
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: offer_a_deal_now
         label: 'Offer a treaty now'
@@ -648,17 +639,17 @@ events:
           uranium mines in the world, signed by both, and it is even mostly true.
         effects: { USA.stability: -3, relations.SUN:USA: 12, world.nuclearRisk: -4, world.tension: -5 }
         setFlags: [atom_list_1950]
+        later: [{ in: 24m, setFlags: [soviet_bomb], setCountry: { SUN: { nuclear: true } }, effects: { SUN.military: 5, world.nuclearRisk: 4 } }]
       - id: stay_ahead
         label: 'Stay ahead'
         description: 'Build the stronger one before the others have the weaker.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
-          The work begins in January, and nobody announces it. In 1952 an island in the Pacific disappears.
-          Moscow takes the hint, and tractors become centrifuges after all. The lead that was to last for
-          ever is four years long again.
+          The work begins in January, and nobody announces it. Moscow hears of it all the same, and tractor factories make parts for reactors after all. Both sides now know that the lead will not last.
         effects: { USA.military: 4, USA.economy: -2, SUN.economy: -3, relations.SUN:USA: -8, world.nuclearRisk: 5, world.tension: 4 }
         setFlags: [hbomb_program, america_raced_alone_1949]
+        later: [{ in: 24m, setFlags: [soviet_bomb], setCountry: { SUN: { nuclear: true } }, effects: { SUN.military: 5, world.nuclearRisk: 4 } }]
       - id: say_what_it_is_for
         label: 'Say what it is for'
         description: 'Let Moscow know where the lines run, and that the bomb stands behind them.'
@@ -671,3 +662,4 @@ events:
           country on the map.
         effects: { USA.stability: 2, relations.SUN:USA: -14, relations.FRA:USA: 3, relations.IND:USA: -6, world.nuclearRisk: 4, world.tension: 7 }
         setFlags: [atomic_line_1949]
+        later: [{ in: 24m, setFlags: [soviet_bomb], setCountry: { SUN: { nuclear: true } }, effects: { SUN.military: 5, world.nuclearRisk: 4 } }]

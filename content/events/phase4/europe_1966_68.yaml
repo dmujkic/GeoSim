@@ -95,9 +95,9 @@ events:
     summary: Under Alexander Dubček, Czechoslovakia has ended censorship and debates reform openly. Will Moscow let it go on?
     inYourWorld:
       - if: { flag: soviet_vote_1964 }
-        text: 'Since 1964 the Soviet leader has been elected behind a curtain. In Prague they would like to put up a few more curtains.'
+        text: 'Since 1964 the Soviet leader has been elected behind a curtain, by secret vote. In Prague they would like to vote in the same way.'
       - if: { flag: soviet_market_1965 }
-        text: 'In Moscow there have been private cafés since 1965. It is harder than it used to be to explain what exactly is so dangerous about Prague.'
+        text: 'In Moscow there have been private cafés since 1965. Dubček''s people ask why Prague should not be allowed what Moscow allows itself. In the Kremlin some answer that Czechoslovakia has a border with West Germany, and the Soviet Union has none.'
       - if: { flag: shelepin_led }
         text: 'From 1964 to 1967 Shelepin ruled in Moscow, and it was cold. The men who overthrew him like to be called moderate, and have to prove that they are not weak.'
       - if: { flag: khrushchev_left_with_flowers }

@@ -13,15 +13,13 @@ events:
       Stalin must decide.
     context:
       whyNow: >-
-        A year ago Stalin refused. Since then the Communists have won in China, the Soviet Union has tested
-        a bomb, and the American secretary of state has drawn a line of defence that leaves Korea out. In
+        A year ago Stalin refused. Since then the Communists have won in China, the last American troops have left Korea, and the American secretary of state has drawn a line of defence that leaves Korea out. In
         January Stalin sent word to Kim that he was ready to help, and that such a large matter needed
         preparation.
       actors: ['Joseph Stalin', 'Kim Il Sung', 'Terenty Shtykov', 'Mao Zedong']
       background: >-
         Since 1945 Korea has been divided along the 38th parallel. Two governments claim the whole country,
-        and thousands of people have been killed in the South in uprisings and by the police, and at the
-        border by both armies. The North has the stronger army. Syngman Rhee in Seoul would like to march
+        and tens of thousands of people have been killed in the South, most of them by the army and police in putting down uprisings, and hundreds of soldiers at the border by both sides. The North has the stronger army. Syngman Rhee in Seoul would like to march
         too, and Washington does not give him tanks.
     historiansDebate: >-
       Whose war was it? For a long time historians argued about whether Stalin had planned it or the Koreans
@@ -31,10 +29,7 @@ events:
     inShort: 'In April 1950 Stalin allowed Kim Il Sung to attack South Korea, if China agreed. The war began in June. It lasted for three years and killed between two and four million people, most of them civilians.'
     whatHappened: >-
       Stalin agreed, on condition that Mao agreed as well and that no Soviet soldiers would fight openly.
-      Soviet officers wrote the plan of attack. On 25 June 1950 the North attacked. America and the United
-      Nations came to the South's aid, and in the autumn China came to the North's. Soviet pilots flew in
-      Chinese uniforms. About a million soldiers and between 1.5 and 3 million civilians were killed, and
-      the border hardly moved.
+      Soviet officers wrote the plan of attack. On 25 June 1950 the North attacked. The war lasted for three years. About a million soldiers and between 1.5 and 3 million civilians were killed.
     sources:
       - citation: 'National Security Archive, "Ciphered telegrams between Stalin and Shtykov, 30 and 31 January 1950"'
         url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB14/doc7.htm
@@ -42,8 +37,11 @@ events:
       - citation: 'Wikipedia, "Korean War"'
         url: https://en.wikipedia.org/wiki/Korean_War
         accessed: 2026-12-25
+      - citation: 'Digital Archive (University of Maryland, formerly Wilson Center), "Korean War Origins, 1945–1950" (summary read)'
+        url: https://digitalarchive.umd.edu/topics/korean-war-origins-1945-1950
+        accessed: 2026-12-25
     codexLinks: [joseph_stalin, kim_il_sung, korean_war_term]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: allow_it
         label: 'Allow it'
@@ -61,11 +59,11 @@ events:
         label: 'Refuse again'
         description: 'The Americans might come, and the country needs ten years of peace.'
         plausibility: speculative
-        plausibilityNote: 'Stalin had refused for these reasons in 1949.'
+        plausibilityNote: 'Stalin had refused in 1949: the North was not strong enough, and the Americans might come.'
         outcomeText: >-
           Kim gets tractors and a decoration. He is quiet on the flight home. In Beijing Mao is told that
           Korea can wait, and he looks at Taiwan. The border at the 38th parallel stays where it is, with
-          patrols and dead every month. Millions of people never learn what they have been spared.
+          patrols and dead every month. In Pyongyang Kim goes on asking.
         effects: { SUN.economy: 2, relations.PRK:SUN: -12, PRK.stability: -2, world.tension: -5 }
         setFlags: [kim_refused_1950]
       - id: partisans_only
@@ -78,7 +76,7 @@ events:
           side and then by the other. Tens of thousands are dead by the winter. The Americans send advisers
           and rifles, and no divisions. Kim writes to Moscow every month that it would be so quick with
           tanks.
-        effects: { SUN.economy: 0, relations.SUN:USA: -4, KOR.stability: -8, PRK.economy: -1, world.tension: -2 }
+        effects: { SUN.economy: 0, relations.SUN:USA: -4, KOR.stability: -8, PRK.economy: -1, world.tension: 1 }
         setFlags: [kim_refused_1950, korea_partisans_1950]
 
   - id: doctors_1953
@@ -88,13 +86,11 @@ events:
     decider: SUN
     title: 'The doctors'
     summary: >-
-      Nine of the best known doctors in Moscow, most of them Jews, are in prison. They are said to have
-      murdered Soviet leaders on the orders of foreign secret services. They have confessed, under torture.
+      Some of the best known doctors in Moscow are in prison, many of them Jews. Thirty-seven people have been arrested, some of them the doctors' relatives. The doctors are said to have murdered Soviet leaders on the orders of foreign secret services. They have confessed, under torture.
       Joseph Stalin must decide what becomes of the case.
     context:
       whyNow: >-
-        He has had the prisoners beaten and complains that the confessions do not fit together. In Prague
-        eleven Communists, eight of them Jews, were hanged in December after a trial of this kind. In Moscow
+        He has had the prisoners beaten and complains that the confessions do not fit together. For four years the newspapers have been attacking 'rootless cosmopolitans', and everybody knows who is meant. In Moscow
         leaders such as Molotov have fallen out of favour, and nobody knows who will be next.
       actors: ['Joseph Stalin', 'the arrested doctors', 'Lavrentiy Beria', 'the Jews of the Soviet Union']
       background: >-
@@ -118,7 +114,7 @@ events:
         url: https://history.state.gov/historicaldocuments/frus1952-54v08
         accessed: 2026-12-25
     codexLinks: [joseph_stalin, lavrentiy_beria]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: print_it
         label: 'Let Pravda print it'
@@ -128,8 +124,7 @@ events:
         plausibilityNote: 'This is what Stalin did.'
         outcomeText: >-
           The paper is sold out by eight in the morning. In the clinics people ask for a doctor with a
-          Russian name. The nurse who had written the first letter gets the Order of Lenin. In thousands of
-          flats families pack warm clothes and do not say why.
+          Russian name. The doctor who had written the first letter gets the Order of Lenin. In thousands of flats families pack warm clothes and do not say why. Two of the arrested have died in prison.
         effects: { SUN.stability: -2, relations.ISR:SUN: -10 }
         setFlags: [doctors_accused]
       - id: close_the_case
@@ -138,11 +133,11 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative under Stalin; his heirs did it in April.'
         outcomeText: >-
-          One night nine men are driven home, and one of them cannot walk up the stairs. The interrogators
+          One night the prisoners are driven home, and one of them cannot walk up the stairs. Two never come home, because they died during the interrogations. The interrogators
           are shot, without a trial. Pravda reports nothing. In the ministries they wonder what this means,
           and find no explanation that lets them sleep. In March Stalin has a stroke, and a doctor is there
           within the hour. It makes no difference.
-        effects: { SUN.stability: 1, SUN.freedom: 1, relations.ISR:SUN: 4 }
+        effects: { SUN.stability: -1, SUN.freedom: 1, relations.ISR:SUN: 4 }
         setFlags: [doctors_released]
       - id: no_newspapers
         label: 'No newspapers'
@@ -152,8 +147,7 @@ events:
         outcomeText: >-
           Seven doctors are shot in February. Their families get a form that says ten years without the
           right to letters. In the clinics posts are vacant, and people understand. In April Stalin's heirs
-          find the file and argue for a day about whether to publish it. They put it back. It comes out in
-          1956, in a sentence without names.
+          find the file and argue for a day about whether to publish it. They put it back and lock the cabinet.
         effects: { SUN.stability: -1, relations.ISR:SUN: -2 }
         setFlags: [doctors_shot_in_secret]
 
@@ -170,14 +164,14 @@ events:
       disagree, and the leadership must decide whether the Red Army is to leave a country that it conquered.
     context:
       whyNow: >-
-        In May West Germany is to get an army and join the Western alliance. Khrushchev would like to show
+        The West has been negotiating for years about giving West Germany an army again. Khrushchev would like to show
         the Germans what they could have had. Molotov asks why one should give up something for which
         soldiers died. The Soviet Union runs Austria's oilfields and hundreds of its factories.
       actors: ['Nikita Khrushchev', 'Vyacheslav Molotov', 'Julius Raab']
       background: >-
-        In 1938 Austria joined Hitler's Germany, and many Austrians cheered. In 1943 the Allies declared it
+        In 1938 German troops marched in and Hitler annexed Austria, and many Austrians cheered. In 1943 the Allies declared it
         his first victim. In Vienna the four powers take turns in command every month. In the Soviet zone
-        people have been abducted by the secret police, and some hundred have been shot in Moscow.
+        people have been abducted by the secret police, and about a hundred have been shot in Moscow.
     historiansDebate: >-
       Was Austria a model for Germany? Some Germans thought so and regretted a lost chance. Others say that
       Austria was small enough to be let go. Molotov never forgave Khrushchev for it.
@@ -196,7 +190,7 @@ events:
         url: https://history.state.gov/historicaldocuments/frus1955-57v05/ch1
         accessed: 2026-12-25
     codexLinks: [nikita_khrushchev, vyacheslav_molotov]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: neutral_and_free
         label: 'Neutral and free'
@@ -224,13 +218,12 @@ events:
         setFlags: [austria_divided_1955]
       - id: ask_for_germany_too
         label: 'Only together with Germany'
-        description: 'Austria can have its treaty on the day on which West Germany stays out of the alliance.'
+        description: 'Austria can have its treaty on the day on which the West gives up the plan for a West German army.'
         plausibility: speculative
         plausibilityNote: 'Moscow had linked the two questions for years, and dropped the link in February 1955.'
         outcomeText: >-
-          Bonn joins the alliance in May all the same. Austria waits. The four powers meet in its palaces
-          and speak about it without inviting it. In 1957 Moscow lets it go after all, for less oil and with
-          a worse conscience. In Vienna they had already bought the fireworks once.
+          The West does not give up its plans for Bonn. Austria waits. The four powers meet in its palaces
+          and speak about it without inviting it. In 1957 Moscow lets it go after all, for less oil and with bad grace. In Vienna they had already bought the fireworks once.
         effects: { relations.SUN:USA: -3, relations.DEU:SUN: 3, world.tension: 1 }
         setFlags: [austria_waited_1955]
         later: [{ in: 24m, effects: { world.tension: -2, relations.SUN:USA: 2 } }]
@@ -250,8 +243,7 @@ events:
     context:
       whyNow: >-
         The last American troops left a year ago. Rhee has just lost an election to parliament and rules
-        with prisons that are overcrowded. In the North Kim Il Sung has come back from Moscow with a
-        decoration. American planners are asking for far more money for weapons, and Congress is asking
+        with prisons that are overcrowded. In the North Kim Il Sung has come back from Moscow without his tanks. American planners are asking for far more money for weapons, and Congress is asking
         against whom.
       actors: ['Harry S. Truman', 'Syngman Rhee', 'John Muccio', 'Kim Il Sung']
     historiansDebate: >-
@@ -268,7 +260,7 @@ events:
       - citation: 'Wikipedia, "Syngman Rhee"'
         url: https://en.wikipedia.org/wiki/Syngman_Rhee
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.37.0)." }
     options:
       - id: tanks_with_a_key
         label: 'Tanks, and we keep the petrol'

@@ -98,7 +98,7 @@ events:
         text: 'Letters have been crossing the border in Korea since last winter. Japan would like to know whether trade will follow them.'
       - if: { flag: korea_land_reform_1950 }
         text: 'In South Korea America has been paying for land reform and not for tanks. In Tokyo they read that with interest.'
-      - if: { flag: kim_refused_1950 }
+      - if: { all: [{ flag: kim_refused_1950 }, { not: { flag: korea_partisans_1950 } }] }
         text: 'No war came in Korea, because Stalin refused it. America is in less of a hurry with Japan, and Japan notices it in the prices.'
       - if: { flag: korea_unified_north }
         text: >-
