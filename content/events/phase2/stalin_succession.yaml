@@ -8,7 +8,7 @@ events:
     summary: Joseph Stalin has died after a stroke. His heirs must decide who rules the Soviet Union, and how.
     inYourWorld:
       - if: { flag: doctors_released }
-        text: 'In January Stalin released the doctors and had their interrogators shot. Beria was responsible for the security police, and his rivals can use the case against him.'
+        text: 'In January Stalin released the doctors and had their interrogators shot. Beria had once been in charge of these men, and his rivals can use the case against him.'
       - if: { flag: korea_partisans_1950 }
         text: 'In the mountains of South Korea men are still fighting with Soviet weapons. Stalin''s heirs must decide whether to go on paying for a war that he wanted and that brings no victory.'
     context:

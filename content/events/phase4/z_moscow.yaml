@@ -269,7 +269,7 @@ events:
       decide whether the door is to be opened.
     inYourWorld:
       - if: { flag: doctors_released }
-        text: 'In 1953 Stalin himself had the accused doctors released. Many Jewish families decided then to stay in the Soviet Union. That more of them want to leave now worries the leadership all the more.'
+        text: 'In 1953 Stalin himself had the accused doctors released, and many Jewish families hoped that they could now live safely in the Soviet Union. That more of them want to leave today worries the leadership all the more.'
       - if: { flag: doctors_shot_in_secret }
         text: 'In 1953 seven doctors were shot in secret. Their children are among those who have applied to leave.'
     context:

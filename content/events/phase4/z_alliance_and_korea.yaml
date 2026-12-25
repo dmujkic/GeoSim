@@ -66,7 +66,7 @@ events:
         description: 'British, French, Dutch and German divisions serve under one general, who changes every two years.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history a common European army failed in the French parliament in 1954.'
-        outcomeText: 'The first general is a Dutchman, because no large country will serve under another. It takes three years until the four armies can use each other''s radios and ammunition. Britain saves money, and has to ask its partners before it moves its own divisions. Moscow''s planners now have to reckon with one army in Western Europe, not four.'
+        outcomeText: 'The first general is a Dutchman, because no large country will serve under another. It takes three years until the four armies can use each other''s radios and ammunition. Britain pays its share, and has to ask its partners before it moves its own divisions. Moscow''s planners now have to reckon with one army in Western Europe, not four.'
         effects: { GBR.economy: -3, FRA.economy: -2, DEU.military: 4, FRA.military: 2, relations.DEU:GBR: 10, relations.DEU:FRA: 8, relations.GBR:SUN: -8, relations.DEU:SUN: -8, world.tension: 3, DEU.stability: 3 }
         setFlags: [western_army_1966]
         branches:

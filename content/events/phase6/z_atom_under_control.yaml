@@ -99,11 +99,11 @@ events:
       Is that a bargain?
     inYourWorld:
       - if: { flag: werra_bridge }
-        text: 'Three years ago nineteen soldiers from both sides died at a bridge over the Werra, because someone fired by mistake. Both leaders know how quickly it could happen again.'
+        text: 'Three years ago shots were fired at a bridge over the Werra, and nineteen soldiers from both sides died. For three days a war was close. Both leaders know how quickly it could happen again.'
       - if: { flag: fulda_moped }
         text: 'Three years ago a policeman led a lost Soviet regiment back to the border, and nobody was hurt. Since then both sides have trusted each other a little more.'
       - if: { flag: fulda_regiment_captured }
-        text: 'Three years ago the Americans captured a Soviet regiment near Fulda, and its colonel stayed in America. Gorbachev''s marshals have not forgiven it, and trust no American offer.'
+        text: 'Three years ago the Americans captured a Soviet regiment near Fulda. The tanks were returned, but its colonel asked for asylum in the West. Gorbachev''s marshals have not forgiven it, and trust no American offer.'
     context:
       whyNow: 'Gorbachev cannot pay for his army any longer, and Reagan suspects it. In Bonn they are afraid that American soldiers will leave too soon, and also that the armies will stay for ever. The talks in Vienna on the same question have lasted for thirteen years without a result.'
       actors: ['Ronald Reagan', 'Mikhail Gorbachev', 'Helmut Kohl']
@@ -174,7 +174,7 @@ events:
       has to be fed all the same. Moscow must decide whether the talks are to have a result.
     inYourWorld:
       - if: { flag: werra_bridge }
-        text: 'Soldiers from both sides were killed at a bridge over the Werra in 1983, because someone fired by mistake. Since then a direct telephone line has been demanded at every session.'
+        text: 'In 1983 shots were fired at a bridge over the Werra, and nineteen soldiers from both sides were killed. Since then a direct telephone line has been demanded at every session.'
       - if: { flag: soldiers_counted_1963 }
         text: 'The agreement of 1963 limits the number of soldiers and says nothing about tanks. Both sides have built thousands of tanks since then.'
     context:

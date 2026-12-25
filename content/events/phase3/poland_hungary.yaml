@@ -102,7 +102,7 @@ events:
     summary: Imre Nagy's new government has declared Hungary's withdrawal from the Warsaw Pact. Should Moscow crush the revolution?
     inYourWorld:
       - if: { flag: pact_without_reason }
-        text: 'The eastern alliance was founded last year, although West Germany belongs to no Western one. Its treaty speaks only of attacks from outside. In Budapest people say that it gives Moscow no right to send soldiers against them.'
+        text: 'The eastern alliance was founded last year, and its treaty speaks only of attacks from outside. In Budapest people say that it gives Moscow no right to send soldiers against them.'
       - if: { flag: austria_kept_zone }
         text: 'Behind Hungary''s western border Soviet soldiers stand as well, in their zone of Austria. Nobody can flee that way.'
       - if: { flag: austria_free_1955 }

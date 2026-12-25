@@ -284,7 +284,7 @@ events:
       - if: { flag: us_saved_energy_1970s }
         text: 'America learned to save energy by law in the seventies. It uses less than it otherwise would, and other countries are asking how it was done.'
       - if: { all: [{ flag: germany_windmills }, { not: { any: [{ flag: baltic_pipe }, { flag: pipe_with_neighbours }] } }] }
-        text: 'Neutral Germany refused Soviet gas in 1981 and paid for windmills instead. It was expensive at first, and is cheap now. Its delegate shows the figures to everyone.'
+        text: 'Neutral Germany has put its money into windmills instead of buying more gas from Moscow. It was expensive at first, and is cheap now. Its delegate shows the figures to everyone.'
       - if: { flag: century_of_aid }
         text: 'America''s great plan of aid for the poorest countries is eight years old. They have learned that promises come with conditions, and have brought their own lawyers.'
       - if: { flag: india_southern_table }
@@ -376,7 +376,7 @@ events:
       - if: { flag: russia_stayed_out_of_georgia }
         text: 'In 2008 Moscow kept its troops out of Georgia and went to the UN. In the Senate even old opponents of Russia say that such a government can be trusted with a treaty.'
       - if: { flag: russia_stopped_at_the_line }
-        text: 'In 2008 Russian tanks stopped at the border of South Ossetia and did not enter Georgia. In Washington that is taken as a sign that Moscow can show restraint.'
+        text: 'In 2008 Russian tanks stopped at the border of South Ossetia and went no further into Georgia. In Washington that is taken as a sign that Moscow can show restraint.'
       - if: { flag: iran_left_npt_2003 }
         text: 'Iran left the treaty on nuclear weapons in 2003, and nobody has seen its centrifuges since. The generals of both sides ask whether this is the time to have fewer warheads.'
       - if: { flag: iran_grand_bargain_2003 }
@@ -490,7 +490,7 @@ events:
       - if: { flag: alarm_hidden_2009 }
         text: 'Last year Washington kept a false alarm secret. The Union''s leader has found out, and has the report with him.'
       - if: { flag: shield_shared }
-        text: 'American and Soviet officers have worked in one control room since 2008. They report that there has been no serious alarm since then, and that they trust each other.'
+        text: 'American and Soviet officers have worked in one control room since 2008. They have already recognised a harmless weather rocket together before anybody raised the alarm. They report that they trust each other.'
       - if: { flag: shield_built }
         text: 'American interceptors stand in Poland, and Soviet missiles are aimed at them. Each side says that it will only withdraw if the other begins.'
       - if: { flag: shield_traded }
