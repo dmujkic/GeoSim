@@ -6,7 +6,7 @@ events:
     window: { from: 1983-11, to: 1983-11 }
     location: { country: DEU, point: [7.1, 50.73] }
     decider: DEU
-    requires: { all: [{ flag: ss20_held_back }, { not: { flag: atom_under_control } }, { flag: germany_divided }] }
+    requires: { all: [{ all: [{ all: [{ flag: ss20_held_back }, { not: { flag: atom_under_control } }, { flag: germany_divided }] }, { flag: nato_founded }] }, { flag: west_germany_in_nato }] }
     title: 'An autumn without rockets'
     summary: >-
       Moscow never aimed its new rockets at Western Europe, and so no American ones have come either. The
@@ -33,7 +33,7 @@ events:
       - citation: 'Wikipedia, "NATO Double-Track Decision"'
         url: https://en.wikipedia.org/wiki/NATO_Double-Track_Decision
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: take_the_new_ones
         label: 'Take the new ones'
@@ -53,8 +53,7 @@ events:
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
           Kohl flies to Moscow, where the leader is ill and receives him in bed, and then to Washington,
-          where he is received coolly. It takes until 1985. Then three hundred old rockets are cut up on
-          each side. The generals of both alliances say in almost the same words that they have been left
+          where he is received coolly. It takes until 1985. Then the old rockets are cut up on both sides. The generals of both alliances say in almost the same words that they have been left
           out in the rain.
         effects: { DEU.stability: 2, relations.DEU:USA: -6, relations.DEU:SUN: 12, relations.SUN:USA: 5, world.tension: -6, world.nuclearRisk: -5 }
         setFlags: [europe_without_rockets_1985]

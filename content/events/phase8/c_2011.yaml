@@ -178,7 +178,7 @@ events:
       Libya has risen against Muammar Gaddafi, and he is winning. His tanks are near Benghazi, a city of 700,000 people, and he has said that there will be no mercy. France and Britain want to bomb. President Obama does not want another war. What will he do?
     inYourWorld:
       - if: { flag: moscow_joined_libya }
-        text: 'Moscow is ready to vote for it, if Russian officers sit at the table where the targets are chosen. The Pentagon has asked what a table is.'
+        text: 'The Security Council has allowed force, on Moscow''s condition: officers of the Council choose the targets, and Russian ones are among them. The Pentagon does not want to show anybody its lists.'
       - if: { flag: moscow_vetoed_libya }
         text: 'Moscow has vetoed the resolution. Whoever bombs now does it without the Security Council.'
       - if: { flag: libya_refused }
@@ -191,7 +191,7 @@ events:
         text: In Egypt the army cleared the square last month. Gaddafi has said on television that he took notes.
       - if: { flag: egypt_civilians_2011 }
         text: In Egypt judges and civilians govern since last month. They have opened the border for the wounded.
-      - if: { not: { flag: soviet_union_dissolved } }
+      - if: { all: [{ not: { flag: soviet_union_dissolved } }, { not: { flag: moscow_vetoed_libya } }] }
         text: Moscow has sold Gaddafi weapons for forty years, and has not been paid for ten. It says that it will not raise its hand for him.
     context:
       whyNow: >-
@@ -235,8 +235,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: bomb_with_mandate
-        label: Bomb with the UN's mandate
-        description: Get a resolution that allows more than a ban on flights, and strike Gaddafi's army from the air.
+        label: Bomb Gaddafi's army
+        description: Strike his troops from the air, with a mandate of the Security Council if there is one, and do more than ban flights.
         proposedBy: President Barack Obama, after France and Britain
         historical: true
         plausibility: real
@@ -245,6 +245,10 @@ events:
         effects: { LBY.stability: -25, LBY.economy: -12, LBY.freedom: 10, LBY.military: -8, relations.LBY:USA: 10, relations.SUN:USA: -8, relations.CHN:USA: -4, world.tension: 1 }
         setFlags: [libya_bombed_2011]
         branches:
+          - if: { flag: moscow_joined_libya }
+            outcomeText: >-
+              The columns before Benghazi burn. In Naples Russian and American officers choose the targets together. The palace in Tripoli is not on the list, because a colonel from Ryazan has put his hand on the map. The war goes on longer. In the winter Gaddafi is caught by rebels and killed. The armed groups stay.
+            effects: { relations.SUN:USA: 5, world.tension: -2 }
           - if: { flag: moscow_vetoed_libya }
             outcomeText: >-
               There is no mandate, because Moscow has vetoed it. The aircraft fly all the same, on the request of the Arab League, as they say. The columns before Benghazi burn. In the summer the front stands still, and in August Tripoli falls. Gaddafi is caught and killed in October. Each lawyer in New York has an opinion about it.
@@ -363,8 +367,8 @@ events:
     inYourWorld:
       - if: { flag: georgia_rebuked_2008 }
         text: 'In 2008 Washington told a friend publicly that he had begun a war. In Damascus they wonder what it says to those who are not its friends.'
-      - if: { flag: moscow_joined_libya }
-        text: 'In Naples Russian and American officers have been choosing targets in Libya together since March. Somebody has asked whether the room is free when they have finished.'
+      - if: { all: [{ flag: moscow_joined_libya }, { flag: libya_bombed_2011 }] }
+        text: 'Since March Russian and American officers have chosen targets in Libya together. Moscow says that it will not do the same for Syria.'
       - if: { flag: moscow_vetoed_libya }
         text: 'In March Moscow vetoed the resolution on Libya. Nobody in New York is wasting paper on Syria.'
       - if: { flag: contras_boots_only }
@@ -464,7 +468,7 @@ events:
       By an agreement of 2008 the last American soldier must leave Iraq by the end of this year. Washington has asked to keep some of them there. Iraq will not protect them from its courts. President Obama must decide whether to go on asking.
     inYourWorld:
       - if: { flag: russia_open_race_2012 }
-        text: 'In Russia nine people are running for president, and nobody knows who will win. The Americans who are packing in Baghdad have the debates on, with subtitles.'
+        text: 'In Russia both leaders have withdrawn, and anybody may stand for president. The Americans who are packing in Baghdad follow it on television.'
       - if: { flag: medvedev_stayed_2012 }
         text: 'Medvedev will stand again in Russia. In Washington they have asked who is to be telephoned in future, and have been given two numbers.'
       - if: { flag: iraq_army_kept }

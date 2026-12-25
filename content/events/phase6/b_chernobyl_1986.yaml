@@ -8,7 +8,7 @@ events:
     summary: A reactor has exploded at the Chernobyl nuclear power plant in Soviet Ukraine, and radiation alarms are ringing in Sweden. What should Moscow tell its people and the world?
     inYourWorld:
       - if: { flag: aral_saved }
-        text: 'In 1960 Moscow once listened to engineers who said that something was going to go wrong, and there is still an Aral Sea because of it. Two of the men in the room remember what it cost.'
+        text: 'In 1960 Moscow listened to engineers who warned it, and there is still an Aral Sea because of that. Two of the men in the room remember what it cost.'
       - if: { flag: gulag_book_printed }
         text: 'Since a book about the camps could be printed in 1974, people have been used to asking questions afterwards. This time they are asking on the first morning.'
       - if: { flag: soviet_computers_1965 }

@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-25:** "more playable countries, start with the Soviet Union". Continues plan 13; its rules for choosing a country, for how the others decide and for answers stay as they are.
 
-**Status:** 0.37.0 approved by the owner on 2026-12-25 and built; the pull request needs a word of its own. Baseline: `main` at content 0.36.0, 414 events.
+**Status:** 0.37.0 released; 0.38.0 built on 2026-12-25, with the owner's word to open and merge its pull request. Baseline: `main` at content 0.36.0, 414 events.
 
 ## Where the game stands (measured on 0.36.0)
 
@@ -82,6 +82,15 @@ The country can be chosen only with 0.38.0, because a game runs through all phas
 - **Not emptier** (60 random games each, 0.36.0 and 0.37.0): 25 → 30 events in 1945–49, 19 → 20, 27 → 27 and 22 → 25 in the following phases. Moscow decides 6, 4, 5 and 4 of them.
 - **The archive** of the Wilson Center has moved to the University of Maryland (`digitalarchive.umd.edu`) and refuses automated access. The owner allowed both addresses. Four events cite it on the strength of its summaries as a search engine shows them, and say so.
 - **For 0.38.0:** the events of 1979 and 1989 in a divided Austria have a note, and no variant of their own yet.
+
+**0.38.0 as built**
+
+- **The Soviet Union can be chosen at the start.** A line says that the player goes on as Russia if the Union ends.
+- **Thirteen decisions for Moscow** instead of eleven, and three events for changed worlds. The two more, the Aral Sea (1960) and cars for private people (1966), are there because Moscow had only two decisions left in rare worlds between 1956 and 1972.
+- **Answers that need Moscow's move:** the alert of October 1973, the war for the Ogaden, the missile vote of 1983, the talks of 1987 and the war in Georgia.
+- **Washington decided by the game** (240 random games as Moscow): along history the others do what they did, 204 decisions of 204. In changed worlds Washington departs from history in a little under half of its decisions, takes the hardest option about as often as by lot (slightly less) and the mildest slightly more often.
+- **Own decisions for a random Moscow player:** on average 6, 4.8, 6.2, 6.3, 4.6, 7.5, 6 and 4.8 per phase. The plan asked for at least four in every phase and six on average. The averages hold for the four, and the mean of all phases is just under six; but single games go down to two in 1973–79 and to three in four other phases. More events for changed worlds would help there.
+- **Not in the encyclopedia:** Khodorkovsky and Medvedev. Entries can be read before the decision and would give it away.
 
 After that, as the owner decides: the United Kingdom, China or India; aims for a country (plan 13, section 3).
 

@@ -8,33 +8,31 @@ events:
     requires: { flag: soviet_union_dissolved }
     title: 'The richest man in Russia'
     summary: >-
-      Mikhail Khodorkovsky owns the oil company Yukos and is the richest man in Russia. He gives money to
+      Mikhail Khodorkovsky heads the oil company Yukos, is its largest owner and the richest man in Russia. He gives money to
       opposition parties and is negotiating with American companies about selling them a share. Prosecutors
       want to arrest him. Russia's president must decide how much power money may have.
     context:
       whyNow: >-
         In December a new parliament will be elected. In February Khodorkovsky contradicted the president in
-        front of cameras and spoke of corruption in the state. Oil is becoming dearer every month, and in
-        the Kremlin people from the secret service ask why it should belong to so few.
-      actors: ['Mikhail Khodorkovsky', 'the president''s men from the secret service', 'the voters']
+        front of cameras and spoke of corruption in the state. Oil brings in more than in the nineties, and in the Kremlin some ask why it should belong to so few.
+      actors: ['Mikhail Khodorkovsky', 'the president''s advisers', 'the voters']
       background: >-
         In the nineties a handful of men got the best state companies for a fraction of their value,
-        Khodorkovsky among them. Most Russians became poor in those years, and most of them would not mind
-        seeing one of these men in prison. Yukos has since become the best run company in the country and
-        pays taxes, though many ask whether enough.
+        Khodorkovsky among them. Many Russians became poor in those years, and many of them would not mind
+        seeing one of these men in prison. Yukos has since become one of the largest and most successful companies in the country and pays taxes, though many ask whether enough.
     historiansDebate: >-
-      Was it justice or robbery? Courts in Russia found him guilty of fraud and tax evasion. A court of
-      arbitration in The Hague found that the state had wanted to destroy the company and remove him from
-      politics. That he had come by his wealth honestly was claimed by few. That others who had done the
-      same were left in peace is not disputed.
+      Was it justice or robbery? Courts in Russia found him guilty of fraud, tax evasion and embezzlement.
+      Arbitrators in The Hague found that the state had wanted to destroy the company and remove him from
+      politics; Russia fought their award in court for years. The European Court of Human Rights found that
+      Russia had violated his rights, but did not find it proved that the case was political. Critics said
+      that others had got rich in the same way and were not put on trial.
     before: [yeltsin_successor_1999, shock_therapy_1992]
     inShort: 'In October 2003 Russia arrested Mikhail Khodorkovsky, its richest man, who had given money to the opposition. His oil company Yukos was broken up, and most of it went to the state. He was in prison for ten years.'
     whatHappened: >-
       On 25 October 2003 masked men arrested Khodorkovsky on his aircraft in Siberia. President Vladimir
       Putin said that the courts must decide. Yukos was presented with tax bills of 27 billion dollars and
       broken up; the best part went to the state company Rosneft. Khodorkovsky was sentenced in 2005 and
-      again in 2010. Putin pardoned him in December 2013. The other rich men stayed out of politics from
-      then on.
+      again in 2010. Putin pardoned him in December 2013. Many had seen the arrest as a warning to other rich men to keep out of politics.
     sources:
       - citation: 'Wikipedia, "Mikhail Khodorkovsky"'
         url: https://en.wikipedia.org/wiki/Mikhail_Khodorkovsky
@@ -43,18 +41,17 @@ events:
         url: https://en.wikipedia.org/wiki/Yukos
         accessed: 2026-12-25
     codexLinks: [vladimir_putin]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: arrest_him
         label: 'Arrest him'
-        description: 'Let the prosecutors work. The others will understand it without an explanation.'
+        description: 'The law is the same for the rich, and nobody may buy a parliament. The others will understand.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what happened under Putin.'
         outcomeText: >-
           The aircraft is surrounded while it is being refuelled. In the courtroom he sits in a cage and
-          reads. The stock exchange falls for a week. In the villas outside Moscow they stop giving
-          interviews. In the opinion polls the president gains four points.
+          reads. The shares of Yukos fall. In the villas outside Moscow they stop giving interviews.
         effects: { SUN.stability: 2, SUN.economy: -1, SUN.freedom: -3 }
         setFlags: [khodorkovsky_arrested]
       - id: tax_them_all
@@ -64,7 +61,7 @@ events:
         plausibilityNote: 'Economists and politicians proposed a tax of this kind, on the British model.'
         outcomeText: >-
           The bills come in the same week, and there is one for the president's friends as well. It takes
-          them longest to pay. Pensions are doubled. Khodorkovsky pays, sells a third to the Americans and
+          them longest to pay. Pensions are doubled. Three companies stop paying wages for a month and blame the Kremlin. Khodorkovsky pays, sells a third to the Americans and
           goes on financing the opposition, which gets into parliament. There are laws now with names on
           both sides of the vote.
         effects: { SUN.economy: 4, SUN.stability: -4, SUN.freedom: 6, relations.SUN:USA: 5 }
@@ -78,7 +75,7 @@ events:
           He comes to the Kremlin without a tie. For two years the ministries work with computers and the
           pipelines with Americans. He finds that power has no quarterly reports. In 2005 he resigns, with a
           list of names, and the newspapers print it. Half of those on it are still in office a year later.
-        effects: { SUN.economy: 5, SUN.stability: -3, SUN.freedom: 2, relations.SUN:USA: 9 }
+        effects: { SUN.economy: 2, SUN.stability: -3, SUN.freedom: 2, relations.SUN:USA: 9 }
         setFlags: [khodorkovsky_minister]
 
   - id: after_beslan_2004
@@ -86,35 +83,33 @@ events:
     window: { from: 2004-09, to: 2004-09 }
     location: { point: [44.54, 43.18] }
     decider: SUN
-    requires: { all: [{ flag: soviet_union_dissolved }, { flag: chechnya_war }] }
+    requires: { all: [{ all: [{ flag: soviet_union_dissolved }, { flag: chechnya_war }] }, { flag: putin_president }] }
     title: 'After Beslan'
     summary: >-
       On the first day of school terrorists took more than 1,100 people hostage in a school in Beslan in the
       Caucasus, most of them children. They demanded that Russia leave Chechnya. On the third day it ended
-      in explosions, fire and shooting. More than 330 hostages are dead, more than half of them children.
+      in explosions, fire and shooting. More than 330 people are dead, more than half of them children.
       Russia's president must decide what follows.
     context:
       whyNow: >-
         Parents are asking why tanks and flame-throwers were used while children were inside, and why
         officials gave a false number of hostages. Behind the attack stands the Chechen commander Shamil
-        Basayev. In the same month women with bombs blew up two aircraft, with 90 people on board.
+        Basayev. A week before the attack bombs destroyed two aircraft with 90 people on board, and Basayev's people are suspected.
       actors: ['the mothers of Beslan', 'Shamil Basayev', 'Aslan Maskhadov', 'the governors']
       background: >-
         Russia has been fighting in Chechnya for the second time since 1999. Tens of thousands of civilians
-        have been killed there, and thousands have disappeared. A more moderate leader, Aslan Maskhadov, has
-        condemned the attack and offers talks. In the villages of the Caucasus there is hardly any work, and
+        have been killed there, and thousands have disappeared. A more moderate leader, Aslan Maskhadov, has condemned the attack and offers talks. Moscow says that he had a part in it. In the villages of the Caucasus there is hardly any work, and
         the police are feared.
     historiansDebate: >-
       Could more children have been saved? The European Court of Human Rights ruled in 2017 that the
-      authorities had had warnings and had used weapons that were too heavy. The state blames the terrorists
-      alone. What the election of governors had to do with it was asked at the time, also by people who
+      authorities had had warnings and had used weapons that were too heavy. The Russian government rejected the judgment. What the election of governors had to do with it was asked at the time, also by people who
       supported the war.
     before: [chechnya_1994, yeltsin_successor_1999]
     inShort: 'In September 2004 terrorists seized a school in Beslan in the Caucasus; 334 people were killed, 186 of them children. President Putin then abolished the election of Russia''s governors.'
     whatHappened: >-
       Ten days later President Putin announced that governors would no longer be elected but proposed by
       him, and that the electoral law would be changed. Terrorists wanted to tear the country apart, he
-      said, and it needed a strong state. A commission of parliament cleared the authorities. Maskhadov was
+      said, and it needed a strong state. A commission of parliament criticised poor security and the false number of hostages, but blamed the attackers for the bloodshed and called the use of flame-throwers justified. Maskhadov was
       killed in March 2005, and Basayev in July 2006. The mothers of Beslan went on asking.
     sources:
       - citation: 'Wikipedia, "Beslan school siege"'
@@ -124,7 +119,7 @@ events:
         url: https://en.wikipedia.org/wiki/Second_Chechen_War
         accessed: 2026-12-25
     codexLinks: [vladimir_putin]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: one_hand
         label: 'One hand for the whole country'
@@ -133,9 +128,8 @@ events:
         plausibility: real
         plausibilityNote: 'This is what Putin did.'
         outcomeText: >-
-          The governors hear of it at a meeting and applaud. In Beslan there are toys and water bottles on
-          the graves, because the children had been thirsty. The commission asks questions that have been
-          submitted to it. In Moscow people say that at least somebody is in charge.
+          The governors hear of it at a meeting, and most of them praise it. In Beslan there are toys and water bottles on
+          the graves, because the children had been thirsty. In Moscow people say that at least somebody is in charge.
         effects: { SUN.stability: 3, SUN.freedom: -4 }
         setFlags: [russian_governors_appointed]
       - id: ask_what_went_wrong
@@ -147,7 +141,7 @@ events:
           It lasts for eleven months, on television, every Thursday. Generals read from notes and are
           interrupted. A minister resigns, and then the head of the secret service. The number of the dead
           for whom the state itself was responsible is written into a report. After the next attack, in
-          2006, the police negotiate for nine days, and all the hostages live.
+          2006, the police negotiate for nine days. Most of the hostages live, and eleven do not.
         effects: { SUN.stability: -7, SUN.freedom: 6, SUN.military: -1 }
         setFlags: [beslan_inquiry]
       - id: talk_to_maskhadov
@@ -178,7 +172,7 @@ events:
         text: 'Until last summer Khodorkovsky was the minister responsible for the pipelines. He left behind a price list that is the same for everyone. It is lying on the table, and nobody wants to have put it there.'
     context:
       whyNow: >-
-        It is the coldest week of the winter. Four fifths of the gas that Russia sells to Western Europe
+        It is the middle of winter. Four fifths of the gas that Russia sells to Western Europe
         flows through Ukraine. Kiev offers to raise the price step by step. The company Gazprom belongs to
         the state, and its chairman sits in the government.
       actors: ['Alexei Miller of Gazprom', 'Viktor Yushchenko', 'the customers in Western Europe']
@@ -188,15 +182,13 @@ events:
         and has sometimes taken gas that was meant for others. Some people in both countries have grown rich
         in between.
     historiansDebate: >-
-      Business or punishment? Moscow said that nobody has to sell cheaply for ever. Critics noticed that the
-      price rose fastest for those who had turned away. In Western Europe the winter of 2006 was the first
+      Business or punishment? Moscow said that nobody has to sell cheaply for ever. Critics noticed that the price rose fastest for those who had turned away. The price for Ukraine also rose in 2007, when a government friendlier to Moscow was in office. In Western Europe the winter of 2006 was the first
       in which people looked up where their heating came from.
     before: [ukraine_2004]
     inShort: 'On 1 January 2006 Russia cut off Ukraine''s gas for three days in a quarrel over the price. Less gas arrived in Western Europe as well. In January 2009 it happened again.'
     whatHappened: >-
       On 1 January 2006 Gazprom cut off Ukraine's gas. Within a day less arrived in Hungary, Austria, France
-      and Italy too. On 4 January there was an agreement: 95 dollars, through a middleman whose owners were
-      at first unknown. In January 2009 the tap was closed again, for almost two weeks. Russia built
+      and Italy too. On 4 January there was an agreement: 95 dollars, through a middleman, half of which belonged to Gazprom; who owned the other half was not known at first. In January 2009 Ukraine was cut off for almost three weeks, and much of Europe for almost two. Russia built
       pipelines around Ukraine, and Western Europe went on buying.
     sources:
       - citation: 'Wikipedia, "Gazprom"'
@@ -206,7 +198,7 @@ events:
         url: https://en.wikipedia.org/wiki/Russia%E2%80%93Ukraine_gas_disputes
         accessed: 2026-12-25
     codexLinks: [vladimir_putin, viktor_yushchenko]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: close_the_tap
         label: 'Close the tap'
@@ -238,9 +230,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Moscow had wanted this since the nineties; Ukraine''s parliament had forbidden it.'
         outcomeText: >-
-          Yushchenko signs at three in the morning, and his prime minister, Yulia Tymoshenko, calls it the
-          sale of the country. The government falls in March. The gas flows, cheap and in both directions of
-          the money. The furnaces in the Donbas stay old. Every second engineer on the pipeline now has a
+          Yushchenko signs at three in the morning, and Yulia Tymoshenko, whom he dismissed as prime minister in September, calls it the sale of the country. The government falls in March. The gas flows, and it is cheap. The furnaces in the Donbas stay old. Every second engineer on the pipeline now has a
           second telephone.
         effects: { relations.SUN:UKR: 4, UKR.stability: -8, UKR.economy: 3, SUN.economy: -1, relations.DEU:SUN: 2 }
         setFlags: [ukraine_pipes_shared]
@@ -262,27 +252,22 @@ events:
         text: 'Since 2006 Chechnya has governed itself, by treaty. In Moscow the generals say that one gives away nothing more in the mountains. Others say that it has been quiet there for two years.'
     context:
       whyNow: >-
-        There has been shooting for a week, and Ossetian militias have fired on Georgian villages. It is the
-        night of the opening of the Olympic Games in Beijing. President Mikheil Saakashvili wants to take Georgia into the West, and has American advisers and a new army.
-      actors: ['Dmitry Medvedev', 'Vladimir Putin', 'Mikheil Saakashvili', 'the people of Tskhinvali']
+        There has been shooting for a week, and Ossetian militias have fired on Georgian villages. It is the day on which the Olympic Games open in Beijing. President Mikheil Saakashvili wants to take Georgia into the West, and has American advisers and a new army.
+      actors: ['the leadership in Moscow', 'the generals', 'Mikheil Saakashvili', 'the people of Tskhinvali']
       background: >-
         South Ossetia and Abkhazia broke away in wars at the beginning of the nineties; more than 200,000
         Georgians were driven out of Abkhazia. Russia has given most of the people there its passports and
-        pays their pensions. In February the West recognised Kosovo against Moscow's will. Russian troops
+        pays their pensions. Moscow warns that borders which are moved in one place can be moved in another. Russian troops
         held a manoeuvre close by in July.
     historiansDebate: >-
       Who began it? An inquiry for the European Union found that open fighting began with Georgia's attack,
-      that Russia had provoked for years, and that its answer went far beyond defence. Moscow spoke of
-      genocide; the inquiry found no proof of it, but found that Georgian villages in South Ossetia had been
-      burned down afterwards by Ossetians.
+      that Russia had provoked for years, and that its answer went far beyond defence. Georgia says that Russian troops had come through the tunnel before its attack. Moscow denies it. Moscow spoke of genocide; the inquiry found no proof of it. It did find that Georgians had been driven out of South Ossetia by ethnic cleansing, and that Ossetians had burned down their villages.
     before: [ukraine_gas_2006, kosovo_2008, bucharest_2008]
-    inShort: 'In August 2008 Russia answered Georgia''s attack on the breakaway region of South Ossetia with an invasion of Georgia. After five days there was a ceasefire. Russia recognised two regions of Georgia as states and has kept troops there.'
+    inShort: 'In August 2008, after Georgia had attacked the breakaway region of South Ossetia, Russian troops drove its army back and marched on into Georgia. Hundreds of people were killed, and 192,000 fled.'
     whatHappened: >-
-      On 8 August 2008 Russian troops drove the Georgians out of South Ossetia and then advanced into
-      Georgia itself, as far as Gori. A second front was opened from Abkhazia. On 12 August Nicolas Sarkozy
-      brokered a ceasefire. About 850 people had been killed, and 192,000 had fled; tens of thousands of
-      Georgians could not return. On 26 August Moscow recognised both regions as states. Hardly any other
-      country did.
+      From 8 August 2008 on Russian troops drove the Georgians out of South Ossetia and advanced into
+      Georgia itself. A second front was opened from Abkhazia. They took the town of Gori. About 850 people were killed, and 192,000 fled; tens of thousands of
+      Georgians could not return.
     sources:
       - citation: 'Wikipedia, "Russo-Georgian War"'
         url: https://en.wikipedia.org/wiki/Russo-Georgian_War
@@ -290,8 +275,8 @@ events:
       - citation: 'The White House, "President Bush Discusses Situation in Georgia", 11 August 2008'
         url: https://georgewbush-whitehouse.archives.gov/news/releases/2008/08/20080811-1.html
         accessed: 2026-12-25
-    codexLinks: [vladimir_putin, mikheil_saakashvili, nicolas_sarkozy]
-    review: { status: draft }
+    codexLinks: [vladimir_putin, mikheil_saakashvili]
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: march_on
         label: 'Through the tunnel, and on'
@@ -301,9 +286,7 @@ events:
         plausibilityNote: 'This is what Moscow did.'
         outcomeText: >-
           The columns come out of the tunnel and jam on the narrow road. After two days the Georgians are
-          running. The tanks drive on, past the border posts, to Gori. Behind them Ossetian militias go from
-          house to house in the Georgian villages. In the hall in Beijing two presidents sit five seats
-          apart and talk.
+          running. The tanks drive on, past the border posts, to Gori. Behind them Ossetian militias go from house to house in the Georgian villages. Hundreds of people are dead, Georgians, Ossetians and Russians. In Beijing, where the Games have opened, Russians and Americans have already talked about it.
         effects: { relations.GEO:SUN: -10, SUN.military: 0 }
         setFlags: [russia_marched_into_georgia]
       - id: stop_at_the_line
@@ -316,11 +299,11 @@ events:
           officers cannot believe it. Three hundred people are dead. Moscow calls the Security Council and
           for once has little to explain. In Tbilisi the opposition asks Saakashvili who gave the order, and
           he is gone by the spring.
-        effects: { relations.GEO:SUN: -4, relations.SUN:USA: 4, relations.DEU:SUN: 6, SUN.stability: -1, world.tension: -2 }
+        effects: { relations.GEO:SUN: -4, relations.SUN:USA: 4, relations.DEU:SUN: 6, SUN.stability: -1, GEO.stability: -5, world.tension: -2 }
         setFlags: [russia_stopped_at_the_line]
       - id: not_through_the_tunnel
         label: 'Not through the tunnel'
-        description: 'Evacuate the peacekeepers, call the Security Council, and close the air above Georgia by treaty and not by force.'
+        description: 'Bring out the peacekeepers, call the Security Council, and ask it for blue helmets.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
@@ -347,24 +330,29 @@ events:
         Gaddafi has said that he will go from house to house. The text allows "all necessary measures" to
         protect civilians, except an occupation. Moscow sells Libya weapons and is building a railway there.
         In the leadership they do not all think alike.
-      actors: ['the ambassador Vitaly Churkin', 'Muammar Gaddafi', 'the people of Benghazi']
+      actors: ['Moscow''s ambassador at the UN', 'Muammar Gaddafi', 'the people of Benghazi']
       background: >-
-        Moscow distrusts wars that are fought in the name of human rights, and points to what became of others. Gaddafi has
-        ruled since 1969. In 1996 his guards shot about 1,200 prisoners in Tripoli in a single day. This
-        spring the rulers of Tunisia and Egypt have fallen.
+        Moscow distrusts wars that are fought in the name of human rights, and says that they end with a new government and not with peace. Gaddafi has
+        ruled since 1969. In 1996 his guards shot about 1,270 prisoners in Tripoli, by the estimate of Human Rights Watch. In January the ruler of Tunisia fell, and since then crowds have filled squares all over the Arab world.
     historiansDebate: >-
-      Was Moscow deceived? The resolution spoke of the protection of civilians, and it ended with Gaddafi's
-      fall. The Western powers say that civilians could not be protected otherwise. Moscow has referred to
-      it ever since, above all when it blocked resolutions on Syria.
+      Why did Moscow not use its veto? Some point to the request of the Arab League, others to President
+      Medvedev's wish for better relations with the West. In Moscow it was disputed from the first day.
     before: [tahrir_2011, kosovo_1999]
-    inShort: 'In March 2011 Russia abstained in the Security Council and so let the bombing of Libya go ahead. Gaddafi was overthrown and killed. Afterwards Moscow vetoed resolutions on the war in Syria.'
+    inShort: 'On 17 March 2011 Russia abstained in the Security Council. So a resolution passed that allowed force to protect civilians in Libya. In Moscow the president and the prime minister disagreed about it in public.'
     whatHappened: >-
       On 17 March 2011 Russia abstained, together with China, India, Brazil and Germany, and the resolution
       was passed. Prime Minister Putin compared it to a medieval call to a crusade, and President Medvedev
-      rebuked him in public. NATO's air war lasted for seven months. Gaddafi was killed in October. Libya
-      fell into the hands of militias. From October on Russia and China vetoed every resolution against
-      Syria's government.
+      rebuked him in public.
     sources:
+      - citation: 'The Moscow Times, "Fired Libya Envoy Criticizes Betrayal", 24 March 2011 (summary read)'
+        url: https://www.themoscowtimes.com/2011/03/24/fired-libya-envoy-criticizes-betrayal
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Abu Salim prison"'
+        url: https://en.wikipedia.org/wiki/Abu_Salim_prison
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "International reactions to the 2011 military intervention in Libya"'
+        url: https://en.wikipedia.org/wiki/International_reactions_to_the_2011_military_intervention_in_Libya
+        accessed: 2026-12-25
       - citation: 'Wikipedia, "United Nations Security Council Resolution 1973"'
         url: https://en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_1973
         accessed: 2026-12-25
@@ -375,7 +363,7 @@ events:
         url: https://en.wikipedia.org/wiki/Dmitry_Medvedev
         accessed: 2026-12-25
     codexLinks: [vladimir_putin, muammar_gaddafi, un_security_council]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: abstain_2011
         label: 'Abstain'
@@ -385,15 +373,14 @@ events:
         plausibilityNote: 'This is what Russia did.'
         outcomeText: >-
           The ambassador raises his hand at the third question, and four others with him. In Benghazi people
-          fire into the air for joy. In Moscow two men who usually speak with one voice speak with two for a
-          day. Then it is agreed that there had been a misunderstanding.
+          fire into the air for joy. In Moscow the leadership speaks with two voices for a day. Then it is agreed that there had been a misunderstanding.
         effects: { relations.SUN:USA: 2, SUN.stability: -1 }
         setFlags: [moscow_abstained_libya]
       - id: veto_2011
         label: 'Veto'
         description: 'No blank cheque. Whoever wants to bomb may do it without our name.'
         plausibility: speculative
-        plausibilityNote: 'Russia''s ambassador in Tripoli called for it; he was dismissed.'
+        plausibilityNote: 'Speculative. The Russian ambassador in Tripoli was dismissed around the time of the vote; newspapers wrote that he had criticised Moscow''s course.'
         outcomeText: >-
           The hall is silent for a moment, and then very loud. In Benghazi they can hear the guns while they
           watch it on television. Washington and Paris now have to decide whether they need a hand from
@@ -406,10 +393,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative.'
         outcomeText: >-
-          Paris calls it impossible, and Washington calls it interesting. After thirty hours there is a room
-          in Naples with five telephones. The columns before Benghazi are hit. The palace in Tripoli is not,
-          because a colonel from Ryazan has put his hand on the map. The war goes on longer and more
-          carefully. Nobody is quite content, and nobody can say that he had not known.
+          Paris calls it impossible, and Washington calls it interesting. After thirty hours of argument the sentence is in the text: targets are chosen by officers of the Council, and Russian ones are among them. The resolution is passed. In Naples a room is made ready. Whether it is used depends on who sends aircraft.
         effects: { relations.SUN:USA: 9, relations.FRA:SUN: 5, SUN.stability: -2, world.tension: -3 }
         setFlags: [moscow_joined_libya]
 
@@ -428,19 +412,18 @@ events:
       - if: { flag: russia_taxed_the_rich_2003 }
         text: 'There has been a real opposition in parliament since 2003, because nobody arrested the man who paid for it. It has a candidate, and even a chance.'
       - if: { flag: beslan_inquiry }
-        text: 'In 2005 mothers from Beslan questioned generals on television. Since then questions in Russia have been known to have answers. The two men who are to decide about the presidency have been asked for theirs.'
+        text: 'In 2005 mothers from Beslan questioned generals on television. Since then people in Russia have expected answers. The two men who are to decide about the presidency have been asked for theirs.'
       - if: { flag: russia_stayed_out_of_georgia }
-        text: 'In 2008 Moscow left South Ossetia to the UN. The generals have not forgiven it to this day, and one of the two men who are to be president likes to be reminded of it less than the other.'
+        text: 'In 2008 Moscow left South Ossetia to the UN. The generals have not forgiven it to this day, and each of the two men says that it was the other''s idea.'
     context:
       whyNow: >-
-        Medvedev has spoken of freedom, courts and computers, and has changed little. The term has been
+        Medvedev has spoken of freedom, courts and computers, and critics say that he has changed little. The term has been
         extended to six years. Oil is expensive, and most Russians are better off than ever. In Moscow and
-        Petersburg many of those who are doing well have begun to be bored with being ruled.
+        Petersburg many of those who are doing well want a say.
       actors: ['Vladimir Putin', 'Dmitry Medvedev', 'the party congress', 'the voters']
       background: >-
-        Since 1999 there has not been an election in which the result was open. The large television
-        stations belong to the state or to its friends. Journalists such as Anna Politkovskaya have been
-        murdered. Under Putin wages have risen many times over, and he is popular.
+        Since 2000 nobody has doubted before a presidential election who would win it. The large television
+        stations belong to the state or to its friends. Journalists have been murdered, among them Anna Politkovskaya in 2006; who ordered it has not been established. Wages have risen strongly under Putin, and he is popular.
     historiansDebate: >-
       Had it been agreed from the beginning? Both said so. Some of Medvedev's people had really hoped for a
       second term. Whether another president would have governed another Russia is one of the great
@@ -449,9 +432,7 @@ events:
     inShort: 'In September 2011 Vladimir Putin announced that he would become president again and change places with Dmitry Medvedev. Tens of thousands protested in the winter. Putin was elected in March 2012.'
     whatHappened: >-
       On 24 September 2011 Medvedev proposed that Putin be president again, and Putin that Medvedev be prime
-      minister. Both said that this had been agreed long ago. After a rigged parliamentary election in
-      December tens of thousands demonstrated in Moscow, more than at any time since the nineties. In March
-      2012 Putin was elected with 63.6 per cent. In May demonstrators and police clashed, and laws against
+      minister. Both said that this had been agreed long ago. After a parliamentary election in December, in which observers and the opposition reported fraud, tens of thousands demonstrated in Moscow, more than at any time since the nineties. In March 2012 Putin was elected with 63.6 per cent; observers criticised the count in almost a third of the polling stations that they visited. In May demonstrators and police clashed, and laws against
       protest followed. Putin has governed ever since.
     sources:
       - citation: 'Wikipedia, "Dmitry Medvedev"'
@@ -464,7 +445,7 @@ events:
         url: https://en.wikipedia.org/wiki/2012_Russian_presidential_election
         accessed: 2026-12-25
     codexLinks: [vladimir_putin]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: change_places
         label: 'Change places'
@@ -473,8 +454,7 @@ events:
         plausibility: real
         plausibilityNote: 'This is what the two announced.'
         outcomeText: >-
-          The hall applauds for eleven minutes. Then it does the sum: two times six years, and how old one
-          will be by then. On the way out some delegates telephone their brokers. In the evening jokes go
+          The hall stands up and applauds. Then people do the sum: two terms of six years, and how old they will be at the end. On the way out some delegates telephone their brokers. In the evening jokes go
           round on the internet, and somebody books a square for December.
         effects: { SUN.stability: -1, SUN.freedom: -1 }
         setFlags: [putin_returned_2012]
@@ -509,12 +489,11 @@ events:
     window: { from: 2008-08, to: 2008-08 }
     location: { country: GEO, point: [44.8, 41.72] }
     decider: USA
-    requires: { all: [{ flag: soviet_union_dissolved }, { not: { flag: russia_marched_into_georgia } }] }
+    requires: { all: [{ all: [{ flag: soviet_union_dissolved }, { not: { flag: russia_marched_into_georgia } }] }, { flag: nato_founded }] }
     title: 'A friend with a small war'
     summary: >-
       Georgia has attacked South Ossetia, and Russia has not marched into Georgia for it. President Mikheil
-      Saakashvili asks America for praise, and for NATO. In New York the Security Council is discussing who
-      is to keep the two sides apart. President Bush must decide what he tells his friend.
+      Saakashvili asks America for praise, and for NATO. In New York the Security Council is discussing what comes next. President Bush must decide what he tells his friend.
     inYourWorld:
       - if: { flag: russia_stopped_at_the_line }
         text: 'Russian tanks threw the Georgians out of Tskhinvali and stopped at the last Ossetian house. They are still standing there.'
@@ -523,13 +502,10 @@ events:
     context:
       whyNow: >-
         Several hundred people are dead, Ossetians and Georgians. Villages of both peoples have been burned.
-        In Moscow the generals are furious. American officers trained Georgia's army, and 2,000 Georgian
-        soldiers were in Iraq until last week.
+        In Moscow the generals are furious. American officers trained Georgia's army.
       actors: ['George W. Bush', 'Mikheil Saakashvili', 'Condoleezza Rice']
     historiansDebate: >-
-      This is a speculative variant. In real history Saakashvili's friends in Washington say that they had
-      warned him, and he says that he had heard something else. The inquiry for the European Union found
-      that no explicit promise had been made to him.
+      This is a speculative variant. In real history American diplomats say that they had warned Georgia against a war. Critics say that the signals from Washington were mixed.
     whatHappened: >-
       This did not happen. Russian troops drove the Georgians out of South Ossetia and advanced into Georgia
       itself. America flew Georgia's soldiers home from Iraq and sent aid, and France brokered a ceasefire.
@@ -540,7 +516,7 @@ events:
       - citation: 'The White House, "President Bush Discusses Situation in Georgia", 11 August 2008'
         url: https://georgewbush-whitehouse.archives.gov/news/releases/2008/08/20080811-1.html
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: monitors_from_both
         label: 'Monitors from both sides'
@@ -560,7 +536,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
-          Paris and Berlin say no, louder than in the spring. Washington signs a treaty with Georgia alone.
+          Paris and Berlin say no, loudly. Washington signs a treaty with Georgia alone.
           A radar is put up on a hill, and from there one sees far into Russia. In Moscow those who had held
           the army back lose their posts. Saakashvili names a square after Bush.
         effects: { relations.GEO:USA: 15, relations.SUN:USA: -18, relations.DEU:USA: -6, GEO.military: 3, world.tension: 7 }

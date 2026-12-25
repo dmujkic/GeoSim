@@ -156,7 +156,7 @@ events:
         setFlags: [ethiopia_fed_both_1984]
       - id: stop_the_war_first
         label: 'Only with a ceasefire'
-        description: 'Food for everybody, as soon as the guns are silent for a hundred days. Moscow is to see to it.'
+        description: 'Food for everybody, as soon as the guns are silent for a hundred days. Whoever sends Mengistu weapons is to see to it.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow was Mengistu''s supplier of weapons.'
         outcomeText: >-
@@ -165,6 +165,11 @@ events:
           war goes on. Both sides are better fed.
         effects: { GBR.stability: -4, relations.GBR:SUN: 6, world.tension: -2 }
         setFlags: [ethiopia_truce_1984]
+        branches:
+          - if: { not: { flag: soviet_airlift_ethiopia } }
+            outcomeText: >-
+              It takes five weeks until those who sell him weapons press him. During these weeks tens of thousands die. Then a hundred quiet days follow, and the food reaches both sides of the front. On the hundred and first day the war goes on. Both sides are better fed.
+            effects: { relations.GBR:SUN: -6 }
 
   - id: bhopal_1985
     type: anchor

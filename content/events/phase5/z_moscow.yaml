@@ -5,8 +5,8 @@ events:
     window: { from: 1973-10, to: 1973-10 }
     location: { point: [32.55, 29.97] }
     decider: SUN
-    requires: { flag: yom_kippur_war }
-    title: 'A letter in the night'
+    requires: { flag: yom_kippur_airlift }
+    title: 'The surrounded army'
     summary: >-
       Israel's army has crossed the Suez Canal and surrounded a whole Egyptian army, although the Security
       Council has ordered a ceasefire. President Sadat is asking Moscow and Washington to send soldiers.
@@ -23,14 +23,12 @@ events:
         weapons from outside. In Moscow they had learned of the attack only shortly before.
     historiansDebate: >-
       Would the Soviet divisions have come? Most Russian witnesses say no, and that the letter was meant to
-      press Washington to hold Israel back. In Washington some took it seriously, and others were glad of a
-      chance to look strong. Papers that could settle it are still closed.
+      press Washington to hold Israel back. Papers that could settle it are still closed.
     before: [yom_kippur_airlift]
-    inShort: 'In October 1973 Brezhnev threatened to send Soviet troops to Egypt, because Israel went on advancing after a ceasefire. Washington raised its nuclear alert. Moscow sent no troops, and UN soldiers separated the armies.'
+    inShort: 'In October 1973 Israel''s army went on advancing in Egypt after a ceasefire. Brezhnev wrote to Nixon that both powers should send troops, and that otherwise the Soviet Union might act alone.'
     whatHappened: >-
       On the evening of 24 October Brezhnev wrote to Nixon that they should send troops together, and that
-      otherwise the Soviet Union would have to consider acting alone. Soviet troops were not sent. About 2,700 Israelis and between 10,000 and 16,000 Egyptians and Syrians had been
-      killed, by most estimates.
+      otherwise the Soviet Union would have to consider acting alone. About 2,700 Israelis and between 8,000 and 18,500 Egyptians and Syrians had been killed; Egypt and Syria never published figures.
     sources:
       - citation: 'Foreign Relations of the United States, 1969–1976, Volume XXV, "Arab-Israeli Crisis and War, 1973"'
         url: https://history.state.gov/historicaldocuments/frus1969-76v25
@@ -42,7 +40,7 @@ events:
         url: https://en.wikipedia.org/wiki/Yom_Kippur_War
         accessed: 2026-12-25
     codexLinks: [leonid_brezhnev, anwar_sadat, henry_kissinger]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: together_or_alone
         label: 'Together, or else alone'
@@ -51,7 +49,7 @@ events:
         plausibility: real
         plausibilityNote: 'This is what Brezhnev did.'
         outcomeText: >-
-          The letter is read out over the telephone at half past nine in the evening, slowly. The last sentence but one contains the word "unilaterally". In Moscow they have argued for an hour about whether it should. In Washington lights go on.
+          The letter is read out over the telephone at half past nine in the evening, slowly. One sentence contains the word "unilaterally". The letter ends by asking for an immediate and clear reply. In Washington lights go on.
         effects: { relations.SUN:USA: -3, world.tension: 1 }
         setFlags: [soviet_letter_1973]
       - id: fly_them_in
@@ -86,19 +84,15 @@ events:
     title: 'The writer'
     summary: >-
       Alexander Solzhenitsyn has written a history of the Soviet camps, in secret, from his own years there
-      and the accounts of 227 others. It has just appeared in Paris. The whole world is reading it, except
-      the Soviet Union. The Politburo must decide what to do with its author.
+      and the accounts of 227 others. It has just appeared in Paris. Newspapers and radio stations in the West are full of it. In the Soviet Union it is banned. The Politburo must decide what to do with its author.
     context:
       whyNow: >-
-        The secret police found one copy of the manuscript, and the woman who had led them to it hanged
-        herself. Solzhenitsyn then had the book printed abroad. He lives in Moscow, receives foreign
+        The secret police questioned a woman who had typed the manuscript. After five days she told them where a copy was. Soon afterwards she was found hanged. Solzhenitsyn then had the book printed abroad. He lives in Moscow, receives foreign
         journalists and has said that he is ready for anything. He won the Nobel Prize in 1970.
       actors: ['Alexander Solzhenitsyn', 'Yuri Andropov', 'Leonid Brezhnev']
       background: >-
         He was an artillery officer in the war and spent eight years in camps and prisons for a remark about
-        Stalin in a letter. Millions of people went through these camps. Officially there is a sentence
-        about "violations of the law". Moscow is negotiating with the West about borders, trade and
-        missiles.
+        Stalin in a letter. Millions of people went through these camps. The state has never published how many. Moscow is negotiating with the West about borders, trade and weapons.
     historiansDebate: >-
       Did the book weaken the Soviet Union? In the West many who had believed in it stopped doing so. At
       home it passed from hand to hand, copied on typewriters. Some Russians honour him, others hold his
@@ -107,8 +101,7 @@ events:
     whatHappened: >-
       In the Politburo some wanted to send him to Siberia. Yuri Andropov, the head of the secret police, had
       found a country that would take him. On 12 February 1974 Solzhenitsyn was arrested, deprived of his
-      citizenship and flown to West Germany the next day. He lived in America until 1994 and then returned
-      to Russia. The Gulag Archipelago was printed in the Soviet Union in 1989.
+      citizenship and flown to West Germany the next day. He lived in Switzerland and from 1976 in America, and returned to Russia in 1994. The Gulag Archipelago was printed in the Soviet Union in 1989.
     sources:
       - citation: 'Wikipedia, "Aleksandr Solzhenitsyn"'
         url: https://en.wikipedia.org/wiki/Aleksandr_Solzhenitsyn
@@ -119,8 +112,8 @@ events:
       - citation: 'Foreign Relations of the United States, 1969–1976, Volume XV, Soviet Union'
         url: https://history.state.gov/historicaldocuments/frus1969-76v15
         accessed: 2026-12-25
-    codexLinks: [leonid_brezhnev, yuri_andropov]
-    review: { status: draft }
+    codexLinks: [alexander_solzhenitsyn, leonid_brezhnev, yuri_andropov]
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: put_him_on_a_plane
         label: 'Put him on an aircraft'
@@ -129,8 +122,7 @@ events:
         plausibility: real
         plausibilityNote: 'This is what the Politburo decided.'
         outcomeText: >-
-          He is given a new suit and a fur hat, and learns only over the clouds that he is not being flown
-          to a camp. In Frankfurt a crowd is waiting. His books are taken out of the libraries at night and
+          He is given a new suit and a fur hat, and is told that he is no longer a Soviet citizen. Nobody tells him where the aircraft is going. He reads it on the airport building: Frankfurt. His books are taken out of the libraries at night and
           entered in a list. The typewriters go on working.
         effects: { relations.SUN:USA: -1, SUN.freedom: 0 }
         setFlags: [solzhenitsyn_expelled]
@@ -164,7 +156,7 @@ events:
     window: { from: 1975-11, to: 1975-11 }
     location: { point: [13.25, -8.82] }
     decider: SUN
-    requires: { any: [{ flag: cubans_in_angola }, { flag: angola_stayed_out }] }
+    requires: { all: [{ any: [{ flag: cubans_in_angola }, { flag: angola_stayed_out }] }, { flag: castro_cuba }, { not: { flag: cuba_treaty_1961 } }] }
     title: 'Castro has not asked'
     summary: >-
       Fidel Castro has sent soldiers to Angola, in old propeller aircraft and on cargo ships, and told
@@ -177,23 +169,20 @@ events:
     context:
       whyNow: >-
         Portugal hands the country over on 11 November. Three movements want it, and all of them get weapons
-        from abroad. The South Africans are there with armoured cars, and Zaire's army is in the north. For
-        Moscow this comes at a bad time: it has just signed the treaty of Helsinki and wants another one on
-        missiles.
+        from abroad. The South Africans are there with armoured cars, and Zaire's army is in the north. For Moscow this comes at a bad time: it wants quiet with Washington.
       actors: ['Leonid Brezhnev', 'Fidel Castro', 'Agostinho Neto']
       background: >-
         Moscow has supported the MPLA for years, on and off, because it did not trust its leader Agostinho
         Neto. Cuba has had advisers there since the summer. Many Cubans have forefathers who were taken from
-        Angola as slaves. China and some African states support the other side.
+        Angola as slaves. Zaire supports the other side, and so did China until last month.
     historiansDebate: >-
       Who was leading whom? For a long time Washington believed that Castro was fighting for Moscow. Cuban
       papers show that he decided by himself and that the Kremlin was not pleased. For many Africans it was
       above all the first time that South Africa's army was stopped.
     before: [angola_1975, portugal_1975]
-    inShort: 'At the end of 1975 Cuba sent soldiers to Angola, and the Soviet Union armed and carried them. They stopped South Africa''s army and helped the MPLA to power. The civil war lasted until 2002.'
+    inShort: 'At the end of 1975 Cuba sent soldiers to Angola, and the Soviet Union armed them and flew some of them there. They stopped South Africa''s army and helped the MPLA to power. The civil war lasted until 2002.'
     whatHappened: >-
-      At first Moscow helped only with weapons. From January 1976 on Soviet aircraft and ships carried
-      Cubans to Angola, about 36,000 by the spring. The South Africans withdrew, and the MPLA governed. The
+      At first Moscow helped only with weapons. From January 1976 on Soviet airliners flew some of the Cuban soldiers, and Moscow supplied their weapons. Cuba had brought most of the first ones by itself. In 1976 there were about 36,000. The South Africans withdrew, and the MPLA governed. The
       war against UNITA lasted, with interruptions, until 2002 and killed more than half a million people.
       In Washington the word détente went out of use.
     sources:
@@ -207,7 +196,7 @@ events:
         url: https://history.state.gov/historicaldocuments/frus1969-76v28/ch3
         accessed: 2026-12-25
     codexLinks: [leonid_brezhnev, fidel_castro]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: carry_the_cubans
         label: 'Carry the Cubans'
@@ -216,9 +205,7 @@ events:
         plausibility: real
         plausibilityNote: 'This is what Moscow did, after some hesitation.'
         outcomeText: >-
-          The Cubans climb out of the aircraft in summer shirts, with their weapons in suitcases. South of
-          Luanda the rocket launchers stop the armoured cars. Neto is president, and thanks Havana first. In
-          the general staff they put a pin into a map on which there had never been one.
+          The Cubans climb out of the aircraft in summer shirts, with their weapons in suitcases. Outside Luanda the rocket launchers have scattered the men from the north, and in the south the armoured cars have been stopped. Neto is president, and thanks Havana first. Thousands are dead, and the war in the south goes on. In the general staff they put a pin into a map on which there had never been one.
         effects: { AGO.stability: 0, relations.CUB:SUN: 2, relations.SUN:USA: -2 }
         setFlags: [cubans_in_angola, soviet_airlift_angola]
       - id: only_weapons
@@ -228,8 +215,7 @@ events:
         plausibilityNote: 'Moscow kept to something like this until the end of 1975.'
         outcomeText: >-
           The Cubans come by ship, three weeks at sea below deck, and fewer of them. Luanda holds, just. The
-          south does not. South Africa stays there and hoists a flag that nobody recognises. Castro is not
-          on the telephone for Moscow for a month. In Washington they notice that something did not happen,
+          south does not. South Africa stays there and hoists a flag that nobody recognises. Thousands die there as well. For a month Castro does not answer Moscow's calls. In Washington they notice that something did not happen,
           and do not know whom to thank.
         effects: { AGO.stability: -6, AGO.economy: -2, relations.CUB:SUN: -14, relations.SUN:USA: 7, world.tension: -2 }
         setFlags: [angola_split_1976]
@@ -240,8 +226,7 @@ events:
         plausibilityNote: 'The Organisation of African Unity asked for this; Moscow had favoured it at the beginning of the year.'
         outcomeText: >-
           Neto calls it treason and signs in January. The three share the ministries and the diamonds, and
-          each keeps his army. Castro flies his men home with music. It holds for two years. Then there is
-          shooting in Luanda again, for a week, and at the end two are left of the three. The oil flows the
+          each keeps his army. Castro flies his men home with music. It holds for two years. Then there is shooting in Luanda again. In a week hundreds are killed, and at the end two are left of the three. The oil flows the
           whole time.
         effects: { AGO.stability: 6, AGO.economy: 4, relations.CUB:SUN: -10, relations.SUN:USA: 12, relations.CUB:USA: 5, world.tension: -5 }
         setFlags: [angola_shared_1976]
@@ -252,19 +237,18 @@ events:
     location: { point: [37.63, 55.76] }
     decider: SUN
     requires: { not: { flag: atom_under_control } }
-    title: 'Rockets on lorries'
+    title: 'The new rocket'
     summary: >-
       The Soviet rockets that are aimed at Western Europe are old and stand in the open. Now there is a new
       one. It drives through the forest on a lorry, can be fired within minutes and hits any city from
       Lisbon to Oslo. Leonid Brezhnev must decide whether and how it is deployed.
     context:
       whyNow: >-
-        The army and the minister of defence, Dmitri Ustinov, call it ordinary modernisation. The treaties
-        with Washington do not mention rockets of this range. In the foreign ministry some have asked how
-        Bonn will take it. They have been told that this is not their concern.
+        The army and Dmitri Ustinov, who is responsible for the arms industry in the party leadership, call it ordinary modernisation. The treaties
+        with Washington do not mention rockets of this range. How Bonn will take it is an open question. The army says that Bonn has American rockets on its own soil.
       actors: ['Leonid Brezhnev', 'Dmitri Ustinov', 'Andrei Gromyko']
       background: >-
-        About five hundred of the old rockets have been standing there since the sixties. On the other side
+        Almost six hundred of the old rockets have been standing there since the sixties. On the other side
         there are American aircraft in Europe that can reach the Soviet Union with nuclear bombs, and the
         rockets of Britain and France. Moscow wanted to talk about these aircraft for years, and Washington
         refused.
@@ -277,8 +261,7 @@ events:
     whatHappened: >-
       From March 1976 on the Soviet Union deployed the new rocket, called SS-20 in the West. Later models
       carried three warheads. In October 1977 Helmut Schmidt warned of it in a speech in London. In 1979
-      NATO decided to set up American missiles in Western Europe if Moscow did not give in. Hundreds of
-      thousands demonstrated against both. In 1987 Reagan and Gorbachev agreed to scrap all of them.
+      NATO decided to set up American missiles in Western Europe if Moscow did not give in. Hundreds of thousands demonstrated, above all against the American ones. In 1987 Reagan and Gorbachev agreed to scrap all of them.
     sources:
       - citation: 'Wikipedia, "RSD-10 Pioneer"'
         url: https://en.wikipedia.org/wiki/RSD-10_Pioneer
@@ -286,8 +269,8 @@ events:
       - citation: 'National Security Archive, "Anatoly S. Chernyaev Diary, 1976"'
         url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB550-Chernyaev-Diary-1976-gives-close-up-view-of-Soviet-system/
         accessed: 2026-12-25
-    codexLinks: [leonid_brezhnev, andrei_gromyko, helmut_schmidt, inf_treaty]
-    review: { status: draft }
+    codexLinks: [leonid_brezhnev, dmitry_ustinov, andrei_gromyko, helmut_schmidt]
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: replace_quietly
         label: 'Replace the old ones'
@@ -297,12 +280,11 @@ events:
         plausibilityNote: 'This is what Moscow did.'
         outcomeText: >-
           The first lorries roll into the forests in the spring. The old rockets are taken away more slowly
-          than the new ones come. In Moscow nobody has to give an explanation, because nobody has asked in
-          the leadership what the explanation would be.
+          than the new ones come. In Moscow nobody has to give an explanation, because hardly anyone in the leadership has asked what the explanation would be.
         effects: { SUN.military: 1, world.nuclearRisk: 1 }
         setFlags: [ss20_deployed]
       - id: count_openly
-        label: 'One for one, in public'
+        label: 'One for two, in public'
         description: 'For every new rocket two old ones go, and Western officers may watch.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow did not allow such inspections until 1987.'
@@ -329,7 +311,7 @@ events:
     window: { from: 1977-09, to: 1977-09 }
     location: { point: [43.8, 9.35] }
     decider: SUN
-    requires: { flag: castro_cuba }
+    requires: { all: [{ flag: castro_cuba }, { not: { flag: cuba_treaty_1961 } }] }
     title: 'Two friends at war'
     summary: >-
       Somalia has been Moscow's friend for years. The Soviet navy has a harbour there, and Soviet officers
@@ -339,7 +321,7 @@ events:
       - if: { flag: moscow_held_back_1973 }
         text: 'In 1973 Moscow lost Egypt because it did nothing. In the foreign ministry they count which harbours are left.'
       - if: { flag: angola_shared_1976 }
-        text: 'In Angola Moscow once made three enemies share a government. Castro says that it could be done again in the Horn of Africa. The generals remind him how it ended.'
+        text: 'In Angola Moscow once made three enemies share a government. Castro says that it could be done again in the Horn of Africa. The generals ask how long it will hold.'
     context:
       whyNow: >-
         The Somalis have taken nine tenths of the Ogaden and are standing before the city of Harar. In March
@@ -356,7 +338,7 @@ events:
       rule cost hundreds of thousands of lives. Others point out that Somalia had attacked, and that hardly
       an African state supported it.
     before: [angola_moscow_1975]
-    inShort: 'In 1977 Somalia attacked Ethiopia. The Soviet Union, a friend of both until then, decided for Ethiopia and saved it with weapons, advisers and Cuban soldiers. Somalia was beaten and turned to Washington.'
+    inShort: 'In 1977 Somalia attacked Ethiopia. The Soviet Union, a friend of both until then, decided for Ethiopia and sent it weapons, advisers and Cuban soldiers. In 1978 Somalia was beaten, and it turned to Washington.'
     whatHappened: >-
       Moscow decided for Ethiopia. From the end of September on aircraft and ships brought weapons worth a
       billion dollars, 1,500 Soviet advisers and more than 12,000 Cubans. In November Siad Barre expelled
@@ -371,7 +353,7 @@ events:
         url: https://history.state.gov/historicaldocuments/frus1977-80v17p1/comp1
         accessed: 2026-12-25
     codexLinks: [leonid_brezhnev, mengistu_haile_mariam, fidel_castro]
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: save_ethiopia
         label: 'Save Ethiopia'
@@ -389,10 +371,9 @@ events:
         label: 'Stay with Somalia'
         description: 'One does not leave an old friend, and one does not give up a harbour.'
         plausibility: speculative
-        plausibilityNote: 'Speculative; some in the navy argued for it.'
+        plausibilityNote: 'Speculative.'
         outcomeText: >-
-          The Somalis take Harar in October. Then the rains come, and the front stays where it is. Somalia
-          is twice as large as before and just as poor. Mengistu burns the Soviet flag and hangs up an older
+          The Somalis take Harar in October. Then the rains come, and the front stays where it is. Somalia is almost half as large again as before, and just as poor. Mengistu burns the Soviet flag and hangs up an older
           one. In the villages of the Ogaden there is dancing, and in the Ethiopian towns there are lines of
           refugees. The navy gets a second pier.
         effects: { SUN.economy: -1, SUN.military: 1, relations.SUN:USA: -2, world.tension: 2 }
@@ -416,7 +397,7 @@ events:
     window: { from: 1978-02, to: 1978-02 }
     location: { country: USA, point: [42.8, 9.31] }
     decider: USA
-    requires: { not: { flag: soviet_airlift_ethiopia } }
+    requires: { all: [{ not: { flag: soviet_airlift_ethiopia } }, { not: { flag: horn_peace_1978 } }] }
     title: 'Colonel Mengistu changes his mind'
     summary: >-
       Moscow has not come to Ethiopia's aid. The war for the Ogaden stands still in the desert, and Colonel
@@ -424,11 +405,10 @@ events:
       President Carter must decide what his friendship is worth.
     inYourWorld:
       - if: { flag: somalia_kept_1977 }
-        text: 'Somalia holds the Ogaden with Soviet weapons. The front runs just outside Harar.'
+        text: 'Somalia holds the Ogaden with Soviet weapons. The front runs west of Harar.'
     context:
       whyNow: >-
-        Mengistu calls himself a Marxist and has had thousands of opponents murdered. Ethiopia was America's
-        oldest ally in Africa until 1974. Somalia, which attacked, still has a Soviet harbour. Several
+        Mengistu calls himself a Marxist and has had thousands of opponents murdered. Ethiopia was one of America's closest friends in Africa until 1974. Somalia, which attacked, still has a Soviet harbour. Several
         hundred thousand people have fled in both directions.
       actors: ['Jimmy Carter', 'Mengistu Haile Mariam', 'Siad Barre']
     historiansDebate: >-
@@ -445,7 +425,7 @@ events:
       - citation: 'Wikipedia, "Ethiopia–United States relations"'
         url: https://en.wikipedia.org/wiki/Ethiopia%E2%80%93United_States_relations
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.38.0)." }
     options:
       - id: arm_mengistu
         label: 'Send weapons'
@@ -476,7 +456,7 @@ events:
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
           Washington sends regrets and a delegation that counts refugees. Both armies buy from dealers in
-          Brussels. The war becomes a habit, with a season for it after each harvest. In 1980 nobody can say
+          Brussels. The war goes on. After each harvest there is fighting again, and thousands are killed every year. In 1980 nobody can say
           any more how it had begun, except the people who live there.
         effects: { USA.stability: 0, relations.SUN:USA: 3, world.tension: 1 }
         setFlags: [horn_left_alone_1978]
