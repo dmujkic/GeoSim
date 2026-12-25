@@ -5,6 +5,7 @@ import { focusFromTop, showFromTop, trapTab } from '../shared/focus';
 import { formatYearMonth } from '../shared/format';
 import { reportErrorUrl } from '../shared/report-url';
 import { DialogService } from '../shell/dialog.service';
+import { t } from '../i18n/language';
 
 const FORM_FIELDS = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
 
@@ -33,43 +34,43 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
       <header class="ew-head">
         <div>
           @if (isDraft()) {
-            <span class="badge-draft">Draft</span>
+            <span class="badge-draft">{{ t().event.draft }}</span>
           }
           <h2 id="event-title" tabindex="-1" #title>{{ event().title }}</h2>
           @if (deciderName(); as name) {
-            <p class="decider">You decide as: <strong>{{ name }}</strong></p>
+            <p class="decider">{{ t().event.decideAs }} <strong>{{ name }}</strong></p>
           }
         </div>
-        <button type="button" class="icon-btn" #toggleBtn (click)="toggle()" [attr.aria-expanded]="expanded()" [attr.aria-label]="expanded() ? 'Back to the map' : 'Read the full context'">
+        <button type="button" class="icon-btn" #toggleBtn (click)="toggle()" [attr.aria-expanded]="expanded()" [attr.aria-label]="expanded() ? t().event.back : t().event.readFull">
           {{ expanded() ? '⤡' : '⤢' }}
         </button>
       </header>
 
       @if (meanwhile().length) {
-        <p class="meanwhile"><span class="tag">Meanwhile</span> {{ meanwhile().slice(0, 5).join(' ') }}{{ meanwhile().length > 5 ? ' And ' + (meanwhile().length - 5) + ' more changes.' : '' }}</p>
+        <p class="meanwhile"><span class="tag">{{ t().event.meanwhile }}</span> {{ meanwhile().slice(0, 5).join(' ') }}{{ meanwhile().length > 5 ? ' ' + t().event.moreChanges(meanwhile().length - 5) : '' }}</p>
       }
       <p class="summary">{{ event().summary }}</p>
       @if (event().because; as cause) {
-        <p class="world-note because"><span class="tag">{{ causeBy() ? 'How it came about' : 'Because of you' }}</span> In {{ cause.date.slice(0, 4) }} {{ causeBy() ?? 'you' }} decided: “{{ cause.optionLabel }}” ({{ cause.eventTitle }}). In real history this did not come about.</p>
+        <p class="world-note because"><span class="tag">{{ t().event.becauseTag(causeBy() !== null) }}</span> {{ t().event.because(cause.date.slice(0, 4), causeBy(), cause.optionLabel, cause.eventTitle) }}</p>
       }
       @for (note of notes(); track $index) {
-        <p class="world-note"><span class="tag">In your world</span> <app-linked-text [text]="note" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
+        <p class="world-note"><span class="tag">{{ t().common.inYourWorld }}</span> <app-linked-text [text]="note" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
       }
       @if (earlier().length) {
         <details class="earlier" [open]="expanded()">
-          <summary>How it came to this</summary>
+          <summary>{{ t().event.earlier }}</summary>
           @for (e of earlier(); track e.eventId) {
             @if (e.inShort; as text) {
               <p><app-linked-text [text]="text" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
             } @else {
-              <p><span class="tag">In your world</span> {{ month(e.date) }}, {{ e.title }}{{ endsSentence(e.title) ? '' : ':' }} “{{ e.decision }}”.</p>
+              <p><span class="tag">{{ t().common.inYourWorld }}</span> {{ t().event.earlierDecision(month(e.date), e.title, endsSentence(e.title), e.decision ?? '') }}</p>
             }
           }
         </details>
       }
       @if (codexLinks().length) {
         <p class="codex-links">
-          In the encyclopedia:
+          {{ t().event.inCodex }}
           @for (entry of codexLinks(); track entry.id) {
             <button type="button" class="link-btn" (click)="openCodex.emit(entry.id)">{{ entry.title }}</button>
           }
@@ -79,20 +80,20 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
       @if (expanded()) {
         <ng-content select="[data-locator]" />
         @if (event().context; as context) {
-          <h3>Why now?</h3>
+          <h3>{{ t().common.whyNow }}</h3>
           <p><app-linked-text [text]="context.whyNow" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
-          <h3>Key people</h3>
+          <h3>{{ t().event.people }}</h3>
           <p><app-linked-text [text]="context.actors.join(' · ')" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
           @if (context.background; as background) {
-            <h3>Background</h3>
+            <h3>{{ t().common.background }}</h3>
             <p><app-linked-text [text]="background" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
           }
         }
-        <h3>Your options</h3>
+        <h3>{{ t().event.options }}</h3>
       }
 
       @if (hintsGiveAway()) {
-        <p class="note only-one">Our sources show only one of these options being seriously considered at the time. We don't say which, because that would give history away.</p>
+        <p class="note only-one">{{ t().event.onlyOne }}</p>
       }
       <ol class="options">
         @for (option of options(); track option.id; let i = $index) {
@@ -101,18 +102,18 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
               <span class="key">{{ i + 1 }}</span>
               <span class="label">{{ option.label }}</span>
               @if (revealed() && option.historical) {
-                <span class="historical">Historical</span>
+                <span class="historical">{{ t().event.historical }}</span>
               } @else if (option.plausibility === 'speculative' && !hintsGiveAway()) {
-                <span class="speculative">What if</span>
+                <span class="speculative">{{ t().event.whatIf }}</span>
               }
             </button>
             @if (!isOpen(option)) {
-              <p class="closed" [id]="'closed-' + option.id">Not possible in your world: {{ option.unavailableNote }}</p>
+              <p class="closed" [id]="'closed-' + option.id">{{ t().event.closed }} {{ option.unavailableNote }}</p>
             }
             <p class="option-desc"><app-linked-text [text]="option.description" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
             @if (expanded()) {
               @if (!hintsGiveAway() && option.proposedBy; as proposedBy) {
-                <p class="proposed">Proposed by <app-linked-text [text]="proposedBy" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
+                <p class="proposed">{{ t().event.proposedBy }} <app-linked-text [text]="proposedBy" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
               }
               @if (!hintsGiveAway() && option.plausibilityNote; as note) {
                 <p class="note"><app-linked-text [text]="note" [entries]="codex()" (open)="openCodex.emit($event)" /></p>
@@ -122,12 +123,12 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
         }
       </ol>
       @if (canPeek()) {
-        <button type="button" class="link-btn peek" (click)="peek()">Peek at what history chose</button>
+        <button type="button" class="link-btn peek" (click)="peek()">{{ t().event.peek }}</button>
       }
 
       @if (expanded()) {
         @if (event().sources.length) {
-          <h3>Sources</h3>
+          <h3>{{ t().common.sources }}</h3>
           <ul class="sources">
             @for (source of event().sources; track source.citation) {
               <li>
@@ -140,18 +141,18 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
             }
           </ul>
         }
-        <p><a class="report-error" [href]="reportUrl()" target="_blank" rel="noopener">Report an error</a></p>
+        <p><a class="report-error" [href]="reportUrl()" target="_blank" rel="noopener">{{ t().common.reportError }}</a></p>
       } @else {
-        <button type="button" class="link-btn read-more" (click)="toggle()">Read the full context ⤢</button>
+        <button type="button" class="link-btn read-more" (click)="toggle()">{{ t().event.readFull }} ⤢</button>
       }
 
       @if (pending(); as option) {
         <div class="confirm" role="alertdialog" [attr.aria-modal]="expanded() ? 'true' : null" aria-labelledby="confirm-title" aria-describedby="confirm-hint">
-          <p id="confirm-title">Decide: <strong>{{ option.label }}</strong>?</p>
-          <p id="confirm-hint" class="hint">This choice can't be undone.</p>
+          <p id="confirm-title">{{ t().event.decide[0] }}<strong>{{ option.label }}</strong>{{ t().event.decide[1] }}</p>
+          <p id="confirm-hint" class="hint">{{ t().event.noUndo }}</p>
           <div class="confirm-actions">
-            <button type="button" class="primary" #confirmBtn (click)="confirm()">Confirm</button>
-            <button type="button" class="secondary" (click)="cancel()">Cancel</button>
+            <button type="button" class="primary" #confirmBtn (click)="confirm()">{{ t().event.confirm }}</button>
+            <button type="button" class="secondary" (click)="cancel()">{{ t().common.cancel }}</button>
           </div>
         </div>
       }
@@ -159,6 +160,7 @@ function onButtonOrLink(el: HTMLElement | null): boolean {
   `,
 })
 export class EventWindow {
+  protected readonly t = t;
   readonly event = input.required<EventDef>();
   /** The world as the decision is made; decides which options are open. */
   readonly world = input<WorldState | null>(null);

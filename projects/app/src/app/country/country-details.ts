@@ -1,4 +1,4 @@
-import { findEvent, type ContentBundle, type CountryState, type WorldState } from '@geosim/engine';
+import { findEvent, governmentName, type ContentBundle, type CountryState, type WorldState } from '@geosim/engine';
 
 export interface CountryEventLine {
   date: string;
@@ -11,6 +11,8 @@ export interface CountryDetails {
   name: string;
   /** Null for countries the world has no values for. */
   state: CountryState | null;
+  /** What its government is called. */
+  government: string;
   /** Decided events this country decided or that happened there, newest first (at most 5). */
   events: CountryEventLine[];
 }
@@ -27,6 +29,7 @@ export function countryDetails(content: ContentBundle, world: WorldState, countr
     id: countryId,
     name: content.countries.find((c) => c.id === countryId)?.name ?? countryId,
     state: world.countries[countryId] ?? null,
+    government: governmentName(content, world.countries[countryId]?.government ?? ''),
     events,
   };
 }

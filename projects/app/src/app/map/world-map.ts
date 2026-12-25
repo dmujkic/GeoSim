@@ -4,6 +4,7 @@ import { geoEqualEarth, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 import { countryForUnit, unitLabel, unitName, unitsAt, type MapUnitFeature } from './map-data';
+import { t } from '../i18n/language';
 
 const WIDTH = 960;
 const HEIGHT = 500;
@@ -85,13 +86,13 @@ interface Shape {
       @if (!locator()) {
       <figcaption class="map-caption">
         <span class="legend">
-          <i class="swatch bloc-west"></i>West <i class="swatch bloc-east"></i>East <i class="swatch bloc-nonaligned"></i>Neutral / unaligned
-          <i class="swatch bloc-none"></i>Other
+          <i class="swatch bloc-west"></i>{{ t().blocs.west }} <i class="swatch bloc-east"></i>{{ t().blocs.east }} <i class="swatch bloc-nonaligned"></i>{{ t().blocs.nonaligned }}
+          <i class="swatch bloc-none"></i>{{ t().map.other }}
           @if (has('war')) {
-            <svg class="legend-sign sign sign-war" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="7"></circle><path d="M-3.2,-3.2L3.2,3.2M3.2,-3.2L-3.2,3.2"></path></svg>War
+            <svg class="legend-sign sign sign-war" viewBox="-8 -8 16 16" aria-hidden="true"><circle r="7"></circle><path d="M-3.2,-3.2L3.2,3.2M3.2,-3.2L-3.2,3.2"></path></svg>{{ t().map.war }}
           }
           @if (has('trouble')) {
-            <svg class="legend-sign sign sign-trouble" viewBox="-8 -8 16 16" aria-hidden="true"><path class="plate" d="M0,-7.5L7.5,6H-7.5Z"></path><path d="M0,-3V1.6M0,3.6V4"></path></svg>Close to falling apart
+            <svg class="legend-sign sign sign-trouble" viewBox="-8 -8 16 16" aria-hidden="true"><path class="plate" d="M0,-7.5L7.5,6H-7.5Z"></path><path d="M0,-3V1.6M0,3.6V4"></path></svg>{{ t().map.trouble }}
           }
         </span>
         <span class="hover-name">{{ hovered() ?? '' }}</span>
@@ -101,10 +102,13 @@ interface Shape {
   `,
 })
 export class WorldMap {
+  protected readonly t = t;
   readonly units = input.required<MapUnitFeature[]>();
   readonly world = input.required<WorldState>();
   readonly mapUnits = input<MapUnit[]>([]);
   readonly countries = input<CountryInfo[]>([]);
+  /** Names on the map in the language of the content, by those of the map data; none for English. */
+  readonly placeNames = input<Record<string, string>>({});
   readonly marker = input<[number, number] | null>(null);
   readonly upcoming = input<[number, number][]>([]);
   /** A small still map of the area around the marker, without zoom, legend or clicks (the full-screen event view, spec §7.4). */
@@ -160,15 +164,17 @@ export class WorldMap {
     const world = this.world();
     const previous = this.previous();
     const changed = new Set(this.changed());
+    const names = this.placeNames();
     return unitsAt(this.units(), world.date, this.mapUnits(), world.flags).map((unit) => {
       const country = countryForUnit(unit.properties.gwcode, world.date, this.mapUnits(), world.flags);
       const countryName = country ? this.countries().find((c) => c.id === country)?.name : undefined;
+      const unitOf = unitName(unit.properties.gwcode, world.date, this.mapUnits(), world.flags) ?? unit.properties.name;
       const now = country ? world.countries[country]?.alignment : undefined;
       const before = country ? previous?.countries[country]?.alignment : undefined;
       return {
         key: `${unit.properties.gwcode}-${unit.properties.from}`,
         d: this.pathOf(unit),
-        label: unitLabel(unitName(unit.properties.gwcode, world.date, this.mapUnits(), world.flags) ?? unit.properties.name, countryName),
+        label: unitLabel(names[unitOf] ?? unitOf, countryName),
         country,
         bloc: now ?? 'none',
         ...(before !== undefined && now !== undefined && before !== now ? { was: before } : {}),
@@ -203,7 +209,7 @@ export class WorldMap {
   }
 
   /** What the picture says, for those who do not see it. */
-  protected readonly label = computed(() => (this.locator() ? 'Where this happens' : ['World map', ...this.signs().map((s) => s.text)].join('. ')));
+  protected readonly label = computed(() => (this.locator() ? t().map.locator : [t().map.label, ...this.signs().map((s) => s.text)].join('. ')));
 
   private behavior: ZoomBehavior<SVGSVGElement, unknown> | null = null;
   /** Where the player had the map before it moved by itself; null while it has not, or once the player has moved it again. */

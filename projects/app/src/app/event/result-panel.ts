@@ -7,17 +7,18 @@ import { passage } from '../report/family-tree';
 import { formatDelta } from '../shared/format';
 import { LinkedText } from '../shared/linked-text';
 import { reportErrorUrl } from '../shared/report-url';
+import { t } from '../i18n/language';
 
 @Component({
   selector: 'app-result-panel',
   imports: [LinkedText],
   template: `
     <section class="result-panel" aria-labelledby="result-title">
-      <p class="kicker">You chose</p>
+      <p class="kicker">{{ t().result.chose }}</p>
       <h2 id="result-title" tabindex="-1" #heading>{{ option()?.label }}</h2>
       <p>{{ outcome() }}</p>
       @if (news().length) {
-        <ul class="news" aria-label="What changed in the world">
+        <ul class="news" [attr.aria-label]="t().result.news">
           @for (change of news(); track change.text) {
             <li [attr.class]="'news-' + change.kind">{{ change.text }}</li>
           }
@@ -32,15 +33,15 @@ import { reportErrorUrl } from '../shared/report-url';
       }
       @if (closed().length) {
         <div class="closed">
-          <p>History takes another road here. As things stand, {{ closed().length === 1 ? 'one event' : closed().length + ' events' }} of history will not come.</p>
+          <p>{{ t().result.closed(closed().length) }}</p>
           <details>
-            <summary>How it went on in history</summary>
+            <summary>{{ t().result.wentOn }}</summary>
             @for (text of passage(closed().slice(0, shown)); track $index) {
               <p>{{ text }}</p>
             }
             @if (closed().length > shown) {
               <details>
-                <summary>Read on, from {{ closed()[shown]!.date.slice(0, 4) }}</summary>
+                <summary>{{ t().result.readOn(closed()[shown]!.date.slice(0, 4)) }}</summary>
                 @for (text of passage(closed().slice(shown)); track $index) {
                   <p>{{ text }}</p>
                 }
@@ -50,20 +51,20 @@ import { reportErrorUrl } from '../shared/report-url';
         </div>
       }
       <div class="what-happened">
-        <h3>What really happened</h3>
+        <h3>{{ t().common.whatHappened }}</h3>
         @if (result().event.whatHappened; as whatHappened) {
           <p><app-linked-text [text]="whatHappened" [entries]="content().codex" (open)="openCodex.emit($event)" /></p>
         }
         @if (later().length) {
           <details class="earlier">
-            <summary>What came of it later in history</summary>
+            <summary>{{ t().result.later }}</summary>
             @for (e of later(); track e.eventId) {
               <p><app-linked-text [text]="e.inShort ?? ''" [entries]="content().codex" (open)="openCodex.emit($event)" /></p>
             }
           </details>
         }
         @if (result().event.historiansDebate; as debate) {
-          <h3>Historians debate</h3>
+          <h3>{{ t().common.debate }}</h3>
           <p><app-linked-text [text]="debate" [entries]="content().codex" (open)="openCodex.emit($event)" /></p>
         }
         @if (result().event.sources.length) {
@@ -79,13 +80,14 @@ import { reportErrorUrl } from '../shared/report-url';
             }
           </ul>
         }
-        <p><a class="report-error" [href]="reportUrl()" target="_blank" rel="noopener">Report an error</a></p>
+        <p><a class="report-error" [href]="reportUrl()" target="_blank" rel="noopener">{{ t().common.reportError }}</a></p>
       </div>
-      <button type="button" class="primary" (click)="continued.emit()">Continue</button>
+      <button type="button" class="primary" (click)="continued.emit()">{{ t().common.continue }}</button>
     </section>
   `,
 })
 export class ResultPanel {
+  protected readonly t = t;
   readonly result = input.required<ChoiceResult>();
   readonly content = input.required<ContentBundle>();
   readonly continued = output<void>();

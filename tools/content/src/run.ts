@@ -5,6 +5,7 @@ import type { Issue } from './issues';
 import { loadContent } from './loader';
 import { exploreAll } from './explore-all';
 import { withoutTemplates } from './templates';
+import { loadTranslation, translate, type Translated } from './translate';
 import { validateExplorations, validateLiving, validateStructure } from './validate';
 
 export interface CliOptions {
@@ -50,14 +51,26 @@ export async function runCli(argv: string[], opts: CliOptions): Promise<number> 
     all.push(...validateExplorations(content, await explorations));
   }
 
+  let croatian: Translated | undefined;
+  const loaded = content && (await loadTranslation(opts.contentDir, 'hr'));
+  if (content && loaded) {
+    croatian = translate(content, loaded.translation, 'hr');
+    all.push(...loaded.issues, ...croatian.issues.filter((i) => command === 'check' || i.level === 'error'));
+  }
+
   for (const issue of all) log(formatIssue(issue));
   const errorCount = all.filter((i) => i.level === 'error').length;
   log(`${errorCount} error(s), ${all.length - errorCount} warning(s)`);
   if (errorCount > 0 || !content) return 1;
+  if (croatian) {
+    const { total, open } = croatian;
+    log(`Croatian: ${total - open.length} of ${total} texts, ${open.filter((o) => o.stale).length} of an older English text; the rest is shown in English`);
+  }
 
   if (command === 'build') {
     await mkdir(dirname(outFile), { recursive: true });
     await writeFile(outFile, JSON.stringify(content));
+    if (croatian) await writeFile(outFile.replace(/(\.json)?$/, '.hr.json'), JSON.stringify(croatian.content));
     log(`Wrote ${content.events.length} events (content ${content.version}) to ${outFile}`);
   }
   return 0;

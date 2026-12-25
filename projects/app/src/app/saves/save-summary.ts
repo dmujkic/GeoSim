@@ -1,4 +1,5 @@
 import { findEvent, isOthers, loadTimeline, nameInText, SaveFormatError, type ContentBundle, type EventDef, type SaveGame, type Timeline } from '@geosim/engine';
+import { t } from '../i18n/language';
 
 export interface SaveSummary {
   save: SaveGame;
@@ -26,8 +27,8 @@ export function timelineOf(saves: SaveGame[], saveId: string): Timeline {
   let id: string | undefined = saveId;
   while (id !== undefined) {
     const save = byId.get(id);
-    if (!save) throw new SaveFormatError(timeline.length ? 'The earlier phase this save continues from has been deleted' : 'This save no longer exists');
-    if (timeline.includes(save)) throw new SaveFormatError('This save continues itself');
+    if (!save) throw new SaveFormatError(timeline.length ? t().saves.earlierDeleted : t().saves.gone);
+    if (timeline.includes(save)) throw new SaveFormatError(t().saves.circular);
     timeline.unshift(save);
     id = save.previousSaveId;
   }
@@ -38,14 +39,14 @@ export function summarizeSaves(content: ContentBundle, saves: SaveGame[]): SaveS
   return saves.map((save) => {
     const continuedBy = saves.filter((s) => s.previousSaveId === save.saveId).length;
     const otherVersion = save.contentVersion !== content.version;
-    const phaseName = content.phases.find((p) => p.id === save.phase)?.name ?? `Phase ${save.phase}`;
+    const phaseName = content.phases.find((p) => p.id === save.phase)?.name ?? t().saves.phase(save.phase);
     const role = save.role;
     const country = role ? content.countries.find((c) => c.id === role) : undefined;
     const own = role ? save.choices.filter((c) => !isOthers(findEvent(content, c.eventId) ?? ({} as EventDef), role)) : save.choices;
     const about = { decisions: own.length, ...(role ? { roleName: country ? nameInText(country, { flags: [] }) : role } : {}) };
     try {
       const loaded = loadTimeline(content, timelineOf(saves, save.saveId));
-      if (loaded.error) return { save, phaseName, ...about, date: loaded.world.date, finished: false, problem: 'This save no longer matches the game content', continuedBy, otherVersion };
+      if (loaded.error) return { save, phaseName, ...about, date: loaded.world.date, finished: false, problem: t().saves.noMatch, continuedBy, otherVersion };
       return { save, phaseName, ...about, date: loaded.world.date, finished: loaded.finished, problem: null, continuedBy, otherVersion };
     } catch (e) {
       return { save, phaseName, ...about, date: '', finished: false, problem: (e as Error).message, continuedBy, otherVersion };

@@ -1,9 +1,15 @@
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+import { t } from '../i18n/language';
 
 /** '1948-06' → 'June 1948' */
 export function formatYearMonth(ym: string): string {
-  const [year, month] = ym.split('-');
-  return `${MONTHS[Number(month) - 1] ?? ''} ${year ?? ''}`.trim();
+  const [year = '', month] = ym.split('-');
+  return t().month(t().months[Number(month) - 1] ?? '', year).trim();
+}
+
+/** As it stands after "in": '1948-06' → 'June 1948', in Croatian 'lipnju 1948.' */
+export function inYearMonth(ym: string): string {
+  const [year = '', month] = ym.split('-');
+  return t().inMonth(Number(month) - 1, year);
 }
 
 /** +5, -3, 0 */

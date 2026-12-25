@@ -41,6 +41,7 @@ import {
 } from '@geosim/engine';
 import { SaveService } from '../saves/save.service';
 import { phaseProgress, type PhaseProgress } from './progress';
+import { t } from '../i18n/language';
 
 export interface ChoiceResult {
   event: EventDef;
@@ -257,6 +258,24 @@ export class GameService {
     this.leave();
   }
 
+  /** The same content in another language: the game goes on where it stands, with its texts in the new one. */
+  translateTo(content: ContentBundle): void {
+    const [save, status] = [this.save(), this.status()];
+    this._content.set(content);
+    if (!save) return;
+    const [world, seen, result] = [this.world(), this._seen(), this.lastResult()];
+    this.restore(save.saveId);
+    this._save.set(save);
+    this._seen.set(seen);
+    if (status !== 'result' || !result) return;
+    // The result of the last decision is still being read: show it again rather than what comes next.
+    const event = this.steps().at(-1)?.event ?? result.event;
+    this._world.set(world);
+    this._currentEvent.set(null);
+    this._reports.set([]);
+    this._lastResult.set({ ...result, event });
+  }
+
   /** Back to the start screen. The game is already saved. */
   leave(): void {
     this._world.set(null);
@@ -345,12 +364,12 @@ export class GameService {
         this.enter(save, start, loaded.world);
         return;
       }
-      const fit = `${loaded.applied} of ${save.choices.length} decisions still fit.`;
+      const fit = t().saves.fit(loaded.applied, save.choices.length);
       this.pendingRestore = { save, start, replayed: loaded.world, applied: loaded.applied };
       this._restoreProblem.set({
         message: loaded.versionMismatch
-          ? `This save was made with content version ${save.contentVersion}, and the game now uses ${content.version}. ${fit}`
-          : `This save does not match the game content. ${fit}`,
+          ? t().saves.otherVersion(save.contentVersion, content.version, fit)
+          : t().saves.doesNotMatch(fit),
         validChoices: loaded.applied,
         totalChoices: save.choices.length,
         canReplay: true,
@@ -358,7 +377,7 @@ export class GameService {
     } catch (e) {
       this.pendingRestore = { save: known, start: null, replayed: null, applied: 0 };
       this._restoreProblem.set({
-        message: `This save can't be rebuilt: ${(e as Error).message}`,
+        message: t().saves.cannotRebuild((e as Error).message),
         validChoices: 0,
         totalChoices: known?.choices.length ?? 0,
         canReplay: false,
@@ -400,7 +419,7 @@ export class GameService {
     const world = this.world();
     if (!world || this.status() !== 'phase-end') {
       this.leave();
-      throw new Error('Only a finished phase can be continued');
+      throw new Error(t().saves.onlyFinished);
     }
     await this.startPhase(world.phase + 1, 'continue');
   }

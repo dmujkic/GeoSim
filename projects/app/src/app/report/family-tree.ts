@@ -2,13 +2,12 @@ import { Component, DestroyRef, effect, inject, input, signal } from '@angular/c
 import { NgTemplateOutlet } from '@angular/common';
 import { familySize, traceFamily, type ContentBundle, type FamilyNode, type Step } from '@geosim/engine';
 import { formatYearMonth } from '../shared/format';
+import { t } from '../i18n/language';
 
 /** How long the tree is worked on before the page gets a turn, in milliseconds. */
 const SLICE = 25;
 /** The decisions with the largest families are shown open. */
 const OPEN = 2;
-
-const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
 /** So many short texts are told at once. */
 const FIRST = 4;
@@ -25,11 +24,11 @@ export function passage(events: { inShort?: string; title: string; date: string 
   template: `
     @if (nodes(); as nodes) {
       @if (nodes.length) {
-        <section class="family" [attr.aria-label]="'The family tree of your world'">
+        <section class="family" [attr.aria-label]="t().dialogs.family">
           @if (heading()) {
-            <h2 id="family-title">The family tree of your world</h2>
+            <h2 id="family-title">{{ t().dialogs.family }}</h2>
           }
-          <p>Which decision led to which. Under each you read how it went on in history, and what your world had instead.</p>
+          <p>{{ t().family.how }}</p>
           @for (node of nodes; track node.eventId) {
             <details [open]="open().has(node.eventId)">
               <summary>{{ line(node) }} <span class="size">({{ size(node) }})</span></summary>
@@ -41,13 +40,13 @@ export function passage(events: { inShort?: string; title: string; date: string 
         <p class="family">{{ empty() }}</p>
       }
     } @else {
-      <p class="family" role="status">Drawing the family tree of your world…</p>
+      <p class="family" role="status">{{ t().family.drawing }}</p>
     }
 
     <ng-template #below let-node>
       @if (told(node); as history) {
         @if (history.first.length) {
-          <div class="history"><span class="tag">In history</span>
+          <div class="history"><span class="tag">{{ t().family.inHistory }}</span>
             @for (text of history.first; track $index) {
               <p>{{ text }}</p>
             }
@@ -55,7 +54,7 @@ export function passage(events: { inShort?: string; title: string; date: string 
         }
         @if (history.rest.length) {
           <details class="more">
-            <summary>Read on in history: {{ history.span }}</summary>
+            <summary>{{ t().family.readOn(history.from, history.to) }}</summary>
             @for (text of history.rest; track $index) {
               <p class="history">{{ text }}</p>
             }
@@ -65,7 +64,7 @@ export function passage(events: { inShort?: string; title: string; date: string 
       @if (coming(node); as next) {
         @if (next.length) {
         <details class="more">
-          <summary>What history still had in store, and will not come as things stand</summary>
+          <summary>{{ t().family.ahead }}</summary>
           @for (text of next; track $index) {
             <p class="history">{{ text }}</p>
           }
@@ -73,7 +72,7 @@ export function passage(events: { inShort?: string; title: string; date: string 
         }
       }
       @if (node.children.length) {
-        <p class="history own"><span class="tag">In your world</span></p>
+        <p class="history own"><span class="tag">{{ t().common.inYourWorld }}</span></p>
         <ul>
           @for (child of node.children; track child.eventId) {
             <li>
@@ -87,6 +86,7 @@ export function passage(events: { inShort?: string; title: string; date: string 
   `,
 })
 export class FamilyTreeView {
+  protected readonly t = t;
   readonly content = input.required<ContentBundle>();
   readonly steps = input.required<Step[]>();
   /** The end of the phase, while the game goes on after it: what lies beyond may still change. */
@@ -127,18 +127,18 @@ export class FamilyTreeView {
   }
 
   protected line(node: FamilyNode): string {
-    return `${formatYearMonth(node.date)}, ${node.title}${/[?!.]$/.test(node.title) ? '' : ':'} “${node.optionLabel}”`;
+    return t().family.line(formatYearMonth(node.date), node.title, /[?!.]$/.test(node.title), node.optionLabel);
   }
 
   protected size(node: FamilyNode): string {
     const below = (n: FamilyNode): { came: number; never: number } =>
       n.children.map(below).reduce((sum, c) => ({ came: sum.came + 1 + c.came, never: sum.never + c.never }), { came: 0, never: n.prevented.length });
     const { came, never } = below(node);
-    return [came ? `led to ${count(came, 'event')}` : '', never ? `ruled out ${count(never, 'event')} of history` : ''].filter(Boolean).join(', ');
+    return t().family.size(came, never);
   }
 
   /** What history did here and had by now, and this world did not: the beginning, and the rest to open. */
-  protected told(node: FamilyNode): { first: string[]; rest: string[]; span: string } {
+  protected told(node: FamilyNode): { first: string[]; rest: string[]; from: string; to: string } {
     const until = this.until();
     const events = node.prevented.filter((p) => until === null || p.date <= until);
     const shown = node.inShort ? FIRST - 1 : FIRST;
@@ -149,7 +149,8 @@ export class FamilyTreeView {
     return {
       first: passage([...(node.inShort ? [node] : []), ...events.slice(0, cut)]),
       rest: passage(rest),
-      span: years[0] === years.at(-1) ? `${years[0]}` : `${years[0]} to ${years.at(-1)}`,
+      from: years[0] ?? '',
+      to: years.at(-1) ?? '',
     };
   }
 

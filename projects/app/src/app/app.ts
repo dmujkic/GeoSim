@@ -1,6 +1,7 @@
 import { Component, DestroyRef, ElementRef, Injector, PendingTasks, afterNextRender, computed, effect, inject, linkedSignal, signal, untracked, viewChild } from '@angular/core';
 import { loadContent } from './content/content-loader';
-import { findEvent, isOthers, nameInText } from '@geosim/engine';
+import { findEvent, isOthers, nameInText, type Language } from '@geosim/engine';
+import { CONTENT_URL } from './config';
 import { EventWindow } from './event/event-window';
 import { ReportsPanel } from './event/reports-panel';
 import { ResultPanel } from './event/result-panel';
@@ -18,6 +19,7 @@ import { FileDownloader } from './shared/file-downloader';
 import { phaseChoices } from './shell/phase-choices';
 import { StartScreen, type StartRequest } from './shell/start-screen';
 import { TopBar, type MenuItem } from './shell/top-bar';
+import { language, t } from './i18n/language';
 
 @Component({
   selector: 'app-root',
@@ -26,13 +28,13 @@ import { TopBar, type MenuItem } from './shell/top-bar';
     <div class="app-body" [attr.inert]="dialogs.isOpen() ? '' : null">
     @if (loadError(); as error) {
       <main class="fatal">
-        <h1>GeoSim could not start</h1>
+        <h1>{{ t().app.couldNotStart }}</h1>
         <p>{{ error }}</p>
       </main>
     } @else {
       @switch (game.status()) {
         @case ('loading') {
-          <main class="loading"><p>Loading…</p></main>
+          <main class="loading"><p>{{ t().app.loading }}</p></main>
         }
         @case ('start') {
           <app-start-screen
@@ -46,6 +48,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
               (deleted)="deleteSave($event)"
               (imported)="importTimeline($event)"
               (opened)="openMenu($event)"
+              (languageChosen)="settings.update({ language: $event })"
             />
         }
         @default {
@@ -54,13 +57,14 @@ import { TopBar, type MenuItem } from './shell/top-bar';
             <main class="desk">
               <div class="map-area" [attr.inert]="inertAttr()">
                 @if (mapError(); as error) {
-                  <p class="banner">The map could not be loaded ({{ error }}). <button type="button" class="secondary" (click)="retryMap()">Retry</button></p>
+                  <p class="banner">{{ t().app.mapFailed(error) }} <button type="button" class="secondary" (click)="retryMap()">{{ t().app.retry }}</button></p>
                 }
                 <app-world-map
                   [units]="borders()"
                   [world]="world"
                   [mapUnits]="game.content()?.mapUnits ?? []"
                   [countries]="game.worldContent()?.countries ?? []"
+                  [placeNames]="game.content()?.placeNames ?? {}"
                   [marker]="marker()"
                   [upcoming]="upcomingPoints()"
                   [signs]="game.signs()"
@@ -83,6 +87,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
                             [world]="world"
                             [mapUnits]="game.content()?.mapUnits ?? []"
                             [countries]="game.worldContent()?.countries ?? []"
+                            [placeNames]="game.content()?.placeNames ?? {}"
                             [marker]="marker()"
                           />
                         }
@@ -123,7 +128,7 @@ import { TopBar, type MenuItem } from './shell/top-bar';
             </main>
             @if (upcoming().length) {
               <footer class="coming-up" [attr.inert]="inertAttr()">
-                Coming up:
+                {{ t().app.comingUp }}
                 @for (event of upcoming(); track event.id) {
                   <span>{{ event.title }}</span>
                 }
@@ -135,10 +140,11 @@ import { TopBar, type MenuItem } from './shell/top-bar';
     }
     </div>
     <app-dialog-outlet />
-    <p class="credits" #credits>Borders: CShapes 2.0 (ETH Zürich), CC BY-NC-SA 4.0 · <button type="button" class="link-btn" (click)="dialogs.open({ kind: 'about' })">Map data and licence</button></p>
+    <p class="credits" #credits>{{ t().app.borders }} · <button type="button" class="link-btn" (click)="dialogs.open({ kind: 'about' })">{{ t().app.mapLicence }}</button></p>
   `,
 })
 export class App {
+  protected readonly t = t;
   protected readonly game = inject(GameService);
   private readonly tasks = inject(PendingTasks);
   private readonly injector = inject(Injector);
@@ -154,6 +160,8 @@ export class App {
   /** The map file now drawn, and the one being fetched (so the same file is not fetched twice at once). */
   private loadedMapUrl: string | null = null;
   private loadingMapUrl: string | null = null;
+  /** The language of the content now shown. */
+  private loadedLanguage: Language = 'en';
   protected readonly loadError = signal<string | null>(null);
   protected readonly mapError = signal<string | null>(null);
 
@@ -203,6 +211,12 @@ export class App {
 
   constructor() {
     void this.tasks.run(() => this.init());
+    effect(() => {
+      const wanted = language();
+      untracked(() => {
+        if (this.game.content() && wanted !== this.loadedLanguage) void this.tasks.run(() => this.loadTexts());
+      });
+    });
     // An encyclopedia link opened in a new tab or bookmarked (#codex-<id>) opens that entry once content is loaded.
     effect(() => {
       const codex = this.game.content()?.codex;
@@ -281,7 +295,7 @@ export class App {
         else await this.game.startPhase(request.phaseId, 'historical', request.role);
         this.showRestoreProblem();
       } catch (e) {
-        this.dialogs.open({ kind: 'notice', title: 'This phase could not be started', message: (e as Error).message });
+        this.dialogs.open({ kind: 'notice', title: t().app.phaseNotStarted, message: (e as Error).message });
       }
     });
   }
@@ -296,7 +310,7 @@ export class App {
       const file = this.saves.exportTimeline(saveId);
       this.downloader.save(file.filename, file.text);
     } catch (e) {
-      this.dialogs.open({ kind: 'notice', title: 'This timeline could not be exported', message: (e as Error).message });
+      this.dialogs.open({ kind: 'notice', title: t().app.notExported, message: (e as Error).message });
     }
   }
 
@@ -315,7 +329,7 @@ export class App {
         if (pending.conflicts.length) this.dialogs.open({ kind: 'import', pending });
         else this.resume((await this.saves.storeImport(pending, 'replace')).saveId);
       } catch (e) {
-        this.dialogs.open({ kind: 'notice', title: 'This file could not be imported', message: (e as Error).message });
+        this.dialogs.open({ kind: 'notice', title: t().app.notImported, message: (e as Error).message });
       }
     });
   }
@@ -330,13 +344,29 @@ export class App {
   }
 
   private async init(): Promise<void> {
+    await this.loadTexts();
+    if (!this.loadError()) await this.saves.refresh();
+  }
+
+  /** Loads the content in the language of the app. A game that is being played goes on where it stands. */
+  private async loadTexts(): Promise<void> {
+    const wanted = language();
     try {
-      this.game.load(await loadContent());
+      const content = await loadContent(CONTENT_URL[wanted]);
+      // The player may have chosen another language meanwhile.
+      if (wanted !== language()) return;
+      this.loadedLanguage = wanted;
+      if (this.game.content()) this.game.translateTo(content);
+      else this.game.load(content);
     } catch (e) {
-      this.loadError.set((e as Error).message);
-      return;
+      if (wanted !== language()) return;
+      if (!this.game.content()) this.loadError.set((e as Error).message);
+      else {
+        // The game goes on in the language it has.
+        this.settings.update({ language: this.loadedLanguage });
+        this.dialogs.open({ kind: 'notice', title: t().app.languageFailed, message: (e as Error).message });
+      }
     }
-    await this.saves.refresh();
   }
 
   private async loadMap(url: string): Promise<void> {

@@ -13,6 +13,7 @@
     "content:build": "npm run build -w @geosim/content-tools",
     "content:derive-start": "npm run derive-start -w @geosim/content-tools --",
     "content:simulate": "npm run simulate -w @geosim/content-tools --",
+    "content:translate": "npm run translate -w @geosim/content-tools --",
     "map:fetch": "npm run fetch -w @geosim/map-tools",
     "map:build": "npm run build -w @geosim/map-tools",
     "app:content": "npm run build:app -w @geosim/content-tools",

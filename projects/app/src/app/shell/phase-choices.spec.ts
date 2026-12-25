@@ -17,8 +17,8 @@ describe('phaseChoices', () => {
   it('lists the content phases in order, with their start and whether they have events', () => {
     const content = { ...testContent, phases: [...testContent.phases].reverse(), events: testContent.events.filter((e) => e.phase === 1) };
     expect(phaseChoices(content, [])).toEqual([
-      { id: 1, name: 'The postwar settlement', start: '1945-09', ready: true, continueFrom: null },
-      { id: 2, name: 'The hot edges', start: '1947-01', ready: false, continueFrom: null },
+      { id: 1, name: 'The postwar settlement', start: '1945-09', ready: true, untranslated: false, continueFrom: null },
+      { id: 2, name: 'The hot edges', start: '1947-01', ready: false, untranslated: false, continueFrom: null },
     ]);
   });
 

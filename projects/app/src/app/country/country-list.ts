@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import type { CountryInfo } from '@geosim/engine';
+import { language } from '../i18n/language';
 
 @Component({
   selector: 'app-country-list',
@@ -15,5 +16,5 @@ export class CountryList {
   readonly countries = input.required<CountryInfo[]>();
   readonly selected = output<string>();
 
-  protected readonly sorted = computed(() => [...this.countries()].sort((a, b) => a.name.localeCompare(b.name, 'en')));
+  protected readonly sorted = computed(() => [...this.countries()].sort((a, b) => a.name.localeCompare(b.name, language())));
 }

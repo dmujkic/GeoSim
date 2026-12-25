@@ -2,6 +2,7 @@ import { compareYM, type MapUnit } from '@geosim/engine';
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson';
 import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
+import { t } from '../i18n/language';
 
 export interface UnitProperties {
   gwcode: number;
@@ -19,14 +20,14 @@ export function mapUrlFor(phase: { start: string; end: string }): string {
 
 export async function loadBorders(url: string): Promise<MapUnitFeature[]> {
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`Could not load the map (${res.status})`);
+  if (!res.ok) throw new Error(t().app.mapStatus(res.status));
   try {
     const topology = (await res.json()) as Topology<{ borders: GeometryCollection<UnitProperties> }>;
     const collection = feature(topology, topology.objects.borders) as FeatureCollection<Polygon | MultiPolygon, UnitProperties>;
     if (!Array.isArray(collection.features)) throw new Error('no features');
     return collection.features;
   } catch {
-    throw new Error('The map file is damaged');
+    throw new Error(t().app.mapDamaged);
   }
 }
 

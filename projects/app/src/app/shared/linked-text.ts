@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { linkCodexTerms, type CodexEntry } from '@geosim/engine';
+import { t } from '../i18n/language';
 
 /**
  * Text in which names that have an encyclopedia entry become links that open it. Inline links (not
@@ -28,6 +29,6 @@ export class LinkedText {
 
   protected label(text: string, id: string): string {
     const title = this.entries().find((e) => e.id === id)?.title ?? text;
-    return `${text}: open “${title}” in the encyclopedia`;
+    return t().codex.open(text, title);
   }
 }

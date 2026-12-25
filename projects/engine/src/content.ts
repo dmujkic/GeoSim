@@ -1,4 +1,4 @@
-import type { CountryInfo, WorldState, ContentBundle, EventDef, PhaseDef } from './types';
+import type { CountryInfo, NameForms, WorldState, ContentBundle, EventDef, PhaseDef } from './types';
 import { EngineError } from './state';
 
 export function getPhase(content: ContentBundle, id: number): PhaseDef {
@@ -22,6 +22,17 @@ export function countryName(country: CountryInfo, world: Pick<WorldState, 'flags
 export function nameInText(country: CountryInfo, world: Pick<WorldState, 'flags'>): string {
   const name = countryName(country, world);
   return /^(Czech Rep|Union of|United|Soviet Union|Netherlands|Philippines|Democratic Rep)/.test(name) ? `the ${name}` : name;
+}
+
+/** The country's name in one of the cases of a language that has them; as it stands where there are none. */
+export function nameInCase(country: CountryInfo, world: Pick<WorldState, 'flags'>, form: keyof NameForms): string {
+  const renamed = country.renamed?.find((r) => world.flags.includes(r.ifFlag));
+  return (renamed ? renamed.forms : country.forms)?.[form] ?? nameInText(country, world);
+}
+
+/** What the world calls a government, in the language of the content. */
+export function governmentName(content: Pick<ContentBundle, 'governments'>, government: string): string {
+  return content.governments?.[government] ?? government;
 }
 
 /** A country's seat of government in this world: a united Germany is governed from Berlin. */

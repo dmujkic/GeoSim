@@ -1,7 +1,7 @@
-import type { Alignment, Cause, Condition, ContentBundle, CountryInfo, CountryState, Effect, EventDef, OptionDef, TemplateDef, TemplateTrigger, WorldState } from './types';
+import type { Alignment, Cause, Condition, ContentBundle, CountryInfo, CountryState, Effect, EventDef, NameForms, OptionDef, TemplateDef, TemplateTrigger, WorldState } from './types';
 import { findAnswer, isAnswerId } from './answers';
 import { evaluate } from './conditions';
-import { countryCapital, getPhase, nameInText } from './content';
+import { countryCapital, getPhase, nameInCase, nameInText } from './content';
 import { applyDue } from './effects';
 import { clamp, compareIds, EngineError, getValue, governmentKind, relationKey } from './state';
 import { fromIndex, toIndex, type YearMonth } from './time';
@@ -157,9 +157,16 @@ function filler(content: ContentBundle, binding: Binding, world: WorldState | un
     oldCapital: seat(old) ?? '',
     rivalCapital: seat(old === 'USA' ? 'SUN' : 'USA') ?? '',
   };
+  // In a translation a name can be asked for in a case: {country:g}, {capital:d}.
+  const ids: Record<string, string | undefined> = { country: binding.c, other: binding.d, capital: binding.c, otherCapital: binding.d, oldCapital: old, rivalCapital: old === 'USA' ? 'SUN' : 'USA' };
+  const inCase = (key: string, form: keyof NameForms): string | undefined => {
+    const c = info(ids[key]);
+    if (!c) return values[key];
+    return /apital$/.test(key) ? (countryCapital(c, place)?.forms?.[form] ?? values[key]) : nameInCase(c, place, form);
+  };
   return (text) =>
-    text.replace(/\{(\w+)\}/g, (whole, key: string, at: number) => {
-      const value = values[key];
+    text.replace(/\{(\w+)(?::([gdai]))?\}/g, (whole, key: string, form: keyof NameForms | undefined, at: number) => {
+      const value = form ? inCase(key, form) : values[key];
       if (value === undefined) throw new EngineError(`Unknown placeholder ${whole}`);
       // "the Czech Republic" begins a sentence with a capital letter.
       // Codes and sides are no words of a sentence.
@@ -241,7 +248,7 @@ const oldPower = new WeakMap<TemplateDef, boolean>();
 function needsOldPower(template: TemplateDef): boolean {
   const known = oldPower.get(template);
   if (known !== undefined) return known;
-  const needs = /\{(o|r|side|oldCapital|rivalCapital)\}/.test(JSON.stringify(template));
+  const needs = /\{(o|r|side|oldCapital|rivalCapital)(:\w)?\}/.test(JSON.stringify(template));
   oldPower.set(template, needs);
   return needs;
 }

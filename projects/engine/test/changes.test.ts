@@ -65,3 +65,11 @@ describe('mapSigns', () => {
     expect(mapSigns(content, base)).toEqual([]);
   });
 });
+
+describe('worldChanges in Croatian', () => {
+  it('says the same without a verb that would have to agree with the country', () => {
+    const hr: ContentBundle = { ...content, language: 'hr', governments: { 'military junta': 'vojna hunta' }, countries: content.countries.map((c) => (c.id === 'DEU' ? { ...c, name: 'Njemačka' } : c)), wars: [{ id: 'war_a', name: 'rat u Koreji', point: [127, 38] }] };
+    const after = { ...germany({ government: 'military junta', alignment: 'east', stability: 5 }), wars: [war('war_a')] };
+    expect(worldChanges(hr, base, after).map((c) => c.text)).toEqual(['Počinje rat u Koreji.', 'Njemačka: prelazak u istočni tabor.', 'Njemačka: nova vlast (vojna hunta).', 'Njemačka: zemlja je pred raspadom.']);
+  });
+});

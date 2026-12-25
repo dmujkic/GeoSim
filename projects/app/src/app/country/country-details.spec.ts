@@ -18,7 +18,7 @@ describe('countryDetails', () => {
 
   it('handles countries the world does not track', () => {
     const details = countryDetails(testContent, createWorld(testContent, 1), 'XYZ');
-    expect(details).toEqual({ id: 'XYZ', name: 'XYZ', state: null, events: [] });
+    expect(details).toEqual({ id: 'XYZ', name: 'XYZ', state: null, government: '', events: [] });
   });
 
   it('keeps only the five most recent events', () => {

@@ -1,5 +1,6 @@
 import { Component, ElementRef, afterRenderEffect, input, output, viewChild } from '@angular/core';
 import { trapTab } from '../shared/focus';
+import { t } from '../i18n/language';
 
 let nextId = 0;
 
@@ -15,13 +16,14 @@ let nextId = 0;
     <section #panel class="dialog" role="dialog" aria-modal="true" [attr.aria-labelledby]="titleId">
       <header class="dialog-head">
         <h2 [id]="titleId" tabindex="-1" #titleEl>{{ heading() }}</h2>
-        <button type="button" class="icon-btn" aria-label="Close" (click)="closed.emit()">×</button>
+        <button type="button" class="icon-btn" [attr.aria-label]="t().dialogs.close" (click)="closed.emit()">×</button>
       </header>
       <div class="dialog-body"><ng-content /></div>
     </section>
   `,
 })
 export class Dialog {
+  protected readonly t = t;
   readonly heading = input.required<string>();
   readonly closed = output<void>();
 

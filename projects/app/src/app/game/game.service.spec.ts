@@ -22,6 +22,24 @@ describe('GameService', () => {
     expect(game.status()).toBe('start');
   });
 
+  it('goes on where it stands when the content comes in another language', async () => {
+    game.load(testContent);
+    await game.startPhase(1);
+    const hr = { ...testContent, language: 'hr' as const, events: testContent.events.map((e) => ({ ...e, title: `hr ${e.title}` })) };
+    game.translateTo(hr);
+    expect(game.status()).toBe('event');
+    expect(game.currentEvent()?.title).toBe('hr The future of occupied Germany');
+    await game.choose('rebuild');
+    const world = game.world();
+    game.translateTo(testContent);
+    expect(game.status()).toBe('result');
+    expect(game.lastResult()?.event.title).toBe('The future of occupied Germany');
+    expect(game.world()).toEqual(world);
+    game.continue();
+    expect(game.status()).toBe('event');
+    expect(saves.saves()).toHaveLength(1);
+  });
+
   it('counts the playable events of a phase', () => {
     expect(game.playableEventCount(1)).toBe(0);
     game.load(testContent);

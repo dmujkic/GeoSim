@@ -1,21 +1,17 @@
 import { Component, ElementRef, afterRenderEffect, computed, inject, input, linkedSignal, untracked } from '@angular/core';
 import type { CodexEntry } from '@geosim/engine';
+import { language, t } from '../i18n/language';
 
-const KINDS: { kind: CodexEntry['kind']; label: string; singular: string }[] = [
-  { kind: 'person', label: 'People', singular: 'Person' },
-  { kind: 'term', label: 'Terms', singular: 'Term' },
-  { kind: 'organization', label: 'Organizations', singular: 'Organization' },
-  { kind: 'place', label: 'Places', singular: 'Place' },
-];
+const KINDS: CodexEntry['kind'][] = ['person', 'term', 'organization', 'place'];
 
 @Component({
   selector: 'app-codex-panel',
   template: `
     @if (selected(); as entry) {
-      <button type="button" class="link-btn" (click)="selectedId.set(null)">← All entries</button>
+      <button type="button" class="link-btn" (click)="selectedId.set(null)">{{ t().codex.all }}</button>
       <article class="codex-entry">
         <h3 tabindex="-1">{{ entry.title }}</h3>
-        <p class="codex-kind">{{ kindLabel(entry.kind) }}</p>
+        <p class="codex-kind">{{ t().codex.kinds[entry.kind].one }}</p>
         <p>{{ entry.body }}</p>
         @if (entry.sources?.length) {
           <ul class="sources">
@@ -33,10 +29,10 @@ const KINDS: { kind: CodexEntry['kind']; label: string; singular: string }[] = [
       </article>
     } @else {
       @if (!entries().length) {
-        <p>No encyclopedia entries yet.</p>
+        <p>{{ t().codex.empty }}</p>
       }
       @for (group of groups(); track group.kind) {
-        <h3>{{ group.label }}</h3>
+        <h3>{{ t().codex.kinds[group.kind].many }}</h3>
         <ul class="codex-list">
           @for (entry of group.entries; track entry.id) {
             <li><button type="button" class="link-btn" [attr.data-entry]="entry.id" (click)="selectedId.set(entry.id)">{{ entry.title }}</button></li>
@@ -47,17 +43,18 @@ const KINDS: { kind: CodexEntry['kind']; label: string; singular: string }[] = [
   `,
 })
 export class CodexPanel {
+  protected readonly t = t;
   readonly entries = input.required<CodexEntry[]>();
   readonly entryId = input<string | null>(null);
 
   protected readonly selectedId = linkedSignal(() => this.entryId());
   protected readonly selected = computed(() => this.entries().find((e) => e.id === this.selectedId()) ?? null);
   protected readonly groups = computed(() =>
-    KINDS.map((k) => ({
-      ...k,
+    KINDS.map((kind) => ({
+      kind,
       entries: this.entries()
-        .filter((e) => e.kind === k.kind)
-        .sort((a, b) => a.title.localeCompare(b.title, 'en')),
+        .filter((e) => e.kind === kind)
+        .sort((a, b) => a.title.localeCompare(b.title, language())),
     })).filter((g) => g.entries.length > 0),
   );
 
@@ -80,9 +77,5 @@ export class CodexPanel {
         }
       });
     });
-  }
-
-  protected kindLabel(kind: CodexEntry['kind']): string {
-    return KINDS.find((k) => k.kind === kind)?.singular ?? kind;
   }
 }

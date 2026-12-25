@@ -277,15 +277,31 @@ export interface FlagDef {
   mentions?: string[];
 }
 
+/** How a name stands in a sentence of a language with cases: genitive, dative or locative, accusative, instrumental. */
+export interface NameForms {
+  g: string;
+  d: string;
+  a: string;
+  i: string;
+}
+
+export interface Capital {
+  name: string;
+  point: [number, number];
+  forms?: NameForms;
+}
+
 export interface CountryInfo {
   id: string;
   name: string;
   /** Names it goes by in worlds with a flag (a united Germany is no longer "West Germany"); the first that applies wins. A new capital may come with the name. */
-  renamed?: { ifFlag: string; name: string; capital?: { name: string; point: [number, number] } }[];
+  renamed?: { ifFlag: string; name: string; forms?: NameForms; capital?: Capital }[];
+  /** Only in a translation (see `ContentBundle.language`). */
+  forms?: NameForms;
   /** Flags of worlds in which it has become a part of another country. */
   goneWith?: string[];
   /** Its seat of government, for events that can happen to any country. */
-  capital?: { name: string; point: [number, number] };
+  capital?: Capital;
   /** The first phase in which the country exists (default 1). */
   fromPhase?: number;
   /** A player can choose to decide for this country alone, because it has enough decisions of its own in every phase. */
@@ -325,8 +341,18 @@ export interface MapUnit {
   shapeAt?: YearMonth;
 }
 
+export type Language = 'en' | 'hr';
+
 export interface ContentBundle {
   version: string;
+  /** The language of the texts; without it, English. Ids, conditions and the world's own values are the same in every language. */
+  language?: Language;
+  /** In a translation: the kinds of government, by what the world calls them. */
+  governments?: Record<string, string>;
+  /** In a translation: names on the map, by the name in the map data. */
+  placeNames?: Record<string, string>;
+  /** In a translation: phases with events whose texts are still in English. */
+  untranslatedPhases?: number[];
   phases: PhaseDef[];
   events: EventDef[];
   /** Events that can happen to any country. Without them the world has no yearly rules either. */

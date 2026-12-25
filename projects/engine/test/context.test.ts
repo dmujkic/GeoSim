@@ -65,3 +65,11 @@ describe('toldBy', () => {
     expect(toldBy('In 1960 it came.', '1959-12', '1959-12')).toBe('In 1960 it came.');
   });
 });
+
+describe('toldBy in Croatian', () => {
+  it('knows the months in every case, and that a full stop after a number ends no sentence', () => {
+    const war = 'U lipnju 1950. počeo je rat. Mnoge su zemlje poslale vojnike. U listopadu se bojišnica pomaknula. Rat je 1953. završio bez pobjednika.';
+    expect(toldBy(war, '1950-06', '1950-09', 'hr')).toBe('U lipnju 1950. počeo je rat. Mnoge su zemlje poslale vojnike.');
+    expect(toldBy(war, '1950-06', '1950-11', 'hr')).toBe('U lipnju 1950. počeo je rat. Mnoge su zemlje poslale vojnike. U listopadu se bojišnica pomaknula.');
+  });
+});

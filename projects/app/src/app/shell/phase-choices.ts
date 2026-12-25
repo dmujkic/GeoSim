@@ -7,6 +7,8 @@ export interface PhaseChoice {
   start: string;
   /** The content has events for this phase. */
   ready: boolean;
+  /** Its events are not yet in the language of the content. */
+  untranslated: boolean;
   /** The newest finished save of the phase before, to continue from; null when there is none. */
   continueFrom: string | null;
 }
@@ -20,6 +22,7 @@ export function phaseChoices(content: ContentBundle, summaries: SaveSummary[]): 
       name: phase.name,
       start: phase.start,
       ready: content.events.some((e) => e.phase === phase.id),
+      untranslated: content.untranslatedPhases?.includes(phase.id) ?? false,
       continueFrom: summaries.find((s) => s.save.phase === phase.id - 1 && s.finished && s.problem === null)?.save.saveId ?? null,
     }));
 }

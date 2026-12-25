@@ -10,6 +10,7 @@ import { SettingsPanel } from '../settings/settings-panel';
 import { SaveService, type TimelineImport } from '../saves/save.service';
 import { Dialog } from './dialog';
 import { DialogService, type DialogRequest } from './dialog.service';
+import { t } from '../i18n/language';
 
 /** Renders whichever dialog DialogService has open. Placed outside `.app-body`, which goes inert meanwhile. */
 @Component({
@@ -17,23 +18,23 @@ import { DialogService, type DialogRequest } from './dialog.service';
   imports: [AboutPanel, Dialog, FamilyTreeView, SettingsPanel, CodexPanel, CountryList, CountryPanel],
   template: `
     @if (request('settings')) {
-      <app-dialog heading="Settings" (closed)="dialogs.close()"><app-settings-panel /></app-dialog>
+      <app-dialog [heading]="t().menu.settings" (closed)="dialogs.close()"><app-settings-panel /></app-dialog>
     } @else if (request('about')) {
-      <app-dialog heading="About" (closed)="dialogs.close()">
+      <app-dialog [heading]="t().menu.about" (closed)="dialogs.close()">
         <app-about-panel [contentVersion]="game.content()?.version ?? ''" />
       </app-dialog>
     } @else if (request('codex'); as codex) {
-      <app-dialog heading="Encyclopedia" (closed)="dialogs.close()">
+      <app-dialog [heading]="t().menu.codex" (closed)="dialogs.close()">
         <app-codex-panel [entries]="game.content()?.codex ?? []" [entryId]="codex.entryId" />
       </app-dialog>
     } @else if (request('family')) {
-      <app-dialog heading="The family tree of your world" (closed)="dialogs.close()">
+      <app-dialog [heading]="t().dialogs.family" (closed)="dialogs.close()">
         @if (game.content(); as content) {
-          <app-family-tree [content]="content" [steps]="game.steps()" [until]="game.world()?.date ?? null" [heading]="false" empty="So far your world has gone the way of history. When a decision changes what comes, it will stand here." />
+          <app-family-tree [content]="content" [steps]="game.steps()" [until]="game.world()?.date ?? null" [heading]="false" [empty]="t().dialogs.familyEmpty" />
         }
       </app-dialog>
     } @else if (request('countries')) {
-      <app-dialog heading="Countries" (closed)="dialogs.close()">
+      <app-dialog [heading]="t().menu.countries" (closed)="dialogs.close()">
         <app-country-list [countries]="game.countries()" (selected)="dialogs.open({ kind: 'country', countryId: $event })" />
       </app-dialog>
     } @else if (request('country'); as country) {
@@ -44,36 +45,37 @@ import { DialogService, type DialogRequest } from './dialog.service';
       }
     } @else if (request('restore')) {
       @if (game.restoreProblem(); as problem) {
-        <app-dialog heading="This save needs attention" (closed)="cancelRestore()">
+        <app-dialog [heading]="t().dialogs.restore" (closed)="cancelRestore()">
           <p>{{ problem.message }}</p>
-          <p>{{ problem.canReplay ? 'Replay from the last valid point, or start fresh?' : 'You can start this phase again from the beginning.' }}</p>
+          <p>{{ problem.canReplay ? t().dialogs.restoreReplay : t().dialogs.restoreAgain }}</p>
           <div class="dialog-actions">
             @if (problem.canReplay) {
-              <button type="button" class="primary" (click)="resolveRestore('replay')">Replay from the last valid point</button>
+              <button type="button" class="primary" (click)="resolveRestore('replay')">{{ t().dialogs.replay }}</button>
             }
-            <button type="button" [class]="problem.canReplay ? 'secondary' : 'primary'" (click)="resolveRestore('fresh')">Start fresh</button>
-            <button type="button" class="secondary" (click)="cancelRestore()">Cancel</button>
+            <button type="button" [class]="problem.canReplay ? 'secondary' : 'primary'" (click)="resolveRestore('fresh')">{{ t().dialogs.fresh }}</button>
+            <button type="button" class="secondary" (click)="cancelRestore()">{{ t().common.cancel }}</button>
           </div>
         </app-dialog>
       }
     } @else if (request('import'); as conflict) {
-      <app-dialog heading="You already have this timeline" (closed)="dialogs.close()">
+      <app-dialog [heading]="t().dialogs.conflict" (closed)="dialogs.close()">
         <p>{{ conflictText(conflict.pending) }}</p>
         <div class="dialog-actions">
-          <button type="button" class="primary" (click)="storeImport(conflict.pending, 'copy')">Keep both</button>
-          <button type="button" class="secondary" (click)="storeImport(conflict.pending, 'replace')">Replace mine</button>
-          <button type="button" class="secondary" (click)="dialogs.close()">Cancel</button>
+          <button type="button" class="primary" (click)="storeImport(conflict.pending, 'copy')">{{ t().dialogs.keepBoth }}</button>
+          <button type="button" class="secondary" (click)="storeImport(conflict.pending, 'replace')">{{ t().dialogs.replace }}</button>
+          <button type="button" class="secondary" (click)="dialogs.close()">{{ t().common.cancel }}</button>
         </div>
       </app-dialog>
     } @else if (request('notice'); as notice) {
       <app-dialog [heading]="notice.title" (closed)="dialogs.close()">
         <p>{{ notice.message }}</p>
-        <div class="dialog-actions"><button type="button" class="primary" (click)="dialogs.close()">OK</button></div>
+        <div class="dialog-actions"><button type="button" class="primary" (click)="dialogs.close()">{{ t().dialogs.ok }}</button></div>
       </app-dialog>
     }
   `,
 })
 export class DialogOutlet {
+  protected readonly t = t;
   protected readonly dialogs = inject(DialogService);
   protected readonly game = inject(GameService);
   private readonly tasks = inject(PendingTasks);
@@ -85,9 +87,7 @@ export class DialogOutlet {
   }
 
   protected conflictText({ conflicts }: TimelineImport): string {
-    const phases = conflicts.map((s) => s.phase);
-    const which = phases.length === 1 ? `phase ${phases[0]}` : `phases ${phases.slice(0, -1).join(', ')} and ${phases[phases.length - 1]}`;
-    return `Your own save of ${which} holds other decisions than the file. Replacing it loses them for good.`;
+    return t().dialogs.conflictHow(conflicts.map((s) => s.phase));
   }
 
   protected storeImport(pending: TimelineImport, mode: 'replace' | 'copy'): void {

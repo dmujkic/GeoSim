@@ -11,7 +11,7 @@ describe('SettingsPanel', () => {
     const el = fixture.nativeElement as HTMLElement;
     const settings = TestBed.inject(SettingsService);
 
-    const radios = [...el.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    const radios = [...el.querySelectorAll<HTMLInputElement>('input[name="text-size"]')];
     expect(radios.map((r) => r.parentElement?.textContent?.trim())).toEqual(['Normal', 'Large', 'Larger']);
     expect(radios[0]?.checked).toBe(true);
     radios[1]!.click();

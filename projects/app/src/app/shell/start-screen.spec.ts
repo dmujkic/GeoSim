@@ -3,9 +3,9 @@ import type { PhaseChoice } from './phase-choices';
 import { StartScreen, type StartRequest } from './start-screen';
 
 const phases: PhaseChoice[] = [
-  { id: 1, name: 'The postwar settlement', start: '1945-09', ready: true, continueFrom: null },
-  { id: 2, name: 'The hot edges', start: '1947-01', ready: true, continueFrom: 'save-1' },
-  { id: 3, name: 'Thaw and brinkmanship', start: '1956-01', ready: false, continueFrom: null },
+  { id: 1, name: 'The postwar settlement', start: '1945-09', ready: true, untranslated: false, continueFrom: null },
+  { id: 2, name: 'The hot edges', start: '1947-01', ready: true, untranslated: false, continueFrom: 'save-1' },
+  { id: 3, name: 'Thaw and brinkmanship', start: '1956-01', ready: false, untranslated: false, continueFrom: null },
 ];
 
 describe('StartScreen', () => {

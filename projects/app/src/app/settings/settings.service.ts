@@ -1,4 +1,6 @@
 import { Injectable, effect, signal } from '@angular/core';
+import type { Language } from '@geosim/engine';
+import { LANGUAGES, language } from '../i18n/language';
 
 export type TextSize = 'normal' | 'large' | 'larger';
 
@@ -6,12 +8,13 @@ export interface Settings {
   textSize: TextSize;
   /** Mark the historical option before the player chooses (spec §7.4; off by default). */
   showHistorical: boolean;
+  language: Language;
 }
 
-export const TEXT_SIZES: { id: TextSize; label: string; css: string }[] = [
-  { id: 'normal', label: 'Normal', css: '100%' },
-  { id: 'large', label: 'Large', css: '115%' },
-  { id: 'larger', label: 'Larger', css: '130%' },
+export const TEXT_SIZES: { id: TextSize; css: string }[] = [
+  { id: 'normal', css: '100%' },
+  { id: 'large', css: '115%' },
+  { id: 'larger', css: '130%' },
 ];
 
 const KEY = 'geosim.settings';
@@ -21,9 +24,9 @@ function readSettings(): Settings {
     const parsed: unknown = JSON.parse(localStorage.getItem(KEY) ?? '{}');
     const r = (typeof parsed === 'object' && parsed !== null ? parsed : {}) as Record<string, unknown>;
     const textSize = TEXT_SIZES.find((s) => s.id === r['textSize'])?.id ?? 'normal';
-    return { textSize, showHistorical: r['showHistorical'] === true };
+    return { textSize, showHistorical: r['showHistorical'] === true, language: LANGUAGES.find((l) => l.id === r['language'])?.id ?? 'en' };
   } catch {
-    return { textSize: 'normal', showHistorical: false };
+    return { textSize: 'normal', showHistorical: false, language: 'en' };
   }
 }
 
@@ -45,6 +48,8 @@ export class SettingsService {
   readonly persistent = canStore();
 
   constructor() {
+    language.set(this.settings().language);
+    effect(() => (document.documentElement.lang = language()));
     effect(() => {
       const size = TEXT_SIZES.find((s) => s.id === this.settings().textSize) ?? TEXT_SIZES[0];
       document.documentElement.style.setProperty('--text-size', size?.css ?? '100%');
@@ -54,6 +59,7 @@ export class SettingsService {
   update(patch: Partial<Settings>): void {
     const next = { ...this._settings(), ...patch };
     this._settings.set(next);
+    language.set(next.language);
     try {
       localStorage.setItem(KEY, JSON.stringify(next));
     } catch {

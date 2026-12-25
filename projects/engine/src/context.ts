@@ -1,4 +1,4 @@
-import type { Condition, ContentBundle, EventDef, WorldState } from './types';
+import type { Condition, ContentBundle, EventDef, Language, WorldState } from './types';
 import { findEvent } from './living';
 import { compareYM, type YearMonth } from './time';
 
@@ -15,24 +15,32 @@ export interface Earlier {
 
 const LIMIT = 3;
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const SENTENCE = /(?<=[.!?”"])\s+(?=[A-Z“"0-9])/;
+const MONTHS: Record<Language, string[]> = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  hr: ['siječ[a]?nj', 'veljač', 'ožuj[a]?k', 'trav[a]?nj', 'svib[a]?nj', 'lip[a]?nj', 'srp[a]?nj', 'kolovoz', 'ruj[a]?n', 'listopad', 'studen', 'prosin[a]?c'],
+};
+/** In Croatian a full stop after a number does not end the sentence ("1948. godine"), so no short text may end one with a number. */
+const SENTENCE: Record<Language, RegExp> = { en: /(?<=[.!?”"])\s+(?=[A-Z“"0-9])/, hr: /(?<=[^0-9][.!?”"])\s+(?=[A-ZČĆĐŠŽ„"0-9])/ };
+/** The sentences of a short text. */
+export function sentences(text: string, language: Language = 'en'): string[] {
+  return text.split(SENTENCE[language]);
+}
+const names = (month: string, language: Language) => new RegExp(language === 'en' ? `\\b${month}\\b` : `(?<!\\p{L})${month}`, 'u');
 
 /**
  * A short text as it can be told at `date`: without the sentences that name a year still to come, or this year if the text began
  * in an earlier one. They would give away what the player is about to decide.
  */
-export function toldBy(text: string, from: YearMonth, date: YearMonth): string {
+export function toldBy(text: string, from: YearMonth, date: YearMonth, language: Language = 'en'): string {
   const [then, now] = [Number(from.slice(0, 4)), Number(date.slice(0, 4))];
   const month = Number(date.slice(5, 7));
   const ahead = (s: string) => {
     const years = (s.match(/\b(?:19|20)\d\d\b/g) ?? []).map(Number);
     if (years.some((y) => y > now || (y === now && then < now))) return true;
     // A month without a year is one of the year in which it began.
-    return then === now && years.every((y) => y === now) && MONTHS.some((m, i) => i + 1 > month && new RegExp(`\\b${m}\\b`).test(s));
+    return then === now && years.every((y) => y === now) && MONTHS[language].some((m, i) => i + 1 > month && names(m, language).test(s));
   };
-  return text
-    .split(SENTENCE)
+  return sentences(text, language)
     .filter((s, i) => i === 0 || !ahead(s))
     .join(' ');
 }
@@ -63,9 +71,9 @@ export function cameBefore(content: ContentBundle, world: WorldState, event: Eve
     if (entry) {
       const option = e.options.find((o) => o.id === entry.optionId);
       const history = option?.historical && e.inShort;
-      found.set(id, { eventId: id, title: e.title, date: entry.date, ...(history ? { inShort: toldBy(e.inShort!, entry.date, world.date) } : { decision: option?.label ?? entry.optionId }) });
+      found.set(id, { eventId: id, title: e.title, date: entry.date, ...(history ? { inShort: toldBy(e.inShort!, entry.date, world.date, content.language) } : { decision: option?.label ?? entry.optionId }) });
     } else if (e.phase < firstPhase && e.inShort) {
-      found.set(id, { eventId: id, title: e.title, date: e.window.from, inShort: toldBy(e.inShort, e.window.from, world.date) });
+      found.set(id, { eventId: id, title: e.title, date: e.window.from, inShort: toldBy(e.inShort, e.window.from, world.date, content.language) });
     } else if (further) {
       e.before?.forEach((x) => look(x));
     }

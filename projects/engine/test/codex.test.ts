@@ -42,3 +42,10 @@ describe('linkCodexTerms', () => {
     expect(linkCodexTerms('', entries)).toEqual([]);
   });
 });
+
+describe('linkCodexTerms with endings', () => {
+  it('finds a name in every case where the alias allows it', () => {
+    const stalin: CodexEntry = { id: 'stalin', title: 'Josif Staljin', kind: 'person', body: '', aliases: ['Staljin~'] };
+    expect(linkCodexTerms('Pred Staljinom stoji karta. Staljingrad je daleko.', [stalin])).toEqual([{ text: 'Pred ' }, { text: 'Staljinom', entryId: 'stalin' }, { text: ' stoji karta. Staljingrad je daleko.' }]);
+  });
+});
