@@ -87,6 +87,9 @@ events:
     summary: >-
       In the steppe of Kazakhstan the Soviet Union is building a rocket for the army that can fly as far as America. Its designer, Sergei Korolev, says that it could also carry something round the earth. The
       leadership must decide whether he may try it.
+    inYourWorld:
+      - if: { flag: atom_under_control }
+        text: 'Atomic weapons are under international control in your world. The marshals want the rocket all the same, and have not said what it is to carry.'
     context:
       whyNow: >-
         For a year Korolev's people have been working on a satellite of more than a ton, a flying
@@ -94,7 +97,7 @@ events:
         simple one with a radio in it. The rocket itself has never flown.
       actors: ['Sergei Korolev', 'the marshals', 'scientists of the Academy']
       background: >-
-        Korolev was tortured in 1938 and spent years in Stalin's camps. His name is a state secret. The
+        Korolev was tortured in 1938 and was a prisoner for six years, for some months in a camp in Kolyma. His name is a state secret. The
         rocket is meant to replace bombers, of which America has many more. In 1955 Washington announced
         that it would launch a satellite during the International Geophysical Year, which lasts until the
         end of 1958.
@@ -108,13 +111,16 @@ events:
       it flew 6,000 kilometres in August. On 4 October 1957 it carried Sputnik into orbit, a polished ball
       of 84 kilograms that beeped for three weeks. The laboratory followed in May 1958.
     sources:
+      - citation: 'U.S. Department of State, Office of the Historian, "Sputnik, 1957"'
+        url: https://history.state.gov/milestones/1953-1960/sputnik
+        accessed: 2026-12-25
       - citation: 'Wikipedia, "Sputnik 1"'
         url: https://en.wikipedia.org/wiki/Sputnik_1
         accessed: 2026-12-25
       - citation: 'Wikipedia, "Space Race"'
         url: https://en.wikipedia.org/wiki/Space_Race
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: the_simple_ball
         label: 'Let him launch the small one'
@@ -124,7 +130,7 @@ events:
         plausibilityNote: 'This is what Moscow did.'
         outcomeText: >-
           In October radio amateurs all over the world hear it beep. The newspaper Pravda reports it in a
-          few lines, and prints a whole front page two days later, when the foreign papers have come in.
+          few lines, and gives it the whole front page a day later, when it is clear what the world thinks of it.
           Korolev's name is not mentioned. The leadership asks him whether he has something for the holiday
           in November.
         effects: { SUN.stability: 1 }
@@ -146,8 +152,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative; some in the army did see satellites as a distraction.'
         outcomeText: >-
-          The rocket flies in August and hits Kamchatka. A year earlier than planned four of them stand ready in the northern forests, and each needs a day to be fuelled. Korolev asks once more in writing. The
-          answer says that the matter is closed. In March the radio reports that America has a satellite.
+          The rocket flies in August and hits Kamchatka. A year earlier than planned four of them stand ready in the northern forests, and each needs a day to be fuelled. Korolev asks once more in writing. The answer says that the army comes first, and that he may ask again in 1959. In March the radio reports that America has a satellite.
         effects: { SUN.military: 3, SUN.stability: -1, world.nuclearRisk: 2, relations.SUN:USA: -2 }
         setFlags: [rockets_only_1957]
 
@@ -184,7 +189,7 @@ events:
       - citation: 'Wikipedia, "Space Race"'
         url: https://en.wikipedia.org/wiki/Space_Race
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: everybodys_sky
         label: 'A sky for everybody'
@@ -192,7 +197,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'Eisenhower did propose to Moscow in January 1958 that space be used only for peace.'
         outcomeText: >-
-          Moscow signs after ten months and two hundred changes. Weather maps from orbit are printed in the
+          Moscow signs after eight months and two hundred changes. Weather maps from orbit are printed in the
           newspapers of both countries. A farmer in Kansas and one near Kursk learn on the same day that it
           will rain. The generals look down as well. The treaty does not say that one may not look.
         effects: { USA.stability: 1, USA.military: -1, relations.SUN:USA: 8, world.tension: -4, world.nuclearRisk: -2 }

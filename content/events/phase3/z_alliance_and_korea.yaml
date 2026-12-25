@@ -9,7 +9,7 @@ events:
     requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }] }
     title: 'Whose bomb?'
     summary: >-
-      America has promised West Germany nothing in your world. Since the summer the Soviet Union has had a rocket that can fly half way round the world, and the ministers in Paris have understood what it could carry. The
+      America has promised West Germany nothing in your world. Since the summer the Soviet Union has had a rocket that is meant to reach America, and the ministers in Paris have understood what it could carry. The
       physicists say that they could have a bomb in three years. Should France share it?
     inYourWorld:
       - if: { flag: western_union_pact }

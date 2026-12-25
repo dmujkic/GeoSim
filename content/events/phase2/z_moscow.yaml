@@ -330,7 +330,7 @@ events:
       - citation: 'Wikipedia, "Allied-occupied Austria"'
         url: https://en.wikipedia.org/wiki/Allied-occupied_Austria
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: vienna_for_oil
         label: 'Leave, for oil'
@@ -362,8 +362,7 @@ events:
         plausibilityNote: 'Molotov had argued for years against giving up the zone.'
         outcomeText: >-
           Raab flies home. In the summer factory gates in the east get new signs. Forty thousand people
-          cross into the western zones before the wire is up, and some are shot at it. Vienna is a city with
-          four sectors and one opera, and it stands in the wrong one. The oil lasts for twelve years.
+          cross into the western zones before the wire is up, and Soviet guards shoot some of those who come later. The oil lasts for twelve years. Vienna is an island with four sectors in the middle of the Soviet zone.
         effects: { SUN.economy: 1, SUN.freedom: -1, relations.SUN:USA: -8, relations.DEU:SUN: -4, world.tension: 5 }
         setFlags: [austria_kept_zone]
 
@@ -374,15 +373,17 @@ events:
     location: { country: SUN, point: [21.01, 52.23] }
     decider: SUN
     requires: { all: [{ not: { flag: west_germany_in_nato } }, { not: { flag: germany_neutral_1952 } }] }
-    title: 'One staff for seven armies?'
+    title: 'One staff for Eastern Europe?'
     summary: >-
-      No West German army belongs to a Western alliance in your world. All the same Marshal Ivan Konev wants
-      to put the armies of Eastern Europe under one command, his own. He says that one does not begin with
-      that when it is raining. The leadership must decide how it holds its neighbours.
+      West Germany belongs to no Atlantic alliance in your world. All the same Marshal Ivan Konev wants
+      to put the armies of Eastern Europe under one command, his own. He says that an alliance has to be ready before it is needed. The leadership must decide how it holds its neighbours.
+    inYourWorld:
+      - if: { flag: edc_ratified }
+        text: 'West German soldiers wear the uniform of a European army. Konev has brought a photograph of it.'
     context:
       whyNow: >-
         Soviet troops stand in several of these countries, on the strength of treaties made after the war.
-        In East Berlin and in Pilsen workers were on strike two years ago. The Polish army is led by a
+        In East Berlin workers went on strike two years ago. The Polish army is led by a
         Soviet marshal of Polish birth, Konstantin Rokossovsky.
       actors: ['Ivan Konev', 'Konstantin Rokossovsky', 'the party leaders of Eastern Europe']
     historiansDebate: >-
@@ -390,7 +391,7 @@ events:
       answer to West Germany's entry into NATO, or an instrument for holding Eastern Europe that would have
       been made in any case.
     whatHappened: >-
-      In history West Germany joined NATO in May 1955. Nine days later the Soviet Union founded the Warsaw
+      In history West Germany joined NATO in May 1955. A few days later the Soviet Union founded the Warsaw
       Pact with seven allies. Its troops marched into Czechoslovakia in 1968, and it was dissolved in 1991.
     sources:
       - citation: 'Wikipedia, "Warsaw Pact"'
@@ -399,7 +400,7 @@ events:
       - citation: 'Wikipedia, "Konstantin Rokossovsky"'
         url: https://en.wikipedia.org/wiki/Konstantin_Rokossovsky
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: one_command
         label: 'One command'
@@ -407,8 +408,7 @@ events:
         plausibility: speculative
         plausibilityNote: 'It was what Moscow did in history, for another reason.'
         outcomeText: >-
-          The generals of seven countries sit at one table, and the Soviet one speaks. Western newspapers
-          ask against whom the alliance is meant, since nobody has threatened it. In Warsaw an officer
+          The generals of eight countries sit at one table, and the Soviet one speaks. Western newspapers ask against whom the alliance is meant. Moscow answers that this depends on the West. In Warsaw an officer
           translates an order three times until it has the length of the original. The maps now have one
           colour.
         effects: { SUN.military: 3, POL.alignmentStrength: 8, CSK.alignmentStrength: 8, relations.SUN:USA: -5, world.tension: 3 }
@@ -420,7 +420,7 @@ events:
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
           Poland gets for its coal what it costs on the world market. In Moscow they notice how cheap it had
-          been. The marshals wait for another year in which to be needed. Prague sells trams to everybody.
+          been. The marshals say that the next crisis will find them without a plan. Prague sells trams to everybody.
           In the shops of Eastern Europe there is a little more, and from there people begin to compare.
         effects: { SUN.economy: -3, SUN.stability: 1, POL.economy: 4, CSK.economy: 3, POL.stability: 4, world.tension: -2 }
         setFlags: [no_warsaw_pact, eastern_market_1955]

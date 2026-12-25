@@ -15,13 +15,13 @@ events:
       - if: { flag: oil_taxed_1998 }
         text: 'Since last summer the oil companies have been paying taxes, and their owners have been Yeltsin''s enemies. They too are looking for a candidate.'
       - if: { flag: rouble_slid_1998 }
-        text: 'Last summer Russia let the rouble fall and went on paying. People have become poorer and have not lost everything. Kiriyenko is still in office, to his own surprise.'
+        text: 'Last summer Russia let the rouble fall and went on paying. People have become poorer and have not lost everything. Kiriyenko was dismissed all the same, some weeks later.'
       - if: { flag: tatarstan_was_asked }
         text: 'Tatarstan was allowed to vote on leaving, and is still negotiating. In the Kremlin they are looking for a successor who will not go to cold halls.'
       - if: { flag: russia_vote_cancelled }
         text: Yeltsin called off the election of 1996 and has ruled by decree since. Whoever follows him will need votes, or soldiers.
       - if: { flag: russia_double_elections }
-        text: Yeltsin's term from the double election of 1994 was stretched when the rouble crashed. Parliament will not stretch it again.
+        text: Yeltsin's term from the double election of 1994 was stretched in the crisis of last summer. Parliament will not stretch it again.
       - if: { flag: russia_dual_power }
         text: President and parliament have never settled who is master. A successor will inherit the quarrel with the office.
       - if: { flag: chechnya_autonomy }
@@ -36,7 +36,7 @@ events:
         text: The great powers only talked about Kosovo this spring, and the villages there are still burning. Moscow's diplomats want the credit for the talks, and so does every man who hopes to be president.
     context:
       whyNow: >-
-        In a year and a half Yeltsin has dismissed three prime ministers. In August 1998 the rouble fell. In May he survived an attempt to impeach him. The men most likely to win, Yevgeny Primakov and Moscow's mayor Yuri Luzhkov, are his critics. Prosecutors are looking into his
+        In a year and a half Yeltsin has dismissed three prime ministers. In August 1998 the state almost ran out of money. In May he survived an attempt to impeach him. The men most likely to win, Yevgeny Primakov and Moscow's mayor Yuri Luzhkov, are his critics. Prosecutors are looking into his
         household's money.
       actors: [Boris Yeltsin, Vladimir Putin, Yevgeny Primakov, Yuri Luzhkov, Nikolai Aksyonenko, Sergei Stepashin]
       background: >-

@@ -199,3 +199,12 @@ Two independent readers as before, one for facts and one for fairness, consequen
 - **Giving away.** Three titles or summaries named history's choice or Washington's answer.
 - **The dead** are now named in history's option in Georgia and Angola as in the inventions.
 - **Sources.** The report on the war in Georgia for the European Union could not be opened and is cited from Wikipedia.
+
+## 0.39.0: more for Moscow, 1955 to 2011
+
+Two independent readers as before, one for facts and one for fairness, consequences and language; both read the corrected texts a second time.
+
+- **Facts.** South African troops were missing from the text on Angola. Hama's dead of 1982 were given as hundreds and were thousands. Khrushchev had said in public that he had no plans for the Moon. The dam on the Euphrates was finished before the decision that was to speed it up.
+- **Changed worlds.** The presidents of a Russia without Putin follow a calendar that older events had fixed, and the text on 2011 ignored it. The rouble and Pristina had Yeltsin in office in worlds with President Zyuganov. A coup in Kabul left the government of the old president in place.
+- **Tilt.** Force had only losses in the North Caucasus, in Kabul and in the presidency of 2011, and the repaired railway only gains. Four texts did not say who had killed.
+- **Sources.** The number of prisoners who died on the first railway through Siberia is not known exactly, and the text says so. Three pages were read only as summaries of a search engine and are marked.

@@ -73,14 +73,14 @@ events:
     requires: { all: [{ flag: prc_proclaimed }, { not: { flag: sino_soviet_split } }] }
     title: The table tennis team stays at home
     summary: >-
-      In your world Moscow and Beijing never broke with each other. There has been no shooting on their border and no secret message to Washington. President Nixon believes that a quarter of mankind cannot be ignored for ever. But nobody in Beijing is waiting for his call.
+      In your world Moscow and Beijing never broke with each other. There has been no war on their border and no secret message to Washington. President Nixon believes that a quarter of mankind cannot be ignored for ever. But nobody in Beijing is waiting for his call.
     inYourWorld:
       - if: { flag: amur_towers_1969 }
         text: 'On the Ussuri three men were shot last year. Both governments speak of a hunting accident. In the State Department somebody has underlined the word both.'
       - if: { flag: amur_dam_1969 }
-        text: 'On the Amur 20,000 Chinese and Soviet workers are building a dam together. American aircraft photograph it every week. It is growing.'
+        text: 'On the Amur 20,000 Chinese and Soviet workers are building a dam together. American satellites photograph it every week. It is growing.'
       - if: { flag: amur_border_drawn }
-        text: 'Last year Moscow gave China half of the islands in their border rivers. American diplomats have asked for the depth charts, and nobody understood why.'
+        text: 'Last year Moscow gave China half of the islands in their border rivers. American diplomats have asked for the new maps, and have not been given any.'
       - if: { flag: moscow_beijing_allied }
         text: The two communist giants renewed their alliance in 1960. Their maps show one red surface from the edge of Europe to the South China Sea.
       - if: { flag: sino_soviet_frost }
