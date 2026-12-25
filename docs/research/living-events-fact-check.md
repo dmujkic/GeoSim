@@ -179,3 +179,13 @@ Two independent readers as before, one for facts and one for fairness, consequen
 - **Verdicts and cryptic endings** were taken out of eleven notes.
 - **Second reading.** Mostly the two counterparts: Soviet ships came to Cam Ranh only after China's attack, and a fixed pound had been drawn as plainly the worst choice. These last corrections were not read a third time.
 
+## 0.37.0: what Moscow decided, 1946 to 1971
+
+Two independent readers as before, one for facts and one for fairness, consequences and language; both read the corrected texts a second time. The last twelve small corrections were not read again.
+
+- **Facts.** The American record of August 1948 shows that Stalin dropped the West German state as a condition. The first Soviet bomb needed reactors, not centrifuges. Mikołajczyk was a minister when Stalin could have offered him the post. The number of emigrants was that of the Jews among them.
+- **Older texts that new worlds made false.** NATO's founding, Khrushchev's ultimatum and the European army took the blockade and the war in Korea for granted; the Truman Doctrine took Soviet troops in Iran for granted.
+- **Giving away.** Moscow's event stands directly before Washington's. Its "What really happened" therefore ends before the answer.
+- **The dead.** In six events history's own option left them out while the inventions counted them.
+- **Sources.** Four events cite the Digital Archive of the Cold War International History Project from the summaries that a search engine shows, because the site refuses automated access.
+

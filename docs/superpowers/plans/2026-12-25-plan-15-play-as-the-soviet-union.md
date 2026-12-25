@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-25:** "more playable countries, start with the Soviet Union". Continues plan 13; its rules for choosing a country, for how the others decide and for answers stay as they are.
 
-**Status:** waiting for the owner's word. Baseline: `main` at content 0.36.0, 414 events.
+**Status:** 0.37.0 approved by the owner on 2026-12-25 and built; the pull request needs a word of its own. Baseline: `main` at content 0.36.0, 414 events.
 
 ## Where the game stands (measured on 0.36.0)
 
@@ -73,6 +73,15 @@ The six events from 2003 on need the end of the Soviet Union; for worlds in whic
 | **0.38.0** | Eleven events 1973–2011, the choice "Soviet Union" at the start, Washington decided by the game, texts read from Moscow's side |
 
 The country can be chosen only with 0.38.0, because a game runs through all phases and must not have empty ones. Each release: sources, two independent readers with a second reading, all tests, saves of the last release, and the owner's word before the pull request.
+
+**0.37.0 as built**
+
+- **Twelve decisions for Moscow** (1946–1971) and **six events for changed worlds.** Along history Moscow now decides 6, 6, 6 and 6 times in the first four phases (before: 1, 3, 6, 2).
+- **Washington's answers need Moscow's move:** Iran, Tito, the blockade, the first Soviet bomb and the war in Korea do not come if Moscow decides otherwise, and another event takes their place. A test in `real-content.test.ts` holds this.
+- **Khrushchev's fall was an automatism** (15 months after any decision of 1963). It is a decision now.
+- **Not emptier** (60 random games each, 0.36.0 and 0.37.0): 25 → 30 events in 1945–49, 19 → 20, 27 → 27 and 22 → 25 in the following phases. Moscow decides 6, 4, 5 and 4 of them.
+- **The archive** of the Wilson Center has moved to the University of Maryland (`digitalarchive.umd.edu`) and refuses automated access. The owner allowed both addresses. Four events cite it on the strength of its summaries as a search engine shows them, and say so.
+- **For 0.38.0:** the events of 1979 and 1989 in a divided Austria have a note, and no variant of their own yet.
 
 After that, as the owner decides: the United Kingdom, China or India; aims for a country (plan 13, section 3).
 

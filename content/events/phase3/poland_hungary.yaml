@@ -10,7 +10,7 @@ events:
     summary: Polish communists want Władysław Gomułka as their leader, against Moscow's wishes. Soviet troops are on the move.
     inYourWorld:
       - if: { flag: tito_left_alone }
-        text: 'Since Stalin let Tito have his way in 1948 there has been a word for it in Warsaw: the Yugoslav holiday. Gomułka would like one.'
+        text: 'Since Stalin let Tito have his way in 1948 there has been a saying in Warsaw: one can be stubborn and stay alive. Gomułka would like to try it.'
       - if: { flag: polish_peasants_in_office }
         text: 'Poland''s farmers kept their land, because Stalin shared the government with their party for two years after 1947. There is less anger in the villages than elsewhere, and more memory.'
       - if: { flag: bloc_minutes_1956 }
@@ -104,9 +104,9 @@ events:
       - if: { flag: yugoslavia_built_1948 }
         text: 'Yugoslavia has been trading with both sides since 1948, and in Budapest they know what shoes cost there.'
       - if: { flag: austria_waited_1955 }
-        text: 'Austria is still occupied, because Moscow is waiting for something from the Germans. The refugees at the bridge do not know into whose zone they are running.'
+        text: 'Austria is still occupied. Its eastern part, on the Hungarian border, is the Soviet zone. From there the Red Army can reach Budapest from the west as well.'
       - if: { flag: austria_divided_1955 }
-        text: 'The Red Army never left Vienna. It has a shorter way to Budapest from there, and Hungarians who want to flee have a longer one.'
+        text: 'The Red Army never left Vienna. It has a shorter way to Budapest from there.'
       - if: { flag: tito_threatened }
         text: 'In 1948 thirty divisions stood at Yugoslavia''s border, and Tito did not give way. In Budapest everybody knows the story. They have no mountains.'
       - if: { flag: tito_left_alone }

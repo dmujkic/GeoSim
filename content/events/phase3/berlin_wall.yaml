@@ -8,8 +8,6 @@ events:
     title: Closing the border in Berlin
     summary: East Germans keep leaving through West Berlin. Ulbricht wants to close the city. Will Khrushchev let him?
     inYourWorld:
-      - if: { flag: berlin_free_city_1948 }
-        text: 'Berlin has had one mayor and one currency since 1948. It also has a hole through which a country is running out.'
       - if: { flag: berlin_shop_window_1948 }
         text: 'For thirteen years West Berlin has been a shop window. Two and a half million people have looked into it and not gone home again.'
       - if: { flag: soviet_missile_drive_1961 }
@@ -31,8 +29,7 @@ events:
           reform without a closed border will empty his country.
     context:
       whyNow: >-
-        The open border between the sectors of Berlin has allowed a mass exodus from the East. At Vienna in the summer
-        of 1961 Kennedy and Khrushchev found no solution on Berlin, and Khrushchev again gave the United States six
+        The open border between the sectors of Berlin has allowed a mass exodus from the East. At their meeting in the summer of 1961 Kennedy and Khrushchev found no solution on Berlin, and Khrushchev again gave the United States six
         months to withdraw. Kennedy responded by calling up 150,000 reservists and raising defence spending.
       actors: [Nikita Khrushchev, Walter Ulbricht, John F. Kennedy]
       background: >-

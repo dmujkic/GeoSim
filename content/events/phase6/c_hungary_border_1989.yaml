@@ -11,6 +11,8 @@ events:
       Thousands of East Germans are camped in Hungary, hoping to reach Austria. East Berlin wants them sent
       back. Miklós Németh's government must decide what to do with them.
     inYourWorld:
+      - if: { flag: austria_divided_1955 }
+        text: 'Austria has been divided since 1955, and its Soviet-backed east lies behind Hungary''s western fence. This spring it opened its own line to the West. Whoever gets through the fence can now travel on.'
       - if: { flag: poland_third_of_seats }
         text: 'In June the Poles were allowed to choose a third of their parliament, and chose the opposition everywhere. In Budapest the ministers are counting how many thirds they have.'
       - if: { flag: solidarity_kept_banned }
