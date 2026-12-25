@@ -6,7 +6,7 @@ events:
     location: { country: USA, point: [-90.2, 38.63] }
     decider: USA
     requires: { all: [{ not: { flag: atom_under_control } }, { not: { any: [{ flag: cuba_quarantine }, { flag: cuba_air_strike }, { flag: cuba_missiles_stay }, { flag: tests_ended_1960 }] } }] }
-    title: A laboratory full of teeth
+    title: 'Nuclear tests and children''s teeth'
     summary: >-
       There was no missile crisis over Cuba in your world, and no fright has made anyone at the top sign anything. But in St. Louis children have been sending their milk teeth to a laboratory for years. The teeth contain strontium from the bomb tests, and more of it with every year of birth. The mothers have the figures now. They are standing outside the White House with prams.
     inYourWorld:
@@ -37,8 +37,7 @@ events:
         description: 'Offer Moscow a treaty against tests in the air, in the sea and in space, which needs no inspectors.'
         plausibility: real
         plausibilityNote: This is what the treaty of August 1963 agreed on.
-        outcomeText: >-
-          The treaty is signed in October and fits on five pages. The tests go on under the desert, where they rattle the crockery of Las Vegas. In St. Louis the teeth become cleaner from year to year. The laboratory sends each child a badge.
+        outcomeText: 'The treaty is signed in October. The tests go on under the desert, where people in Las Vegas can feel them, and the arms race does not slow down. But the fallout stops. In St. Louis there is less strontium in the teeth of the children who are born from now on.'
         effects: { world.nuclearRisk: -4, world.tension: -3, relations.SUN:USA: 8 }
         setFlags: [test_ban_treaty]
       - id: ban_them_all
@@ -55,8 +54,7 @@ events:
         description: 'Receive the mothers, listen to their figures, stop without a treaty, and wait for Moscow to follow.'
         plausibility: speculative
         plausibilityNote: Speculative; Kennedy did stop the tests in the air on his own in June 1963, but receiving the mothers is invented.
-        outcomeText: >-
-          They stay for two hours, and one of the prams leaves tracks on the carpet. The president promises to go first. For ten weeks nothing comes from Moscow. Then the evening news there shows a woman in Minsk with a milk tooth in the palm of her hand. The treaty is signed before Christmas.
+        outcomeText: 'They stay for two hours, and the president promises to go first. For ten weeks nothing comes from Moscow, and the generals say that he has made a mistake. Then the evening news there shows a mother in Minsk who is worried about her child''s teeth. Moscow stops its own tests in the air, and a treaty is signed before Christmas.'
         effects: { world.nuclearRisk: -4, world.tension: -3, relations.SUN:USA: 8, USA.stability: 1 }
         setFlags: [test_ban_treaty, mothers_received_1963]
 
@@ -67,7 +65,7 @@ events:
     location: { country: IND, point: [90.41, 23.81] }
     decider: IND
     requires: { not: { flag: india_partitioned } }
-    title: The clause about leaving
+    title: 'Bengal''s six demands'
     summary: >-
       India is still one country in your world, and it has a clause. Under the bargain that kept it whole a group of provinces may ask for new terms. Nobody has ever done it. After an enormous cyclone and slow help from Delhi, the voters of Bengal have now elected a party that will. Its leader is Sheikh Mujibur Rahman, and he has brought six points to the capital.
     inYourWorld:
@@ -106,8 +104,7 @@ events:
         description: 'Accept five of its six demands: its own taxes, trade and militia. The army and foreign policy stay with Delhi.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Which point was left out is still disputed, because each side names a different one. Mujib speaks at the racecourse for nineteen minutes and says that Bengal has won. In Delhi they say that India has. Both newspapers sell out.
+        outcomeText: 'Delhi and Dhaka each announce a slightly different agreement, and leave it open which demand was dropped. Mujib speaks at the racecourse and says that Bengal has won. In Delhi they say that India has. Bengal collects its own taxes and rebuilds after the cyclone. Other provinces ask when they will get the same.'
         effects: { IND.stability: 5, IND.economy: 1, IND.freedom: 3, world.tension: -1 }
         setFlags: [bengal_terms_1971]
       - id: let_bengal_vote
@@ -115,8 +112,7 @@ events:
         description: 'Hold a referendum, in or out, and promise to respect the result.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Fishermen row to the polling stations for two days. A little more than half vote to stay. The bridge over the Padma was promised to them, and it is even built, in the end. For years the vote is taught in schools abroad under the heading of luck.
+        outcomeText: 'Fishermen row to the polling stations for two days. A little more than half vote to stay. Delhi had promised them a bridge over the Padma, and it is built in the end. Those who voted to leave go on asking for more, but peacefully. Governments abroad study how a country let one of its parts vote, and stayed together.'
         effects: { IND.stability: 2, IND.freedom: 7, world.tension: -1 }
         setFlags: [bengal_voted_1971]
       - id: send_the_governor
@@ -124,8 +120,7 @@ events:
         description: 'Dismiss the government in Dhaka, send a governor and two divisions, and talk afterwards.'
         plausibility: speculative
         plausibilityNote: Speculative here; in divided India Delhi has often dismissed the government of a state and ruled it directly.
-        outcomeText: >-
-          The governor takes up residence in a palace to which nobody delivers any vegetables. There are arrests, and at the university soldiers shoot. Thousands of people go into the marshes with old rifles. The war there never gets a name. It lasts for six years, and nobody in Delhi will say how many it has killed.
+        outcomeText: 'Hardly anyone in Dhaka will work for the governor. There are arrests, and at the university soldiers shoot. Thousands of people go into the marshes with old rifles. The war there lasts for six years. Delhi never calls it a war, and will not say how many it has killed.'
         effects: { IND.stability: -14, IND.freedom: -8, IND.economy: -5, world.tension: 2 }
         setFlags: [bengal_under_governor]
 
@@ -136,7 +131,7 @@ events:
     location: { country: PRK, point: [125.75, 39.03] }
     decider: PRK
     requires: { flag: korea_unified_north }
-    title: A birthday present
+    title: 'Japan''s money for Korea'
     summary: >-
       Kim Il Sung is sixty this month, and has governed all of Korea for more than twenty years in your world. A bronze statue of him has been put up on a hill, and it is twenty metres high. Across the sea Japan is growing rich. It would like to buy Korean coal and Korean hands, and it has offered eight hundred million dollars for the years of its rule. The money would come with engineers and newspapers.
     inYourWorld:
@@ -181,8 +176,7 @@ events:
         description: 'Treat it as the payment of an old debt, and let the engineers in, but not the newspapers.'
         plausibility: speculative
         plausibilityNote: Speculative here; South Korea made this bargain in 1965.
-        outcomeText: >-
-          In Pusan a steelworks is built that is as modern as any in Japan. The engineers are given flats without windows on the street side. After two years every worker knows ten words of Japanese, and nine of them are about pay.
+        outcomeText: 'In Pusan a steelworks is built that is as modern as any in Japan. The Japanese engineers live apart and are watched, so that they talk to nobody. But the workers see how they live and hear what they earn. Korea has its steel, and the party has something new to worry about.'
         effects: { PRK.economy: 12, PRK.freedom: 3, PRK.stability: 2, relations.JPN:PRK: 25, world.tension: -2 }
         setFlags: [one_korea_steel]
       - id: refuse_the_money
@@ -190,8 +184,7 @@ events:
         description: 'Tell the people that Korea needs nobody, least of all Japan.'
         plausibility: speculative
         plausibilityNote: Speculative; self-reliance was the North's official creed.
-        outcomeText: >-
-          The speech lasts for three hours. The statue is covered with gold leaf. In the harbour of Pusan men repair ships with parts from other ships, and people listen to Osaka on the radio under a blanket.
+        outcomeText: 'Kim Il Sung speaks for three hours, and his statue is covered with gold leaf. There is no money for new machines. In the harbour of Pusan men repair ships with parts from other ships. At night people listen to Japanese radio in secret, and hear how much richer the neighbour has become.'
         effects: { PRK.economy: -3, PRK.stability: -2, PRK.freedom: -3, relations.JPN:PRK: -15 }
         setFlags: [one_korea_self_reliant]
       - id: families_first
@@ -199,8 +192,7 @@ events:
         description: 'Koreans in Japan may visit their relatives, and bring as much luggage as they can carry.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The first ship brings four hundred grandmothers and six hundred sewing machines. The customs officers have been ordered to look away, and do so with interest. By the winter there is a market in every town in the south, and the plan has begun to rely on it.
+        outcomeText: 'The first ship brings four hundred elderly women, and six hundred sewing machines as gifts for their relatives. The customs officers have been ordered to let everything through. By the winter there is a private market in every town in the south. The party had not planned it, and can no longer supply the people without it.'
         effects: { PRK.economy: 6, PRK.freedom: 6, PRK.stability: 1, relations.JPN:PRK: 15, world.tension: -1 }
         setFlags: [one_korea_families]
 
@@ -211,7 +203,7 @@ events:
     location: { country: SUN, point: [37.62, 55.75] }
     decider: USA
     requires: { all: [{ not: { flag: atom_under_control } }, { flag: tests_ended_1960 }] }
-    title: The promise runs out
+    title: 'The test ban is running out'
     summary: >-
       Three powers promised in Paris in 1960 to test no more nuclear weapons, with twelve inspections a year. The promise was made for three years. They were over in the spring, and since then it has been renewed from month to month. The inspectors have found earthquakes and one tractor factory. The generals on both sides have drawn up long lists of what they would like to try out. President Kennedy must decide what comes after a promise.
     inYourWorld:
@@ -244,8 +236,7 @@ events:
         description: 'Turn the promise into a treaty without an end date, and keep the twelve inspections a year.'
         plausibility: speculative
         plausibilityNote: Speculative; a full ban had been the aim of the talks since 1958.
-        outcomeText: >-
-          The Senate debates for three weeks whether an earthquake can be trusted. Then it agrees. In both countries there are people who have built bombs all their lives and are now given clocks. The inspectors order warmer boots, because it is going to take longer.
+        outcomeText: 'The Senate debates for three weeks whether the inspectors can tell an earthquake from a bomb. Then it agrees. In both countries laboratories lose their main task, and many scientists look for other work. The inspections go on, and no new kind of bomb can be tried out by either side.'
         effects: { world.nuclearRisk: -5, world.tension: -3, relations.SUN:USA: 8 }
         setFlags: [test_ban_treaty, tests_ended_for_good]
       - id: underground_only
@@ -253,8 +244,7 @@ events:
         description: 'Keep the ban on tests in the air, and do without inspectors.'
         plausibility: real
         plausibilityNote: This is what the treaty of August 1963 agreed on.
-        outcomeText: >-
-          The air stays clean. Under the desert of Nevada the first bomb goes off in the autumn, and in Las Vegas the glasses ring. The inspectors go home and send each other postcards. The lists of the generals have become no shorter.
+        outcomeText: 'The air stays clean. Under the desert of Nevada the first bomb goes off in the autumn, and people in Las Vegas feel it. The inspectors go home. Both sides are developing new bombs again, and neither can see what the other is testing.'
         effects: { world.nuclearRisk: 1, relations.SUN:USA: 2 }
         setFlags: [test_ban_treaty]
       - id: let_it_lapse

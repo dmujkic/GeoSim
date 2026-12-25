@@ -83,10 +83,7 @@ events:
         description: 'Surround the ninety-four tanks on Western soil, and negotiate afterwards.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The regiment surrenders at noon, and the crews are given soup. In Moscow the marshals demand an
-          answer, and for ten days the East German border is closed to everybody. The tanks are returned
-          against four spies and a treaty about manoeuvres. The colonel asks for asylum.
+        outcomeText: 'The regiment surrenders at noon, and nobody is hurt. In Moscow the marshals demand an answer, and for ten days the East German border is closed to everybody. Then the tanks are returned, in exchange for four imprisoned spies and a treaty under which each side announces its manoeuvres. The regiment''s colonel asks for asylum in the West.'
         effects: { USA.stability: 5, SUN.stability: -3, relations.SUN:USA: -10, world.tension: 4 }
         setFlags: [fulda_regiment_captured]
 
@@ -97,7 +94,7 @@ events:
     location: { country: USA, point: [-21.93, 64.15] }
     decider: USA
     requires: { all: [{ flag: atom_under_control }, { flag: gorbachev_leader }, { flag: germany_divided }, { flag: nato_founded }] }
-    title: 'A house in the wind'
+    title: 'Half the tanks in Europe'
     summary: >-
       In a white house by the sea in Reykjavík Reagan and Gorbachev are talking about tanks. There have been
       no atomic bombs in your world for nearly forty years, but there are sixty thousand tanks between the
@@ -153,10 +150,7 @@ events:
         description: 'Gorbachev offers it because his country is short of money. In three years he may offer more.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          Gorbachev flies home without a paper. The army costs a quarter of everything that the country
-          earns, and one hears it in the shops. Reagan has been right about the three years. What the offer
-          will be then, and who will make it, he has not been right about.
+        outcomeText: 'Gorbachev flies home without a treaty. The army goes on costing a quarter of everything that the country earns, and the shops are emptier for it. Reagan is right that Moscow is running out of money. He cannot know whether Gorbachev will still be in power when the next offer is due.'
         effects: { SUN.economy: -6, SUN.stability: -6, USA.economy: -3, USA.military: 2, relations.SUN:USA: -6, world.tension: 2, USA.stability: 3 }
         setFlags: [gorbachev_went_home_empty]
       - id: only_their_tanks
@@ -179,7 +173,7 @@ events:
     location: { country: SUN, point: [16.37, 48.21] }
     decider: SUN
     requires: { all: [{ flag: atom_under_control }, { any: [{ flag: grishin_leader }, { all: [{ flag: soviet_late_succession }, { flag: gorbachev_leader }] }] }, { flag: germany_divided }, { flag: nato_founded }] }
-    title: 'Fourteen years in Vienna'
+    title: 'Troop talks in Vienna'
     summary: >-
       Since 1973 diplomats in Vienna have been talking about fewer soldiers in Central Europe. They have
       agreed on the shape of the table. Now oil brings in half of what it used to, and the army in Germany
@@ -249,8 +243,6 @@ events:
         description: 'A delegation in Vienna costs little. Stay polite, and change nothing.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The two hundredth session is celebrated with a cake. The army keeps its tanks, and the country
-          keeps its queues. The marshals are content, and nobody in the Politburo has to explain a retreat. Washington builds a new tank in the meantime, and Moscow has to answer it with two.
+        outcomeText: 'The delegates meet for the two hundredth time and agree on nothing. The army keeps its tanks, and the country keeps its queues. The marshals are content, and nobody in the Politburo has to explain a retreat. Washington builds a new tank in the meantime, and Moscow has to spend money on an answer.'
         effects: { SUN.military: 3, SUN.economy: -5, SUN.stability: 3, USA.military: 2, relations.SUN:USA: -2, world.tension: 2 }
         setFlags: [vienna_went_on]

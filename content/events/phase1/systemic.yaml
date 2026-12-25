@@ -43,8 +43,7 @@ events:
         label: 'Invite neutral observers'
         description: 'Ask Sweden, Switzerland and Ireland to inspect the troops on both sides, and to report in public what they see.'
         plausibility: speculative
-        outcomeText: >-
-          Moscow agrees, because it expects the Americans to refuse. The three commissions travel for a month and a half, and report that both armies are smaller than the newspapers of the other side have written. Nobody apologises. But on the stock exchanges it is a good Monday.
+        outcomeText: 'Moscow agrees, because it expects the Americans to refuse. The three commissions travel for a month and a half, and report that both armies are smaller than the other side''s newspapers have written. Nobody apologises. But the talk of war dies down, and share prices recover.'
         effects: { world.tension: -4, world.nuclearRisk: -2, USA.stability: 1, relations.SUN:USA: 4 }
         setFlags: [war_scare_inspected]
 
@@ -97,12 +96,11 @@ events:
         effects: { GBR.economy: 2, GBR.stability: -5, GBR.military: -3 }
         setFlags: [sterling_defended]
       - id: freeze_balances
-        label: 'Freeze all that we owe'
+        label: 'Freeze Britain''s wartime debts'
         description: 'Keep the pound as it is, and tell India, Egypt and the others that their wartime savings in London must wait.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a complete freeze; in the summer of 1947 Britain let these savings be changed into dollars, and stopped it again within weeks.'
-        outcomeText: >-
-          The countries that had fed Britain in the war read in a letter that they may have their money back in instalments, and in goods that nobody else wants. In Cairo a professor works out on the blackboard how much a loaf of bread has cost since 1940. The pound holds.
+        outcomeText: 'The countries that had supplied Britain in the war learn that they will get their money back only in instalments, and partly in goods that nobody else wants. In Delhi and Cairo there is anger: people there had gone short during the war, and now they are to wait again. The pound holds, and Britain''s credit with its old partners is damaged.'
         effects: { GBR.economy: 4, GBR.stability: -1, IND.economy: -3, EGY.economy: -3, relations.EGY:GBR: -12, relations.GBR:IND: -8 }
         setFlags: [sterling_balances_frozen]
 
@@ -156,12 +154,11 @@ events:
         effects: { FRA.stability: 6, FRA.alignmentStrength: -15, world.tension: 2 }
         setFlags: [france_communists_return]
       - id: ask_de_gaulle
-        label: 'Ask General de Gaulle'
-        description: 'Offer the government to the man who walked out of it in January 1946, and hear what he wants for it.'
+        label: 'Offer General de Gaulle the government'
+        description: 'Turn to the man who resigned as head of the government in January 1946, and hear his conditions.'
         plausibility: speculative
         plausibilityNote: 'Speculative; de Gaulle had resigned as head of the government in January 1946, in a quarrel with the parties.'
-        outcomeText: >-
-          He wants a president with real power, and a parliament that votes and goes home. He explains it standing up, and it takes nine minutes. The parties are so frightened that they have a coalition by the evening. It lasts longer than anyone had expected, because everyone knows who is waiting.
+        outcomeText: 'He demands a president with real power and a parliament that can no longer bring down one government after another. The parties are so frightened by this that they agree on a coalition by the evening, without him. It lasts longer than anyone had expected, because everyone knows who is waiting if it falls.'
         effects: { FRA.stability: 7, relations.FRA:USA: -3 }
         setFlags: [france_de_gaulle_asked]
 

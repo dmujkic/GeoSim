@@ -120,8 +120,7 @@ events:
         description: Bring back the plan of 1947 for Jerusalem, with a governor and an international police.
         plausibility: speculative
         plausibilityNote: Speculative; the UN's plan of 1947 foresaw international rule for the city.
-        outcomeText: >-
-          The governor is Norwegian and has the least wanted job in the world. Shopkeepers of three religions complain to him about each other, which he takes as progress. There is no shooting that spring.
+        outcomeText: 'The UN sends a Norwegian governor and police from a dozen countries. Jews, Muslims and Christians all complain to him about one another, but they bring their complaints to an office and no longer fight them out in the street. There is no shooting that spring. Neither side has given up its claim to the city.'
         effects: { world.tension: -3, relations.EGY:USA: 5, world.decolonization: 1 }
         setFlags: [jerusalem_international_1996]
       - id: religious_council
@@ -129,8 +128,7 @@ events:
         description: 'Hand them to a council of rabbis, imams and priests, and leave the streets to local police.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The council needs a year to agree on who enters the room first. But it meets, and the young men who came to fight find old men in the way.
+        outcomeText: 'The council needs a year to agree on its own rules. But it meets, and it settles who may pray where and when. When young men come to the holy places to fight, their own clergy stand in the way. Who rules the rest of the city is still not decided.'
         effects: { world.tension: -1, relations.EGY:USA: 3 }
         setFlags: [jerusalem_council_1996]
       - id: send_marines

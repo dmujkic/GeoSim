@@ -45,8 +45,7 @@ events:
         description: Eight hundred volunteers, with a mandate, a doctor for every fifty men, and an order to protect people.
         plausibility: speculative
         plausibilityNote: Speculative in this world; other neutral countries have sent soldiers to the United Nations.
-        outcomeText: >-
-          They arrive with too much luggage. An old woman in the village refuses to come out of her house for three weeks, and then brings the sentry an onion. In the second year they lose two men to a mine. In Berlin the flags are lowered, and for the first time since the war nobody is ashamed of it.
+        outcomeText: 'The villagers are afraid of German uniforms at first. An old woman does not come out of her house for three weeks, and then brings the sentry an onion. The shooting at the border stops while the battalion is there. In the second year it loses two men to a mine. In Berlin the flags are lowered, and most Germans say that it was right to go.'
         effects: { DEU.stability: 2, DEU.military: 2, relations.DEU:FRA: 6, relations.DEU:USA: 6, world.tension: -2 }
         setFlags: [germany_blue_helmets]
       - id: send_doctors
@@ -54,8 +53,7 @@ events:
         description: No rifles. A hospital, forty engineers, and money for whoever else goes.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The hospital has six hundred beds, and all of them are used. The bridge is blown up twice and built three times. The Danes who stand guard in front of it make jokes about it, and stop when they see what is carried in.
+        outcomeText: 'The hospital has six hundred beds, and all of them are used. The bridge is blown up twice and built three times. Danish soldiers have to guard it, because the Germans have brought no weapons, and some of them ask why others should take the risk. Thousands of wounded people survive who would have died.'
         effects: { DEU.stability: 3, DEU.economy: -1, relations.DEU:FRA: 2, world.tension: -1 }
         setFlags: [germany_bridges]
       - id: decline
@@ -112,8 +110,7 @@ events:
         description: Print the wages, stop paying the lenders, and tell both the truth.
         plausibility: real
         plausibilityNote: Russia devalued the rouble and stopped paying its debts in August 1998. Paying the miners first with printed money belongs to this world.
-        outcomeText: >-
-          The miners count their money on the bridge, and by the time they are home it is worth half. But they are home. The lenders shout for a year. Then oil becomes dearer, and they come back with flowers. In the shops there are goods from the Union's own factories, for the first time in a long while, because nobody can afford any others.
+        outcomeText: 'The miners get their money on the bridge, and by the time they are home it is worth half. But they go home. The lenders protest for a year and lend nothing. Then oil becomes dearer, and they come back. In the shops there are more goods from the Union''s own factories than for a long time, because hardly anybody can afford foreign ones.'
         effects: { SUN.economy: -8, SUN.stability: -3, relations.SUN:USA: -8, relations.DEU:SUN: -6 }
         setFlags: [union_defaulted_1998]
       - id: sell_the_silver
@@ -121,8 +118,7 @@ events:
         description: 'Give up the oil fields, the nickel mines and the telephone network, and pay lenders and workers.'
         plausibility: speculative
         plausibilityNote: Speculative here; Russia did hand over many of its best firms for loans, in 1995.
-        outcomeText: >-
-          Everyone is paid by the first of October. The oil belongs to eleven men now, and they are very polite to the leader, who used to be very polite to nobody. Two of them buy football clubs. A third buys a newspaper, and is not seen again for some time.
+        outcomeText: 'Everyone is paid by the first of October. The oil now belongs to eleven men, who bought it for a fraction of its worth. They give the leader money and support and expect favours for it. One of them buys a newspaper that criticises him, and is soon under arrest. The state has lost its best source of income.'
         effects: { SUN.economy: 2, SUN.stability: -6, SUN.freedom: 2, relations.SUN:USA: 5 }
         setFlags: [union_sold_silver]
       - id: ask_the_republics
@@ -130,8 +126,7 @@ events:
         description: 'Ask the presidents of the republics to pay, and give them more rights in return.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          They let him wait for an hour, which is a new experience for a man from Moscow. Then the Kazakh pays, and the Belarusian, and each of them gets a ministry to take home. The Union is a little less Moscow's afterwards. The miners take the train, and leave a helmet on the bridge.
+        outcomeText: 'The presidents of the republics let the leader wait for an hour, and then they agree. Kazakhstan pays, and so does Belarus, and in return each takes over ministries that used to sit in Moscow. The miners get their wages and go home. The Union has paid its most urgent debts, and Moscow has less to say in it.'
         effects: { SUN.stability: 5, SUN.freedom: 4, SUN.military: -3, world.tension: -1 }
         setFlags: [union_shared_power_1998]
 
@@ -142,7 +137,7 @@ events:
     location: { country: ZAF, point: [19.0, -33.8] }
     decider: ZAF
     requires: { not: { any: [{ flag: gorbachev_leader }, { flag: soviet_union_dissolved }] } }
-    title: The oldest prisoner
+    title: 'Mandela''s thirtieth year in prison'
     summary: >-
       No reformer came to power in Moscow in the eighties in your world, and in South Africa white rule has not ended. Nelson Mandela has been a prisoner for thirty years. He is 74, wears a suit, and is brought to see ministers in an official car, and is then brought back. The factories stand still every other month, and the banks abroad have stopped lending. The government must decide what to do with a prisoner who is stronger than it is.
     inYourWorld:
@@ -196,8 +191,7 @@ events:
         description: 'Repeat the offer of 1985. He may go home at once if he signs.'
         plausibility: real
         plausibilityNote: The government made Mandela such an offer in 1985, and he refused.
-        outcomeText: >-
-          He reads the paper through and corrects a comma. Then he gives it back unsigned. As in 1985, his daughter makes his answer public, and it is on the walls of every township by the evening. The government lets a year go by. After that it has to open the gate anyway, and gets nothing for it.
+        outcomeText: 'Mandela reads the paper through and corrects a comma. Then he gives it back unsigned: he will not promise anything while his people are not free. As in 1985, his daughter makes his answer public, and it is on the walls of every township by the evening. The government lets a year go by. Then it has to release him anyway, and gets nothing in return.'
         effects: { ZAF.stability: -8, ZAF.economy: -4, relations.USA:ZAF: -4 }
         setFlags: [mandela_refused_1992]
         later:

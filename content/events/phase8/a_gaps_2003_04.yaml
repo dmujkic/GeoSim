@@ -45,8 +45,7 @@ events:
         description: Let every household in the south pay a share for ten years, and build what is missing.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          It is the least loved tax in the history of the country. In the third year there is a railway on which an apple is still fresh at the other end. Fewer young people buy a ticket for one way only.
+        outcomeText: 'It is the least loved tax in the history of the country, and the government loses votes for it. But in the third year a railway joins the two halves, and farmers in the north can sell fresh fruit in Seoul. Fewer young people leave the north for good.'
         effects: { KOR.economy: -2, KOR.stability: 3, PRK.economy: 10, PRK.stability: 5, relations.KOR:PRK: 15 }
         setFlags: [korea_north_tax]
       - id: firms
@@ -143,8 +142,7 @@ events:
         description: Give one man the presidency and the other the government, and change places after two years.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          They shake hands without looking at each other. Each keeps the other's laws in a drawer. After two years they change offices, and it takes the cleaners a week to find all the microphones.
+        outcomeText: 'They agree in public and work against each other in private. Each blocks the other''s laws and listens in on the other''s telephones. But the crowds go home, and nobody has been shot. After two years they change offices as agreed, and that surprises Moscow more than the quarrel.'
         effects: { UKR.freedom: 5, UKR.stability: -3, relations.SUN:UKR: -2, relations.UKR:USA: 3 }
         setFlags: [kiev_shared_office]
 

@@ -63,8 +63,7 @@ events:
         description: 'Do not depend further on Russian gas, and pay for wind power, insulation and gas from ships.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Bread and steel become dearer, and the government loses the next election. The next one finds that the windmills are already paid for. After five years a third of the light in Berlin comes from the sea, and flickers only on Christmas Eve.
+        outcomeText: 'Bread and steel become dearer, and the government loses the next election. The new one finds that the windmills are already paid for, and builds more. After five years a third of Berlin''s electricity comes from wind over the sea. Moscow has one customer less to put pressure on.'
         effects: { DEU.economy: -3, DEU.stability: -2, relations.DEU:POL: 10, relations.DEU:SUN: -10 }
         setFlags: [germany_windmills]
 
@@ -75,9 +74,8 @@ events:
     location: { country: SUN, point: [37.62, 55.75] }
     decider: SUN
     requires: { not: { flag: soviet_union_dissolved } }
-    title: The village that talks to everyone
-    summary: >-
-      A schoolteacher in a village behind Kazan has filmed the inside of the district hospital with her telephone. Four million people have watched it by Friday. Nobody gave permission, and nobody could have, because there is no office for it. The Union's leadership has asked an expert to explain the internet. He is twenty-three.
+    title: 'A film from a village hospital'
+    summary: 'A schoolteacher in a village behind Kazan has filmed the bad state of the district hospital with her telephone and put the film on the internet. Four million people have watched it by Friday. Nobody had to give permission, because there is no office for it. The Union''s leadership must decide what may be shown on the internet.'
     inYourWorld:
       - if: { all: [{ flag: prc_proclaimed }, { not: { flag: china_letters_page } }] }
         text: China has built a wall around its part of the network. In Moscow a study of that wall lies on the table, with a price.
@@ -114,8 +112,7 @@ events:
         description: Close the exits, and give every village a network of its own.
         plausibility: speculative
         plausibilityNote: Speculative; in real history Russia has since worked with China on similar controls.
-        outcomeText: >-
-          The wall is finished in two years and has holes from the first day. Schoolchildren sell each other the way through for chewing gum. The teacher has been moved to another village. It has no hospital, and no reception. She has bought a ladder.
+        outcomeText: 'The wall is finished in two years and has holes from the first day. Schoolchildren show each other the way through. Foreign firms complain, and some leave. The teacher has been moved to another village, without a hospital and without a telephone signal. The hospital that she filmed has not been repaired.'
         effects: { SUN.freedom: -10, SUN.stability: 2, relations.SUN:USA: -6, world.tension: 1 }
         setFlags: [union_net_wall]
       - id: answer_her
@@ -123,8 +120,7 @@ events:
         description: Go to the hospital, film the reply, and set up a page where everyone may show what does not work.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The page breaks down on the first day under nine hundred thousand films. There are roofs, roads, a bear in a post office. An office with sixty people is founded to look at them all. It is the first office in the Union whose work anyone has ever been able to check.
+        outcomeText: 'The page breaks down on the first day, because nine hundred thousand people send in films of leaking roofs and broken roads. An office with sixty people is founded to look at them all. Many complaints are never answered. But anyone can see which ones, and the hospital gets a new roof.'
         effects: { SUN.freedom: 10, SUN.stability: 3, SUN.economy: 1, world.tension: -2 }
         setFlags: [union_net_open]
       - id: drown_it
@@ -132,7 +128,6 @@ events:
         description: 'Allow all posts, and pay ten thousand people to write against the critics.'
         plausibility: speculative
         plausibilityNote: Speculative in this world.
-        outcomeText: >-
-          By the autumn there are forty films of the hospital, and in thirty-nine of them it is beautiful. Nobody is forbidden to say anything. Nobody believes anything any more, either. The teacher shows her film to a class, and a boy asks who paid her.
+        outcomeText: 'By the autumn there are forty films of the hospital, and thirty-nine of them show it clean and well equipped. Nobody is forbidden to say anything, and hardly anybody believes anything any more. When the teacher shows her film to a class, a boy asks who paid her.'
         effects: { SUN.freedom: -5, SUN.stability: 4, world.tension: 1 }
         setFlags: [union_net_drowned]

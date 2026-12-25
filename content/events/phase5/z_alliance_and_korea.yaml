@@ -7,7 +7,7 @@ events:
     location: { country: DEU, point: [7.1, 50.73] }
     decider: DEU
     requires: { all: [{ flag: ss20_deployed }, { all: [{ not: { flag: atom_under_control } }, { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }] }] }
-    title: 'Rockets on lorries'
+    title: 'Soviet missiles aimed at Western Europe'
     summary: >-
       The Soviet Union is replacing its old rockets with new ones that stand on lorries, carry three
       warheads each and reach every city in Western Europe. They cannot reach America. In your world America has no treaty with West Germany. What should Bonn do?
@@ -57,10 +57,7 @@ events:
         description: 'West Germany pays with Paris and London for mobile missiles that can reach the Soviet Union.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Western Europe never built such a missile together.'
-        outcomeText: >-
-          It takes five years, and it is called Hermes, because the French insisted. In the forests of the
-          Eifel people chain themselves to gates. Moscow protests and then offers to
-          count both kinds. There are now two sides that can ask the question.
+        outcomeText: 'It takes five years, and the missile is called Hermes, because the French insisted. In the forests of the Eifel people chain themselves to the gates in protest. Moscow protests too, and then offers to count both kinds of missile. Western Europe can now threaten Soviet cities as Moscow threatens its own, and in a crisis both would have only minutes to decide.'
         effects: { DEU.military: 6, FRA.military: 3, GBR.military: 2, DEU.economy: -4, DEU.stability: -4, relations.DEU:SUN: -12, relations.DEU:FRA: 8, world.nuclearRisk: 4, world.tension: 4 }
         setFlags: [europe_answered_1977]
         later: [{ in: 5y, effects: { world.nuclearRisk: -4, world.tension: -3 } }]
@@ -90,7 +87,7 @@ events:
     location: { country: PRK, point: [124.4, 40.1] }
     decider: KOR
     requires: { flag: korea_unified_south }
-    title: 'Neighbours in the fog'
+    title: 'Will the Americans leave Korea?'
     summary: >-
       American divisions have stood in the north of Korea, towards the Chinese border, for more than twenty years. America is tired of Asia, and the generals in Seoul have received a letter: the divisions cost too much. Korea is to think about what comes
       afterwards.
@@ -151,9 +148,7 @@ events:
         unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; Seoul had such a programme in history.'
-        outcomeText: >-
-          An American satellite notices that a cave has a railway. The ambassador brings photographs to
-          breakfast. After a loud winter the cave is closed, and two divisions stay in the north that had already been counting their crates.
+        outcomeText: 'An American satellite photographs a railway that leads into a cave. The ambassador puts the pictures before the government. After a winter of threats the cave is closed and the work on the bomb ends. In return two divisions stay in the north that had already been packing.'
         effects: { KOR.military: 6, KOR.economy: -3, KOR.stability: 3, relations.CHN:KOR: -14, relations.KOR:USA: -6, world.nuclearRisk: 3, world.tension: 2 }
         setFlags: [korea_cave_1973]
       - id: pay_them
@@ -176,9 +171,7 @@ events:
     decider: USA
     requires: { flag: un_wall_of_dates }
     title: 'A date for Angola'
-    summary: >-
-      On a wall in New York hangs a strip of paper with Angola's date on it. For years Portugal ignored it. Now it has had a revolution of its own and has accepted a date: 11 November. Three movements
-      want to rule, each of them has an army, and the United Nations are to hold an election before then.
+    summary: 'A United Nations committee set a date for the independence of every colony. For years Portugal ignored the date for Angola. Now it has had a revolution of its own and has accepted one: 11 November. Three movements want to rule, each of them has an army, and the United Nations are to hold an election before then.'
     context:
       whyNow: >-
         The committee with the strips has brought many countries to independence in your world, most of them
@@ -220,8 +213,7 @@ events:
         description: 'Let the Portuguese stay until the three rival armies have become one.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          In the extra months the Portuguese bring out three hundred thousand settlers in good order, and the harvest is sold. The armies do not become one. In the end nobody hands the flag to anybody: the MPLA holds Luanda, and fighting begins for the rest. By the next summer tens of thousands are dead. The strip in New York is hung one hook further on.
+        outcomeText: 'In the extra months the Portuguese bring out three hundred thousand settlers in good order, and the harvest is sold. The armies do not become one. In the end nobody hands the flag to anybody: the MPLA holds Luanda, and fighting begins for the rest. By the next summer tens of thousands are dead. The year has saved the settlers, and not the Angolans.'
         effects: { AGO.stability: -4, AGO.economy: -2, USA.stability: 1, world.tension: 1, world.decolonization: 3, relations.SUN:USA: 1 }
         setFlags: [angola_date_missed]
         later: [{ in: 9m, setFlags: [angola_independent], effects: { AGO.stability: -4 }, setCountry: { AGO: { alignment: east, alignmentStrength: 45, government: "MPLA one-party state" } } }]
@@ -230,8 +222,7 @@ events:
         description: 'Give money, loudspeakers and lorries to the two movements that are not friends of Moscow.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history Washington armed them in secret.'
-        outcomeText: >-
-          The loudspeakers are very good. The two win together, and share the ministries between them. The MPLA does not recognise the count and goes into the forests, with weapons that are landed at night on empty beaches. Tens of thousands die in the villages between the two sides. Washington has friends in Luanda now, and they hold the oil and the ports.
+        outcomeText: 'The two movements with American money win together, and share the ministries between them. The MPLA does not recognise the count and goes into the forests, with weapons that are landed at night on empty beaches. Tens of thousands die in the villages between the two sides. Washington has friends in Luanda now, and they hold the oil and the ports.'
         effects: { AGO.stability: -6, AGO.freedom: 4, AGO.economy: 3, USA.stability: 1, world.tension: 3, world.decolonization: 3, relations.SUN:USA: -8 }
         setFlags: [angola_list_bought, angola_independent]
         setCountry: { AGO: { alignment: west, alignmentStrength: 40, government: coalition government } }

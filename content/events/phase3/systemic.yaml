@@ -104,8 +104,7 @@ events:
         description: 'Let all the allies say openly in Moscow what they want, and write it down.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the protests of 1956 in Poland and Hungary were dealt with separately, one by a bargain and one by tanks.'
-        outcomeText: >-
-          The meeting is planned for three days and lasts for two weeks. The Poles want better coal prices, and the Czechs want lunch on time. The Hungarians read out the names of people who were hanged, and nobody mentions lunch again that day. Nobody has got much. But everyone now knows what the others want, and that cannot be undone.
+        outcomeText: 'The meeting is planned for three days and lasts for two weeks. The Poles want better prices for their coal, and the Czechs want to trade with the West. The Hungarians read out the names of people who were hanged after false charges. Moscow promises little. But the allies have learned that they have the same complaints, and that cannot be undone.'
         effects: { SUN.stability: -3, SUN.freedom: 3, POL.stability: 4, HUN.stability: 4, world.tension: -2, POL.alignmentStrength: -4 }
         setFlags: [bloc_minutes_1956]
 
@@ -164,8 +163,7 @@ events:
         description: 'Ask the UN to fix the dates of independence for all empires at once, and promise to keep them.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in November 1961 the United Nations did set up a committee of seventeen states for the end of the colonies, without the power to fix dates.'
-        outcomeText: >-
-          A committee of seventeen states fills a wall with paper strips, one for each colony. Portugal does not send anyone. London sighs, because now it is the committee's fault. On the strips there are dates, and on most of the appointed mornings a flag does go up.
+        outcomeText: 'In New York a committee of seventeen states sets a date for every colony, and hangs the dates on a wall on strips of paper. Portugal does not send anyone, and ignores the dates. London is relieved that it no longer has to decide alone, and settlers can blame the committee. Some dates are missed. But on most of the appointed days a new flag does go up, and the revolts lose support.'
         effects: { world.decolonization: 8, GBR.stability: -1, FRA.stability: -2, world.tension: -1 }
         setFlags: [un_wall_of_dates]
 

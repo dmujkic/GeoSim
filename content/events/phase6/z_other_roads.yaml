@@ -42,8 +42,7 @@ events:
         description: 'Fly along the border every morning, and make no public threat.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          On the ninth morning Saddam receives a delegation of fishermen and discovers his love of peace. The divisions go home by night. In Basra the price of dates falls. He begins to look at the map again, further to the south.
+        outcomeText: 'On the ninth morning Saddam announces that he wants peace with his neighbour, and the divisions go home by night. Iran has kept the border without firing a shot. But Iraq''s army is as large as before, and its debts are growing. Saddam begins to look at a smaller neighbour further south, Kuwait.'
         effects: { IRN.stability: 5, IRN.military: 3, IRQ.stability: -4, "relations.IRN:IRQ": -10, world.tension: 1 }
         setFlags: [gulf_kept_peace_1980]
       - id: share_the_river
@@ -51,8 +50,7 @@ events:
         description: Bring back the mediator of 1975, leave the border where it is, and offer to run the river together.
         plausibility: speculative
         plausibilityNote: Speculative in 1980; Algeria had mediated the treaty of 1975.
-        outcomeText: >-
-          The commission has six members from each side and one from Algiers, who owns the only key. The river is dredged for the first time in years. In Baghdad it is celebrated as a victory, and in Tehran nobody contradicts.
+        outcomeText: 'A commission is set up with six members from each side and a chairman from Algiers. The river is dredged for the first time in years, and ships from both countries use it. In Baghdad it is celebrated as a victory, and Tehran does not contradict, because the border has not moved.'
         effects: { IRN.economy: 4, IRQ.economy: 4, "relations.IRN:IRQ": 25, world.tension: -5 }
         setFlags: [gulf_kept_peace_1980]
       - id: strike_first
@@ -125,8 +123,7 @@ events:
         description: 'Moscow builds the north and Washington the south. Afghanistan controls the middle, and collects the tolls.'
         plausibility: speculative
         plausibilityNote: Speculative; Soviet engineers had built the Salang road and Americans the one from Kabul to Kandahar by the 1960s.
-        outcomeText: >-
-          The two halves meet in 1988 and miss each other by eleven metres. The bend is famous. Lorries from Hamburg and Delhi wait at the same tea house, and its owner sends his daughters to school with the tips.
+        outcomeText: 'The two halves meet in 1988 and miss each other by eleven metres, because each side had used its own maps. A bend joins them. Lorries from Hamburg and Delhi pay tolls and wait at the same tea house, and its owner can send his daughters to school. For the first time the Afghan state has an income that does not come from one patron.'
         effects: { AFG.economy: 12, AFG.stability: 6, relations.SUN:USA: 5, world.tension: -3 }
         setFlags: [afghan_road_built]
       - id: wells_and_schools
@@ -134,8 +131,7 @@ events:
         description: 'Postpone the road, and build wells and schools with what little there is.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          In nine provinces out of ten the elders accept a school if the state brings a well with it. In the tenth they accept the well. Kabul remains poor. When people there argue about politics they do it at the top of their voices, and go home afterwards.
+        outcomeText: 'In nine provinces out of ten the elders accept a school if the state brings a well with it. In the tenth they take only the well. Kabul remains poor, and the great powers lose interest in it. But more children can read, fewer die of dirty water, and the quarrels over politics stay peaceful.'
         effects: { AFG.stability: 10, AFG.freedom: 8, AFG.economy: 3 }
         setFlags: [afghan_wells]
       - id: sell_to_one
@@ -143,8 +139,7 @@ events:
         description: 'Take the largest offer, and accept the Soviet garrison that comes with it.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The road is straight, wide and guarded. The soldiers are bored, polite and there. In the second year a convoy is fired on in the mountains. Nobody claims it, and in the villages they have stopped sending their children to the school at the roadside.
+        outcomeText: 'The road is wide, straight and guarded by Soviet soldiers, who are polite and do not leave. In the second year a convoy is fired on in the mountains, and nobody claims the attack. In the villages parents stop sending their children to the school at the roadside. Kabul has money now, and less to say in its own country.'
         effects: { AFG.economy: 8, AFG.stability: -10, "relations.AFG:SUN": 20, world.tension: 4 }
         setFlags: [afghan_road_guarded]
         setCountry: { AFG: { alignment: east, alignmentStrength: 40 } }

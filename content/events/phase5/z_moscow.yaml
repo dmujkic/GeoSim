@@ -162,7 +162,7 @@ events:
     location: { point: [13.25, -8.82] }
     decider: SUN
     requires: { all: [{ any: [{ flag: cubans_in_angola }, { flag: angola_stayed_out }] }, { flag: castro_cuba }, { not: { flag: cuba_treaty_1961 } }] }
-    title: 'Castro has not asked'
+    title: 'Castro''s soldiers in Angola'
     summary: >-
       Fidel Castro has sent soldiers to Angola, in old propeller aircraft and on cargo ships, and told
       Moscow afterwards. South African troops are advancing on the capital, Luanda, where Moscow's friends
@@ -209,8 +209,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did, after some hesitation.'
-        outcomeText: >-
-          The Cubans climb out of the aircraft in summer shirts, with their weapons in suitcases. Outside Luanda the rocket launchers have scattered the men from the north, and in the south the armoured cars have been stopped. Neto is president, and thanks Havana first. Thousands are dead, and the war in the south goes on. In the general staff they put a pin into a map on which there had never been one.
+        outcomeText: 'The Cubans arrive in civilian clothes, with their weapons in their luggage. Outside Luanda the rocket launchers have scattered the men from the north, and in the south the armoured cars have been stopped. Neto is president, and thanks Havana first. Thousands are dead, and the war in the south goes on. The Soviet Union has shown that it can decide a war far from its borders, and Washington takes it as a challenge.'
         effects: { AGO.stability: 0, relations.CUB:SUN: 2, relations.SUN:USA: -2 }
         setFlags: [cubans_in_angola, soviet_airlift_angola]
       - id: only_weapons
@@ -242,7 +241,7 @@ events:
     location: { point: [37.63, 55.76] }
     decider: SUN
     requires: { not: { flag: atom_under_control } }
-    title: 'The new rocket'
+    title: 'New Soviet missiles for Europe'
     summary: >-
       The Soviet rockets that are aimed at Western Europe are old and stand in the open. Now there is a new
       one. It drives through the forest on a lorry, can be fired within minutes and hits any city from
@@ -298,10 +297,7 @@ events:
         description: 'Do it in public, and let Western officers watch.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow did not allow such inspections until 1987.'
-        outcomeText: >-
-          Belgian and Dutch officers stand in a forest near Minsk and tick off a list. They are given tea.
-          There are fewer warheads than before, and they are better. In Bonn Schmidt says that fewer is a
-          good word and better a bad one. The speech that he gives about it is shorter than planned.
+        outcomeText: 'Belgian and Dutch officers stand in a forest near Minsk and tick off a list. There are fewer warheads than before, but the new missiles are faster and hit more accurately. In Bonn Schmidt welcomes the smaller number and warns of the better weapon. Without a secret to reveal, he finds it harder to win support for new American missiles.'
         effects: { SUN.stability: -1, relations.DEU:SUN: 8, relations.SUN:USA: 5, world.tension: -4, world.nuclearRisk: -2 }
         setFlags: [ss20_deployed, ss20_counted]
       - id: leave_it_in_the_shed
@@ -371,10 +367,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow decided.'
-        outcomeText: >-
-          Every twenty minutes a transport aircraft lands in Addis Ababa. A Soviet general plans the battle,
-          and he knows the Somali officers by name, because he trained them. Siad Barre throws the advisers
-          out within a week. In the streets of Addis Ababa the shooting goes on at night.
+        outcomeText: 'Every twenty minutes a transport aircraft lands in Addis Ababa. A Soviet general plans the battle, and he knows the Somali officers by name, because he trained them. Siad Barre throws the Soviet advisers out within a week, and the navy loses its harbour. In the streets of Addis Ababa Mengistu''s men go on shooting his opponents at night.'
         effects: { relations.SUN:USA: -3, world.tension: 1 }
         setFlags: [soviet_airlift_ethiopia]
       - id: stay_with_somalia
@@ -521,10 +514,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
-        outcomeText: >-
-          The first train of volunteers leaves the congress hall with a brass band. In the winter it is
-          fifty degrees below zero, and the steel of the excavators breaks like glass. People marry there
-          and plant potatoes on the station platforms. The songs are good. Water comes in a lorry.
+        outcomeText: 'The first volunteers leave Moscow to the music of a brass band. In the winter it is fifty degrees below zero, and the steel of the excavators breaks like glass. Water comes in a lorry, and many people live in huts for years. Some marry there and stay. The line costs far more than planned, and progress is slow.'
         effects: { SUN.economy: -1 }
         setFlags: [siberian_railway_built]
       - id: japanese_partners
@@ -532,10 +522,7 @@ events:
         description: 'Japan lends the machines, and gets coal and copper for them for twenty years.'
         plausibility: speculative
         plausibilityNote: 'Moscow and Tokyo did talk about Siberian coal, gas and oil in these years.'
-        outcomeText: >-
-          Engineers from Osaka measure the frozen ground for a whole year. There are two of everything: two
-          canteens, two plans, and two kinds of tea. The line is shorter and is ready in nine years. In
-          Beijing they look at the map for a long time. In the army a general asks whose railway it is now.
+        outcomeText: 'Engineers from Osaka measure the frozen ground for a whole year, and everything has to be agreed in two languages. The line is shorter than planned and is ready in nine years. Coal and copper go to Japan. Beijing sees its two neighbours working together along its border, and in Moscow a general asks whether foreigners should know the line so well.'
         effects: { SUN.economy: 3, SUN.stability: -1, relations.JPN:SUN: 14, relations.CHN:SUN: -4 }
         setFlags: [siberia_with_japan]
       - id: mend_the_old_one
@@ -558,7 +545,7 @@ events:
     location: { country: SUN, point: [35.89, 34.89] }
     decider: SUN
     requires: { not: { flag: yom_kippur_airlift } }
-    title: 'A harbour in warm water'
+    title: 'A Soviet harbour in Syria'
     summary: >-
       Hafez al-Assad has ruled Syria for three years. He has let Soviet ships use the harbour of Tartus
       since 1971, and now he would like to have something for it: missiles, tanks and three thousand
@@ -593,10 +580,7 @@ events:
         description: 'Pay what Assad asks, so that the Soviet fleet has a safe harbour in the Mediterranean.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          The crates are unloaded at night, and by noon everybody in Tartus knows what is in them. The
-          admirals have a pier, a canteen and a view of a crusader castle. Assad's army becomes the second
-          largest among the Arabs. In 1982 it turns its guns on a rising in the town of Hama and kills thousands of people, most of them civilians.
+        outcomeText: 'The crates are unloaded at night, and by noon everybody in Tartus knows what is in them. The Soviet fleet has its harbour. Assad''s army becomes the second largest among the Arabs. In 1982 it turns its guns on a rising in the town of Hama and kills thousands of people, most of them civilians.'
         effects: { SUN.military: 3, SUN.economy: -3, relations.SUN:USA: -5, world.tension: 3 }
         setFlags: [syria_armed_by_moscow_1973]
       - id: a_dam_and_a_school
@@ -604,10 +588,7 @@ events:
         description: 'Help Syria with a dam and with schools. In return the ships may take on water and fuel.'
         plausibility: speculative
         plausibilityNote: 'The Soviet Union did help to build a great dam on the Euphrates in these years.'
-        outcomeText: >-
-          The power station at the dam on the Euphrates is finished two years early. Seven thousand Syrians study in Moscow and come
-          back with diplomas and wives. Assad buys his missiles in smaller numbers elsewhere. The admirals
-          get water and dates. They write that dates cannot be fired.
+        outcomeText: 'The power station at the dam on the Euphrates is finished two years early. Seven thousand Syrians study in Moscow and come back as engineers and doctors. Assad buys his missiles in smaller numbers elsewhere. The admirals get water and fuel, but no base, and complain that the Americans are stronger in the Mediterranean.'
         effects: { SUN.economy: -1, relations.SUN:USA: 3, world.tension: -1 }
         setFlags: [syria_dam_1973]
       - id: fleet_goes_home
@@ -615,11 +596,7 @@ events:
         description: 'Withdraw the Soviet ships if the Americans withdraw theirs.'
         plausibility: speculative
         plausibilityNote: 'Moscow did propose several times that both fleets should leave the Mediterranean.'
-        outcomeText: >-
-          Washington answers that this is an interesting thought. After two years of talks both sides may
-          have twelve ships there, and count each other's every morning. In Naples and in Tartus landladies
-          complain. Admiral Gorshkov gets a medal and a smaller budget. In summer the sea is as warm as
-          ever.
+        outcomeText: 'Washington does not reject the idea. After two years of talks each side may have twelve ships there, and counts the other''s every morning. In Naples and in Tartus the harbours lose work. Admiral Gorshkov gets a smaller budget. Israel and the Arab states can no longer be sure that a great power''s fleet will come to their aid.'
         effects: { SUN.military: -3, SUN.economy: 2, relations.SUN:USA: 8, world.tension: -4, world.nuclearRisk: -1 }
         setFlags: [twelve_ships_1975]
 
@@ -630,7 +607,7 @@ events:
     location: { country: SUN, point: [13.23, -8.84] }
     decider: SUN
     requires: { all: [{ not: { all: [{ any: [{ flag: cubans_in_angola }, { flag: angola_stayed_out }] }, { flag: castro_cuba }, { not: { flag: cuba_treaty_1961 } }] } }, { not: { flag: un_wall_of_dates } }] }
-    title: 'A poet asks for shells'
+    title: 'Angola without Cuban soldiers'
     summary: >-
       Angola becomes independent on Tuesday, and three movements are fighting for it. The one that holds the
       capital is led by Agostinho Neto, a doctor and poet who has known Moscow for years. In your world no army is coming from Cuba to help him. Neto asks the Soviet Union for everything. The leadership
@@ -676,10 +653,7 @@ events:
         description: 'Help with doctors and drivers, and sign a contract for diamonds with whoever governs in the end.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          The trains run again, with Uzbek drivers. Luanda falls in January, and the victors shoot a thousand people in the weeks after. Neto goes into exile and writes. Those who have won honour the contract
-          for the diamonds. In the east they quarrel among themselves a year later. In Moscow the doctor who
-          has saved Neto's books is reprimanded.
+        outcomeText: 'The trains run again, with Soviet drivers. Luanda falls in January, and the victors shoot a thousand people in the weeks after. Neto goes into exile. Those who have won honour the contract for the diamonds, and quarrel among themselves a year later. Moscow has its trade, and its friends in Africa ask what its friendship is worth.'
         effects: { SUN.economy: 1, AGO.stability: -4, relations.SUN:USA: 3, relations.AGO:SUN: -3, world.tension: -1 }
         setFlags: [neto_exiled_1976]
         setCountry: { AGO: { government: coalition government, alignment: west, alignmentStrength: 30 } }
@@ -704,7 +678,7 @@ events:
     location: { country: SUN, point: [69.18, 34.53] }
     decider: SUN
     requires: { not: { flag: saur_revolution } }
-    title: 'The neighbour to the south'
+    title: 'What does Moscow want in Kabul?'
     summary: >-
       Mohammed Daoud has put down a coup by the Afghan communists and still rules in Kabul. America's money and teachers have made him more independent of Moscow. For twenty-five years the Soviet Union has been his country's largest helper. The leadership must decide what it wants from the neighbour with whom it
       shares 2,000 kilometres of border.
@@ -739,9 +713,7 @@ events:
         description: 'Win Daoud over with a fair price and a bridge across the border river, without asking for his loyalty.'
         plausibility: speculative
         plausibilityNote: 'Moscow paid Afghanistan less for its gas than others, and a bridge was built in 1982.'
-        outcomeText: >-
-          The bridge has two lanes and a customs house on each side. Uzbeks and Afghans find out that they
-          have the same grandmother. Daoud uses the money for the gas to buy tractors from Moscow and school books from America. In the Kremlin they call him ungrateful, and leave the bridge open.
+        outcomeText: 'The bridge has two lanes and a customs house on each side. Uzbeks and Afghans who live on the two banks can visit their relatives again. Daoud uses the money for the gas to buy tractors from Moscow and school books from America. In the Kremlin they call him ungrateful, and leave the bridge open.'
         effects: { SUN.economy: -1, AFG.economy: 6, AFG.stability: 4, relations.AFG:SUN: 14, world.tension: -2 }
         setFlags: [friendship_bridge_1979]
       - id: answer_the_letters
@@ -749,11 +721,7 @@ events:
         description: 'Send no army. Give money and radios to the Afghan officers who think as Moscow does.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          On a Thursday in spring there are tanks in front of the palace again. This time they win. Daoud is
-          shot with eighteen members of his family. The new men embrace the ambassador and begin to arrest
-          each other in the autumn. In the villages the first teachers are killed. In Moscow they ask who
-          answered the letters.
+        outcomeText: 'On a Thursday in spring there are tanks in front of the palace again. This time they win. Daoud is shot with eighteen members of his family. The new rulers embrace the Soviet ambassador, and begin to arrest each other in the autumn. In the villages the first teachers are killed. In Moscow some ask how soon they will have to send soldiers to save them.'
         effects: { SUN.military: 1, SUN.economy: -3, SUN.stability: -2, AFG.stability: -16, AFG.freedom: -6, relations.AFG:SUN: 10, relations.SUN:USA: -10, world.tension: 6 }
         setFlags: [kabul_coup_1980]
         setCountry: { AFG: { government: "communist (PDPA)", alignment: east, alignmentStrength: 60 } }
@@ -762,9 +730,6 @@ events:
         description: 'Sign a treaty: no foreign soldiers, no foreign weapons, and trade with everybody.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          It takes until the summer of 1980. America sends no weapons, and the Soviet advisers go home,
-          all but the geologists. Daoud says that he could have written the treaty himself, only shorter.
-          Hippies and engineers stay in the same hotel in Kabul. It snows on both of them.
+        outcomeText: 'It takes until the summer of 1980. America sends no weapons, and the Soviet advisers go home, all but the geologists. Daoud keeps power, and has given up nothing that he needed. Engineers from both sides stay in the same hotel in Kabul. The communists and the preachers whom he has locked up stay in prison.'
         effects: { SUN.stability: 1, SUN.military: -1, AFG.stability: 6, relations.AFG:SUN: 8, relations.SUN:USA: 8, world.tension: -5 }
         setFlags: [afghanistan_like_finland]

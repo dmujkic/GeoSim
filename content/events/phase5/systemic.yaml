@@ -112,8 +112,7 @@ events:
         description: 'Lower speed limits, better insulated houses and smaller cars for everybody.'
         plausibility: speculative
         plausibilityNote: 'Speculative as an answer to this crisis; a national speed limit and rules for cars did come in these years.'
-        outcomeText: >-
-          The speed limit is hated in Texas and obeyed in Vermont. Attics are lined with wool, and Detroit builds a car that can be parked. After three years the country needs a tenth less oil than anyone had thought.
+        outcomeText: 'The speed limit is hated in Texas and obeyed in Vermont. Houses are insulated, and Detroit has to learn to build small cars. After three years the country needs a tenth less oil than anyone had thought. Prices rise more slowly, but many Americans resent being told by Washington how to drive.'
         effects: { USA.stability: 2, USA.economy: 2, USA.freedom: -1, world.tension: -1 }
         setFlags: [us_saved_energy_1970s]
 
@@ -168,8 +167,7 @@ events:
         description: 'Let the allies borrow in the West, and buy food, cars and whole factories with the money.'
         plausibility: speculative
         plausibilityNote: 'Speculative as Moscow''s plan; Poland under Edward Gierek did borrow in the West like this.'
-        outcomeText: >-
-          The banks in London and Frankfurt are glad to lend. In Warsaw there are oranges in February, and people grumble less. The first interest is paid with the second loan.
+        outcomeText: 'The banks in London and Frankfurt are glad to lend. In Warsaw there are oranges in February, and people grumble less. But the new factories sell little in the West. The interest on the first loan is soon paid with a second one, and the debts grow every year.'
         effects: { SUN.stability: 5, SUN.economy: -3, POL.economy: 2, POL.stability: 2, HUN.economy: 2, HUN.stability: 2, world.tension: -1, POL.alignmentStrength: -4 }
         setFlags: [bloc_on_credit_1970s]
 

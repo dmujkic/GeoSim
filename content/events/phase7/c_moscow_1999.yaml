@@ -197,7 +197,6 @@ events:
         description: Back someone who knows everybody's files and owes his rise to the leader.
         plausibility: speculative
         plausibilityNote: Speculative; in real history Yeltsin chose a former head of the security service as his heir.
-        outcomeText: >-
-          The leader retires to a country house, and nobody troubles him. The heir says little and remembers everything. Within a year the presidents of the republics answer the telephone standing up.
+        outcomeText: 'The old leader retires to a country house, and nobody asks him about his debts or his family''s money. The heir says little and has a file on everyone. Within a year the presidents of the republics do as they are told, and the television channels no longer criticise the Kremlin.'
         effects: { SUN.stability: 10, SUN.freedom: -10, SUN.economy: 2, relations.SUN:USA: -5, world.tension: 2 }
         setFlags: [union_policeman_1999]

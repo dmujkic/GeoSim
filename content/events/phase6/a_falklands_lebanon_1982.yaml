@@ -84,8 +84,7 @@ events:
         description: 'Both forces go home, and the UN governs the islands until there is an agreement.'
         plausibility: real
         plausibilityNote: 'In May 1982 Britain itself offered a UN administrator for the islands, and Argentina refused.'
-        outcomeText: >-
-          A Norwegian diplomat arrives in Port Stanley with a blue flag and unsuitable shoes. There are eighteen hundred people and many more sheep. The admirals in London and the generals in Buenos Aires have both not lost, and are both not forgiven. In Argentina the generals hold out for two more years, and then there is an election.
+        outcomeText: 'A Norwegian diplomat arrives in Port Stanley with a blue flag and governs eighteen hundred islanders, most of whom want to stay British. There is no battle for the islands. In London and in Buenos Aires the governments are accused of having given them away. In Argentina the generals hold out for two more years, and then there is an election.'
         effects: { world.tension: -2, GBR.stability: -7, ARG.stability: -4, relations.ARG:GBR: 2, relations.ARG:USA: 4 }
         setFlags: [falklands_blue_flag]
         later: [{ in: 26m, effects: { ARG.freedom: 35, ARG.stability: 3 }, setCountry: { ARG: { government: democracy } } }]
@@ -190,8 +189,7 @@ events:
         description: 'Move the United Nations'' troops from the south of Lebanon into the capital.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the UN already had a force in the south of Lebanon.'
-        outcomeText: >-
-          Moscow does not veto it, because no Americans are in it. Norwegians, Fijians and Irishmen stand at the crossings with small weapons and large flags. They cannot stop anybody who really wants to pass. But there are guards at the entrances to the camps, and somebody who writes things down.
+        outcomeText: 'Moscow does not veto it, because no Americans are in it. Norwegians, Fijians and Irishmen stand at the crossings with light weapons. They cannot stop a militia that is determined to pass. But the camps have guards at their entrances now, and observers who report every attack to New York.'
         effects: { world.tension: 0, USA.stability: -1, relations.ISR:USA: -5 }
         setFlags: [beirut_blue_helmets, lebanon_mnf_declined]
 

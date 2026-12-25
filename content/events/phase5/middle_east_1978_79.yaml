@@ -275,8 +275,7 @@ events:
         description: 'Leave him in Mexico, and fly the specialists and the machines to him.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the Shah was living in Cuernavaca at the time, on a visa for six months.'
-        outcomeText: >-
-          Four professors from New York and nine crates arrive in Cuernavaca. The machine for the scan does not like the voltage. The Shah is treated in a villa, and asks every day when he may travel. His friends in America write angry articles. In Tehran the crowd shouts before the American embassy, and goes home for supper.
+        outcomeText: 'Four professors from New York fly to Cuernavaca with nine crates of equipment. The Shah is treated in a villa, less well than he would have been in New York, and asks every day when he may travel. His friends in America write angry articles. In Tehran a crowd shouts before the American embassy, and goes home in the evening.'
         effects: { USA.stability: -3, relations.IRN:USA: 1 }
         setFlags: [shah_treated_in_mexico, shah_kept_out]
 

@@ -67,12 +67,11 @@ events:
         later:
           - { in: 10m, endWar: korean_war, setFlags: [korea_ceasefire_1951], effects: { world.tension: -2 } }
       - id: stop_short_of_china
-        label: 'Cross, but only to the narrow waist'
+        label: 'Go north, but stop well short of China'
         description: 'Take the north as far as its narrow waist, a hundred miles south of the Yalu, and tell Beijing where you will stop.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history Washington at first allowed only Korean troops near the border, and MacArthur lifted the ban in October 1950.'
-        outcomeText: >-
-          The order names a line where the peninsula is narrowest. General MacArthur calls it an invention of diplomats. His columns reach it, and some of them do not notice it. In Beijing they read Washington's message, and then they look at the map.
+        outcomeText: 'The order names a line where the peninsula is narrowest. General MacArthur calls it an invention of diplomats. His columns reach it, and some units go beyond it before they are called back. In Beijing Mao compares Washington''s message with what the American troops are doing, and must decide whether to believe it.'
         effects: { PRK.stability: -18, KOR.stability: 5, world.tension: 1, relations.CHN:USA: 4 }
         setFlags: [korea_waist_line, korea_crossed_38th]
 
@@ -157,8 +156,7 @@ events:
         description: 'Tell Washington through India that China sends nobody as long as no American soldier comes within fifty miles of the river.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a bargain; Zhou Enlai did warn Washington through the Indian ambassador K. M. Panikkar, and Washington did not act on it.'
-        outcomeText: >-
-          The message reaches Washington through New Delhi, and this time somebody believes it. The columns stop in the hills, and Korean police go on to the river alone. Korea is united under Syngman Rhee. Mao has his strip, fifty miles wide. The Soviet ambassador asks whether that was all that a revolution was worth.
+        outcomeText: 'The message reaches Washington through New Delhi, and this time it is believed. The American columns stop in the hills, and Korean police go on to the river alone. Korea is united under Syngman Rhee. Mao has a strip fifty miles wide without American soldiers. The Soviet ambassador reproaches him with having let a Communist state fall.'
         effects: { PRK.stability: -25, KOR.stability: 8, CHN.stability: 0, relations.CHN:SUN: -10, relations.CHN:USA: 6, relations.IND:USA: 6, world.tension: -1 }
         setFlags: [korea_river_strip, korea_unified_south]
         later: [{ in: 3m, endWar: korean_war, effects: { world.tension: -2 } }]

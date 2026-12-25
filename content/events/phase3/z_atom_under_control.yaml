@@ -7,7 +7,7 @@ events:
     location: { country: GBR, point: [-3.5, 54.42] }
     decider: GBR
     requires: { flag: atom_under_control }
-    title: 'A fire in Cumberland'
+    title: 'A reactor fire and a hidden bomb'
     summary: >-
       A reactor has burned for three days at Windscale on the English coast, and the milk of two hundred
       farms is being poured into the sea. Inspectors of the Atomic Authority want to know why this reactor,
@@ -51,22 +51,15 @@ events:
         description: 'Show the inspectors the three British bombs, and have them destroyed before their eyes.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The hall is opened on a Tuesday. The Swiss inspector counts to three and asks whether there is a
-          fourth. In the House of Commons they ask who knew, and it turns out that nearly everybody on the
-          front benches did. The parts are melted down. For a few months London is the most honest capital
-          in the world, and the most embarrassed.
+        outcomeText: 'The inspectors see the three bombs, and ask whether there is a fourth. In the House of Commons they ask who knew, and it turns out that the leaders of both parties did. The parts are melted down. Britain has broken the treaty and admitted it. It is embarrassed for months, but the inspectors can now demand the same openness from everybody else.'
         effects: { GBR.stability: -7, GBR.military: -2, relations.GBR:USA: -5, relations.GBR:SUN: 6, world.nuclearRisk: -3, world.tension: -1 }
         setFlags: [atom_britain_confessed]
       - id: say_it_is_power
         label: 'Deny everything'
-        description: 'Say that the fire was an accident in a power station, and that the hall in Berkshire is a furniture store.'
+        description: 'Say that the fire was an accident in a power station, and that the hall in Berkshire, where the bombs are hidden, is a furniture store.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The inspectors write it down. A chemist among them notes that nobody makes electricity in this
-          way, and is transferred to Brazil. The parts stay in Berkshire, under a tarpaulin. Every prime
-          minister is told about them on the first evening, and each of them has the tarpaulin lifted once.
+        outcomeText: 'The inspectors write it down. A chemist among them notes that nobody makes electricity in this way, and is transferred to Brazil. The parts of the bombs stay in Berkshire, under a tarpaulin. From now on every new prime minister is told about them on the first evening, and has to decide whether to go on hiding them.'
         effects: { GBR.stability: 2, GBR.military: 1, world.nuclearRisk: 3, world.tension: 0 }
         setFlags: [atom_britain_hid_it]
       - id: demand_a_key
@@ -74,10 +67,7 @@ events:
         description: 'Admit it, and offer the three bombs to the Authority, if a British officer guards them.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The Authority had not known that one could bargain with it. After a winter it accepts. A British officer sits before the store-room from now on, in a uniform with no national badge, and writes home
-          every Sunday. Paris and Delhi have read the agreement. They ask what one would have to build in
-          order to get such a post.
+        outcomeText: 'The Authority had not known that one could bargain with it. After a winter it accepts. The three bombs go into its store, and a British officer helps to guard them. Britain is not punished for breaking the treaty, and has even gained a say. Paris and Delhi have read the agreement, and ask whether a secret bomb would win them the same.'
         effects: { GBR.stability: 3, relations.GBR:USA: 3, relations.FRA:GBR: -5, world.nuclearRisk: 1, world.tension: 1 }
         setFlags: [atom_british_key]
 
@@ -88,7 +78,7 @@ events:
     location: { country: CUB, point: [-79.5, 21.8] }
     decider: USA
     requires: { all: [{ flag: atom_under_control }, { flag: castro_cuba }, { any: [{ not: { flag: cuba_trade_kept } }, { flag: cuba_driven_east }] }] }
-    title: 'Forty thousand guests'
+    title: 'Soviet soldiers in Cuba'
     summary: >-
       Aerial photographs show tents, tanks and rows of green trousers on washing lines in Cuba. Forty
       thousand Soviet soldiers have landed there since the summer, ninety miles from Florida. No treaty
@@ -126,10 +116,7 @@ events:
         description: 'Say publicly how many soldiers America will tolerate, and send an aircraft every morning to count them.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The number is forty thousand, and Moscow keeps to it, as one keeps to a ration. In Florida people
-          sell binoculars. The soldiers learn to swim, and some of them marry. In Congress Kennedy is asked
-          every October how many there are, and every October he knows it exactly.
+        outcomeText: 'Kennedy names the limit, forty thousand, and Moscow keeps to it. In Florida people get used to the thought of Soviet soldiers nearby. The soldiers train Castro''s army, and some of them marry. In Congress Kennedy is asked every October how many there are, and has to explain every October why he allows it.'
         effects: { USA.stability: -6, CUB.stability: 6, CUB.alignmentStrength: 15, relations.SUN:USA: 4, relations.CUB:USA: -5, world.tension: 1 }
         setFlags: [cuba_soviet_garrison]
       - id: blockade

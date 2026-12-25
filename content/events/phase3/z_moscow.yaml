@@ -5,7 +5,7 @@ events:
     window: { from: 1960-03, to: 1960-03 }
     location: { point: [59.0, 44.5] }
     decider: SUN
-    title: 'White gold'
+    title: 'Cotton or the Aral Sea'
     summary: >-
       Moscow wants far more cotton, for its own mills and to sell abroad. In Central Asia there is sun enough, and two great
       rivers cross the desert and flow into the Aral Sea. If they are led to the fields, the cotton will
@@ -58,11 +58,7 @@ events:
         description: 'Line the canals with concrete, plant half as much cotton, and leave the sea enough water to keep its level.'
         plausibility: speculative
         plausibilityNote: 'Engineers did ask for lined canals; it was considered too slow and too expensive.'
-        outcomeText: >-
-          It takes ten years longer and costs three times as much for each kilometre. The cotton is enough
-          for shirts and not for export. The sea falls by a metre and then stands still. In Moscow a planner
-          is demoted because of the missing dollars. In Aralsk they put up a mark on the quay, and go to
-          look at it on Sundays.
+        outcomeText: 'It takes ten years longer and costs three times as much for each kilometre. The cotton is enough for shirts at home and not for export. The sea falls by a metre and then stands still. In Moscow a planner is demoted because of the missing dollars. In Aralsk the harbour stays in use, and the fishermen keep their work.'
         effects: { SUN.economy: -2, SUN.stability: 1 }
         setFlags: [aral_saved]
       - id: buy_the_cotton
@@ -70,11 +66,7 @@ events:
         description: 'Pay for it with machines. Central Asia goes on growing fruit and grain on its old fields.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow did buy Egyptian cotton in return for arms.'
-        outcomeText: >-
-          The ships bring cotton from Alexandria and take tractors there. In Tashkent the party leaders have
-          fewer records to report, and more melons. There is work for fewer people than planned, and many of
-          the young move north. In the Kremlin they add up the bill each year and grumble. The fishermen of
-          Aralsk do not know that anything has been decided about them.
+        outcomeText: 'The ships bring cotton from Alexandria and take tractors there. Central Asia goes on living from fruit and grain. There is work for fewer people than planned, and many of the young move north. In the Kremlin they add up the bill each year and grumble. The Aral Sea keeps its water, and its fishermen never hear that it was in danger.'
         effects: { SUN.economy: -3, EGY.economy: 3, IND.economy: 1, relations.EGY:SUN: 6, relations.IND:SUN: 4 }
         setFlags: [cotton_bought_1960]
 
@@ -140,10 +132,7 @@ events:
         description: 'Launch nothing before the satellite of more than a ton is ready, with instruments that science can use.'
         plausibility: speculative
         plausibilityNote: 'The big satellite had been approved first, and the Academy of Sciences wanted it.'
-        outcomeText: >-
-          It flies in May 1958 and weighs more than a ton. It measures rays, dust and the earth's magnetism,
-          and the results are printed in twelve languages. The Americans have had one the size of a
-          grapefruit up there since March. In Moscow they say that theirs is heavier. That is true.
+        outcomeText: 'It flies in May 1958 and weighs more than a ton. It measures rays, dust and the earth''s magnetism, and the results are printed in twelve languages. But the Americans have had a satellite the size of a grapefruit up there since March, and the world remembers who was first. In Moscow they point out that theirs is heavier and more useful to science.'
         effects: { SUN.economy: 1, relations.SUN:USA: 2 }
         setFlags: [soviet_laboratory_1958]
       - id: the_warhead_only
@@ -163,7 +152,7 @@ events:
     location: { country: USA, point: [-80.6, 28.45] }
     decider: USA
     requires: { not: { flag: sputnik_flew } }
-    title: 'A grapefruit in orbit'
+    title: 'America''s satellite is first in space'
     summary: >-
       The first satellite in history is American. It weighs a kilogram and a half and has a small radio that
       runs on sunlight. No other country has one yet. President Eisenhower has to decide to whom the space
@@ -196,10 +185,7 @@ events:
         description: 'No weapons in space, and every country may launch satellites and observe the earth.'
         plausibility: speculative
         plausibilityNote: 'Eisenhower did propose to Moscow in January 1958 that space be used only for peace.'
-        outcomeText: >-
-          Moscow signs after eight months and two hundred changes. Weather maps from orbit are printed in the
-          newspapers of both countries. A farmer in Kansas and one near Kursk learn on the same day that it
-          will rain. The generals look down as well. The treaty does not say that one may not look.
+        outcomeText: 'Moscow signs after eight months and two hundred changes. Weather maps from orbit are printed in the newspapers of both countries, and farmers in Kansas and near Kursk get better forecasts. The generals use satellites as well. The treaty forbids weapons in space, and does not forbid cameras.'
         effects: { USA.stability: 1, USA.military: -1, relations.SUN:USA: 8, world.tension: -4, world.nuclearRisk: -2 }
         setFlags: [open_sky_treaty_1958]
       - id: eyes_for_the_generals
@@ -218,10 +204,6 @@ events:
         description: 'The satellite was a success for science. The money now goes back into schools and roads.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          The little ball goes on beeping. The army's rocket builder Wernher von Braun writes a letter to
-          the president and gets a kind answer. Children collect cards with its picture for a summer, and
-          then cards with baseball players again. In the steppe of Kazakhstan Sergei Korolev is reading the
-          news very carefully.
+        outcomeText: 'The small satellite goes on sending signals. The army''s rocket builder Wernher von Braun writes to the president to ask for more money, and gets a polite refusal. Schools and roads get the money instead, and the public soon loses interest in space. In Kazakhstan Sergei Korolev reads this, and sees a chance for the Soviet Union to take the lead.'
         effects: { USA.economy: 2, USA.stability: 1, relations.SUN:USA: 2 }
         setFlags: [us_space_left_small]

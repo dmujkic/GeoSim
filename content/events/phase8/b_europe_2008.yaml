@@ -139,12 +139,11 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: moscow_money
-        label: Take Moscow's pipeline
-        description: Sell the oil company to Moscow for a gas pipeline and a friend in the Security Council.
+        label: 'Sell the oil company to Moscow for a pipeline'
+        description: 'Give Moscow the state oil company, and get a gas pipeline and a friend in the Security Council.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The contract is signed under an icon. The pipeline is drawn on many maps. The line for visas is as long as it was, and at its head they sell tea now.
+        outcomeText: 'The contract is signed, and Moscow promises to protect Serbia''s interests in the Security Council. The pipeline is planned, but its building is put off from year to year. Moscow owns the oil company now. Young people still queue for visas to the West, because the jobs are there.'
         effects: { YUG.stability: 2, YUG.economy: 2, relations.SUN:YUG: 25, relations.USA:YUG: -10, world.tension: 1 }
         setFlags: [belgrade_with_moscow]
       - id: neither
@@ -152,12 +151,12 @@ events:
         description: 'Trade with everyone, and join nothing.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Belgrade invites everybody to a conference of the countries that belong to nobody. Seven come. It is a good party. The next morning the line for visas begins at four.
+        outcomeText: 'Belgrade invites all countries that belong to no bloc to a conference, and seven come. Trade with both sides goes on, and nobody makes demands. But nobody offers much money either, and Belgrade falls further behind its neighbours. The queue for visas to the West begins at four in the morning.'
         effects: { YUG.economy: -1, YUG.stability: 1 }
         setFlags: [belgrade_alone]
         branches:
-          - { if: { flag: tito_split }, outcomeText: "An old actor is hired to play Marshal Tito at the anniversary. Delegations come from Algiers, Delhi and Havana, a little frail. It is a good party. The next morning the line for visas begins at four." }
+          - if: { flag: tito_split }
+            outcomeText: 'Belgrade recalls the days when Marshal Tito led the nonaligned countries, and invites them again. Delegations come from Algiers, Delhi and Havana. Trade with both sides goes on, and nobody makes demands. But nobody offers much money either, and Belgrade falls further behind its neighbours. The queue for visas to the West begins at four in the morning.'
       - id: hand_over_names
         label: 'Hand over the war crimes suspects'
         description: 'Send them to a court, and open the archives, to move closer to Europe.'
@@ -178,7 +177,7 @@ events:
     decider: DEU
     requires: { all: [{ flag: nato_founded }, { flag: nato_enlarged }, { flag: soviet_union_dissolved }, { flag: germany_unified }, { var: DEU.alignment, eq: west }, { not: { flag: united_germany_western } }, { not: { flag: maidan_cleared_2004 } }] }
     regardless: [west_germany_in_nato]
-    title: Two at the door in Bucharest
+    title: 'Ukraine and Georgia ask to join NATO'
     summary: >-
       Ukraine and Georgia want to join NATO, and President Bush wants to open the door for them at the summit in Bucharest. Chancellor Angela Merkel thinks that it is too early. Without Germany there is no agreement. What will she accept?
     inYourWorld:
@@ -234,13 +233,12 @@ events:
         effects: { relations.SUN:USA: -6, relations.DEU:USA: -2, relations.GEO:SUN: -12, relations.SUN:UKR: -10, world.tension: 1 }
         setFlags: [nato_someday_2008]
       - id: plan_now
-        label: Give them the plan
-        description: Let both begin the last stretch, and tell Moscow that it has no veto.
+        label: 'Give both a plan for joining'
+        description: 'Let Ukraine and Georgia begin the last stage before membership, and tell Moscow that it has no veto.'
         proposedBy: President George W. Bush, with Poland, the Baltic states and Canada
         plausibility: real
         plausibilityNote: Bush pressed for it until the summit. Germany and France prevented it.
-        outcomeText: >-
-          There is applause, and the Russian president's aircraft turns around over the Black Sea. In Kiev one half of the parliament sings the anthem, and the other half blocks the rostrum. NATO's planners order maps of the Caucasus.
+        outcomeText: 'There is applause in the hall, and the Russian president cancels his visit to the summit. In Kiev one half of the parliament sings the anthem, and the other half blocks the rostrum. NATO''s planners have to work out how they would defend Georgia, and Moscow sends more soldiers to the Caucasus.'
         effects: { relations.SUN:USA: -14, relations.DEU:SUN: -20, relations.DEU:USA: 8, relations.GEO:SUN: -20, relations.SUN:UKR: -18, UKR.stability: -4, world.tension: 4 }
         setFlags: [nato_plan_2008]
       - id: say_no
@@ -248,8 +246,7 @@ events:
         description: Tell both that NATO will not take them in, and offer them trade and visas.
         plausibility: speculative
         plausibilityNote: Speculative; Germany and France blocked the plan, but signed the promise.
-        outcomeText: >-
-          It is the shortest communiqué in years. Saakashvili leaves before dessert. Moscow is so surprised that it says nothing for two days, and then asks what it is to cost.
+        outcomeText: 'Saakashvili leaves the summit early and says that Georgia has been abandoned. In Kiev the government has lost its most important promise. Moscow had expected a quarrel and is satisfied. Germany and France are relieved, and Washington lets it be known that it had wanted something else.'
         effects: { relations.SUN:USA: 5, relations.DEU:SUN: 15, relations.DEU:USA: -12, relations.GEO:USA: -10, relations.UKR:USA: -10, world.tension: -2 }
         setFlags: [nato_no_2008]
 
@@ -305,8 +302,7 @@ events:
         description: 'Offer it a radar of its own in the system, and officers in the control room.'
         plausibility: speculative
         plausibilityNote: Speculative; the real Putin proposed in 2007 to share a radar in Azerbaijan.
-        outcomeText: >-
-          The control room has two doors, two languages and one kettle. For the first year each side watches the other watching. Then a Norwegian weather rocket goes up, and two colonels reach for the same telephone and laugh.
+        outcomeText: 'American and Soviet officers sit in one control room, and for the first year they mostly watch each other. Then the radar reports a rocket over Norway. Within minutes two colonels find out together that it is a weather rocket. In both capitals people begin to see what the room is good for.'
         effects: { relations.SUN:USA: 22, relations.IRN:USA: -5, world.nuclearRisk: -7, world.tension: -5 }
         setFlags: [shield_shared]
       - id: build_alone
@@ -314,8 +310,7 @@ events:
         description: Pour the concrete, and tell Moscow that it is none of its business.
         plausibility: speculative
         plausibilityNote: Speculative in this world.
-        outcomeText: >-
-          The concrete is poured in the rain. The Union moves its own missiles two hundred miles west, to where they can reach the concrete. In the nearest village they sell postcards of the site, which it is forbidden to photograph.
+        outcomeText: 'The site is built. The Union moves its own missiles two hundred miles west, from where they can reach it. In the nearest village some people have work on the site, and others move away. Both sides say that their weapons are only for defence.'
         effects: { relations.SUN:USA: -22, relations.SUN:POL: -15, USA.military: 2, world.nuclearRisk: 7, world.tension: 4 }
         setFlags: [shield_built]
       - id: drop_it
@@ -323,8 +318,7 @@ events:
         description: Give up the site if Moscow stops helping Iran.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The airfield goes back to its larks. Moscow calls its engineers home from Iran, most of them, by degrees. In Warsaw they speak of betrayal, and keep the date of it.
+        outcomeText: 'The airfield where the site was planned stays empty. Moscow calls most of its engineers home from Iran, by degrees, and Iran''s nuclear programme slows down. In Warsaw they speak of betrayal, because Poland had taken a risk for Washington and was not asked.'
         effects: { relations.SUN:USA: 10, relations.IRN:SUN: -15, relations.POL:USA: -15, world.nuclearRisk: -4, world.tension: -3 }
         setFlags: [shield_traded]
 
@@ -411,8 +405,7 @@ events:
         description: 'Destroy the Roki tunnel through which their columns come, and warn Moscow an hour before.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The tunnel is hit at dawn, with a column in it. For two days the presidents do not telephone, and in both countries submarines leave harbour. On the third day a Swiss diplomat carries a sentence from one to the other. The Russians stay where they are. The world has been somewhere that it did not want to be.
+        outcomeText: 'The tunnel is hit at dawn, with a column in it. For two days the presidents do not telephone, and in both countries submarines leave harbour. On the third day a Swiss diplomat carries a message from one to the other, and both sides stop. The Russians stay where they are. America and Russia have come within hours of a war with each other.'
         effects: { GEO.stability: -8, USA.stability: -5, SUN.military: -2, relations.SUN:USA: -45, relations.GEO:SUN: -45, relations.DEU:USA: -15, world.tension: 11, world.nuclearRisk: 14 }
         setFlags: [georgia_tunnel_struck]
       - id: trade_it_away
@@ -499,7 +492,6 @@ events:
         unavailableNote: Georgia has not belonged to the Union since 1991. Moscow cannot hold a vote there.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The Ossetians vote to stay with Moscow, and the Georgians vote to leave everyone. It is done with pencils tied to strings, and foreigners count the slips. The new border runs through an orchard, and some houses burn on both sides of it. That autumn the apples are picked at night.
+        outcomeText: 'The Ossetians vote to stay with Moscow, and the Georgians vote to leave everyone. Foreign observers confirm both results. The new border cuts through villages and orchards, and some houses burn on both sides of it. Families flee in both directions. But the armies stay in their barracks.'
         effects: { GEO.freedom: 15, GEO.stability: 2, relations.GEO:SUN: 6, relations.SUN:USA: 8, SUN.stability: -6, world.tension: -3, world.decolonization: 2 }
         setFlags: [georgia_voted_2008]

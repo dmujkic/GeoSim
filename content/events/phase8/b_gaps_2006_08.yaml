@@ -6,9 +6,8 @@ events:
     location: { country: PRK, point: [126.19, 41.13] }
     decider: KOR
     requires: { all: [{ flag: prc_proclaimed }, { not: { flag: korea_unified_north } }, { not: { all: [{ flag: atom_under_control }, { flag: korea_separate_elections }, { not: { flag: korea_unified_south } }] } }, { not: { any: [{ flag: korea_six_parties }, { flag: korea_direct_deal }, { flag: korea_sunshine }, { flag: korea_squeezed }] } }] }
-    title: Whose kingdom?
-    summary: >-
-      Chinese scholars have written that Goguryeo, the kingdom that ruled northern Korea and Manchuria until the year 668, was a part of China. In your world no nuclear quarrel holds Korea in its grip, and it has time to be furious. The government must decide what it is really being told.
+    title: 'Who owns the old kingdom of Goguryeo?'
+    summary: 'Chinese scholars have written that Goguryeo, the kingdom that ruled northern Korea and Manchuria until the year 668, was a part of China. In your world no nuclear quarrel holds Korea in its grip, and people are furious about it. Some fear that China is preparing a claim to Korean land. The government must decide how to answer.'
     inYourWorld:
       - if: { flag: korea_north_tax }
         text: The south has paid for the north since 2003. People there ask whether China would like to have the bill as well.
@@ -47,17 +46,15 @@ events:
         description: Found an institute together with China, and keep the ambassadors out of it.
         plausibility: speculative
         plausibilityNote: Speculative; the real South Korea founded a research institute of its own.
-        outcomeText: >-
-          The institute publishes its first volume after four years. It has two introductions. Exports to China rise by a fifth, and at the football match between the two countries nobody is hurt.
+        outcomeText: 'The institute publishes its first volume after four years. It has two introductions, because the two sides could not agree on one. But the quarrel has left the front pages. Exports to China rise by a fifth, and nobody talks about borders any more.'
         effects: { KOR.economy: 3, relations.CHN:KOR: 12, world.tension: -1 }
         setFlags: [korea_and_china_scholars]
       - id: look_for_friends
-        label: Take it as a warning
-        description: Look for friends further away, in Washington, Tokyo and Delhi.
+        label: 'Look for allies against China'
+        description: 'Take it as a warning, and seek closer ties with Washington, Tokyo and Delhi.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The foreign minister is away for forty days. He comes back with a treaty, a loan and an elephant for the zoo. In Beijing the page on the website is changed back.
+        outcomeText: 'The foreign minister travels for forty days and comes back with a defence treaty, a loan, and an elephant that India gives to the zoo. In Beijing the claim is quietly removed from the website. China also buys a little less from Korea that year.'
         effects: { relations.KOR:USA: 12, relations.JPN:KOR: 8, relations.CHN:KOR: -15, world.tension: 2 }
         setFlags: [korea_looked_for_friends]
       - id: statue
@@ -67,8 +64,7 @@ events:
         unavailableNote: The river on China's border is not Seoul's to build on.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          It is visible from China on clear days. School classes are brought to it from both sides, and are told different things. A Chinese restaurant opens at its foot, and does well.
+        outcomeText: 'The statue can be seen from China on clear days. School classes from both sides visit it and are told different things about the king. Koreans are proud of it, and Beijing protests once and then lets it rest. The claim itself has not been withdrawn.'
         effects: { KOR.stability: 3, PRK.stability: 2, relations.CHN:KOR: -6, world.tension: 1 }
         setFlags: [korea_built_statue]
 
@@ -79,9 +75,8 @@ events:
     location: { country: PRK, point: [126.19, 41.13] }
     decider: PRK
     requires: { all: [{ flag: prc_proclaimed }, { flag: korea_unified_north }] }
-    title: Whose kingdom?
-    summary: >-
-      Chinese scholars have written that Goguryeo, the kingdom that ruled northern Korea and Manchuria until the year 668, was a part of China. In your world one communist state rules all of Korea, and that kingdom is on its banknotes. The leadership must decide what it is really being told.
+    title: 'Who owns the old kingdom of Goguryeo?'
+    summary: 'Chinese scholars have written that Goguryeo, the kingdom that ruled northern Korea and Manchuria until the year 668, was a part of China. In your world one communist state rules all of Korea, and that kingdom is on its banknotes. Some in the leadership fear that China is preparing a claim to Korean land. They must decide how to answer.'
     inYourWorld:
       - if: { flag: one_korea_markets }
         text: Korea has followed China's road since 2003. Half of the goods in its markets come over the river, and so did the scholars' book.
@@ -114,17 +109,15 @@ events:
         description: Found an institute together with China, and keep the ambassadors out of it.
         plausibility: speculative
         plausibilityNote: Speculative; the real South Korea founded a research institute of its own.
-        outcomeText: >-
-          The institute publishes its first volume after four years. It has two introductions. On the river the guards of both sides have begun to greet each other, and at the football match between the two countries nobody is hurt.
+        outcomeText: 'The institute publishes its first volume after four years. It has two introductions, because the two sides could not agree on one. But the quarrel has left the newspapers. On the river the guards of both sides greet each other again, and nobody talks about moving the border.'
         effects: { PRK.economy: 3, relations.CHN:PRK: 12, world.tension: -1 }
         setFlags: [korea_and_china_scholars]
       - id: look_for_friends
-        label: Take it as a warning
-        description: Look for friends further away, in Washington, Tokyo and Delhi.
+        label: 'Look for allies against China'
+        description: 'Take it as a warning, and seek closer ties with Washington, Tokyo and Delhi.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The foreign minister is away for forty days. He comes back with a treaty, a loan and an elephant for the zoo. In Beijing the page on the website is changed back.
+        outcomeText: 'The foreign minister travels for forty days and comes back with a treaty, a loan, and an elephant that India gives to the zoo. In Beijing the claim is quietly removed from the website. China also sends a little less oil that year.'
         effects: { relations.PRK:USA: 12, relations.JPN:PRK: 8, relations.CHN:PRK: -15, world.tension: 2 }
         setFlags: [korea_looked_for_friends]
       - id: statue
@@ -132,8 +125,7 @@ events:
         description: Put a bronze king on a bronze horse on the river, forty metres high, looking north.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          It is visible from China on clear days. School classes are brought to it every day of the year. A Chinese restaurant opens at its foot, and does well.
+        outcomeText: 'The statue can be seen from China on clear days. School classes are brought to it every day of the year and learn that the kingdom was Korean. Beijing protests once and then lets it rest. The claim itself has not been withdrawn.'
         effects: { PRK.stability: 4, relations.CHN:PRK: -6, world.tension: 1 }
         setFlags: [korea_built_statue]
 
@@ -148,7 +140,7 @@ events:
         - { flag: nato_founded }
         - { flag: soviet_union_dissolved }
         - { not: { flag: nato_enlarged } }
-    title: The waiting room
+    title: 'Who may join NATO?'
     summary: >-
       In your world NATO has not become what it became in history. In the countries between it and Russia people have waited for almost twenty years for someone to tell them where they belong. The allies meet this spring, and Washington must say something at last.
     inYourWorld:
@@ -202,8 +194,7 @@ events:
         description: Have both sides guarantee the borders of everyone in between, in one treaty.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The treaty has eleven signatures and is signed in Vienna, where they know about such things. The Poles sign last, with the pen turned the wrong way round. By the summer nobody has broken it.
+        outcomeText: 'The treaty is signed in Vienna by eleven states. America and Russia both promise to defend the borders of those in between, and neither may station troops there. The Poles sign last, and say openly that they would have preferred NATO. By the summer nobody has broken it.'
         effects: { relations.SUN:USA: 18, relations.POL:USA: -12, POL.stability: -3, world.tension: -5 }
         setFlags: [neutral_belt_2008]
       - id: one_more_study
@@ -211,8 +202,7 @@ events:
         description: 'Thank the applicants for their patience, and commission another report for next year.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The study is four hundred pages long and recommends a further one. In Vilnius they begin to teach schoolchildren first aid. The Poles order aircraft from Sweden.
+        outcomeText: 'The study is four hundred pages long and recommends a further one. Moscow is content. In Vilnius they conclude that nobody will come to help them, and begin to train volunteers. The Poles order fighter aircraft from Sweden.'
         effects: { relations.POL:USA: -8, POL.military: 4, world.tension: 1 }
         setFlags: [nato_studied_again]
 
@@ -263,8 +253,7 @@ events:
         description: Write that Georgia will be a member, and leave out when.
         plausibility: speculative
         plausibilityNote: Speculative; the real NATO wrote such a sentence for Ukraine and Georgia.
-        outcomeText: >-
-          The sentence has nine words. In Tbilisi they frame it. In Moscow they underline one word of it, and nobody will say which.
+        outcomeText: 'The promise is one short sentence. In Tbilisi people celebrate it, and some take it to mean soon. In Moscow they read it as a threat. NATO has not said how it would defend Georgia in the meantime, and nobody in the alliance has a plan for that.'
         effects: { relations.GEO:USA: 8, relations.SUN:USA: -6, world.tension: 1 }
         setFlags: [nato_someday_2008, georgia_promised_alone]
       - id: a_plan_now
@@ -281,7 +270,6 @@ events:
         description: Say that the alliance will not fight for Tbilisi, and offer trade and visas.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Saakashvili listens standing up. The visas are popular. Those who can leave Georgia do so, and write home that it rains a great deal.
+        outcomeText: 'Saakashvili calls it a mistake that others will pay for. The visas are popular, and many young Georgians leave for good. Moscow hears that nobody will fight for Tbilisi. Georgia knows where it stands, and has to find a way to live with its neighbour.'
         effects: { relations.GEO:USA: -15, relations.SUN:USA: 8, GEO.stability: -3, world.tension: -2 }
         setFlags: [nato_no_2008]

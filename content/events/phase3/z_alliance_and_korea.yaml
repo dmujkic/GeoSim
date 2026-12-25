@@ -7,7 +7,7 @@ events:
     location: { country: FRA, point: [2.35, 48.86] }
     decider: FRA
     requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }] }
-    title: 'Whose bomb?'
+    title: 'Should France share its bomb?'
     summary: >-
       America has promised West Germany nothing in your world. Since the summer the Soviet Union has had a rocket that is meant to reach America, and the ministers in Paris have understood what it could carry. The
       physicists say that they could have a bomb in three years. Should France share it?
@@ -55,11 +55,7 @@ events:
         description: 'All three countries pay and build together, and none may use it without the others.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; in history the three countries did sign agreements of this kind.'
-        outcomeText: >-
-          The laboratory stands in Alsace, and the canteen has three kitchens. Moscow calls the paper a
-          declaration of war and does nothing about it. In Bonn a minister who had been a lieutenant on the
-          Eastern Front asks to see the drawings. In Warsaw people do not sleep well, and in Paris they
-          sleep better.
+        outcomeText: 'The three countries build a joint laboratory in Alsace. Moscow calls the agreement a declaration of war, and does nothing about it. In Bonn ministers who had been soldiers of the Wehrmacht now have a say in an atomic bomb. In Warsaw this frightens people, and in Paris many feel safer.'
         effects: { FRA.military: 5, DEU.military: 5, ITA.military: 3, FRA.economy: -2, FRA.stability: 2, relations.DEU:FRA: 14, relations.DEU:SUN: -14, POL.stability: -3, world.nuclearRisk: 4, world.tension: 4 }
         setFlags: [european_bomb_1957]
         later: [{ in: 3y, setCountry: { FRA: { nuclear: true }, DEU: { nuclear: true }, ITA: { nuclear: true } } }]
@@ -68,10 +64,7 @@ events:
         description: 'A bomb that needs three signatures frightens nobody. France pays for its own, and decides alone.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; it is what France did in the end.'
-        outcomeText: >-
-          It costs more than the schools and less than the army. When it is ready, a French general draws a
-          circle on the map, and it reaches Kiev. Bonn sends its congratulations and asks whether the circle
-          also has an inside.
+        outcomeText: 'The bomb costs more than the schools and less than the army. When it is ready, French aircraft could carry it as far as Kiev. Bonn sends its congratulations, and asks whether France would also use it to defend West Germany. Paris does not give a clear answer.'
         effects: { FRA.military: 7, FRA.economy: -4, FRA.stability: 4, relations.DEU:FRA: -6, DEU.alignmentStrength: -4, world.nuclearRisk: 2, world.tension: 1 }
         setFlags: [french_bomb_alone]
       - id: ask_both
@@ -79,10 +72,7 @@ events:
         description: 'Promise to build none, if Washington and Moscow both guarantee Western Europe''s borders in writing.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the Polish foreign minister Adam Rapacki proposed a zone without nuclear weapons in October 1957.'
-        outcomeText: >-
-          Moscow signs within a month, and Washington within four. It is a page and a half. The generals say
-          that one cannot shoot with it. In the next two crises both ambassadors are called in and reminded
-          of the page, and both of them have it with them.
+        outcomeText: 'Moscow signs within a month, and Washington within four. The guarantee is a page and a half long. The French generals say that paper stops no tanks. In the next two crises Paris reminds both ambassadors of what they have signed, and both times the borders are respected.'
         effects: { world.tension: -5, world.nuclearRisk: -3, FRA.stability: -4, FRA.military: -3, relations.FRA:SUN: 10, relations.FRA:USA: 4, DEU.alignmentStrength: -6 }
         setFlags: [two_promises_1957]
 
@@ -93,7 +83,7 @@ events:
     location: { country: PRK, point: [125.75, 39.03] }
     decider: KOR
     requires: { flag: korea_unified_south }
-    title: 'Whose rice is it?'
+    title: 'Who owns the rice fields?'
     summary: >-
       Korea has been one country under Seoul since 1950. In the north the communists had given the
       landlords' fields to the peasants in 1946. Now the landlords are coming back from Seoul with their
@@ -133,10 +123,7 @@ events:
         description: 'Whoever has farmed it since 1946 owns it. The former owners are compensated with bonds.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; Seoul had settled its own land reform in a similar way.'
-        outcomeText: >-
-          The bonds are worth little, and the men who hold them sit in Rhee's own party. They do not forgive
-          him. But in the north rice is delivered that autumn without soldiers, and in some villages they
-          hang up the president's picture, next to the old nail.
+        outcomeText: 'The bonds are worth little, and the former owners who hold them sit in Rhee''s own party. They do not forgive him. But in the north the rice is delivered that autumn without soldiers, and for the first time many peasants there see the government in Seoul as their own.'
         effects: { KOR.stability: -2, KOR.economy: 3, PRK.stability: 10, PRK.economy: 4, KOR.freedom: 1 }
         setFlags: [north_kept_its_land]
       - id: give_it_back

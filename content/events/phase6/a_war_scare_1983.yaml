@@ -70,7 +70,7 @@ events:
     options:
       - id: watch
         label: Watch, and do not raise the alert
-        description: Keep watching the Soviet forces closely, but do not answer their alert by generating real forces.
+        description: 'Keep watching the Soviet forces closely, but do not arm or move any more American aircraft.'
         proposedBy: Lieutenant General Leonard Perroots
         historical: true
         plausibility: real
@@ -86,19 +86,15 @@ events:
         plausibilityNote: >-
           When Perroots briefed him, Minter asked whether they should increase the real force generation; Perroots
           advised against it (Perroots's 1989 addendum).
-        outcomeText: >-
-          American aircraft are armed and readied for real. Soviet commanders see exactly what they feared, and the
-          alert spreads across the Soviet bloc before both sides step back. The world never learns the details, but
-          the two militaries have looked into the abyss.
+        outcomeText: 'American aircraft are armed and readied for real. Soviet commanders see exactly what they feared, and the alert spreads across the Soviet bloc before both sides step back. The public never learns the details, but both militaries know how close they came to war.'
         effects: { world.nuclearRisk: 10, world.tension: 6, relations.SUN:USA: -10 }
         setFlags: [able_archer_escalated]
       - id: tell_them
         label: 'Tell Moscow that it is an exercise'
-        description: 'Leave the forces as they are, and let an officer inform the Soviet mission when the exercise ends.'
+        description: 'Leave the forces as they are, and have an officer tell the Soviet military mission that this is an exercise and when it will end.'
         plausibility: speculative
         plausibilityNote: 'Speculative; it was learned only later how seriously some in Moscow had taken the exercise.'
-        outcomeText: >-
-          The officer reads the sentence out twice. At the other end somebody says thank you and asks him to repeat the time. Nobody knows what becomes of it. But that night fewer aircraft stand on the runways in East Germany, and in the morning an American general wants to know who gave permission.
+        outcomeText: 'An American officer telephones the Soviet mission and reads the message out twice. Nobody in the West learns who in Moscow sees it. But that night fewer armed aircraft stand on the runways in East Germany, and the exercise ends without an incident. In the morning an American general wants to know who gave permission for the call.'
         effects: { world.nuclearRisk: 1, world.tension: 0, relations.SUN:USA: 1, USA.stability: -1 }
         setFlags: [able_archer_phoned]
 
@@ -217,8 +213,7 @@ events:
         description: 'Approve only the slow cruise missiles, seventy-five launchers in all of Europe, and ask Moscow to come down to the same number.'
         plausibility: real
         plausibilityNote: 'The negotiators Nitze and Kvitsinsky worked out this formula on a walk in the woods in 1982; both capitals rejected it.'
-        outcomeText: >-
-          The Bundestag votes for a paper that two negotiators wrote on a log in the Swiss mountains. Washington is annoyed, because it had already said no to it, and Moscow is annoyed, because it had as well. The slow missiles come. In the Hunsrück people sit down before the gate all the same, in the rain.
+        outcomeText: 'The Bundestag votes for a formula that an American and a Soviet negotiator had worked out on a walk in the Swiss mountains. Both governments had rejected it, and neither is pleased to see it again. The slow missiles come, and the faster Pershing IIs do not. In the Hunsrück people sit down before the gate of the missile base all the same.'
         effects: { world.nuclearRisk: 1, world.tension: 1, relations.DEU:USA: -5, relations.DEU:SUN: -3, DEU.stability: -2 }
         setFlags: [euromissiles_half]
 

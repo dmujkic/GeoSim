@@ -277,8 +277,7 @@ events:
         description: 'Sign in Helsinki, and open an office in Washington that records every broken promise.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a plan of the President; Congress set up such a commission in 1976, and Ford signed the law.'
-        outcomeText: >-
-          The office has two rooms and a typewriter with Cyrillic letters. After a year it holds a thousand letters from Moscow, Prague and Vilnius, on the backs of forms and on cloth. Brezhnev has his borders. He had taken the rest for decoration, and now somebody is always quoting the decoration.
+        outcomeText: 'A small office in Washington begins to collect complaints. After a year it holds a thousand letters from Moscow, Prague and Vilnius, some of them smuggled out on scraps of cloth. Brezhnev has his borders. He had not taken the promises on human rights seriously, and now he is asked about them at every meeting.'
         effects: { world.tension: -3, relations.SUN:USA: 1, SUN.freedom: 3, CSK.freedom: 2 }
         setFlags: [helsinki_office_1975, helsinki_final_act]
 

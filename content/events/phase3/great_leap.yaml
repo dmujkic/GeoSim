@@ -72,8 +72,7 @@ events:
         description: 'Let two provinces leap, and look at the result before the others follow.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a limit; trying things out in one place first was a habit of Mao''s party, and a first commune was tested in Henan in April 1958.'
-        outcomeText: >-
-          The two provinces report the largest harvests in history. An old official travels there with a pair of scales. He comes back thin, and his report has one page. People have starved in both provinces, and they are buried without music. The other provinces do not leap.
+        outcomeText: 'The two provinces report the largest harvests in history. An old official travels there and weighs the grain himself. The harvests do not exist. People have starved in both provinces because the state took grain according to the false figures, and nobody had dared to say so. The other provinces do not leap.'
         effects: { CHN.economy: -2, CHN.stability: -2 }
         setFlags: [leap_trial_1958, china_cautious_plan]
 

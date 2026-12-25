@@ -193,8 +193,7 @@ events:
         description: 'Bring food and shells to the islands, and take two thirds of the soldiers back on the same ships.'
         plausibility: real
         plausibilityNote: 'Washington wanted fewer soldiers there; in October 1958 Chiang agreed in principle, for a time when the shooting had stopped.'
-        outcomeText: >-
-          Chiang protests, and then he counts his best divisions on the quay in Kaohsiung and is quite glad of them. The shelling goes on, on odd days only. On the even days the islanders mend their roofs. There are fewer soldiers now, and as many villagers as before.
+        outcomeText: 'Chiang protests, but has two thirds of the garrison back on Taiwan, where he needs them more. The shelling goes on, on odd days only, and on the even days the islanders repair their roofs. Washington has less to lose on the islands now. The villagers are still there, under the guns.'
         effects: { world.tension: -1, relations.TWN:USA: -5, TWN.military: 3, relations.CHN:USA: 2 }
         setFlags: [islands_thinned_1958, taiwan_1958_resupplied]
 

@@ -162,12 +162,11 @@ events:
         later:
           - { in: 2m, endWar: chinese_civil_war_us_backed, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 2, relations.CHN:USA: -110, relations.CHN:SUN: 70 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }
       - id: talk_to_mao
-        label: 'Send somebody to Mao'
+        label: 'Open contact with Mao'
         description: 'Stop the aid, help Chiang to Taiwan, and let the American consul in Beijing ask what the new rulers want.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history Mao had let ambassador John Leighton Stuart know earlier that summer that he would be welcome in Beijing, and Washington told him to go "under no circumstances".'
-        outcomeText: >-
-          The consul gets as far as the waiting room. He is given cigarettes, a long talk about history, and then a list. Washington does not answer it, because the newspapers have heard of the visit. The list is filed, under "Miscellaneous".
+        outcomeText: 'The consul is received only by a junior official, who hands over a list of demands: end all help to Chiang, and recognise the new government. The newspapers have heard of the visit, and in Congress there is an outcry. Washington leaves the list unanswered. Chiang holds Taiwan, and the first contact with the new rulers of China leads nowhere.'
         effects: { USA.stability: -10, world.tension: 2, relations.CHN:USA: 6 }
         setFlags: [mao_list_1949, china_aid_ended]
         later: [{ in: 2m, endWar: chinese_civil_war_us_backed, setFlags: [prc_proclaimed], effects: { CHN.stability: 8, world.tension: 2, "relations.CHN:USA": -110, "relations.CHN:SUN": 70 }, setCountry: { CHN: { alignment: east, alignmentStrength: 80, government: communist } } }]

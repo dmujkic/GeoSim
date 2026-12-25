@@ -151,8 +151,7 @@ events:
         description: 'Order the American tanks back ten metres in plain sight, and wait for the Soviets to do the same.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the Soviet tanks rolled back first, by a few metres.'
-        outcomeText: >-
-          At half past ten in the morning the first American tank rolls back, and its commander salutes. For twenty minutes nothing happens, and in Washington nobody speaks. Then a Soviet engine starts. In the newspapers one side has blinked. In the tanks they are of the opinion that both had something in their eyes.
+        outcomeText: 'At half past ten in the morning the first American tank rolls back. For twenty minutes nothing happens, and in Washington nobody speaks. Then a Soviet engine starts, and the Soviet tanks go back as well. Some newspapers write that Kennedy gave way first. But nobody has fired, and the wall stays where it is.'
         effects: { world.tension: -4, relations.SUN:USA: 8, USA.stability: -4 }
         setFlags: [checkpoint_ours_first]
 

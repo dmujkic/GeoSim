@@ -48,8 +48,7 @@ events:
         description: 'Separate bombs and aircraft for ninety days in public, and ask Moscow to do the same.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the two powers agreed in these years to limit tests, not to stand down their bombers.'
-        outcomeText: >-
-          In North Dakota the warheads lie in a hall beside the aircraft, each with a tag. For two weeks Moscow writes that it is a trick. Then the satellites show open doors on the other side as well. The missiles are still in their silos. But the bombers would need a day now, and it is astonishing what one can think of in a day.
+        outcomeText: 'In North Dakota the bombs are stored in a hall beside the aircraft. For two weeks Moscow says that it is a trick. Then satellites show that the Soviet Union is doing the same. The missiles are still ready in their silos. But the bombers would now need a day to take off with their bombs, and that is a day in which a mistake can be noticed.'
         effects: { world.nuclearRisk: -6, world.tension: -4, USA.stability: -3, relations.SUN:USA: 8 }
         setFlags: [warheads_off_1960s]
 
@@ -104,8 +103,7 @@ events:
         description: 'Put a great deal of money into houses, schools and work where it burned, and into nothing else for two years.'
         plausibility: speculative
         plausibilityNote: 'Speculative; a national commission under Governor Otto Kerner recommended large programmes of this kind in 1968, and little came of it.'
-        outcomeText: >-
-          The first houses are finished in the first of the burnt cities after a year, and people argue about who may move in. A commission writes that there are two countries, one black and one white. The report is read. The bridges in the suburbs are not painted for two years, and one hears about it at every election.
+        outcomeText: 'After a year the first new houses are finished in the burnt cities, and people argue about who may move in. A commission writes that there are two countries, one black and one white, and its report is widely read. There is work where there had been none. Suburbs have to wait for new roads and schools, and many voters there resent it.'
         effects: { USA.stability: 6, USA.economy: -4, USA.freedom: 3, USA.military: -2 }
         setFlags: [us_cities_rebuilt]
 
@@ -158,8 +156,7 @@ events:
         description: 'Keep the armies together under Moscow, and allow every ally to sell its goods wherever it can.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Czechoslovakia''s economy had been slowing since the early 1960s, and its leaders were looking for ways to improve it.'
-        outcomeText: >-
-          Prague sells glass to Hamburg, East Berlin sells cameras to Paris, and Warsaw sells ham to everyone. In the ministries they learn to calculate in marks. The generals still meet on Tuesdays. The ministers of trade no longer have the time.
+        outcomeText: 'Prague sells glass to Hamburg, East Berlin sells cameras to Paris, and Warsaw sells ham to everyone. Shops in these countries fill up a little. The armies remain under Moscow''s command. But the ministries now look at prices in the West before they look at the plan from Moscow, and the generals warn that loyalty will follow the money.'
         effects: { POL.economy: 5, CSK.economy: 5, DDR.economy: 3, SUN.economy: 1, SUN.stability: -3, POL.alignmentStrength: -5, CSK.alignmentStrength: -5, world.tension: -2 }
         setFlags: [bloc_trades_west_1960s]
 

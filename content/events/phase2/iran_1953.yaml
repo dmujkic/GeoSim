@@ -135,11 +135,10 @@ events:
         effects: { IRN.economy: 3, relations.GBR:USA: -5 }
         setFlags: [iran_no_coup]
       - id: both_at_one_table
-        label: 'Put both halves at one table'
+        label: 'Bring Tehran and the north to one table'
         description: 'Tell London to wait, and invite Tehran and the governments of the north to talk about one Iran with two capitals.'
         plausibility: speculative
-        outcomeText: >-
-          They meet in Isfahan, halfway. For the first week the delegations correct each other's grammar. In the end there is a paper on oil, railways and school books, and none on who governs. The oil flows again under it. Britain gets a quarter of what it wanted, and Moscow somewhat less than it had.
+        outcomeText: 'They meet in Isfahan, halfway. In the end there is an agreement on oil, railways and schoolbooks, and none on who governs the whole country. The oil flows again under it. Britain gets a quarter of what it wanted, and Moscow somewhat less than it had. Iran stays divided, but its two halves trade and do not fight.'
         effects: { IRN.economy: 4, IRN.stability: 4, relations.GBR:USA: -8, relations.IRN:USA: 10, world.tension: -2 }
         setFlags: [iran_isfahan_paper, iran_no_coup]
 

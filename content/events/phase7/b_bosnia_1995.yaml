@@ -284,9 +284,7 @@ events:
         plausibilityNote: >-
           Kennan wrote against enlargement in January 1997. The Partnership took in Russia and Ukraine; the National Security Archive describes it as an alternative
           that Washington had begun to play down by the autumn of 1994.
-        outcomeText: >-
-          In Moscow they open champagne. In Warsaw nobody does. The Partnership holds large manoeuvres in which Poles and Russians dig latrines together, and
-          Polish officers quietly ask the Germans what they would do if it came to the worst.
+        outcomeText: 'Moscow is pleased, and Warsaw is bitter. Polish and Russian soldiers train together in the Partnership''s manoeuvres. But the Partnership promises nobody help in a war, and Polish officers quietly ask the Germans what they would do if it came to one.'
         effects: { POL.stability: -4, HUN.stability: -2, relations.POL:USA: -15, relations.SUN:USA: 12, world.tension: -3 }
         setFlags: [nato_partnership_only]
       - id: invite_five
@@ -373,8 +371,6 @@ events:
         description: Offer to halve the armies in Europe if Moscow does the same.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The inspectors run out of paint for marking old tanks. Whole garrison towns lose their only employer, from Texas to the Urals, and get a crane and a sign instead that
-          says what will be built.
+        outcomeText: 'Tens of thousands of tanks are marked for scrapping, and inspectors from both sides watch them being cut up. The danger of a surprise attack falls, and so do the defence budgets. Whole garrison towns lose their only employer, from Texas to the Urals, and wait for the new factories that they were promised.'
         effects: { USA.military: -5, SUN.military: -8, SUN.economy: 3, relations.SUN:USA: 10, world.tension: -4, world.nuclearRisk: -7 }
         setFlags: [alliances_deep_cuts]

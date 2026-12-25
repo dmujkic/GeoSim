@@ -44,8 +44,7 @@ events:
         description: 'Join his government, and keep the ministries of defence and of railways for your own party.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          He takes the oath in Urdu and repeats it in Hindi, and those who listen closely notice no difference. There are two bad nights in the north, and the new prime minister stands in the street himself on the second. After a year the newspapers write about the price of onions again.
+        outcomeText: 'He takes the oath in Urdu and repeats it in Hindi. For two nights there are riots in the north, and on the second the new prime minister stands in the street himself until they end. He makes cheap food his first concern. After a year the newspapers write less about his religion than about the price of onions.'
         effects: { IND.stability: 3, IND.freedom: 6, IND.economy: 2, world.tension: -1 }
         setFlags: [india_lahore_premier]
       - id: take_turns
@@ -62,8 +61,7 @@ events:
         description: Dissolve parliament, and warn the voters against the man from Lahore.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The warning works in the way that such warnings do. In the winter mobs move through quarters in four cities with lists of names, and hundreds of people are murdered. Congress wins the second election. The ministers visit the burnt streets with handkerchiefs before their faces, and nobody there gives them a chair.
+        outcomeText: 'The warning turns many Hindus against their Muslim neighbours. In the winter mobs move through quarters in four cities with lists of names, and hundreds of people are murdered. Congress wins the second election. When its ministers visit the burnt streets, the survivors refuse to speak to them. In the west many now doubt that they belong to this state.'
         effects: { IND.stability: -13, IND.freedom: -5, IND.economy: -4, world.tension: 2 }
         setFlags: [india_winter_of_lists]
 
@@ -74,7 +72,7 @@ events:
     location: { country: PRK, point: [125.75, 39.03] }
     decider: PRK
     requires: { flag: korea_unified_north }
-    title: The Games on the other side of the sea
+    title: 'The Olympic torch and united Korea'
     summary: >-
       The Olympic Games open in Nagoya in September, on the other side of the sea from your united Korea. Kim Il Sung is 76. His son Kim Jong Il already signs most of the papers. The Japanese would like to carry the torch through Pusan and Seoul, with two thousand journalists behind it. In Pyongyang they are discussing what the journalists would see.
     inYourWorld:

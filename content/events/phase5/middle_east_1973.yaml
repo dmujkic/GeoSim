@@ -242,8 +242,7 @@ events:
         description: 'A fixed number of gallons a week for everyone, with coupons, until the tankers come again.'
         plausibility: real
         plausibilityNote: 'Rationing was prepared, and the coupons were printed; they were never used.'
-        outcomeText: >-
-          The coupons carry George Washington's face and can be bought on the second day in every bar in New Jersey. But the queues at the pumps grow shorter. Families drive to church together. In Riyadh they had expected Americans to do many things, and sharing was not one of them.
+        outcomeText: 'The coupons are traded on the black market from the second day. But the queues at the pumps grow shorter, families share their cars, and the country gets through the winter. The Arab oil ministers had expected Americans to give way sooner. The embargo ends in the spring, and the oil price stays high.'
         effects: { USA.economy: -4, USA.stability: -5, world.tension: -1, relations.EGY:USA: 5, relations.ISR:USA: 2 }
         setFlags: [petrol_rationed_1973]
 

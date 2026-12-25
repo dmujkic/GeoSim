@@ -66,8 +66,7 @@ events:
         description: Ask the Security Council for a strong force between north and south, and vote once it is there.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The force arrives in the rains and is stuck for two months. The vote is held in the autumn, and the answer is the same. There is less shooting on the line than anyone had feared. A major from Ethiopia is asked to be godfather to five children.
+        outcomeText: 'The force arrives in the rains and is stuck for two months. The vote is held in the autumn, and the answer is the same: almost everyone wants to leave. Between north and south there is less shooting than anyone had feared, and people who had fled from the border come home.'
         effects: { SDN.stability: 6, SDN.economy: -7, relations.SDN:USA: -8, world.tension: -1, world.decolonization: 1 }
         setFlags: [south_sudan_independent, south_sudan_guarded]
       - id: ask_to_wait
@@ -153,8 +152,7 @@ events:
         description: Clear the square, and give him the seven months until the end of his term that he asks for.
         plausibility: speculative
         plausibilityNote: Speculative; Mubarak had offered not to stand again in September.
-        outcomeText: >-
-          The first company refuses the order, and the second carries it out. Nobody will ever agree on how many died. Mubarak speaks to the nation as a father. In the summer there are soldiers in front of every school, and officers begin to change the names on their doorbells.
+        outcomeText: 'The first company refuses the order, and the second carries it out. Nobody will ever agree on how many died. Mubarak speaks to the nation as a father. In the summer there are soldiers in front of every school, and officers take their names off their doors, because they are afraid of revenge.'
         effects: { EGY.freedom: -12, EGY.stability: -14, EGY.economy: -10, relations.EGY:USA: -20, world.tension: 3 }
         setFlags: [egypt_square_cleared_2011]
       - id: civilians_now
@@ -163,8 +161,7 @@ events:
         proposedBy: Protesters, who demanded a civilian council
         plausibility: real
         plausibilityNote: Protesters demanded it soon after the generals had taken over. How the generals might have done it is speculative.
-        outcomeText: >-
-          The council meets in a library, because nobody owns it. It quarrels for fourteen months about one sentence on religion, on live television, and the country learns the word "clause". The generals keep their factories. That was the price, and it is written down.
+        outcomeText: 'The council quarrels for fourteen months about the constitution, above all about one sentence on religion. The debates are shown live on television, and people argue about them in every café. The generals keep their factories and a budget that nobody may check. That was their price for going back to the barracks.'
         effects: { EGY.freedom: 18, EGY.stability: -3, EGY.economy: -5, relations.EGY:USA: 6, world.tension: -2 }
         setFlags: [egypt_civilians_2011]
 
@@ -260,8 +257,7 @@ events:
         proposedBy: The African Union, which proposed talks
         plausibility: speculative
         plausibilityNote: Speculative as a policy for Washington; the African Union tried to mediate, and the rebels refused any plan that left Gaddafi in office.
-        outcomeText: >-
-          The line is drawn at an oil town in the middle of nowhere, and three presidents fly in to look at it. Libya has two governments, two television stations and one pipeline. In the third year Gaddafi's son offers a constitution. Each side reads it for what is missing.
+        outcomeText: 'The line is drawn at an oil town in the desert, and three African presidents fly in to negotiate. Benghazi is safe, and Libya has two governments that share one pipeline. In the third year Gaddafi''s son offers a constitution. Neither side trusts it, but the ceasefire holds on most days.'
         effects: { LBY.stability: -15, LBY.economy: -6, LBY.freedom: 4, relations.LBY:USA: -4, relations.SUN:USA: 4, world.tension: -1 }
         setFlags: [libya_divided_2011]
       - id: stay_out
@@ -269,8 +265,7 @@ events:
         description: Send food and take in refugees. Let the Europeans bomb, if they want to.
         plausibility: speculative
         plausibilityNote: Speculative for Washington. Germany, Russia, China, India and Brazil abstained in the Security Council.
-        outcomeText: >-
-          Benghazi falls in four days. What happens there afterwards is known from telephones that people carried out in their shoes. Hundreds of thousands cross the Egyptian border. The Security Council meets in silence.
+        outcomeText: 'Benghazi falls in four days. Gaddafi''s men arrest and kill people in their homes, and the world learns of it from films that refugees have carried out hidden in their shoes. Hundreds of thousands cross the Egyptian border. The Security Council meets, and does not agree on anything.'
         effects: { LBY.stability: 4, LBY.freedom: -3, USA.stability: -3, relations.FRA:USA: -10, relations.GBR:USA: -6, EGY.stability: -4, world.tension: 1 }
         setFlags: [benghazi_fell_2011]
 
@@ -351,8 +346,7 @@ events:
         plausibility: real
         proposedBy: Planners who prepared a joint operation as one of the choices
         plausibilityNote: A joint operation was considered. Obama ruled it out because he did not trust that the secret would be kept.
-        outcomeText: >-
-          The meeting in Islamabad is friendly. When the police open the gate the next evening, there are three warm beds and a goat. A week later a man is arrested four streets away, by a sergeant whom nobody had told anything. He is tall, and says that he has been expecting someone.
+        outcomeText: 'The meeting in Islamabad is friendly, but somebody gives a warning. When the police open the gate the next evening, the beds are still warm and the house is empty. A week later a sergeant who had been told nothing arrests a tall man four streets away. It is bin Laden, alive. Washington asks who in Pakistan had protected him, and gets no answer.'
         effects: { USA.stability: 3, relations.PAK:USA: 12, PAK.stability: -4, world.tension: -1 }
         setFlags: [bin_laden_caught_2011]
 
@@ -455,8 +449,7 @@ events:
         description: Send the Free Syrian Army weapons through Turkey, and hope that the regime breaks quickly.
         plausibility: speculative
         plausibilityNote: Speculative for 2011; Washington armed and trained some rebels later.
-        outcomeText: >-
-          The first crates arrive in October. By the new year there are ninety armed groups, and a few of them are on the list. Iran sends crates as well. In Aleppo a baker sells bread to both sides, until there is no flour.
+        outcomeText: 'The first crates arrive in October. By the new year there are ninety armed groups, and a few of them are on America''s own list of terrorists. Iran sends weapons to the other side. Assad''s army loses towns and shells them. In Aleppo the front runs through the middle of the city, and the bread runs out.'
         effects: { SYR.stability: -28, SYR.economy: -18, SYR.military: -8, relations.SYR:USA: -40, relations.IRN:USA: -12, relations.SUN:USA: -14, world.tension: 5 }
         setFlags: [syria_armed_2011]
 
@@ -541,8 +534,7 @@ events:
         proposedBy: The American government, in talks with Baghdad
         plausibility: real
         plausibilityNote: Talks about such a force went on until October 2011. They failed over protection from Iraqi courts.
-        outcomeText: >-
-          The treaty passes by four votes, in a parliament where forty chairs stay empty. The trainers live behind three walls. They are seen seldom and blamed often. The prime minister listens to them on Mondays.
+        outcomeText: 'The treaty passes by four votes, in a parliament where forty chairs stay empty. The trainers live behind three walls. Many Iraqis see them as occupiers, and militias fire at their base. The Iraqi army is better trained for it, and the prime minister listens to them a little.'
         effects: { IRQ.stability: 3, IRQ.military: 4, USA.stability: -3, relations.IRQ:USA: 8, relations.IRN:USA: -8, world.tension: 1 }
         setFlags: [iraq_small_force_2011]
       - id: regional_guard
@@ -550,8 +542,7 @@ events:
         description: Leave on time, and get Turkey, Iran and the Arab states to sign that nobody will march in.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The foreign ministers meet in Istanbul. They dislike each other, and all of them share one fear. The paper that they sign says that Iraq is nobody's. It is broken in small ways every week. In Baghdad it is framed, and hung next to the last one.
+        outcomeText: 'The foreign ministers meet in Istanbul. They dislike each other, but all of them fear a war over Iraq. They sign that nobody will march in. The agreement is broken in small ways every week, with money and weapons for one party or another. No army crosses the border.'
         effects: { IRQ.stability: 2, relations.IRQ:USA: 2, relations.IRN:USA: 10, relations.IRN:IRQ: 6, relations.IRQ:TUR: 8, world.tension: -5 }
         setFlags: [iraq_neighbours_2011]
 
@@ -562,7 +553,7 @@ events:
     location: { country: IRQ, point: [44.37, 33.31] }
     decider: IRQ
     requires: { any: [{ not: { flag: iraq_invaded_2003 } }, { flag: iraq_leaving_2007 }] }
-    title: The square of liberation
+    title: 'The crowd in the middle of Baghdad'
     summary: >-
       This year crowds have filled the squares of Tunis, Cairo and Hama. Now they stand in the middle of Baghdad. There are no foreign soldiers in the city. Whoever governs Iraq must answer by himself.
     inYourWorld:
@@ -603,8 +594,7 @@ events:
         description: 'Show the people where the money goes, and promise electricity by the summer.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The accounts are eleven metres long. People read them as others read novels, and there are arrests in the third chapter. The lights go on in June in half of the city, and the other half marches again, more cheerfully.
+        outcomeText: 'The accounts hang on the ministry''s door and show where billions have gone. People read them aloud in the cafés. Several officials are arrested. New power stations are ordered. The next summer half of the city has light all night, and in the other half people go on marching until they have it too.'
         effects: { IRQ.stability: 8, IRQ.economy: 6, IRQ.freedom: 5, world.tension: -2 }
         setFlags: [iraq_lights_2011]
       - id: go_down_to_them
@@ -691,8 +681,7 @@ events:
         description: Annul the result, invite observers, and count the votes in front of cameras.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          In March people stand in line for hours, and nobody tells them for whom. The party comes second. Its leader reads the result himself, and then does not know which door he should leave by. A cloakroom attendant shows him.
+        outcomeText: 'In March people stand in line for hours, and nobody tells them whom to vote for. The votes are counted in front of cameras, and the ruling party comes second. Its leader reads out the result himself and leaves office. The republics now ask for free votes of their own.'
         effects: { SUN.freedom: 18, SUN.stability: -4, relations.SUN:USA: 12, world.tension: -5, world.nuclearRisk: -3 }
         setFlags: [union_voted_2011]
       - id: republics_decide
@@ -766,17 +755,15 @@ events:
         description: Say who paid for the crash and who did not, and promise to put it right.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          It is not a festive speech. In the square they are cold and listen all the same. A man in the third row takes off his paper hat. In the spring there is a law with his name on it, because somebody remembered to ask him.
+        outcomeText: 'It is not a festive speech. In the square people are cold and listen all the same. Many of them have lost a house or a job since 2008. In the spring Congress passes a law that makes it harder to evict families who fall behind with their payments. The bankers say that it was unfair to blame them on a holiday.'
         effects: { USA.stability: 6, USA.economy: 1, world.tension: -1 }
         setFlags: [evening_debts_2011]
       - id: speak_of_world
-        label: 'Promise a decade of international cooperation'
+        label: 'Promise ten years of work with other countries'
         description: Announce that America will give the next ten years to what no country can do alone.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          He speaks about the sea, and about fevers, and about weapons. It is translated into sixty languages. Half of the promises will be kept, which is a great many. On an island in the Pacific someone writes down the time.
+        outcomeText: 'He makes thirty promises, about rising seas, diseases and weapons, and says what each will cost. The speech is translated into sixty languages. In poor countries people hope, and in Congress many ask who is to pay. Whether the promises are kept will be seen in the next ten years.'
         effects: { relations.CHN:USA: 8, relations.SUN:USA: 6, relations.IND:USA: 6, world.tension: -7, world.nuclearRisk: -3 }
         setFlags: [evening_world_2011]
       - id: say_little
@@ -784,7 +771,6 @@ events:
         description: 'Thank the police and the cooks, and make no promises.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The speech lasts two minutes and offends nobody. The ball comes down. In the north tower the night porter turns off the lights on ninety floors, one after another, as he does every evening, and goes home.
+        outcomeText: 'The speech lasts two minutes and offends nobody. At midnight the crowd in New York celebrates. In the north tower the night porter turns off the lights, as he does every evening, and goes home. What the country is to do next, the president has left open.'
         effects: { USA.stability: 2, world.tension: -2 }
         setFlags: [evening_quiet_2011]

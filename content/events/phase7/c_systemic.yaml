@@ -6,7 +6,7 @@ events:
     location: { country: SUN, point: [61.4, 55.16] }
     decider: USA
     requires: { all: [{ not: { flag: atom_under_control } }, { var: world.nuclearRisk, gte: 40 }] }
-    title: A lorry without papers
+    title: 'Smuggled uranium'
     summary: >-
       Police at a border crossing have stopped a lorry with enough uranium in it for a bomb. Nobody will say where it comes from. In a world with this many warheads and this little trust, Washington must decide what to do about it.
     context:
@@ -30,8 +30,7 @@ events:
         description: Offer money for every gram, and pay the guards' wages if need be.
         plausibility: speculative
         plausibilityNote: Speculative; the real Nunn–Lugar programme helped to pay for taking apart nuclear sites in Ukraine.
-        outcomeText: >-
-          It is the least heroic arms race in history, and Washington wins it with a chequebook. Aircraft without markings fly out of six countries. The price of uranium on the black market rises, which is the proof that it works.
+        outcomeText: 'Aircraft without markings fly uranium out of six countries, and guards who had not been paid for months get wages again. The price of uranium on the black market rises, which shows that less of it is on offer. Congress complains about the bill. Nobody can say how much was never offered for sale.'
         effects: { world.nuclearRisk: -10, world.tension: -2, relations.SUN:USA: 5, USA.economy: -1 }
         setFlags: [loose_warheads_bought]
       - id: close_borders
@@ -48,8 +47,7 @@ events:
         description: 'Let American and local officers guard the depots in pairs, and publish the number every month.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; in history America paid from 1991 on for the safety of Soviet weapons, under a law of the senators Nunn and Lugar.'
-        outcomeText: >-
-          In the first month the number is wrong, and in the second as well. In the third a cellar is found that was on no list. The officers freeze together and complain about both governments. By the end of the year the number is the same twice, and people in many countries sleep better, without knowing why.
+        outcomeText: 'In the first month the number is wrong, and in the second as well. In the third a cellar is found that was on no list. The officers of both countries share cold guardrooms and learn to trust each other''s figures. By the end of the year the number is the same twice, and it is harder to steal anything unnoticed.'
         effects: { world.nuclearRisk: -7, world.tension: -3, relations.SUN:USA: 8, USA.economy: 0, USA.stability: -2, SUN.stability: -1 }
         setFlags: [depots_counted_together]
 
@@ -60,7 +58,7 @@ events:
     location: { country: SUN, point: [49.12, 55.79] }
     decider: SUN
     requires: { var: SUN.stability, lte: 5 }
-    title: Another one leaves
+    title: 'Tatarstan wants to leave'
     summary: >-
       Moscow hardly governs any more. Tatarstan, on the Volga, with its oil and its own president, has announced that it will pay no more taxes and will hold a vote on independence. Others are waiting to see what happens.
     context:

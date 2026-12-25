@@ -13,14 +13,14 @@ templates:
       all:
         - { any: [{ var: "{c}.kind", eq: elected }, { var: "{c}.kind", eq: crown }, { var: "{c}.kind", eq: other }] }
         - { not: { var: "{c}.government", eq: Islamic republic } }
-    title: "{capital}, four in the morning"
+    title: 'Tanks in the streets of {capital}'
     versions:
       - if: { var: "{c}.kind", eq: crown }
-        summary: >-
-          The government of {country} has lost its hold on the country. Tonight there are armoured cars at the gate of the palace, and a colonel is waiting in the hall. He says that he only wants to save the crown. He has brought a list of ministers.
+        title: 'Officers at the palace in {capital}'
+        summary: 'The government of {country} has lost its hold on the country. Tonight there are armoured cars at the gate of the palace, and a colonel is waiting in the hall. He says that he only wants to save the crown. He has brought a list of ministers who are to be arrested.'
       - if: { var: "{c}.economy", lte: 12 }
-        summary: >-
-          Wages in {country} have not been paid for months, and neither have the soldiers'. Tonight there are tanks at the radio station in {capital}. The head of the government still has a telephone, and a few minutes to use it.
+        title: 'Tanks in the streets of {capital}'
+        summary: 'Wages in {country} have not been paid for months, and the soldiers have had no pay either. Tonight there are tanks at the radio station in {capital}, and officers want to take over the government. The head of the government still has a telephone, and a few minutes to use it.'
     summary: >-
       Orders still go out from the ministries of {country}, and nobody carries them out. Tonight there are tanks at the radio station in {capital}, and officers are knocking at the doors of ministers. The head of the government still has a telephone, and a few minutes to use it.
     context:
@@ -50,8 +50,7 @@ templates:
         description: Speak on the last open radio line, and order the troops outside the capital to march in.
         plausibility: real
         plausibilityNote: In Chile loyal troops stopped an attempt in June 1973. In Greece the king's attempt of December 1967 failed.
-        outcomeText: >-
-          Two regiments march and one does not. By noon the officers have surrendered at the radio station, and {capital} is full of soldiers who are all loyal now. The government has survived. It will never again be quite sure of whom it is governing with.
+        outcomeText: 'Two regiments come to help and one does not. By noon the officers at the radio station have surrendered, and their leaders are arrested. The government has survived. But it owes its survival to the army, and from now on it has to ask the commanders before it decides anything important.'
         effects: { "{c}.stability": 5, "{c}.freedom": -4, "{c}.military": -5 }
         setFlags: [coup_defeated]
       - id: into_the_streets
@@ -68,8 +67,7 @@ templates:
         description: Resign, on condition that a caretaker government without soldiers holds an election within the year.
         plausibility: speculative
         plausibilityNote: Speculative; officers have often promised an early return to the barracks, and seldom kept to it.
-        outcomeText: >-
-          Their colonel reads the paper twice and signs. The caretaker is a retired judge who sleeps in his office. The election is held in the eleventh month. The officers have their own candidate, and he comes third.
+        outcomeText: 'The officers'' leader reads the paper twice and signs. A retired judge becomes head of the caretaker government. The election is held in the eleventh month, and the officers'' own candidate comes third. The army accepts it, and goes back to the barracks.'
         effects: { "{c}.stability": 9, "{c}.freedom": 3 }
       - id: give_way
         label: Resign and leave the country to the army
@@ -90,20 +88,23 @@ templates:
     because:
       - { var: "{c}.stability", lte: 14, off: 8 }
     requires: { any: [{ var: "{c}.kind", eq: one_party }, { var: "{c}.kind", eq: army }, { var: "{c}.government", eq: Islamic republic }] }
-    title: "The square in {capital}"
+    title: 'Mass protests in {capital}'
     versions:
       - if: { all: [{ any: [{ flag: square_heard }, { flag: square_cleared }] }, { any: [{ var: "{c}.code", eq: POL }, { var: "{c}.code", eq: HUN }, { var: "{c}.code", eq: CSK }, { var: "{c}.code", eq: DDR }] }, { var: "{c}.alignment", eq: east }, { not: { any: [{ flag: soviet_union_dissolved }, { flag: gorbachev_leader }, { flag: bloc_round_tables_1990 }, { flag: bloc_released_1990 }] } }] }
-        summary: "In {capital} everybody has heard what came of a full square in another country. Since Tuesday their own has been full. The party's leadership sees it from the window and must decide before the week is over. In Moscow, too, they have heard about that other square, and they have called twice."
+        title: 'Mass protests in {capital}'
+        summary: 'In {capital} everybody has heard what came of the protests on a full square in another country. Since Tuesday their own main square has been full. The party''s leadership must decide before the week is over. In Moscow, too, they have heard about that other square, and they have called twice.'
       - if: { flag: square_heard }
-        summary: "In {capital} they have heard that somewhere else a full square has changed a government. Since Tuesday their own has been full. Somebody has brought a table and two chairs and has put them in the middle. One chair is empty. The leadership of {country} sees it from the window."
+        title: 'Mass protests in {capital}'
+        summary: 'In {capital} they have heard that in another country a full square has changed the government. Since Tuesday their own has been full. The crowd has put up a table with two chairs and left one of them empty, as an invitation to the leadership of {country} to talk. The leadership must decide whether to take the seat.'
       - if: { flag: square_cleared }
-        summary: "Everybody in {capital} knows what happened to the people on another square, in another country. They have come all the same, and have written the names and addresses of their families on their arms. The leadership of {country} has read the same reports. It must decide what it wants to be remembered for."
+        title: 'Mass protests in {capital}'
+        summary: 'Everybody in {capital} knows that soldiers shot at the people on another square, in another country. They have come all the same, and have written the names and addresses of their families on their arms. The leadership of {country} has read the same reports. It must decide what to do.'
       - if: { all: [{ var: "{c}.kind", eq: army }] }
-        summary: >-
-          The generals who rule {country} have promised for years that it would be better soon. This week students sat down in the main square of {capital}. Today their parents have come with bread. The generals meet behind closed curtains and must decide what kind of men they are.
+        title: 'Mass protests in {capital}'
+        summary: 'The generals who rule {country} have promised for years that life would soon be better. This week students sat down in the main square of {capital}. Today their parents have joined them and brought bread. The generals must decide whether to talk, to give a little or to shoot.'
       - if: { all: [{ var: "{c}.alignment", eq: east }, { var: "{c}.kind", eq: one_party }, { not: { flag: soviet_union_dissolved } }] }
-        summary: >-
-          It began with the price of meat. On Monday one factory stopped work, and by Friday half of {capital} was in the main square. They are singing the national anthem, and nobody has forbidden that. The party's leadership must decide before the week is over. Moscow has called twice.
+        title: 'Mass protests in {capital}'
+        summary: 'It began with the price of meat. On Monday one factory stopped work, and by Friday half of {capital} was in the main square. They are singing the national anthem, and nobody has forbidden that. The party''s leadership must decide before the week is over. Moscow has called twice.'
     summary: >-
       It began with the price of bread. On Monday one factory stopped work, and by Friday half of {capital} was in the main square. They are singing the national anthem, and nobody has forbidden that. The leadership of {country} must decide before the week is over.
     context:
@@ -127,8 +128,7 @@ templates:
         description: Invite the strikers and the critics to a table, and agree on an election in which they may stand.
         plausibility: real
         plausibilityNote: Poland's government did this in February 1989, when Moscow no longer stood in the way.
-        outcomeText: >-
-          The table is round, so that nobody sits at the head of it. The talks last for two months, and are printed in full. In the election the leadership wins every seat that it had reserved for itself, and no other. The new head of the government was in prison a year ago.
+        outcomeText: 'The talks last for two months, and are printed in full. In the election the leadership wins every seat that it had reserved for itself, and no other. It accepts the result. The new head of the government was in prison a year ago.'
         effects: { "{c}.stability": 10, "{c}.economy": -2, world.tension: -2 }
         branches:
           - if: { all: [{ any: [{ var: "{c}.code", eq: POL }, { var: "{c}.code", eq: HUN }, { var: "{c}.code", eq: CSK }, { var: "{c}.code", eq: DDR }] }, { var: "{c}.alignment", eq: east }, { not: { any: [{ flag: soviet_union_dissolved }, { flag: gorbachev_leader }, { flag: bloc_round_tables_1990 }, { flag: bloc_released_1990 }] } }] }
@@ -137,8 +137,7 @@ templates:
             effects: { "{c}.stability": -8, "{c}.freedom": -4, "relations.{c}:SUN": -10, "relations.SUN:USA": -8, world.tension: 7 }
             setFlags: [square_cleared]
           - if: { any: [{ var: "{c}.code", eq: PRK }, { var: "{c}.code", eq: CUB }, { var: "{c}.code", eq: VNM }, { var: "{c}.government", eq: Islamic republic }] }
-            outcomeText: >-
-              The table is round, and it is watched from every side. A few critics are allowed to stand, and a few of those are allowed to win. The newspapers may print their speeches on page four. It is not freedom. People cut out page four and keep it.
+            outcomeText: 'The talks are watched by the police. A few critics are allowed to stand in the election, and a few of those are allowed to win. The newspapers may print their speeches, on an inside page. The leadership keeps its power. But for the first time people can read in the newspaper what they had only said at home.'
             effects: { "{c}.freedom": 10 }
           - if: { var: "{c}.stability", gte: 0 }
             effects: { "{c}.freedom": 30 }
@@ -149,8 +148,7 @@ templates:
         description: Send the head of the government into retirement, bring back the old price of bread, and promise reforms.
         plausibility: real
         plausibilityNote: In 1989 East Germany and Hungary both replaced their old leaders.
-        outcomeText: >-
-          The square empties by Sunday. The new man has a good smile, and takes off his jacket when he speaks. In the shops there is meat until the autumn. In one flat in {capital} six people go on meeting every Thursday.
+        outcomeText: 'The square empties by Sunday. The new head of the government is friendlier than the old one, and in the shops there is meat until the autumn. The promised reforms are put off again and again. In a flat in {capital} some of the protesters go on meeting every week.'
         effects: { "{c}.stability": 9, "{c}.freedom": 4, "{c}.economy": -5 }
         branches:
           - if: { any: [{ flag: square_heard }, { flag: square_cleared }] }
@@ -160,8 +158,7 @@ templates:
         description: Send in the army at night, and arrest whoever has made a speech.
         plausibility: real
         plausibilityNote: Soviet tanks did it in East Berlin in 1953, and China's army in Beijing in June 1989.
-        outcomeText: >-
-          It is over before it is light. Lorries wash the stones. The number of the dead is a state secret, and every family in {capital} knows one of the names. In the years that follow, those who can leave do.
+        outcomeText: 'It is over before it is light, and lorries wash the blood from the stones. The number of the dead is a state secret, and every family in {capital} knows one of the names. The leadership has kept its power. In the years that follow, those who can leave the country do.'
         effects: { "{c}.stability": 5, "{c}.freedom": -10, "{c}.economy": -4, world.tension: 3 }
         branches:
           - if: { flag: square_cleared }
@@ -175,16 +172,17 @@ templates:
     decider: "{c}"
     because:
       - { var: "{c}.economy", lte: 12, off: 5 }
-    title: "The last gold of {capital}"
+    title: '{country} is running out of money'
     versions:
       - if: { flag: state_did_not_pay }
-        summary: "The lenders of {country} still remember another state that simply did not pay. This time they have come in person, before the day on which the money is due, and are sitting in the anteroom. The finance minister of {country} has enough for them or for the hospitals. What does he say when the door opens?"
+        title: '{country} is running out of money'
+        summary: 'The lenders of {country} still remember another state that simply did not pay. This time they have come in person, before the day on which the money is due. The finance minister of {country} has enough for them or for the hospitals, but not for both. What does he tell them?'
       - if: { any: [{ var: "{c}.code", eq: POL }, { var: "{c}.code", eq: DDR }, { var: "{c}.code", eq: HUN }, { var: "{c}.code", eq: YUG }] }
-        title: "The locked room in {capital}"
-        summary: "In the ministry of finance in {capital} there is a room to which only four people have the key. On the blackboard there are two numbers: what {country} owes abroad, and what it earns there. The second one no longer covers what falls due on the first. One of the four has written underneath: enough until the twentieth. What does {country} tell the world?"
+        title: 'The secret debts of {country}'
+        summary: 'In the ministry of finance in {capital} only four people know two numbers: what {country} owes abroad, and what it earns there. The second one no longer covers what has to be paid on the first of the month. After the twentieth there will be no foreign money left at all. What does {country} tell the world?'
       - if: { any: [{ var: "{c}.code", eq: PRK }, { var: "{c}.code", eq: VNM }, { var: "{c}.code", eq: CUB }] }
-        title: "The ship that will not unload"
-        summary: "A ship with grain is lying off the coast of {country}, and the captain refuses to unload it. He wants to be paid first, and in foreign money. The central bank has enough for this ship but not for the next one, and in three weeks a foreign loan falls due. In {capital} the rations have been cut twice this year. What does {country} tell the captain, and the lenders?"
+        title: '{country} cannot pay for its grain'
+        summary: 'A ship with grain is lying off the coast of {country}, and the captain wants to be paid in foreign money before he unloads it. The central bank has enough for this ship but not for the next one, and in three weeks a foreign loan falls due. In {capital} the rations have been cut twice this year. What does {country} tell the captain, and the lenders?'
     summary: >-
       The finance minister of {country} has come with a sheet of paper and has asked for the door to be closed. In three weeks a loan falls due, and there is no money to pay it. There is some for bread until the end of the month. What does {country} tell the world?
     context:
@@ -207,40 +205,37 @@ templates:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/living-events-fact-check.md." }
     options:
       - id: the_fund
-        label: Take the loan with the conditions
-        description: Borrow from abroad once more, and accept a list of cuts in return.
+        label: 'Take a new loan and accept its conditions'
+        description: 'Borrow from abroad once more, and in return cut spending as the lenders demand.'
         plausibility: real
         plausibilityNote: Britain did so in 1976, and many countries of Latin America in the 1980s.
-        outcomeText: >-
-          The officials with the list are polite and stay in the best hotel. Bread costs twice as much by the summer. There are strikes, and then fewer strikes. It takes years before the figures turn. By then many of those who paid for it have gone abroad.
+        outcomeText: 'Officials from abroad decide with the government what is cut. Bread costs twice as much by the summer, and there are strikes. The debts are paid on time, and after some years the economy grows again. By then many people have lost their savings or have gone abroad to work.'
         effects: { "{c}.economy": 9, "{c}.stability": -7 }
       - id: more_time
         label: Ask for more time
         description: Tell the lenders the truth, and offer to pay everything, but over twenty years.
         plausibility: real
         plausibilityNote: Mexico asked in 1982 to renegotiate when its debts had to be paid.
-        outcomeText: >-
-          The lenders look at the figures, and then at each other. Half a country is worth more to them than a ruin. The new timetable reaches into the next generation. Schoolchildren in {capital} can say by heart how much each of them owes.
+        outcomeText: 'The lenders agree, because a country that recovers can pay back more than one that is ruined. The payments are spread over twenty years. {country} can go on buying food and spare parts. Children who are at school in {capital} today will still be paying when they are grown up.'
         effects: { "{c}.economy": 5, "{c}.stability": -1 }
         branches:
           - if: { flag: state_did_not_pay }
-            outcomeText: "The lenders have learned that nothing is also a possible answer. They agree before lunch to twenty years, and to a pause at the beginning. In {capital} a clerk is given the task of paying a little every month. He will do it until he retires, and so will his successor."
+            outcomeText: 'The lenders have learned from the last case that a state can also pay nothing at all. They agree within a morning to twenty years, and to a pause at the beginning. {country} can go on buying food and spare parts, and pays a little every month.'
       - id: do_not_pay
-        label: Do not pay
-        description: Tell the banks that there is nothing to be had, and feed the country first.
+        label: 'Stop paying the debts'
+        description: 'Tell the banks that they will get nothing for now, and use the money for food and hospitals.'
         plausibility: real
         plausibilityNote: In August 1982 Mexico announced that it would not pay for ninety days.
-        outcomeText: >-
-          There is dancing in the streets of {capital} for one evening. Then the spare parts stop coming. People learn to repair everything. After four years the banks come back, with new names on their cards, and offer half.
+        outcomeText: 'There is dancing in the streets of {capital} for one evening. Then nobody abroad sells to {country} on credit any more, and spare parts and medicines run short. People learn to repair everything. After four years the banks come back and accept half of what they are owed.'
         effects: { "{c}.economy": 3, "{c}.stability": 4 }
         branches:
           - if: { all: [{ flag: state_did_not_pay }, { var: "{c}.alignment", eq: west }] }
-            outcomeText: "The lenders pick up their hats. An airliner of {country} is held at a foreign airport, with its crew, until somebody pays for the landing. For three years everything is bought for cash. The hospitals stay open. Then a younger banker comes and asks whether one might begin again."
+            outcomeText: 'The lenders leave in anger. An airliner of {country} is held at a foreign airport until somebody pays for the landing. For three years everything from abroad has to be paid in cash. The hospitals stay open, but factories stand still. Then the first bank offers to negotiate again.'
             effects: { "relations.{c}:USA": -10 }
           - if: { var: "{c}.alignment", eq: west }
             effects: { "relations.{c}:USA": -10 }
           - if: { flag: state_did_not_pay }
-            outcomeText: "The lenders pick up their hats. An airliner of {country} is held at a foreign airport, with its crew, until somebody pays for the landing. For three years everything is bought for cash. The hospitals stay open. Then a younger banker comes and asks whether one might begin again."
+            outcomeText: 'The lenders leave in anger. An airliner of {country} is held at a foreign airport until somebody pays for the landing. For three years everything from abroad has to be paid in cash. The hospitals stay open, but factories stand still. Then the first bank offers to negotiate again.'
         setFlags: [state_did_not_pay]
       - id: another_friend
         label: Ask the rival power for money
@@ -249,8 +244,7 @@ templates:
         unavailableNote: "Nobody would pay {country} to change sides now."
         plausibility: speculative
         plausibilityNote: Speculative; poor countries often played the great powers off against each other.
-        outcomeText: >-
-          The money comes within a week, in a suitcase and without conditions. The conditions come in the following year: a base, a vote at the United Nations, a trade agreement. In the old alliance {country}'s chair is left standing empty for a while, out of politeness.
+        outcomeText: 'The money comes within a week, and nothing is asked for it at first. The conditions come in the following year: a military base, votes at the United Nations, a trade agreement. The old allies are offended and share fewer of their plans. {country} has paid its debts, and has a new creditor.'
         effects: { "{c}.economy": 10, "{c}.stability": 2, world.tension: 3 }
         setCountry: { "{c}": { alignment: nonaligned, alignmentStrength: 20 } }
 
@@ -262,37 +256,36 @@ templates:
     because:
       - { var: "{c}.alignment", differs: true }
     requires: { all: [{ not: { var: "{c}.alignment", eq: "{side}" } }, { not: { flag: soviet_union_dissolved } }, { any: [{ var: "{o}.code", eq: SUN }, { not: { any: [{ var: "{c}.code", eq: POL }, { var: "{c}.code", eq: HUN }, { var: "{c}.code", eq: CSK }, { var: "{c}.code", eq: DDR }] } }] }] }
-    title: "A visitor from {oldCapital}"
+    title: '{oldCapital} wants {country} on its side'
     versions:
       - if: { all: [{ any: [{ var: "{c}.code", eq: VNM }, { var: "{c}.code", eq: KOR }, { var: "{c}.code", eq: PRK }] }, { var: "{c}.alignment", eq: nonaligned }] }
-        title: "Eleven guests from {oldCapital}"
-        summary: "In your world {country} belongs to neither side. Now eleven men from {oldCapital} are visiting rice fields around {capital} and writing down nothing. At supper their leader asks what it would cost to have {country} for a friend. He names fuel, loans and spare parts. He also mentions warships, which happen to be nearby. The government must answer before the guests fly home."
+        title: '{oldCapital} makes an offer and shows its warships'
+        summary: 'In your world {country} belongs to neither side. Now eleven men from {oldCapital} are visiting {capital}, officially to look at rice fields. At supper their leader asks what it would cost to have {country} as an ally. He offers fuel, loans and spare parts. He also mentions the warships that lie near the coast. The government must answer before the guests fly home.'
       - if: { any: [{ var: "{c}.code", eq: VNM }, { var: "{c}.code", eq: KOR }, { var: "{c}.code", eq: PRK }] }
-        title: "Eleven guests from {oldCapital}"
-        summary: "In your world {country} stands on the other side. Now eleven men from {oldCapital} are visiting rice fields around {capital} and writing down nothing. At supper their leader asks what it would cost to have {country} for a friend. He names fuel, loans and spare parts. He also mentions warships, which happen to be nearby. The government must answer before the guests fly home."
+        title: '{oldCapital} makes an offer and shows its warships'
+        summary: 'In your world {country} stands on the other side. Now eleven men from {oldCapital} are visiting {capital}, officially to look at rice fields. At supper their leader asks what it would cost to have {country} change sides. He offers fuel, loans and spare parts. He also mentions the warships that lie near the coast. The government must answer before the guests fly home.'
       - if: { all: [{ any: [{ var: "{c}.code", eq: AFG }, { var: "{c}.code", eq: IRN }, { var: "{c}.code", eq: TUR }] }, { var: "{c}.alignment", eq: nonaligned }] }
-        title: "A hunt in the mountains"
-        summary: "In your world {country} belongs to neither side. The ambassador of {oldCapital} has invited the government to a hunt in the mountains. Nobody has hit anything. By the fire he opens a map: here a road, there a power station, all of it paid for. Then he turns the map over. On the back there are the rebels who could also be paid. The government has until the end of the month."
+        title: '{oldCapital} offers a road and threatens a revolt'
+        summary: 'In your world {country} belongs to neither side. The ambassador of {oldCapital} has invited the government to a hunt in the mountains. By the fire he opens a map and offers a road and a power station, all of it paid for. Then he mentions the rebels in the border valleys, who could also be paid. The government has until the end of the month.'
       - if: { any: [{ var: "{c}.code", eq: AFG }, { var: "{c}.code", eq: IRN }, { var: "{c}.code", eq: TUR }] }
-        title: "A hunt in the mountains"
-        summary: "In your world {country} stands on the other side. The ambassador of {oldCapital} has invited the government to a hunt in the mountains. Nobody has hit anything. By the fire he opens a map: here a road, there a power station, all of it paid for. Then he turns the map over. On the back there are the rebels who could also be paid. The government has until the end of the month."
+        title: '{oldCapital} offers a road and threatens a revolt'
+        summary: 'In your world {country} stands on the other side. The ambassador of {oldCapital} has invited the government to a hunt in the mountains. By the fire he opens a map and offers a road and a power station, all of it paid for. Then he mentions the rebels in the border valleys, who could also be paid. The government has until the end of the month.'
       - if: { all: [{ any: [{ var: "{c}.code", eq: CUB }, { var: "{c}.code", eq: GTM }] }, { var: "{c}.alignment", eq: nonaligned }] }
-        title: "The man in the hotel bar"
-        summary: "In your world {country} belongs to neither side. In the best hotel of {capital} there is a man from {oldCapital} who calls himself a merchant and sells nothing. He knows the price of the next harvest, and who would buy it. He knows which officers have debts. If {country} came to its senses, he says, the harvest would be sold tomorrow. If not, it might rot. The government would like to throw him out, and has asked him to dinner."
+        title: '{oldCapital} offers to buy the harvest'
+        summary: 'In your world {country} belongs to neither side. In the best hotel of {capital} there is a man from {oldCapital} who calls himself a merchant. He knows which officers have debts. If {country} joined his side, he says, its whole harvest would be sold tomorrow. If not, nobody might buy it, and it would rot. The government must decide what to tell him.'
       - if: { any: [{ var: "{c}.code", eq: CUB }, { var: "{c}.code", eq: GTM }] }
-        title: "The man in the hotel bar"
-        summary: "In your world {country} stands on the other side. In the best hotel of {capital} there is a man from {oldCapital} who calls himself a merchant and sells nothing. He knows the price of the next harvest, and who would buy it. He knows which officers have debts. If {country} came to its senses, he says, the harvest would be sold tomorrow. If not, it might rot. The government would like to throw him out, and has asked him to dinner."
+        title: '{oldCapital} offers to buy the harvest'
+        summary: 'In your world {country} stands on the other side. In the best hotel of {capital} there is a man from {oldCapital} who calls himself a merchant. He knows which officers have debts. If {country} changed sides, he says, its whole harvest would be sold tomorrow. If not, nobody might buy it, and it would rot. The government must decide what to tell him.'
       - if: { all: [{ any: [{ var: "{c}.code", eq: AGO }, { var: "{c}.code", eq: EGY }] }, { var: "{c}.alignment", eq: nonaligned }] }
-        title: "A hospital that nobody ordered"
-        summary: "In your world {country} belongs to neither side. {oldCapital} has sent it a field hospital that nobody ordered, with forty beds and a general who is not a doctor. He says that there could be a port and an army to go with it. The hospital treats two hundred people a day. If the answer is no, it will be packed up on Friday. The government must decide what to say to the general, and what to the patients."
+        title: '{oldCapital} sends a hospital, and conditions'
+        summary: 'In your world {country} belongs to neither side. {oldCapital} has sent it a field hospital with forty beds and a general who is not a doctor. He offers to build a port and to train an army as well, if {country} becomes an ally. The hospital treats two hundred people a day. If the answer is no, it will be packed up on Friday. The government must decide.'
       - if: { any: [{ var: "{c}.code", eq: AGO }, { var: "{c}.code", eq: EGY }] }
-        title: "A hospital that nobody ordered"
-        summary: "In your world {country} stands on the other side. {oldCapital} has sent it a field hospital that nobody ordered, with forty beds and a general who is not a doctor. He says that there could be a port and an army to go with it. The hospital treats two hundred people a day. If the answer is no, it will be packed up on Friday. The government must decide what to say to the general, and what to the patients."
+        title: '{oldCapital} sends a hospital, and conditions'
+        summary: 'In your world {country} stands on the other side. {oldCapital} has sent it a field hospital with forty beds and a general who is not a doctor. He offers to build a port and to train an army as well, if {country} changes sides. The hospital treats two hundred people a day. If the answer is no, it will be packed up on Friday. The government must decide.'
       - if: { var: "{c}.alignment", eq: nonaligned }
-        summary: >-
-          In your world {country} belongs to neither side. {oldCapital} had other plans for it. Now a special envoy has arrived in {capital} with a warm smile and a cold offer: join us, and there will be loans. Stay away, and there will be none, nor spare parts, nor friends. The government must give him something to take home.
-    summary: >-
-      In your world {country} stands on the other side. {oldCapital} has not got used to it. A special envoy has arrived in {capital} with a warm smile and a cold offer: change sides, and all is forgiven. Stay away, and there will be no loans, no spare parts, and manoeuvres next door. The government must give him something to take home.
+        title: '{oldCapital} wants {country} on its side'
+        summary: 'In your world {country} belongs to neither side, and {oldCapital} would like to change that. A special envoy has arrived in {capital} with an offer and a threat: if {country} joins them, there will be loans. If not, there will be no loans and no spare parts. The government must give an answer.'
+    summary: 'In your world {country} stands on the other side. {oldCapital} has not accepted that. A special envoy has arrived in {capital} with an offer and a threat: if {country} changes sides, all is forgiven. If not, there will be no loans and no spare parts, and there will be manoeuvres next door. The government must give an answer.'
     context:
       whyNow: >-
         Great powers forgive an enemy more easily than a country that says no to them. {oldCapital} has begun to count what it loses if others follow {country}'s example. In {rivalCapital} they are counting too.
@@ -318,8 +311,7 @@ templates:
         description: Send the envoy home, publish what he offered, and prepare the country for hard times.
         plausibility: real
         plausibilityNote: Yugoslavia did this in 1948.
-        outcomeText: >-
-          The envoy's aircraft leaves half empty. Within a month the trade stops, and a shipment of machines is held up on the way. People in {capital} stand in line for petrol and are prouder than they have been for years. It holds.
+        outcomeText: 'The envoy goes home without a result. Within a month the trade with {oldCapital} stops, and a shipment of machines is held up on the way. People in {capital} stand in line for petrol, and many are proud that their country did not give in. {country} is poorer for it, and still decides for itself.'
         effects: { "{c}.economy": -6, "{c}.stability": 7, "relations.{c}:{o}": -20, world.tension: 4 }
         setFlags: [small_state_held_out]
         branches:
@@ -328,11 +320,11 @@ templates:
               The envoy's aircraft leaves half empty. In the next weeks there are Soviet manoeuvres along the whole border, and every night {capital} listens for engines. Western capitals send warm words. The tanks do not come this year. {country} has spent its bread on its army, and nobody makes plans beyond the summer.
             effects: { "{c}.stability": -10, "{c}.military": 6, world.tension: 2, world.nuclearRisk: 3 }
           - if: { any: [{ var: "{c}.code", eq: VNM }, { var: "{c}.code", eq: KOR }, { var: "{c}.code", eq: PRK }] }
-            outcomeText: "The guests are taken to the airport with a brass band. The next evening the lights go out in half of {capital}, because the fuel had been theirs. People cook in the street. The ships on the horizon stay for six weeks, and then the weather turns."
+            outcomeText: 'The guests are taken politely to the airport. The next evening the lights go out in half of {capital}, because the fuel had come from {oldCapital}. The warships lie off the coast for six weeks, and then they leave without a shot. {country} has to buy its fuel elsewhere, at a higher price.'
           - if: { any: [{ var: "{c}.code", eq: AFG }, { var: "{c}.code", eq: IRN }, { var: "{c}.code", eq: TUR }] }
-            outcomeText: "The ambassador goes home with his rifles. In the summer rebels with new weapons from {oldCapital} kill several dozen soldiers and villagers in two border valleys. The government reads out the offer on the radio, with the page numbers. In the bazaars the men sign up for the militia."
+            outcomeText: 'The ambassador goes home. In the summer rebels with new weapons from {oldCapital} kill several dozen soldiers and villagers in two border valleys. The government makes the offer and the threat public on the radio. Thousands of men sign up for the militia, and the valleys stay dangerous for years.'
           - if: { any: [{ var: "{c}.code", eq: CUB }, { var: "{c}.code", eq: GTM }] }
-            outcomeText: "The merchant is put on an aircraft in his slippers. That year the harvest does rot, in warehouses that one can smell in the whole of {capital}. People eat what is left of it and make songs about it. The officers with the debts are posted to the far end of the country."
+            outcomeText: 'The merchant is put on the next aircraft. That year much of the harvest rots in the warehouses, because the usual buyers stay away. Many farmers cannot pay their debts. The officers who owed the merchant money are posted to the far end of the country. By the next year {country} has found other buyers.'
           - if: { any: [{ var: "{c}.code", eq: AGO }, { var: "{c}.code", eq: EGY }] }
             outcomeText: "On Friday the hospital is packed up. Nurses from {capital} carry the patients into a school. In the following months eleven of them die who might have lived, and the newspapers of both sides print their names, for different reasons. {country} begins to train more doctors of its own."
       - id: take_from_both
@@ -340,18 +332,17 @@ templates:
         description: Take what each of them offers, and commit to neither.
         plausibility: speculative
         plausibilityNote: Speculative; Yugoslavia stayed a communist state after 1948 and took American help, but no longer Moscow's.
-        outcomeText: >-
-          A dam from one side and a steel mill from the other are opened on the same weekend. The minister gives two speeches and is careful not to mix up the pages. In both great capitals somebody says that {country} cannot be bought, only rented.
+        outcomeText: 'A dam paid for by one side and a steel mill paid for by the other are opened in the same year. {country} gains from both and has promised nothing to either. In both great capitals some people say that it cannot be trusted, and the next offer is smaller.'
         effects: { "{c}.economy": 7, "{c}.stability": 3, "relations.{c}:{o}": 8, world.tension: -2 }
         branches:
           - if: { any: [{ var: "{c}.code", eq: VNM }, { var: "{c}.code", eq: KOR }, { var: "{c}.code", eq: PRK }] }
-            outcomeText: "The fuel comes from one side and the fertiliser from the other, and both arrive in the same harbour. The eleven guests and eleven others share a hotel and take turns at the piano. In {capital} an office is founded whose only task is to thank people."
+            outcomeText: 'The fuel comes from one side and the fertiliser from the other, and both arrive in the same harbour. The harvest is better than for years. Advisers from both powers live in the same hotel and report on each other. {capital} has to take care that neither side feels that it gets less.'
           - if: { any: [{ var: "{c}.code", eq: AFG }, { var: "{c}.code", eq: IRN }, { var: "{c}.code", eq: TUR }] }
-            outcomeText: "One power builds the road from the north and the other the road from the south. They meet in the mountains and miss each other by four metres. For years every lorry in {country} makes a small turn there, and the drivers sound their horns."
+            outcomeText: 'One power builds the road from the north and the other the road from the south. They meet in the mountains, and lorries can cross {country} for the first time. The rebels get no money from either side. Both powers now have engineers in the country, and some of them are not engineers.'
           - if: { any: [{ var: "{c}.code", eq: CUB }, { var: "{c}.code", eq: GTM }] }
-            outcomeText: "Half of the harvest goes to one side and half to the other, at two prices. The merchant takes a room by the month. Another one, from {rivalCapital}, moves in on the same floor. The barman earns more than a minister and says nothing to either."
+            outcomeText: 'Half of the harvest goes to one side and half to the other, at two prices. Farmers earn more than for years. The merchant stays in his hotel, and another one from {rivalCapital} moves in. Both offer money to officers and ministers, and the government has to watch its own people more closely.'
           - if: { any: [{ var: "{c}.code", eq: AGO }, { var: "{c}.code", eq: EGY }] }
-            outcomeText: "The general gets a perhaps instead of a port. The hospital stays, because {rivalCapital} has sent a second one. There are now eighty beds and two kinds of bandages. The patients choose by the length of the queue."
+            outcomeText: '{country} makes no promise about the port. The hospital stays, because {rivalCapital} has sent a second one, and neither side wants to be the first to leave. There are now eighty beds, and more people are treated than ever before. How long it lasts depends on the quarrel of the great powers.'
         setCountry: { "{c}": { alignment: nonaligned, alignmentStrength: 30 } }
         setFlags: [small_state_took_from_both]
       - id: go_along
@@ -359,18 +350,17 @@ templates:
         description: Accept what {oldCapital} offers, and join its side without saying so openly.
         plausibility: speculative
         plausibilityNote: Speculative for {country}.
-        outcomeText: >-
-          It is announced as a treaty of friendship, on page three. The advisers arrive with their own desks. A few officers and a poet leave the country. In {rivalCapital} a map is corrected in pencil.
+        outcomeText: 'It is announced as a treaty of friendship, in a short notice in the newspapers. The loans arrive, and with them advisers who sit in the ministries. A few officers and writers leave the country. In {rivalCapital} they now count {country} among the allies of the other side.'
         effects: { "{c}.economy": 5, "{c}.stability": -6, "{c}.freedom": -3, "relations.{c}:{o}": 25, world.tension: 1 }
         branches:
           - if: { any: [{ var: "{c}.code", eq: VNM }, { var: "{c}.code", eq: KOR }, { var: "{c}.code", eq: PRK }] }
-            outcomeText: "The guests come back in uniform, as advisers. The newspapers discover that {country} has always had a deep friendship with {oldCapital}. Street names are changed at night. A few hundred people who had believed the old names are sent to work on farms."
+            outcomeText: 'The guests come back in uniform, as advisers. The fuel arrives, and the warships leave. The newspapers write that {country} has always been a friend of {oldCapital}. A few hundred people who say otherwise are sent to work on farms.'
           - if: { any: [{ var: "{c}.code", eq: AFG }, { var: "{c}.code", eq: IRN }, { var: "{c}.code", eq: TUR }] }
-            outcomeText: "The road is begun in the spring, and the map goes back into the ambassador's desk. Nobody pays the rebels. A few officers resign, and a newspaper that asks what the road will cost is closed. In {rivalCapital} the embassy of {country} is asked to move to a smaller house."
+            outcomeText: 'The road is begun in the spring, and nobody pays the rebels. A few officers resign, and a newspaper that asks what the road will cost is closed. {rivalCapital} stops its aid. {country} has a safer border and less to say about its own foreign policy.'
           - if: { any: [{ var: "{c}.code", eq: CUB }, { var: "{c}.code", eq: GTM }] }
-            outcomeText: "The harvest is sold by the evening. Four officers have no debts any more. The merchant leaves without paying for his room, and the bill is sent to the ministry. In {rivalCapital} a school atlas is reprinted."
+            outcomeText: 'The harvest is sold by the evening, and the farmers are paid. Four officers have no debts any more, and they know whom they have to thank. {rivalCapital} stops buying from {country}. From now on there is one customer for everything, and he sets the price.'
           - if: { any: [{ var: "{c}.code", eq: AGO }, { var: "{c}.code", eq: EGY }] }
-            outcomeText: "The hospital stays, and the port is dredged. The general gets an office with a view of the harbour. Two newspapers close because of a lack of paper. The police beat those who protest, and some of them are treated in one of the forty beds."
+            outcomeText: 'The hospital stays, and the port is built. The general gets an office with a view of the harbour, and foreign warships call there. Two newspapers that criticise the treaty are closed. The police beat those who protest, and some of them are treated in one of the forty beds.'
         setCountry: { "{c}": { alignment: "{side}", alignmentStrength: 45 } }
 
   - id: another_bomb
@@ -380,14 +370,14 @@ templates:
     because:
       - { var: world.nuclearRisk, gte: 30, off: 8 }
     requires: { all: [{ not: { flag: atom_under_control } }, { var: "{c}.nuclear", eq: false }, { var: "{c}.military", gte: 25 }] }
-    title: A building without windows
+    title: 'A secret bomb programme in {country}'
     versions:
       - if: { flag: another_bomb_built }
-        title: "One more building without windows"
-        summary: "It has happened before in your world that a state built the bomb in secret and nobody stopped it. Now there is a photograph of such a building in {country}. The government in {capital} does not even deny it. It says that the others have one too. What does Washington do?"
+        title: 'Another secret bomb programme'
+        summary: 'It has happened before in your world that a state built the bomb in secret and nobody stopped it. Now a photograph from the air shows a building without windows in {country}, with its own power line. The government in {capital} does not even deny what it is for. It says that others have the bomb too. What does Washington do?'
       - if: { flag: bomb_stopped }
-        title: "One more building without windows"
-        summary: "Washington has stopped a secret bomb once before in your world. The people who are building one in {country} have learned from it: in the photograph from the air their building has windows. An engineer who worked there says that they are painted on. {capital} is a year away from an atomic bomb. What does Washington do?"
+        title: 'Another secret bomb programme'
+        summary: 'Washington has stopped a secret bomb once before in your world. The people who are building one in {country} have learned from it, and have disguised the plant as an ordinary factory. An engineer who worked there has fled and told everything. {capital} is a year away from an atomic bomb. What does Washington do?'
     summary: >-
       A photograph from the air shows a building in {country} without windows and with its own power line. An engineer who worked there has asked for asylum, and has brought drawings. In a world as nervous as yours, {capital} is building an atomic bomb. What does Washington do about it?
     context:
@@ -417,14 +407,12 @@ templates:
         description: Show {capital} the photograph in private, and threaten to end what America gives and buys.
         plausibility: real
         plausibilityNote: Washington did this with Taiwan, twice.
-        outcomeText: >-
-          The meeting lasts nine minutes. Two months later inspectors walk through the building, and it is a very clean and very empty hall. In {capital} they have not forgotten who gave the order. They have not forgotten how it is done, either.
+        outcomeText: '{capital} gives in after two months. Inspectors walk through the building and find an empty hall, because the machines have been taken apart. {country} has no bomb. Its leaders have not forgotten who forced them, and its engineers have not forgotten how it is done.'
         effects: { "relations.{c}:USA": -20, "{c}.stability": -4, world.nuclearRisk: -5, world.tension: 1 }
         setFlags: [bomb_stopped]
         branches:
           - if: { any: [{ var: "relations.{c}:USA", lte: -30 }, { var: "{c}.alignment", eq: east }] }
-            outcomeText: >-
-              {capital} wants nothing from America any more, and so there is nothing to take away. The photograph is returned with thanks, and with a better one. Two years later instruments in six countries record the same short tremor.
+            outcomeText: '{capital} wants nothing from America any more, and so there is nothing to take away. The threat has no effect, and the work goes on. Two years later instruments in six countries record the same short tremor. {country} has tested its bomb.'
             effects: { "{c}.military": 10, world.nuclearRisk: 13, world.tension: 4 }
             clearFlags: [bomb_stopped]
             setFlags: [another_bomb_built]
@@ -436,12 +424,11 @@ templates:
         unavailableNote: In your world there is no agreement about protection to be had between Washington and {capital}.
         plausibility: speculative
         plausibilityNote: Speculative; our sources tell of pressure on Taiwan, not of a trade like this one.
-        outcomeText: >-
-          The paper is short, and Congress argues about it for a long time. The machines are flown out in crates marked as looms. {country} sleeps better. America has put its word in writing, and will have to keep it.
+        outcomeText: 'The treaty is short, and Congress argues about it for a long time. Then the machines are flown out of {country}, and its people feel safer. America has promised in writing to go to war for {country}, and will have to keep its word if somebody attacks.'
         effects: { "relations.{c}:USA": 20, "{c}.stability": 5, world.nuclearRisk: -4, world.tension: 2, USA.stability: -1 }
         branches:
           - if: { any: [{ flag: bomb_stopped }, { flag: another_bomb_built }] }
-            outcomeText: "The treaty for {country} has the same eleven articles as one with an older ally. Only the name has been changed, and in article seven somebody forgot to. The machines go to a museum in Tennessee. American soldiers move into barracks outside {capital}, and their children learn the language."
+            outcomeText: '{country} gets the same kind of treaty as America''s older allies. The machines are flown out and taken apart. American soldiers move into barracks outside {capital}, as proof that the promise is meant. Some people there feel safer, and others ask who gives the orders now.'
         setCountry: { "{c}": { alignment: west, alignmentStrength: 60 } }
         setFlags: [bomb_stopped]
       - id: live_with_it
@@ -449,12 +436,11 @@ templates:
         description: Say nothing, and ask only that it is never tested.
         plausibility: speculative
         plausibilityNote: Speculative as an open choice.
-        outcomeText: >-
-          Two years later the instruments of six countries record the same short tremor. {country} denies it with a certain pride. Its neighbours call their physicists home from abroad.
+        outcomeText: 'Two years later the instruments of six countries record the same short tremor. {country} has tested its bomb after all. It denies it, and everybody knows. Its neighbours call their physicists home from abroad, to find out how long they would need for one of their own.'
         effects: { "{c}.military": 10, "{c}.stability": 3, world.nuclearRisk: 9, world.tension: 4 }
         branches:
           - if: { flag: another_bomb_built }
-            outcomeText: "The test is announced this time, with date and hour, and foreign journalists are invited to a hill. The mountain opposite shakes, and dust rises from it. {country} puts the mountain on a stamp. In a dozen other capitals ministers ask their physicists how long it would take. The answers become shorter every year."
+            outcomeText: 'The test is announced this time, with date and hour, and foreign journalists may watch from a hill. The mountain opposite shakes, and dust rises from it. {country} celebrates. In a dozen other capitals ministers ask their physicists how long it would take to do the same. The answers become shorter every year.'
         setCountry: { "{c}": { nuclear: true } }
         setFlags: [another_bomb_built]
 
@@ -465,7 +451,7 @@ templates:
     decider: USA
     because:
       - { var: "relations.{c}:{d}", lte: -55, off: 18 }
-    title: "Eleven metres"
+    title: 'Near collision at sea'
     summary: >-
       Last night an American destroyer and a warship of {country} came within eleven metres of each other in the dark. Then an aircraft that was watching them touched the water. One pilot is missing, and it is not yet clear whose. America and {country} hardly speak to each other in your world. Somebody has to say something first.
     context:
@@ -495,8 +481,7 @@ templates:
         description: Offer to look for him with both navies, whoever he belongs to, and then to agree on rules.
         plausibility: real
         plausibilityNote: 'The rules are real: Washington and Moscow agreed on them in 1972. The joint search is our invention.'
-        outcomeText: >-
-          For three days ships that were built to sink each other sail side by side in a straight line. They find a life jacket. On the fourth day the captains exchange caps. By the winter there is a new agreement with signals, distances and a telephone.
+        outcomeText: 'For three days ships that were built to sink each other search side by side. They find a life jacket and not the pilot. But the two crews have learned to signal to each other. By the winter there is an agreement about signals, distances and a direct telephone line, so that it does not happen again.'
         effects: { "relations.{c}:{d}": 14, world.tension: -7, world.nuclearRisk: -3 }
         setFlags: [line_at_sea]
       - id: very_sorry
@@ -504,16 +489,14 @@ templates:
         description: Write a letter that the other side can read as an apology and America need not call one.
         plausibility: real
         plausibilityNote: Washington did this after the collision near Hainan in 2001.
-        outcomeText: >-
-          The letter has two adjectives, and eleven people have worked on them. In {country} it is read out as an apology, and in Washington as the opposite. The pilot is not found. A photograph of him, in his first uniform, is on the front pages for a week.
+        outcomeText: 'Eleven people work on the wording of the letter. In {country} it is read out as an apology, and in Washington as the opposite, so both governments can end the quarrel. The pilot is not found. No rules are agreed, and the ships will meet again.'
         effects: { "relations.{c}:{d}": 4, world.tension: -1 }
       - id: send_more_ships
         label: Send more ships
         description: Keep the destroyer where it is, and add an aircraft carrier as a show of strength.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          By the end of the week there are forty ships in a piece of sea that had been empty. Insurance for freighters triples. Nobody shoots. For a month mothers in two countries listen to the radio while they cook.
+        outcomeText: 'By the end of the week there are forty warships in a piece of sea that had been empty. Insurance for freighters triples. Nobody shoots, but for a month one nervous captain would be enough to start a war. Then both sides withdraw some ships. The pilot is not found.'
         effects: { "relations.{c}:{d}": -10, world.tension: 7, world.nuclearRisk: 2, USA.military: 1 }
 
   - id: good_example
@@ -524,7 +507,7 @@ templates:
     because:
       - { var: "{c}.stability", gte: 38, off: 14 }
     requires: { all: [{ not: { flag: soviet_union_dissolved } }, { var: world.tension, gte: 45 }, { not: { var: "{c}.kind", eq: army } }, { not: { var: "{c}.government", eq: Islamic republic } }, { any: [{ var: "{c}.alignment", eq: nonaligned }, { var: "{c}.alignmentStrength", lte: 40 }] }] }
-    title: "An invitation to {capital}"
+    title: '{country} could bring the great powers together'
     versions:
       - if: { any: [{ var: "{c}.code", eq: EGY }, { var: "{c}.code", eq: IRN }, { var: "{c}.code", eq: DZA }] }
         title: "One table for two ambassadors"
@@ -533,10 +516,9 @@ templates:
         title: "A bridge with two ends"
         summary: "{country} lies where the two camps touch, and in your world it is the calmest place on that line. Lorries from both sides stop there for the night, and the drivers play cards with each other. The foreign minister of {country} has watched them for an evening and has drafted a letter to both great powers. It offers {capital} for a meeting. It has not been sent yet."
       - if: { any: [{ var: "{c}.code", eq: IDN }, { var: "{c}.code", eq: IND }, { var: "{c}.code", eq: GHA }, { var: "{c}.code", eq: ARG }] }
-        title: "Far from the quarrel"
-        summary: "{country} is far from the line between the two camps, and in your world that has done it good. It is stable, and it has had no crisis for some time. Now a letter in two languages is waiting for the government's signature. If the two great powers do not want to meet at home, it says, there is a house by the water here. Should it be sent?"
-    summary: >-
-      In your world {country} has become what few expected: a country where little goes wrong. Its trains are on time, its borders are quiet, and both sides in the great quarrel trust it a little. The two powers only talk past each other. The foreign minister of {country} has an idea, and a large hall that is empty in spring.
+        title: 'Far from the quarrel'
+        summary: '{country} is far from the line between the two camps, and in your world that has done it good. It is stable, and it has had no crisis for some time. Now a letter in two languages is waiting for the government''s signature. It offers the two great powers a place to meet on neutral ground. Should it be sent?'
+    summary: 'In your world {country} has become what few expected: a stable country where little goes wrong. Its borders are quiet, and both sides in the great quarrel trust it a little. The two powers hardly speak to each other. The foreign minister of {country} suggests inviting them to {capital}. The government must decide.'
     context:
       whyNow: >-
         For years {country} has given nobody cause for worry. Quiet countries are useful in noisy years. Diplomats of both sides have begun to spend their weekends here, and to meet by accident.
@@ -568,8 +550,7 @@ templates:
         description: Offer both sides a secret meeting place, and carry messages between them.
         plausibility: real
         plausibilityNote: Algeria mediated between Washington and Tehran, and the agreement was signed in January 1981.
-        outcomeText: >-
-          The messenger flies forty times in one winter, always in economy class. In the spring prisoners are exchanged on a bridge, and a wheat contract is signed. The newspapers never find out why. In {capital} a woman in the ministry is given a small medal and a plant.
+        outcomeText: 'A diplomat flies back and forth forty times in one winter. In the spring prisoners are exchanged on a bridge, and the two powers sign a contract about wheat. The newspapers never find out who arranged it. The woman in the ministry in {capital} who planned the flights gets a small medal and a plant. Both powers now trust {country} with their messages.'
         effects: { "relations.SUN:USA": 10, world.tension: -5, world.nuclearRisk: -3 }
         setFlags: [state_carried_messages]
       - id: mind_our_own
@@ -577,8 +558,7 @@ templates:
         description: Send no invitation. {country} is stable because it has kept out of the quarrel.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The idea stays in a drawer. {country} builds two hospitals and a tram. When the powers finally meet, it is somewhere else, and later than it might have been.
+        outcomeText: '{country} builds two hospitals and a tram, and stays as quiet as it was. The two powers finally meet somewhere else, and later than they might have. Another country gets the credit for it, and has a say in what is discussed.'
         effects: { "{c}.stability": 3, "{c}.economy": 5 }
 
   - id: map_on_the_wall
@@ -589,9 +569,8 @@ templates:
     because:
       - { var: "{c}.stability", lte: 24, off: 8 }
     requires: { all: [{ var: "relations.{c}:{d}", lte: 25 }, { not: { all: [{ var: "{d}.code", eq: CSK }, { flag: czechoslovakia_divided }] } }, { not: { all: [{ var: "{c}.code", eq: IRQ }, { flag: iraq_invaded_2003 }] } }, { not: { all: [{ var: "{c}.alignment", eq: east }, { var: "{d}.alignment", eq: east }] } }] }
-    title: "An old map in {capital}"
-    summary: >-
-      Things are going badly in {country}, and the government has found an old map. On it a strip of land or water that belongs to {other} is drawn in the wrong colour. Newspapers print the map on the front page. Reservists have been called up, and a crowd is singing under the window. What is it to be?
+    title: '{country} claims land from {other}'
+    summary: 'Things are going badly in {country}, and the government has found an old map. It shows a strip of land or water that belongs to {other} as a part of {country}. Newspapers print the map on the front page, and it takes people''s minds off their troubles. Reservists have been called up, and a crowd is demanding the strip. The government must decide.'
     context:
       whyNow: >-
         For a year the government has had no good news to give. The strip on the map has some goats or some fish, and for years only the mapmakers cared about it. Since it was in the newspapers, people have stopped asking about the price of bread.
@@ -616,8 +595,7 @@ templates:
         description: Leave the soldiers in their barracks, and let the Pope, a king or a court look at the map.
         plausibility: real
         plausibilityNote: Argentina and Chile accepted the Pope's mediation in 1979.
-        outcomeText: >-
-          The old man who is asked takes his time. He has the strip measured, and visits both capitals with a cold. In the end {country} gets the fish and {other} gets the goats. The crowd under the window has long gone home.
+        outcomeText: 'The judge takes two years, has the strip measured and hears both sides. In the end it is divided: {country} may fish there, and {other} keeps the villages. Neither government is happy, and both accept it. No soldier has died, and by then the crowd has long gone home.'
         effects: { "{c}.stability": -2, "relations.{c}:{d}": 25, world.tension: -4 }
         setFlags: [border_settled]
       - id: take_the_strip
@@ -625,8 +603,7 @@ templates:
         description: Occupy it in one night, before anyone can object.
         plausibility: real
         plausibilityNote: El Salvador marched into Honduras in 1969.
-        outcomeText: >-
-          The strip is taken in one night, and lost again in nine days. In the villages on it there is no roof left. Some thousands are dead, and most of them had never seen the map. In {capital} there is no singing. A commission is looking for whoever found it.
+        outcomeText: 'The strip is taken in one night, and lost again in nine days. In the villages on it there is no roof left. Some thousands are dead, most of them young soldiers and villagers. In {capital} nobody sings any more, and people ask who began this, and why.'
         effects: { "{c}.stability": -8, "{c}.economy": -5, "{c}.military": -6, "{d}.stability": -3, "relations.{c}:{d}": -40, world.tension: 6 }
         setFlags: [border_war_lost]
       - id: put_it_away
@@ -634,8 +611,7 @@ templates:
         description: Send the reservists home, and turn back to the country's own problems.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The government is called cowardly for a week, and falls in the spring over the price of bread. The new one leaves the map where it is. School classes from {other} come to see it as well, and take photographs.
+        outcomeText: 'The government is called cowardly for a week. The reservists go home, and trade with {other} goes on. But bread is as dear as before, and in the spring the government falls over it. The new one does not mention the map again.'
         effects: { "{c}.stability": 3, "relations.{c}:{d}": 10, world.tension: -1 }
 
   - id: a_province_votes
@@ -645,9 +621,8 @@ templates:
     decider: "{c}"
     because:
       - { var: "{c}.stability", lte: 18, off: 10 }
-    title: "Ballot boxes without {capital}"
-    summary: >-
-      The state is weak in {country}, and one of its provinces has drawn a conclusion. It has printed ballot papers. In three weeks its people are to vote on whether they want a country of their own. The governor has already chosen a flag. The government in {capital} must decide what to do about the ballot boxes.
+    title: 'A province of {country} wants to leave'
+    summary: 'The state is weak in {country}, and one of its provinces wants to use the moment. It has printed ballot papers, and in three weeks its people are to vote on whether they want a country of their own. The government in {capital} has not allowed this vote. It must decide what to do.'
     context:
       whyNow: >-
         The province has its own language and its own songs. Taxes go to {capital}, and what comes back is mostly officials. While the state was strong nobody spoke of it aloud.
@@ -678,8 +653,7 @@ templates:
         unavailableNote: The government in {capital} does not hold open votes itself, and will not begin with this one.
         plausibility: real
         plausibilityNote: Canada's leaders campaigned in Quebec in 1995, and kept it by little more than one percentage point.
-        outcomeText: >-
-          The head of the government sleeps in village inns for three weeks and learns forty words of the language. On the evening of the vote it is 51 to 49 for staying. The governor keeps his flag, and may hang it out on Sundays. Schools, police and half of the taxes are his from now on.
+        outcomeText: 'The head of the government travels from village to village for three weeks and promises more say and more money. On the evening of the vote it is 51 to 49 for staying. The promise has to be kept: schools, police and half of the taxes belong to the province from now on. The governor still flies his own flag beside the one of {country}.'
         effects: { "{c}.stability": 12, "{c}.freedom": 8, "{c}.economy": -2, world.tension: -1 }
         setFlags: [province_stayed]
       - id: offer_half
@@ -687,8 +661,7 @@ templates:
         description: Give the province a parliament, a police force and a share of the taxes, if it leaves the ballot papers in their boxes.
         plausibility: speculative
         plausibilityNote: Speculative here. In 2005 self-government instead of independence ended the war in Aceh.
-        outcomeText: >-
-          The governor looks at the offer for a long time, and at his flag. He takes it. The new parliament meets in a cinema and argues in two languages about the price of school books. The ballot papers are used up as notepaper over the following ten years.
+        outcomeText: 'The governor hesitates for days, because many of his followers want full independence. Then he accepts. The vote is called off, and the new parliament meets and argues about school books and roads in two languages. {capital} has lost control of half the taxes there, but {country} stays whole.'
         effects: { "{c}.stability": 10, "{c}.freedom": 4, "{c}.economy": -1 }
         setFlags: [province_stayed]
       - id: part_as_friends
@@ -696,8 +669,7 @@ templates:
         description: Let the province go, and divide the railway, the debts and the army by the number of people.
         plausibility: real
         plausibilityNote: The leaders of the Czechs and Slovaks did this in 1992.
-        outcomeText: >-
-          It takes seven months, and the hardest question is the football team. {country} is smaller afterwards, and quieter. The new neighbour uses the old banknotes with a stamp on them. Couples who live on both sides of the line keep two sets of papers in one drawer.
+        outcomeText: 'The negotiations take seven months. {country} is smaller afterwards, and has lost taxpayers and soldiers, but nobody has been killed. The new neighbour goes on using the old money for a while. Families who live on both sides of the line need two sets of papers from now on.'
         effects: { "{c}.stability": 9, "{c}.economy": -7, "{c}.military": -6, world.tension: 1 }
         setFlags: [province_left]
       - id: seize_the_boxes
@@ -705,8 +677,7 @@ templates:
         description: Send in the police, arrest the governor, and close the roads.
         plausibility: real
         plausibilityNote: Katanga's secession was ended by force, in that case by troops of the United Nations.
-        outcomeText: >-
-          The boxes are empty when they are seized, and in the following years everyone claims to know what would have been in them. There is shooting in the hills. Three divisions stand in a province that used to need eleven policemen. The dead have streets named after them, each side its own.
+        outcomeText: 'The boxes are seized before anyone has voted. The governor goes to prison, and his followers take up weapons. There is shooting in the hills for years. Three divisions have to stand in a province that used to need a few policemen. Each side names streets after its own dead.'
         effects: { "{c}.stability": -7, "{c}.freedom": -10, "{c}.economy": -5, world.tension: 3 }
         setFlags: [province_occupied]
 
@@ -717,9 +688,8 @@ templates:
     because:
       - { var: "{c}.economy", lte: 66, off: 5 }
     requires: { all: [{ not: { flag: atom_under_control } }, { not: { flag: soviet_union_dissolved } }, { not: { flag: salt_i } }, { var: world.nuclearRisk, gte: 20 }] }
-    title: The bill for the missiles
-    summary: >-
-      The generals in {capital} have asked for a new generation of missiles, and they have good reasons. The finance minister has one against it, which is that there is not enough money. In your world {country} is poorer than anyone had expected at this date. {otherCapital} must not find out. {otherCapital} has probably found out.
+    title: '{country} cannot afford its new missiles'
+    summary: 'The generals in {capital} have asked for a new generation of missiles, because {otherCapital} is building some too. The finance minister says that there is not enough money. In your world {country} is poorer than anyone had expected at this date. If {otherCapital} finds out, it will use it. The government must decide what to build.'
     context:
       whyNow: >-
         A missile costs a great deal, and one day it has to be replaced without having been used. Factories in forty towns live from it. The old ones are still good, say the engineers, if one does not look too closely.
@@ -742,8 +712,7 @@ templates:
         description: Offer {otherCapital} to stop at what both have, without admitting that the money has run out.
         plausibility: real
         plausibilityNote: The treaties of 1972 limited the missiles of both sides.
-        outcomeText: >-
-          {otherCapital} accepts so quickly that everyone in {capital} is offended. It turns out in the first week of talks that the other side has a finance minister too. The treaty has nineteen articles. The two ministers send each other cards at New Year.
+        outcomeText: '{otherCapital} accepts surprisingly quickly. In the first week of talks it turns out why: the missiles have become too expensive for the other side as well. The treaty limits the number on both sides and lets each check the other. In {capital} the money goes to factories and hospitals, and the generals say that too much was given away.'
         effects: { "{c}.economy": 7, "{d}.economy": 4, "relations.{c}:{d}": 14, world.tension: -6, world.nuclearRisk: -8 }
         setFlags: [missiles_limited_early]
       - id: cut_in_silence
@@ -751,21 +720,18 @@ templates:
         description: Keep the old ones in service, show them at parades, and tell nobody that the new ones were cancelled.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The parade lasts four hours. Some of the lorries drive past twice. In the forty towns the factories begin to make refrigerators, and they are the heaviest refrigerators in the world. {otherCapital} counts, wonders, and counts again.
+        outcomeText: 'At the parade some of the lorries drive past twice, so that there seem to be more missiles than there are. The forty towns that were to build them make refrigerators and other goods instead. {country} saves a great deal of money. {otherCapital} counts, becomes suspicious, and does not know what to believe.'
         effects: { "{c}.economy": 5, "{c}.military": -5, world.nuclearRisk: -2 }
         setFlags: [arms_bluff]
         branches:
           - if: { var: "{c}.code", eq: USA }
-            outcomeText: >-
-              A film is made for television, and it lasts an hour. Some of the missiles are in it twice. In the forty towns the factories begin to make refrigerators, and they are the heaviest refrigerators in the world. {otherCapital} counts, wonders, and counts again.
+            outcomeText: 'A film is made for television, and some of the missiles are shown in it twice, so that there seem to be more than there are. The forty towns that were to build them make refrigerators and other goods instead. {country} saves a great deal of money. {otherCapital} counts, becomes suspicious, and does not know what to believe.'
       - id: pay_it
         label: Build all the planned missiles
         description: Pay whatever they cost, and hide that the country cannot afford them.
         plausibility: real
         plausibilityNote: Both sides went on enlarging their nuclear forces after the treaties of 1972.
-        outcomeText: >-
-          They are very beautiful missiles. The hospital in the third of the forty towns closes in the spring, and the one in the seventh in the autumn. {otherCapital} has photographs of the missiles within a week, and orders some more of its own.
+        outcomeText: 'The missiles are finished on time, and the generals are content. The money is missing everywhere else: hospitals close, and wages are paid late. {otherCapital} has photographs of the new missiles within a week, and orders more of its own. Neither side is safer than before.'
         effects: { "{c}.economy": -6, "{c}.stability": -4, "{c}.military": 7, "relations.{c}:{d}": -8, world.tension: 4, world.nuclearRisk: 6 }
 
   - id: quiet_years
@@ -775,9 +741,8 @@ templates:
     because:
       - { var: world.tension, lte: 48, off: 12 }
     requires: { all: [{ not: { flag: soviet_union_dissolved } }, { var: "USA.atWar", eq: false }] }
-    title: What to do with quiet
-    summary: >-
-      It has become quiet in your world. The generals notice it first, because nobody calls them, and then the families of soldiers. A good part of the money that both sides spend on fear is lying about. In {capital} the president asks for ideas. By the evening there are four hundred, and he may choose one.
+    title: 'What to do with a time of peace'
+    summary: 'It has become quiet in your world. No crisis is near, and the armies on both sides are larger than anyone needs at the moment. A good part of the money that is spent on them could be used for something else. In {capital} the president has asked for ideas and must choose one.'
     context:
       whyNow: >-
         At this date the great powers were far more afraid of each other in real history. Your decisions have made a world in which somebody has time to think.
@@ -800,8 +765,7 @@ templates:
         description: Offer {otherCapital} to send doctors of both sides to every village on earth, until one disease is gone.
         plausibility: speculative
         plausibilityNote: Speculative. The World Health Organization ran such a campaign against smallpox in the middle of the Cold War, but this joint offer is invented.
-        outcomeText: >-
-          They go on foot, on camels and by dugout canoe, always two together, one of theirs and one of ours. They argue about everything except the needle. The last village is on a hill with no name on the map. Now it has one.
+        outcomeText: 'The doctors go on foot, on camels and by canoe, always two together, one from each side. They vaccinate village after village. After some years no new case is found anywhere on earth. Hundreds of thousands of people a year live who would have died, and two hostile governments have finished something together.'
         effects: { relations.SUN:USA: 12, world.tension: -5, USA.stability: 2 }
         setFlags: [disease_ended_together]
       - id: schools_at_home
@@ -809,8 +773,7 @@ templates:
         description: Discharge a tenth of the army, and spend the money on schools.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Many of the sergeants are very good at it. In the first winter there is no school in the country with a leaking roof, and none in which anyone speaks out of turn. In the second winter they do, and the sergeants find that they do not mind.
+        outcomeText: 'Many of the sergeants are good at it, and some have to learn not to shout. By the first winter every school in the country has a sound roof and enough teachers. The army is smaller. The generals warn that it will take years to replace the men if the quiet ends.'
         effects: { USA.stability: 6, USA.economy: 4, USA.military: -5 }
         setFlags: [quiet_years_schools]
       - id: stay_ready
@@ -818,6 +781,5 @@ templates:
         description: The quiet may not last. Spend as much on defence as before.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Nothing happens. That is the success, say the generals. The four hundred ideas are filed under D, for "dreams". In {otherCapital} they had waited to see, and now they stay ready as well.
+        outcomeText: 'Nothing happens, and the generals say that this is their success. The money is spent on tanks and barracks, and the other ideas are put away. {otherCapital} had waited to see what {capital} would do. Now it keeps its army as large as it is as well.'
         effects: { USA.military: 4, relations.SUN:USA: -6, world.tension: 4 }

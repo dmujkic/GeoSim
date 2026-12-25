@@ -82,12 +82,11 @@ events:
               puts its forces on alert, and Europe holds its breath.
             effects: { world.tension: 5, world.nuclearRisk: 5 }
       - id: keep_the_marshal
-        label: 'Accept Gomułka, but keep the marshal'
+        label: 'Accept Gomułka, but keep a Soviet defence minister'
         description: 'Let him lead the party, if the Soviet marshal Rokossovsky stays minister of defence in Warsaw.'
         plausibility: real
         plausibilityNote: 'The Soviet delegation wanted to keep Marshal Rokossovsky in the leadership; Gomułka made his going a condition.'
-        outcomeText: >-
-          Gomułka is cheered by a huge crowd, and the marshal stands behind him in a Polish uniform and does not clap. The priests are let out of prison and the collective farms are dissolved. Every Thursday the marshal reports to Moscow what he has seen.
+        outcomeText: 'Gomułka is cheered by a huge crowd, and Marshal Rokossovsky stands behind him in a Polish uniform and does not clap. Priests are let out of prison and the collective farms are dissolved. But the army stays in Soviet hands, and every week the marshal reports to Moscow on what the new leaders do.'
         effects: { POL.stability: 4, POL.freedom: 6, POL.alignmentStrength: 3, world.tension: -1, SUN.stability: 1 }
         setFlags: [poland_kept_marshal, polish_october]
 
@@ -264,8 +263,7 @@ events:
         description: 'Accept his government and most of his reforms, and leave three divisions in the country to watch them.'
         plausibility: speculative
         plausibilityNote: 'Speculative; on 30 October 1956 the Soviet leaders did decide not to remove Nagy''s government, and changed their minds within days.'
-        outcomeText: >-
-          Nagy remains, with a guard before his house that he has not asked for. There are newspapers with different opinions, and farmers who own their cows. The three divisions hold manoeuvres on every anniversary. The Hungarians have learned to live loudly in small rooms.
+        outcomeText: 'Nagy remains in office, under the eyes of Soviet guards. There are newspapers with different opinions, and farmers get their own land back. The three Soviet divisions hold manoeuvres on every anniversary of the rising, as a reminder. Hungarians are freer than their neighbours, and know how far they may go.'
         effects: { HUN.freedom: 14, HUN.stability: -3, HUN.alignmentStrength: -5, world.tension: 1, SUN.stability: -3 }
         setFlags: [hungary_compromise]
 

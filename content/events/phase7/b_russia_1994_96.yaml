@@ -299,8 +299,7 @@ events:
         description: 'Choose the candidates, control the television, and count the votes behind closed doors.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The result is announced an hour before the last polling stations close. Nobody is surprised, and nobody goes to work the next morning in the Kuzbass.
+        outcomeText: 'The result is announced an hour before the last polling stations close. Nobody believes the figures. The next morning the miners of the Kuzbass go on strike. The leader stays in office, and has to rely more on the police than before.'
         effects: { SUN.freedom: -3, SUN.stability: -3, SUN.economy: -2, relations.SUN:USA: -4 }
         setFlags: [union_managed_vote_1996]
       - id: no_vote

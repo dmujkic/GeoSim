@@ -7,7 +7,7 @@ events:
     location: { country: IND, point: [71.8, 27.1] }
     decider: USA
     requires: { flag: atom_under_control }
-    title: 'A crater in Rajasthan'
+    title: 'India explodes a nuclear device'
     summary: >-
       On an early morning in May the ground rises in the desert of Rajasthan and sinks again. India has
       exploded an atomic device, the first for twenty-eight years. It was peaceful, says Indira Gandhi: one can dig
@@ -51,10 +51,7 @@ events:
         description: 'A country that can build the bomb should help to forbid it. In return India takes its second device apart.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          Indira Gandhi accepts, after a pause that is long enough to be noticed. An Indian physicist
-          becomes vice-president of the Authority and is its strictest inspector. In Beijing, Pretoria and
-          Rio de Janeiro they study the case. It seems that one only has to dig one hole.
+        outcomeText: 'Indira Gandhi accepts after some hesitation. An Indian physicist becomes vice-president of the Authority and is its strictest inspector. India takes its second device apart. In Beijing, Pretoria and Rio de Janeiro they study the case, and conclude that a single explosion can win a country a seat.'
         effects: { IND.stability: 4, relations.IND:USA: 14, relations.CHN:USA: -4, world.nuclearRisk: 2, world.tension: 0 }
         setFlags: [atom_india_on_the_board]
       - id: apply_the_rule

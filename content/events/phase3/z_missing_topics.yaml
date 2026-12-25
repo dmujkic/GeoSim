@@ -6,7 +6,7 @@ events:
     location: { point: [12.48, 41.89] }
     decider: FRA
     requires: { all: [{ flag: ecsc_founded }, { not: { flag: germany_neutral_1952 } }] }
-    title: 'Blank pages in Rome'
+    title: 'A common market in Europe?'
     summary: >-
       In Rome a treaty is lying ready for the six countries that already share their coal and steel. They
       are to have one market for everything, and one policy for farmers. French industry is afraid of it.
@@ -53,10 +53,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what France did.'
-        outcomeText: >-
-          Six governments sign a book with mostly blank pages, because the printers were not finished. In
-          the first years only officials notice that anything has changed. Then the lorries at the borders
-          notice it.
+        outcomeText: 'Six governments sign, and their parliaments agree. Tariffs between them fall step by step, and trade begins to grow. Farmers get guaranteed prices, and industry gets a market of more than 160 million people. Britain stays outside, and its government begins to wonder whether that was wise.'
         effects: { FRA.economy: 1, DEU.economy: 1, relations.DEU:FRA: 3 }
         setFlags: [eec_founded]
       - id: londons_offer
@@ -88,7 +85,7 @@ events:
     location: { point: [91.9, 27.6] }
     decider: IND
     requires: { flag: prc_proclaimed }
-    title: 'A guest at the border'
+    title: 'The Dalai Lama flees to India'
     summary: >-
       Lhasa has risen against Chinese rule, and the army has shelled the crowd around the Dalai Lama's
       summer palace. He is 23 years old and has crossed the mountains on foot and on horseback. Now he is
@@ -138,9 +135,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what India did.'
-        outcomeText: >-
-          An officer receives him with a telegram from Nehru and a cup of tea. Schoolchildren wave. The
-          guest is asked to say little, and says a little more. Tens of thousands of Tibetans follow him over the passes. In Beijing the newspapers stop calling Nehru a friend.
+        outcomeText: 'An officer receives him at the border with a telegram of welcome from Nehru. The guest is asked to keep out of politics, but tells the newspapers what has happened in Lhasa. Tens of thousands of Tibetans follow him over the passes. In Beijing the newspapers stop calling Nehru a friend.'
         effects: { IND.stability: 1, relations.CHN:IND: -12, world.tension: 1 }
         setFlags: [dalai_lama_sheltered]
       - id: recognise_him

@@ -188,8 +188,7 @@ events:
         description: 'Let foreigners build factories in one fishing town on the border with Hong Kong, behind a fence.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; the first special zones were set up in 1980, Shenzhen among them.'
-        outcomeText: >-
-          The fence was meant to keep the foreigners in, and soon it is there to keep everyone else out. In the town they work at night. Old comrades travel there to be shocked, and come home with a pocket calculator. In the rest of the country one still queues for soap.
+        outcomeText: 'The fence was meant to keep the foreigners in, and soon it keeps out the many Chinese who want to work there. The factories work at night too, and wages rise. Old comrades travel there to be shocked, and some come home impressed. In the rest of the country people still queue for soap, and ask when their own town will be next.'
         effects: { CHN.economy: 4, CHN.stability: 1, CHN.freedom: 1, relations.CHN:USA: 3 }
         setFlags: [china_one_town_first]
 

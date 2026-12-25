@@ -93,8 +93,7 @@ events:
         description: 'Drop Somoza today, and offer the rebels help with rebuilding.'
         plausibility: speculative
         plausibilityNote: 'Speculative as an early step; Carter did send aid to the new government in 1979 and 1980.'
-        outcomeText: >-
-          The envoy finds nine commanders, two of whom are polite. They take the wheat, the hospital and the money for the roads, and thank Havana for the inspiration. Washington's ambassador is invited to everything and asked about nothing. But he is there, and somebody has to pay for the roads.
+        outcomeText: 'The rebels are led by nine commanders, and most of them distrust Washington. They take the wheat, the hospital and the money for the roads, and thank Havana for the inspiration. The American ambassador is invited to everything and asked about nothing. But Washington keeps contact, and Nicaragua does not depend on Cuba and Moscow alone.'
         effects: { world.tension: 0, USA.stability: -4, USA.economy: -1 }
         setFlags: [sandinistas_helped_1979, sandinistas_in_power]
 

@@ -73,8 +73,7 @@ events:
         description: 'Leave Yogyakarta alone, finish the federation of states that the army has set up around it, and offer the Republic a place as one among many.'
         plausibility: real
         plausibilityNote: 'The Netherlands did set up such states from 1946 on, and saw only a minor part for the Republic.'
-        outcomeText: >-
-          Fifteen small states receive flags, ministers and a car each. The ministers are paid from The Hague, and most of them write to Yogyakarta at night. After a year the federation holds its first congress. It votes to join the Republic, and not the other way round.
+        outcomeText: 'Fifteen small states are founded, each with a government of its own. Their ministers are paid from The Hague, but most of them are secretly in touch with the Republic in Yogyakarta. After a year the federation holds its first congress. It votes to join the Republic, and not the other way round.'
         effects: { IDN.stability: -2, NLD.economy: -4, NLD.stability: -1, world.decolonization: 3, relations.NLD:USA: -4 }
         setFlags: [dutch_federal_states]
         later: [{ in: 12m, endWar: indonesian_revolution, setFlags: [indonesia_independent], effects: { IDN.stability: 8, world.decolonization: 6 }, setCountry: { IDN: { government: republic, alignment: nonaligned, alignmentStrength: 30 } } }]
