@@ -22,7 +22,7 @@ events:
           In 1957 Washington chose formal treaties over a doctrine. Chamoun's appeal is the first test of
           whom those treaties really cover.
       - if: { flag: suez_court }
-        text: 'The Suez Canal is still before the judges in The Hague. Nasser''s prestige is high, and no British soldier has fired on an Arab over it.'
+        text: 'The Suez Canal is still before the judges in The Hague. Nasser''s prestige is high, and no Western soldier has fired on Arabs over it. A landing in Lebanon would be the first.'
       - if: { all: [{ flag: suez_negotiated }, { not: { flag: suez_court } }] }
         text: >-
           Britain settled the canal dispute at the table in 1956 instead of by force. Nasser's prestige is
@@ -208,13 +208,13 @@ events:
     summary: Khrushchev demands that the Western powers leave West Berlin within six months. How should Washington respond?
     inYourWorld:
       - if: { flag: vienna_four_powers }
-        text: 'In Vienna officers of all four powers have been driving round in one jeep since the war. In the Kremlin somebody has asked why that should not do for Berlin.'
+        text: 'Since 1955 all four powers have jointly occupied Vienna, the capital of a neutral Austria. Some in the Kremlin ask why Berlin could not be settled in the same way.'
       - if: { flag: austria_divided_1955 }
-        text: 'Vienna has been divided since 1955, like Berlin. Khrushchev has two cities to talk about, and mentions the smaller one first.'
+        text: 'Vienna has been divided since 1955, like Berlin. Khrushchev can put pressure on the West in two cities, and offer a concession in one for a gain in the other.'
       - if: { flag: berlin_roads_open }
         text: 'In 1948 Stalin left the roads to Berlin open. Khrushchev has the figures: hundreds of people a day have gone west since then.'
       - if: { flag: sheds_opened_1957 }
-        text: 'American and Soviet officers have looked into each other''s sheds. Khrushchev''s generals therefore know exactly how many bombers he is talking to.'
+        text: 'American and Soviet officers have inspected each other''s bases since the alert of 1957. Khrushchev''s generals therefore know better than before what a war over Berlin would mean.'
     context:
       whyNow: >-
         On 10 November 1958 Khrushchev demanded that the United States, Britain and France pull their forces

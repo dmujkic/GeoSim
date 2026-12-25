@@ -10,9 +10,9 @@ events:
     summary: Western Europe wants an American promise to defend it. Should the United States sign its first peacetime alliance outside the Americas?
     inYourWorld:
       - if: { flag: tito_armed_greeks_1948 }
-        text: 'Last year Tito''s guns helped the Greek rebels to take a town. The Greeks ask to be let into the alliance before it is founded.'
+        text: 'Last year weapons from Tito helped the Greek rebels to take a town, and American aircraft had to step in. Greece asks to be part of the alliance from the beginning.'
       - if: { flag: berlin_roads_open }
-        text: 'The trains to Berlin are running. In the Senate they ask against which attack this alliance is to protect, and the answer takes longer than planned.'
+        text: 'Moscow has left the roads to Berlin open. In the Senate they ask against which attack this alliance is to protect, and its supporters find it harder to win votes.'
       - if: { flag: berlin_convoy }
         text: >-
           Because American troops tried to force a convoy through to Berlin in 1948, Europeans saw how close

@@ -13,9 +13,9 @@ events:
       them, with boots, tanks and three meals a day. The harvest looks bad as well, and Moscow has asked Canada for the price of wheat. The marshals want half a million men more. What does he tell them?
     inYourWorld:
       - if: { flag: cuba_war_1962 }
-        text: 'Last autumn Americans and Russians shot at each other in Cuba for seven weeks. Both armies have written long reports about it, and each comes to the conclusion that it needs more men.'
+        text: 'Last autumn Americans and Russians fought each other in Cuba for seven weeks. The generals on both sides conclude from it that they need more men.'
       - if: { flag: cuba_soviet_garrison }
-        text: 'Forty thousand of the four million are in Cuba. They send postcards with palm trees, and everyone in the barracks at Murmansk has applied.'
+        text: 'Forty thousand of the four million are in Cuba, where America tolerates them as long as the number does not rise. They must be supplied across an ocean, and that costs money that Moscow needs for bread.'
       - if: { flag: cuba_sea_closed }
         text: 'Two warships have lain on the bottom of the sea off Cuba since October. Both navies have asked for more ships.'
     context:

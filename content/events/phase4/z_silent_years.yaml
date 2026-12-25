@@ -70,17 +70,15 @@ events:
       India is still one country in your world, and it has a clause. Under the bargain that kept it whole a group of provinces may ask for new terms. Nobody has ever done it. After an enormous cyclone and slow help from Delhi, the voters of Bengal have now elected a party that will. Its leader is Sheikh Mujibur Rahman, and he has brought six points to the capital.
     inYourWorld:
       - if: { flag: india_many_languages }
-        text: Since 1959 everyone has been answered in his own language. The six points have been handed over in Bengali, and Delhi has no excuse not to understand them.
+        text: 'Since 1959 every province has used its own language, and Bengal''s has been respected. The quarrel now is about money and power, and Delhi can point out that it has made concessions before.'
       - if: { flag: india_one_language }
-        text: Students were shot in Dhaka over the language of the offices. Their names stand on the same walls as the six points.
+        text: 'After 1959 police shot students who were marching in Dhaka against Hindi as the only official language. Bengal has not forgotten the dead, and many there no longer expect anything good from Delhi.'
       - if: { flag: india_loose_union }
         text: The provinces have settled their own languages and had a share of Delhi's taxes since 1959. The six points ask for the rest.
     context:
-      whyNow: >-
-        In November the sea came over the islands in the mouth of the Ganges at night and killed hundreds of thousands of people. Help from the capital arrived after help from abroad. The election was in December. Assam, in the same group, wants no part of the quarrel. In Dhaka crowds are waiting at the racecourse to hear what Delhi says.
+      whyNow: 'In November a cyclone drove the sea over the islands in the mouth of the Ganges and killed hundreds of thousands of people. Help from Delhi arrived after help from abroad. The election was in December. Assam, which belongs to the same group of provinces, wants no part of the quarrel. In Dhaka crowds are waiting at the racecourse to hear what Delhi says.'
       actors: [the prime minister in Delhi, Sheikh Mujibur Rahman, the government of the western group, the students of Dhaka and Calcutta, the generals]
-    historiansDebate: >-
-      This is a speculative variant. In history Bengal's quarrel was with a government in West Pakistan, which was a thousand miles away and ruled by generals. An elected government in Delhi would have had other habits. But a capital that does not answer is a capital that does not answer.
+    historiansDebate: 'This is a speculative variant. In history Bengal''s quarrel was with a government in West Pakistan, which was a thousand miles away and ruled by generals. An elected government in Delhi would have had other habits. But Bengal''s complaints about money, language and slow help could have arisen in a united India as well.'
     before: [india_partition, one_india_1959]
     whatHappened: >-
       This did not happen: Bengal was divided in 1947, and its east became part of Pakistan. After the cyclone of November 1970 Mujib's party won the election there. The generals would not let him govern. In March 1971 their army began a campaign of mass murder, and singled out Hindus. Most estimates of the dead run from 300,000 to 3 million, and some are lower. After a war between India and Pakistan Bangladesh became independent in December.
@@ -136,18 +134,17 @@ events:
       Kim Il Sung is sixty this month, and has governed all of Korea for more than twenty years in your world. A bronze statue of him has been put up on a hill, and it is twenty metres high. Across the sea Japan is growing rich. It would like to buy Korean coal and Korean hands, and it has offered eight hundred million dollars for the years of its rule. The money would come with engineers and newspapers.
     inYourWorld:
       - if: { flag: korea_ships_1950 }
-        text: 'In 1950 American ships took a hundred thousand people from Pusan to Japan. Their letters have been arriving ever since. In many houses in the south they are kept under the floor.'
+        text: 'In 1950 American ships took a hundred thousand people from Pusan to Japan. Their letters still arrive, and in the south people hide them. Contact with Japan would bring back everything that these families know.'
       - if: { flag: one_korea_gallop }
-        text: The collective farms of the south have never recovered from the hungry spring of 1959. In Seoul rice is still measured with a spoon.
+        text: 'The collective farms of the south have never recovered from the famine of 1959. Rice is still rationed in Seoul, and the government needs money to buy food abroad.'
       - if: { flag: one_korea_south_fields }
-        text: The farmers of the south kept their fields in 1958. Their onions pay for a good deal that is not mentioned in the plan.
+        text: 'The farmers of the south kept their fields in 1958 and sell what they have left over. The south can feed itself, and the government is under less pressure to take foreign money.'
       - if: { flag: one_korea_seoul }
-        text: The ministers have lived in Seoul since 1958. The statue stands in Pyongyang, and they see it only on holidays.
+        text: 'The ministries have been in Seoul since 1958. The officials there see how much the south needs machines and trade. But Kim Il Sung decides in Pyongyang.'
       - if: { all: [{ flag: sino_soviet_split }, { flag: korea_unified_north }] }
-        text: Moscow and Beijing have not been on speaking terms for ten years. Pyongyang takes presents from both and thanks each of them for being the only one.
+        text: 'Moscow and Beijing have been enemies for ten years. Pyongyang takes help from both and must offend neither. Money from Japan would make it less dependent on them.'
     context:
-      whyNow: >-
-        The machines from Moscow are old, and those from Beijing are few. Many families in the south have relatives in Osaka, and the letters say what a refrigerator costs there.
+      whyNow: 'The machines from Moscow are old, and those from Beijing are few. Many families in the south have relatives in Osaka, and learn from their letters how much better people live in Japan.'
       actors: [Kim Il Sung, the Japanese government, the Koreans in Japan, the engineers in Hamhung and Pusan]
     historiansDebate: >-
       This is a speculative variant. In history South Korea took Japan's money in 1965, against protests at home, and built steelworks with it. The North built monuments, and borrowed abroad. Which of the two would a united communist Korea have resembled?
@@ -208,9 +205,9 @@ events:
       Three powers promised in Paris in 1960 to test no more nuclear weapons, with twelve inspections a year. The promise was made for three years. They were over in the spring, and since then it has been renewed from month to month. The inspectors have found earthquakes and one tractor factory. The generals on both sides have drawn up long lists of what they would like to try out. President Kennedy must decide what comes after a promise.
     inYourWorld:
       - if: { flag: cuba_air_strike }
-        text: Last October there was a war over Cuba. Even then nobody broke the promise. Both sides mention it with some surprise.
+        text: 'Last October there was a war over Cuba, and even then nobody broke the test ban. Its supporters say that a promise which survived this can be made permanent.'
       - if: { any: [{ flag: cuba_quarantine }, { flag: cuba_missiles_stay }] }
-        text: Last October the world stood at the edge of a war over Cuba. Even then nobody broke the promise. Both sides mention it with some surprise.
+        text: 'Last October the world came close to a war over Cuba, and even then nobody broke the test ban. Its supporters say that a promise which survived this can be made permanent.'
     context:
       whyNow: >-
         France signed only as a witness and has gone on testing, and China is working on a bomb of its own. The laboratories say that a weapon which is never tried is only an opinion. In St. Louis, where children's milk teeth are examined for strontium, the newest ones are cleaner.

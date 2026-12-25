@@ -9,13 +9,13 @@ events:
     summary: De Gaulle wants France to control its own forces, all of them. Should France leave NATO's integrated command?
     inYourWorld:
       - if: { flag: free_trade_area_1957 }
-        text: 'Since 1957 France has been part of a free trade area in which London sets the tone. De Gaulle calls it a shop, and he has never liked shops.'
+        text: 'Since 1957 France has been part of a free trade area in which London sets the tone. De Gaulle thinks that it serves British trade and gives France no influence. He does not want to be led by others in defence as well.'
       - if: { flag: algeria_divided_1961_late }
-        text: 'In 1962 France broke off the talks with the Algerians to keep the coast, and gave it up nine months later. De Gaulle does not want to be asked by any ally where he stands. He has asked himself often enough.'
+        text: 'In 1962 France broke off the talks with the Algerians to keep the coast, and gave it up nine months later. The army has lost men and prestige in Algeria. De Gaulle wants to show that France still decides for itself.'
       - if: { flag: algeria_divided_1961 }
-        text: 'For a year France tried to hold a strip of coast in Algeria. A million people had to leave their homes on both sides of the line. De Gaulle has forbidden the map to be shown.'
+        text: 'For a year France tried to hold a strip of coast in Algeria, and a million people had to leave their homes. The attempt failed. De Gaulle wants an army that defends France and its rank, and no longer colonies.'
       - if: { flag: algeria_voted_1957 }
-        text: 'In 1957 France asked the Algerians in a vote and accepted the answer. De Gaulle likes to say that a country is great when it can let go. He is not thinking only of colonies.'
+        text: 'In 1957 France let the Algerians vote on their future and accepted the answer. De Gaulle says that a country is great when it can let go. He thinks that America should let go of command over its allies too.'
       - if: { flag: algeria_talks }
         text: 'Algeria was settled without a war in your world. But France''s parties wore each other out, and in the end they called de Gaulle back.'
       - if: { flag: algeria_sahara_dispute }
@@ -96,13 +96,13 @@ events:
       - if: { flag: soviet_vote_1964 }
         text: 'Since 1964 the Soviet leader has been elected behind a curtain, by secret vote. In Prague they would like to vote in the same way.'
       - if: { flag: soviet_market_1965 }
-        text: 'In Moscow there have been private cafés since 1965. Dubček''s people ask why Prague should not be allowed what Moscow allows itself. In the Kremlin some answer that Czechoslovakia has a border with West Germany, and the Soviet Union has none.'
+        text: 'In the Soviet Union private cafés and workshops have been allowed since 1965. Dubček''s people ask why Prague may not have what Moscow has. Hardliners answer that Czechoslovakia borders on West Germany, and that Western influence is more dangerous there.'
       - if: { flag: shelepin_led }
-        text: 'From 1964 to 1967 Shelepin ruled in Moscow, and it was cold. The men who overthrew him like to be called moderate, and have to prove that they are not weak.'
+        text: 'From 1964 to 1967 Alexander Shelepin ruled in Moscow with a hard hand. The men who overthrew him call themselves moderate, and have to prove to the hardliners that they are not weak.'
       - if: { flag: khrushchev_left_with_flowers }
-        text: 'Two years ago a Soviet leader handed over his office at a congress, with flowers. In Prague they say that they are only doing the same with a few more people.'
+        text: 'In 1966 Khrushchev handed over his office at a party congress, the first Soviet leader to go in peace. Dubček''s supporters say that open debate and a change of leaders are no danger to communism.'
       - if: { flag: bloc_trades_west_1960s }
-        text: 'Czechoslovakia has been allowed to sell its glass to the West. With the money came newspapers, and with the newspapers questions. Moscow asks itself who approved the glass.'
+        text: 'Since the early sixties Czechoslovakia has been allowed to trade with the West. With the trade came Western visitors and newspapers. Hardliners in Moscow say that this is where the trouble began.'
       - if: { flag: bloc_loosened_1960s }
         text: >-
           Moscow loosened the reins on its allies earlier in the decade, when its own leadership was weak.
@@ -192,9 +192,9 @@ events:
     requires: { all: [{ flag: czech_coup }, { not: { flag: warsaw_pact } }] }
     inYourWorld:
       - if: { flag: soviet_troops_fewer_1955 }
-        text: 'In 1955 Moscow brought a quarter of its soldiers home. In Prague they say that one can live with such a neighbour. In Moscow the marshals say that this is what comes of it.'
+        text: 'In 1955 Moscow brought a quarter of its soldiers home. Reformers in Prague hope that it no longer wants to rule by force. Marshals in Moscow say that the withdrawal has encouraged them.'
       - if: { flag: eastern_market_1955 }
-        text: 'For thirteen years Czechoslovakia has been paid world prices for its trams and turbines. Its reformers say that they want only the rest of it.'
+        text: 'For thirteen years Czechoslovakia has been paid world prices for its goods. Its reformers say that they have a fair share of trade, and now want freedom of speech as well.'
       - if: { flag: hungary_crushed }
         text: >-
           Soviet tanks crushed Hungary's revolution in 1956 with no alliance to cover them. Prague's reformers

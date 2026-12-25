@@ -98,9 +98,9 @@ events:
       go.
     inYourWorld:
       - if: { flag: soviet_laboratory_1958 }
-        text: 'The space laboratory of 1958 had been late, and it had worked. Alexei Kosygin likes to mention it when somebody asks for a record.'
+        text: 'In 1958 the large research satellite flew later than the American one, but it worked and was useful. Kosygin mentions it when others want quick successes: he would rather have factories that do things properly.'
       - if: { flag: brezhnev_quiet_1964 }
-        text: 'Brezhnev was chosen a year ago because he offends nobody. This reform will offend somebody, whatever becomes of it.'
+        text: 'Brezhnev was chosen a year ago because he promised the officials calm. This reform would take power from many of them, and he does not want to lose their support.'
     context:
       whyNow: >-
         The economy is growing more slowly than ten years ago. In a trial two clothing factories have been
@@ -185,7 +185,7 @@ events:
       leaders must decide what this friend is still worth to them.
     inYourWorld:
       - if: { flag: cotton_bought_1960 }
-        text: 'Since 1960 the Soviet Union has got a good part of its cotton from Egypt. If Cairo falls, Moscow will be short of friends and of shirts.'
+        text: 'Since 1960 the Soviet Union has bought a good part of its cotton from Egypt and paid for it with machines. Losing Egypt would cost Moscow an important supplier as well as an ally.'
     context:
       whyNow: >-
         President Nikolai Podgorny is flying to Cairo. Egypt has lost most of its aircraft and more than ten
@@ -269,7 +269,7 @@ events:
       decide whether the door is to be opened.
     inYourWorld:
       - if: { flag: doctors_released }
-        text: 'In 1953 Stalin himself had the accused doctors released. Many Jewish families decided then that one could stay.'
+        text: 'In 1953 Stalin himself had the accused doctors released. Many Jewish families decided then to stay in the Soviet Union. That more of them want to leave now worries the leadership all the more.'
       - if: { flag: doctors_shot_in_secret }
         text: 'In 1953 seven doctors were shot in secret. Their children are among those who have applied to leave.'
     context:
@@ -481,12 +481,9 @@ events:
       - if: { flag: rockets_only_1957 }
         text: 'In 1957 the big rocket was for the army alone. Two years later Moscow changed its mind, and Yuri Gagarin flew on it.'
       - if: { flag: us_space_left_small }
-        text: 'America was the first in orbit and spent little on it for three years. Kennedy''s promise surprised his own engineers most of all. In Moscow they think that he can still be overtaken.'
+        text: 'America was the first in orbit in 1958, but spent little on space for three years. In Moscow they therefore think that Kennedy''s promise can still be beaten.'
     context:
-      whyNow: >-
-        Sergei Korolev wants to build a giant rocket for it. His rival Vladimir Chelomei has a design of his
-        own, and good friends. The country's best engine builder refuses to work with Korolev. The ministry
-        of finance asks what there is on the Moon.
+      whyNow: 'Sergei Korolev wants to build a giant rocket for it. His rival Vladimir Chelomei has a design of his own, and powerful supporters. The country''s best engine builder refuses to work with Korolev. The ministry of finance asks what the country would gain on the Moon.'
       actors: ['Sergei Korolev', 'Vladimir Chelomei', 'the cosmonauts']
       background: >-
         In April 1961 Yuri Gagarin circled the earth. In September 1963 Kennedy proposed at the UN that both
@@ -563,10 +560,7 @@ events:
       But China has unrolled an old map. It says that the tsars took a million square kilometres from it by
       force, and it asks to whom the islands in the river belong. The leadership must decide what to answer.
     context:
-      whyNow: >-
-        Moscow reads the old treaties to mean that the border runs along the Chinese bank, so that all the islands are Russian. Beijing says that the treaties say nothing of the kind.
-        Elsewhere borders run down the middle of a river. The islands are flooded in spring; fishermen and
-        cows use them. The generals say that whoever gives away an island is asked for a city next.
+      whyNow: 'Moscow reads the old treaties to mean that the border runs along the Chinese bank, so that all the islands are Russian. Beijing says that the treaties say nothing of the kind. Elsewhere borders run down the middle of a river. The islands are flooded in spring, and only fishermen and farmers use them. The generals warn that whoever gives away an island will be asked for a city next.'
       actors: ['Alexei Kosygin', 'Zhou Enlai', 'the border guards']
     historiansDebate: >-
       This is a speculative variant. In real history historians argue about whether the shooting of 1969 was

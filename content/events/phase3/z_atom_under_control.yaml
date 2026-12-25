@@ -15,9 +15,9 @@ events:
       nobody is supposed to know about.
     inYourWorld:
       - if: { flag: atom_island }
-        text: 'Three American bombs have lain on an island in the Atlantic since 1949, and seven countries have a key. Britain is not one of the seven.'
+        text: 'Three American bombs have lain on an island in the Atlantic since 1949, and seven countries hold the keys. Britain is not one of them. Those who wanted a British bomb said that London should not depend on seven others.'
       - if: { flag: kyshtym_forgiven }
-        text: 'In 1949 Moscow was caught with a secret reactor, and was forgiven. In London they have looked up what exactly it said at the time.'
+        text: 'In 1949 Moscow was caught with a secret reactor, and nobody punished it. The reactor was put on the list, and the treaty went on. London can hope for the same treatment, if it admits what it has done.'
     context:
       whyNow: >-
         By the treaty of 1947 no country may have such weapons. British scientists helped to build the first
@@ -86,16 +86,13 @@ events:
       foolish. What does Kennedy do?
     inYourWorld:
       - if: { flag: atom_island }
-        text: 'The keepers of the three American bombs have doubled the guard on their island. They come from seven countries, and four of these have soldiers on one side or the other.'
+        text: 'Seven countries guard the three American bombs on their island. Four of these are allied with one side or the other. If there is war, somebody may try to seize the bombs, and the guard has been doubled.'
       - if: { flag: atom_british_key }
-        text: 'A British officer guards three bombs for the Authority. He has asked for a second lock.'
+        text: 'Britain once built three bombs in secret, and since 1958 a British officer has helped to guard them for the Authority. He has asked for more protection, because a war could tempt somebody to take them.'
       - if: { flag: atom_britain_hid_it }
-        text: 'Under a tarpaulin in Berkshire lie the parts of three bombs. The Prime Minister has had the tarpaulin lifted, and has not told Washington.'
+        text: 'The parts of three secret British bombs are still hidden under a tarpaulin in Berkshire. The Prime Minister has had them inspected, and has not told Washington. Kennedy does not know that an ally could soon have the bomb.'
     context:
-      whyNow: >-
-        Khrushchev has promised Castro that nobody will land in Cuba. In Miami the hotels are full of
-        generals. In Washington two groups speak at once: one says that an army is not a missile, and the
-        other that it has been a long time since anything could be started so easily.
+      whyNow: 'Khrushchev has promised Castro to defend Cuba against an invasion. Some in Washington say that an army without missiles is no threat to America. Others say that without atomic bombs a war would be less dangerous, and that this is the time to remove the Soviet troops.'
       actors: ['John F. Kennedy', 'Nikita Khrushchev', 'Fidel Castro']
     historiansDebate: >-
       Did fear of the bomb keep the peace in October 1962, or did it create the danger in the first place?

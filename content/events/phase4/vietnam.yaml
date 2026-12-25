@@ -148,9 +148,9 @@ events:
     summary: The South Vietnamese army is losing. Johnson's advisers propose bombing the North and sending American combat troops.
     inYourWorld:
       - if: { flag: geneva_again_1964 }
-        text: 'The new conference in Geneva sat for ten weeks and agreed on the seating plan. About Vietnam the delegations want to talk again in spring. In Saigon hardly anyone believes that there will be a South by then.'
+        text: 'The new conference in Geneva sat for ten weeks and agreed on little more than the seating plan. The delegations want to talk again in the spring. In Saigon many doubt that South Vietnam will hold out until then.'
       - if: { flag: nhu_sent_away }
-        text: 'Diệm sent his brother away in 1963, because Washington wished it. He has governed Saigon alone since then, and asks before every request what it will cost him this time.'
+        text: 'In 1963 Diệm sent his brother abroad, because Washington demanded it. He has governed alone since then. He distrusts the Americans, and suspects a new demand behind every offer of help.'
       - if: { flag: diem_kept }
         text: >-
           Diệm still rules in Saigon. His army fights no better, but Washington has one government to deal
@@ -243,9 +243,7 @@ events:
     summary: In this world all of Vietnam is under communist rule, and no American army is fighting there. Washington fears its neighbours will be next. How far should Johnson go to hold the line?
     inYourWorld:
       - if: { flag: vietnam_sides_beijing }
-        text: >-
-          Hanoi took China's side in 1960. In Bangkok they see China's hand behind every move that Hanoi
-          makes.
+        text: 'Hanoi took China''s side in 1960. Thailand''s government believes that China stands behind every move that Hanoi makes, and asks for American soldiers.'
       - if: { flag: vietnam_neutral_1960 }
         text: >-
           Hanoi has kept its distance from both Moscow and Beijing since 1960. Some in the State

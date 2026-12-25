@@ -10,11 +10,11 @@ events:
     summary: Polish communists want Władysław Gomułka as their leader, against Moscow's wishes. Soviet troops are on the move.
     inYourWorld:
       - if: { flag: tito_left_alone }
-        text: 'Since Stalin let Tito have his way in 1948 there has been a saying in Warsaw: one can be stubborn and stay alive. Gomułka would like to try it.'
+        text: 'In 1948 Stalin tolerated Tito''s independence, and Yugoslavia is still an ally. Gomułka argues that Poland, too, can go its own way at home and stay loyal.'
       - if: { flag: polish_peasants_in_office }
-        text: 'Poland''s farmers kept their land, because Stalin shared the government with their party for two years after 1947. There is less anger in the villages than elsewhere, and more memory.'
+        text: 'Poland''s farmers kept their land, because their party shared the government for two years after 1947. The villages are calmer than elsewhere, but they remember that this party was then swallowed by the Communists.'
       - if: { flag: bloc_minutes_1956 }
-        text: 'Earlier this year Moscow asked its allies what they wanted. The Poles had said then that they wanted Gomułka. It stands in the minutes, on page 212.'
+        text: 'Earlier this year Moscow asked its allies what they wanted. The Poles already named Gomułka then, so Khrushchev cannot say that he was not warned.'
       - if: { flag: stalin_denounced_openly }
         text: >-
           Khrushchev denounced Stalin in public in February, and his words have been read out across the bloc.
@@ -97,25 +97,26 @@ events:
     location: { country: HUN, point: [19.04, 47.5] }
     decider: SUN
     requires: { all: [{ flag: secret_speech }, { flag: warsaw_pact }] }
+    regardless: [tito_split] # the notes speak of Yugoslavia, which is there in every world
     title: Revolution in Hungary
     summary: Imre Nagy's new government has declared Hungary's withdrawal from the Warsaw Pact. Should Moscow crush the revolution?
     inYourWorld:
       - if: { flag: pact_without_reason }
-        text: 'The eastern alliance is a year and a half old. Its treaty speaks of attacks from outside. In Budapest people quote it.'
+        text: 'The eastern alliance was founded last year, although West Germany belongs to no Western one. Its treaty speaks only of attacks from outside. In Budapest people say that it gives Moscow no right to send soldiers against them.'
       - if: { flag: austria_kept_zone }
         text: 'Behind Hungary''s western border Soviet soldiers stand as well, in their zone of Austria. Nobody can flee that way.'
       - if: { flag: austria_free_1955 }
         text: 'A year ago the Red Army left Austria. In Budapest everybody knows it. The border is a morning''s drive from the parliament.'
       - if: { flag: yugoslavia_built_1948 }
-        text: 'Yugoslavia has been trading with both sides since 1948, and in Budapest they know what shoes cost there.'
+        text: 'Since 1948 Yugoslavia has gone its own way at home and traded with both sides, and its shops are fuller than Hungary''s. Many in Budapest want the same.'
       - if: { flag: austria_waited_1955 }
         text: 'Austria is still occupied. Its eastern part, on the Hungarian border, is the Soviet zone. From there the Red Army can reach Budapest from the west as well.'
       - if: { flag: austria_divided_1955 }
         text: 'The Red Army never left Vienna. It has a shorter way to Budapest from there.'
       - if: { flag: tito_threatened }
-        text: 'In 1948 thirty divisions stood at Yugoslavia''s border, and Tito did not give way. In Budapest everybody knows the story. They have no mountains.'
+        text: 'In 1948 thirty Soviet divisions stood at Yugoslavia''s border, and Tito did not give way. Hungarians take courage from it. But they have no mountains to fight from, and Soviet troops are already in their country.'
       - if: { flag: tito_left_alone }
-        text: 'Belgrade has been stubborn since 1948 and is still in the family. In Budapest they ask why this should not be possible for them.'
+        text: 'Since 1948 Moscow has tolerated Tito''s independence, and Yugoslavia is still its ally. In Budapest they ask why Hungary should not be allowed the same.'
       - if: { flag: czech_shared_police }
         text: 'In Prague the Communists gave up the police in 1948 and have governed with others ever since. In Budapest the students say that they would like to be asked, too.'
       - if: { flag: poland_invaded }
@@ -208,9 +209,9 @@ events:
     summary: In this world there is no Warsaw Pact. Hungarians have risen against their communist government. Should Moscow crush them?
     inYourWorld:
       - if: { flag: soviet_troops_fewer_1955 }
-        text: 'A year ago Moscow brought a quarter of its soldiers home. In Budapest two of the barracks are a hospital now, and both sides bring their wounded there.'
+        text: 'A year ago Moscow brought a quarter of its soldiers home. There are fewer Soviet troops in Hungary now, and many people had taken it as a sign that the rest would follow.'
       - if: { flag: eastern_market_1955 }
-        text: 'For a year Moscow has paid Hungary fair prices for its bauxite. The shops are a little fuller. Nobody on the streets of Budapest is shouting about bauxite.'
+        text: 'For a year Moscow has paid Hungary fair prices for its goods, and the shops are a little fuller. The crowds in Budapest are demanding something else: free elections, and the departure of the Soviet troops.'
       - if: { flag: austria_kept_zone }
         text: 'Behind Hungary''s western border Soviet soldiers stand as well, in their zone of Austria. Nobody can flee that way.'
       - if: { flag: austria_free_1955 }

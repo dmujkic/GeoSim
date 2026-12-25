@@ -13,26 +13,23 @@ events:
       warheads each and reach every city in Western Europe. They cannot reach America. In your world America has no treaty with West Germany. What should Bonn do?
     inYourWorld:
       - if: { flag: european_bomb_dissolved }
-        text: 'Bonn gave up its share in a European bomb in 1968, and received an American guarantee in return. Schmidt has had it brought from the archive and read it again. It does not mention lorries.'
+        text: 'Bonn gave up its share in a European bomb in 1968, and received an American guarantee in return. Schmidt has read it again. It does not say what America would do about missiles that can reach only Europe.'
       - if: { flag: british_left_the_rhine }
         text: 'The British went home from the Rhine ten years ago. Their barracks are schools now. The Germans do the watching themselves.'
       - if: { flag: western_union_pact }
         text: 'America is bound to Britain, France and the Low Countries by the small pact of 1949. West Germany is not in it.'
       - if: { flag: npt_sixth_power }
-        text: 'By the treaty of 1968 Paris, Bonn and Rome are together a nuclear power, the sixth. On the lorries one can see that Moscow has taken it seriously.'
+        text: 'By the treaty of 1968 Paris, Bonn and Rome together count as one nuclear power, the sixth. Moscow says that its new missiles are an answer to their bomb.'
       - if: { flag: bonn_paid_for_the_watch }
-        text: 'Bonn has paid for the British soldiers on the Rhine since 1966. Schmidt was good with receipts even then. He would like to know what they do when a lorry stands near Minsk.'
+        text: 'Bonn has paid for the British soldiers on the Rhine since 1966. Schmidt asks what these troops can do against missiles that are fired from deep inside the Soviet Union.'
       - if: { flag: western_army_1966 }
-        text: 'Western Europe''s divisions have been under one command since 1966. The general of the moment is a Belgian. He has told Bonn that he has everything he needs for a war without rockets.'
+        text: 'Western Europe''s divisions have been under one command since 1966. Their general says that they can hold off an attack by tanks and soldiers, but have no answer to missiles.'
       - if: { all: [{ flag: european_bomb_1957 }, { not: { flag: european_bomb_dissolved } }, { not: { flag: npt_sixth_power } }] }
-        text: 'There are bombs in Alsace that belong to three governments. Moscow has let it be known that the lorries are meant for them.'
+        text: 'The bombs in Alsace belong to France, West Germany and Italy together. Moscow has let it be known that its new missiles are aimed at them.'
       - if: { flag: two_promises_1957 }
-        text: 'Moscow has guaranteed Western Europe''s borders since 1958. It says that the lorries do not cross any.'
+        text: 'Moscow has guaranteed Western Europe''s borders since 1958. It says that new missiles do not break the promise. Bonn asks what a guarantee is worth if the guarantor aims at its cities.'
     context:
-      whyNow: >-
-        Moscow calls it modernisation. Helmut Schmidt calls it a question that can be asked at any time:
-        what would you give so that we do not? He is to give a speech in London at the end of the month, and
-        he has crossed out the last page three times.
+      whyNow: 'Moscow says that it is only modernising its missiles. Helmut Schmidt sees a threat that could be used in any crisis to force Western Europe to give way. He is to give a speech in London at the end of the month, and must decide what to propose.'
       actors: ['Helmut Schmidt', 'Leonid Brezhnev', 'Valéry Giscard d’Estaing']
     historiansDebate: >-
       Whether the new rockets were meant to put Western Europe under pressure, or were simply the next model
@@ -93,22 +90,19 @@ events:
       afterwards.
     inYourWorld:
       - if: { flag: korea_river_strip }
-        text: 'There has been a strip fifty miles wide along the river without American soldiers since 1950. The Americans have never entered it, and the Chinese have never stopped measuring it.'
+        text: 'Since 1950 no American soldier has entered a strip fifty miles wide along the river, and China has watched closely that it stays so. A treaty with Beijing could build on it.'
       - if: { flag: vietnam_war_american }
-        text: 'Tens of thousands of Americans have died in Vietnam. Nobody in Washington wants to explain a river in Korea as well.'
+        text: 'Tens of thousands of Americans have died in Vietnam. Hardly anyone in Washington is willing to risk another war in Asia for Korea''s northern border.'
       - if: { flag: korea_waited_for_the_word }
-        text: 'Korea has been waiting for a sentence from Tokyo since 1965, and has built its roads without Japanese money. It is a poor country with good roads.'
+        text: 'Korea refused Japan''s money in 1965 because there was no apology with it, and Tokyo has still not given one. It has built its roads alone and is poor. It could hardly pay for a stronger army.'
       - if: { flag: korea_river_trade }
-        text: 'Coal has been going over the bridge at Sinuiju for eight years. The railwaymen on both sides know more about each other than the general staffs.'
+        text: 'Korea has sold coal to China across the bridge at Sinuiju since 1965. Beijing has an interest in quiet on the border, and railwaymen and traders already know the other side.'
       - if: { flag: korea_tokyo_money }
-        text: 'There are steelworks on the northern coast, paid for by Tokyo. They could make more than rails.'
+        text: 'There is a steelworks on the northern coast, paid for with Japanese money. Korea could now make some of its own weapons, though not enough to replace the American divisions.'
       - if: { flag: nixon_china }
-        text: 'An American president has drunk to friendship in Beijing. Seoul heard of it on the radio.'
+        text: 'President Nixon has been to Beijing and drunk to friendship there. Seoul was not told in advance, and asks what America''s promises to Korea are still worth.'
     context:
-      whyNow: >-
-        China has eight hundred million people and the largest army in the world. Korea has thirteen hundred kilometres of border
-        and an army that has never been without Americans. Three ministers have three plans, and one of them
-        is written by hand, because it is too secret for a typewriter.
+      whyNow: 'China has eight hundred million people and the largest army in the world. Korea has thirteen hundred kilometres of border and an army that has never been without Americans. Three ministers have proposed three plans, and one of them is so secret that it exists only in handwriting.'
       actors: ['the Korean general staff', 'Zhou Enlai', 'the American Second Infantry Division']
     historiansDebate: >-
       In real history South Korea too began a secret nuclear programme when the Americans withdrew troops in
@@ -173,10 +167,7 @@ events:
     title: 'A date for Angola'
     summary: 'A United Nations committee set a date for the independence of every colony. For years Portugal ignored the date for Angola. Now it has had a revolution of its own and has accepted one: 11 November. Three movements want to rule, each of them has an army, and the United Nations are to hold an election before then.'
     context:
-      whyNow: >-
-        The committee with the strips has brought many countries to independence in your world, most of them
-        on time. It has never had to do it between three armies. Moscow arms one of them, and others have
-        offered Washington their services.
+      whyNow: 'The UN committee that sets the dates has brought many countries to independence in your world, most of them on time. It has never had to do it between three armies. Moscow arms one of them, and others have asked Washington for help.'
       actors: ['Agostinho Neto', 'Holden Roberto', 'Jonas Savimbi']
     historiansDebate: >-
       In real history the three movements signed an agreement with Portugal in January 1975 that provided

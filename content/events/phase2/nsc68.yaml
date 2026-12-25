@@ -8,7 +8,7 @@ events:
     summary: The State Department's planners say the Soviet threat demands a massive military build-up. Should Truman adopt their programme?
     inYourWorld:
       - if: { flag: atomic_line_1949 }
-        text: 'Last autumn the president drew a line from Norway to Japan. The planners have calculated what it costs.'
+        text: 'Last autumn the president said publicly which countries America would defend, from Norway to Japan. The planners have calculated how many more soldiers and weapons it takes to keep that promise.'
       - if: { flag: america_raced_alone_1949 }
         text: 'Nobody else has the bomb yet, and America is already building the next one. The planners ask for more all the same.'
       - if: { flag: atom_under_control }
@@ -16,7 +16,7 @@ events:
       - if: { flag: atom_treaty_broken }
         text: 'Last autumn the treaty on the atom ended, because Moscow had hidden a reactor. Nobody in Washington wants to rely on a signature this year.'
       - if: { flag: war_scare_inspected }
-        text: 'Three small countries counted both armies during the war scare. Their figures were much lower than those in this paper, and somebody has written that in the margin.'
+        text: 'During the war scare Sweden, Switzerland and Ireland counted both armies. Their figures for the Soviet army were much lower than those in this paper, and critics in Washington point this out.'
       - if: { flag: aid_without_alliance }
         text: >-
           In your world the United States signed no alliance with Western Europe in 1949. Europe has American

@@ -11,10 +11,7 @@ events:
       rivers cross the desert and flow into the Aral Sea. If they are led to the fields, the cotton will
       grow and the sea will shrink. The Soviet leadership must decide what is worth more.
     context:
-      whyNow: >-
-        The party leaders in Uzbekistan and Turkmenistan promise record harvests and need water for them.
-        The Karakum Canal is already being dug, through sand. The engineers have calculated what the sea
-        will lose. Some call it an error of nature that only evaporates.
+      whyNow: 'The party leaders in Uzbekistan and Turkmenistan promise record harvests and need water for them. The Karakum Canal is already being dug through the desert. The engineers have calculated how far the sea will shrink. Some planners say that its water only evaporates and is wasted there.'
       actors: ['the planners in Moscow', 'the party leaders in Central Asia', 'the fishermen of Aralsk']
       background: >-
         The Aral Sea is the fourth largest lake in the world. Some 40,000 people live from its fish, and its
@@ -81,7 +78,7 @@ events:
       leadership must decide whether he may try it.
     inYourWorld:
       - if: { flag: atom_under_control }
-        text: 'Atomic weapons are under international control in your world. The marshals want the rocket all the same, and have not said what it is to carry.'
+        text: 'Atomic weapons are under international control in your world. The marshals want the long-range rocket all the same, but it is worth less to them without a bomb to carry. That helps those who want to use it for space.'
     context:
       whyNow: >-
         For a year Korolev's people have been working on a satellite of more than a ton, a flying

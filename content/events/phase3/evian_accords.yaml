@@ -9,7 +9,7 @@ events:
     summary: French and Algerian negotiators at Évian have a deal for a ceasefire and independence. Will de Gaulle sign it?
     inYourWorld:
       - if: { flag: algeria_early_talks }
-        text: 'France has talked to the FLN since 1959. Both delegations know which chair creaks.'
+        text: 'France has been negotiating with the FLN since 1959. After more than two years both delegations know exactly what the other will accept and what it will not.'
       - if: { flag: independence_timetables_1960s }
         text: >-
           Britain has set dates for independence across its colonies, and France looks ever more alone in

@@ -97,7 +97,7 @@ events:
       him?
     inYourWorld:
       - if: { flag: brazil_coup_alone }
-        text: 'Brazil''s generals have governed since 1964 without owing Washington anything. In Buenos Aires they know that one can do without it.'
+        text: 'In 1964 Brazil''s generals took power without American help, and they have governed since. Argentina''s generals conclude that they would like Washington''s approval, but could manage without it.'
     context:
       whyNow: >-
         The American ambassador in Buenos Aires, Robert Hill, protested two weeks ago, because Americans too
@@ -177,15 +177,15 @@ events:
       President Carter must decide how far he goes.
     inYourWorld:
       - if: { flag: african_force_angola }
-        text: 'In Angola soldiers from eleven African countries stand between the parties, with Soviet trucks. South African soldiers who had crossed the border have gone back behind it.'
+        text: 'In Angola soldiers from eleven African countries stand between the parties, and the South African troops have gone home. African states feel stronger because of it, and expect Washington to take their demands seriously.'
       - if: { flag: neto_exiled_1976 }
-        text: 'In Angola the friends of Zaire and South Africa have governed since last year. Pretoria says that it is defending the West there.'
+        text: 'In Angola the friends of Zaire and South Africa have governed since last year. Pretoria says that it is defending the West there, and that sanctions would hurt an ally.'
       - if: { flag: angola_split_1976 }
-        text: 'South Africa''s army has been in the south of Angola since 1975 and has raised a flag there. The delegates in New York have brought a map.'
+        text: 'South Africa''s army has occupied the south of Angola since 1975. For the African states this is one more reason to ask for sanctions.'
       - if: { flag: britain_stopped_arms_1960 }
-        text: 'Britain stopped selling arms to South Africa in 1960. France took over the business. The Security Council would now have to stop Paris.'
+        text: 'Britain stopped selling arms to South Africa in 1960, and France took over the business. An embargo would only work if Paris kept to it as well.'
       - if: { flag: britain_vetoed_1960 }
-        text: 'In 1960 Britain vetoed the first resolution against apartheid. Everybody in the hall remembers it, and looks at the British delegate.'
+        text: 'In 1960 Britain vetoed the first resolution against South Africa''s racial laws. The African states expect London to block sanctions again, and look to Washington.'
     context:
       whyNow: >-
         The police minister first spoke of a hunger strike. The doctors found injuries to Biko's brain. In October the government banned newspapers and all organisations of the Black Consciousness Movement. Carter has promised
@@ -352,7 +352,7 @@ events:
       - if: { flag: khmer_rouge_left_alone }
         text: 'In Cambodia the Khmer Rouge still rule and go on killing. China sends them weapons and advisers, and does not like to be asked about it.'
       - if: { flag: cambodia_blue_helmets }
-        text: 'The Security Council is talking about a force for Cambodia this month. China is considering its veto, and does not want to appear in the newspapers twice.'
+        text: 'The Security Council is talking about a force for Cambodia, where China''s allies, the Khmer Rouge, are murdering their own people. China could use its veto. An attack on Vietnam now would draw even more criticism.'
     context:
       whyNow: >-
         Hanoi calls the Chinese traders spies and profiteers. In November it signed a treaty of alliance with Moscow. At the border there are shootings again and again. China closed the border to refugees last summer, and people come all the same.

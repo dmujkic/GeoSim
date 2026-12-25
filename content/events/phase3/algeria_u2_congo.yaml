@@ -9,7 +9,7 @@ events:
     summary: The war in Algeria ties down half of France's army. President de Gaulle must say what future he offers Algeria.
     inYourWorld:
       - if: { flag: vietnam_voted_1956 }
-        text: 'Vietnam was allowed to vote, and France went home. In Algiers the settlers have written the date on the walls, as a warning.'
+        text: 'In 1956 France let the Vietnamese vote, accepted Ho Chi Minh''s victory and went home. The settlers in Algiers fear that a vote in Algeria would end in the same way.'
     context:
       whyNow: >-
         Since 1955 the UN General Assembly has considered the Algerian question every year, and the FLN's
@@ -91,7 +91,7 @@ events:
       - if: { flag: us_spy_satellites_1959 }
         text: 'Since last year American satellites have been photographing the Soviet Union. The pictures are blurred, and so the aircraft fly as well.'
       - if: { flag: rockets_only_1957 }
-        text: 'Moscow has used its big rocket only for the army. The aircraft over the Urals was looking for the four places where it stands.'
+        text: 'Moscow has used its big rocket only for the army, and has a few of them ready to fire. The aircraft over the Urals was looking for the places where they stand.'
       - if: { flag: sputnik_downplayed }
         text: >-
           Since Washington played down Sputnik, critics have charged the President with letting a missile gap
@@ -175,7 +175,7 @@ events:
       - if: { flag: kenyatta_in_london }
         text: 'In January London fetched Kenyatta from detention to its conference, and Brussels fetched Lumumba from prison to its own. Lumumba is prime minister now. Kenyatta is still waiting.'
       - if: { flag: un_wall_of_dates }
-        text: 'The Congo''s date stood on a strip of paper on a wall in New York. Belgium kept it, and had prepared nothing else.'
+        text: 'In 1958 a United Nations committee set dates for the independence of all colonies. Belgium kept to the Congo''s date, but had trained hardly any Congolese officers or officials, and the new state is now falling apart.'
       - if: { flag: lebanon_un_route }
         text: >-
           Washington took Lebanon's crisis to the Security Council first in 1958. Many in the administration

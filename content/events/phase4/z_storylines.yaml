@@ -13,12 +13,11 @@ events:
       - if: { flag: germany_armed_neutrality }
         text: Germany has a large army of its own again. Some of the officers who train it are named in the files.
       - if: { flag: german_nuclear_free_zone }
-        text: Polish and German inspectors have worked side by side since 1958 to keep Central Europe free of nuclear weapons. The Poles have begun to ask about other things as well.
+        text: 'Polish and German inspectors have worked side by side since 1958 to keep Central Europe free of nuclear weapons. The Poles now ask whether the men who murdered in Poland will be tried.'
       - if: { flag: neutral_germany_leans_west }
-        text: German machines fill the shops of Western Europe. In Rotterdam and Lyon customers sometimes ask what the firm made before 1945.
+        text: 'German machines fill the shops of Western Europe. Customers in the Netherlands and France sometimes ask what the firm did before 1945, and exporters fear for their country''s name.'
     context:
-      whyNow: >-
-        For a year witnesses have been telling a court in Frankfurt what was done in Auschwitz. Schoolchildren have come to listen. At home they ask questions at supper, and not every family likes to eat together any more.
+      whyNow: 'For a year witnesses have been telling a court in Frankfurt what was done in Auschwitz. Schoolchildren have come to listen. At home they ask their parents what they knew and did, and in many families there are quarrels about it.'
       actors: [the parliament in Berlin, the prosecutor Fritz Bauer, the survivors who testify, former officials who are officials again, students]
     historiansDebate: >-
       This is a speculative variant. Would a neutral Germany have faced its past sooner, with nobody else to blame, or buried it deeper, with nobody watching?

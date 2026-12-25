@@ -11,11 +11,11 @@ events:
       The Finns have built a hall for all of Europe, and it is standing empty. Moscow would like all of Europe to recognise its borders. But in your world there is still a German government that has never recognised the border with Poland, and it is the one that counts. Finland's president has invited everyone all the same, for coffee. Washington must decide what to bring.
     inYourWorld:
       - if: { flag: bonn_lathes_first }
-        text: 'Bonn has sold lathes to the East since 1970 and has never said a word about the borders. The Polish delegate has brought a lathe catalogue. He has drawn the Oder on the cover.'
+        text: 'Since 1970 Bonn has sold machines to the East and avoided the question of the borders. The Polish delegation says that trade is welcome, but that it wants the Oder recognised as its western border.'
       - if: { flag: hallstein_kept }
-        text: In 1970 Bonn kept its old rule and breaks with states that recognise East Germany, Moscow excepted. In the seating plan the two German chairs have been put behind different pillars.
+        text: 'In 1970 Bonn kept its old rule and breaks with states that recognise East Germany, Moscow excepted. Both German states are to sit in one hall in Helsinki, and Bonn refuses to treat the other as a state.'
       - if: { flag: neutral_germany_border_open }
-        text: Neutral Germany left its eastern border to a peace treaty in 1970. The Poles have brought a map and unroll it during the coffee.
+        text: 'In 1970 neutral Germany said that only a peace treaty could settle its eastern border. The Poles have come to Helsinki to have it recognised at last.'
     context:
       whyNow: >-
         Families are divided by borders that officially do not exist. For their letters, visits and weddings nobody is responsible. The hall costs the Finns eleven thousand marks a day.
@@ -76,12 +76,11 @@ events:
       In your world Washington and Moscow never agreed on a lasting limit for their missiles. The attempt of 1972 fell through, and since then each side has gone on building because the other one was. The satellites count the silos but not the warheads inside them, and the finance ministers have lost count of the bill. Carter and Brezhnev meet in Vienna. Both are tired, and one of them is ill.
     inYourWorld:
       - if: { flag: skies_opened_1960 }
-        text: The crews have photographed every silo since 1960. They cannot photograph what is under the lid.
+        text: 'American and Soviet crews have photographed each other''s silos since 1960. Both sides therefore know the number of missiles. They cannot see how many warheads each of them carries.'
       - if: { flag: missiles_limited_early }
         text: The two powers did sign a treaty once, when one of them could not pay. As soon as it could, it stopped reading it.
     context:
-      whyNow: >-
-        One rocket can carry several warheads by now. For every new missile there is a new system to shoot it down, and a new one to deceive that system. In Vienna they have booked the opera, in case the talks fail.
+      whyNow: 'One rocket can now carry several warheads. For every new missile there is a new system to shoot it down, and then a new missile to get past that system. The costs rise every year, and neither side feels safer.'
       actors: [Jimmy Carter, Leonid Brezhnev, the arms designers on both sides, the taxpayers]
     historiansDebate: >-
       This is a speculative variant. Did the treaties of the seventies slow the arms race down, or only write down what both sides wanted to build anyway? A delay in 1972 might also have ended with a signature a year later. This event assumes that it did not.

@@ -10,7 +10,7 @@ events:
     summary: American aircraft have detected fallout from a Soviet atomic test. The monopoly is over years earlier than expected. What should the United States do?
     inYourWorld:
       - if: { flag: atom_talks_ended_1947 }
-        text: 'In 1947 Moscow had offered inspections at set times, and Washington ended the talks. It is not known what the inspectors would have been shown in the Urals.'
+        text: 'In 1947 Moscow offered inspections at set times, and Washington ended the talks. Some now say that the offer might have slowed the Soviet bomb. Others say that the inspectors would never have been shown the reactor in the Urals.'
       - if: { flag: acheson_lilienthal_offer }
         text: >-
           Because Washington offered the Acheson–Lilienthal plan unchanged in 1946, the memory of talks that

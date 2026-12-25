@@ -9,7 +9,7 @@ events:
     summary: North Vietnam's spring offensive is breaking South Vietnam's army. Nixon promised Saigon that America would react to violations of the Paris agreement. What will President Ford do?
     inYourWorld:
       - if: { flag: saigon_council_1973 }
-        text: 'Saigon has had a council with the Viet Cong since 1973. It is still meeting. Its members have begun to ask each other for letters of recommendation.'
+        text: 'Since 1973 Saigon has had a joint council with the Viet Cong. It is still meeting, and some of the government''s members are already asking the other side to protect them after a defeat.'
     context:
       whyNow: >-
         Having rebuilt its forces and supply lines, North Vietnam opened a major offensive in the Central
@@ -164,34 +164,33 @@ events:
     summary: After two years of talks, 35 nations are ready to sign the Final Act of the European security conference. Moscow gains recognition of its borders, and accepts human rights commitments. Should President Ford go to Helsinki and sign?
     inYourWorld:
       - if: { flag: soviet_station_1967 }
-        text: 'This summer an American crew is visiting the Soviet station in orbit. In Helsinki the delegations look up when somebody mentions it.'
+        text: 'This summer an American crew is visiting the Soviet station in orbit. In Helsinki those who believe in cooperation between East and West point to it.'
       - if: { flag: gulag_book_printed }
-        text: 'The Gulag Archipelago is for sale in Moscow, if one knows somebody. Brezhnev says that he has nothing to fear from a paragraph on the freedom of information. His allies ask him not to say it so loudly.'
+        text: 'Moscow has allowed The Gulag Archipelago to be printed, though in few copies. Brezhnev says that he has nothing to fear from a paragraph on the freedom of information. His allies in Eastern Europe are less sure about their own countries.'
       - if: { flag: solzhenitsyn_imprisoned }
-        text: 'Solzhenitsyn has been in a camp since last year. Every delegation that speaks about the third basket has his photograph in its folder, and lays it on the table by accident.'
+        text: 'Solzhenitsyn has been in a camp since last year. Western delegations bring up his case whenever human rights are discussed, and ask what Moscow''s signature would be worth.'
       - if: { flag: moscow_held_back_1973 }
-        text: 'In 1973 Moscow kept still while Washington stopped the war in the Middle East. The Americans at the table have remembered it, and so have the Arabs.'
+        text: 'In 1973 Moscow left it to Washington to stop the war in the Middle East. The Americans take it as a sign that Moscow can be trusted, and the Arab states as a sign that it cannot be relied on.'
       - if: { flag: soviet_door_shut }
-        text: 'The chapter on human contacts has cost the negotiators more nights than all the borders. Moscow lets nobody out, and has explained in eleven drafts why this is no contradiction.'
+        text: 'Moscow lets nobody emigrate. The chapter on human contacts has therefore taken longer to negotiate than the one on borders, and Western delegations doubt that Moscow means to keep it.'
       - if: { flag: soviet_door_open }
-        text: 'Since 1971 anybody has been able to leave the Soviet Union. Brezhnev says that he can sign the chapter on freedom of movement with his eyes closed. His allies cannot.'
+        text: 'Since 1971 anybody has been able to leave the Soviet Union. Brezhnev can sign the chapter on freedom of movement without fear. His allies, who still keep their citizens in, cannot.'
       - if: { flag: portugal_generals_back }
-        text: 'Since May a general has governed in Lisbon who came back with American lorries. When Ford speaks about human rights, the delegates from the East look at the Portuguese chair.'
+        text: 'Since May a general has governed in Lisbon who came to power by a coup with American help. When Ford speaks about human rights, the delegates from the East point to Portugal.'
       - if: { flag: portugal_written_off }
-        text: 'Portugal is to sign the Final Act as well. Since the spring it has been governed by Communists, and nobody knows on which side of the hall its delegation should sit.'
+        text: 'Portugal is to sign the Final Act as well. Communists have governed it since the spring, though it still belongs to NATO, and neither East nor West is sure on whose side it stands.'
       - if: { flag: dollar_defended }
-        text: 'After 1971 two American divisions came home from overseas to save dollars. Moscow likes to mention that one can do such things without a treaty.'
+        text: 'After 1971 two American divisions came home from overseas to save dollars. Moscow points out that Washington reduced its troops without any agreement, and sees less reason to offer cuts of its own.'
       - if: { flag: human_rights_postponed }
-        text: 'The United Nations never adopted a declaration of human rights. The Final Act would be the first text about them that East and West sign together, and Moscow''s lawyers have read it three times.'
+        text: 'The United Nations never adopted a declaration of human rights. The Final Act would be the first text about them that East and West sign together, and Moscow''s lawyers study every word of it.'
       - if: { flag: human_rights_court }
         text: 'A court for human rights has existed since 1948, and Moscow has never signed its treaty. Now it is to put its name under a paper that says something similar.'
       - if: { flag: cyprus_landed_together }
-        text: 'Turkish and British troops landed together in Cyprus last summer and brought back its president. They are still there. The article about not changing borders by force had to be read to both delegations twice.'
+        text: 'Turkish and British troops landed together in Cyprus last summer and brought back its president. They are still there. The article that forbids changing borders by force matters to both of them, and to the Cypriots.'
       - if: { flag: dubcek_replaced }
-        text: 'In 1968 no army invaded Czechoslovakia. Soviet troops held manoeuvres until Prague had voted as Moscow wished. The delegates are discussing whether the article on the threat of force should mention manoeuvres.'
+        text: 'In 1968 no army invaded Czechoslovakia, but Soviet troops held manoeuvres on its border until Prague had replaced its leader. The delegates are arguing about whether the ban on threats of force covers manoeuvres as well.'
       - if: { flag: small_state_mediated }
-        text: >-
-          Another country has already brought the great powers to a table in your world. The delegates know each other, and some of them know each other's children.
+        text: 'A smaller country has already brought the great powers to one table in your world. Many of the delegates know each other from there, and that makes compromises easier.'
       - if: { all: [{ flag: bloc_tightened_1960s }, { not: { flag: bloc_loosened_1970s } }, { not: { flag: bloc_tightened_1970s } }] }
         text: >-
           Moscow purged its doubters and tightened its grip on its allies in the 1960s. Eastern Europe's

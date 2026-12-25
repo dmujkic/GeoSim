@@ -95,11 +95,11 @@ events:
     summary: In this world no UN army fought in Korea. Japan is still occupied. What kind of peace should end the occupation?
     inYourWorld:
       - if: { flag: korea_post_1950 }
-        text: 'Letters have been crossing the border in Korea since last winter. Japan would like to know whether trade will follow them.'
+        text: 'Since last winter North and South Korea have exchanged letters across their border. If the peace there holds, Japan needs American soldiers less, and may hope for trade with its neighbours.'
       - if: { flag: korea_land_reform_1950 }
-        text: 'In South Korea America has been paying for land reform and not for tanks. In Tokyo they read that with interest.'
+        text: 'In South Korea America has paid for land reform and not for weapons. Many in Tokyo hope that Washington will ask Japan, too, for reforms rather than for an army.'
       - if: { all: [{ flag: kim_refused_1950 }, { not: { flag: korea_partisans_1950 } }] }
-        text: 'No war came in Korea, because Stalin refused it. America is in less of a hurry with Japan, and Japan notices it in the prices.'
+        text: 'No war came in Korea, because Stalin refused it. America is in less of a hurry to win Japan as an ally, and is less ready to make concessions for it.'
       - if: { flag: korea_unified_north }
         text: >-
           With all of Korea under Kim Il Sung, Japan is now the front line of American power in Asia, and

@@ -303,7 +303,7 @@ events:
       there. Moscow was not asked. Berlin lies in the middle of the Soviet zone, and the Western powers hold half of it. Joseph Stalin must decide what to make of that.
     inYourWorld:
       - if: { all: [{ flag: soviets_left_iran }, { not: { flag: iran_oil_shared_1946 } }] }
-        text: 'In 1946 Stalin left Iran on time, and got no oil for it. Molotov has not mentioned it since.'
+        text: 'In 1946 Stalin withdrew from Iran on time, and got no oil for it. Some in Moscow conclude that keeping promises to the West does not pay.'
     context:
       whyNow: >-
         The new notes were printed in America and brought over in secret. If they circulate in Berlin, the
@@ -430,10 +430,7 @@ events:
       On Tito's table lies the plan for a federation with Bulgaria and Albania. The Greek rebels are asking
       for heavy guns. Tito must decide how far one can go when nobody says stop.
     context:
-      whyNow: >-
-        Bulgaria's leader Georgi Dimitrov is for the federation, and afraid. In Tirana half of the
-        leadership would like to belong to Yugoslavia, and the other half has begun to sleep in different
-        places. The Americans are pouring money and officers into Greece.
+      whyNow: 'Bulgaria''s leader Georgi Dimitrov is for the federation, but fears what Stalin will say. In Albania half of the leadership would like to belong to Yugoslavia, and the other half fears to be arrested if it comes to that. The Americans are pouring money and officers into Greece.'
       actors: ['Josip Broz Tito', 'Georgi Dimitrov', 'Enver Hoxha', 'the rebels in Greece']
     historiansDebate: >-
       This is a speculative variant. In real history a federation of the Balkans was an old dream of the
@@ -489,10 +486,7 @@ events:
       city, and nobody knows which will count tomorrow. The trains bring the new money in, and carry people
       out. President Truman must decide what West Berlin is to be.
     context:
-      whyNow: >-
-        The city is an island, and an expensive one. General Clay wants to keep it as a shop window. Others
-        say that one cannot defend it and should not pretend to. In the East they are printing notes as fast
-        as they can.
+      whyNow: 'West Berlin lies in the middle of the Soviet zone and is expensive to supply. General Clay, the American commander in Germany, wants to keep it. Others say that it cannot be defended, and that America should not pretend otherwise. In the East the new Soviet currency is being printed as fast as possible.'
       actors: ['Harry S. Truman', 'Lucius Clay', 'Ernst Reuter', 'the people of Berlin']
     historiansDebate: >-
       This is a speculative variant. In real history the blockade turned the occupiers into protectors in
@@ -551,10 +545,7 @@ events:
       after Hiroshima only the United States has the bomb. President Truman must decide what to do with this
       lead while it lasts.
     context:
-      whyNow: >-
-        The agents report that Moscow has put its bomb behind tractors and housing. Some think that this is
-        a trick. China is falling to the Communists. The generals have some two hundred bombs and a plan
-        that needs them. The physicists talk about one that would be a thousand times stronger.
+      whyNow: 'American agents report that Moscow has put its bomb behind tractors and housing. Some in Washington think that this is a trick. China is falling to the Communists. The generals have some two hundred bombs and a plan for using them. Physicists say that a bomb a thousand times stronger could be built.'
       actors: ['Harry S. Truman', 'David Lilienthal', 'the Joint Chiefs of Staff', 'Robert Oppenheimer']
     historiansDebate: >-
       This is a speculative variant. In real history the monopoly lasted for four years, and historians
