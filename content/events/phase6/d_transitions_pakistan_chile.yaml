@@ -157,6 +157,8 @@ events:
       Chileans have voted on whether Pinochet stays for eight more years, and the No is winning. In the small hours
       Pinochet calls the junta to his office and asks for extraordinary powers. The other commanders must decide.
     inYourWorld:
+      - if: { flag: debt_default_1982 }
+        text: 'When the banks stopped lending in 1982, Chile was hit harder than its neighbours. The pots that people beat in the streets then have come out again tonight.'
       - if: { flag: argentina_lists }
         text: 'In Buenos Aires Washington learned that asking for names can bring prisoners out. The ambassador in Santiago has had a list of names with him since the morning.'
       - if: { flag: chile_embassy_opened }

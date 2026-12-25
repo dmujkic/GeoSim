@@ -168,6 +168,7 @@ events:
         setFlags: [flag_in_the_corridor, us_china_relations]
 
   - id: sino_vietnamese_war
+    slot: vietnam_china_1979
     type: anchor
     window: { from: 1979-02, to: 1979-02 }
     location: { country: VNM, point: [106.0, 22.4] }
@@ -360,6 +361,8 @@ events:
     title: The decision on Afghanistan
     summary: Islamic rebels are nearing Kabul, the Afghan army is mutinying, and Amin, who murdered Taraki, rules alone. Should the Soviet Army go in?
     inYourWorld:
+      - if: { flag: china_vietnam_border_1979 }
+        text: 'China and Vietnam settled their quarrel this autumn, in a railway carriage. In the Politburo they have noticed that China''s generals have time again to look north.'
       - if: { flag: cambodia_blue_helmets }
         text: 'This summer blue helmets landed in Cambodia, at Vietnam''s request. In the Politburo one member asks whether that would not be a way for Kabul as well. The others take it for a joke.'
       - if: { flag: kabul_neutral_offer }

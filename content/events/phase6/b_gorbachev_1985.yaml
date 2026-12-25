@@ -7,6 +7,8 @@ events:
     title: A new General Secretary
     summary: Konstantin Chernenko has died after barely a year in office. The Politburo must choose his successor, and fast.
     inYourWorld:
+      - if: { flag: ethiopia_truce_1984 }
+        text: 'Last winter London and Moscow arranged a hundred days of quiet in Ethiopia. The youngest man in the Politburo had the telephone. He is said to have liked it.'
       - if: { flag: soviet_thieves_tried }
         text: 'Ministers and shop directors have been put on trial. The trail leads through Moscow''s food shops, and those are Grishin''s city. Not everybody at the table looks well.'
     context:

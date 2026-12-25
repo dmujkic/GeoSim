@@ -1,0 +1,415 @@
+# 0.36.0: topics that had no event of their own.
+events:
+  - id: algeria_1992
+    type: anchor
+    window: { from: 1992-01, to: 1992-01 }
+    location: { point: [3.06, 36.75] }
+    decider: DZA
+    requires: { all: [{ flag: algeria_independent }, { not: { any: [{ flag: algeria_divided_1961 }, { flag: algeria_divided_1961_late }] } }] }
+    title: 'Between two ballots'
+    summary: >-
+      Algeria is electing a free parliament for the first time. The Islamists of the FIS have won the first
+      round by a long way, and in five days they can win two thirds of the seats. Some of their leaders say
+      that democracy is un-Islamic. The generals must decide whether there will be a second round.
+    context:
+      whyNow: >-
+        Of 231 seats that were settled at once, the FIS has won 188 and the ruling FLN 16. Hundreds of
+        thousands have marched through Algiers for democracy, many women among them. They fear a state
+        without freedom, and also a state of the generals.
+      actors: ['Khaled Nezzar', 'Chadli Bendjedid', 'the FIS', 'the voters']
+      background: >-
+        The FLN has ruled alone since independence. Oil has grown cheap, and most of the young have no work.
+        In October 1988 soldiers shot hundreds of protesters. After that President Chadli Bendjedid allowed
+        other parties. Two leaders of the FIS have been in prison since the summer.
+    historiansDebate: >-
+      Did the generals prevent a dictatorship or a democracy? Their defenders say that the first free
+      election would have been the last. Others answer that the war which followed cost more lives than any
+      government of the FIS could have, and that nobody can know.
+    before: [evian_accords]
+    inShort: 'In January 1992 Algeria''s army cancelled an election that Islamists were about to win. In the civil war that followed, armed Islamists and the army killed between 150,000 and 200,000 people by 2002.'
+    whatHappened: >-
+      On 11 January 1992 the generals forced Chadli to resign and cancelled the second round. The FIS was
+      banned, and thousands of its supporters were sent to camps in the desert. Armed groups began a war
+      against the state, and against teachers, journalists and whole villages. The army tortured people and
+      made thousands disappear. By 2002 between 150,000 and 200,000 people had been killed, by most
+      estimates.
+    sources:
+      - citation: 'Wikipedia, "Algerian Civil War"'
+        url: https://en.wikipedia.org/wiki/Algerian_Civil_War
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "1991 Algerian legislative election"'
+        url: https://en.wikipedia.org/wiki/1991_Algerian_legislative_election
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Islamic Salvation Front"'
+        url: https://en.wikipedia.org/wiki/Islamic_Salvation_Front
+        accessed: 2026-12-25
+    codexLinks: [fln]
+    review: { status: draft }
+    options:
+      - id: cancel_the_vote
+        label: 'Cancel the election'
+        description: 'There will be no second round. The president goes, and the army stays.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what the generals did.'
+        outcomeText: >-
+          The president reads out his resignation on television, slowly. There are tanks in the avenues.
+          Many who voted against the FIS breathe again. The bearded young men disappear from the streets,
+          some into the camps and others into the mountains. The killing begins in the spring.
+        effects: { DZA.stability: -7, DZA.freedom: -4, relations.DZA:FRA: 2, world.tension: 1 }
+        setFlags: [algeria_vote_cancelled]
+      - id: let_them_vote
+        label: 'Let them vote'
+        description: 'The second round takes place, and whoever wins governs. The army keeps its barracks and its weapons.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; President Chadli was ready for it.'
+        outcomeText: >-
+          The FIS wins two thirds. It closes the bars, separates the schools and discovers that it has to
+          raise the price of bread. Tens of thousands of teachers, doctors and singers leave for France.
+          There is no war. In 1997 there is another election, later than promised, and the FIS loses a third
+          of its seats. It counts the votes twice and stays in office with a partner.
+        effects: { DZA.stability: -3, DZA.freedom: -3, DZA.economy: -3, relations.DZA:FRA: -10, FRA.stability: -2 }
+        setFlags: [algeria_islamists_governed]
+      - id: share_the_country
+        label: 'Share the power'
+        description: 'A second round, but the army keeps the president, the police and foreign policy for ten years.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in 1995 Algerian parties agreed in Rome on ideas of this kind, and the army rejected them.'
+        outcomeText: >-
+          They bargain for four nights in a villa above the harbour. The FIS gets schools, markets and town
+          halls, and the generals get everything that can shoot. Both sides shut out people from their own
+          ranks who will not accept it, and these find one another. There are bombs and some thousands of
+          dead, year after year, and still a parliament that argues on television.
+        effects: { DZA.stability: -4, DZA.freedom: 1, relations.DZA:FRA: 1 }
+        setFlags: [algeria_power_shared]
+
+  - id: kyoto_1997
+    type: anchor
+    window: { from: 1997-12, to: 1997-12 }
+    location: { point: [135.77, 35.01] }
+    decider: USA
+    title: 'Overtime in Kyoto'
+    summary: >-
+      In Kyoto more than 150 states are arguing about how to limit the gases that warm the earth. The
+      interpreters are going home, and there is still no agreement. Vice President Al Gore has flown in for
+      a day. President Clinton must decide what America will promise.
+    inYourWorld:
+      - if: { flag: ozone_ban_1987 }
+        text: 'In 1987 America banned the gases that destroy ozone on its own, and the others had to follow. Industry remembers what it cost, and also who sold the substitutes.'
+      - if: { flag: ozone_waited_1987 }
+        text: 'Ten years ago Washington waited for the last proof about the ozone layer. It came within a month. The scientists have not forgotten, and mention it whenever they are asked to be patient.'
+    context:
+      whyNow: >-
+        Europe wants strict targets for the rich countries. America is the largest producer of greenhouse
+        gases. In July its Senate resolved, by 95 votes to none, to accept no treaty that costs jobs or
+        leaves out countries such as China and India.
+      actors: ['Bill Clinton', 'Al Gore', 'Raúl Estrada-Oyuela', 'the island states']
+      background: >-
+        In 1992 the states of the world promised in Rio de Janeiro to prevent dangerous climate change,
+        without saying by how much and by when. Two years ago scientists from all over the world wrote that
+        human beings probably have an influence on it. The poorer countries say that others have been
+        burning coal for two hundred years.
+    historiansDebate: >-
+      Was Kyoto a failure? The largest producers were not bound, and emissions went on rising. Its defenders
+      say that it was the first step, and that it created the tools with which others went on: targets,
+      reports and a trade in permits.
+    before: [ozone_1987]
+    inShort: 'In December 1997 the industrial countries promised in Kyoto to produce less greenhouse gas. The United States signed the treaty and never ratified it. The world''s emissions went on rising.'
+    whatHappened: >-
+      On 11 December 1997 the industrial countries promised to cut their emissions by about five per cent by
+      2012, compared with 1990; the United States by seven. Washington signed, but Clinton never put the
+      treaty before the Senate, and President Bush rejected it in 2001. It came into force in 2005 without
+      America. The countries that kept to it reached their targets, and the world's emissions rose all the
+      same.
+    sources:
+      - citation: 'Wikipedia, "Kyoto Protocol"'
+        url: https://en.wikipedia.org/wiki/Kyoto_Protocol
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Byrd–Hagel Resolution"'
+        url: https://en.wikipedia.org/wiki/Byrd%E2%80%93Hagel_Resolution
+        accessed: 2026-12-25
+      - citation: 'United Nations, "Climate Change"'
+        url: https://www.un.org/en/global-issues/climate-change
+        accessed: 2026-12-25
+    codexLinks: [bill_clinton]
+    review: { status: draft }
+    options:
+      - id: sign_and_see
+        label: 'Sign, and see about the Senate later'
+        description: 'Promise seven per cent less. The Senate can be asked when the time is better.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Washington did.'
+        outcomeText: >-
+          The gavel falls when half the hall is asleep. America has promised the most difficult figure of
+          the night. In the aircraft home the advisers work out in how many years the time will be better,
+          and do not reach a result.
+        effects: { USA.stability: -1, relations.CHN:USA: -1 }
+        setFlags: [kyoto_signed]
+      - id: everyone_or_nobody
+        label: 'Everyone, or nobody'
+        description: 'A smaller figure for the rich, and a smaller one still for China and India, but in the same treaty.'
+        plausibility: speculative
+        plausibilityNote: 'The Senate had asked for this; China and India refused.'
+        outcomeText: >-
+          China leaves the hall and comes back at five in the morning. In the end 160 countries sign, and
+          each has a figure that it had been going to reach anyway. The Senate passes it by four votes. For
+          the first time all are counted by the same clock. The islands call it a treaty about the weather
+          of last year.
+        effects: { USA.stability: 1, relations.CHN:USA: -8, relations.IND:USA: -6, relations.FRA:USA: -3, world.tension: -1 }
+        setFlags: [kyoto_for_all]
+      - id: tax_at_home
+        label: 'A tax instead of a treaty'
+        description: 'No figures. Every ton of coal and oil gets a price at home, and whoever sells to America pays it too.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Clinton''s energy tax had failed in Congress in 1993.'
+        outcomeText: >-
+          Kyoto ends without America. The tax passes the Senate in the spring by a single vote, and costs
+          eleven senators their seats in the autumn. Petrol becomes dearer, and cars grow smaller. China and
+          Europe complain about the toll at the border, and then put up one of their own. American emissions
+          fall, slowly and without a ceremony.
+        effects: { USA.economy: -3, USA.stability: -6, relations.CHN:USA: -6, relations.JPN:USA: -5, relations.DEU:USA: -3 }
+        setFlags: [carbon_tax_1998]
+
+  - id: congo_1998
+    type: anchor
+    window: { from: 1998-08, to: 1998-08 }
+    location: { point: [13.23, -8.84] }
+    decider: AGO
+    requires: { all: [{ flag: mobutu_fell }, { not: { flag: congo_cut_in_two } }, { not: { var: AGO.government, eq: coalition government } }] }
+    title: 'The neighbour''s war'
+    summary: >-
+      Rwanda and Uganda put Laurent Kabila into power in Congo last year. Now they want to overthrow him.
+      Their soldiers have landed in the west and turned off the electricity in Kinshasa. Kabila is asking
+      his neighbours for help. President José Eduardo dos Santos must decide whether Angola's army marches.
+    context:
+      whyNow: >-
+        In July Kabila sent the Rwandan soldiers home. In the east there are still militias that took part
+        in the genocide in Rwanda, and he has begun to arm them. In Kinshasa a crowd is hunting people who
+        look like Tutsi. Congo is rich in copper, diamonds and cobalt.
+      actors: ['José Eduardo dos Santos', 'Laurent Kabila', 'Paul Kagame', 'Yoweri Museveni']
+      background: >-
+        Angola knows this border. Its own enemy, Jonas Savimbi's UNITA, got weapons and shelter in Congo for
+        twenty years. Angola has the largest army in the region and is itself hardly at peace. A long front
+        in another country would be expensive.
+    historiansDebate: >-
+      Why did so many states take part? Each had its reasons: Rwanda its security, Angola its rebels, and
+      almost all of them the mines. Congolese historians add that nobody asked the Congolese.
+    before: [rwanda_1994, mobutu_1997]
+    inShort: 'In August 1998 Rwanda and Uganda attacked Congo, and Angola and Zimbabwe came to its aid. Millions of people died in the war and its aftermath, most of them of hunger and disease.'
+    whatHappened: >-
+      Angola and Zimbabwe sent troops and saved Kabila in Kinshasa at the end of August, and Namibia joined
+      them. The war went on in the east, with nine states and many militias. A bodyguard shot Kabila in
+      2001. A peace of 2003 ended the war on paper. An aid organisation estimated that 5.4 million people
+      had died by 2007, most of them of hunger and disease; other researchers think that the number is
+      lower. Women were raped by the tens of thousands.
+    sources:
+      - citation: 'Wikipedia, "Second Congo War"'
+        url: https://en.wikipedia.org/wiki/Second_Congo_War
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Laurent-Désiré Kabila"'
+        url: https://en.wikipedia.org/wiki/Laurent-D%C3%A9sir%C3%A9_Kabila
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "José Eduardo dos Santos"'
+        url: https://en.wikipedia.org/wiki/Jos%C3%A9_Eduardo_dos_Santos
+        accessed: 2026-12-25
+    codexLinks: [jose_eduardo_dos_santos, laurent_kabila, paul_kagame, jonas_savimbi]
+    review: { status: draft }
+    options:
+      - id: march_to_kinshasa
+        label: 'Send the army'
+        description: 'Save Kabila, and close the border to UNITA from the other side.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Angola did.'
+        outcomeText: >-
+          Angola's tanks come from the south and cut off the invaders between the sea and the capital.
+          Kinshasa is saved. Then the war moves east, where there are no tanks and no roads, and stays
+          there. Villages change hands and are plundered each time. The hungry are not counted.
+        effects: { AGO.economy: -3, AGO.stability: 1, COD.stability: -6, COD.economy: -3, world.tension: 2 }
+        setFlags: [congo_war_1998]
+      - id: stay_home
+        label: 'Stay at home'
+        description: 'Close the border and let Kabila fall. His successor will need Angola too.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Luanda distrusted Kabila as well.'
+        outcomeText: >-
+          Kinshasa falls in September. A new president is flown in and thanks Kigali. There is no war of
+          nine states. There is a rebellion against the foreigners, in the capital and in Katanga, and
+          Rwanda's army fights it for five years. Hundreds of thousands die, of hunger above all. UNITA has
+          a quiet border again.
+        effects: { AGO.stability: -6, AGO.economy: 1, COD.stability: -8, COD.economy: -2, relations.AGO:COD: -10, world.tension: 1 }
+        setFlags: [kinshasa_fell_1998]
+      - id: force_between_them
+        label: 'Stand between them'
+        description: 'Send the army to the capital, but not for Kabila: as a barrier, until everyone sits at one table.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; South Africa was urging talks at the time.'
+        outcomeText: >-
+          Angola's soldiers stop the invaders at the gates and Kabila's men behind them, and are shot at by
+          both. Nelson Mandela presides over the talks. After seven months Rwanda gets a guarded border
+          strip, and Kabila gets an election that he does not want. The militias in the east have not been
+          invited. They fight on, village by village.
+        effects: { AGO.economy: -4, AGO.stability: -3, AGO.military: -3, COD.stability: -3, relations.AGO:ZAF: 8, world.tension: -1 }
+        setFlags: [congo_kept_apart_1998]
+
+  - id: aids_2000
+    type: anchor
+    window: { from: 2000-07, to: 2000-07 }
+    location: { point: [31.03, -29.86] }
+    decider: ZAF
+    requires: { any: [{ flag: south_africa_settlement }, { flag: south_africa_majority_now }] }
+    title: 'The conference in Durban'
+    summary: >-
+      More than four million people in South Africa carry the virus that causes AIDS, more than in any other
+      country. There are drugs against it, and they cost more than most people earn. Thousands of
+      researchers have come to Durban. President Thabo Mbeki must decide what his government will do.
+    context:
+      whyNow: >-
+        One drug, nevirapine, protects many babies from being infected by their mothers at birth, and the
+        manufacturer offers it free of charge. Mbeki has read on the internet that some scientists doubt
+        whether the virus causes the disease at all. He has put several of them on a council.
+      actors: ['Thabo Mbeki', 'the Treatment Action Campaign', 'Nkosi Johnson', 'the drug companies']
+      background: >-
+        Under apartheid nobody had cared about the epidemic, and Nelson Mandela later said that he had done
+        too little about it. Since 1997 a law has allowed South Africa to buy cheaper copies of drugs. 39
+        companies are suing against it. In the hospitals nurses count the dead under other names.
+    historiansDebate: >-
+      Why did Mbeki doubt? Some see mistrust of a West that had spoken of Africans and disease in the same
+      breath for centuries. Others say that he did not want to hear the price. Researchers at Harvard hold
+      his policy responsible for the early deaths of more than 330,000 people.
+    before: [south_africa_1992]
+    inShort: 'In 2000 President Mbeki of South Africa doubted that a virus causes AIDS, and his government held back drugs against it. By estimates more than 330,000 people died because of it. Since then the country has built the largest treatment programme in the world.'
+    whatHappened: >-
+      Mbeki opened the conference with a speech in which he named poverty as the greatest killer, and
+      doubted that one virus explained everything. His government held back the drugs. The Treatment Action
+      Campaign sued, and in 2002 the constitutional court ordered it to give nevirapine to mothers. A
+      programme for all began slowly in 2004. By estimates between 330,000 and 365,000 people died who could
+      have been saved. Later South Africa built up the largest treatment programme in the world.
+    sources:
+      - citation: 'Wikipedia, "HIV/AIDS in South Africa"'
+        url: https://en.wikipedia.org/wiki/HIV/AIDS_in_South_Africa
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "HIV/AIDS denialism in South Africa"'
+        url: https://en.wikipedia.org/wiki/HIV/AIDS_denialism_in_South_Africa
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Treatment Action Campaign"'
+        url: https://en.wikipedia.org/wiki/Treatment_Action_Campaign
+        accessed: 2026-12-25
+      - citation: 'United Nations, "AIDS"'
+        url: https://www.un.org/en/global-issues/aids
+        accessed: 2026-12-25
+    codexLinks: [thabo_mbeki, nelson_mandela, apartheid]
+    review: { status: draft }
+    options:
+      - id: ask_questions
+        label: 'Ask questions first'
+        description: 'Poverty kills more people than a virus. No drugs until it is clear what they do.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This was Mbeki''s policy.'
+        outcomeText: >-
+          The speech is applauded politely, and hundreds leave the hall. Nkosi Johnson, eleven years old and
+          ill since birth, speaks after the president. He asks for drugs for mothers. In the maternity wards
+          the boxes stay in the storeroom, and about two hundred children are born with the virus every day.
+        effects: { ZAF.stability: -3, ZAF.economy: -2, relations.USA:ZAF: -2 }
+        setFlags: [aids_drugs_withheld]
+      - id: copy_the_drugs
+        label: 'Copy the drugs'
+        description: 'Tear up the patents, build a factory, and treat everybody who is ill.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative for 2000; India''s factories offered cheap copies a few months later.'
+        outcomeText: >-
+          The companies go to court, and Washington threatens with tariffs and then drops them quietly. The
+          first factory delivers after a year. The price falls to a hundredth. Clinics are overrun, nurses
+          resign, and half of the money goes into laboratories. Hundreds of thousands of people live who
+          would have died. Two companies leave the country, and research on new drugs goes elsewhere.
+        effects: { ZAF.stability: 5, ZAF.economy: -4, relations.USA:ZAF: -9 }
+        setFlags: [aids_drugs_copied]
+      - id: mothers_first
+        label: 'The mothers first'
+        description: 'Take the free drug, begin in every maternity ward this year, and negotiate about the rest.'
+        plausibility: speculative
+        plausibilityNote: 'Doctors and the Treatment Action Campaign asked for this first step.'
+        outcomeText: >-
+          By Christmas the drug is in every second hospital. Tens of thousands of children are born healthy.
+          Their mothers get nothing for themselves, and many die before the child goes to school.
+          Grandmothers bring up five and six at a time. The negotiations about prices take three years.
+        effects: { ZAF.stability: 2, ZAF.economy: -2, relations.USA:ZAF: 3 }
+        setFlags: [aids_mothers_first]
+
+  - id: pound_alone_1992
+    slot: black_wednesday_1992
+    type: variant
+    window: { from: 1992-09, to: 1992-09 }
+    location: { country: GBR, point: [-0.09, 51.51] }
+    decider: GBR
+    requires: { not: { all: [{ flag: eec_founded }, { not: { flag: germany_neutral_1952 } }] } }
+    title: 'The pound by itself'
+    summary: >-
+      In your world Britain's pound is tied to nothing. That was a point of pride as long as it was strong.
+      Now there is a recession, prices are rising all the same, and the pound falls by a little every day.
+      Prime Minister John Major must decide whether it needs something to hold on to.
+    inYourWorld:
+      - if: { flag: free_trade_area_1957 }
+        text: 'The free trade area of 1957 has its office in London. It has rules for everything that can be put on a lorry, and none for money.'
+      - if: { flag: dollar_devalued_together }
+        text: 'The large currencies agreed in 1971 on new prices in gold. The pound has slipped out of that agreement a little further every few years.'
+      - if: { flag: germany_neutral_1952 }
+        text: 'Neutral Germany is rich and keeps its accounts in order. British shipyards borrow in Hamburg, and do not talk about it.'
+    context:
+      whyNow: >-
+        Building firms are going bankrupt, and people owe more on their houses than these are worth. The
+        Bank of England does what the Treasury tells it, and the Treasury thinks of the next election.
+        German money is the hardest in Europe. In London they do not like to hear that.
+      actors: ['John Major', 'the Bank of England', 'the house owners']
+    historiansDebate: >-
+      This is a speculative variant. In real history many have asked whether Britain should ever have tied
+      its pound to other currencies. Those in favour hoped for lower prices. Those against said that
+      interest rates made for others do not suit one's own country.
+    whatHappened: >-
+      This did not happen. In September 1992 Britain had tied its pound to the other currencies of the
+      European Community, and speculators sold so many pounds that it had to give up. In 1997 a new
+      government let the Bank of England decide about interest by itself.
+    sources:
+      - citation: 'Wikipedia, "Black Wednesday"'
+        url: https://en.wikipedia.org/wiki/Black_Wednesday
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Bank of England"'
+        url: https://en.wikipedia.org/wiki/Bank_of_England
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: tie_to_the_mark
+        label: 'Tie it to the mark'
+        description: 'One pound for 2.80 marks, whatever it costs. Germany is not asked.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative here; in the eighties the Treasury did follow the mark quietly.'
+        outcomeText: >-
+          Prices stop rising within a year, and so does almost everything else. Three million people are out
+          of work. British money is as good as German money now, and there is less of it. In Frankfurt they
+          learn of it from the newspaper and send a polite letter.
+        effects: { GBR.stability: -5, GBR.economy: -4, relations.DEU:GBR: 6 }
+        setFlags: [pound_tied_to_mark_1992]
+      - id: free_the_bank
+        label: 'Set the bank free'
+        description: 'The Bank of England decides about interest, and no minister may telephone.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative for 1992; it was done in 1997.'
+        outcomeText: >-
+          The first thing that the free bank does is to raise interest, in the worst week of the recession.
+          Members of Parliament demand the governor's head and learn that they are not entitled to it. After
+          two years prices are calm. Major loses the election and says that he would do it again.
+        effects: { GBR.stability: -4, GBR.economy: 3 }
+        setFlags: [bank_of_england_freed_1992]
+      - id: let_it_sink
+        label: 'Let it sink'
+        description: 'A cheap pound sells British goods. Interest goes down, and the rest will follow.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; something like it happened after the real crisis.'
+        outcomeText: >-
+          The pound falls by a fifth. Whisky, engines and holidays in Scotland have never been so cheap, and
+          factories take people on again. Bread and petrol become dearer, and pensioners write letters. The
+          house owners breathe again. In the City they are already betting on the next fall.
+        effects: { GBR.stability: 1, GBR.economy: 2, relations.DEU:GBR: -4 }
+        setFlags: [pound_let_down_1992]

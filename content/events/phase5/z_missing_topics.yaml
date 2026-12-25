@@ -332,3 +332,82 @@ events:
           of people with them.
         effects: { VNM.stability: -3, VNM.economy: 1, relations.CHN:VNM: -2, relations.USA:VNM: 10, relations.IND:VNM: 5, world.tension: -2 }
         setFlags: [cambodia_blue_helmets]
+
+  - id: boats_1979
+    slot: vietnam_china_1979
+    type: variant
+    window: { from: 1979-02, to: 1979-02 }
+    location: { country: VNM, point: [106.76, 21.85] }
+    decider: CHN
+    requires: { all: [{ not: { flag: cambodia_invaded_1978 } }, { any: [{ flag: vietnam_unified }, { flag: vietnam_united_communist }] }] }
+    title: 'The bridge at Lang Son'
+    summary: >-
+      Vietnam's army did not march to Phnom Penh in your world. But it is driving the Chinese minority out
+      of the country. Some 200,000 people have crossed the border into China, and tens of thousands are at
+      sea in fishing boats. Deng Xiaoping must decide what China does.
+    inYourWorld:
+      - if: { flag: khmer_rouge_left_alone }
+        text: 'In Cambodia the Khmer Rouge still rule and go on killing. China sends them rice and rifles, and does not like to be asked about it.'
+      - if: { flag: cambodia_blue_helmets }
+        text: 'The Security Council is talking about a force for Cambodia this month. China is considering its veto, and does not want to appear in the newspapers twice.'
+    context:
+      whyNow: >-
+        Hanoi calls the Chinese traders spies and profiteers. It has let Soviet ships into its harbours. At
+        the border soldiers of both sides shoot at each other every week, and the camps in southern China
+        are full.
+      actors: ['Deng Xiaoping', 'Lê Duẩn', 'the people in the boats']
+    historiansDebate: >-
+      This is a speculative variant. In real history historians argue about why China attacked Vietnam in
+      1979: over Cambodia, over the alliance with Moscow, over the Chinese minority, or over the border.
+      Without Cambodia three of the four reasons remain.
+    whatHappened: >-
+      This did not happen in this way. In history Vietnam overthrew the Khmer Rouge in January 1979, and in
+      February China invaded northern Vietnam for a few weeks. Between 1978 and 1979 about 250,000 people of
+      Chinese origin fled from Vietnam to China. Hundreds of thousands of Vietnamese and Chinese left by
+      boat, and many of them drowned or were murdered by pirates.
+    sources:
+      - citation: 'Wikipedia, "Hoa people"'
+        url: https://en.wikipedia.org/wiki/Hoa_people
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Vietnamese boat people"'
+        url: https://en.wikipedia.org/wiki/Vietnamese_boat_people
+        accessed: 2026-12-24
+      - citation: 'Wikipedia, "Sino-Vietnamese War"'
+        url: https://en.wikipedia.org/wiki/Sino-Vietnamese_War
+        accessed: 2026-12-24
+    review: { status: draft }
+    options:
+      - id: strike_anyway
+        label: 'Strike all the same'
+        description: 'Cross the border, take three towns, and leave them again after a month.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; in history China did this over Cambodia as well.'
+        outcomeText: >-
+          The columns take the towns and lose thousands of men in them. More than ten thousand Vietnamese
+          are dead. Then the army goes home and blows up the bridges behind it. The Chinese who are still in
+          Vietnam now leave as well. Hanoi gives the Russians a second harbour.
+        effects: { CHN.military: -2, VNM.stability: -4, relations.CHN:VNM: -20, relations.CHN:SUN: -5, world.tension: 3 }
+        setFlags: [china_struck_over_minority_1979]
+      - id: open_the_border
+        label: 'Open the border'
+        description: 'Whoever comes gets a house, a field and papers. The world is to see the pictures.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative as the whole answer; China did settle about a quarter of a million of them on state farms.'
+        outcomeText: >-
+          Over 400,000 come. Southern China moves closer together, and grumbles. The pictures of the camps
+          are in every newspaper, and Hanoi stands alone with its explanations. It had wanted to be rid of
+          traders. By the autumn it notices that the traders are gone, and with them the spare parts.
+        effects: { CHN.economy: -2, CHN.stability: 1, VNM.economy: -5, relations.CHN:USA: 5, world.tension: -1 }
+        setFlags: [china_took_them_in_1979]
+      - id: islands_for_people
+        label: 'Talk about everything'
+        description: 'The border, the islands, the minority and the Russians in the harbours: one table, no conditions.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; talks between the two broke down in 1978.'
+        outcomeText: >-
+          They talk for seven months in a railway carriage on the border, with one door on each side.
+          Vietnam lets the Chinese stay who want to. China gives back two of the Paracel Islands, which are
+          under water half of the time. The Russians keep one harbour. The fishermen of both sides find out
+          last, and go on shooting for a while.
+        effects: { CHN.stability: -2, VNM.stability: 3, VNM.economy: 2, relations.CHN:VNM: 22, relations.CHN:SUN: 2, world.tension: -3 }
+        setFlags: [china_vietnam_border_1979]

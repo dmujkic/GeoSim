@@ -109,6 +109,10 @@ events:
       Eighteen American soldiers and hundreds of Somalis have died in one battle in Mogadishu. The pictures are on every screen.
       President Clinton must decide whether to stay in Somalia.
     inYourWorld:
+      - if: { flag: panama_neighbours_1990 }
+        text: 'In 1990 Panama''s neighbours settled the matter of a general without American soldiers. In Congress they ask where Somalia''s neighbours are.'
+      - if: { flag: ethiopia_fed_both_1984 }
+        text: 'In 1984 Britain sent food to both sides of a war in Ethiopia, by night and without soldiers. Somebody has put the old report on the president''s desk.'
       - if: { flag: somalia_armed_1978 }
         text: 'America sent President Siad Barre weapons from 1978 on. His depots were looted when he fell in 1991. Nobody can say who holds the American rifles now, or the Soviet ones that came before them.'
       - if: { flag: bosnia_lift_strike }

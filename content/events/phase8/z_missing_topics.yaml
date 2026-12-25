@@ -1,0 +1,169 @@
+# 0.36.0: topics that had no event of their own.
+events:
+  - id: iran_2003
+    type: anchor
+    window: { from: 2003-10, to: 2003-10 }
+    location: { point: [51.39, 35.69] }
+    decider: IRN
+    requires: { all: [{ var: IRN.government, eq: Islamic republic }, { not: { flag: atom_under_control } }] }
+    title: 'The halls under Natanz'
+    summary: >-
+      Inspectors have found traces of highly enriched uranium in Iran and halls for thousands of centrifuges
+      deep below the desert. Tehran says that they are for electricity. The foreign ministers of Britain,
+      France and Germany are flying in and want an answer. Iran's leaders must decide what to show and what
+      to stop.
+    context:
+      whyNow: >-
+        At the end of the month the Atomic Energy Agency's deadline runs out. After that the matter can go
+        to the Security Council. An exile group had made the halls public last year. In Tehran there are
+        officers who think that only a bomb protects a country.
+      actors: ['Ali Khamenei', 'Mohammad Khatami', 'Hassan Rouhani', 'the three foreign ministers']
+      background: >-
+        In the eighties Iraq attacked Iran with poison gas, and the world kept silent. Iran signed the
+        treaty against the spread of nuclear weapons long ago, and has a right under it to use atomic
+        energy. For eighteen years it did not tell the inspectors what it was building.
+    historiansDebate: >-
+      Did Iran want the bomb? American intelligence concluded in 2007 that there had been a weapons
+      programme and that it had been stopped in the autumn of 2003. Iran denies that there ever was one.
+      Whether it stopped for good, or only until a better time, is disputed.
+    before: [iran_iraq_war_1980, npt]
+    inShort: 'In October 2003 Iran promised three European ministers to stop enriching uranium for the time being. The talks failed in 2005, and the UN imposed sanctions on Iran from 2006 on.'
+    whatHappened: >-
+      On 21 October 2003 Iran promised the three ministers to stop enriching uranium for the time being and
+      to allow stricter inspections. Its negotiator was Hassan Rouhani. In 2005 the talks failed, and under
+      President Ahmadinejad the centrifuges started up again. The Security Council imposed sanctions from
+      2006 on. In 2009 American and Israeli software destroyed about a thousand centrifuges. An agreement of
+      2015 limited the programme, and President Trump left it in 2018.
+    sources:
+      - citation: 'Wikipedia, "Nuclear program of Iran"'
+        url: https://en.wikipedia.org/wiki/Nuclear_program_of_Iran
+        accessed: 2026-12-25
+      - citation: 'National Security Archive, "Iran"'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB443/
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Iran–United States relations"'
+        url: https://en.wikipedia.org/wiki/Iran%E2%80%93United_States_relations
+        accessed: 2026-12-25
+    codexLinks: [hezbollah]
+    review: { status: draft }
+    options:
+      - id: stop_for_now
+        label: 'Stop for the time being'
+        description: 'The centrifuges stand still while there are talks. The inspectors may see more.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Iran did.'
+        outcomeText: >-
+          In the Saadabad palace they argue about the word "suspend" until noon. The negotiator goes out and
+          telephones, and comes back. The centrifuges stop turning. In Isfahan they go on building the
+          factory that will supply them.
+        effects: { relations.IRN:USA: 2, IRN.stability: 0, world.nuclearRisk: -1 }
+        setFlags: [iran_enrichment_paused_2003]
+      - id: put_all_on_the_table
+        label: 'Offer Washington everything'
+        description: 'The atom, Hezbollah, recognition, the sanctions: one big bargain, and not with the Europeans.'
+        plausibility: speculative
+        plausibilityNote: 'An unofficial paper with such ideas had reached Washington through the Swiss in May 2003; who stood behind it is disputed.'
+        outcomeText: >-
+          For three weeks nobody in Washington believes that the letter is genuine. Then two old men meet in
+          Muscat and speak about 1953 and 1979 for two days before they come to uranium. Iran keeps a
+          hundred centrifuges behind glass. The sanctions fall one by one. In Tehran the Guards call it
+          treason. The neighbours ask what else was in the letter.
+        effects: { IRN.economy: 6, IRN.stability: -5, relations.IRN:USA: 35, world.nuclearRisk: -3, world.tension: -3 }
+        setFlags: [iran_grand_bargain_2003]
+      - id: close_the_doors
+        label: 'Close the doors'
+        description: 'Leave the treaty, and send the inspectors home.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; hardliners in Tehran demanded it.'
+        outcomeText: >-
+          The inspectors are taken to the airport with their suitcases. By the spring oil has become a third
+          dearer, Russia has stopped work on the reactor, and Iranians are lining up for petrol, of which
+          their country has more than almost any other. The centrifuges turn. In several countries pilots practise flying long distances.
+        effects: { IRN.economy: -8, IRN.stability: 2, relations.IRN:USA: -15, relations.IRN:SUN: -10, world.nuclearRisk: 6, world.tension: 5 }
+        setFlags: [iran_left_npt_2003]
+
+  - id: mumbai_2008
+    type: anchor
+    window: { from: 2008-11, to: 2008-11 }
+    location: { point: [72.83, 18.92] }
+    decider: IND
+    requires: { all: [{ flag: india_partitioned }, { not: { flag: kashmir_to_pakistan } }] }
+    title: 'Three days in Mumbai'
+    summary: >-
+      Ten gunmen came to Mumbai by sea and murdered people for three days: at the station, in two hotels, in
+      a hospital and in a Jewish centre. 166 people are dead. One of the murderers has been caught alive. He
+      is a Pakistani. Prime Minister Manmohan Singh must decide how India answers.
+    inYourWorld:
+      - if: { flag: bhopal_trial_1985 }
+        text: 'India once tried a man in front of an empty chair, after Bhopal. It knows what such a trial is worth, and what it is not.'
+    context:
+      whyNow: >-
+        The man says that he was trained by Lashkar-e-Taiba, a Pakistani group. India recorded the calls in
+        which voices from Pakistan gave the murderers orders. Islamabad denies having anything to do with
+        it. In a few months India will vote.
+      actors: ['Manmohan Singh', 'Asif Ali Zardari', 'Lashkar-e-Taiba', 'the people of Mumbai']
+      background: >-
+        Lashkar-e-Taiba fights against Indian rule in Kashmir, and Pakistan's intelligence service supported
+        it for years. Pakistan has had an elected government again since the spring. It is itself being
+        attacked by terrorists, and it does not control its generals.
+    historiansDebate: >-
+      Was restraint wise or weak? India won sympathy and avoided a war. Critics say that those who gave the
+      orders were hardly punished, and that others learned from it. In 2016, 2019 and 2025 India did strike
+      after attacks.
+    before: [border_2002]
+    inShort: 'In November 2008 ten gunmen of the Pakistani group Lashkar-e-Taiba murdered 166 people in Mumbai. India did not strike back. It gave Pakistan its evidence and broke off the talks about Kashmir.'
+    whatHappened: >-
+      Singh did not attack. India gave Pakistan and other states its evidence and broke off the talks about
+      Kashmir. Pakistan admitted in 2009 that part of the plan had been made on its soil, and arrested seven
+      men. None of them has been convicted of the murders in Mumbai there. The captured gunman, Ajmal Kasab,
+      was sentenced to death in India and hanged in 2012.
+    sources:
+      - citation: 'The White House, "President Bush Discusses Attacks in Mumbai", 29 November 2008'
+        url: https://georgewbush-whitehouse.archives.gov/news/releases/2008/11/20081129.html
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "2008 Mumbai attacks"'
+        url: https://en.wikipedia.org/wiki/2008_Mumbai_attacks
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Lashkar-e-Taiba"'
+        url: https://en.wikipedia.org/wiki/Lashkar-e-Taiba
+        accessed: 2026-12-25
+    codexLinks: [manmohan_singh]
+    review: { status: draft }
+    options:
+      - id: show_the_evidence
+        label: 'Show the evidence'
+        description: 'No attack. Lay the recordings before the world, and break off the talks until there are trials.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what India did.'
+        outcomeText: >-
+          Ambassadors are invited, one after another, and listen to the recordings with headphones. Some
+          take them off after a minute. Pakistan is ashamed, denies it, and admits half. In Mumbai people
+          hold hands along the sea. Many ask what the army is for.
+        effects: { IND.stability: -2, relations.IND:PAK: -10, relations.IND:USA: 6, world.tension: 1 }
+        setFlags: [mumbai_evidence_2008]
+      - id: bomb_the_school
+        label: 'Bomb the training camp'
+        description: 'One night, one target: the headquarters near Lahore. Then stop, and say so.'
+        plausibility: speculative
+        plausibilityNote: 'India''s air force offered plans; the government decided against them.'
+        outcomeText: >-
+          The bombs hit the camp and the street behind it. Forty fighters and nineteen villagers are dead.
+          Pakistan shoots down two aircraft and a town on the border is shelled. For six days the world
+          holds its breath. Then both sides announce that they have won. The group has a new address within
+          a month. No attack of this size comes for some years.
+        effects: { IND.stability: 4, IND.economy: -3, PAK.stability: -4, relations.IND:PAK: -25, relations.IND:USA: -5, relations.PAK:USA: -5, world.tension: 7, world.nuclearRisk: 4 }
+        setFlags: [lahore_struck_2008]
+      - id: investigate_together
+        label: 'Investigate together'
+        description: 'Invite the head of Pakistan''s intelligence service to Delhi, as its government has offered, and hold it to that.'
+        plausibility: speculative
+        plausibilityNote: 'Islamabad did offer to send him, and took it back a day later when the army objected.'
+        outcomeText: >-
+          He comes, a day late, and does not take off his cap. Judges from both countries hear the prisoner
+          together. They name three officers. Two of them are arrested, and the third is promoted. In Lahore
+          a judge is murdered. In Delhi the opposition says that one does not invite a burglar to look for
+          the key, and nearly wins the election with it.
+        effects: { IND.stability: -5, PAK.stability: -5, relations.IND:PAK: 12, relations.IND:USA: 4, world.tension: -2 }
+        setFlags: [mumbai_joint_trial_2008]

@@ -10,6 +10,10 @@ events:
       Iraq has occupied Kuwait for five months, and the UN deadline for its withdrawal runs out on 15 January.
       Bush must decide whether to go to war or give sanctions more time.
     inYourWorld:
+      - if: { flag: panama_neighbours_1990 }
+        text: 'In Panama a blockade by the neighbours brought down a general last spring. It took five months. Those who want to give sanctions more time mention it in every speech.'
+      - if: { flag: panama_deal_1989 }
+        text: 'A year ago Washington let Panama''s general fly into exile. Saddam Hussein has been told of the offer. He has replied that he has a country and no suitcases.'
       - if: { flag: iraq_named_aggressor }
         text: 'In 1980 the Security Council named Iraq as the attacker of Iran, and nothing followed. Saddam Hussein has read this deadline too. He expects it to end the same way.'
       - if: { flag: iran_war_guilt_found }
