@@ -49,10 +49,7 @@ events:
         description: 'They are to work on farms and in factories. The marshals will have to accept it.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The tractors are driven like tanks, in formation. The next harvest is better. A million young men
-          sleep at home again and marry. In the general staff somebody works out who will stand by the First
-          Secretary when he needs somebody, and gets to very few names.
+        outcomeText: 'The next harvest is better, and a million young men live at home again. In Washington some want to cut the American army as well. The Soviet marshals do not forgive Khrushchev. If his rivals in the party move against him one day, he cannot count on the army.'
         effects: { SUN.economy: 6, SUN.military: -7, SUN.stability: -3, relations.SUN:USA: 6, world.tension: -4 }
         setFlags: [soviet_army_to_the_fields]
       - id: give_them_the_men
@@ -60,10 +57,7 @@ events:
         description: 'Buy grain abroad if necessary. A country that looks weak in Europe gets nothing there.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          Every fourth young man wears a uniform now. The bread comes from Saskatchewan and is a little too
-          white. Washington draws the same conclusion within six weeks. In both countries the makers of
-          boots are doing very well.
+        outcomeText: 'Every fourth young man wears a uniform now. The Soviet Union pays for Canadian wheat with gold, because its own fields lack workers. Washington draws the same conclusion within six weeks and enlarges its army too. Both countries spend more, and neither is safer than before.'
         effects: { SUN.military: 6, SUN.economy: -7, SUN.stability: 3, USA.military: 3, USA.economy: -2, relations.SUN:USA: -8, world.tension: 5 }
         setFlags: [soviet_army_grew_1963]
       - id: talk_about_numbers
@@ -71,9 +65,6 @@ events:
         description: 'Three million soldiers on each side, counted by observers from Austria and Sweden.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The counting is more difficult than anyone had thought. Is a railwayman a soldier? Is a policeman
-          one? It takes until the next summer. At the end the two numbers are written on a page, and are a
-          little wrong on both sides by the same amount. It is the first treaty that saves bread.
+        outcomeText: 'The counting is more difficult than anyone had thought, because both sides have railwaymen and policemen in uniform. It takes until the next summer to agree on who is a soldier. The two final numbers are not quite accurate, and both sides know it. But the armies shrink, and on the Soviet side there are hands and money for the harvest.'
         effects: { SUN.military: -3, SUN.economy: 3, SUN.stability: -1, USA.military: -3, USA.economy: 2, USA.stability: -3, relations.SUN:USA: 12, world.tension: -5 }
         setFlags: [soldiers_counted_1963]

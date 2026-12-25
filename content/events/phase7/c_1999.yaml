@@ -323,8 +323,7 @@ events:
         description: Found common offices for money, trade and foreign policy, and keep two governments.
         plausibility: speculative
         plausibilityNote: Speculative; Helmut Kohl announced a ten-point programme for overcoming the division in November 1989.
-        outcomeText: >-
-          The common council meets in Weimar, because neither side would have it anywhere else. It has a flag without an emblem. The neighbours, who had feared one Germany for fifty years, find that they rather like this one and a half.
+        outcomeText: 'The common council meets in Weimar, because neither side would accept Bonn or East Berlin. It decides about money, trade and embassies, and both governments keep the rest. The neighbours, who had feared one strong Germany for fifty years, find that they can live with this half-way form.'
         effects: { DDR.freedom: 6, DDR.economy: 4, DDR.stability: 3, DEU.stability: 1, relations.DDR:DEU: 18, world.tension: -2 }
         setFlags: [two_germanys_confederation]
       - id: carry_on
@@ -332,7 +331,6 @@ events:
         description: 'Congratulate the other state, sign another transit treaty, and leave the rest to time.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          There are two parades and two concerts, and a stamp that both post offices accept. The young people of Leipzig watch the fireworks over Hamburg on television, and some of them pack.
+        outcomeText: 'There are two parades and two concerts. Traffic between the two states becomes a little easier, and nothing else changes. The young people of Leipzig watch the celebrations in Hamburg on television and compare. Many of them pack their bags and find a way to the West.'
         effects: { DDR.stability: -6, relations.DDR:DEU: 3 }
         setFlags: [two_germanys_carry_on]

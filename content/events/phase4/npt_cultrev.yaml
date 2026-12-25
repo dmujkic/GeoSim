@@ -88,12 +88,11 @@ events:
         effects: { world.nuclearRisk: 4, world.tension: 3, relations.SUN:USA: -8 }
         setFlags: [nuclear_nato]
       - id: date_for_ourselves
-        label: 'Sign, with a date for ourselves'
+        label: 'Sign, and promise to disarm by a fixed year'
         description: 'Accept what several states without the bomb demand: those who have it give a year by which they will have fewer.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the treaty of 1968 promised only talks "in good faith", and named no year.'
-        outcomeText: >-
-          The year in the treaty is 1980. Moscow signs it, because it is far away. In New Delhi they read the sentence several times and put the pen down again, but they do not lock it up. In the Pentagon a general frames the page, as a joke. It hangs in his office.
+        outcomeText: 'The year in the treaty is 1980. Moscow signs, because it is far away. In New Delhi they welcome the promise, but wait to see whether it is kept before they sign. In the Pentagon few believe in the date. But from now on every country without the bomb can ask Washington and Moscow how far they have got.'
         effects: { world.nuclearRisk: -6, world.tension: -2, relations.SUN:USA: 5, relations.IND:USA: 8, USA.military: -2, USA.stability: -2 }
         setFlags: [npt_with_a_date, npt_signed]
 
@@ -174,8 +173,7 @@ events:
         description: 'Become chairman for life without power, and leave the government to Liu Shaoqi and Deng Xiaoping.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Mao had already handed over the presidency to Liu in 1959, but he kept the party, and in 1966 he turned on Liu.'
-        outcomeText: >-
-          Mao swims across the Yangtze, and the whole country watches. Then he moves into a house by a lake, where ministers visit him on Sundays and are lectured. On Mondays they do something else. Now and then a poem appears in the newspaper, and Beijing is nervous for a week.
+        outcomeText: 'Mao swims across the Yangtze, and the whole country watches. Then he moves into a house by a lake, where ministers visit him, listen to his advice and seldom follow it. The schools stay open, and the officials keep their posts. Now and then he publishes a poem, and Beijing worries for a week that he wants to come back.'
         effects: { CHN.stability: 3, CHN.economy: 4, CHN.freedom: 1, relations.CHN:SUN: 2 }
         setFlags: [mao_by_the_lake, china_rectification]
 

@@ -243,8 +243,7 @@ events:
         description: 'Give the trade missions in the East more people and more credit, sell pipes and lathes, and say nothing about borders.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a policy for 1970; Brandt too hoped that contact would change the East, but he signed the treaties as well.'
-        outcomeText: >-
-          The missions have no brass plates, and everyone knows where they are. The lathes run in Łódź and Brno. In Warsaw the Prime Minister is polite and points at the map on the wall every time. The Germans admire the frame.
+        outcomeText: 'West German machines run in Łódź and Brno, and both sides earn from it. But in Warsaw the Prime Minister brings up the border at every meeting. As long as Bonn does not recognise it, there are no embassies, and families divided between East and West can visit each other only rarely.'
         effects: { world.tension: -2, DEU.economy: 3, POL.economy: 2, relations.DEU:SUN: 5, relations.DEU:POL: 4 }
         setFlags: [bonn_lathes_first]
 

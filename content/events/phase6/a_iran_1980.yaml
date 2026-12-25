@@ -201,8 +201,7 @@ events:
         description: 'Demand in the Security Council that Iraq withdraw behind the border, whatever America thinks of Tehran.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the Council called on both sides to stop, and did not ask Iraq to go back.'
-        outcomeText: >-
-          The resolution is passed with three abstentions. It says the word aggression, and Iraq's ambassador leaves the hall. The war goes on, and people die in it by the thousand. The Saudis get their radar planes later than they had asked. In Tehran the newspapers do not know how to print that the Great Satan has defended them. They print it on page four.
+        outcomeText: 'The resolution is passed with three abstentions. It calls the invasion aggression, and Iraq''s ambassador leaves the hall. No sanctions follow. The war goes on, and people die in it by the thousand. The Saudis get their radar planes later than they had asked. In Tehran the newspapers mention only briefly that America has taken Iran''s side in the Council.'
         effects: { world.tension: 1, IRN.stability: -4, IRN.economy: -5, IRQ.economy: -6, relations.IRN:IRQ: -30, relations.IRQ:USA: -15, relations.IRN:USA: 6, USA.stability: -3 }
         setFlags: [iraq_named_aggressor]
         startWar: { id: iran_iraq_war, sides: [[IRQ], [IRN]], casualties: 100000 }

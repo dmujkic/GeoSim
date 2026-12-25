@@ -93,8 +93,7 @@ events:
         description: 'Proclaim the state within the lines that the United Nations drew in November, and say so in the text.'
         plausibility: real
         plausibilityNote: 'The provisional government discussed it and decided by five votes to four not to name any borders.'
-        outcomeText: >-
-          The sentence is read aloud on the radio, and it helps in Washington. It does not help on the ground: the Arab armies invade the next day, and hundreds of thousands of Palestinian Arabs flee or are driven from their homes in the war that follows. When it ends, the front runs somewhere else. The sentence is still there.
+        outcomeText: 'The sentence is read aloud on the radio, and it helps in Washington. It does not stop the war: the Arab armies invade the next day, and hundreds of thousands of Palestinian Arabs flee or are driven from their homes in the war that follows. When it ends, Israel''s army stands well beyond the lines that the declaration named, and Israel is asked which of the two counts.'
         effects: { ISR.stability: 6, ISR.military: 18, ISR.freedom: 20, EGY.stability: -5, relations.ISR:USA: 10, world.tension: 3, world.decolonization: 4 }
         setFlags: [israel_borders_named, israel_founded]
         later: [{ in: 9m, endWar: arab_israeli_war_1948, setFlags: [israel_armistice], effects: { world.tension: -2 } }]

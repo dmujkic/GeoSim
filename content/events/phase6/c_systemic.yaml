@@ -5,7 +5,7 @@ events:
     decider: USA
     requires: { all: [{ not: { flag: atom_under_control } }, { var: world.nuclearRisk, gte: 38 }] }
     location: { country: USA, point: [-77.04, 38.9] }
-    title: Hair trigger
+    title: 'One mistake away from war'
     summary: In this world the risk of nuclear war has climbed far beyond its level in real history. Both sides fear a surprise attack.
     context:
       whyNow: >-
@@ -49,8 +49,7 @@ events:
         description: 'Soviet and American officers work in one room, and tell each other day and night what their radar shows.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a shared room; centres that were linked by wire were agreed in 1987.'
-        outcomeText: >-
-          The room is in Geneva, without windows. The first night a flock of geese is reported, the second a weather balloon, and the third nothing. In both capitals people suspect that their own men have become too friendly.
+        outcomeText: 'The room is in Geneva. In its first weeks the radars report a flock of birds and a weather balloon as possible attacks, and each time the officers clear it up within minutes. In both capitals some people suspect that their own men have become too friendly. But the danger of a war by mistake falls.'
         effects: { world.nuclearRisk: -7, world.tension: -3, USA.stability: -2, relations.SUN:USA: 5 }
         setFlags: [crisis_room_geneva]
 
@@ -100,8 +99,7 @@ events:
         description: 'Leave the critics alone, and put ministers, shop directors and their relatives on trial.'
         plausibility: speculative
         plausibilityNote: 'Speculative as the answer to this crisis; from 1982 on Yuri Andropov did begin such trials.'
-        outcomeText: >-
-          The head of Moscow's best food shop is arrested, and people queue to read the newspaper. The shops are not fuller, but the state has been seen to look for somebody at the top. Everyone who has a son-in-law sleeps badly.
+        outcomeText: 'The head of Moscow''s best food shop is arrested, and people queue to read the newspaper. The shops are not fuller, but people have seen that the powerful can be punished too. Many officials have given posts to their relatives, and they now fear that they will be next.'
         effects: { SUN.stability: 4, SUN.economy: -1, SUN.freedom: 0, world.tension: 0 }
         setFlags: [soviet_thieves_tried]
 
@@ -164,8 +162,7 @@ events:
         description: 'Borrow money, and put a million people to work on bridges, railways and water pipes.'
         plausibility: speculative
         plausibilityNote: 'Speculative; it follows the example of the public works of the 1930s.'
-        outcomeText: >-
-          In Ohio a bridge is opened that had been closed for nine years. The trains between Boston and Washington arrive when it says so on the board, and people photograph the board. The debts are large. But one can stand on them.
+        outcomeText: 'In Ohio a bridge is opened that had been closed for nine years. The trains between Boston and Washington run on time again. A million people have work, and their wages keep shops open as well. The debts are large, and Congress argues about who will pay them.'
         effects: { USA.stability: 4, USA.economy: -2, USA.military: -3, world.tension: 0 }
         setFlags: [us_built_1980s]
 

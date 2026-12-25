@@ -114,8 +114,7 @@ events:
         description: 'Ask Congress for food, clothes and medicine only.'
         plausibility: real
         plausibilityNote: 'In 1985 Congress did vote money for the Contras that was limited to such help.'
-        outcomeText: >-
-          Congress votes for boots. It turns out that one can march to a village in boots, and burn it. The accountants write down every pair. In Managua the government buys Soviet helicopters. Everybody in Washington has kept within the law, and in the mountains the war has become a little smaller.
+        outcomeText: 'Congress votes for boots, blankets and medicine, and accountants check every delivery. The Contras go on raiding villages with the weapons they already have. The Sandinista government buys Soviet helicopters. Everybody in Washington has kept within the law, and in the mountains the war has become a little smaller.'
         effects: { world.tension: 0, USA.stability: -1 }
         setFlags: [contras_boots_only]
 

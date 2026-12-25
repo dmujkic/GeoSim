@@ -57,8 +57,8 @@ events:
         effects: { SUN.freedom: 5, SUN.stability: -3, world.tension: -4, relations.SUN:USA: 5 }
         setFlags: [soviet_thaw, khrushchev_leader]
       - id: beria_rule
-        label: Beria takes power
-        description: Let the security chief, who controls the police, make himself Stalin's successor.
+        label: 'Let Beria take power'
+        description: 'The security chief controls the police and the prisons. Accept him as Stalin''s sole successor.'
         proposedBy: Lavrentiy Beria
         plausibility: real
         plausibilityNote: Beria's rivals feared exactly this; Anastas Mikoyan said of him, "He's off to take power."

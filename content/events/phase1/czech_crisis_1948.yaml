@@ -73,7 +73,7 @@ events:
               Czechoslovakia's democracy ends. Congress cuts off the Marshall aid that had begun to reach Prague.
             effects: { CSK.economy: -3, relations.SUN:USA: -2 }
       - id: face_elections
-        label: Accept the resignations' challenge and fight the May election
+        label: 'Let the government fall and fight the May election'
         description: Let Beneš form a caretaker government and campaign for the elections due in May.
         plausibility: real
         plausibilityNote: >-
@@ -155,12 +155,11 @@ events:
         setFlags: [czech_elections]
         setCountry: { CSK: { alignment: nonaligned } }
       - id: share_the_police
-        label: 'Share the police'
-        description: 'Stay in the government, and give up the one ministry that everybody is afraid of.'
+        label: 'Give up control of the police'
+        description: 'Stay in the government, and hand the ministry of the interior, which commands the police, to somebody from no party.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the quarrel over the police brought the government down in February 1948.'
-        outcomeText: >-
-          Gottwald hands the ministry of the interior to a general who belongs to no party. In Moscow they ask him whether he is ill. In May his Communists lose seats, and count them twice. The trucks with American machines arrive in Plzeň, and the general has a number of microphones taken out of the ministry's walls.
+        outcomeText: 'Gottwald hands the ministry of the interior to a general who belongs to no party. Moscow is angry with him. In May his Communists lose seats, but stay in the government. American machines arrive in Plzeň. The general has hidden microphones removed from the ministry''s walls, and Czechoslovakia''s other parties can work without fear of arrest.'
         effects: { CSK.freedom: 3, CSK.economy: 4, CSK.stability: 2, CSK.alignmentStrength: -10, relations.CSK:SUN: -8 }
         setFlags: [czech_shared_police, czech_elections]
         setCountry: { CSK: { alignment: nonaligned } }

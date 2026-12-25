@@ -94,8 +94,7 @@ events:
         description: 'Meet every demand that costs money, and none that gives up the party''s control.'
         plausibility: real
         plausibilityNote: 'The first offers to the strikers were of this kind, and a raise in pay nearly ended the strike in August.'
-        outcomeText: >-
-          The wages rise by a fifth, and the sausage is back for three weeks. In two shipyards they go to work, and in the third they do not. The electrician Lech Wałęsa is dismissed again. His committee now meets in a church, where the party has no members, and the money for the sausage is printed at night.
+        outcomeText: 'The wages rise by a fifth, and for three weeks there is meat in the shops again. In two shipyards they go back to work, and in the third they do not. The electrician Lech Wałęsa is dismissed again, and his committee now meets in a church. The state has printed the money for the wages, and soon prices rise and the shops are empty again.'
         effects: { POL.stability: -4, POL.economy: -6, POL.freedom: 1, relations.POL:SUN: -2 }
         setFlags: [poland_paid_not_freed]
 
@@ -194,8 +193,7 @@ events:
         description: 'Ask parliament and Solidarity for a truce, and let both distribute the scarce food together.'
         plausibility: speculative
         plausibilityNote: 'Speculative in December; earlier in the year Jaruzelski had asked for three months without strikes, and they had not lasted.'
-        outcomeText: >-
-          The union's leaders quarrel all night and then agree, by a few votes. Soldiers and strikers unload potatoes from the same wagons. In March the ninety days are over, and the potatoes too. Moscow has begun to call the general by his surname only. But nobody has fired. In April the talks begin again, with the same people and fewer potatoes.
+        outcomeText: 'The union''s leaders quarrel all night and then agree, by a few votes. Soldiers and strikers unload potatoes from the same wagons, and nobody starves that winter. Moscow is angry with the general and makes him feel it, but it does not send troops. In March the ninety days are over without a shot. In April the talks begin again, and the shortages are as bad as before.'
         effects: { POL.stability: -4, POL.economy: -2, POL.freedom: 2, world.tension: 2, relations.POL:SUN: -10 }
         setFlags: [poland_winter_truce]
 

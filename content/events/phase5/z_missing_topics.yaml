@@ -6,7 +6,7 @@ events:
     location: { point: [-9.14, 38.71] }
     decider: USA
     requires: { flag: nato_founded }
-    title: 'Carnations in Lisbon'
+    title: 'Portugal moves to the left'
     summary: >-
       A year after the revolution Portugal is moving to the left. After a failed coup by the right, banks
       have been nationalised, and Communists sit in the government of a NATO country. President Ford must
@@ -81,10 +81,7 @@ events:
         description: 'He has fled to Spain, and offers to come back if somebody pays for his troops.'
         plausibility: speculative
         plausibilityNote: 'Spínola did lead a right-wing movement from exile; Washington did not back it.'
-        outcomeText: >-
-          In May the lorries cross the border. It takes a week. More than a thousand people are dead,
-          most of them in the farming country of the south. The general governs with emergency laws and
-          thanks his friends in public. In Western Europe students carry carnations.
+        outcomeText: 'In May the lorries cross the border. It takes a week. More than a thousand people are dead, most of them in the farming country of the south. The general governs with emergency laws and thanks his friends in public. In Western Europe students march with carnations, the flower of the Portuguese revolution, against America.'
         effects: { USA.stability: -4, relations.FRA:USA: -10, relations.DEU:USA: -8, relations.GBR:USA: -5, relations.SUN:USA: -5, world.tension: 3 }
         setFlags: [portugal_generals_back]
 
@@ -93,7 +90,7 @@ events:
     window: { from: 1976-06, to: 1976-06 }
     location: { point: [-70.65, -33.45] }
     decider: USA
-    title: 'A talk in Santiago'
+    title: 'The disappeared in Argentina'
     summary: >-
       Argentina's military took power in March, and every night people disappear. Its foreign minister meets
       Henry Kissinger in Santiago and wants to know what Washington thinks of it. What should Kissinger tell
@@ -267,7 +264,7 @@ events:
     location: { point: [104.92, 11.56] }
     decider: VNM
     requires: { any: [{ flag: vietnam_unified }, { flag: vietnam_united_communist }] }
-    title: 'The neighbour'
+    title: 'Vietnam and the Khmer Rouge'
     summary: >-
       In Cambodia the Khmer Rouge have driven people out of the cities, and more than a million have been
       murdered or have starved. They have also attacked Vietnam and killed thousands of villagers. Lê Duẩn
@@ -346,7 +343,7 @@ events:
     location: { country: VNM, point: [106.76, 21.85] }
     decider: CHN
     requires: { all: [{ not: { flag: cambodia_invaded_1978 } }, { any: [{ flag: vietnam_unified }, { flag: vietnam_united_communist }] }, { not: { all: [{ flag: moscow_beijing_allied }, { not: { flag: sino_soviet_frost } }] } }] }
-    title: 'The people at the Friendship Pass'
+    title: 'Refugees from Vietnam'
     summary: >-
       Vietnam's army did not march to Phnom Penh in your world. But the Chinese minority is leaving Vietnam. More than 170,000 people have crossed the border into China, and tens of thousands have fled by sea in fishing boats. Beijing says that they are being driven out, and Hanoi says that China is luring them away. Deng Xiaoping must decide what China does.
     inYourWorld:
@@ -405,10 +402,6 @@ events:
         description: 'Discuss the border, the islands, the minority and the treaty with Moscow at one table, without conditions.'
         plausibility: speculative
         plausibilityNote: 'Speculative; talks between the two broke down in 1978.'
-        outcomeText: >-
-          They talk for seven months in a railway carriage on the border, with one door on each side.
-          Vietnam lets the Chinese stay who want to. China gives back two of the Paracel Islands, which are
-          under water half of the time. The Russians get no more than one harbour. The fishermen of both sides find out
-          last, and go on shooting for a while.
+        outcomeText: 'They talk for seven months in a railway carriage on the border. Vietnam lets the Chinese stay who want to. China gives back two of the Paracel Islands, which are under water half of the time. Hanoi promises not to give the Russians more than one harbour. The fishermen of both sides hear of the agreement last, and there are shots at sea for a while longer.'
         effects: { CHN.stability: -2, VNM.stability: 3, VNM.economy: 2, relations.CHN:VNM: 22, relations.CHN:SUN: 2, world.tension: -3 }
         setFlags: [china_vietnam_border_1979]

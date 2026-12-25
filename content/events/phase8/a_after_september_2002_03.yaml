@@ -132,14 +132,13 @@ events:
         effects: { USA.economy: 4, USA.stability: 1 }
         setFlags: [america_taxes_2002]
       - id: shield
-        label: Build the shield
+        label: 'Build a missile shield'
         description: Build missile defences, whatever the others say, and put interceptors in Alaska.
         requires: { not: { flag: atom_under_control } }
         unavailableNote: 'In your world nobody has a warhead that it could stop.'
         plausibility: speculative
         plausibilityNote: Speculative in this world; the real government left the treaty that limited missile defences in 2002.
-        outcomeText: >-
-          The first interceptor hits its target, which had been told where to fly. The third hits one that had not. Moscow and Beijing order more missiles. Tokyo and Warsaw ask whether they may stand under it too.
+        outcomeText: 'The first interceptor hits its target in a test for which the path was known. The third hits one whose path was not. Moscow and Beijing order more missiles, so that some would still get through. Tokyo and Warsaw ask whether they can be protected too. The surplus is gone.'
         effects: { USA.military: 3, USA.economy: -2, relations.SUN:USA: -15, relations.CHN:USA: -10, world.nuclearRisk: 5, world.tension: 3, USA.stability: 2, relations.JPN:USA: 4, relations.POL:USA: 4 }
         setFlags: [america_shield_2002]
 
@@ -222,9 +221,8 @@ events:
     location: { country: IND, point: [77.21, 28.61] }
     decider: IND
     requires: { not: { flag: india_partitioned } }
-    title: The largest democracy asks for its seat
-    summary: >-
-      In your world India was never divided. One in five people on earth is its citizen, and it has no permanent seat in the Security Council. Delhi must decide how hard to knock.
+    title: 'India asks for a permanent seat'
+    summary: 'In your world India was never divided. One in five people on earth is its citizen, and it has no permanent seat in the Security Council. Delhi must decide how hard to press for one.'
     inYourWorld:
       - if: { flag: one_india_bomb }
         text: 'India has had the bomb since 1998. Its neighbours count it, and so do those who want India to have the seat.'
@@ -269,8 +267,7 @@ events:
         description: Hold back soldiers and money from the UN's missions until the Council is reformed.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The missions in Africa miss the Indian battalions within a month. The five express their understanding. China lets it be known that it understands least of all.
+        outcomeText: 'The missions in Africa miss the Indian battalions within a month, and in two countries fighting begins again. The five permanent members say that they understand India''s wish, and promise to discuss it. China is the most firmly against it. The seat does not come.'
         effects: { IND.stability: 1, relations.CHN:IND: -12, relations.IND:USA: -5, world.tension: 2 }
         setFlags: [india_seat_demanded]
       - id: lead_the_south
@@ -278,8 +275,7 @@ events:
         description: Invite Brazil, South Africa, Indonesia and Nigeria to meet every year, and let the Council come to them.
         plausibility: speculative
         plausibilityNote: Speculative; Brazil, Russia, India and China began to hold summits of this kind in 2009.
-        outcomeText: >-
-          The first meeting is about cotton and is reported nowhere. At the third one two of the permanent five ask whether they might send an observer.
+        outcomeText: 'The first meeting is about the price of cotton, and hardly any newspaper reports it. But the five countries begin to vote together, and others follow them. At the third meeting two of the permanent members of the Security Council ask whether they may send an observer.'
         effects: { IND.stability: 2, IND.economy: 2, relations.IND:ZAF: 20, world.decolonization: 2 }
         setFlags: [india_southern_table]
       - id: wait
@@ -361,8 +357,7 @@ events:
         description: Stop ships, freeze bank accounts, and wait for the government to fall.
         plausibility: speculative
         plausibilityNote: Speculative as the only policy; North Korean money in a bank in Macau was later frozen.
-        outcomeText: >-
-          The ships are stopped and the lights go out in Pyongyang, except in some windows. The government does not fall. In the winter thousands cross the frozen river into China, and in the spring there is an earthquake that is not one.
+        outcomeText: 'The ships are stopped and the lights go out in Pyongyang, except in the houses of the leaders. The government does not fall. In the winter thousands cross the frozen river into China to escape hunger. In the spring instruments abroad record a tremor: North Korea has tested a bomb.'
         effects: { PRK.economy: -4, PRK.stability: -5, relations.PRK:USA: -25, relations.CHN:USA: -8, world.nuclearRisk: 8, world.tension: 2 }
         setFlags: [korea_squeezed]
 
@@ -412,8 +407,7 @@ events:
         description: Trade oil, food and a promise not to attack for inspectors in the mountains.
         plausibility: speculative
         plausibilityNote: Speculative; it resembles the real deal of 1994.
-        outcomeText: >-
-          It takes a year and costs more than it would have in 1994. The inspectors are shown seven of the mountains. They write in their report that there is a door behind the last wall, and that they were asked not to knock.
+        outcomeText: 'It takes a year and costs more than it would have in 1994. The inspectors are shown seven sites in the mountains. At the last one they find a locked door and are not allowed to open it. They write that in their report. The oil is delivered all the same, because nobody wants to begin again.'
         effects: { PRK.economy: 3, PRK.stability: 2, relations.PRK:USA: 20, relations.KOR:PRK: 10, world.nuclearRisk: -4, world.tension: -3 }
         setFlags: [korea_direct_deal]
       - id: let_seoul
@@ -426,12 +420,11 @@ events:
         effects: { PRK.economy: 4, KOR.stability: 1, relations.KOR:PRK: 20, relations.KOR:USA: -3, world.tension: -2 }
         setFlags: [korea_sunshine]
       - id: more_pressure
-        label: Tighten the ring
+        label: 'Cut off trade and threaten its partners'
         description: Stop the ships, and make every neighbour choose a side.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The ships are stopped. China chooses neither side, which is a choice. In the spring instruments in four countries record an earthquake of a kind that does not occur in nature.
+        outcomeText: 'The ships are stopped. China refuses to choose a side, and goes on letting lorries across the river. In the North food becomes scarcer. In the spring instruments in four countries record a tremor that was not an earthquake: North Korea has tested a bomb.'
         effects: { PRK.economy: -5, PRK.stability: -4, relations.PRK:USA: -15, relations.CHN:USA: -8, world.nuclearRisk: 7, world.tension: 3 }
         setFlags: [korea_squeezed]
 

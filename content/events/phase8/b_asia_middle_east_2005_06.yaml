@@ -202,32 +202,29 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: money
-        label: Pay for something that works
-        description: Leave the great questions, and build a harbour, a power station and a university that everybody can use.
+        label: 'Pay for a harbour, a power station and a university'
+        description: 'Leave borders and Jerusalem aside, and build things that both sides can use.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The university opens with nine hundred students and three languages. In the canteen they sit by language. In the laboratory they cannot, because there are only twelve microscopes.
+        outcomeText: 'The harbour brings work, and the power station keeps the lights on for both sides. The university opens with nine hundred students and three languages. In the canteen they sit in separate groups, and in the laboratory they have to work together. Borders and Jerusalem are as disputed as before.'
         effects: { relations.EGY:USA: 5, world.tension: -1 }
         setFlags: [holy_land_harbour]
       - id: look_away
-        label: Say that it is not America's quarrel
-        description: Call the envoys home, and let the region find out what it wants.
+        label: 'Call the envoys home'
+        description: 'Say that it is not America''s quarrel, and let the region find its own way.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The envoys come home with good carpets. For a year nothing happens, and people in Washington call it a policy. Then a bus and a mosque burn in the same week, and there is nobody left to send.
+        outcomeText: 'For a year nothing happens, and in Washington they call it a success. Then a bus and a mosque burn in the same week, and dozens of people die. America has nobody left there whom both sides know, and it takes months before anyone can mediate again.'
         effects: { relations.ISR:USA: -8, relations.EGY:USA: -8, world.tension: 2 }
         setFlags: [holy_land_abandoned]
       - id: saudi_page
-        label: Take up the Saudi page
-        description: Offer the region a trade of all the land for all the recognition, and invite everybody.
+        label: 'Support the Saudi peace plan'
+        description: 'Israel gives up the land it occupies, and all Arab states recognise it. Invite everybody to talk about that.'
         requires: { all: [{ flag: israel_founded }, { flag: territories_occupied_1967 }] }
         unavailableNote: The plan trades recognition for land taken in a war in 1967. In your world nobody took it.
         plausibility: speculative
         plausibilityNote: Speculative; the real plan of 2002 offered Israel normal relations with the Arab states in return for the land of 1967.
-        outcomeText: >-
-          Twenty-two foreign ministers come, and it takes a morning to seat them. Nothing is signed. But an Israeli and a Saudi are photographed looking at the same map, and both deny it only halfway.
+        outcomeText: 'Twenty-two foreign ministers come. Nothing is signed. But for the first time an Israeli and a Saudi minister are photographed over the same map, and neither side leaves the talks. The hardest points, Jerusalem and the refugees, are handed to working groups.'
         effects: { relations.ISR:USA: -3, relations.EGY:USA: 12, world.tension: -3 }
         setFlags: [holy_land_saudi_page]
   - id: lebanon_2006
@@ -429,8 +426,7 @@ events:
         description: 'Deliver what the letter asks for, and ask for one more inspection each time.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The oil goes north, and a door is opened that had been painted over. Behind it is another door. A newspaper in Seoul calls it the most expensive tour of a cellar in history, and has no better idea.
+        outcomeText: 'The oil goes north, and the inspectors are shown one more building, and then a closed door behind it. Each step costs another shipment. A newspaper in Seoul calls it blackmail, and has no better idea. The weapons are not given up, but the border stays quiet.'
         effects: { PRK.economy: 4, KOR.stability: -2, relations.KOR:PRK: 12, world.nuclearRisk: -3, world.tension: -2 }
         setFlags: [seoul_paid_2006]
       - id: people_first

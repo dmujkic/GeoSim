@@ -7,7 +7,7 @@ events:
     location: { country: GBR, point: [-0.13, 51.51] }
     decider: GBR
     requires: { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }
-    title: 'The watch on the Rhine'
+    title: 'British troops on the Rhine'
     summary: >-
       Fifty-five thousand British soldiers have stood in West Germany since the war, and no treaty says for how long. The pound is weak again. The Chancellor of the Exchequer asks what they are for,
       and whether anyone would notice if they went home.
@@ -49,24 +49,18 @@ events:
         description: 'Two divisions leave by Christmas, and the rest by next summer.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history London made the Rhine army smaller to save money, and never brought all of it home.'
-        outcomeText: >-
-          The bands play, and in Celle and Osnabrück thousands of marriages have to decide where they live.
-          The pound recovers, and the Bank of England sleeps. Moscow praises the step, and moves nothing. In Bonn the budget
-          for defence passes without a debate for the first time.
+        outcomeText: 'The bands play, and in Celle and Osnabrück thousands of couples, British and German, have to decide in which country they will live. The pound recovers. Moscow praises the step, and withdraws nobody. In Bonn they no longer feel safe, and parliament votes for more money for defence without a debate.'
         effects: { GBR.economy: 5, GBR.stability: 1, GBR.military: -4, DEU.military: 5, DEU.stability: -4, relations.DEU:GBR: -12, relations.GBR:SUN: 5, world.tension: 0 }
         setFlags: [british_left_the_rhine]
         branches:
           - if: { flag: france_blocks_german_army }
-            outcomeText: 'The bands play, and in Celle and Osnabrück thousands of marriages have to decide where they live. The pound recovers. Moscow praises the step, and moves nothing. In Bonn the parliament votes for an army of its own, and does not ask Paris.'
+            outcomeText: 'The bands play, and in Celle and Osnabrück thousands of couples, British and German, have to decide in which country they will live. The pound recovers. Moscow praises the step, and withdraws nobody. In Bonn the parliament votes for an army of its own, and does not ask Paris.'
       - id: send_the_bill
         label: 'Make West Germany pay for the troops'
         description: 'They stay as long as Bonn covers the whole cost.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          Bonn pays, and wishes to see the receipts. An official from the Rhineland finds out how much
-          marmalade a regiment eats. The soldiers stay. At the next conference the British delegate speaks a
-          little more softly, and his German colleague a little less so.
+        outcomeText: 'Bonn pays, and checks every item. The soldiers stay, and the pound has one burden less. But Britain is now paid for its protection, and both sides know it. At the next conference the West Germans expect to be heard, and the British find it harder to refuse them.'
         effects: { GBR.economy: 3, DEU.economy: -3, DEU.stability: 1, relations.DEU:GBR: -3, GBR.stability: -1 }
         setFlags: [bonn_paid_for_the_watch]
       - id: one_army
@@ -74,17 +68,14 @@ events:
         description: 'British, French, Dutch and German divisions serve under one general, who changes every two years.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history a common European army failed in the French parliament in 1954.'
-        outcomeText: >-
-          The first general is a Dutchman, because nobody has anything against him. The orders are given in
-          English and complained about in four languages. It takes three years until the radios fit
-          together. After that Moscow's maps have a new sign on them, and it is one sign and not four.
+        outcomeText: 'The first general is a Dutchman, because no large country will serve under another. It takes three years until the four armies can use each other''s radios and ammunition. Britain saves money, and has to ask its partners before it moves its own divisions. Moscow''s planners now have to reckon with one army in Western Europe, not four.'
         effects: { GBR.economy: -3, FRA.economy: -2, DEU.military: 4, FRA.military: 2, relations.DEU:GBR: 10, relations.DEU:FRA: 8, relations.GBR:SUN: -8, relations.DEU:SUN: -8, world.tension: 3, DEU.stability: 3 }
         setFlags: [western_army_1966]
         branches:
           - if: { flag: france_blocks_german_army }
-            outcomeText: 'The first general is a Dutchman, because nobody has anything against him. The first Germans in uniform since the war report to him, and Paris consents because he is not one of them. It takes three years until the radios fit together. After that Moscow''s maps have a new sign on them.'
+            outcomeText: 'The first general is a Dutchman, because no large country will serve under another. The first Germans in uniform since the war report to him, and Paris consents because he is not one of them. It takes three years until the armies can use each other''s radios and ammunition. Moscow''s planners now have to reckon with one army in Western Europe.'
           - if: { flag: edc_ratified }
-            outcomeText: 'The British divisions come under the European command, and a British general is its next commander. The orders are given in English from now on and complained about in five languages. It takes three years until the radios fit together. After that Moscow''s maps have a new sign on them, and it is one sign and not two.'
+            outcomeText: 'The British divisions come under the European command, and a British general is its next commander. It takes three years until all the armies can use each other''s radios and ammunition. Britain has to ask its partners before it moves its own divisions. Moscow''s planners now have to reckon with one army in Western Europe, not two.'
   - id: korea_south_1965
     slot: korea_1965
     type: variant
@@ -170,7 +161,7 @@ events:
     location: { country: USA, point: [-77.04, 38.9] }
     decider: USA
     requires: { flag: european_bomb_1957 }
-    title: 'Too many fingers'
+    title: 'Europe''s shared bomb and the treaty'
     summary: >-
       In your world three European states own a nuclear bomb together. Now a treaty is on the table that is
       to stop the spread of such weapons. Moscow will sign only if no German has a say in one. Paris says
@@ -211,10 +202,7 @@ events:
         description: 'Name six nuclear powers in the treaty, and call the sixth one Europe.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          Moscow leaves the room twice and signs on the third day, with a footnote that is longer than the
-          article. India reads the footnote and does not sign. Europe has a seat now that it does not know
-          how to fill. The three send three men, and they take turns with one name plate.
+        outcomeText: 'Moscow leaves the room twice and signs on the third day, with a footnote that forbids a purely German bomb. India says that the treaty makes room for the friends of the powerful, and does not sign. Europe now has one seat for three countries, and they must agree on every vote before they can use it.'
         effects: { world.nuclearRisk: -2, world.tension: 1, relations.SUN:USA: 1, relations.FRA:USA: 10, relations.DEU:USA: 8, relations.IND:USA: -5 }
         setFlags: [npt_signed, npt_sixth_power]
       - id: ask_them_to_stop
@@ -222,8 +210,7 @@ events:
         description: 'Offer West Germany and Italy an American guarantee in return, and let France keep its laboratory.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          Rome agrees at once, and Bonn after an election that is fought about nothing else. Paris keeps the laboratory and all the drawings, and does not forgive Washington. Moscow signs with a broad pen. West Germany has an American guarantee now and no say in anything that explodes.
+        outcomeText: 'Rome agrees at once, and Bonn after an election that is fought about nothing else. Paris keeps the laboratory and all the drawings, and does not forgive Washington. Moscow signs with satisfaction. West Germany has an American guarantee now, and no say in when nuclear weapons are used.'
         effects: { world.nuclearRisk: -5, world.tension: -2, DEU.military: -4, DEU.stability: -3, ITA.military: -2, FRA.military: 2, relations.SUN:USA: 8, relations.FRA:USA: -8, relations.DEU:USA: 3, relations.DEU:SUN: 8, USA.stability: -1 }
         setFlags: [npt_signed, european_bomb_dissolved]
         setCountry: { DEU: { nuclear: false }, ITA: { nuclear: false } }
@@ -232,7 +219,6 @@ events:
         description: 'Do not offend Paris, Bonn and Rome, and wait until somebody has a better idea.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The draft goes back into the drawer. Paris, Bonn and Rome thank Washington for having asked nothing. In the following years Stockholm, Cairo and Tokyo order textbooks, and not all of them build something. In 1974 a shorter treaty is signed after all, by those who had had no bomb in mind anyway.
+        outcomeText: 'The draft is put away. Paris, Bonn and Rome are grateful. In the following years Stockholm, Cairo and Tokyo begin research on nuclear weapons, and some of them stop short of a bomb. In 1974 a shorter treaty is signed after all, but mostly by countries that had never wanted one.'
         effects: { world.nuclearRisk: 4, world.tension: 0, relations.SUN:USA: -5, relations.FRA:USA: 8, relations.DEU:USA: 6, USA.stability: 1 }
         setFlags: [npt_never_signed]

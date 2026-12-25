@@ -153,7 +153,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase8-fact-check.md." }
     options:
       - id: surge_with_date
-        label: More soldiers, and a date
+        label: 'Send more soldiers, but set a date'
         description: Send 30,000 more, and begin to bring them home after eighteen months.
         proposedBy: President Barack Obama
         historical: true
@@ -169,8 +169,7 @@ events:
         proposedBy: Vice President Joe Biden, who argued against sending more soldiers
         plausibility: real
         plausibilityNote: Biden argued inside the government against sending more soldiers. Giving up the villages and hunting only al-Qaeda goes further than our source.
-        outcomeText: >-
-          The outposts are given back one after another, with an inventory. Aircraft without pilots circle over the border day and night. In the capital life goes on. In the south there is a new judge, who has been there before.
+        outcomeText: 'The outposts are given back one after another. Drones circle over the border day and night, and kill al-Qaeda''s men and sometimes their neighbours. In the capital life goes on. In the villages of the south the Taliban return, and their judges decide again who is punished and who may go to school.'
         effects: { AFG.stability: -6, AFG.freedom: -4, USA.stability: 2, relations.PAK:USA: -8 }
         addCasualties: { afghanistan_war_2001: 18000 }
         setFlags: [afghan_small_force_2009]
@@ -233,8 +232,7 @@ events:
         description: 'Accept the letter''s list, send grain, and set up a mission that is not an embassy.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The list is correct in nine cases out of twelve. The room has two chairs, and the diplomat in it learns to wait. After a year girls may go to school until they are ten. It is called progress, by those who are not ten.
+        outcomeText: 'Nine of the twelve men on the list are found where the letter says. The mission is one room in which an American diplomat mostly waits. After a year girls may go to school until they are ten. The Taliban call it progress. The older girls stay at home.'
         effects: { AFG.stability: 3, AFG.economy: 3, USA.stability: 1, world.tension: -3 }
         setFlags: [taliban_office_2009]
       - id: schools_first
@@ -348,8 +346,7 @@ events:
         description: 'Offer deeper American cuts and more money, if China and India accept strict targets as well.'
         plausibility: speculative
         plausibilityNote: Speculative; the European Union and the island states wanted a binding treaty, and America's Congress had not passed a law of its own.
-        outcomeText: >-
-          The night becomes a day and another night. The interpreters are changed three times. In the end there is a treaty with targets, and with a clause that lets everyone leave. Congress takes four years to discuss it. In the meantime the factories in Ohio and Shandong have begun to count.
+        outcomeText: 'The conference goes on for another day and night. In the end there is a treaty with targets for all large countries, and with a clause that lets each of them leave. Congress takes four years to approve it. In the meantime factories in Ohio and Shandong have begun to measure what they emit, because they expect to pay for it.'
         effects: { USA.stability: -4, USA.economy: -2, CHN.economy: -2, relations.CHN:USA: 6, world.tension: -3 }
         setFlags: [climate_law_2009]
       - id: with_the_islands
@@ -357,8 +354,7 @@ events:
         description: 'Leave the small group of large countries, and let the whole conference vote on what the islands demand.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          It is the longest vote in the history of the conference. A hundred and thirty states agree on one and a half degrees. China and India do not. The delegate of Tuvalu weeps at the lectern, and then asks who will pay. It is a good question, and the hall is being swept.
+        outcomeText: 'It is the longest vote in the history of the conference. A hundred and thirty states agree on one and a half degrees. China and India do not, and without them the decision binds nobody who matters most. The delegate of Tuvalu weeps at the lectern, and then asks who will pay for the sea walls. Nobody has an answer that night.'
         effects: { relations.CHN:USA: -10, relations.IND:USA: -8, USA.stability: -1, world.tension: 1 }
         setFlags: [climate_islands_2009]
 
@@ -487,9 +483,8 @@ events:
     location: { point: [16.37, 48.21] }
     decider: USA
     requires: { all: [{ not: { flag: atom_under_control } }, { not: { flag: soviet_union_dissolved } }] }
-    title: Two folders in Vienna
-    summary: >-
-      The Cold War in your world is sixty-three years old. This spring the leaders of America and the Union meet in Vienna, and for once both of them are short of money. President Obama has two folders with him, a thick one and a thin one.
+    title: 'America and the Union talk in Vienna'
+    summary: 'The Cold War in your world is sixty-three years old. This spring the leaders of America and the Union meet in Vienna, and for once both of them are short of money. President Obama has two folders with him: a thin one with a short treaty on missiles, and a thick one about trade, free elections and open borders.'
     inYourWorld:
       - if: { flag: alarm_shared_2009 }
         text: >-
@@ -544,8 +539,7 @@ events:
         description: 'Build no new ones for ten years, and let the old ones go out of service together.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The agreement has two pages. It says what will not be done, which makes it easy to check. The two leaders eat cake, and are photographed eating it. The next morning both finance ministers sleep late.
+        outcomeText: 'The agreement has two pages. It says what will not be built, which is easy to check from space. Both finance ministers save billions, and the shipyards and missile factories lose orders. People in the Union can still not vote freely, and that is not mentioned.'
         effects: { relations.SUN:USA: 15, USA.economy: 2, SUN.economy: 3, world.nuclearRisk: -8, world.tension: -7 }
         setFlags: [union_truce_2010]
       - id: thick_folder
@@ -553,8 +547,7 @@ events:
         description: Offer trade, credit and an end to the arms race for free elections and open borders in the Union.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The Union's leader reads for an hour without a word. Then he asks for a pencil. A third of the pages survive. Within a year anyone in the Union may buy a ticket to anywhere, and has to show it to only one official.
+        outcomeText: 'The Union''s leader reads for an hour and then crosses out two thirds of it, free elections first of all. What remains is trade, credit and open borders. Within a year anyone in the Union may travel abroad without asking for permission. Hundreds of thousands go, and most of them come back with questions.'
         effects: { relations.SUN:USA: 10, SUN.freedom: 6, SUN.stability: -4, world.tension: -4, world.nuclearRisk: -3 }
         setFlags: [union_opened_2010]
       - id: no_folder
@@ -562,8 +555,7 @@ events:
         description: Shake hands, promise to meet again, and order the new missiles.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The communiqué speaks of a useful exchange. The missiles are ordered on both sides within a week of each other. The cake is given to the staff.
+        outcomeText: 'The communiqué speaks of a useful exchange. The missiles are ordered on both sides within a week of each other. In America the money is taken from schools and roads, and in the Union from pensions. The next meeting has no date.'
         effects: { relations.SUN:USA: -8, USA.economy: -2, SUN.economy: -4, world.nuclearRisk: 5, world.tension: 4 }
         setFlags: [union_race_2010]
 
@@ -654,9 +646,8 @@ events:
     location: { country: GRC, point: [23.73, 37.98] }
     decider: DEU
     requires: { not: { all: [{ flag: euro_agreed }, { flag: germany_unified }, { var: DEU.alignment, eq: west }] } }
-    title: Everybody's own money
-    summary: >-
-      In your world the states of Europe never gave up their own currencies. Since the banking crisis of 2008 Greece has printed drachmas day and night, and they are worth less every week. It owes most of its debts in German marks. A minister from Athens has come to ask the German banks and their government for time, and he has brought olives.
+    title: 'Greece owes its debts in marks'
+    summary: 'In your world the states of Europe never gave up their own currencies. Since the banking crisis of 2008 Greece has printed drachmas day and night, and they are worth less every week. It owes most of its debts in German marks, which become dearer all the time. A minister from Athens has come to ask the German banks and their government for time.'
     inYourWorld:
       - if: { flag: pound_let_down_1992 }
         text: 'In 1992 Britain let its pound fall and lived on it for years. The minister from Athens says that he is only doing what London did.'
@@ -712,8 +703,7 @@ events:
         description: Let Greece repay in its own money, and make good the banks at home.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The banks receive a railway wagon full of drachmas and do not know where to put it. The German taxpayer goes on holiday to Crete, where it is suddenly very cheap, and comes home in a better mood.
+        outcomeText: 'The German banks lose about half of what they had lent, and the German state helps them out. Greece can pay again. Its hotels fill up, because holidays there have become very cheap for Germans. Other countries with debts ask whether they may do the same.'
         effects: { GRC.economy: 5, GRC.stability: 6, DEU.economy: -2, relations.DEU:GRC: 20, world.tension: -2 }
         setFlags: [drachmas_accepted_2010]
       - id: harbour_for_debts
@@ -721,8 +711,7 @@ events:
         description: Cancel the debts for a long lease on the port of Piraeus.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The cranes are painted, and the ships are unloaded on time. The dockers strike for forty days against the new timetable, and then strike a deal with it. In the cafés people say that it is the second time the Germans have come for the harbour.
+        outcomeText: 'German managers take over the port, and the ships are unloaded faster. The dockers strike for forty days against the new timetable, and win back some of their free days. Greece owes less. But many Greeks remember the German occupation, and say that the Germans have come for the harbour again.'
         effects: { GRC.economy: 2, GRC.stability: -4, DEU.economy: 1, relations.DEU:GRC: -15 }
         setFlags: [piraeus_leased_2010]
       - id: common_money
@@ -747,7 +736,7 @@ events:
     location: { point: [-104.85, 38.74] }
     decider: USA
     requires: { all: [{ not: { flag: atom_under_control } }, { var: world.tension, gte: 80 }] }
-    title: Eleven minutes
+    title: 'A false alarm lasts eleven minutes'
     summary: >-
       For eleven minutes last night a screen in Colorado showed two hundred missiles that did not exist. Somebody had left a training tape in the machine. In a world as nervous as yours, President Obama has read the report twice. Now he wants to do something about it.
     context:
@@ -768,8 +757,7 @@ events:
         description: 'Send them the report on the false alarm as it is, and ask for theirs.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          For nine days there is no answer. Then two reports arrive, one of them forty pages long. It turns out that everybody has a drawer like this. The bombers are allowed to cool down, and the capitals agree on a telephone that is tested every morning.
+        outcomeText: 'For nine days there is no answer. Then two reports arrive, one of them forty pages long. The others have had false alarms as well, and have kept them secret. The bombers are taken off alert, and the capitals agree on a telephone line that is tested every morning.'
         effects: { world.tension: -7, world.nuclearRisk: -7, relations.SUN:USA: 8, relations.CHN:USA: 6 }
         setFlags: [alarm_shared_2009]
       - id: more_time
@@ -786,7 +774,6 @@ events:
         description: 'Replace the machines, and transfer the officer who reported it.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The new screens are very sharp. In the spring one of them shows a flock of geese, in great detail. In the autumn a satellite reports a launch, and the screens show within a minute that it is the sun on a cloud. Nobody outside the room hears of either.
+        outcomeText: 'The new equipment is better, but it is not perfect. In the autumn a satellite reports a launch, and the screens show within a minute that it was only sunlight on a cloud. Nobody outside the room hears of it. The missiles can still be launched within minutes, and other countries still use old machines.'
         effects: { world.tension: 1, world.nuclearRisk: -2, USA.military: 2, USA.economy: -2 }
         setFlags: [alarm_hidden_2009]

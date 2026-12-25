@@ -7,7 +7,7 @@ events:
     location: { country: POL, point: [21.01, 52.23] }
     decider: POL
     requires: { all: [{ not: { flag: nato_founded } }, { flag: soviet_union_dissolved }, { var: POL.government, eq: democracy }] }
-    title: 'A club that does not exist'
+    title: 'Who will protect Poland?'
     summary: >-
       The Soviet Union has been gone for some years, and Poland is free. In your world there is no Western
       alliance that it could join. Germany lies on one side and Russia on the other, as they always have.
@@ -81,10 +81,7 @@ events:
         description: 'Join no alliance for good, and ask Moscow, the Germans and Washington to guarantee it.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          All three sign, and each keeps a copy where it can be found. The army is made smaller, and the
-          railways are made better, because now everything goes through Poland. When the Russians and the Germans quarrel, they do it in Warsaw, in a hotel with good beds. Every anniversary of September 1939
-          somebody asks how long paper lasts.
+        outcomeText: 'All three sign. The army is made smaller, and the money goes into railways, because trade between Russia and Germany now runs through Poland. When the two quarrel, they meet in Warsaw to settle it. On every anniversary of September 1939 somebody asks what the signatures would be worth in a war.'
         effects: { POL.stability: 2, POL.military: -5, POL.economy: 5, POL.alignmentStrength: -20, relations.POL:SUN: 14, relations.DEU:POL: 4, relations.POL:USA: -4, world.tension: -3 }
         setFlags: [poland_neutral_1997]
         setCountry: { POL: { alignment: nonaligned } }

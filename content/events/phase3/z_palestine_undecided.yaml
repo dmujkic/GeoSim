@@ -7,7 +7,7 @@ events:
     location: { country: ISR, point: [35.21, 31.78] }
     decider: USA
     requires: { not: { flag: israel_founded } }
-    title: 'A house for two peoples'
+    title: 'One Palestine for two peoples?'
     summary: >-
       The United Nations has governed Palestine for ten years. Its Arabs and Jews pay the same taxes, read
       different newspapers and want different countries. A committee in New York has three plans for what is
@@ -67,12 +67,7 @@ events:
         description: 'Eleven districts with their own schools and police, and a small council above them.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; a minority of the committee proposed a federation in 1947.'
-        outcomeText: >-
-          Five districts are Arab, five are Jewish, and one is Jerusalem. Several thousand families, Arab
-          and Jewish, find themselves on the wrong side of a line. Some stay as a minority, and some load a
-          lorry and leave the house in which they were born. The council decides about ports, roads and
-          stamps. In the third year it agrees on a stamp. There is an olive tree on it, seen from both
-          sides.
+        outcomeText: 'Five districts are Arab, five are Jewish, and one is Jerusalem. Several thousand families, Arab and Jewish, find themselves on the wrong side of a line. Some stay as a minority, and some load a lorry and leave the house in which they were born. The council decides about ports, roads and stamps, and on little else can its members agree. The districts govern themselves, and both peoples can live with that for now.'
         effects: { ISR.stability: 2, ISR.freedom: 5, ISR.economy: 1, USA.economy: -1, world.tension: 0 }
         setFlags: [palestine_districts]
       - id: equal_seats
@@ -80,11 +75,7 @@ events:
         description: 'Sixty seats each, whatever the census says, and no law without a majority on both sides.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the party Ihud argued for equal political shares, whatever the numbers.'
-        outcomeText: >-
-          The Arabs say that a majority is being made into a half in its own country. The Jews say that they
-          have been a minority everywhere for long enough, and know how that ends. Both take their seats.
-          Hardly any law is passed, and nobody is outvoted. In the corridors people meet who have shot at
-          each other. In both peoples it is said that their own sixty have been bought by the other sixty.
+        outcomeText: 'The Arabs say that a majority is being made into a half in its own country. The Jews say that they have been a minority everywhere for long enough, and know how that ends. Both take their seats. Hardly any law is passed, and nobody is outvoted. In the corridors people meet who have shot at each other. Whoever makes a compromise is called a traitor by his own side.'
         effects: { ISR.stability: -2, ISR.freedom: 9, relations.EGY:USA: 1, world.tension: 0 }
         setFlags: [palestine_equal_seats]
         setCountry: { ISR: { government: parliament under a mandate of the United Nations } }

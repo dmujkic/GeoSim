@@ -77,13 +77,12 @@ events:
         description: 'Give notice of the treaty itself, and stand between the blocs on your own.'
         plausibility: speculative
         plausibilityNote: 'Speculative; de Gaulle stressed that France stayed in the alliance.'
-        outcomeText: >-
-          The last American lorry leaves Orléans with a wreath on its bonnet. The notice runs until 1969, but nobody waits for it. Moscow receives the general like a tsar. In Bonn they look to the west, and there is a hole behind them. The bomb becomes more expensive every year, because it is alone.
+        outcomeText: 'The last American lorry leaves Orléans, long before the notice runs out in 1969. Moscow receives the general with great honours. In Bonn they fear that no French soldiers will come if there is war. France decides everything for itself now, and its bomb becomes more expensive every year, because no ally shares the cost.'
         effects: { FRA.alignmentStrength: -35, FRA.economy: -4, FRA.stability: -2, relations.FRA:USA: -25, relations.FRA:SUN: 20, DEU.stability: -2, world.tension: 1 }
         setFlags: [france_left_alliance, france_out_of_nato_command]
         branches:
           - if: { flag: atom_under_control }
-            outcomeText: 'The last American lorry leaves Orléans with a wreath on its bonnet. The notice runs until 1969, but nobody waits for it. Moscow receives the general like a tsar. In Bonn they look to the west, and there is a hole behind them. The army becomes more expensive every year, because it is alone.'
+            outcomeText: 'The last American lorry leaves Orléans, long before the notice runs out in 1969. Moscow receives the general with great honours. In Bonn they fear that no French soldiers will come if there is war. France decides everything for itself now, and its army becomes more expensive every year, because no ally shares the cost.'
   - id: prague_spring
     slot: prague_1968
     type: anchor
@@ -249,8 +248,7 @@ events:
         description: 'Hold manoeuvres on the border until the Czechoslovak leaders replace him themselves.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow first tried pressure, talks and manoeuvres.'
-        outcomeText: >-
-          The Soviet army exercises alone, because there is no pact, and it does so until the leaves fall. In October Prague elects somebody else, by three votes. Nobody has marched in. In Bucharest and Belgrade they have watched closely how loud an engine must be.
+        outcomeText: 'The Soviet army exercises alone, because there is no pact, and goes on until October. Then Prague''s party elects somebody else, by three votes. Nobody has marched in. The newspapers are censored again. In Bucharest and Belgrade they have seen that the threat was enough.'
         effects: { CSK.freedom: -12, CSK.stability: -7, CSK.alignmentStrength: 4, world.tension: 2, relations.SUN:USA: -5 }
         setFlags: [dubcek_replaced]
 

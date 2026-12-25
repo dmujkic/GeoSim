@@ -58,10 +58,7 @@ events:
         description: 'The mission ends in the summer of 1993, whatever happens. Until then the two peoples can agree.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The date is painted on walls, and the stones stop within a week. Then the counting begins. Both
-          sides buy textbooks for administration and, more quietly, rifles. In New York a clock is hung up
-          in the corridor.
+        outcomeText: 'The date is painted on walls, and the stones stop within a week. In New York a clock in the corridor counts the days. Both sides train officials for a state of their own, buy textbooks for administration and, more quietly, rifles. Where the border is to run, nobody has agreed.'
         effects: { ISR.stability: 1, ISR.freedom: 4, world.tension: 2 }
         setFlags: [palestine_clock_1993]
       - id: clear_the_streets

@@ -105,8 +105,7 @@ events:
         description: 'Give him the title, and let three older members sign every important decision with him.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the older members of the Politburo chose him without such conditions.'
-        outcomeText: >-
-          He agrees at once, which should have made them suspicious. In the first year he collects signatures, and in the second the three signatories fall ill one after another. He sends flowers. What he wanted to do in spring happens in autumn, and he has learned to wait with a smile.
+        outcomeText: 'He agrees at once. In the first year he needs three signatures for everything, and reforms planned for the spring begin in the autumn. In the second year the three signatories fall ill one after another, and nobody replaces them. Gorbachev now governs alone, but he has lost a year.'
         effects: { world.tension: -1, SUN.stability: 4, SUN.economy: -1 }
         setFlags: [gorbachev_watched, gorbachev_leader]
         clearFlags: [brezhnev_leader]
@@ -172,10 +171,9 @@ events:
         description: 'Let people earn money as in China, but permit no political freedom and no public debate.'
         plausibility: speculative
         plausibilityNote: 'Speculative; it was the path that China had taken since 1978.'
-        outcomeText: >-
-          In the first summer there are tomatoes in Leningrad, at a price. The police do not know whether to arrest the man who sells them or to queue. The old men in the ministries queue. Nothing appears in the newspapers. The missiles are still built, and they still cost more than all the tomatoes bring in.
+        outcomeText: 'In the first summer there are tomatoes on sale in Leningrad, at a high price. Those who can pay eat better, officials among them, and the police leave the sellers alone. Nothing about it appears in the newspapers. But the large factories stay as they are. The missiles are still built, and they cost far more than the new trade brings in.'
         effects: { SUN.economy: 3, SUN.stability: -1, SUN.freedom: -1, world.tension: 1 }
         setFlags: [soviet_tomatoes]
         branches:
           - if: { flag: atom_under_control }
-            outcomeText: 'In the first summer there are tomatoes in Leningrad, at a price. The police do not know whether to arrest the man who sells them or to queue. The old men in the ministries queue. Nothing appears in the newspapers. The tanks are still built, and they still cost more than all the tomatoes bring in.'
+            outcomeText: 'In the first summer there are tomatoes on sale in Leningrad, at a high price. Those who can pay eat better, officials among them, and the police leave the sellers alone. Nothing about it appears in the newspapers. But the large factories stay as they are. The tanks are still built, and they cost far more than the new trade brings in.'

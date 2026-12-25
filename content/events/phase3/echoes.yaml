@@ -105,8 +105,7 @@ events:
         description: 'Accept majority rule, and bring the best-known prisoner of the colony from his house in the desert.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a British decision; in the Lords in March 1960 Lord Stansgate said that Britain would have to talk to Kenyatta in the end.'
-        outcomeText: >-
-          He arrives in London in a leather jacket and is silent for two days. On the third he talks about farms and about forgetting. The settlers had expected something else, and some of them unpack again. The governor finds that he has a dinner engagement.
+        outcomeText: 'Kenyatta arrives in London and is silent for two days. On the third he talks about farms, and says that both sides must forgive. The settlers had expected a call for revenge, and some of those who had been packing decide to stay. The governor, who had called him a leader to darkness and death, avoids him. Kenya will become independent under the man whom Britain had locked up.'
         effects: { GBR.stability: -1, world.decolonization: 5 }
         setFlags: [kenyatta_in_london, kenya_emergency_ended]
         endWar: mau_mau_war
@@ -244,8 +243,7 @@ events:
         description: 'End the war where the armies stand, and promise all Koreans an internationally supervised election within ten years.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history a vote in all of Korea was discussed at Geneva in 1954, and the two sides could not agree on who should watch over it.'
-        outcomeText: >-
-          Washington, Beijing and Pyongyang sign, because ten years are a long time. Rhee does not. A commission of four neutral states moves into a hut between the lines and begins to print voting papers. Rhee has himself photographed tearing one up. But the shooting stops, and the commission prints new ones every year.
+        outcomeText: 'Washington, Beijing and Pyongyang sign, because ten years are a long time. Rhee does not. A commission of four neutral states moves into a hut between the lines and begins to prepare the election. Hardly anyone believes that it will be held. But the shooting stops, and the promise is on paper.'
         effects: { world.tension: -5, USA.stability: 3, relations.KOR:USA: -14, KOR.stability: -2 }
         setFlags: [korea_vote_promised, korean_armistice_late]
         endWar: korean_war

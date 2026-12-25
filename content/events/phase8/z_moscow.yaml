@@ -76,10 +76,7 @@ events:
         description: 'He gives up control of his company and serves the state, where the Kremlin can watch him.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          He comes to the Kremlin without a tie. For two years the ministries work with computers and the
-          pipelines with Americans. He finds that power has no quarterly reports. In 2005 he resigns, with a
-          list of names, and the newspapers print it. Half of those on it are still in office a year later.
+        outcomeText: 'He accepts, and for two years the ministry works faster and the pipelines are modernised with American help. But he can change little against officials who earn money from the oil. In 2005 he resigns and gives the newspapers a list of those who took bribes. Half of the people on it are still in office a year later.'
         effects: { SUN.economy: 2, SUN.stability: -3, SUN.freedom: 2, relations.SUN:USA: 9 }
         setFlags: [khodorkovsky_minister]
 
@@ -748,10 +745,7 @@ events:
         description: 'Back one of the three candidates with all the power of the state.'
         plausibility: speculative
         plausibilityNote: 'This is how Yeltsin did it in 1999.'
-        outcomeText: >-
-          It is the governor with the good teeth. He wins with 58 per cent, and in two regions with 104. The
-          old president keeps his dacha. In the first month the heir dismisses his friends, and in the
-          second he has the son's company examined. The book about it is finished sooner than planned.
+        outcomeText: 'He chooses a governor who looks good on television. The heir wins with 58 per cent, and in two regions more votes are counted than there are voters. The old president keeps his country house. But in the first month the heir dismisses his friends, and in the second he has his son''s company examined.'
         effects: { SUN.stability: 3, SUN.freedom: -4, relations.SUN:USA: -1 }
         setFlags: [russia_heir_2012]
       - id: one_more_time

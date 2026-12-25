@@ -261,8 +261,7 @@ events:
         description: 'Overlook that Somalia began the war, and send President Siad Barre rifles and radar as soon as his army is back behind the border.'
         plausibility: real
         plausibilityNote: 'Washington had offered Somalia arms in 1977 and withdrew the offer because of the invasion; from 1980 on it did send some.'
-        outcomeText: >-
-          The crates arrive in Berbera, where last summer the Soviet ones stood. The harbour master does not need to learn any new words. The army goes home, and points the rifles at its own people in the north. Washington has a port on the Indian Ocean and asks as little as possible.
+        outcomeText: 'The American crates arrive in Berbera, in the harbour that the Soviet navy had used until last year. The army goes home, and turns the rifles on Siad Barre''s opponents in the north of his own country. Washington has a port on the Indian Ocean, and asks few questions about it.'
         effects: { world.tension: 4, relations.SUN:USA: -8, USA.stability: 0 }
         setFlags: [somalia_armed_1978]
 

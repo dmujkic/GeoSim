@@ -141,8 +141,7 @@ events:
         description: 'Let the judges in The Hague decide, and keep the ships sailing in the meantime.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the court could have heard the case only if Egypt had agreed to it.'
-        outcomeText: >-
-          To everyone's surprise Nasser agrees. The judges need three years, and in the meantime the Egyptians bring more ships through the canal than the company ever did. The verdict gives the shareholders some money and Nasser the canal. In London it is called a triumph of law, because nothing else is left to call it.
+        outcomeText: 'To everyone''s surprise Nasser agrees. The judges need three years, and in the meantime the Egyptians bring more ships through the canal than the company ever did. The verdict gives the shareholders some money, and Nasser the canal. London calls it a triumph of law, and its critics call it a defeat with good manners.'
         effects: { EGY.stability: 6, GBR.stability: -2, GBR.economy: -1, relations.EGY:GBR: -4, relations.GBR:USA: 6, world.tension: -2 }
         setFlags: [suez_court, suez_negotiated]
 

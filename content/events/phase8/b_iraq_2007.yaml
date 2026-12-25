@@ -80,8 +80,7 @@ events:
         proposedBy: Senator Joe Biden and Leslie Gelb
         plausibility: real
         plausibilityNote: In 2005 Biden and Gelb worked out a plan for a more federal Iraq. This option goes further.
-        outcomeText: >-
-          The Kurds have their flags ready. In Baghdad and Diyala, where everybody lives next to everybody, people load refrigerators onto handcarts. It is quieter afterwards. Whole streets have changed their people. Three police forces guard one pipeline.
+        outcomeText: 'The Kurds have their flags ready. In Baghdad and Diyala, where Sunnis and Shia live side by side, families load their belongings onto handcarts and leave. There are fewer murders afterwards. Whole streets have changed their people, and many will never go back. The regions quarrel about who gets how much of the oil.'
         effects: { IRQ.stability: 2, IRQ.freedom: 2, IRQ.economy: -3, relations.TUR:USA: -15, relations.IRQ:USA: -10, world.tension: 2 }
         addCasualties: { iraq_war_2003: 70000 }
         setFlags: [iraq_three_regions]
@@ -145,8 +144,7 @@ events:
         description: Recognise the man who holds the radio station, if he keeps Iraq in one piece.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          He is fifty, polite, and has a list. The checkpoints know whose they are again. In the south the processions are forbidden for reasons of traffic. An American ambassador hands him his papers and is shown a clock tower that is a little slow.
+        outcomeText: 'The general is polite, and has a list of people to be arrested. The checkpoints work again, and Iraq stays in one piece. In the south the religious processions of the Shia are forbidden again. An American ambassador hands him his papers in Saddam''s old palace with the clock tower. Many Iraqis ask what has changed.'
         effects: { IRQ.stability: 8, IRQ.freedom: -2, relations.IRQ:USA: 15, relations.IRN:IRQ: -10, world.tension: 0 }
         setFlags: [iraq_general_2007]
         setCountry: { IRQ: { government: rule of a general } }

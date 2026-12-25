@@ -7,7 +7,7 @@ events:
     location: { country: SUN, point: [37.62, 55.75] }
     decider: SUN
     requires: { all: [{ not: { flag: nato_founded } }, { flag: germany_divided }] }
-    title: 'Nobody to be afraid of'
+    title: 'No alliance in the West'
     summary: >-
       Yuri Andropov rules from a hospital bed. Every autumn his generals report how strong the West is. This
       year a young colonel has reported something else: between the Elbe and the Rhine no alliance with America has ever stood. What should Moscow do with that?
@@ -69,10 +69,7 @@ events:
         description: 'Bring three hundred thousand men home, and scrap their tanks.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Gorbachev announced a cut of half a million men in December 1988.'
-        outcomeText: >-
-          The marshals ask to be allowed to resign, and three of them are. Trains full of young men roll
-          east, and at every station there is an orchestra. The tractors are heavy and turn very slowly. In
-          Warsaw and East Berlin the governments count who is still there to help them.
+        outcomeText: 'Three marshals resign in protest. Trains full of young men roll east, and at every station their families are waiting. Factories that built tanks are told to build tractors, and do it badly at first, but the budget has room for the first time in years. In Warsaw and East Berlin the governments count how many Soviet soldiers are still there to protect them.'
         effects: { SUN.military: -10, SUN.economy: 5, SUN.stability: -3, POL.stability: -3, DDR.stability: -4, relations.DEU:SUN: 14, relations.SUN:USA: 8, world.tension: -5, world.nuclearRisk: -2 }
         setFlags: [soviet_half_army_1983]
       - id: change_nothing

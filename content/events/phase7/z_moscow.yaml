@@ -63,11 +63,7 @@ events:
         description: 'All creditors get their money, only later and in cheaper roubles.'
         plausibility: speculative
         plausibilityNote: 'Economists such as Andrei Illarionov had urged the government to let the rouble go.'
-        outcomeText: >-
-          The rouble falls to fifteen and stays there. The savings banks remain open. The state pays its
-          debts with money that is worth half, and calls it paying. Foreign bankers sit in Moscow for two
-          years and negotiate over tea that gets worse. The miners get their wages, and with them they can
-          buy half as much.
+        outcomeText: 'The rouble falls to fifteen and stays there. The savings banks remain open. The state pays its debts with money that is worth half as much, and foreign bankers negotiate about the rest for two years. They go on lending. The miners get their wages, and can buy half as much with them.'
         effects: { SUN.stability: 4, SUN.economy: -3, relations.SUN:USA: 2 }
         setFlags: [rouble_slid_1998]
       - id: the_oil_men_pay

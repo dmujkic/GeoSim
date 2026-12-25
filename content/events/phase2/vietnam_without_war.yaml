@@ -6,7 +6,7 @@ events:
     location: { country: VNM, point: [105.85, 21.03] }
     decider: FRA
     requires: { all: [{ any: [{ flag: indochina_negotiated }, { flag: indochina_talks_1949 }] }, { not: { flag: indochina_war } }, { not: { flag: vietnam_independent } }] }
-    title: The promise falls due
+    title: 'France''s promise to Vietnam'
     summary: >-
       In your world France talked with Hồ Chí Minh instead of fighting on, and put off the question of
       independence. Vietnam will not wait any longer. What does Paris offer?

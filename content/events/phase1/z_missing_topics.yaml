@@ -70,10 +70,7 @@ events:
         description: 'Hand over the files, and let Germans judge German crimes.'
         plausibility: speculative
         plausibilityNote: 'Speculative for 1946; German courts did take over most cases in the fifties.'
-        outcomeText: >-
-          The files are handed over in good order. Many of the judges were judges before, and some of them
-          know the names. A few trials are thorough. Most are short. In the camps it gets around that one
-          only has to wait, and in the zones people breathe again and vote.
+        outcomeText: 'The files are handed over in good order. Many of the German judges had been judges under Hitler, and some of them know the accused. A few trials are thorough, but most are short. In the camps the prisoners learn that they only have to wait. Many Germans are glad that the matter is being closed, and survivors ask who will ever judge the men who killed their families.'
         effects: { DEU.stability: 4, DEU.economy: 1, relations.SUN:USA: -5, world.tension: 1 }
         setFlags: [nuremberg_german_courts]
 
@@ -82,7 +79,7 @@ events:
     window: { from: 1948-12, to: 1948-12 }
     location: { point: [2.29, 48.86] }
     decider: USA
-    title: 'Thirty articles in Paris'
+    title: 'A declaration of human rights'
     summary: >-
       In the Palais de Chaillot in Paris the United Nations are to vote on a declaration of human rights.
       Eleanor Roosevelt has led the work on it for two years. Washington must decide whether it shall bind

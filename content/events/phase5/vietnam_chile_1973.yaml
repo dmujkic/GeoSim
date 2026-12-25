@@ -75,8 +75,7 @@ events:
         description: 'Accept the agreement, and really set up the joint council that it describes.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the agreement provided for such a council of reconciliation, but the fighting went on almost at once.'
-        outcomeText: >-
-          The council meets in a former casino. The Viet Cong send a lawyer and a poet, and the generals send people who report on both. It does not agree on anything. But for a year each side knows where the other one has lunch, and in some provinces the shooting stops for the harvest.
+        outcomeText: 'The Viet Cong and the government both send members to the council, and the generals have all of them watched. It does not agree on anything. But for a year both sides sit at one table in Saigon, and in some provinces the shooting stops for the harvest. The North Vietnamese troops stay in the South.'
         effects: { USA.stability: 5, world.tension: -5, RVN.stability: -4, RVN.freedom: 4, relations.CHN:USA: 3, relations.SUN:USA: 3 }
         setFlags: [saigon_council_1973, paris_accords]
         startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 70000 }

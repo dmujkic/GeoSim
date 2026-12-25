@@ -7,8 +7,7 @@ events:
     decider: SUN
     requires: { flag: soviet_union_dissolved }
     title: Two presidents in Moscow
-    summary: >-
-      Yeltsin has dissolved the parliament, which he had no right to do. The parliament has removed him and named his vice president in his place. Hundreds of deputies are barricaded in the White House. Yeltsin must decide how to end it.
+    summary: 'Yeltsin has dissolved the parliament, which he had no right to do. The parliament has removed him and named his vice president in his place. Hundreds of deputies are barricaded in the parliament building, which is known as the White House. Yeltsin must decide how to end it.'
     inYourWorld:
       - if: { flag: union_voted_away }
         text: 'In the winter of 1992 Gorbachev lost a vote and left the Kremlin the same evening. Both presidents in Moscow quote him this week, and neither of them mentions the evening.'
@@ -53,7 +52,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: storm
-        label: Shell the White House and storm it
+        label: 'Shell the parliament and storm it'
         description: Order the army to end the rising in the streets and take the parliament by force.
         proposedBy: Boris Yeltsin, who overcame his generals' doubts
         historical: true
@@ -153,9 +152,7 @@ events:
         description: Hold one vote in all the republics and give the winner a real mandate.
         plausibility: speculative
         plausibilityNote: Speculative; in real history Gorbachev asked in 1991 for a president of the Union elected by the people.
-        outcomeText: >-
-          For the first time the whole Union votes for one office. The winner has forty million votes and the camera's love. The presidents of the republics
-          congratulate him, and send him no money.
+        outcomeText: 'For the first time the whole Union votes for one office. The winner has forty million votes behind him and appears on television every evening. But the presidents of the republics were elected too. They congratulate him, and send him no taxes.'
         effects: { SUN.stability: 1, SUN.freedom: 12, SUN.economy: -2, relations.SUN:USA: 5 }
         setFlags: [union_elected_president_1993]
       - id: army

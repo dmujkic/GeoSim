@@ -40,10 +40,7 @@ events:
         description: 'Replace the old ones, as Washington asks of an ally.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          The first Pershings arrive in the winter, in crates. Moscow opens the shed the same week. By the
-          summer both sides have what they had done without for seven years. In front of the gates people
-          sit in the rain with candles. Kohl says that he is certain, and does not say of what.
+        outcomeText: 'The first Pershings arrive in the winter. In the same week Moscow begins to deploy its own new missiles. By the summer both sides have what they had done without for seven years, and warning times in Europe have shrunk to minutes. In front of the bases people protest in the rain with candles. Kohl says that an ally must keep its word.'
         effects: { DEU.stability: -4, relations.DEU:USA: 8, relations.DEU:SUN: -14, relations.SUN:USA: -8, world.tension: 6, world.nuclearRisk: 5 }
         setFlags: [missiles_after_all_1983, euromissiles_deployed]
       - id: make_it_a_treaty
@@ -51,10 +48,7 @@ events:
         description: 'Neither side deploys new ones, and both destroy the old ones under inspection.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          Kohl flies to Moscow, where the leader is ill and receives him in bed, and then to Washington,
-          where he is received coolly. It takes until 1985. Then the old rockets are cut up on both sides. The generals of both alliances say in almost the same words that they have been left
-          out in the rain.
+        outcomeText: 'Kohl flies to Moscow, where Andropov is ill and receives him in bed, and then to Washington, where his welcome is cool. It takes until 1985. Then the old missiles are cut up on both sides, and none replace them. The generals of both alliances complain that they were not asked. Germany is a less likely battlefield than before.'
         effects: { DEU.stability: 2, relations.DEU:USA: -6, relations.DEU:SUN: 12, relations.SUN:USA: 5, world.tension: -6, world.nuclearRisk: -5 }
         setFlags: [europe_without_rockets_1985]
       - id: leave_as_it_is
@@ -62,9 +56,6 @@ events:
         description: 'Accept no new ones and sign no treaty, so that nothing changes on either side.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          Nothing happens, and this is celebrated by nobody. In the spring one of the old rockets catches
-          fire in its shed in Swabia, and three soldiers are dead. In the Soviet Union something of the same
-          kind happens, and it becomes known in 1990. The talks enter their eighth year.
+        outcomeText: 'Nothing is decided, and neither side builds new missiles. But the old ones become more dangerous with age. In the spring one of them catches fire in its shed in Swabia, and three soldiers are dead. In the Soviet Union there is a similar accident, which is kept secret until 1990. The talks enter their eighth year.'
         effects: { DEU.stability: 0, relations.DEU:USA: -2, relations.DEU:SUN: 3, world.nuclearRisk: 1 }
         setFlags: [old_rockets_kept_1983]

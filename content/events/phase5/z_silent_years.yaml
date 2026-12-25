@@ -6,7 +6,7 @@ events:
     location: { point: [24.94, 60.17] }
     decider: USA
     requires: { not: { any: [{ flag: ostpolitik_treaties }, { flag: neutral_germany_border_recognised }] } }
-    title: Finland has set the table
+    title: 'A conference for all of Europe?'
     summary: >-
       The Finns have built a hall for all of Europe, and it is standing empty. Moscow would like all of Europe to recognise its borders. But in your world there is still a German government that has never recognised the border with Poland, and it is the one that counts. Finland's president has invited everyone all the same, for coffee. Washington must decide what to bring.
     inYourWorld:
@@ -41,8 +41,7 @@ events:
         description: 'Talk only about letters, visits, marriages and newspapers, and leave the question of borders out.'
         plausibility: speculative
         plausibilityNote: Speculative; in history Moscow accepted such promises in exchange for its borders.
-        outcomeText: >-
-          Moscow asks what it would be getting for that, and it is a fair question. It gets grain. The page that is signed deals with aunts, and it has a number of its own. In Leningrad someone copies it out by hand and sends it to his ministry, with a polite inquiry.
+        outcomeText: 'Moscow asks what it would get in return, and is given grain. The page that is signed deals with visits to aunts and other relatives, with marriages between East and West, and with newspapers. Nothing is said about borders. In Leningrad someone copies the page out by hand and sends it to his ministry, with a request to be allowed to visit his family abroad.'
         effects: { SUN.freedom: 2, world.tension: -3, relations.SUN:USA: 4, USA.economy: 1 }
         setFlags: [helsinki_aunts]
       - id: recognise_the_lines
@@ -50,21 +49,18 @@ events:
         description: 'Give Moscow what it wants, with or without the Germans, and ask for human rights in return.'
         plausibility: speculative
         plausibilityNote: Speculative without the Germans; this exchange was the heart of the real conference.
-        outcomeText: >-
-          Bonn's delegation leaves the hall, and comes back for dessert. In Chicago the Poles march, some for it and some against it. The act is signed by everyone else. In Prague and Moscow people read the page on human rights, and cannot believe who has signed it.
+        outcomeText: 'Bonn''s delegation leaves the hall in protest, and comes back on the last day. In Chicago Polish Americans march, some for the agreement and some against it. The act is signed by everyone except the Germans. In Prague and Moscow people read the page on human rights, and cannot believe that their own governments have signed it.'
         effects: { world.tension: -4, SUN.freedom: 2, relations.SUN:USA: 6, relations.DEU:USA: -12, POL.stability: 2 }
         setFlags: [helsinki_final_act, helsinki_without_germans]
         branches:
           - if: { flag: germany_neutral_1952 }
-            outcomeText: >-
-              The delegation from Berlin leaves the hall, and comes back for dessert. In Chicago the Poles march, some for it and some against it. The act is signed by everyone else. In Prague and Moscow people read the page on human rights, and cannot believe who has signed it.
+            outcomeText: 'The delegation from Berlin leaves the hall in protest, and comes back on the last day. In Chicago Polish Americans march, some for the agreement and some against it. The act is signed by everyone except the Germans. In Prague and Moscow people read the page on human rights, and cannot believe that their own governments have signed it.'
       - id: only_coffee
         label: 'Postpone the conference'
         description: 'Send an ambassador who agrees to nothing, and wait until the Germans are ready.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The coffee is praised by everyone. The hall is used for ice hockey from the autumn on. The lists of divided families lie in a drawer in Geneva, and a secretary puts in new sheets every month.
+        outcomeText: 'The guests are polite and sign nothing. Moscow is annoyed and blames the Germans. The new hall is used for ice hockey from the autumn on. The lists of families who are divided between East and West stay in a drawer in Geneva, and every month new names are added.'
         effects: { world.tension: 1, relations.SUN:USA: -3 }
         setFlags: [helsinki_only_coffee]
 
@@ -75,7 +71,7 @@ events:
     location: { point: [16.37, 48.21] }
     decider: USA
     requires: { all: [{ not: { flag: atom_under_control } }, { flag: salt_delayed }] }
-    title: Nobody knows how many
+    title: 'How many missiles has the other side?'
     summary: >-
       In your world Washington and Moscow never agreed on a lasting limit for their missiles. The attempt of 1972 fell through, and since then each side has gone on building because the other one was. The satellites count the silos but not the warheads inside them, and the finance ministers have lost count of the bill. Carter and Brezhnev meet in Vienna. Both are tired, and one of them is ill.
     inYourWorld:
@@ -111,8 +107,7 @@ events:
         description: 'Set no limits yet. Each side tells the other how many it has, and may check by satellite.'
         plausibility: speculative
         plausibilityNote: Speculative; the real treaties relied on satellites for checking.
-        outcomeText: >-
-          Two lists are exchanged in the interval of The Magic Flute. Each side is astonished by the other's list, and more by its own. The first limit is agreed two years later, and it is high. But since that evening the generals have had to look for new reasons.
+        outcomeText: 'The two lists are exchanged in Vienna. Each side finds that it had been wrong about the other, and some of the fear had been about missiles that did not exist. The first limit is agreed two years later, and it is high. But generals who want more missiles must now argue with figures that both sides know.'
         effects: { world.nuclearRisk: -5, world.tension: -3, relations.SUN:USA: 8 }
         setFlags: [missiles_counted_1979]
       - id: freeze_now

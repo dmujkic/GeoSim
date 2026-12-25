@@ -6,7 +6,7 @@ events:
     location: { country: USA, point: [35.5, 33.89] }
     decider: USA
     requires: { not: { flag: canal_nationalised } }
-    title: The president who would like to stay
+    title: 'Lebanon''s president wants to stay'
     summary: >-
       There was no war over the Suez Canal in your world, and Nasser is one powerful neighbour among several. In Beirut there is trouble all the same. President Camille Chamoun would like a second term. The constitution does not allow it. He has asked Washington for help against his opponents, and calls them communists.
     inYourWorld:
@@ -37,8 +37,7 @@ events:
         description: 'Let the ambassador explain that America will not support a second term, and help to find a successor whom both sides can accept.'
         plausibility: speculative
         plausibilityNote: Speculative; in real history an American envoy helped to find such a successor after the landing.
-        outcomeText: >-
-          The ambassador needs three visits and a great deal of coffee. In September the president hands over his keys to a general who belongs to nobody. The shops open the next morning. It is the first time that anyone in the region has seen a president go home on foot.
+        outcomeText: 'The ambassador needs three visits to convince him. In September the president hands over his office to a general whom both sides accept. The shops open the next morning. Power has passed from one president to the next without a coup, which is rare in the region.'
         effects: { relations.EGY:USA: 6, world.tension: -2, USA.stability: 1 }
         setFlags: [beirut_kept_its_word]
       - id: send_the_fleet
@@ -46,8 +45,7 @@ events:
         description: 'Send three aircraft carriers to Lebanon as a warning, and land nobody.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The ships lie on the horizon for six weeks, and boys sell tickets for the best places on the promenade. The president stays, because he believes that they have come for him. So do his opponents. In the winter people in the mountains begin to hide rifles.
+        outcomeText: 'The ships lie off the coast for six weeks. The president stays in office after his term, because he believes that they have come to protect him. His opponents believe it too, and stop hoping for an election. In the winter people in the mountains begin to hide rifles.'
         effects: { relations.EGY:USA: -6, world.tension: 2, USA.military: -1 }
         setFlags: [beirut_president_stayed]
       - id: ask_nasser
@@ -57,8 +55,7 @@ events:
         unavailableNote: Washington does not pay for Nasser's dam in your world, and has nothing to remind him of.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Nasser sends a newspaper editor with a proposal, and it is a sensible one. The president finishes his term, the opposition gets half of the ministries, and nobody loses face. Everybody in the region has noticed who was asked.
+        outcomeText: 'Nasser sends an envoy with a sensible proposal. The president finishes his term, the opposition gets half of the ministries, and nobody loses face. Everybody in the region has noticed that Washington turned to Cairo to settle it.'
         effects: { relations.EGY:USA: 10, EGY.stability: 3, world.tension: -2 }
         setFlags: [beirut_kept_its_word, nasser_mediated_1958]
 
@@ -69,7 +66,7 @@ events:
     location: { country: FRA, point: [2.32, 48.87] }
     decider: USA
     requires: { flag: space_talks }
-    title: Four men and a round table
+    title: 'A summit without the spy plane'
     summary: >-
       The talks about space that Washington began after Sputnik went nowhere, but the tone between the two capitals has been softer since. This spring the president has kept the spy planes on the ground, so as not to spoil the summit. So nothing has gone wrong. Four men sit down in Paris as planned: Eisenhower, Khrushchev, Macmillan and de Gaulle. They have three days and one page that all of them might sign. What should be on it?
     inYourWorld:
@@ -105,13 +102,12 @@ events:
         description: 'Revive the "open skies" plan: each side may fly over the other, after notice and with an observer on board.'
         plausibility: speculative
         plausibilityNote: Speculative; Eisenhower proposed it in 1955 and Moscow refused. A treaty of this kind was signed in 1992.
-        outcomeText: >-
-          Khrushchev calls it spying with a timetable. Then he agrees, because he would like to see whether the Americans have as many bombers as they say. The first aircraft takes off in October with two crews, two cameras and one packed lunch too few. The pictures show that Moscow has far fewer missiles than Washington had feared. It takes some time before anyone dares to say so aloud, because factories depend on the fear.
+        outcomeText: 'Khrushchev calls it spying by agreement. Then he accepts, because he would like to see whether the Americans have as many bombers as they say. The first aircraft takes off in October with observers from both sides on board. The pictures show that Moscow has far fewer missiles than Washington had feared. It takes some time before anyone in Washington says so aloud, because orders for new weapons depend on the fear.'
         effects: { world.nuclearRisk: -5, world.tension: -4, relations.SUN:USA: 8, SUN.stability: -1 }
         setFlags: [skies_opened_1960]
         branches:
           - if: { flag: atom_under_control }
-            outcomeText: 'Khrushchev calls it spying with a timetable. Then he agrees, because he would like to see whether the Americans have as many bombers as they say. The first aircraft takes off in October with two crews, two cameras and one packed lunch too few. The pictures show that Moscow has far fewer bombers than Washington had feared. It takes some time before anyone dares to say so aloud, because factories depend on the fear.'
+            outcomeText: 'Khrushchev calls it spying by agreement. Then he accepts, because he would like to see whether the Americans have as many bombers as they say. The first aircraft takes off in October with observers from both sides on board. The pictures show that Moscow has far fewer bombers than Washington had feared. It takes some time before anyone in Washington says so aloud, because orders for new weapons depend on the fear.'
       - id: end_the_tests
         label: 'Propose a treaty against nuclear tests'
         description: 'Turn the pause in testing that has lasted since 1958 into a permanent ban, with twenty inspections a year.'
@@ -119,8 +115,7 @@ events:
         unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
         plausibilityNote: Speculative; a treaty on tests was in fact being negotiated in Geneva at the time.
-        outcomeText: >-
-          The four quarrel for a whole afternoon about whether twenty is many. In the end there are twelve, for three years. De Gaulle signs as a witness and says that France will think about it. The inspectors find earthquakes, mostly, and a tractor factory that has forgotten to exist on any map. The rain that falls in 1961 is only rain.
+        outcomeText: 'The four quarrel for a whole afternoon about whether twenty inspections are many. In the end they agree on twelve, for three years. De Gaulle signs as a witness and says that France will think about it. The inspectors find mostly earthquakes, and one tractor factory that had been kept secret. No test in 1961 adds to the fallout in the rain.'
         effects: { world.nuclearRisk: -6, world.tension: -5, relations.SUN:USA: 10 }
         setFlags: [tests_ended_1960]
       - id: talk_berlin
@@ -130,8 +125,7 @@ events:
         unavailableNote: The question of Berlin has already been settled in your world.
         plausibility: speculative
         plausibilityNote: Speculative; Berlin and Germany stood on the agenda of the real summit.
-        outcomeText: >-
-          They talk about Berlin for three days, and each of the four means a different city. The page that they sign says that nobody will do anything sudden. In Berlin people read it at the newspaper stands and begin to pack rather faster.
+        outcomeText: 'They talk about Berlin for three days and cannot agree on its future. The page that they sign says only that nobody will act without warning. In East Berlin people fear that a deal over their heads is coming, and more of them than before leave for the West.'
         effects: { world.tension: -2, relations.SUN:USA: 4, DDR.stability: -3 }
         setFlags: [paris_page_on_berlin]
   - id: one_india_1959
@@ -141,7 +135,7 @@ events:
     location: { country: IND, point: [77.21, 28.61] }
     decider: IND
     requires: { not: { flag: india_partitioned } }
-    title: A letter in fourteen languages
+    title: 'Which language for India?'
     summary: >-
       India was never divided in your world. It is governed from Delhi, but not very much: under the bargain that kept it whole, the capital has the army, foreign affairs, money and the railways, and three groups of provinces, in the west, in the east, and in the middle and south, have everything else. Now the constitution says that one language must take the place of English. Delhi has printed the question in fourteen languages, and has received answers in all of them.
     inYourWorld:
@@ -173,8 +167,7 @@ events:
         description: 'Every province uses its own language, and the capital answers in the language in which it is addressed.'
         plausibility: speculative
         plausibilityNote: Speculative here; divided India kept English beside Hindi by a law of 1963.
-        outcomeText: >-
-          The government printing works become the largest in the world. The sign at the station of Delhi is eleven metres high, and travellers miss their trains while looking for their line. But they are all on it. Nobody is quite satisfied, and in India that is considered a settlement.
+        outcomeText: 'Every law and form must now be printed in fourteen languages, and the government printing works become the largest in the world. It is slow and expensive, and courts wait months for translations. But no province feels ruled by another one''s language. Nobody is quite satisfied, and nobody leaves.'
         effects: { IND.stability: 6, IND.economy: -1, IND.freedom: 3 }
         setFlags: [india_many_languages]
       - id: one_language
@@ -182,8 +175,7 @@ events:
         description: 'Every office is to use Hindi by 1965. The state offers free evening courses.'
         plausibility: speculative
         plausibilityNote: Speculative here; divided India's constitution did plan the change for 1965.
-        outcomeText: >-
-          The courses are free and empty. In Madras and Dhaka there are marches, and at two of them the police shoot. The names of the dead are written on walls in three alphabets. Delhi puts the date off, and has to put it off again every year.
+        outcomeText: 'The evening courses stay empty. In Madras and Dhaka there are marches, and at two of them the police shoot. The names of the dead are written on walls in three alphabets. Delhi puts the date off, and has to put it off again every year.'
         effects: { IND.stability: -10, IND.freedom: -3 }
         setFlags: [india_one_language]
       - id: ask_the_provinces
@@ -191,8 +183,7 @@ events:
         description: 'Give up a national language policy for good, and let the provinces have a share of the national taxes as well.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          It becomes quiet, because everyone is busy. Bengal builds universities, Punjab canals, and Madras both. In Delhi the language commission has forty rooms and hardly any letters. A foreign visitor asks where India is governed. He is shown a railway timetable.
+        outcomeText: 'The protests end, and the provinces use their share of the taxes. Bengal builds universities, Punjab canals, and Madras both. Delhi has less and less to decide. Foreign governments ask who speaks for India, and in the capital some fear that only the army and the railways still hold the country together.'
         effects: { IND.stability: 4, IND.economy: 2, IND.military: -2 }
         setFlags: [india_loose_union]
 
@@ -203,7 +194,7 @@ events:
     location: { country: PRK, point: [126.98, 37.57] }
     decider: PRK
     requires: { flag: korea_unified_north }
-    title: The winged horse comes to Seoul
+    title: 'A great leap for Korea?'
     summary: >-
       Korea is one country in your world, and Kim Il Sung governs it from Pyongyang. The north has the factories and the dams, the south has the rice and most of the people. Eight years after the victory the party has invented a horse with wings that covers a thousand li in a day, and everybody is to work like it. In Seoul, a city that remembers other times, they have been told that the horse is on its way.
     context:
@@ -237,8 +228,7 @@ events:
         description: 'They deliver a third of the harvest to the state, and keep their fields and the rest.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          In Pyongyang it is called a pause for the horse to drink. The south feeds itself, and the north as well. Farmers sell onions at the back door of the collective shop. The party secretary in Seoul buys his there, and pays the full price.
+        outcomeText: 'In Pyongyang it is called a pause and not a retreat. The south feeds itself, and the north as well. Farmers sell what is left over on markets that are officially forbidden. The party secretary in Seoul knows about it, and buys there himself.'
         effects: { PRK.economy: 6, PRK.stability: 5, PRK.freedom: 2 }
         setFlags: [one_korea_south_fields]
       - id: move_the_capital
@@ -246,7 +236,6 @@ events:
         description: 'Show the south that it has not been conquered, and send the ministers to live there.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Four thousand officials move south with their pianos. At first Seoul does not greet them. Then it sells them things. After two years the ministers' wives have the city's accent, and in Pyongyang a rumour goes round that it was Seoul that won the war. Kim Il Sung himself stays in Pyongyang, and so do the decisions.
+        outcomeText: 'Four thousand officials move south with their families. At first the people of Seoul avoid them. Then they do business with them. After two years the ministers know the south better, and in Pyongyang people complain that the north won the war and Seoul has gained by it. Kim Il Sung himself stays in Pyongyang, and so do the decisions.'
         effects: { PRK.stability: 3, PRK.economy: 1, PRK.freedom: 3 }
         setFlags: [one_korea_seoul]

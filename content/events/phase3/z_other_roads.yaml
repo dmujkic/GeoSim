@@ -41,8 +41,7 @@ events:
         description: 'Send more machines and engineers, and tell Mao that the Soviet army protects China as well.'
         plausibility: speculative
         plausibilityNote: Speculative in this world.
-        outcomeText: >-
-          Mao says that an army can also stay at home. But the engineers stay, and the steel mill in Wuhan opens on time. For the next ten years the two largest communist parties quarrel only about the seating order.
+        outcomeText: 'Mao says that a foreign army can also stay at home when it is needed. But the engineers stay, and the steel mill in Wuhan opens on time. For the next ten years the two largest communist parties settle their quarrels in private.'
         effects: { "relations.CHN:SUN": 12, CHN.economy: 6, world.tension: 1 }
         setFlags: [moscow_beijing_allied]
       - id: share_the_bomb
@@ -52,8 +51,7 @@ events:
         unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
         plausibilityNote: Speculative; Moscow in fact helped China's programme at first and then stopped.
-        outcomeText: >-
-          The model travels in a sealed carriage with a guard and a samovar. In Washington they begin to count the years, and draw new circles on the map. In Beijing they send thanks, and begin to build one that is all their own.
+        outcomeText: 'The blueprints and the model travel to China under guard. In Washington they calculate how many years are left before Beijing has the bomb, and which countries it could reach. Mao sends his thanks, and has his scientists build a bomb that does not depend on Moscow.'
         effects: { "relations.CHN:SUN": 25, CHN.military: 10, relations.SUN:USA: -12, relations.CHN:USA: -8, world.nuclearRisk: 7, world.tension: 6 }
         setFlags: [moscow_beijing_allied]
       - id: cool_down
@@ -61,8 +59,7 @@ events:
         description: 'Delay every answer to China, and seek better relations with the West instead.'
         plausibility: speculative
         plausibilityNote: Speculative; in history Moscow and Beijing fell out over this and much else.
-        outcomeText: >-
-          The Chinese delegation leaves a day early. The communiqué speaks of unbreakable friendship and is half a page shorter than the last one. On the Amur the border posts are painted again, on both sides.
+        outcomeText: 'The Chinese delegation leaves a day early. The two sides still speak of unbreakable friendship in public, but they announce less than the last time. In Beijing Mao says that Moscow cannot be relied on. On the Amur both sides repair their border posts.'
         effects: { "relations.CHN:SUN": -25, relations.SUN:USA: 8, world.tension: -2 }
         setFlags: [sino_soviet_frost]
 
@@ -73,7 +70,7 @@ events:
     location: { country: CUB, point: [-82.38, 23.13] }
     decider: USA
     requires: { all: [{ flag: castro_cuba }, { flag: cuba_trade_kept }] }
-    title: Sugar and beards
+    title: 'Cuba between Washington and Moscow'
     summary: >-
       America went on buying Cuba's sugar, and Castro went on giving speeches about America. He has not joined Moscow, and he has not held an election. The CIA has had a plan to overthrow him for a year, and exiles to carry it out. President Kennedy, three months in office, wants to know what else there is.
     inYourWorld:
@@ -110,8 +107,7 @@ events:
         description: Fix the price of sugar for ten years, promise not to invade, and ask that no foreign soldiers are stationed in Cuba.
         plausibility: speculative
         plausibilityNote: Speculative; a promise not to invade was part of the bargain that ended the missile crisis of 1962.
-        outcomeText: >-
-          The treaty is signed in Mexico City, because neither wants to visit the other. In Miami flags are burned, and in Moscow a file is closed. Tourists come back to Havana. They are shown a hospital, a school, and, if they ask, not the prison.
+        outcomeText: 'The treaty is signed in Mexico City, because neither side wants to visit the other. Cuban exiles in Miami burn flags in protest, and Moscow loses a possible ally. American tourists come back to Havana. They are shown a hospital and a school, and not the prison where Castro''s opponents are held.'
         effects: { CUB.economy: 10, CUB.stability: 6, "relations.CUB:USA": 25, "relations.CUB:SUN": -10, world.tension: -6 }
         setFlags: [cuba_treaty_1961]
         setCountry: { CUB: { alignment: nonaligned, alignmentStrength: 35 } }
@@ -130,8 +126,7 @@ events:
         description: 'Let the CIA prepare his overthrow slowly, without telling anyone.'
         plausibility: speculative
         plausibilityNote: Speculative in this world; in history the plan went ahead in April 1961.
-        outcomeText: >-
-          There is a fire in a sugar mill, and then in three. A boat with armed men is caught near Trinidad. Castro shows them on television and stops the sugar ships himself. The Soviet delegation takes a second floor.
+        outcomeText: 'There is a fire in a sugar mill, and then in three. A boat with armed men is caught near Trinidad, on Cuba''s southern coast. Castro shows them on television, and stops selling sugar to America himself. He now turns to Moscow for protection, and more Soviet advisers arrive in Havana.'
         effects: { CUB.stability: -4, "relations.CUB:USA": -35, "relations.CUB:SUN": 25, relations.SUN:USA: -6, world.tension: 6 }
         setFlags: [cuba_driven_east]
         setCountry: { CUB: { alignment: east, alignmentStrength: 45 } }

@@ -7,7 +7,7 @@ events:
     location: { point: [37.62, 55.76] }
     decider: SUN
     requires: { flag: khrushchev_leader }
-    title: 'A holiday by the Black Sea'
+    title: 'Should Khrushchev go?'
     summary: >-
       Nikita Khrushchev is on holiday by the Black Sea. In Moscow the men whom he promoted have agreed to
       get rid of him. Leonid Brezhnev, his deputy in the party, has their votes and is afraid. The
@@ -90,7 +90,7 @@ events:
     location: { point: [37.64, 55.75] }
     decider: SUN
     regardless: [brezhnev_leader]
-    title: 'Nails by weight'
+    title: 'May Soviet factories make a profit?'
     summary: >-
       A factory that is paid by weight makes heavy nails, and one that is paid by number makes tiny ones.
       Economists propose to let the factories decide more themselves and to measure them by profit. Alexei
@@ -179,7 +179,7 @@ events:
     location: { point: [31.25, 30.06] }
     decider: SUN
     requires: { flag: six_day_war }
-    title: 'Six days and then'
+    title: 'New weapons for Egypt?'
     summary: >-
       Within six days Israel has defeated the armies of Egypt, Syria and Jordan, and has destroyed or captured a large part of the Soviet weapons that Egypt and Syria had been given. President Gamal Abdel Nasser asks Moscow for new ones. The Soviet
       leaders must decide what this friend is still worth to them.
@@ -239,11 +239,7 @@ events:
         description: 'Deliver enough for defence now, and more when Cairo is ready to talk about recognising Israel.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow did support a political solution in the UN.'
-        outcomeText: >-
-          Nasser is offended for a month and then hungry for tanks. In Khartoum the Arab leaders say no
-          three times, and Egypt says it more quietly than the others. In 1970 Egyptian and Israeli officers
-          sit in a tent beside the canal, a table between them and two translators. It comes to nothing. But
-          both sides know now where the tent is.
+        outcomeText: 'Nasser is offended, but he needs the tanks. In Khartoum the Arab leaders refuse peace, recognition and negotiations with Israel, and Egypt says it more quietly than the others. In 1970 Egyptian and Israeli officers meet in a tent beside the canal, with two translators. They reach no agreement. But there is now a way for the two sides to talk.'
         effects: { relations.EGY:SUN: -8, relations.EGY:ISR: 8, relations.SUN:USA: 6, EGY.military: -1, world.tension: -3 }
         setFlags: [egypt_armed_for_talks]
       - id: soldiers_at_the_canal
@@ -326,10 +322,7 @@ events:
         description: 'Jews, Germans and Russians alike may emigrate, without giving a reason.'
         plausibility: speculative
         plausibilityNote: 'Speculative; nobody in the leadership is known to have proposed it.'
-        outcomeText: >-
-          In the first year 300,000 go, and in the second 400,000. Hospitals in Leningrad look for surgeons.
-          Then it is mostly quiet, because most people do not want to leave their mothers. The newspapers
-          report on the homesick, and some of it is even true. In Prague and Sofia the leaders ask Moscow whether it has gone mad.
+        outcomeText: 'In the first year 300,000 go, and in the second 400,000. Hospitals in Leningrad look for surgeons. Then the numbers fall, because most people do not want to leave their families and their language. The newspapers report on emigrants who are homesick, and leave out those who are not. In Prague and Sofia the leaders fear that their own citizens will demand the same.'
         effects: { SUN.stability: -5, SUN.economy: -4, SUN.freedom: 5, relations.SUN:USA: 14, relations.ISR:SUN: 12, world.tension: -3 }
         setFlags: [soviet_door_open]
       - id: close_it_tight
@@ -351,7 +344,7 @@ events:
     location: { country: SUN, point: [37.62, 55.76] }
     decider: SUN
     requires: { not: { flag: khrushchev_leader } }
-    title: 'The next one'
+    title: 'Who comes next in the Kremlin?'
     summary: >-
       In your world Nikita Khrushchev does not lead the Soviet Union. The men who took over after Stalin's
       death are old, and last year's harvest was bad. In the leadership younger ones are asking
@@ -383,10 +376,7 @@ events:
         description: 'He offends nobody, and after these years the leadership wants calm.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          Brezhnev is elected unanimously and thanks each of them by name. He asks after wives and gall
-          bladders. In the offices they unpack their boxes again. Nothing is decided in the first year, and
-          most people find this pleasant.
+        outcomeText: 'Brezhnev is elected unanimously. He promises the officials that they will keep their posts, and in the offices people stop fearing for their careers. No great decisions are taken in the first year. The reforms that some had hoped for are put off, and so are the purges that others had feared.'
         effects: { SUN.stability: 4, SUN.economy: -1 }
         setFlags: [brezhnev_leader, brezhnev_quiet_1964]
       - id: write_a_rule
@@ -417,7 +407,7 @@ events:
     window: { from: 1966-05, to: 1966-05 }
     location: { point: [49.35, 53.51] }
     decider: SUN
-    title: 'A car for everyone?'
+    title: 'Private cars for Soviet citizens?'
     summary: >-
       In the Soviet Union there is one private car for about two hundred people. Now the Italian company
       Fiat offers to build a factory for 600,000 cars a year, for hundreds of millions of dollars. The
@@ -458,10 +448,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
-        outcomeText: >-
-          The machines come from Turin and Detroit, and the interpreters learn swear words. A town for half
-          a million people rises out of the steppe. The first owners sleep in their cars for the first week,
-          for fear of thieves. Windscreen wipers are taken into the flat at night.
+        outcomeText: 'The machines come from Turin and Detroit. A town for half a million people rises out of the steppe around the new factory. For the first time ordinary Soviet families can hope for a car, though many wait for years. Spare parts are so scarce that owners take their windscreen wipers indoors at night. There is less steel for lorries and buses.'
         effects: { SUN.stability: 1 }
         setFlags: [soviet_cars_1966]
       - id: buses_and_metros
@@ -469,10 +456,7 @@ events:
         description: 'No private cars. For the same money the towns get trams, metros and buses, and people can hire a car for the holidays.'
         plausibility: speculative
         plausibilityNote: 'Khrushchev had wanted something like this; most Soviet citizens did travel by public transport.'
-        outcomeText: >-
-          There are metros in thirty cities, and they are on time. For the holidays one can hire a car, if
-          one applies in March. Young men repair old motorcycles and dream aloud. Visitors from the West
-          photograph the empty avenues and envy them, and cannot understand why nobody is pleased.
+        outcomeText: 'There are metros in thirty cities, and they are on time. For the holidays people can hire a car if they apply months ahead. Air in the cities stays clean, and visitors from the West are impressed. But many Soviet citizens know that families in the West own cars, and ask why they may not.'
         effects: { SUN.economy: 1, SUN.stability: -2 }
         setFlags: [soviet_metros_1966]
       - id: trucks_first
@@ -480,10 +464,7 @@ events:
         description: 'Half of the harvest rots because nothing can carry it. The steel goes into transport for goods.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The trucks roll, and so does the harvest. In the shops there is bread every day and meat twice a
-          week. The generals take every third truck. At the car dealer's the waiting list is nine years
-          long. It is said that people are born onto it.
+        outcomeText: 'The lorries roll, and so does the harvest. In the shops there is bread every day and meat twice a week. The generals take every third lorry for the army. Few private cars are built, and whoever wants one waits for nine years.'
         effects: { SUN.economy: 3, SUN.military: 3, SUN.stability: -1 }
         setFlags: [soviet_trucks_1966]
 
@@ -565,10 +546,7 @@ events:
         description: 'Leave the Moon to the Americans, and build a station round the earth in which people can live for months.'
         plausibility: speculative
         plausibilityNote: 'Moscow took this road later: its first space station flew in 1971.'
-        outcomeText: >-
-          The Americans land in 1969. In Moscow the news comes after the harvest report. Two years earlier
-          three cosmonauts have moved into something the size of a bus, with a table and a pot of onions.
-          They stay for four weeks, then others for three months. One of them has forgotten how to walk.
+        outcomeText: 'The Americans land on the Moon in 1969, and Moscow mentions it only briefly. Two years earlier three cosmonauts have moved into a station the size of a bus. They stay for four weeks, and later crews for three months. When they return, their muscles are so weak that they have to learn to walk again. No other country knows as much about living in space.'
         effects: { SUN.economy: 1, SUN.stability: 1, relations.SUN:USA: 1 }
         setFlags: [soviet_station_1967]
 
@@ -579,7 +557,7 @@ events:
     location: { country: SUN, point: [133.8, 46.5] }
     decider: SUN
     requires: { all: [{ flag: prc_proclaimed }, { not: { flag: sino_soviet_split } }] }
-    title: 'A river with two banks'
+    title: 'Whose islands in the Ussuri?'
     summary: >-
       Moscow and Beijing have not broken with each other in your world. Nobody is shooting on the Ussuri.
       But China has unrolled an old map. It says that the tsars took a million square kilometres from it by
@@ -612,11 +590,7 @@ events:
         description: 'Use the deepest channel as the line, and give China the islands on its side.'
         plausibility: speculative
         plausibilityNote: 'This is how the border was drawn in 1991.'
-        outcomeText: >-
-          Boats from both sides measure the depth for a summer. Four hundred islands change their owner, and
-          eleven cows. In Khabarovsk an old man spits into the river. Beijing rolls up the map with the
-          million square kilometres and puts it into a cupboard, not into the stove. The generals make a
-          note of the cupboard.
+        outcomeText: 'Boats from both sides measure the depth for a summer. Four hundred islands change their owner. In Khabarovsk many Russians are bitter about it. Beijing puts the map with the million square kilometres away, but does not give up the claim. The Soviet generals take note of that. The border is quiet, and both armies can send soldiers home.'
         effects: { SUN.stability: -1, SUN.military: -1, relations.CHN:SUN: 14, world.tension: -3 }
         setFlags: [amur_border_drawn]
       - id: dam_together
@@ -624,10 +598,7 @@ events:
         description: 'Leave the border question aside, and build a dam that belongs to both and lights both banks.'
         plausibility: speculative
         plausibilityNote: 'Both countries had studied dams on the Amur together in the fifties.'
-        outcomeText: >-
-          Twenty thousand workers of both countries live in one town with two clocks. The dam is ready in
-          1977 and has two flags and one switch. Several villages are under water, on both sides, and nobody
-          has asked them. Since then it has been inconvenient to shoot at one another.
+        outcomeText: 'Twenty thousand workers of both countries live in one town. The dam is ready in 1977 and gives light to both banks. Several villages are under water, on both sides, and nobody has asked the people who lived there. The border is still not agreed. But a war would now leave both sides without power.'
         effects: { SUN.economy: 2, CHN.economy: 4, relations.CHN:SUN: 10, world.tension: -2 }
         setFlags: [amur_dam_1969]
       - id: guard_the_islands
@@ -635,10 +606,6 @@ events:
         description: 'Insist on the old treaties, and put a watchtower on every island.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          Two hundred towers are built, and in each of them four young men are bored. In winter they play
-          football with the Chinese on the ice, until a captain hears of it. One night somebody shoots at a
-          light. There are three dead, and both governments speak of a hunting accident. The map in Beijing
-          remains on the wall.
+        outcomeText: 'Two hundred towers are built, each with four young soldiers. In winter they play football with the Chinese on the ice, until a captain forbids it. One night shots are fired, and three men are dead. Both governments call it a hunting accident, because neither wants a war. Beijing does not give up its claim.'
         effects: { SUN.military: 2, SUN.economy: -1, relations.CHN:SUN: -14, world.tension: 2 }
         setFlags: [amur_towers_1969]

@@ -92,7 +92,7 @@ events:
     window: { from: 1946-02, to: 1946-02 }
     location: { point: [46.29, 38.08] }
     decider: SUN
-    title: 'Two weeks to the second of March'
+    title: 'Should Soviet troops leave Iran?'
     summary: >-
       During the war Soviet and British troops occupied Iran together, and they promised to leave six months
       after its end. That is on 2 March. In the north, under Soviet protection, two new governments have
@@ -143,10 +143,7 @@ events:
         description: 'Keep the promise, so that the West can see that Moscow''s word counts.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the treaty of 1942 demanded it, and Britain did leave on time.'
-        outcomeText: >-
-          The last lorry crosses the river on 1 March, with a band. In Washington those who had warned of
-          the Russians have nothing to say for a week. In Tabriz Pishevari's men look at the road in both
-          directions. Qavam sends his thanks, and says nothing about oil.
+        outcomeText: 'The last lorry crosses the border on 1 March. In Washington those who had warned that Stalin would never leave are silent for a while. In Tabriz the government under Jafar Pishevari has lost its protection, and expects the Iranian army. Qavam sends his thanks, and says nothing about oil.'
         effects: { SUN.stability: 1, SUN.economy: -1, relations.SUN:USA: 10, relations.GBR:SUN: 6, relations.IRN:SUN: 15, world.tension: -3 }
         setFlags: [soviets_left_iran]
       - id: let_them_vote_iran
@@ -166,7 +163,7 @@ events:
     window: { from: 1947-01, to: 1947-01 }
     location: { point: [21.01, 52.23] }
     decider: SUN
-    title: 'The ballot boxes of Warsaw'
+    title: 'Free elections in Poland?'
     summary: >-
       At Yalta Stalin promised free elections in Poland. They are to be held this month. The peasant leader
       Stanisław Mikołajczyk would probably win them, and he wants good relations with the West. Joseph
@@ -217,10 +214,7 @@ events:
         description: 'One common list for all parties. Mikołajczyk''s peasants get a third of parliament and the ministry of agriculture.'
         plausibility: speculative
         plausibilityNote: 'Warsaw did offer a common list; Mikołajczyk refused the share that he was offered.'
-        outcomeText: >-
-          He signs without looking up. The arrests stop. In the villages the land
-          stays with those who till it. In the cabinet nobody trusts anybody, and important matters are
-          discussed in the corridor. After two years his party is swallowed step by step, and he flies to London.
+        outcomeText: 'Mikołajczyk signs, because the alternative is prison for his supporters. The arrests stop. In the villages the land stays with those who till it. In the cabinet the Communists and the peasants'' ministers do not trust each other. In two years his party is taken over step by step, and he flees to London.'
         effects: { POL.stability: 5, POL.economy: 2, SUN.stability: -2, relations.SUN:USA: 3, relations.POL:SUN: 6, world.tension: -1 }
         setFlags: [polish_peasants_in_office]
       - id: let_them_count
@@ -228,11 +222,7 @@ events:
         description: 'Accept whatever government Poland elects. The Red Army stays in the country, and that must be enough.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Stalin accepted something like it in Finland.'
-        outcomeText: >-
-          Mikołajczyk gets sixty per cent and forms a government. The police and the army stay with the
-          Communists, and Soviet garrisons stay in the west of the country. For a year the newspapers print
-          what they like. Then the Communist police arrest one minister after another as spies, and in 1949 the Communists govern alone.
-          Everybody in Warsaw can still say on which day.
+        outcomeText: 'Mikołajczyk gets sixty per cent and forms a government. The police and the army stay with the Communists, and Soviet garrisons stay in the west of the country. For a year the newspapers print what they like. Then the Communist police arrest one minister after another as spies, and in 1949 the Communists govern alone. Moscow had accepted the vote of 1947, and not the government that came out of it.'
         effects: { POL.stability: -3, POL.freedom: 2, SUN.stability: -1, relations.SUN:USA: 8, relations.GBR:SUN: 6, world.tension: -2 }
         setFlags: [poland_voted_freely]
 
@@ -241,7 +231,7 @@ events:
     window: { from: 1948-03, to: 1948-03 }
     location: { point: [37.6, 55.76] }
     decider: SUN
-    title: 'The disobedient pupil'
+    title: 'Stalin and Tito quarrel'
     summary: >-
       Yugoslavia's Communists freed their country largely by themselves, and it shows. Tito wants to send troops into Albania, has signed a treaty with Bulgaria and helps the rebels in Greece, and he does not ask first. Joseph
       Stalin must decide how one deals with a Communist who does not obey.
@@ -280,9 +270,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Stalin did.'
-        outcomeText: >-
-          The advisers leave Belgrade with their gramophones. Then the letters come, eight pages, and then
-          twenty-five. In Sofia, Budapest and Warsaw everybody learns the new word: Titoist. People are arrested because they once worked in Belgrade, and some of them are hanged.
+        outcomeText: 'The Soviet advisers leave Belgrade. Then the letters come, one of eight pages and one of twenty-five. In Sofia, Budapest and Warsaw "Titoist" becomes the word for a traitor. People are arrested because they once worked in Belgrade, and some of them are hanged.'
         effects: { SUN.stability: 0 }
         setFlags: [tito_charged]
       - id: swallow_it
@@ -290,10 +278,7 @@ events:
         description: 'Let him go his own way in the Balkans, as long as he remains an ally.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow later did tolerate stubborn allies such as Romania.'
-        outcomeText: >-
-          Stalin does not answer Tito's letters for a year, and that is all. Belgrade goes on signing
-          treaties. In Budapest and Sofia they notice that one can be stubborn and stay alive, and nobody is
-          hanged for knowing Tito. At the Kremlin's table there is now a second man who interrupts.
+        outcomeText: 'Stalin does not answer Tito''s letters for a year, but he does not punish him either. Belgrade goes on signing treaties of its own. In Budapest and Sofia they notice that a Communist can disagree with Moscow and survive, and nobody is hanged for knowing Tito. Moscow no longer decides everything alone.'
         effects: { SUN.stability: -3, relations.SUN:YUG: 20, YUG.economy: 4, relations.USA:YUG: -8 }
         setFlags: [tito_left_alone]
       - id: divisions_at_the_border
@@ -301,11 +286,7 @@ events:
         description: 'Give Tito three days to resign. Otherwise the army marches in from Hungary, Romania and Bulgaria.'
         plausibility: speculative
         plausibilityNote: 'Speculative at this point; Yugoslavia feared an invasion for years. Whether one was ever planned is disputed.'
-        outcomeText: >-
-          Thirty divisions stand at the border, and Tito does not resign. He goes to the mountains again and
-          has himself photographed there. On the third day Moscow declares that its demands were a basis for
-          talks. The letters with the accusations follow all the same. In Washington they have learned that
-          there are two kinds of Communists.
+        outcomeText: 'Thirty divisions stand at the border, and Tito does not resign. He goes back to the mountains, where he had fought the Germans, and calls on his people to resist. On the third day Moscow declares that its demands were only a basis for talks. The letters with the accusations follow all the same. In Washington they have learned that not every Communist obeys Moscow.'
         effects: { SUN.stability: -2, SUN.economy: -1, relations.SUN:YUG: -25, relations.USA:YUG: 12, world.tension: 5 }
         setFlags: [tito_charged, tito_threatened]
 
@@ -356,9 +337,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Stalin ordered.'
-        outcomeText: >-
-          Technical difficulties, says the notice at the barrier. The difficulties last. Two million people
-          have coal for 45 days and food for 36. Sokolovsky waits for a call from the Americans. 
+        outcomeText: '"Technical difficulties", says the notice at the barrier, and the difficulties last. Two million people in West Berlin have coal for 45 days and food for 36. Marshal Sokolovsky, the Soviet commander, waits for the Americans to ask for talks.'
         effects: { world.tension: 0 }
         setFlags: [berlin_roads_closed]
       - id: change_the_money
@@ -366,11 +345,7 @@ events:
         description: 'Introduce a currency for the whole city. Everybody who works or shops in the East will need it.'
         plausibility: speculative
         plausibilityNote: 'Speculative as the only answer; the Soviet zone did get a currency of its own.'
-        outcomeText: >-
-          There are two kinds of money in one city, and boys with briefcases change it at every corner. The
-          trains run. Half of Berlin earns on one side and shops on the other. The Western state is founded,
-          and nobody can show pictures of hungry children. In the East the clever people take the
-          underground and do not come back.
+        outcomeText: 'Two currencies now circulate in one city, and black marketeers exchange them on every corner. The trains run, and Moscow is not accused of starving anyone. Half of Berlin earns on one side and shops on the other. The Western state is founded all the same. Many skilled people from the East take the underground to West Berlin and do not come back.'
         effects: { SUN.economy: -1, DDR.stability: -4, DDR.economy: -2, relations.SUN:USA: 6, world.tension: -5 }
         setFlags: [berlin_roads_open]
       - id: everybody_leaves
@@ -378,11 +353,7 @@ events:
         description: 'Offer in public this week: all troops out within a year, one German government, and no alliances.'
         plausibility: speculative
         plausibilityNote: 'Speculative instead of a blockade. On 24 June 1948 Moscow and its allies did demand in Warsaw a peace treaty and the withdrawal of all armies within a year after it.'
-        outcomeText: >-
-          The proposal is on every wall in Germany, in two colours. The Western powers call it a trick and
-          need nine days to agree on the wording. In Paris many would like to say yes. In the end they talk
-          in Vienna for the whole winter, while the trains run and both sides quietly build their states.
-          Germans on both sides remember the offer.
+        outcomeText: 'The proposal is on posters all over Germany. The Western powers call it a trick, but need nine days to agree on an answer. In Paris many would like to accept. In the end the four powers talk in Vienna for the whole winter without a result, while the trains run and both sides quietly build their own German states. Germans on both sides remember the offer.'
         effects: { relations.SUN:USA: 5, relations.FRA:SUN: 8, relations.DEU:SUN: 10, DEU.alignmentStrength: -10, world.tension: -4 }
         setFlags: [berlin_roads_open, germany_offer_1948]
 
@@ -393,7 +364,7 @@ events:
     location: { country: IRN, point: [46.29, 38.08] }
     decider: IRN
     requires: { flag: soviets_left_iran }
-    title: 'Tabriz without the tanks'
+    title: 'Northern Iran without Soviet troops'
     summary: >-
       The Soviet troops have left northern Iran on time. In Tabriz and Mahabad the governments that they
       protected are still in office, of Azerbaijanis and of Kurds. Prime Minister Ahmad Qavam in Tehran must
@@ -426,10 +397,7 @@ events:
         description: 'Retake Tabriz and Mahabad by force before anybody can organise resistance.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          The army needs four days to Tabriz. Pishevari flees across the river. In the streets those who had
-          worn his badge are killed, hundreds of them, some by their neighbours. The Shah rides into the
-          town on a white horse. The schoolbooks are burned in front of the school.
+        outcomeText: 'The army needs four days to reach Tabriz. Pishevari, the head of its government, flees across the river to the Soviet Union. In the streets hundreds of his supporters are killed, some by their neighbours. The Shah rides into the town on a white horse. The new schoolbooks in the Azerbaijani language are burned, and teaching is in Persian again.'
         effects: { IRN.stability: 3, IRN.freedom: -3, relations.IRN:SUN: -12 }
         setFlags: [tabriz_retaken_1946]
       - id: give_them_schools
@@ -437,10 +405,7 @@ events:
         description: 'The provinces elect councils and teach in their own languages. The army, money and foreign affairs stay with Tehran.'
         plausibility: speculative
         plausibilityNote: 'Qavam did sign an agreement of this kind with Tabriz in June 1946, and did not keep it.'
-        outcomeText: >-
-          The agreement has fifteen points and is signed with much tea. In Mahabad a Kurdish newspaper
-          appears under Iranian law. In Tehran the generals call it the beginning of the end. It holds, with
-          interruptions. Other provinces ask for the same paper, and among them is the one with the oil.
+        outcomeText: 'The agreement has fifteen points. In Mahabad a Kurdish newspaper appears under Iranian law, and in Tabriz children learn to read in their own language. In Tehran the generals call it the beginning of the end. It holds, with interruptions. Other provinces ask for the same rights, and among them is the one with the oil.'
         effects: { IRN.stability: -3, IRN.freedom: 4, relations.IRN:SUN: 6 }
         setFlags: [iran_provinces_1946]
       - id: oil_for_quiet
@@ -448,10 +413,7 @@ events:
         description: 'Let Moscow share in the northern oil after all, if it tells its friends in Tabriz to give up.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          The ships with drilling gear cross the Caspian Sea. Pishevari gets a villa in Baku and no answer
-          to his letters. Tehran has its provinces back without a shot. In Abadan the British read the
-          contract and find that the Russians pay more. So does everyone else in the country who can read.
+        outcomeText: 'Soviet drilling equipment crosses the Caspian Sea. Pishevari, the leader in Tabriz, is taken to Baku, and Moscow no longer answers his letters. Tehran has its provinces back without a shot. In Abadan the British find that the Russians pay Iran more than they do. The Iranian newspapers print both contracts, and demand better terms from the British as well.'
         effects: { IRN.economy: 4, SUN.economy: 2, relations.IRN:SUN: 14, relations.GBR:IRN: -8 }
         setFlags: [iran_oil_shared_1946]
 
@@ -462,7 +424,7 @@ events:
     location: { country: YUG, point: [20.46, 44.82] }
     decider: YUG
     requires: { flag: tito_left_alone }
-    title: 'The Balkans in one room'
+    title: 'A Balkan federation?'
     summary: >-
       Moscow has not answered Belgrade's letters since the spring, and has not objected to anything either.
       On Tito's table lies the plan for a federation with Bulgaria and Albania. The Greek rebels are asking
@@ -494,11 +456,7 @@ events:
         description: 'Found one Balkan state with one parliament and one army, with Macedonia in the middle.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          There are five languages in parliament and four opinions about Macedonia. The army is the largest
-          between Vienna and Istanbul. In Tirana Hoxha is arrested and shot, and disappears from the photographs. Stalin sends a
-          telegram of congratulation with one sentence. After two years Sofia notices that it has become a
-          provincial town, and begins to do sums.
+        outcomeText: 'The new parliament works in five languages and quarrels about Macedonia. The army is the largest between Vienna and Istanbul. In Tirana Hoxha, who had opposed the union, is arrested and shot, and disappears from the photographs. Stalin sends a single sentence of congratulation. After two years the Bulgarians notice that Belgrade decides, and in Sofia people begin to ask what the union has brought them.'
         effects: { YUG.stability: -4, YUG.military: 5, relations.SUN:YUG: -10, relations.USA:YUG: -8, world.tension: 3 }
         setFlags: [balkan_federation_1948]
       - id: guns_for_greece
@@ -506,11 +464,7 @@ events:
         description: 'Send weapons for the civil war in Greece, before American aid decides it.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          The guns cross the mountains on mules. The rebels take Ioannina and hold it for six weeks. Then
-          American aircraft come. Tens of thousands more are dead when it is over, and whole valleys flee
-          into Yugoslavia, with goats and photographs. Moscow has watched, and says that it had not been
-          asked.
+        outcomeText: 'The guns cross the mountains on mules. The rebels take Ioannina and hold it for six weeks. Then American aircraft come. Tens of thousands more are dead when it is over, and whole valleys flee into Yugoslavia with what they can carry. Moscow has watched, and says that it had not been asked.'
         effects: { YUG.economy: -4, GRC.stability: -8, relations.USA:YUG: -15, relations.GRC:YUG: -20, world.tension: 5 }
         setFlags: [tito_armed_greeks_1948]
       - id: build_at_home
@@ -518,10 +472,7 @@ events:
         description: 'No federation and no war. Build roads and power stations, and trade with East and West.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          Dimitrov is relieved and sends roses. The Greek rebels get bandages and good advice. Belgrade buys
-          turbines in Switzerland and steel in Moscow, and pays both with copper. In the other countries of
-          the bloc people look at Yugoslav shoes. The prisons are as full as elsewhere.
+        outcomeText: 'Dimitrov, who had feared the federation, is relieved. The Greek rebels get bandages and no guns. Belgrade buys turbines in Switzerland and steel in Moscow, and pays for both with copper. In the shops there is soon more than in the other countries of the bloc, and people there notice it. The prisons are as full as elsewhere.'
         effects: { YUG.economy: 6, YUG.stability: 3, relations.SUN:YUG: 4, relations.USA:YUG: 4, world.tension: -1 }
         setFlags: [yugoslavia_built_1948]
 
@@ -532,7 +483,7 @@ events:
     location: { country: DDR, point: [13.37, 52.51] }
     decider: USA
     requires: { all: [{ flag: occupation_zones }, { flag: berlin_roads_open }] }
-    title: 'One city, two purses'
+    title: 'Berlin with two currencies'
     summary: >-
       Moscow has left the roads to Berlin open. But since this week there have been two currencies in the
       city, and nobody knows which will count tomorrow. The trains bring the new money in, and carry people
@@ -564,21 +515,15 @@ events:
         description: 'Pay for full shops and theatres, and let everybody from the East come and see them.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          By the autumn there are oranges on the Kurfürstendamm. On Sundays half of the East walks past
-          them. The city costs more every month, and Congress asks what an orange costs. In the East
-          factories lose their best people at the weekend. Moscow counts them.
+        outcomeText: 'By the autumn there are oranges on the Kurfürstendamm, and on Sundays people from the East come in crowds to see the full shops. The city costs more every month, and Congress asks how long America is to pay for it. Factories in the East lose their best workers to the West. Moscow counts them, and begins to think about closing the border.'
         effects: { USA.economy: -1, DEU.stability: 3, DDR.stability: -5, relations.SUN:USA: -4 }
         setFlags: [berlin_shop_window_1948]
       - id: one_free_city
-        label: 'Make Berlin one free city'
-        description: 'One Berlin with one mayor and one currency of its own, guaranteed by all four powers.'
+        label: 'Make Berlin a free city under all four powers'
+        description: 'One mayor, one city council and one currency of its own, for East and West Berlin together, guaranteed by the four powers.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          They negotiate for seven months about the design of a banknote. There is a bear on it. The city
-          council meets, with Communists and Social Democrats who cannot stand each other. Smugglers love
-          the place. For both German states Berlin is now abroad, and in summer both like to go there.
+        outcomeText: 'The negotiations take seven months, most of them about who may print the money. In the end one city council meets, with Communists and Social Democrats who deeply distrust each other. Smugglers profit from the city''s special position. Berlin now belongs to neither German state, and people from both can meet there freely.'
         effects: { DEU.stability: -1, DDR.stability: 1, relations.SUN:USA: 9, world.tension: -5 }
         setFlags: [berlin_free_city, berlin_free_city_1948]
       - id: trade_it
@@ -600,7 +545,7 @@ events:
     location: { country: USA, point: [-77.04, 38.9] }
     decider: USA
     requires: { all: [{ flag: bread_before_bomb }, { not: { flag: atom_treaty_1947 } }] }
-    title: 'Alone with it'
+    title: 'Alone with the bomb'
     summary: >-
       American aircraft collect air samples along the Soviet border every day, and find nothing. Four years
       after Hiroshima only the United States has the bomb. President Truman must decide what to do with this
@@ -633,10 +578,7 @@ events:
         description: 'While only America has the bomb, propose inspections for everybody and put the American bombs into a common store.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          Moscow asks who will hold the key. They negotiate for a year in Geneva, and for the first time
-          Soviet and American physicists drink beer together. There is no treaty. But there is a list of all
-          uranium mines in the world, signed by both, and it is even mostly true.
+        outcomeText: 'Moscow asks who would control the common store. They negotiate for a year in Geneva, and for the first time since the war Soviet and American physicists can talk to each other. There is no treaty. But both sides sign a list of all the uranium mines in the world, and most of it is accurate.'
         effects: { USA.stability: -3, relations.SUN:USA: 12, world.nuclearRisk: -4, world.tension: -5 }
         setFlags: [atom_list_1950]
         later: [{ in: 24m, setFlags: [soviet_bomb], setCountry: { SUN: { nuclear: true } }, effects: { SUN.military: 5, world.nuclearRisk: 4 } }]
@@ -645,8 +587,7 @@ events:
         description: 'Develop a much stronger bomb before any other country has even the first one.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          The work begins in January, and nobody announces it. Moscow hears of it all the same, and tractor factories make parts for reactors after all. Both sides now know that the lead will not last.
+        outcomeText: 'The work begins in January, in secret. Moscow hears of it all the same, and factories that had been building tractors are turned over to the Soviet bomb. Both sides now know that the American lead will not last.'
         effects: { USA.military: 4, USA.economy: -2, SUN.economy: -3, relations.SUN:USA: -8, world.nuclearRisk: 5, world.tension: 4 }
         setFlags: [hbomb_program, america_raced_alone_1949]
         later: [{ in: 24m, setFlags: [soviet_bomb], setCountry: { SUN: { nuclear: true } }, effects: { SUN.military: 5, world.nuclearRisk: 4 } }]
@@ -655,11 +596,7 @@ events:
         description: 'Tell Moscow publicly which countries America will defend, if necessary with atomic bombs.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          The president draws a line on the map in front of the cameras, from Norway to Japan. Allies on the
-          right side of it cheer, and countries on the wrong side ask what they have done. In Moscow
-          Kurchatov is suddenly given everything that he asks for. In Korea both governments look for their
-          country on the map.
+        outcomeText: 'The president draws a line on the map in front of the cameras, from Norway to Japan. Allies inside it cheer, and countries outside it ask whether they have been given up. In Moscow Kurchatov, who is to build the Soviet bomb, is suddenly given everything that he asks for. In Korea both governments ask on which side of the line their country lies.'
         effects: { USA.stability: 2, relations.SUN:USA: -14, relations.FRA:USA: 3, relations.IND:USA: -6, world.nuclearRisk: 4, world.tension: 7 }
         setFlags: [atomic_line_1949]
         later: [{ in: 24m, setFlags: [soviet_bomb], setCountry: { SUN: { nuclear: true } }, effects: { SUN.military: 5, world.nuclearRisk: 4 } }]

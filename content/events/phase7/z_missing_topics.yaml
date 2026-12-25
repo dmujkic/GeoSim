@@ -141,9 +141,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Washington did.'
-        outcomeText: >-
-          The gavel falls when half the hall is asleep. America has promised seven per cent less. In the aircraft home the advisers work out in how many years the time will be better,
-          and do not reach a result.
+        outcomeText: 'The gavel falls when half the hall is asleep. America has promised seven per cent less. But the Senate will not approve it, and Clinton does not even send it there. The treaty gives the other rich countries targets, while America''s emissions go on rising.'
         effects: { USA.stability: -1, relations.CHN:USA: -1 }
         setFlags: [kyoto_signed]
       - id: everyone_or_nobody
@@ -151,11 +149,7 @@ events:
         description: 'Accept smaller cuts for the rich states, if China and India have targets in the same treaty.'
         plausibility: speculative
         plausibilityNote: 'The Senate had asked for this; China and India refused.'
-        outcomeText: >-
-          China leaves the hall and comes back at five in the morning. In the end 160 countries sign, and
-          each has a figure that it had been going to reach anyway. The Senate passes it by four votes. For
-          the first time all are counted by the same clock. The islands call it a treaty about the weather
-          of last year.
+        outcomeText: 'China leaves the hall and comes back at five in the morning. In the end 160 countries sign, but each target is one that the country would have reached anyway. The Senate passes it by four votes. For the first time all emissions are counted by the same rules. The island states say that this will not stop the sea from rising.'
         effects: { USA.stability: 1, relations.CHN:USA: -8, relations.IND:USA: -6, relations.FRA:USA: -3, world.tension: -1 }
         setFlags: [kyoto_for_all]
       - id: tax_at_home

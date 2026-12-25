@@ -164,12 +164,11 @@ events:
         setFlags: [castro_cuba, cuba_trade_kept]
         setCountry: { CUB: { alignment: nonaligned, alignmentStrength: 25, government: revolutionary government } }
       - id: ask_the_neighbours
-        label: 'Ask the neighbours first'
+        label: 'Act only together with Latin America'
         description: 'Put the case to the Organization of American States, and stop only what all of them agree to stop.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a substitute for the embargo.'
-        outcomeText: >-
-          The foreign ministers meet again, as they did in San José in August. They condemn interference from other continents once more, and look at both ends of the table while they do. Mexico goes on buying Cuban rum. Castro calls the meeting a ministry of colonies. But when the ships from Odessa arrive, the neighbours are counting as well.
+        outcomeText: 'The foreign ministers meet again, as they did in San José in August. They condemn interference from other continents once more, and many of them mean Washington as well as Moscow. They agree on no embargo, and Mexico goes on trading with Cuba. Castro calls the meeting a ministry of colonies. But when Soviet ships arrive in Havana, the neighbours are worried too.'
         effects: { relations.CUB:USA: -25, relations.CUB:SUN: 22, CUB.economy: -4, USA.stability: 1 }
         setFlags: [cuba_neighbours_asked, castro_cuba]
         setCountry: { CUB: { alignment: east, alignmentStrength: 30, government: revolutionary government } }

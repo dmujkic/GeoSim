@@ -56,8 +56,7 @@ events:
         description: Keep the alliance, give back the northern bases and leave the border to Korea's own army.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The farmers get their land back, with some holes in it. The Americans get a new base with a golf course. China is a little less angry, and says so in the longest communiqué of the year.
+        outcomeText: 'The farmers near the border get their land back, though shells and mines have to be cleared from it first. The Americans build a new base in the south, far from the Chinese border. China is a little less angry, and says so in public. Korea''s own army now has to guard the river alone.'
         effects: { KOR.stability: 3, KOR.economy: 1, relations.CHN:KOR: 8, world.tension: -1 }
         setFlags: [korea_americans_moved]
       - id: stay_on_river
@@ -65,13 +64,12 @@ events:
         description: 'Tell China that nothing changes as long as its army there is as large as it is.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Nothing changes, and everybody pays for it. The two armies watch each other fish. When a Chinese patrol boat and a Korean one collide in the ice that winter, it takes three weeks to agree that it was an accident.
+        outcomeText: 'Nothing changes, and everybody pays for it. The two armies watch each other across the river day and night. When a Chinese patrol boat and a Korean one collide in the ice that winter, it takes three weeks of tension until both sides agree that it was an accident.'
         effects: { KOR.economy: -2, relations.CHN:KOR: -15, relations.KOR:USA: 5, world.tension: 3 }
         setFlags: [korea_americans_on_river]
         branches:
           - if: { any: [{ flag: korea_stones_on_the_border }, { flag: korea_river_strip }] }
-            outcomeText: 'Nothing changes, and everybody pays for it. The Americans stay behind the hills, and Chinese and Korean patrols watch each other fish. When two of their boats collide in the ice that winter, it takes three weeks to agree that it was an accident.'
+            outcomeText: 'Nothing changes, and everybody pays for it. The Americans stay behind the hills, and Chinese and Korean patrols watch each other across the river day and night. When two of their boats collide in the ice that winter, it takes three weeks of tension until both sides agree that it was an accident.'
   - id: korea_halves_1994
     slot: korea_1994
     type: variant
@@ -188,8 +186,7 @@ events:
         description: Share what the intelligence service knows, and close the line to the rebels.
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Nablus is quiet by the summer, and so are its prisons, from the outside. The king sends a horse as a present. On the walls of the town two names are now written side by side, his and Israel's.
+        outcomeText: 'By the summer the revolt in Nablus has been put down, with Israeli help, and the prisons are full. The king is grateful, and the border is safe. But on the walls of the town two names are now written side by side, his and Israel''s. The Palestinians have two enemies where they had one.'
         effects: { ISR.stability: -1, relations.EGY:ISR: -10, world.tension: 2 }
         setFlags: [west_bank_kept_by_king]
       - id: stay_out
@@ -241,8 +238,8 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; see docs/research/phase7-fact-check.md." }
     options:
       - id: conference
-        label: Call everyone to Peshawar
-        description: Bring the commanders, the students and the tribes to one table, and keep them there until they agree.
+        label: 'Hold a peace conference in Peshawar'
+        description: 'Bring the commanders, the religious students and the tribes to one table, and keep them there until they agree.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-
@@ -268,7 +265,7 @@ events:
         setCountry: { AFG: { government: civil war } }
       - id: protectorate
         label: Send the army to Kabul
-        description: End the war by occupying the city, as others have tried before.
+        description: 'Occupy the city, disarm the warring sides and protect a new government.'
         requires: { any: [{ flag: soviet_union_dissolved }, { not: { flag: soviet_afghan_war } }] }
         unavailableNote: Moscow's soldiers are still in Afghanistan. Marching to Kabul would mean war with the Union.
         plausibility: speculative
@@ -347,7 +344,7 @@ events:
     location: { country: USA, point: [-77.01, 38.89] }
     decider: USA
     requires: { all: [{ flag: prc_proclaimed }, { not: { flag: us_china_relations } }] }
-    title: The largest stranger
+    title: 'No embassy in Beijing'
     summary: >-
       In your world the United States has never opened an embassy in Beijing. For Washington the government of China still sits in Taipei. Before he leaves office President Clinton must decide whether that can go on in a new century.
     inYourWorld:
@@ -408,8 +405,7 @@ events:
         description: Open an embassy in Beijing and keep the one in Taipei, and let each of them protest.
         plausibility: speculative
         plausibilityNote: Speculative; in real history Beijing opposed any recognition of two Chinas.
-        outcomeText: >-
-          Both of them protest. Beijing sends the ambassador's papers back unopened. Then, after a year of silence, a trade office with forty telephones opens in a hotel near the Forbidden City, and nobody asks what it is.
+        outcomeText: 'Both of them protest, and Beijing sends the ambassador''s papers back unopened. After a year of silence it allows an American trade office in a hotel near the Forbidden City. It is not called an embassy, but it does the work of one. Trade between the two countries begins to grow.'
         effects: { relations.CHN:USA: 8, CHN.economy: 3, USA.economy: 1, world.tension: 1 }
         setFlags: [china_trade_office]
       - id: change_embassies
@@ -417,8 +413,7 @@ events:
         description: Accept that there is one China, and promise Taiwan weapons instead of a flag.
         plausibility: speculative
         plausibilityNote: Speculative; it is what the United States did in real history in 1979.
-        outcomeText: >-
-          The flag in Taipei comes down in the rain, in front of people who feel that they have been sold. In Beijing the new ambassador is given tea and a list. Ships that used to sail past to Osaka change their course.
+        outcomeText: 'The flag in Taipei comes down in front of people who feel that they have been sold. Taiwan gets its weapons. In Beijing the new ambassador is received with a long list of further demands. American firms follow, and ships that used to sail past to Osaka now unload in China.'
         effects: { relations.CHN:USA: 30, CHN.economy: 6, USA.economy: 2, relations.TWN:USA: -25, world.tension: -3 }
         setFlags: [us_china_late_embassy]
       - id: keep_faith

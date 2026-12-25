@@ -117,8 +117,8 @@ events:
               country that now belongs to Yeltsin.
             effects: { SUN.stability: -2 }
       - id: storm
-        label: Storm the White House
-        description: Send Alpha, the paratroopers and the tanks against the parliament and arrest Yeltsin.
+        label: 'Storm the parliament'
+        description: 'Send the special forces, the paratroopers and the tanks against the building, and arrest Yeltsin.'
         proposedBy: Vladimir Kryuchkov, Dmitry Yazov and Boris Pugo
         plausibility: real
         plausibilityNote: >-
@@ -136,8 +136,7 @@ events:
         description: 'Stop everything tonight before the first shot, fly to the Crimea, and ask Gorbachev to return and forgive the plotters.'
         plausibility: real
         plausibilityNote: 'Several of them did fly to the Crimea on 21 August, when the assault had already been called off; he refused to see them.'
-        outcomeText: >-
-          He lets them wait in the hall. Then he telephones, because the line works again, and not with them. In Moscow three young men have died in a tunnel, because nobody had called the troops back in time. The plotters are arrested on the aeroplane. Gorbachev comes home to a country that has got used to someone else.
+        outcomeText: 'Gorbachev lets the plotters wait in the hall and refuses to talk to them. His telephone works again, and he uses it to take back command. In Moscow three young men have died in a tunnel, because nobody had called the troops back in time. The plotters are arrested on the aeroplane home. Gorbachev returns to a capital that now listens to Yeltsin.'
         effects: { SUN.freedom: 13, SUN.stability: -8, world.tension: -3, relations.SUN:USA: 5 }
         setFlags: [plotters_flew_to_crimea, august_coup_failed]
         later: [{ in: 1m, setFlags: [baltic_independent] }]
@@ -239,8 +238,7 @@ events:
         unavailableNote: 'In your world nobody has nuclear weapons.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the new Commonwealth did set up a joint command, under Marshal Shaposhnikov, and Gorbachev handed the codes to Yeltsin.'
-        outcomeText: >-
-          The republics agree, because each is afraid of the others. Gorbachev has an office with nine flags, two telephones and the codes. Yeltsin has the Kremlin, the army and the electricity. After five months the electricity decides. But no missile has changed hands in the meantime without somebody writing it down.
+        outcomeText: 'The republics agree, because each is afraid of the others. Gorbachev keeps an office and the nuclear codes. Yeltsin has the Kremlin, the army and the money. After five months Gorbachev can no longer pay his staff, and the command passes to Yeltsin. But until then every missile has been counted, and none has changed hands in secret.'
         effects: { world.tension: -5, world.nuclearRisk: -2, SUN.stability: -9, SUN.economy: -5, SUN.freedom: 9, SUN.military: -14, relations.SUN:USA: 14 }
         setFlags: [codes_under_gorbachev, soviet_union_dissolved]
         setCountry: { SUN: { government: "Russian Federation", alignment: nonaligned, alignmentStrength: 20 } }

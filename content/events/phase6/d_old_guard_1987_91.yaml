@@ -150,8 +150,7 @@ events:
         description: 'Drop the link to space defence, and offer a treaty that leaves both sides a hundred warheads outside Europe.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; in history a hundred for each side was agreed in principle at Reykjavík.'
-        outcomeText: >-
-          It takes until the next summer, because each side counts the other's hundred twice. The missiles in Europe are cut up. In Siberia and in Alaska a few remain, with a fence and a visitors' book. Gorbachev has been in office for eighteen months and has something to show.
+        outcomeText: 'It takes until the next summer, because each side insists on counting the other''s hundred itself. The missiles in Europe are cut up, and a hundred warheads each remain in Siberia and in Alaska, under inspection. Gorbachev has been in office for eighteen months and has his first treaty with Washington to show.'
         effects: { world.tension: -2, relations.SUN:USA: 5, SUN.economy: -1 }
         setFlags: [late_arms_hundred]
         later: [{ in: 8m, effects: { world.tension: -3, world.nuclearRisk: -3, "relations.SUN:USA": 6 } }]
@@ -295,8 +294,7 @@ events:
         description: Back the hardliners in every capital, ban the strikes and put Soviet garrisons on alert.
         plausibility: speculative
         plausibilityNote: Speculative; Soviet tanks crushed protests in 1953, 1956 and 1968, and Poland's martial law in 1981 was Soviet-inspired.
-        outcomeText: >-
-          The strikes end under martial law and arrests. After a year there is quiet in the factories, of the kind in which one hears the clock. The bloc stays communist and becomes poorer, and Western governments add new sanctions.
+        outcomeText: 'The strikes end under martial law and arrests. After a year the factories are quiet, because those who spoke up are in prison or have lost their jobs. The bloc stays communist and becomes poorer, and Western governments add new sanctions.'
         effects: { world.tension: 1, SUN.economy: -3, SUN.stability: 3, POL.stability: 1, POL.freedom: -5, CSK.freedom: -2, DDR.freedom: -2, relations.SUN:USA: -5 }
         setFlags: [bloc_tightened_1990]
         branches:
@@ -316,7 +314,7 @@ events:
           - if: { not: { flag: hungary_neutral } }
             effects: { HUN.freedom: 10, HUN.stability: 2 }
       - id: let_go
-        label: Let the allies choose
+        label: 'Let the allies choose their own governments'
         description: Tell the allies that Soviet troops will not defend them against their own people, and that they must find their own way.
         plausibility: speculative
         plausibilityNote: Speculative; in real history Moscow stood aside in 1989, but under a reforming leadership.

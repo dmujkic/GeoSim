@@ -217,9 +217,7 @@ events:
         proposedBy: The State Department
         historical: true
         plausibility: real
-        outcomeText: >-
-          The diplomats drink a great deal of tea. The Taliban say that their rules for women are Afghan tradition, and that bin Laden is a guest. The file grows
-          thicker, and nothing in Kabul changes.
+        outcomeText: 'American diplomats meet the Taliban again and again. The Taliban say that their rules for women are Afghan tradition, and that bin Laden is a guest. The talks bring no result. Girls stay shut out of school in Kabul, and bin Laden stays in Afghanistan.'
         effects: { AFG.stability: 2, AFG.freedom: -10, relations.AFG:USA: -3 }
         setFlags: [taliban_contacts]
         setCountry: { AFG: { government: Taliban rule in Kabul, alignment: nonaligned, alignmentStrength: 60 } }
@@ -293,13 +291,11 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-23, notes: "Checked claim by claim by an independent fact-check agent that saw only the drafts, the guidelines and the sources; fixes were re-checked. See docs/research/phase7-fact-check.md." }
     options:
       - id: cut_off
-        label: Get out
-        description: End the aid by the new year, and fly out any soldiers still there and those who ask to go with them.
+        label: 'End the aid and leave'
+        description: 'Stop all deliveries by the new year, and fly out any soldiers still there and those Afghans who ask to go with them.'
         plausibility: speculative
         plausibilityNote: Speculative; in real history the aid stopped at the end of 1991.
-        outcomeText: >-
-          The last plane leaves with twice the people it was built for. Kabul falls before the snow does. In Moscow the savings are entered in the budget, and the veterans
-          ask what the list of names on the wall is for.
+        outcomeText: 'The last plane leaves with twice as many people as it was built for. Within weeks the Taliban take Kabul, and Moscow''s allies who stayed are hunted down. In Moscow the savings are entered in the budget. The veterans ask what their dead comrades died for.'
         effects: { SUN.economy: 2, SUN.stability: -2, AFG.stability: -5, AFG.freedom: -5, relations.SUN:USA: 5, world.tension: -1 }
         setFlags: [kabul_abandoned_1996]
         clearFlags: [soviet_afghan_war]
@@ -317,8 +313,8 @@ events:
         clearFlags: [soviet_afghan_war]
         setCountry: { AFG: { government: coalition of old enemies, alignment: nonaligned, alignmentStrength: 30 } }
       - id: send_more
-        label: Send more
-        description: Double the deliveries, and send pilots and advisers with them.
+        label: 'Send more weapons, pilots and advisers'
+        description: 'Double the deliveries, and let the pilots bomb the Taliban''s columns.'
         plausibility: speculative
         plausibilityNote: Speculative.
         outcomeText: >-

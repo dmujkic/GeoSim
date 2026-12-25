@@ -41,8 +41,7 @@ events:
         label: 'Ask India to mediate'
         description: 'Give India a secret proposal for Moscow, and let it present the proposal as its own.'
         plausibility: speculative
-        outcomeText: >-
-          The Indian ambassador delivers it with a straight face. Moscow answers in the same way. For two months the most dangerous negotiation in the world is conducted by a man on a bicycle. Then the bombers go back to their hangars, and in Delhi they begin to think that they are good at this.
+        outcomeText: 'Moscow guesses who wrote the proposal, and answers as if it had come from India. For two months the notes of the two superpowers pass through one Indian ambassador. Neither side has to give way in public. Then the bombers go back to their bases, and India has made a name for itself as a mediator.'
         effects: { world.tension: -7, world.nuclearRisk: -4, relations.IND:USA: 10, relations.IND:SUN: 6, USA.stability: -3 }
         setFlags: [delhi_carried_letters]
 
@@ -91,8 +90,7 @@ events:
         label: 'Lift the ban on trade with the East'
         description: 'Sell the Soviet bloc everything that is not a weapon, to give American factories work.'
         plausibility: speculative
-        outcomeText: >-
-          Tractors, stockings and a whole factory for tinned peaches go to Odessa. The unions in Detroit are for it, and the senator from Wisconsin is not. After a year there is a little more work. In Moscow people learn to read English from the peaches.
+        outcomeText: 'Tractors, stockings and a whole canning factory go to Odessa. The unions in Detroit are for it, and Senator McCarthy calls it trade with the enemy. After a year there is a little more work in America. In the Soviet Union American goods are popular, and Washington''s allies in Europe begin to sell to the East as well.'
         effects: { USA.economy: 2, SUN.economy: 3, USA.stability: -3, relations.SUN:USA: 8, world.tension: -2 }
         setFlags: [us_sold_to_east_1950s]
 
@@ -130,8 +128,7 @@ events:
         label: Hold on by force
         description: Send troops and declare emergencies wherever revolts break out.
         plausibility: speculative
-        outcomeText: >-
-          The revolts are contained. In two colonies the rebels run out of food and in a third out of friends, and governors who had packed unpack again. The price is paid in money, in villages moved behind wire, and in the lives of people whose names London does not learn.
+        outcomeText: 'The revolts are contained, in some colonies by hunger and in others because the rebels lose their supporters. The governors stay in office. The price is paid in money, in villages moved behind wire, and in the lives of people whose names London does not learn.'
         effects: { GBR.economy: -3, GBR.stability: 2, world.tension: 1, world.decolonization: -3 }
         setFlags: [empire_hold_on]
       - id: timetable
@@ -146,8 +143,7 @@ events:
         description: 'Keep the quiet colonies, and let the UN govern three of those in revolt.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the United Nations did supervise some territories, but single states went on governing them.'
-        outcomeText: >-
-          The United Nations receive three territories, two of them with a railway. They send a Norwegian, an Indian and a great deal of paper. The shooting dies down slowly, because there is a date now, and somebody to complain to. In London the empire has become smaller, and the budget as well.
+        outcomeText: 'The United Nations take over three territories, and send a Norwegian and an Indian to govern them with a small staff. The shooting dies down slowly, because there is now a date for independence, and somebody to whom people can complain. The British empire has become smaller, and so has what it costs.'
         effects: { world.decolonization: 5, GBR.economy: 1, GBR.stability: -3, world.tension: -1 }
         setFlags: [colonies_given_to_un]
 

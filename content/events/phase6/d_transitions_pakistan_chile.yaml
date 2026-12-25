@@ -248,8 +248,7 @@ events:
         description: 'Recognise the No, and tell Pinochet that he is to give up the army as well.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history the commanders accepted the result, and Pinochet stayed head of the army until 1998.'
-        outcomeText: >-
-          It becomes very quiet in the office. Pinochet looks at the three commanders one after another and asks whether they have children. In the morning he is a pensioner with two bodyguards. The army obeys the new man, and does not greet the other three commanders. In the streets they dance until noon.
+        outcomeText: 'Pinochet hints at what might happen to the commanders'' families, but none of the three gives way. In the morning he is a pensioner with two bodyguards. The army obeys its new commander, though many officers no longer greet the men who sent the old one home. In the streets people celebrate until noon, and elections are prepared.'
         effects: { CHL.stability: -3, relations.CHL:USA: 6, CHL.freedom: 3 }
         setFlags: [pinochet_pensioned, chile_plebiscite_respected]
         later: [{ in: 17m, setCountry: { CHL: { government: democracy } }, effects: { CHL.freedom: 15 } }]

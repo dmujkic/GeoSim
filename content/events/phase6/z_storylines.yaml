@@ -6,7 +6,7 @@ events:
     location: { country: DEU, point: [13.41, 52.52] }
     decider: DEU
     requires: { all: [{ not: { flag: atom_under_control } }, { flag: germany_neutral_1952 }] }
-    title: A pipe under the missiles
+    title: 'Soviet gas for neutral Germany'
     summary: >-
       Two armies aim rockets at each other across your neutral Germany, and they would pass overhead in four minutes. At the same time Moscow offers something else: a pipeline from Siberia, with gas for thirty years. German steelworks would make the pipes. Washington says that the gas would be a leash. Berlin has to answer both.
     inYourWorld:
@@ -39,11 +39,10 @@ events:
     options:
       - id: take_the_gas
         label: 'Buy Soviet gas for thirty years'
-        description: 'Sign the contract, and give the German steelworks the order for the pipes.'
+        description: 'Sign the contract for the pipeline, and give the German steelworks the order for the pipes. The missiles on both sides stay.'
         plausibility: real
         plausibilityNote: West German firms and banks took part in the real pipeline.
-        outcomeText: >-
-          The first gas arrives in the fourth winter and burns with a small blue flame, like any other. In Washington a senator proposes to call it red. For the steelworkers it is twelve years of work. For Moscow it is money that does not have to be earned.
+        outcomeText: 'The first gas arrives in the fourth winter. For the steelworkers it means twelve years of work, and for German households cheap heating. Moscow earns hard currency that its own industry could not bring in. Washington is angry and puts duties on German steel. The missiles on both sides stay where they are.'
         effects: { DEU.economy: 8, SUN.economy: 6, relations.DEU:SUN: 15, relations.DEU:USA: -12, world.tension: -2 }
         setFlags: [germany_siberian_gas]
       - id: gas_for_silence
@@ -51,8 +50,7 @@ events:
         description: 'Moscow gets its pipeline and Washington its trade, if neither aims missiles across Germany.'
         plausibility: speculative
         plausibilityNote: Speculative; in real history both powers gave up their medium-range missiles by treaty in 1987.
-        outcomeText: >-
-          Both refuse at once, which is thought to be a good beginning. The talks go on for three years in a hunting lodge near Potsdam. In the end there is an agreement that nothing may fly over Germany that has a warhead. On the maps the forbidden sky is hatched in blue. Children draw it on the pavement.
+        outcomeText: 'Both refuse at once, but neither leaves the table. The talks go on for three years in a hunting lodge near Potsdam. In the end both powers agree that nothing carrying a warhead may fly over Germany, and they pull their nearest missiles back. Then the pipeline is built. Germans can no longer be hit by a war between others within four minutes.'
         effects: { DEU.economy: 5, SUN.economy: 3, relations.SUN:USA: 5, relations.DEU:SUN: 5, world.nuclearRisk: -4, world.tension: -4 }
         setFlags: [germany_siberian_gas, german_corridor]
       - id: wool_and_windmills
@@ -60,8 +58,7 @@ events:
         description: 'Do not depend on a country that aims missiles at Germany. Insulate houses, and develop other sources.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          For two winters the chancellor makes his speeches in a pullover. The steelworks close, and the engineers do think of something. By the nineties strange white windmills stand along the coast. Visitors from Denmark come to look, and point out politely who had them first.
+        outcomeText: 'For two winters heating is expensive, and the chancellor makes his speeches in a pullover to set an example. Several steelworks close. But the money goes into insulation and research, and engineers learn from Denmark how to build wind turbines. By the nineties white windmills stand along the whole coast, and Germany needs far less fuel from abroad.'
         effects: { DEU.economy: -4, DEU.stability: 1, relations.DEU:USA: 6, relations.DEU:SUN: -8 }
         setFlags: [germany_windmills]
 
@@ -72,9 +69,8 @@ events:
     location: { country: CHN, point: [116.4, 39.9] }
     decider: CHN
     requires: { flag: china_kept_maos_course }
-    title: Spring in Beijing
-    summary: >-
-      Mao's heirs have kept to his course in your world, with few foreign firms and hardly any foreign newspapers. And yet it is spring in Beijing and students are sitting in the great square. There are not so many of them, and they have brought chairs. They want the newspapers to write what everyone knows. The leadership can see them from the window.
+    title: 'Students on the square in Beijing'
+    summary: 'Mao''s heirs have kept to his course in your world, with few foreign firms and hardly any foreign newspapers. Even so, students are sitting in the great square in Beijing this spring. There are not very many of them, and they have brought chairs, because they mean to stay. They want the newspapers to report openly about shortages and corrupt officials. The leadership must decide how to answer.'
     inYourWorld:
       - if: { flag: china_wall_summer }
         text: In 1966 Beijing's students covered the walls with criticism for a summer. Some of them are ministers now. They recognise the handwriting.
@@ -107,8 +103,7 @@ events:
         description: 'Send two respected ministers without guards, and ask what the students want to read in the newspapers.'
         plausibility: speculative
         plausibilityNote: Speculative; the party leader Zhao Ziyang did go out to the students in May 1989, when it was too late.
-        outcomeText: >-
-          The ministers stay until it is dark, and one of them loses his spectacles. On Thursday a newspaper prints a page of readers' letters. It is an experiment. By the autumn there are eleven papers with such a page, and people queue for them before they queue for cabbage.
+        outcomeText: 'The ministers stay until it is dark, and the students go home that week. On Thursday a newspaper prints a page of readers'' letters, with complaints about prices and officials. By the autumn eleven papers have such a page, and people queue for them. The party still decides what may not be printed, but for the first time in decades it can be criticised in public.'
         effects: { CHN.freedom: 14, CHN.stability: 4, relations.CHN:USA: 6, world.tension: -3 }
         setFlags: [china_letters_page]
       - id: wait_for_exams
@@ -116,8 +111,7 @@ events:
         description: 'Promise a commission, and count on the students going home for their examinations in June.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          The commission meets behind closed doors, and the doors are photographed. In June most of the students carry their chairs home. A few dozen stay until the rain. Their names are written down. Most of them are given posts, at a great distance from one another.
+        outcomeText: 'The commission meets behind closed doors and publishes nothing. In June most of the students carry their chairs home and sit their examinations. A few dozen stay longer, and the police write down their names. After their studies they are given posts far away from one another. Nobody has been shot, and nothing in the newspapers has changed.'
         effects: { CHN.stability: 2, CHN.freedom: -2 }
         setFlags: [china_exams_1989]
       - id: clear_it
@@ -137,9 +131,8 @@ events:
     location: { country: YUG, point: [20.46, 44.82] }
     decider: YUG
     requires: { not: { any: [{ flag: gorbachev_leader }, { flag: bloc_released_1990 }, { flag: bloc_round_tables_1990 }] } }
-    title: A letter from Ljubljana
-    summary: >-
-      The bloc still stands in your world, and Yugoslavia has reasons to stay together. But Tito has been dead for eleven years, the debts are enormous, and Slovenia has written a letter. It is very polite. It proposes a divorce, with a list of the furniture. Belgrade must answer.
+    title: 'Slovenia asks to leave Yugoslavia'
+    summary: 'The bloc still stands in your world, and Yugoslavia has reasons to stay together. But Tito has been dead for eleven years, the debts are enormous, and the rich republics no longer want to pay for the poor ones. Slovenia has sent a polite letter. It proposes to leave the federation by agreement, and lists how the common property could be divided. Belgrade must answer.'
     context:
       whyNow: >-
         The Slovenes pay more into the common treasury than they get back. In Belgrade Slobodan Milošević has found out how many people come when one speaks of Kosovo. The other republics look east, where Moscow still holds its allies, and then at him.
@@ -169,8 +162,7 @@ events:
         description: 'Let the Slovenes leave peacefully, divide the common property, and offer the other republics a new treaty.'
         plausibility: speculative
         plausibilityNote: Speculative; Slovenia's own war of independence in 1991 lasted ten days.
-        outcomeText: >-
-          The list has nine hundred items, from the navy to the ski jump. The Slovenes leave in October with a small orchestra. The army stays in its barracks, because nobody knows what Moscow would do about a war next door. In Zagreb and Sarajevo they ask to see the list.
+        outcomeText: 'The two sides work through nine hundred items, from the navy to the railway wagons. In October Slovenia becomes independent without a shot. The army stays in its barracks, because nobody knows what Moscow would do about a war next door. In Zagreb and Sarajevo they ask for the same terms, and there the borders are harder to agree on.'
         effects: { YUG.stability: 4, YUG.economy: -4, world.tension: -1 }
         setFlags: [yugoslav_loose_federation_talks]
       - id: raise_the_rent
@@ -178,8 +170,7 @@ events:
         description: 'Halve what the rich republics pay to the others, and let each run its own schools and police, if Slovenia stays.'
         plausibility: speculative
         plausibilityNote: Speculative; a loose federation was proposed in 1990 and failed.
-        outcomeText: >-
-          Slovenia becomes a state with a seat at the United Nations and a share in the railway. The rest call it a scandal and want the same. Milošević speaks to half a million people in a field, and they cheer. Then it rains, and there is no money for the buses home.
+        outcomeText: 'Slovenia stays, with its own police, its own schools and more of its own money. The other republics call it a scandal and want the same. The poor ones lose half of the aid they lived on. In Serbia Milošević tells half a million people that their country is being given away, and they cheer.'
         effects: { YUG.stability: 6, YUG.economy: 2, YUG.freedom: 4, world.tension: -1 }
         setFlags: [yugoslav_loose_federation_talks]
       - id: answer_with_tanks
@@ -199,7 +190,7 @@ events:
     location: { country: DDR, point: [13.38, 52.52] }
     decider: DDR
     requires: { all: [{ flag: gorbachev_leader }, { flag: berlin_wall }, { flag: germany_divided }, { not: { flag: czech_coup } }] }
-    title: The holiday that does not end
+    title: 'East Germans leave through free Prague'
     summary: >-
       Czechoslovakia has been a free country since 1948 in your world. East Germans may spend their holidays there, with a stamp, and most of them used to come back. This autumn they do not. The camp sites around Prague are full of people waiting for papers for the West, and at home hundreds of thousands are marching. The party leadership in East Berlin must decide what to do about its own people.
     inYourWorld:
@@ -230,8 +221,7 @@ events:
         description: Let people go where they like, straight to West Berlin too, and hope that some come back.
         plausibility: speculative
         plausibilityNote: Speculative in this world.
-        outcomeText: >-
-          The gates open on a Thursday, and by midnight people are standing on the Wall with hammers. In Prague they ring the church bells, and then count the blankets. On Monday there are more East Germans at work than anyone had expected, and all of them are talking.
+        outcomeText: 'The gates open on a Thursday, and by midnight people are standing on the Wall with hammers. The camps around Prague empty within days. On Monday more East Germans are back at work than anyone had expected. But they have seen the West, and the marches now demand free elections as well.'
         effects: { DDR.freedom: 20, DDR.stability: -15, world.tension: -5, SUN.stability: -3, relations.DDR:DEU: 15 }
         setFlags: [berlin_wall_open]
         later:
@@ -250,8 +240,7 @@ events:
         description: 'Lay on trains for everybody who wants to go, but let nobody come back.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world; in history special trains did take people from the embassy in Prague to the West.'
-        outcomeText: >-
-          Every hour a train leaves for Prague, and the station in Dresden has to be closed twice because of the crowd. Those who stay march on Mondays, and there are more of them each week, because they are the ones who want to stay. In February the Wall is opened from the eastern side. It has become a little silly.
+        outcomeText: 'Every hour a train leaves for Prague, and the station in Dresden has to be closed twice because of the crowd. Doctors, drivers and teachers are missing everywhere. Those who stay march on Mondays, and there are more of them each week, because they want to change the country and not leave it. In February the leadership opens the Wall, which no longer stops anybody.'
         effects: { DDR.stability: -17, DDR.freedom: 5, DDR.economy: -4, world.tension: -1, relations.DDR:DEU: 5 }
         setFlags: [trains_to_prague]
         later: [{ in: 3m, effects: { DDR.freedom: 15, world.tension: -4, SUN.stability: -3, "relations.DDR:DEU": 10 }, setFlags: [berlin_wall_open] }, { in: 5m, effects: { DDR.freedom: 40, DDR.alignmentStrength: -30 }, setCountry: { DDR: { government: democracy } } }]

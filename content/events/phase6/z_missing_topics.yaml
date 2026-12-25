@@ -49,13 +49,11 @@ events:
     options:
       - id: loans_and_cuts_1982
         label: 'Lend Mexico more, in return for cuts'
-        description: 'Together with the Monetary Fund, give it enough to go on paying its debts, and make it save.'
+        description: 'Together with the International Monetary Fund, lend it enough to go on paying its debts, and make its government spend less.'
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Washington did.'
-        outcomeText: >-
-          By Monday the first money has been found. The banks get their interest, wait for the rest, and are safe. In Mexico the
-          price of bread rises, and wages do not. Over the next years most of Latin America comes to the same office with the same folder.
+        outcomeText: 'By Monday the first money has been found. The banks go on receiving their interest, and none of them fails. In Mexico the price of bread rises, and wages do not. Over the next years most of Latin America needs the same kind of loan and gets it on the same terms, and living standards there fall for much of the decade.'
         effects: { USA.stability: 1, USA.economy: 1, CHL.economy: -2, ARG.economy: -2 }
         setFlags: [debt_rescued_1982]
       - id: write_off_1982
@@ -156,7 +154,7 @@ events:
         setFlags: [ethiopia_fed_both_1984]
       - id: stop_the_war_first
         label: 'Send food only after a ceasefire'
-        description: 'Food for everybody, as soon as the guns are silent for a hundred days. Whoever sends Mengistu weapons is to see to it.'
+        description: 'Promise food for everybody as soon as the guns have been silent for a hundred days, and ask the states that arm the government to press it.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow was Mengistu''s supplier of weapons.'
         outcomeText: >-
@@ -231,11 +229,7 @@ events:
         description: 'Take what the company offers now. The sick need money this year, and not in ten.'
         plausibility: speculative
         plausibilityNote: 'The company did make early offers; India refused them.'
-        outcomeText: >-
-          The money comes by the summer: 350 million dollars, and an open bill for a hospital. Most families
-          are paid within a year, and many widows can keep their houses. There is no trial. What had been
-          known about the valves stays in a cabinet in Connecticut. New factories are built, with the same
-          safety officers.
+        outcomeText: 'The money comes by the summer: 350 million dollars, and a promise to pay for a hospital. Most families are paid within a year, and many widows can keep their houses. There is no trial. What the company knew about the faulty valves is never made public, and new factories are built under the same safety rules as before.'
         effects: { IND.economy: 2, IND.stability: -2, relations.IND:USA: 6 }
         setFlags: [bhopal_settled_1985]
       - id: put_them_on_trial
@@ -243,11 +237,7 @@ events:
         description: 'Discuss no money before the head of the company stands before a court in Bhopal.'
         plausibility: speculative
         plausibilityNote: 'Speculative; an Indian court later asked for Anderson, and Washington refused.'
-        outcomeText: >-
-          Washington does not extradite him. India seizes the company's other thirteen factories. The trial
-          takes place in front of an empty chair, and every valve is explained in it, in four languages. It
-          becomes a textbook. The families get their first money in 1991. For some years hardly any foreign
-          company builds in India.
+        outcomeText: 'Washington does not extradite him. India seizes the company''s other thirteen factories and holds the trial in front of an empty chair. The court establishes, valve by valve, how the gas escaped, and engineers in many countries study the record. The families get their first money in 1991. For some years hardly any foreign company builds in India.'
         effects: { IND.stability: 4, IND.economy: -4, relations.IND:USA: -14 }
         setFlags: [bhopal_trial_1985]
 
@@ -297,10 +287,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Washington supported.'
-        outcomeText: >-
-          Halfway through the night the last bracket disappears from the text. It is an agreement on a
-          danger that nobody has seen, about a gas that nobody can smell. DuPont's chemists get a larger
-          laboratory.
+        outcomeText: 'Late at night the states agree to halve the gases within twelve years. It is a treaty against a danger that nobody can see, signed before everything has been proved. The chemical companies start to look for substitutes in earnest. Because the steps can be tightened, later conferences turn the cut into a ban.'
         effects: { world.tension: -1 }
         setFlags: [ozone_treaty_1987]
       - id: ban_it_now
@@ -469,11 +456,7 @@ events:
         description: 'The mark, the franc and the pound stay, and everybody may use the new money as well.'
         plausibility: speculative
         plausibilityNote: 'Britain had proposed something like this in 1990.'
-        outcomeText: >-
-          The new money is printed, and traders like it. Lorry drivers and tourists pay with it, and
-          grandmothers do not. Every country can still help itself by making its own money cheaper, and most
-          of them do. Frankfurt goes on deciding about interest. Mitterrand says that he has been given a
-          coin and had asked for a chair.
+        outcomeText: 'The new money is introduced, and traders like it. Lorry drivers and tourists pay with it, while most people keep using their own. Every country can still help its exports by making its own money cheaper, and most of them do. Frankfurt goes on deciding about interest rates for half of Europe. Mitterrand says that this is not what France had asked for.'
         effects: { DEU.stability: 2, relations.DEU:FRA: -5, relations.DEU:GBR: 6, FRA.stability: -2 }
         setFlags: [euro_beside_the_mark]
       - id: keep_the_mark
@@ -481,8 +464,6 @@ events:
         description: 'Offer France something else, such as a common army and a stronger European Parliament.'
         plausibility: speculative
         plausibilityNote: 'Speculative; the Bundesbank had grave doubts, and many Germans shared them.'
-        outcomeText: >-
-          There are three days of silence between Bonn and Paris. Then they agree on a common army of sixty thousand men and a common foreign minister, who gets an office and a telephone. The mark rises and rises, and German
-          cars become expensive. In Italy they print money, and in the south of Europe the hotels are full.
+        outcomeText: 'There are three days of silence between Bonn and Paris. Then they agree on a common army of sixty thousand men and a common foreign minister with few powers. The mark rises and rises, and German cars become expensive abroad. Italy and Spain let their own money lose value, and their exports and their hotels do well.'
         effects: { DEU.stability: 4, DEU.economy: -2, relations.DEU:FRA: -14, FRA.stability: -3, FRA.military: 2 }
         setFlags: [mark_kept_1991]

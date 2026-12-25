@@ -166,7 +166,7 @@ events:
     location: { point: [35.21, 31.77] }
     decider: USA
     requires: { not: { flag: oslo_accords } }
-    title: The oldest item on the list
+    title: 'A last try for peace in the Holy Land'
     summary: >-
       In your world no Oslo accord was signed in 1993. President Clinton has half a year left in office, and the oldest quarrel on his list is still there. He must decide whether to try.
     inYourWorld:
@@ -226,8 +226,7 @@ events:
         description: 'Invite both sides to Maryland, and do not let them leave without a result.'
         plausibility: speculative
         plausibilityNote: Speculative; it is what Clinton did in real history.
-        outcomeText: >-
-          They stay for eleven days. There is no treaty, but there is a page and a half that both sides have seen and neither has torn up. Clinton keeps a copy in his desk, and leaves it there for the next man.
+        outcomeText: 'They stay for eleven days. There is no treaty, but there is a page and a half of principles that neither side has rejected. It says something about borders and nothing about Jerusalem. Clinton leaves it to his successor as a place to start.'
         effects: { world.tension: -2, USA.stability: 1 }
         setFlags: [holy_land_page_2000]
       - id: work_quietly
@@ -235,8 +234,7 @@ events:
         description: 'Pay for schools, water and confidential talks, and expect no quick result.'
         plausibility: speculative
         plausibilityNote: Speculative; the talks at Oslo in real history began in this way.
-        outcomeText: >-
-          No one takes a photograph. A pipeline is laid that both sides drink from, and four professors go on meeting in a hotel in Norway.
+        outcomeText: 'The public hears nothing of it. A pipeline is laid that brings water to both sides, and four professors go on meeting in a hotel in Norway. The quarrel over land and Jerusalem is not settled. But for the first time people on both sides have something to lose if it gets worse.'
         effects: { world.tension: -1 }
         setFlags: [holy_land_small_rooms]
       - id: leave_it
@@ -244,8 +242,7 @@ events:
         description: 'Spend the last months in office on things that can still be finished.'
         plausibility: speculative
         plausibilityNote: Speculative.
-        outcomeText: >-
-          Clinton signs a trade bill and plays golf. In the autumn there is shooting again around Jerusalem, and by the winter his successor's list has the same first line as his own.
+        outcomeText: 'Clinton spends his last months on a trade bill, which passes. In the autumn there is shooting again around Jerusalem, and nobody is mediating. By the winter his successor finds the same quarrel at the top of the list, with more dead on both sides.'
         effects: { world.tension: 2 }
         setFlags: [holy_land_left]
 

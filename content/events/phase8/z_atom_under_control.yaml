@@ -7,7 +7,7 @@ events:
     location: { country: USA, point: [16.37, 48.21] }
     decider: USA
     requires: { flag: atom_under_control }
-    title: 'Who watches the watchers?'
+    title: 'What becomes of the Atomic Authority?'
     summary: >-
       In your world the last atomic bomb that was used in a war fell on Nagasaki in 1945. The Authority that sees to it has nine
       thousand employees, four hundred and fifty reactors on its books and a founding treaty from the year
@@ -61,10 +61,7 @@ events:
         description: 'What has worked for sixty years needs no end date.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The treaty is extended, with 163 votes. The Authority orders new letterheads without a date. Its
-          inspectors are thorough, badly paid and not elected by anybody. In a school in Nagasaki a girl
-          asks what it was that they are guarding, and the teacher has to look for a picture.
+        outcomeText: 'The treaty is extended, with 163 votes. The Authority no longer has to ask for its mandate every few years, and its inspectors go on travelling. They are thorough, badly paid and not elected by anybody. Few people under sixty can remember what an atomic bomb does, and some ask whether they are told enough about it.'
         effects: { world.nuclearRisk: -4, world.tension: -2, USA.stability: 1, relations.SUN:USA: 5 }
         setFlags: [atom_for_ever]
       - id: elect_them
@@ -145,10 +142,7 @@ events:
         description: 'They travel by land with journalists and Chinese officers, and without an announcement.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The convoy is stopped a dozen times and shot at once. Two inspectors are dead. On the ninth day it
-          reaches a tunnel with very good lighting and nothing in it. Pyongyang is offended for a year.
-          Whether there was ever anything in the tunnel is still a subject of doctoral theses.
+        outcomeText: 'The convoy is stopped a dozen times and shot at once. Two inspectors are dead. On the ninth day it reaches a well-lit tunnel with nothing in it. Pyongyang breaks off all talks for a year. Whether there was ever a bomb in the tunnel, or whether it had been cleared in time, nobody can prove.'
         effects: { PRK.stability: -3, relations.PRK:USA: -10, relations.CHN:USA: 8, USA.stability: 1, world.nuclearRisk: -3, world.tension: 2 }
         setFlags: [atom_korea_tunnel]
       - id: let_seoul_speak
@@ -156,10 +150,7 @@ events:
         description: 'America accepts whatever the two Korean states agree on.'
         plausibility: speculative
         plausibilityNote: 'Speculative.'
-        outcomeText: >-
-          The delegations from both sides have the same grandmothers' recipes, and that takes up the first
-          day. In the end a railway is opened, and families meet for three hours. The letter to the
-          Authority is neither withdrawn nor repeated. Nobody has counted the fuel rods since.
+        outcomeText: 'The talks go slowly, but the delegations do not walk out. In the end a railway is opened, and families who have not seen each other for half a century meet for three hours. The letter to the Authority is neither withdrawn nor repeated. Nobody has counted the fuel rods since.'
         effects: { KOR.stability: 2, PRK.economy: 4, PRK.stability: 2, relations.KOR:PRK: 20, relations.KOR:USA: -5, world.nuclearRisk: 4, world.tension: -4, USA.stability: -2 }
         setFlags: [atom_korea_railway]
       - id: close_the_ring

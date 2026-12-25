@@ -78,8 +78,7 @@ events:
         description: 'Tell Marcos that there must be a second ballot within sixty days, with foreign observers at every polling station.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Washington''s envoy was reported to have pressed Marcos to share power, not to vote again.'
-        outcomeText: >-
-          Marcos accepts, and Aquino does not. She has won, she says, and one does not win twice to please a guest. For three days two presidents hold office in one city. Then the soldiers have decided, and an American helicopter fetches the one who had wanted to count again.
+        outcomeText: 'Marcos accepts, and Aquino does not. She says that she has won and will not win twice to please Washington. For three days two presidents hold office in one city, and the crowds stay in the streets. Then the army goes over to Aquino, and an American helicopter takes Marcos away.'
         effects: { USA.stability: -1, world.tension: 0 }
         setFlags: [manila_second_vote, marcos_left_1986]
 

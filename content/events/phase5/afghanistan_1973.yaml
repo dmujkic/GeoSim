@@ -87,8 +87,7 @@ events:
         unavailableNote: 'The Shah does not hold the purse in Tehran in your world.'
         plausibility: speculative
         plausibilityNote: 'Speculative as a first step; Washington did encourage Iran to win Daoud over with money in the following years.'
-        outcomeText: >-
-          The Shah likes to be asked. He promises a railway, a refinery and more money than Afghanistan has ever seen, and sends the engineers with the plans. Some of the money comes. Daoud lights an American cigarette with a Soviet match, as he puts it himself, and holds out his hand to a third.
+        outcomeText: 'The Shah likes to be asked. He promises a railway, a refinery and more money than Afghanistan has ever seen, and sends engineers with the plans. Only some of the money comes. Daoud takes it, and goes on taking aid from Moscow and Washington as well. He likes to say that he lights his American cigarettes with Soviet matches.'
         effects: { AFG.stability: -3, AFG.economy: 2, relations.AFG:IRN: 15, relations.AFG:USA: 4, relations.SUN:USA: -1 }
         setFlags: [shah_paid_kabul, daoud_republic]
         setCountry: { AFG: { government: "republic (Daoud)" } }

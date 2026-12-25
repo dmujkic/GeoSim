@@ -239,8 +239,7 @@ events:
         requires: { all: [{ flag: germany_divided }, { not: { any: [{ flag: berlin_withdrawal }, { flag: berlin_free_city }] } }] }
         unavailableNote: 'There are no Western garrisons in Berlin in your world.'
         plausibility: speculative
-        outcomeText: >-
-          Soviet convoys block the roads and Soviet fighters buzz the air corridors. For weeks the two sides stand nose to nose in Berlin. Then a new timetable for the corridors is agreed, and it is Moscow's. The airline pilots notice it first.
+        outcomeText: 'Soviet convoys block the roads and Soviet fighters buzz the air corridors. For weeks the two sides stand face to face in Berlin. Then new rules for flights through the corridors are agreed, and they are Moscow''s rules. The West keeps its garrisons, and has given up some control over the way to them.'
         effects: { world.tension: 5, world.nuclearRisk: 4, DEU.alignmentStrength: -4, SUN.stability: 2, relations.SUN:USA: -10 }
         setFlags: [soviet_berlin_pressure_1961]
       - id: talks_on_turkey

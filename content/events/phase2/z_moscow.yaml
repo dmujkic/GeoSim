@@ -6,7 +6,7 @@ events:
     location: { point: [37.63, 55.74] }
     decider: SUN
     requires: { flag: korea_separate_elections }
-    title: 'A guest from Pyongyang'
+    title: 'Kim Il Sung asks to attack'
     summary: >-
       Kim Il Sung is in Moscow and asks for permission to conquer the South of Korea. He says that it will
       take three days, and that the people there will rise. Without Soviet tanks he cannot do it. Joseph
@@ -49,10 +49,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Stalin decided.'
-        outcomeText: >-
-          Kim leaves with a list, and the ships leave after him. Soviet officers find his plan too simple
-          and write a new one. At the end Stalin says that if things go badly, he will not lift a finger,
-          and that Kim should ask Mao.
+        outcomeText: 'Kim goes home with a list of the weapons that he is to get, and the ships follow. Soviet officers find his plan too simple and write a new one. At the end Stalin says that if things go badly, he will not lift a finger, and that Kim should ask Mao.'
         effects: { relations.PRK:SUN: 3 }
         setFlags: [kim_allowed_1950]
       - id: refuse_again
@@ -84,7 +81,7 @@ events:
     window: { from: 1953-01, to: 1953-01 }
     location: { point: [37.61, 55.75] }
     decider: SUN
-    title: 'The doctors'
+    title: 'The doctors accused of murder'
     summary: >-
       Some of the best known doctors in Moscow are in prison, many of them Jews. Thirty-seven people have been arrested, some of them the doctors' relatives. The doctors are said to have murdered Soviet leaders on the orders of foreign secret services. They have confessed, under torture.
       Joseph Stalin must decide what becomes of the case.
@@ -158,7 +155,7 @@ events:
     location: { point: [16.37, 48.21] }
     decider: SUN
     requires: { all: [{ flag: germany_divided }, { flag: khrushchev_leader }] }
-    title: 'Vodka for the Austrians'
+    title: 'Freedom for a neutral Austria?'
     summary: >-
       Austria has been occupied by four armies for ten years. Its chancellor, Julius Raab, is in Moscow and
       would like to have his country back. He offers neutrality. Nikita Khrushchev and Vyacheslav Molotov
@@ -199,10 +196,7 @@ events:
         historical: true
         plausibility: real
         plausibilityNote: 'This is what Moscow did.'
-        outcomeText: >-
-          There is vodka until late, and Raab, who has diabetes, pours some of it into a flowerpot. In May
-          Vienna dances. The Red Army leaves a monument and takes the oil deliveries. Molotov votes in
-          favour and has his doubts put in the minutes.
+        outcomeText: 'The treaty is signed in Vienna in May, and crowds dance in the streets. By the autumn the last occupation soldiers are gone, and parliament declares Austria neutral for ever. The Soviet Union is paid in oil and goods. It has given up land that it had conquered, and in Germany and Hungary people ask whether that could happen there too. Molotov voted in favour, with his doubts in the minutes.'
         effects: { relations.SUN:USA: 3, world.tension: -2 }
         setFlags: [austria_neutral_1955]
       - id: stay_in_vienna
@@ -210,11 +204,7 @@ events:
         description: 'The Red Army stays where it is, so that the West can never put rockets there.'
         plausibility: speculative
         plausibilityNote: 'Foreign minister Molotov argued along these lines.'
-        outcomeText: >-
-          Raab flies home with a set of glasses. In the summer the Western powers unite their three zones,
-          and the Soviet Union founds a people's republic of Lower Austria around Vienna, which hardly
-          anyone recognises. There is now a second divided capital. The trams still run through all of it,
-          with an inspector at each line.
+        outcomeText: 'Raab flies home without a treaty. In the summer the Western powers unite their three zones, and the Soviet Union founds a people''s republic of Lower Austria around Vienna, which hardly anyone recognises. There is now a second divided capital. The trams still run through all of it, and the passengers'' papers are checked at every sector border.'
         effects: { SUN.economy: 1, relations.SUN:USA: -8, relations.DEU:SUN: -5, world.tension: 5 }
         setFlags: [austria_divided_1955]
       - id: ask_for_germany_too
@@ -222,9 +212,7 @@ events:
         description: 'Austria gets its treaty on the day on which the West gives up its plan for a West German army.'
         plausibility: speculative
         plausibilityNote: 'Moscow had linked the two questions for years, and dropped the link in February 1955.'
-        outcomeText: >-
-          The West does not give up its plans for Bonn. Austria waits. The four powers meet in its palaces
-          and speak about it without inviting it. In 1957 Moscow lets it go after all, for less oil and with bad grace. In Vienna they had already bought the fireworks once.
+        outcomeText: 'The West does not give up its plans for Bonn, and Austria has to wait. The four powers meet in its palaces and speak about the country without inviting it. In 1957 Moscow lets it go after all, for less oil than it could have had in 1955. Austria has lost two years, and Moscow has gained nothing in Germany.'
         effects: { relations.SUN:USA: -3, relations.DEU:SUN: 3, world.tension: 1 }
         setFlags: [austria_waited_1955]
         later: [{ in: 24m, effects: { world.tension: -2, relations.SUN:USA: 2 } }]
@@ -268,10 +256,7 @@ events:
         description: 'Sign a treaty and send heavy weapons, but never more fuel than for two days, so that Rhee cannot attack.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          Rhee calls it an insult and signs. The tanks parade through Seoul and have to be towed home. In
-          the North they are photographed from a hill. The border grows quieter, because on both sides
-          something expensive is standing there now. The prisons stay as full as they were.
+        outcomeText: 'Rhee calls it an insult and signs. The tanks parade through Seoul, and run out of fuel when his generals try longer exercises. The North asks Moscow for more tanks of its own. The border grows quieter, because an attack would now cost both sides more. Rhee''s prisons stay as full as they were.'
         effects: { KOR.military: 5, KOR.stability: 2, relations.PRK:USA: -5, world.tension: 2 }
         setFlags: [korea_armed_1950]
       - id: fields_not_tanks
@@ -291,10 +276,7 @@ events:
         description: 'Ask the UN to arrange talks, beginning with post, trains and trade.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          They meet in Kaesong, in a hall with two doors. After five months there is a post office on the
-          border, and letters that are five years old are delivered. Neither side gives up an inch. Both
-          arrest people who have received too many letters.
+        outcomeText: 'They meet in Kaesong. After five months there is a post office on the border, and letters that are five years old are delivered to families that the border had separated. On who should govern Korea neither side gives way. Both arrest people who have received too many letters.'
         effects: { KOR.stability: -2, PRK.stability: -2, KOR.economy: 2, relations.KOR:PRK: 15, world.tension: -4 }
         setFlags: [korea_post_1950]
 
@@ -305,7 +287,7 @@ events:
     location: { country: SUN, point: [16.37, 48.21] }
     decider: SUN
     requires: { not: { all: [{ flag: germany_divided }, { flag: khrushchev_leader }] } }
-    title: 'A chancellor in the anteroom'
+    title: 'Will the Red Army leave Austria?'
     summary: >-
       Austria has been occupied by four armies for ten years. Its chancellor, Julius Raab, has come to
       Moscow and offers that his country will belong to no alliance. In your world things in the Kremlin or
@@ -337,11 +319,7 @@ events:
         description: 'The soldiers go home this year, and Austria delivers oil from the wells near Vienna for ten years.'
         plausibility: speculative
         plausibilityNote: 'In the real treaty Austria did pay with oil and goods.'
-        outcomeText: >-
-          The last Soviet soldier leaves in October with a suitcase that is searched. The tank wagons roll
-          east until 1965. In Vienna the opera opens again, and people who had been neighbours of the secret
-          police move back into their old street. In Budapest they read that the Red Army can leave a
-          country.
+        outcomeText: 'The last Soviet soldier leaves in October. The oil trains roll east until 1965. In Vienna the opera opens again, and people who had fled from the Soviet zone for fear of the secret police move back. In Budapest they read that the Red Army can leave a country.'
         effects: { SUN.economy: 2, SUN.military: -1, relations.SUN:USA: 4, relations.DEU:SUN: 2, world.tension: -3 }
         setFlags: [austria_free_1955]
       - id: city_of_treaties
@@ -349,10 +327,7 @@ events:
         description: 'The occupation zones end. The capital stays under all four powers, as a place where East and West can negotiate.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          The country is free, and its capital is not quite. Four officers still drive round in one jeep,
-          and by and by they have grandchildren in common. Every conference of the next years takes place in
-          the same palace. The Viennese let rooms and learn to say nothing in four languages.
+        outcomeText: 'The country is free, but its capital is not quite. Officers of the four powers go on patrolling Vienna in one jeep. Every great conference of the next years takes place there, and the city earns well from it. But the Viennese have no say in who is stationed among them, and they are careful about what they say to whom.'
         effects: { SUN.stability: 1, relations.SUN:USA: 3, world.tension: -2 }
         setFlags: [vienna_four_powers]
       - id: keep_the_zone
@@ -407,10 +382,7 @@ events:
         description: 'Bind all of Eastern Europe by one treaty, and put its armies under one staff in Moscow.'
         plausibility: speculative
         plausibilityNote: 'It was what Moscow did in history, for another reason.'
-        outcomeText: >-
-          The generals of eight countries sit at one table, and the Soviet one speaks. Western newspapers ask against whom the alliance is meant. Moscow answers that this depends on the West. In Warsaw an officer
-          translates an order three times until it has the length of the original. The maps now have one
-          colour.
+        outcomeText: 'The generals of eight countries sit at one table, and the Soviet one gives the orders. Western newspapers ask against whom the alliance is meant. Moscow answers that this depends on the West. The armies of Eastern Europe get the same weapons and the same plans, and their own governments have less to say about them than before.'
         effects: { SUN.military: 3, POL.alignmentStrength: 8, CSK.alignmentStrength: 8, relations.SUN:USA: -5, world.tension: 3 }
         setFlags: [warsaw_pact, pact_without_reason]
       - id: market_not_marshals
@@ -418,10 +390,7 @@ events:
         description: 'No common army. Moscow and its neighbours trade at prices that both sides agree on.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
-        outcomeText: >-
-          Poland gets for its coal what it costs on the world market. In Moscow they notice how cheap it had
-          been. The marshals say that the next crisis will find them without a plan. Prague sells trams to everybody.
-          In the shops of Eastern Europe there is a little more, and from there people begin to compare.
+        outcomeText: 'Poland is now paid the world price for its coal, and Moscow finds out how cheap it had been. The marshals warn that the next crisis will find them without a plan. Czech machines and trams sell all over the bloc. In the shops of Eastern Europe there is a little more, and people begin to compare their countries with each other and with the West.'
         effects: { SUN.economy: -3, SUN.stability: 1, POL.economy: 4, CSK.economy: 3, POL.stability: 4, world.tension: -2 }
         setFlags: [no_warsaw_pact, eastern_market_1955]
       - id: troops_go_home
@@ -429,9 +398,6 @@ events:
         description: 'Rely on the existing treaties, and bring one in four Soviet soldiers abroad home this year.'
         plausibility: speculative
         plausibilityNote: 'Moscow did reduce its army by hundreds of thousands of men in these years.'
-        outcomeText: >-
-          The trains with the soldiers are met with flowers at both ends, and it is not quite clear where
-          people are gladder. In Budapest two barracks become a hospital. Konev asks to be allowed to put
-          his opinion on paper. In Washington they count and do not believe it, and count again.
+        outcomeText: 'The trains with the soldiers are met with flowers in the Soviet Union, and with relief in the countries they leave. In Budapest two barracks become a hospital. Konev puts his objections on paper: whoever goes home once, he writes, will find it hard to come back. In Washington they do not believe the numbers at first, and count again.'
         effects: { SUN.military: -5, SUN.economy: 3, POL.alignmentStrength: -5, CSK.alignmentStrength: -4, relations.SUN:USA: 6, world.tension: -5 }
         setFlags: [no_warsaw_pact, soviet_troops_fewer_1955]

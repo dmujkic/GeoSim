@@ -63,7 +63,7 @@ events:
     review: { status: ai-verified, checkedAt: 2026-12-22, notes: "Checked claim by claim by an independent fact-check agent that saw only its batch, the guidelines and the sources; fixes were re-checked by another agent. See docs/research/phase6-fact-check.md." }
     options:
       - id: keep_sdi
-        label: Keep SDI free
+        label: 'Keep missile defence unrestricted'
         description: Refuse to confine missile defence research to the laboratory, even at the price of the deal.
         proposedBy: Ronald Reagan
         historical: true
@@ -96,8 +96,7 @@ events:
         description: 'Go on building it, and invite Soviet scientists to take part from the first day.'
         plausibility: real
         plausibilityNote: 'At Reykjavík Reagan did offer to share the defence; Gorbachev answered that America would not even share milking machines.'
-        outcomeText: >-
-          Gorbachev laughs, because America does not even sell him milking machines. Then he asks for it in writing. There is no treaty that night. But in January six Soviet physicists stand in a hall in California in borrowed overalls, and report home that the wonder weapon does not work yet. It is the most calming report of the year.
+        outcomeText: 'Gorbachev laughs, because America does not even sell him milking machines. Then he asks for the offer in writing. There is no treaty that night. But in January six Soviet physicists visit a laboratory in California, and report home that the missile shield does not work yet and will not for years. Moscow is less afraid of it from then on.'
         effects: { world.tension: -4, world.nuclearRisk: -2, relations.SUN:USA: 9, USA.stability: -3, USA.military: -1 }
         setFlags: [sdi_shared, reykjavik_summit]
 
@@ -201,8 +200,7 @@ events:
         description: 'Offer a separate treaty that leaves both sides a hundred warheads, the American ones in Alaska and the Soviet ones in Siberia.'
         plausibility: real
         plausibilityNote: 'At Reykjavík both sides had agreed in principle on a hundred such warheads each.'
-        outcomeText: >-
-          It is signed in December, with inspectors for the hundred. The Japanese look at the map and ask what they have done. In Alaska a base is built for missiles that may never be used, near a town with one bar. Europe is rid of its rockets, and buys champagne for the inspectors.
+        outcomeText: 'The treaty is signed in December, with inspectors for the hundred on each side. Europe is rid of its missiles. Japan protests, because the Soviet warheads in Siberia can still reach it. In Alaska a base is built for missiles that may never be used.'
         effects: { world.tension: -2, relations.SUN:USA: 5, SUN.economy: -1 }
         setFlags: [inf_hundred_left]
         later: [{ in: 10m, effects: { world.tension: -3, world.nuclearRisk: -3, "relations.SUN:USA": 6 } }]
