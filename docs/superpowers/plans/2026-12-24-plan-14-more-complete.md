@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-24:** explore how the game could become more complete, give events more context, and let the family tree tell in a historical summary what did not happen, instead of a list of events.
 
-**Status:** 0.33.0 to 0.35.0 are released. 0.36.0 approved by the owner on 2026-12-25 (building it; the pull request needs a word of its own).
+**Status:** 0.33.0 to 0.36.0 are released; the plan is complete. It continues with plan 15 (play as the Soviet Union).
 
 ## What was found (measured on 0.32.0)
 
