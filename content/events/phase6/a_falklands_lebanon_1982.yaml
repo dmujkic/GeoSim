@@ -8,9 +8,9 @@ events:
     summary: Argentina has seized the Falkland Islands, and a British task force is sailing south. Haig brings a last compromise, and the Foreign Secretary wants to accept it. Thatcher must decide.
     inYourWorld:
       - if: { flag: argentina_lists }
-        text: 'For six years Washington has delivered weapons to Argentina and received prisoners in return. Some of the aircraft over the islands were a price for people.'
+        text: 'For six years Washington has sold Argentina weapons in return for the release of prisoners. Some of the aircraft that now threaten the British ships were bought in that way.'
       - if: { flag: argentina_named_in_public }
-        text: 'Since 1976 Washington has sold Argentina no weapons and named its dead in public. The generals did not even ask what Reagan thought of a landing.'
+        text: 'Washington condemned Argentina''s generals in public in 1976 and stopped selling them weapons. They did not even ask what Reagan thought of a landing, and Haig has little influence on them.'
     context:
       whyNow: >-
         Argentine forces landed on the Falklands on 2 April and on South Georgia the next day. The UN Security
@@ -100,7 +100,7 @@ events:
       - if: { flag: beirut_kept_its_word }
         text: Lebanon's president went home on time in 1958. People in Beirut still speak of it as a time when agreements were kept.
       - if: { flag: beirut_president_stayed }
-        text: Lebanon's president stayed on after 1958, under the eyes of the American fleet. The rifles that were hidden in the mountains then have long been in use.
+        text: 'Lebanon''s president stayed on after his term in 1958, protected by the American fleet. His opponents hid weapons in the mountains then, and many of them see Washington as a party in the civil war.'
       - if: { flag: geneva_revived }
         text: >-
           In your world Washington revived the Geneva conference in 1978, and Egypt and Israel never signed a

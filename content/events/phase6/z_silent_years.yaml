@@ -11,13 +11,13 @@ events:
       More than nine hundred million people live in your undivided India, and they have voted. For the first time since independence the Congress party cannot govern alone. The second largest party comes from the west, and most of its members are Muslims. It would join a government, if it may name the prime minister. In Delhi some people are afraid, and others are counting seats. Congress must give its answer by Sunday.
     inYourWorld:
       - if: { flag: bengal_terms_1971 }
-        text: Bengal has had five of its six points since 1971. Its members of parliament would vote for the man from Lahore, and have a seventh point with them.
+        text: 'Bengal won wide self-government in 1971. Its members of parliament would vote for the man from Lahore, and want still more rights for Bengal in return.'
       - if: { flag: bengal_voted_1971 }
-        text: Bengal voted in 1971 on whether to stay, and stayed. Its members say that whoever stays also wants to govern once.
+        text: 'Bengal voted in 1971 on whether to stay in India, and stayed. Its members of parliament say that a country which wants to keep every province must let every province govern.'
       - if: { flag: bengal_under_governor }
-        text: The war in the marshes of Bengal ended only in 1977. Its members sit in parliament with their arms crossed, and count who had voted for the governor.
+        text: 'The war in Bengal ended only in 1977, and many people there were killed by the army. Its members of parliament distrust Congress, which had sent the governor.'
       - if: { flag: india_many_languages }
-        text: Speeches in parliament have been translated into fourteen languages since 1959. The interpreters were the first to notice that the two parties want almost the same.
+        text: 'India has had many official languages since 1959, and speeches in parliament are translated into fourteen of them. The west and the north have got used to listening to each other.'
     context:
       whyNow: >-
         More than one Indian in four is a Muslim. Ministers, judges and generals have been Muslims, but the head of the government never. For almost forty years it was said that the time was not ripe. The date for when it would be was always left open.
@@ -77,16 +77,15 @@ events:
       The Olympic Games open in Nagoya in September, on the other side of the sea from your united Korea. Kim Il Sung is 76. His son Kim Jong Il already signs most of the papers. The Japanese would like to carry the torch through Pusan and Seoul, with two thousand journalists behind it. In Pyongyang they are discussing what the journalists would see.
     inYourWorld:
       - if: { flag: one_korea_steel }
-        text: The steel for the stadium in Nagoya comes from Pusan. The workers there would like to see what became of it.
+        text: 'Since 1972 Korea has sold steel to Japan, and the stadium in Nagoya is built with it. Many workers in Pusan would like to see the Games, at least on television.'
       - if: { flag: one_korea_self_reliant }
-        text: Korea has needed nobody since 1972, as a sign in every station says. In the south people know the medal table of the last Games by heart all the same, from the radio.
+        text: 'Since 1972 Korea has refused all foreign help and most foreign news. But many people in the south secretly listen to the radio from Japan, and know all about the Games.'
       - if: { flag: one_korea_families }
-        text: The ship with the relatives from Osaka has come every week since 1972. The passengers have already brought the programme with them.
+        text: 'Since 1972 a ship has brought relatives from Osaka every week. Through them people in Korea already know when and where the torch might pass.'
       - if: { flag: gorbachev_leader }
-        text: In Moscow the newspapers have begun to write what they think. Since then they have been delivered late in Pyongyang.
+        text: 'In Moscow Gorbachev allows the newspapers to criticise the party. In Pyongyang the leadership has begun to keep them back, because it fears that Koreans might ask for the same.'
     context:
-      whyNow: >-
-        Moscow has let it be known that its oil will not stay cheap for ever. The students of Seoul have been asking for a second newspaper. It is the first summer in which nobody has denied it.
+      whyNow: 'Moscow has let it be known that its oil will not stay cheap for ever, and Korea needs other friends. The students of Seoul have asked in public for a newspaper that is not the party''s. A few years ago they would have been arrested for that.'
       actors: [Kim Il Sung, Kim Jong Il, the students of Seoul, the athletes, the organisers in Nagoya]
     historiansDebate: >-
       This is a speculative variant. In history the Games came to Seoul. The general who had asked for them hoped that they would strengthen his rule. But when mass protests came in 1987 he did not dare to use force with the world about to arrive, and gave way. Could a torch have done the same to Kim Il Sung's state? Few would have bet on it.

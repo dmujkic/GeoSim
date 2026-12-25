@@ -11,13 +11,13 @@ events:
       There was no Islamic revolution in your world, and Iran's army is whole. On the other bank of the Shatt al-Arab stands Saddam Hussein, president of Iraq for a year. He has torn up the treaty that divides the river in the middle, and has moved nine divisions to the border. Tehran must answer.
     inYourWorld:
       - if: { flag: iran_kept_parliament }
-        text: Iran has a parliament that quarrels about everything. For once it has voted without a voice against, and nobody knows on what.
+        text: 'Iran has a parliament that quarrels about almost everything. On the border it is united: no member wants to give up the river.'
       - if: { flag: iran_martial_law_1978 }
-        text: Soldiers fired on the crowds in Tehran in 1978. They are the same soldiers who are to hold the river now, and many of them have not forgotten it.
+        text: 'Soldiers fired on the crowds in Tehran in 1978. The same army is to hold the river now, and the government is not sure how loyal it is.'
       - if: { flag: iran_clergy_in_office }
-        text: The clergy sit in Tehran's government. In the holy cities of Iraq their brothers are being arrested, and they read out the names every Friday.
+        text: 'The clergy sit in Tehran''s government. In the holy cities of Iraq Saddam has Shia clerics arrested, and their brothers in Tehran demand a firm answer.'
       - if: { flag: oil_consumers_pact_1973 }
-        text: The oil importers have shared their emergency stocks since 1973. They would like to keep them full.
+        text: 'The oil importers have shared their emergency stocks since 1973. A war on the river would raise the price of oil all the same, and they urge both sides to talk.'
     context:
       whyNow: >-
         In 1975 Iraq had to accept that the border runs down the middle of the river. Saddam signed it himself, and has not forgotten it. He has oil money, Soviet tanks and aircraft, and thinks that Iran is weak because it is noisy.
@@ -79,18 +79,16 @@ events:
       - if: { flag: afghanistan_like_finland }
         text: 'Since 1980 Afghanistan has been neutral by treaty, with Moscow''s signature and Washington''s. Both have offered to build the road, and both want to see the other''s plans.'
       - if: { flag: kabul_coup_1980 }
-        text: 'Daoud was shot in 1980, and officers who are friends of Moscow have governed since. They arrest each other. A road would be a good thing if anybody could drive on it safely.'
+        text: 'Daoud was shot in 1980, and officers who are friends of Moscow have governed since. They are fighting each other for power, and outside the cities a road would not be safe.'
       - if: { flag: friendship_bridge_1979 }
         text: 'Since 1981 there has been a bridge over the river to the Soviet Union, with two lanes. Whoever builds a road now builds it to the bridge or away from it.'
       - if: { var: AFG.government, eq: elected president and parliament }
-        text: >-
-          The parliament that was called after the failed coup of 1978 is in its second term. It has passed nine laws, and four of them are obeyed.
+        text: 'Afghanistan has had an elected parliament since the failed coup of 1978. It is weak, but it would have to approve any treaty about the road.'
       - if: { var: AFG.government, eq: Daoud's republic }
         text: >-
           Since the failed coup of 1978 Moscow has built a dam in Afghanistan and Washington an airport. Both would like to build the road.
       - if: { var: AFG.government, eq: authoritarian republic }
-        text: >-
-          After the failed coup of 1978 the prisons filled up. They are still full, and the road would be built by those who are in them.
+        text: 'After the failed coup of 1978 the government filled the prisons, and they are still full. Critics fear that prisoners would have to build the road.'
     context:
       whyNow: >-
         Young travellers still drink tea in Kabul on their way to India. There are three universities, eleven factories and one traffic light. The men in the palace want to leave behind something that lasts longer than they do.

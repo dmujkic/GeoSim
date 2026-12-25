@@ -259,7 +259,7 @@ events:
       workers are striking again. Warsaw and other capitals ask Moscow what they may do.
     inYourWorld:
       - if: { flag: bloc_got_the_bill }
-        text: 'Since January Moscow has been selling its allies oil for dollars only. The allies have found out what the friendship was worth, to the barrel.'
+        text: 'Since January Moscow has been selling its allies oil for dollars only. They can hardly pay, and many of their ministers no longer see what they gain from the alliance.'
       - if: { flag: bloc_held_by_force_1989 }
         text: >-
           Last year Moscow warned that it would defend every communist government by force. The strikes were
@@ -357,7 +357,7 @@ events:
       - if: { flag: vienna_equal_numbers }
         text: 'Since the agreement of Vienna Moscow has no more tanks than the West. The marshals have not forgotten who signed it.'
       - if: { flag: soviet_tomatoes }
-        text: 'For five years one has been able to buy tomatoes in Moscow, if one had the money. The people with the money have none for the state now, and the people without it have stopped being quiet.'
+        text: 'Private trade has been allowed for five years, and those who have money can buy tomatoes and meat in Moscow. The others stand in line and see it. Many of them are on strike now.'
       - if: { flag: old_guard_arms_buildup }
         text: Four years of a renewed arms race have drained the budget, and the army wants still more.
       - if: { flag: old_guard_missile_deal }

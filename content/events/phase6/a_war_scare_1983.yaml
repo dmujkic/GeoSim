@@ -10,15 +10,15 @@ events:
     summary: NATO is rehearsing nuclear release in an exercise called Able Archer. Intercepts show Soviet fighter-bombers in East Germany being armed and put on alert. The American air force commander in Europe asks whether to raise the alert of real forces.
     inYourWorld:
       - if: { flag: crisis_room_geneva }
-        text: 'In a room without windows in Geneva a Soviet and an American officer have sat at the same desk for some time. Tonight the Soviet one has asked what Able Archer is, and the American one is looking for the right form.'
+        text: 'Soviet and American officers have shared a warning centre in Geneva for some time. Tonight the Soviet officer has asked what Able Archer is. The American may only answer if Washington allows it.'
       - if: { flag: one_warhead_1972 }
-        text: 'Since 1972 every intercontinental rocket has carried only one warhead. Whoever strikes first would need two for each of the other''s. The officers on duty in Moscow have done that sum as well tonight.'
+        text: 'Since 1972 every intercontinental missile has carried only one warhead. A first strike could not destroy all the missiles of the other side, and that makes one less likely. The officers on duty in Moscow know this too.'
       - if: { flag: missiles_counted_1979 }
-        text: Since 1979 each side tells the other how many missiles it has. The officers on duty in Moscow know the number. They do not know what it means tonight.
+        text: 'Since 1979 each side has told the other how many missiles it has. The officers in Moscow know the American number. They cannot know whether an attack is being prepared.'
       - if: { flag: missiles_frozen_1979 }
-        text: Both sides stopped building intercontinental missiles in 1980, or half stopped. The ones that are there are enough.
+        text: 'The two sides agreed in 1979 to stop building intercontinental missiles. But thousands are still there, and nobody has scrapped any.'
       - if: { flag: missiles_uncounted_1979 }
-        text: Some of the long-range missiles have been driving about on lorries for some time now. Nobody in Moscow can say where the American ones are tonight.
+        text: 'Since the talks of 1979 failed, some long-range missiles have been moved about on lorries, uncounted. Nobody in Moscow can say where the American ones are tonight, and that makes the officers there more nervous.'
     context:
       whyNow: >-
         Able Archer 83 began on 3 November, the nuclear climax of NATO's larger autumn exercises, with new
@@ -109,13 +109,13 @@ events:
     summary: Two years of talks in Geneva have failed, and the four-year deadline NATO set in 1979 has come. The Bundestag must vote on stationing American Pershing II and cruise missiles in West Germany.
     inYourWorld:
       - if: { flag: ss20_counted }
-        text: 'Since 1976 Western officers have been allowed to count the Soviet rockets. In the Bundestag both sides quote the same number, and draw opposite conclusions from it.'
+        text: 'Since 1976 Western officers have been allowed to count the Soviet missiles. In the Bundestag nobody doubts the number. One side says that it is too high, and the other that Moscow can be trusted to keep agreements.'
       - if: { flag: portugal_written_off }
-        text: 'Since 1975 NATO has had a member that is led by Communists. It has not been shown a map for eight years.'
+        text: 'Since 1975 Portugal has been led by Communists, and NATO has kept its plans secret from it. The alliance is weaker in the south, and wants to show unity now.'
       - if: { flag: salt_ii_kept_unratified }
-        text: 'The treaty of 1979 is not law in America, and America keeps to it. The Bundestag has been told that promises about missiles in Europe would be meant in the same way. Not everyone found that reassuring.'
+        text: 'America keeps to the treaty of 1979 although the Senate never approved it. Supporters of the missiles say that Washington''s word can be trusted. Opponents answer that any president could take it back.'
       - if: { flag: france_left_alliance }
-        text: 'France gave notice to the alliance in 1966 and has long been outside it. In Bonn they are discussing missiles whose crews would have nobody behind them but the French, who are friendly and do not wish to be asked.'
+        text: 'France left the alliance altogether in the sixties. If there were war, West Germany could not count on French soldiers behind its own. For some that is a reason to want the missiles, and for others a reason to fear them.'
       - if: { flag: able_archer_escalated }
         text: >-
           Only weeks ago real alerts on both sides answered NATO's Able Archer exercise. Rumours of how close it

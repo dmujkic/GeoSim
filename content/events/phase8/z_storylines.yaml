@@ -11,15 +11,15 @@ events:
       Moscow offers neutral Germany a new gas pipe. It would lie on the bottom of the Baltic and pass all the neighbours by. No transit fees would be due, and nobody on the way could turn it off. In Warsaw they have understood the second half of that sentence. Berlin must decide this month.
     inYourWorld:
       - if: { flag: german_corridor }
-        text: Since the eighties nothing with a warhead may fly over Germany. It was agreed over gas as well.
+        text: 'Since the eighties nothing with a warhead may fly over Germany. Moscow agreed to it when it wanted to sell gas. Some in Berlin hope to get something in return this time as well.'
       - if: { flag: germany_windmills }
-        text: Germany refused Siberian gas in 1981 and put up windmills instead. Their owners have been calling the chancellor every day.
+        text: 'Germany refused Siberian gas in 1981 and paid for windmills instead. Their owners say that Russian gas would ruin what has been built up in twenty years.'
       - if: { flag: germany_siberian_gas }
-        text: The first pipe from Siberia has been burning quietly in German kitchens since the eighties. It has never once been turned off. Its friends say so often.
+        text: 'The first gas pipeline from Siberia has supplied German homes since the eighties, and Moscow has never cut it off. Supporters of the new one say that this proves Moscow reliable.'
       - if: { flag: neutral_germany_border_open }
-        text: Germany has never recognised its border with Poland. A pipe that goes around Poland does not look like an accident there.
+        text: 'Germany has never recognised its border with Poland. A pipeline that avoids Poland makes people there fear that Moscow and Berlin are dealing over their heads again.'
       - if: { flag: union_oil_arms }
-        text: The Union spends the money that it earns from oil and gas on weapons. Some of them fly past while the pipe is being discussed.
+        text: 'The Union spends the money that it earns from oil and gas on weapons. Whoever buys more gas from it pays for more of them.'
     context:
       whyNow: >-
         Oil and gas have become dearer every year. Moscow has had disputes about payment with countries through which its pipes run west. An election is coming in Berlin, and winter after it.
@@ -78,17 +78,17 @@ events:
     summary: 'A schoolteacher in a village behind Kazan has filmed the bad state of the district hospital with her telephone and put the film on the internet. Four million people have watched it by Friday. Nobody had to give permission, because there is no office for it. The Union''s leadership must decide what may be shown on the internet.'
     inYourWorld:
       - if: { all: [{ flag: prc_proclaimed }, { not: { flag: china_letters_page } }] }
-        text: China has built a wall around its part of the network. In Moscow a study of that wall lies on the table, with a price.
+        text: 'China has built a wall around its part of the internet, and it works. It has offered to sell Moscow the equipment.'
       - if: { flag: union_reformer_1999 }
-        text: The reformer from the republics has governed for ten years. He has seen the film, and has asked for the teacher's name in order to thank her. His ministers advise against it.
+        text: 'The reformer from the republics has governed for ten years. He has seen the film and would like to thank the teacher. His ministers warn that thousands of others would then complain as well.'
       - if: { flag: union_general_1999 }
-        text: The general has governed for ten years. He has the hospital painted, and then has it filmed again.
+        text: 'The general has governed for ten years. His first idea is to have the hospital painted and to publish a better film.'
       - if: { flag: union_policeman_1999 }
-        text: The man from the security service has governed for ten years. He knew about the hospital. He had not known that one could simply show it.
+        text: 'The man from the security service has governed for ten years. He had known for a long time that the hospital was in a bad state. What worries him is that anybody can now show it.'
       - if: { flag: union_shared_power_1998 }
-        text: Since 1998 the republics have had ministries of their own, and Tatarstan insisted on one too. That is why everyone is looking at Kazan now and not at Moscow, and it is a novelty.
+        text: 'Since 1998 the republics have had ministries of their own. Tatarstan is responsible for this hospital, and Moscow could leave the answer to Kazan.'
       - if: { flag: union_oil_saved }
-        text: The oil money has been saved since 2004, a sum with ten zeros. Under the film somebody has written the number, and a question mark.
+        text: 'The Union has saved an enormous sum from its oil since 2004. Under the film people ask why there is no money for the hospital.'
     context:
       whyNow: >-
         In two years the number of people with a telephone that can film has grown from thousands to millions.

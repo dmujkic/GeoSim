@@ -158,11 +158,11 @@ events:
       Pinochet calls the junta to his office and asks for extraordinary powers. The other commanders must decide.
     inYourWorld:
       - if: { flag: debt_default_1982 }
-        text: 'When the banks stopped lending in 1982, Chile was hit harder than its neighbours. The pots that people beat in the streets then have come out again tonight.'
+        text: 'When the banks stopped lending in 1982, Chile was hit harder than its neighbours, and people beat empty pots in the streets in protest. Tonight they are beating them again.'
       - if: { flag: argentina_lists }
         text: 'In Buenos Aires Washington learned that asking for names can bring prisoners out. The ambassador in Santiago has had a list of names with him since the morning.'
       - if: { flag: chile_embassy_opened }
-        text: 'In 1973 several hundred people slept on the carpets of the American embassy in Santiago. A few of them have come back this week, to be there.'
+        text: 'In 1973 the American embassy in Santiago sheltered several hundred people from the junta. Some of them have come home this week to vote, and Pinochet''s officers remember which side Washington took.'
     context:
       whyNow: >-
         Under the 1980 constitution, a Yes on 5 October 1988 would have made Pinochet president for another eight

@@ -208,25 +208,21 @@ epilogue:
         text: >-
           The general still governs the Union, and the streets are still safe. An election has been set for the spring. No one has yet said that he wants to stand against him.
       - if: { flag: union_policeman_1999 }
-        text: >-
-          Moscow is quiet. The presidents of the republics are replaced one by one, always for reasons of health, and the newspapers wish each of them a good recovery.
+        text: 'Moscow is quiet. The presidents of the republics are replaced one by one, officially for reasons of health. The newspapers know better and do not write it.'
       - if: { flag: primakov_president }
         text: >-
           President Primakov is slower and more careful than Russia expected. The governors have been brought to order by lawyers, and newspapers may still say that he is too old.
       - if: { flag: aksyonenko_president }
-        text: >-
-          President Aksyonenko runs Russia like a timetable, and says little about where it is going. The men who run the great companies still run them.
+        text: 'President Aksyonenko has kept Russia calm and changed little. The men who run the great companies still run them, and still pay for elections.'
       - if: { flag: russia_zyuganov_president }
-        text: >-
-          A communist was elected president of Russia in 1996, and left office when his time was up in 2000. That second fact is the one that historians expect to write about.
+        text: 'A communist was elected president of Russia in 1996, and left office when his time was up in 2000. It was the first time that power in the Kremlin had passed on in this way, and that may be remembered longer than his policies.'
   - title: The republics on the Volga
     texts:
       - if: { flag: republics_bought_off }
         text: >-
           Tatarstan keeps its oil, its two flags and its seat in Moscow. Eleven more treaties like its own hang in the Kremlin, and lawyers call them the real constitution.
       - if: { flag: republics_occupied }
-        text: >-
-          There are still soldiers in Kazan. The vote that was held in the kitchens has been counted several times since, and the result grows.
+        text: 'There are still soldiers in Kazan. The vote on independence was never held officially. In secret people have held it several times, and each time more of them want to leave.'
   - title: Loose uranium
     texts:
       - if: { flag: loose_warheads_bought }
@@ -241,8 +237,7 @@ epilogue:
         text: >-
           More than a million people have moved between the two German states since the offer of 1999, most of them westwards, and some have begun to come back. A date for a common election is being discussed.
       - if: { flag: two_germanys_confederation }
-        text: >-
-          The common council in Weimar has voted on money, trains and the football team. The two governments remain, and fewer people each year can name both heads of government.
+        text: 'The common council in Weimar has decided about money and trains. There are still two governments, but fewer people each year can name both heads of government.'
       - if: { flag: two_germanys_carry_on }
         text: >-
           The two German states are fifty-two years old. Young people go on leaving the smaller one, by whatever way there is, and its government has stopped publishing the figure.
@@ -252,11 +247,9 @@ epilogue:
         text: >-
           Soldiers of six nations still stand where they stopped in 1999. Kosovo is free, its roads are mined, and the names of the dead are read out every June, in its own villages and in towns far away.
       - if: { flag: kosovo_coalition_war }
-        text: >-
-          Four armies each have their own zone in Kosovo, with their own stamps and traffic rules. Those who came home are building houses, and many are still looking for their dead. The Serbs have mostly gone.
+        text: 'Four foreign armies each govern their own zone in Kosovo, with their own rules. Those who came home are building houses, and many are still looking for their dead. Most of the Serbs have left.'
       - if: { flag: kosovo_flown_out }
-        text: >-
-          There are more people from Prizren in Winnipeg than in Prizren. Some have bought a house, and all of them have kept a key.
+        text: 'There are more people from Prizren in Winnipeg than in Prizren. They are safe, and many have bought houses there. Most have kept the key to the old one and do not know whether they will ever use it.'
       - if: { flag: kosovo_talks_only }
         text: >-
           The observers in their white cars have written their thousandth report. A third of Kosovo's Albanians live in camps in Albania and Macedonia, and the fighters recruit there.
@@ -272,22 +265,18 @@ epilogue:
   - title: Northern Ireland
     texts:
       - if: { flag: ulster_talks_failed }
-        text: >-
-          The draft of 1998 is still in the drawer. The ceasefires broke in the winter that followed, were declared again, and broke again. Both governments say that the text is good and the time is not.
+        text: 'The agreement of 1998 was never signed. The ceasefires broke in the winter that followed, were declared again, and broke again. Both governments still believe in the text, and wait for the parties to come back to it.'
       - if: { flag: ulster_joint_rule }
-        text: >-
-          London and Dublin still govern Northern Ireland together. The parties there agree on nothing except that this must end, which some call the first thing they have ever agreed on.
+        text: 'London and Dublin still govern Northern Ireland together. Nobody there has voted for it, and all parties demand that it should end. They cannot agree on what should replace it.'
   - title: The West Bank
     texts:
       - if: { flag: palestine_on_west_bank }
-        text: >-
-          The state that was declared in Nablus in 1996 has an airline with one aircraft and a border with Israel that is open from six to eight. The refugees are still talked about first and settled last.
+        text: 'The state that was declared in Nablus in 1996 is small and poor, and its border with Israel is open for only two hours a day. It has kept the peace. What becomes of the refugees is still not settled.'
       - if: { flag: west_bank_kept_by_king }
         text: >-
           King Hussein died in 1999, and his son inherited a quiet, sullen West Bank. The prisons have been emptied twice since then, and have filled again.
       - if: { flag: west_bank_self_rule }
-        text: >-
-          The parliament in Nablus may now decide about schools, roads and water. It has asked for a flag. The king's lawyers are studying the question.
+        text: 'The parliament in Nablus may now decide about schools, roads and water. It is asking for more rights and a flag of its own, and the king is putting off his answer.'
   - title: The Holy Land
     texts:
       - if: { flag: final_talks_continue }
@@ -303,33 +292,28 @@ epilogue:
         text: >-
           The pipeline brings water to both sides. The professors who met in Norway have become eleven, and one of them is a minister now.
       - if: { flag: holy_land_left }
-        text: >-
-          The new president found the Holy Land at the top of his list, and moved it to the second page. The shooting around Jerusalem has gone on into its second winter.
+        text: 'The new president has put the Holy Land far down on his list. The shooting around Jerusalem has gone on into its second winter, and nobody is mediating.'
   - title: Iraq
     texts:
       - if: { flag: iraq_sanctions_eased }
         text: >-
           Iraq sells its oil, and its hospitals have medicine. The inspectors are shown what Iraq wants them to see, and argue every month about the rest. Saddam Hussein calls it his victory.
       - if: { flag: iraq_contained }
-        text: >-
-          The pilots still fly over the same desert. The rations are a little larger than they were, and a boy who was born when the sanctions began is eleven years old.
+        text: 'American pilots still patrol the sky over Iraq, and Saddam Hussein still rules it. The food rations are a little larger than they were. A child who was born when the sanctions began is eleven years old and has never known anything else.'
       - if: { flag: kuwait_freed_1999 }
         text: >-
           The last oil fires in Kuwait went out in the autumn of 1999. Kuwait is being rebuilt. In Basra the mothers of the conscripts have still had no answer from anyone.
       - if: { flag: kuwait_bought_free }
-        text: >-
-          Iraq has its two islands and Kuwait has its emir. Every small state in the Gulf has ordered new weapons, and every one of them has a private telephone line to Baghdad.
+        text: 'Iraq has its two islands and Kuwait has its emir. Every small state in the Gulf has ordered new weapons, and every one of them tries not to anger Baghdad.'
       - if: { flag: kuwait_given_up }
         text: >-
           Children in Kuwait learn that it is the nineteenth province. Their parents correct them at home, in a low voice.
   - title: South Asia
     texts:
       - if: { flag: one_india_bomb }
-        text: >-
-          India will have a permanent seat in the Security Council as soon as five others agree. Its provinces have never agreed on who holds the key to the bomb. For the moment three of them do.
+        text: 'India''s provinces have never agreed on who may give the order to use the bomb. For the moment three of them have to consent. India still has no permanent seat in the Security Council.'
       - if: { flag: one_india_no_bomb }
-        text: >-
-          India's call to give up the bomb has ninety-one friends, and none of them has one. Schools from Madras to Peshawar teach the speech of 1998 as the country's proudest failure.
+        text: 'Ninety-one countries have supported India''s call to give up the bomb, and none of them has one. The nuclear powers have scrapped nothing. In India many are proud of the speech of 1998, and many call it a mistake.'
       - if: { flag: india_signed_test_ban }
         text: >-
           India's new reactors are being built with foreign help. Its seat in the Security Council is still being considered, as promised.
@@ -337,42 +321,34 @@ epilogue:
         text: >-
           The shafts at Pokhran are still full of sand. India and Pakistan both say that they could, and neither says that it will.
       - if: { flag: pakistan_held_back_1998 }
-        text: >-
-          Pakistan has never tested. The aid has built two dams and a great many villas, and every politician promises that next time it will not be so cheap.
+        text: 'Pakistan has never tested. The American aid has built two dams, and part of it has disappeared into the villas of politicians. Many say that the price was too low.'
   - title: Afghanistan
     texts:
       - if: { flag: al_qaeda_hunted_2001 }
         text: >-
           The Taliban still rule in Kabul. Men with satellite telephones move through the mountains at night. Some of those who planned the attacks are in cells, and the one whom everybody knows is not.
       - if: { flag: bin_laden_trial_sought_2001 }
-        text: >-
-          The Taliban have split, and the two halves are fighting. An empty chair has been set out in a courtroom in The Hague. In New York the lists of names are read aloud, and the families still wait for an answer.
+        text: 'The Taliban have split, and the two halves are fighting. The court in The Hague is still waiting for bin Laden. In New York the families of the dead are waiting too.'
       - if: { flag: afghan_peshawar_council }
-        text: >-
-          The council of old men still meets in Kabul. It has settled four hundred quarrels over land and one war. Half of the tents on the Indian side are gone.
+        text: 'The council of old men still meets in Kabul. It has settled four hundred quarrels over land and has kept the ceasefire. Half of the refugees on the Indian side have gone home.'
       - if: { flag: afghan_frontier_closed }
         text: >-
           The passes are still mined, and the students from the camps now hold Kandahar. What happens in Afghanistan is known only from those who come out, and few do.
       - if: { flag: india_in_kabul }
-        text: >-
-          India's soldiers are in their sixth Afghan winter. The shopkeepers of Kabul no longer cheer them, and the government in Delhi has begun to use the word 'honourable'.
+        text: 'India''s soldiers are in their sixth Afghan winter. The shopkeepers of Kabul no longer cheer them, and there are attacks every week. In Delhi the government is looking for a way to withdraw without admitting defeat.'
   - title: China
     texts:
       - if: { flag: china_yearly_review }
-        text: >-
-          China's factories are busier every year, and Congress judges them every June. Both have become habits, and neither side can say what would happen if one of them stopped.
+        text: 'China''s factories are busier every year, and Congress judges them every June. It has never ended normal trade so far, but American firms invest carefully, because it could.'
       - if: { flag: china_trade_for_rights }
         text: >-
           Nine of the eleven prisoners whom China freed live in America now. The twelve who were arrested in their place are still in prison. The law was passed, the factories are being built, and the unions that were promised meet once a year, with the managers.
       - if: { flag: china_trade_office }
-        text: >-
-          The trade office near the Forbidden City has grown to three floors and two hundred telephones. It has no flag. In Taipei there is a flag, and thirty telephones.
+        text: 'The American trade office in Beijing has grown to three floors, and does most of what an embassy does. Officially the embassy is still in Taipei, with fewer staff every year.'
       - if: { flag: us_china_late_embassy }
-        text: >-
-          The American embassy in Beijing has a queue around it before sunrise. Taiwan has bought its weapons, and holds its elections as if nothing had changed.
+        text: 'People queue for visas at the new American embassy in Beijing before sunrise. Taiwan has lost its official friend and has got its weapons. It goes on holding free elections.'
       - if: { flag: us_china_strangers }
-        text: >-
-          America and China still have no embassies in each other's capitals. Their diplomats meet in borrowed rooms, and the hosts have asked, politely, how long this will last.
+        text: 'America and China still have no embassies in each other''s capitals. Their diplomats meet in other countries, and small misunderstandings take months to clear up.'
   - title: Taiwan
     texts:
       - if: { flag: taiwan_vote_guarded }
@@ -382,32 +358,27 @@ epilogue:
         text: >-
           The vote that was put off in 1996 was held four years later. Those who had sat with their candles in front of the palace won it, and they have not forgotten who asked them to wait.
       - if: { flag: us_envoy_beijing_1996 }
-        text: >-
-          Taiwan voted in the crisis of 1996 and again four years later, and no missile has been fired near it since. What the American envoy promised in Beijing is still a secret, or there was nothing to tell.
+        text: 'Taiwan voted in the crisis of 1996 and again four years later, and no missile has been fired near it since. What the American envoy promised in Beijing has never been made public. Taipei still wants to know.'
   - title: East Timor
     texts:
       - if: { flag: east_timor_martial_law }
         text: >-
           The UN governs what was left standing in East Timor. The army's convoys took everything that could be carried, and tens of thousands of people who did not want to go are still in camps on the other side.
       - if: { flag: east_timor_kept }
-        text: >-
-          Indonesia still holds East Timor and still fights there. Few governments accept that the ballot is void, and none has forgotten it, and the soldiers who are sent there no longer tell their mothers.
+        text: 'Indonesia still holds East Timor and still fights there. Few governments accept that the ballot is void. Soldiers and villagers die every month, and the loans from abroad have not come back.'
   - title: The atom
     texts:
       - if: { flag: atom_authority_armed }
         text: >-
           The Atomic Authority has bombs of its own. Its inspectors have asked who inspects them, and are waiting for an answer.
       - if: { flag: atom_boxes_paid }
-        text: >-
-          The boxes still leave Yongbyon, and the tankers still leave Inchon.
+        text: 'North Korea still hands over boxes of nuclear fuel, and is still paid with oil for each of them. Nobody can say how much it has kept.'
       - if: { flag: atom_thirty_flags }
-        text: >-
-          The thirty armies went home in the autumn of 1994. The letter with two sentences hangs in Vienna.
+        text: 'The thirty armies went home in the autumn of 1994. The threat worked, and the inspectors are still in North Korea. So many countries have not acted together again since.'
   - title: Palestine
     texts:
       - if: { flag: palestine_one_state_1993 }
-        text: >-
-          The single state of 1993 still has one parliament and two sets of school books. Its fifth government is being formed.
+        text: 'The single state of 1993 still has one parliament. Its fifth government is being formed. Arab and Jewish children learn from different school books, but the state has held.'
       - if: { flag: palestine_two_states_1993 }
         text: >-
           The two states of 1993 argue about water, roads and three kilometres of Jerusalem. The border is open on most days.
@@ -420,17 +391,14 @@ epilogue:
         text: >-
           No foreign soldiers have stood in Korea for six years. The bridge to China carries more lorries than it was built for, and a second one is planned.
       - if: { flag: korea_americans_moved }
-        text: >-
-          The American soldiers live in the south of Korea now, far from the border and near the beach. In the north the old bases have become potato fields, with warning signs.
+        text: 'The American soldiers live in the south of Korea now, far from the border. In the north farmers grow potatoes on the old bases, though parts of them are still mined.'
       - if: { flag: korea_americans_on_river }
-        text: >-
-          American soldiers still stand in the north of Korea, and Chinese ones across the river. They have known each other for so long that they have nicknames.
+        text: 'American soldiers still stand in the north of Korea, and Chinese ones across the river. They have watched each other for so long that the officers know each other by name. There has been no serious incident since 1994.'
       - if: { flag: korea_voted_together }
         text: >-
           Korea has had one parliament for seven years and four coalitions. The people of the north are still poorer. They are also in the government.
       - if: { flag: korea_gates_open }
-        text: >-
-          There are now twenty-three gates in the line through Korea. The two administrations still guard the rest of it, and on Sundays nobody asks for papers.
+        text: 'There are now twenty-three gates in the line through Korea, and hardly anyone is checked at them. The two administrations still exist, but fewer people see a reason for them.'
       - if: { flag: korea_two_states_1994 }
         text: >-
           There are two Korean states, two seats in New York and one very long fence. Families who had waited since 1945 were given a day to say goodbye.
@@ -446,8 +414,7 @@ epilogue:
         text: >-
           Rwanda's soldiers are still in the east of the Congo, and so by now are those of three other neighbours. The parliament in Kinshasa meets, protests and is not answered. Nobody has counted the dead in the forest.
       - if: { flag: goma_camps_remain }
-        text: >-
-          The camps at Goma have streets, markets and graveyards. The raids go on. Aid workers who came for six months in 1994 are training those who will replace them.
+        text: 'The camps at Goma have streets, markets and graveyards. The raids go on in both directions. Children who were born there are at school now, and nobody can tell them when they will go home.'
       - if: { flag: kabila_bound_by_terms }
         text: >-
           Kabila was held to his promise, and the Congo has voted. The count took ten weeks, and the loser complained to a court and not to an army. What became of the refugees in the forest has still not been answered.

@@ -11,7 +11,7 @@ events:
       Men captured in Afghanistan are being flown to a camp at the American naval base at Guantánamo Bay in Cuba. President Bush must decide what they are: prisoners of war, criminals, or something without a name.
     inYourWorld:
       - if: { flag: nuremberg_german_courts }
-        text: 'After 1946 Washington left the trials of Nazi criminals to German courts. The lawyers in the White House are looking for an American precedent, and have found a military court of 1942.'
+        text: 'After 1946 Washington left further trials of Nazi criminals to German courts. The White House has few American precedents, and points to a military court of 1942.'
     context:
       whyNow: >-
         The first twenty arrived on 11 January. They live in open-air cages while a prison is built. The Justice Department says that the Geneva Conventions do not cover them. Secretary of State Colin Powell objects strongly.
@@ -86,7 +86,7 @@ events:
       - if: { flag: century_of_aid }
         text: The promise was a great plan for the poorest countries. Congress has approved the first third of it and asks who will count the rest.
       - if: { flag: century_of_distance }
-        text: The promise was to look after America first. There is no agreement on which America.
+        text: 'The president promised to look after America first. Now everybody claims to be meant: the sick, the taxpayers and the generals.'
     context:
       whyNow: >-
         The budget still shows a surplus, and everybody has plans for it. Millions of people have no health insurance, and the generals would like a shield against rockets.
@@ -154,13 +154,13 @@ events:
       Gunmen attacked India's parliament in December and soldiers' families near Jammu in May. India blames groups backed by Pakistan, and Pakistan denies it. Two armies stand face to face, and Prime Minister Vajpayee must decide whether his should move.
     inYourWorld:
       - if: { flag: pakistan_showed_tunnel }
-        text: 'In 1998 Pakistan showed the cameras a tunnel and did not use it. Delhi''s generals have the photographs. They can say exactly how thick the door is, but not whether anybody is behind it.'
+        text: 'In 1998 Pakistan showed the world''s cameras a tunnel that was ready for a nuclear test, and did not use it. Delhi''s generals believe that Pakistan has the bomb, but cannot say whether it would work.'
       - if: { flag: pakistan_held_back_1998 }
         text: Pakistan has never tested a bomb. India's generals argue about what that means, and none of them would bet a city on it.
       - if: { flag: india_signed_test_ban }
-        text: India signed the test ban in 1998 and lives partly on foreign reactors. A war would switch them off.
+        text: 'India signed the test ban in 1998 and got foreign reactors in return. In a war the suppliers could stop the fuel, and many cities would have less electricity.'
       - if: { flag: india_ambiguous_1998 }
-        text: India prepared a test in 1998 and never set it off. Both sides keep saying that nobody should want to find out.
+        text: 'India prepared a nuclear test in 1998 and never carried it out, and neither did Pakistan. Each side believes that the other has the bomb, and neither can be sure.'
     context:
       whyNow: >-
         On 14 May three men killed 34 people at the army camp of Kaluchak, most of them the wives and children of soldiers. Vajpayee has told parliament that India must answer. President Bush has telephoned both sides and is sending his ministers.
@@ -225,15 +225,15 @@ events:
     summary: 'In your world India was never divided. One in five people on earth is its citizen, and it has no permanent seat in the Security Council. Delhi must decide how hard to press for one.'
     inYourWorld:
       - if: { flag: one_india_bomb }
-        text: 'India has had the bomb since 1998. Its neighbours count it, and so do those who want India to have the seat.'
+        text: 'India has had the bomb since 1998, as all five permanent members have. For some that is a reason to give it a seat, and for others a reason not to reward it.'
       - if: { flag: one_india_drawer }
-        text: 'India has all the parts of a bomb and has never put them together. The five powers on the Council ask whether it is one of them. The ambassador smiles.'
+        text: 'India has prepared all the parts of a bomb and has never put them together. The five permanent members want to know what it intends before they talk about a seat.'
       - if: { flag: bengal_voted_1971 }
         text: Bengal voted in 1971 on whether to stay in India, and stayed. Delhi's diplomats mention it in every speech.
       - if: { flag: bengal_under_governor }
-        text: The war in the marshes of Bengal in the seventies has not been forgotten abroad. Somebody mentions it whenever India asks for its seat.
+        text: 'India''s army fought a long war in Bengal in the seventies, and many civilians were killed. Opponents of an Indian seat remind the others of it.'
       - if: { flag: one_india_no_bomb }
-        text: India said no to the bomb in 1998, in public. Its diplomats have been praised for it ever since, and given nothing.
+        text: 'India renounced the bomb in public in 1998. It has been praised for that ever since, and its diplomats say that praise is not enough.'
       - if: { flag: india_in_kabul }
         text: Indian soldiers have been in Kabul since 1996. That is an argument for the seat, or against it, depending on who speaks.
       - if: { flag: afghan_peshawar_council }
@@ -300,7 +300,7 @@ events:
       The deal of 1994 has broken down. North Korea has sent the inspectors home and is leaving the treaty against the spread of nuclear weapons. President Bush must decide whom to talk to, and whether to talk at all.
     inYourWorld:
       - if: { any: [{ flag: iraq_sanctions_eased }, { not: { flag: kuwait_liberated } }] }
-        text: No American army is gathering anywhere this winter. Pyongyang has the full attention of Washington, which it says it wanted.
+        text: 'No American army is preparing for a war in Iraq this winter. Washington has its hands free, and Pyongyang knows it.'
     context:
       whyNow: >-
         In October American diplomats told the North Koreans that they knew of a secret programme to enrich uranium. Washington stopped the oil that the deal had promised, and Pyongyang started its reactor again. Bush says that he wants a peaceful solution, and that he will not reward a broken promise.
@@ -375,7 +375,7 @@ events:
       - if: { flag: yongbyon_bombed }
         text: American bombs destroyed the reactor in 1994. There are tunnels now in a dozen mountains, and nobody knows which of them are empty.
       - if: { flag: north_korea_sanctioned }
-        text: The UN's sanctions are in their ninth year. North Korea has learned to live on very little and to sell missiles for the rest.
+        text: 'The UN''s sanctions are in their ninth year. North Korea lives on very little, earns money by selling missiles, and has not given in.'
     context:
       whyNow: >-
         A hungry winter has begun, and satellites see lorries where there should be none. South Korea's new president wants to talk. Japan wants to know what became of citizens whom North Korea kidnapped a generation ago.
@@ -440,13 +440,13 @@ events:
       In your world one communist state rules the whole of Korea. It has a new generation at the top and a China next door that grows richer every year. Pyongyang must decide what it wants to be.
     inYourWorld:
       - if: { flag: one_korea_steel }
-        text: The steelworks in Pusan that Japan paid for in 1972 is rusting. It is still the best that the son has.
+        text: 'The steelworks in Pusan that Japan paid for in 1972 are old, but nothing better has been built since. The money for new ones could only come from abroad.'
       - if: { flag: one_korea_families }
-        text: The ship from Osaka has brought relatives and sewing machines since 1972. The son has forbidden it three times and lives from it.
+        text: 'Since 1972 the ship from Osaka has brought relatives, goods and foreign money. The leadership has forbidden it three times, and has needed it again each time.'
       - if: { flag: one_korea_opens }
         text: The southern ports have been open to foreign firms since 1994. People there eat better than in the capital, and the capital has noticed.
       - if: { flag: one_korea_food_for_reactor }
-        text: The reactor has been sealed since 1994, and the food has come every year. A generation has grown up on sacks with foreign letters on them.
+        text: 'The reactor has been sealed since 1994, and foreign food has come every year in return. The country has survived on it, but has not learned to feed itself.'
       - if: { flag: one_korea_bomb }
         text: Korea has the bomb for which its people went hungry in 1994. Nobody has been told how many died.
     context:

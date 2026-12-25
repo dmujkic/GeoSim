@@ -8,23 +8,23 @@ events:
     summary: Konstantin Chernenko has died after barely a year in office. The Politburo must choose his successor, and fast.
     inYourWorld:
       - if: { flag: old_railways_mended }
-        text: 'Moscow repaired its old railways in the seventies. It was the last thing in the country that turned out cheaper than planned. The youngest member of the leadership would like to know who was in charge.'
+        text: 'Moscow modernised its old railways in the seventies instead of building a new one, and it was cheap and worked. Mikhail Gorbachev says that more should be repaired in the same way.'
       - if: { flag: siberia_with_japan }
-        text: 'The new railway to the Pacific has been running for two years, with Japanese signals. In the leadership some call it a model, and some a mortgage.'
+        text: 'The new railway to the Pacific has been running for two years, built with Japanese money. Some in the leadership want more foreign partners. Others say that the country has sold too much already.'
       - if: { flag: soviet_trucks_1966 }
-        text: 'The harvest gets to the towns, because trucks and roads were built in the sixties. In the leadership they agree that this is something. The youngest member asks what people are to do on Sundays.'
+        text: 'Lorries and roads were built in the sixties, and there is enough bread. But whoever wants a car waits for nine years. Mikhail Gorbachev, the youngest at the table, says that people expect more by now.'
       - if: { flag: solzhenitsyn_imprisoned }
-        text: 'Solzhenitsyn died in a camp in 1979. His book is in the safe of the Central Committee. The youngest member has borrowed it and not given it back yet.'
+        text: 'Solzhenitsyn died in a camp in 1979, and his book about the camps is still forbidden. Copies are locked up in the Central Committee. Mikhail Gorbachev has asked for one and read it.'
       - if: { flag: soviet_vote_1964 }
-        text: 'In 1964 the Central Committee chose the leader by secret vote. The curtain is still in the cellar, and somebody has asked for the key.'
+        text: 'In 1964 the Central Committee chose the leader by secret vote, with two candidates. Some of its members ask why that should not be done again.'
       - if: { flag: soviet_terms_1964 }
-        text: 'Since 1964 a Soviet leader has been allowed two terms. The rule was changed twice so that nobody had to notice it. Tonight somebody reads the first version aloud.'
+        text: 'Since 1964 there has been a rule that limits the leader''s time in office. Brezhnev had it changed so that he could stay until he died. Some now want the first version back.'
       - if: { flag: khrushchev_left_with_flowers }
-        text: 'In 1966 a Soviet leader retired and lived on. It has not happened since. One of the younger men has reminded the others of it.'
+        text: 'In 1966 Khrushchev left office alive and with honour. Since then every Soviet leader has died in it. The younger men say that the country cannot go on being led by the sick.'
       - if: { all: [{ flag: ethiopia_truce_1984 }, { flag: soviet_airlift_ethiopia }] }
         text: 'This winter London and Moscow arranged a ceasefire of a hundred days in Ethiopia. Mikhail Gorbachev, the youngest man in the Politburo, handled the talks with London.'
       - if: { flag: soviet_thieves_tried }
-        text: 'Ministers and shop directors have been put on trial. The trail leads through Moscow''s food shops, and those are Grishin''s city. Not everybody at the table looks well.'
+        text: 'Ministers and shop directors have been put on trial for corruption. The trail leads through Moscow''s food shops, and Grishin is the party chief of Moscow.'
     context:
       whyNow: >-
         Chernenko died on 10 March 1985 after barely a year in office; his predecessor Yuri Andropov had died in
@@ -120,7 +120,7 @@ events:
     summary: In this world the Politburo chose Viktor Grishin in 1985. A year on, the economy is stagnating, the arms race grinds on, and younger officials grumble.
     inYourWorld:
       - if: { flag: soviet_market_1965 }
-        text: 'Since the sixties there have been free prices and small shops in the Union. The old guard does not know whether to close them or to have its shoes mended there.'
+        text: 'Since the sixties there have been free prices and small private shops in the Union. The old guard dislikes them, but the state''s own shops could not replace them.'
       - if: { flag: soviet_afghan_war }
         text: The war in Afghanistan goes on, and Grishin has promised no change there either.
     context:

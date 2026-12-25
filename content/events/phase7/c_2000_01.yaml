@@ -11,11 +11,11 @@ events:
       China is about to join the World Trade Organization. Every year since 1980 America has decided anew whether to trade with it on normal terms. President Clinton must decide whether to ask Congress to end that yearly judgement.
     inYourWorld:
       - if: { flag: khmer_rouge_left_alone }
-        text: 'China supported the Khmer Rouge until they fell apart in 1982. In Congress photographs from Phnom Penh are being passed around, and the Chinese ambassador says that this was long ago.'
+        text: 'China supported the Khmer Rouge until their rule fell apart in 1982, when a third of the people were dead. In Congress photographs from Phnom Penh are being passed around. The Chinese ambassador says that this was long ago.'
       - if: { flag: npc_asked_1989 }
-        text: 'In 1989 China''s parliament was once really asked. It has been difficult to stop it since then. Before it approves the treaty on trade, it wants to read it.'
+        text: 'In 1989 China''s parliament was really allowed to decide once, and it has been harder to control since then. It wants to read the trade treaty in full before it approves it.'
       - if: { flag: china_one_town_first }
-        text: 'China opened one town to the world in 1976, behind a fence. The town has millions of inhabitants now. Somebody has kept a piece of the fence, for the museum.'
+        text: 'China opened one town to foreign firms in 1976, behind a fence. Millions of people live there now, and the fence is gone. Supporters of the bill say that trade has changed China more than any review.'
       - if: { flag: taiwan_quiet_talks }
         text: Washington sent no ships when missiles fell near Taiwan in 1996. Beijing has been friendlier since, and Taiwan's friends in Congress have not.
       - if: { flag: taiwan_guaranteed }
@@ -89,15 +89,15 @@ events:
       Seven years after Oslo the hardest questions are still open: Jerusalem, the borders, the settlements and the refugees. Prime Minister Ehud Barak must decide whether to stake everything on one summit.
     inYourWorld:
       - if: { flag: israel_borders_named }
-        text: 'Israel''s declaration of 1948 names the borders of the United Nations'' plan. Every Palestinian delegation has had the page with it, and this one has it framed.'
+        text: 'Israel''s declaration of 1948 named the borders of the United Nations'' plan, which are much narrower than today''s. Every Palestinian delegation has pointed to it, and this one does as well.'
       - if: { flag: oslo_frozen_1995 }
-        text: The withdrawals were stopped after Rabin's murder in 1995, and have never properly begun again. Arafat rules Gaza, Jericho and a list of broken dates.
+        text: 'The withdrawals were stopped after Rabin''s murder in 1995, and have never properly begun again. Arafat rules Gaza and Jericho and little else. His people have stopped believing in dates.'
       - if: { flag: ulster_talks_failed }
         text: In Belfast an agreement failed in 1998 because one question could not be left open. Clinton would like one success before he goes.
       - if: { flag: iraq_sanctions_eased }
         text: Iraq is selling its oil again, and Saddam Hussein promises some of the money to the Palestinians.
       - if: { flag: israel_peres_mandate }
-        text: Shimon Peres won the election after Rabin's murder and used up his majority on half-answers. Barak has inherited talks that are further on, and tempers that are shorter.
+        text: 'Shimon Peres won the election after Rabin''s murder and took the talks further, but lost his majority over them. Barak has inherited drafts on the hardest questions, and less patience on both sides.'
     context:
       whyNow: >-
         Barak has pulled the army out of Lebanon. Talks with Syria have failed. President Clinton has half a year left in office and wants to finish what began on his lawn. Yasser Arafat warns that the ground has not been prepared.
@@ -171,37 +171,37 @@ events:
       In your world no Oslo accord was signed in 1993. President Clinton has half a year left in office, and the oldest quarrel on his list is still there. He must decide whether to try.
     inYourWorld:
       - if: { flag: palestine_postponed_1993 }
-        text: 'The five years that the United Nations was given in 1993 ran out in 1998. They were extended by letter.'
+        text: 'The United Nations'' mission was renewed in 1993 for five years. That time ran out in 1998, and it was extended again. Nobody has found a solution in the meantime.'
       - if: { flag: palestine_two_states_1993 }
-        text: 'The two states of 1993 have embassies in each other''s capitals, and guards at every well.'
+        text: 'The two states of 1993 have embassies in each other''s capitals, and soldiers at the wells. They quarrel about water and about Jerusalem.'
       - if: { flag: palestine_one_state_1993 }
         text: 'The single state of 1993 has had four governments, and each was accused of belonging to the other people.'
       - if: { flag: survivors_other_doors }
-        text: 'After the war the survivors of the camps went to New York, Marseille and London, and not to Palestine. Their grandchildren argue at table about whether that was luck. So do the grandchildren of Arabs who fled from Haifa and never came back from Detroit.'
+        text: 'After the war most survivors of the camps settled in New York, Marseille and London, and not in Palestine. Jews and Arabs in Palestine have fought over fewer houses because of it, but they have not agreed who is to govern.'
       - if: { flag: jerusalem_marines_1996 }
         text: 'American marines guarded Jerusalem for a year once, from 1996 on, and two of them died at the gate. The rules that they left behind are still kept. Congress has said that it would not do it twice.'
       - if: { flag: oslo_late_1996 }
-        text: Israel recognised the PLO in 1996, three years after it first had the chance. Arafat governs Gaza and shares it with men who do not recognise Israel.
+        text: 'Israel recognised the PLO only in 1996. Arafat governs Gaza and has to share power with Hamas, which does not recognise Israel.'
       - if: { flag: gaza_left_1996 }
-        text: Israel left Gaza in 1996 without a treaty. Nobody has governed it for longer than a year since.
+        text: 'Israel left Gaza in 1996 without an agreement. Armed groups have fought over it since, and there is nobody who could sign a peace for it.'
       - if: { flag: uprising_hardened_1996 }
-        text: The uprising is in its thirteenth year. There are Israeli soldiers in Gaza whose elder brothers and fathers served there.
+        text: 'The Palestinian uprising is in its thirteenth year. Some Israeli soldiers in Gaza are the younger brothers of men who served there when it began.'
       - if: { flag: israel_refugee_deal }
-        text: The refugees of 1948 were offered money or a limited return in 1993. Most of the money has been paid, and most of the anger has stayed.
+        text: 'The refugees of 1948 were offered money or a limited return in 1993. Most of the money has been paid. Many refugees say that it was no substitute for their homes.'
       - if: { flag: israel_refugees_postponed }
-        text: Israel has treaties with its neighbours. The commission on the refugees has met for seven years and has published a report on its own methods.
+        text: 'Israel has had treaties with its neighbours since 1993, and left the refugees to a commission. It has met for seven years without a result, and the refugees still live in the camps.'
       - if: { flag: palestine_on_west_bank }
         text: A small Palestinian state has existed in Nablus since 1996, beside Israel. Jerusalem is still a divided city, and everyone wants it settled.
       - if: { flag: west_bank_kept_by_king }
-        text: Israel helped the late King Hussein put down the revolt in the West Bank in 1996. His son would like to be forgiven for it.
+        text: 'Israel helped the late King Hussein of Jordan put down the revolt in the West Bank in 1996. The Palestinians there have forgiven neither. His son would like to make peace with them.'
       - if: { flag: west_bank_self_rule }
         text: The West Bank has had a parliament of its own under Jordan's king since 1996, and it has just asked to vote on more.
       - if: { flag: israel_armistice_kept }
-        text: Israel still lives behind the armistice lines of 1949. They have been quiet for a year, which is counted as a success.
+        text: 'Israel still lives behind the armistice lines of 1949, without a peace treaty. There has been no shooting for a year, and that is rare.'
       - if: { flag: jerusalem_international_1996 }
-        text: A governor of the United Nations keeps the peace in Jerusalem. He has asked to be allowed to go home.
+        text: 'A governor of the United Nations has kept the peace in Jerusalem since 1996. He warns that he cannot do it for ever without an agreement.'
       - if: { flag: jerusalem_council_1996 }
-        text: Jerusalem's council of rabbis, imams and priests has survived four years and six walkouts.
+        text: 'A council of rabbis, imams and priests has run Jerusalem''s holy places since 1996. It has broken down six times and has always met again.'
     context:
       whyNow: >-
         In Washington the summer is empty and the President is not running for anything. His envoys say that nobody in the region is ready. They have said so for as long as he has known them.
@@ -264,7 +264,7 @@ events:
       - if: { flag: massoud_backed_1996 }
         text: America has helped Ahmad Shah Massoud in the north since 1996. Two days before the attacks he was murdered by men posing as journalists.
       - if: { flag: china_yearly_review }
-        text: China, which Congress still judges every June, has offered its help without being asked. It would like something in return.
+        text: 'Congress still judges China''s trade every June. China has offered its help without being asked, and hopes that this yearly review will end.'
       - if: { flag: final_talks_continue }
         text: The talks between Israel and the Palestinians have gone on in small rooms. Both sides send word that they will not let this stop them.
       - if: { flag: pakistan_held_back_1998 }
@@ -353,36 +353,35 @@ events:
       In your world nothing terrible has happened in New York this September. The leaders of the world are coming to the United Nations, as they do every year. The American president may say what the new century should be about.
     inYourWorld:
       - if: { all: [{ flag: kabul_held_1978 }, { not: { flag: kabul_coup_1980 } }] }
-        text: >-
-          Afghanistan has been at peace with the world since the failed coup of 1978. Its delegate at the United Nations has asked for money for a school bus.
+        text: 'The coup in Kabul failed in 1978, and Afghanistan has not been at war since. It is poor, and its delegate is asking for money for schools.'
       - if: { flag: union_reformer_1999 }
         text: The leader of the Union in Moscow is to speak after him. The delegation is said to be bringing an offer to cut the armies by half again.
       - if: { flag: union_general_1999 }
-        text: The general who leads the Union in Moscow is to speak after him, in uniform.
+        text: 'The general who has led the Union in Moscow since 1999 is to speak after the American president, in uniform. Nobody expects an offer to disarm from him.'
       - if: { flag: union_policeman_1999 }
-        text: The leader of the Union in Moscow is to speak after him. Nobody has been able to find out what he will say.
+        text: 'The man from the secret service who has led the Union in Moscow since 1999 is to speak after the American president. Nobody has been able to find out what he will say.'
       - if: { flag: two_germanys_confederation }
         text: The two German states have sent one delegation for the first time.
       - if: { flag: two_germanys_carry_on }
-        text: The two German delegations sit apart, as they have since they joined.
+        text: 'There are still two German states. Their delegations sit apart, as they have since both joined.'
       - if: { flag: kosovo_independent_1999 }
-        text: Kosovo's foreign minister, who is 31, is here to ask for a seat.
+        text: 'Kosovo voted for independence in 1999. Its foreign minister, who is 31, is here to ask for a seat.'
       - if: { flag: kosovo_self_rule }
-        text: Belgrade's delegation has two Albanians from Kosovo in it, and shows them to everyone.
+        text: 'Belgrade gave Kosovo its own government in 1999. Two Albanians from Kosovo sit in its delegation, as proof that the peace has held.'
       - if: { flag: one_india_bomb }
         text: India, which has had the bomb for three years, is asking again for a permanent seat in the Security Council.
       - if: { flag: loose_warheads_bought }
-        text: The uranium that Washington bought up is being turned into fuel, and lights some of the lamps in the hall.
+        text: 'Washington bought up uranium from badly guarded depots in the nineties. It is being turned into fuel for power stations, and many here see it as proof that disarmament is possible.'
       - if: { flag: two_germanys_open }
-        text: Two German foreign ministers have come, and share one car.
+        text: 'Germans may live and vote in either German state since 1999. The two foreign ministers have come together, and speak with one voice on most questions.'
       - if: { flag: jerusalem_international_1996 }
-        text: Jerusalem's governor reports that it has been a quiet year.
+        text: 'Jerusalem has been under the United Nations since 1996. Its governor reports that it has been a quiet year.'
       - if: { flag: one_india_no_bomb }
         text: India, which said no to the bomb, has put a treaty on the table that would forbid it to everyone.
       - if: { flag: kosovo_crushed_1999 }
-        text: Outside the building people from Kosovo hold up photographs.
+        text: 'The army crushed the uprising in Kosovo in 1999. Outside the building people from there hold up photographs of relatives who are dead or missing.'
       - if: { flag: kuwait_occupied }
-        text: Kuwait's chair is empty again, behind its small flag.
+        text: 'Iraq took Kuwait in 1990 and was never driven out. Kuwait still has its flag and its chair here, but no country.'
     context:
       whyNow: >-
         The General Assembly opens in New York in September. It is fifty-six years since the Second World War ended. The United States is richer and stronger than any country has ever been, and is at peace.

@@ -185,25 +185,19 @@ epilogue:
         text: >-
           The Union has lived twenty years longer than anyone gave it, and is lighter every month. It is held together by the railways, the army and the habit of complaining about Moscow.
       - if: { flag: union_waited_2011 }
-        text: >-
-          Snow is falling on the square below the Kremlin, and on the tents that are left. Everyone who stands there has a date in spring in the calendar, and so have the police.
+        text: 'Snow is falling on the square below the Kremlin, and most of the tents are gone. The protesters have promised to come back in spring, and the police are preparing for it.'
       - if: { flag: arms_deep_cuts_2010 }
-        text: >-
-          At night trucks with warheads drive to the factories where they will be taken apart. In both Russia and America they have now been overtaken by the people who protest against the trucks.
+        text: 'At night lorries with warheads drive to the factories where they are taken apart. In towns along the way people protest against the transports. Russia and America have far fewer of them than two years ago.'
       - if: { flag: arms_uncounted_2010 }
-        text: >-
-          Nobody has counted the other side's missiles for two years. Washington and Moscow each publish a number, and each has a second one in the safe.
+        text: 'Nobody has been able to check the other side''s missiles for two years. Washington and Moscow each publish a number, and neither believes the other''s.'
   - title: Georgia
     texts:
       - if: { flag: georgia_voted_2008 }
-        text: >-
-          Georgia has been a state of its own for three years. South Ossetia voted the other way. Between them there is a customs post, a bad-tempered dog and a great deal of trade.
+        text: 'Georgia has been a state of its own for three years. South Ossetia voted the other way and stayed with Moscow. There is a customs post between them, and a great deal of trade.'
       - if: { flag: union_took_tbilisi }
-        text: >-
-          The Union's soldiers still stand in Tbilisi. They are polite, and nobody rents them a room. In the evenings there is singing in the courtyards, always the same song, and it is not forbidden because no one can prove what it means.
+        text: 'The Union''s soldiers still stand in Tbilisi, and nobody will rent them a room. Protest is forbidden. In the evenings people sing old Georgian songs in the courtyards, and everyone knows what is meant.'
       - if: { flag: ossetia_soldiers_between }
-        text: >-
-          The Union's soldiers still stand between Georgians and Ossetians. Children on both sides have learned to play football around them.
+        text: 'The Union''s soldiers still stand between Georgians and Ossetians. There has been little shooting. Children on both sides have grown up with them, and few people can imagine what would happen if they left.'
       - if: { flag: georgia_tunnel_struck }
         text: >-
           The Roki tunnel has been repaired, and there are names on a plaque at its entrance. Those who were in office that week, in both capitals, seldom speak of it.
@@ -213,51 +207,39 @@ epilogue:
   - title: The countries between
     texts:
       - if: { flag: neutral_belt_2008 }
-        text: >-
-          The belt of neutral states has held for three years. Its foreign ministers meet twice a year. They complain about their neighbours on both sides in equal measure, as the treaty provides.
+        text: 'The treaty on the neutral states has held for three years, and no foreign army has crossed their borders. They trade with both sides. In Poland many still say that they would rather have an ally than a promise.'
       - if: { flag: nato_late_door }
-        text: >-
-          NATO now has members as far as the marshes east of Poland. The new members sleep better and pay more. On the other side of the marshes there are two new barracks.
+        text: 'NATO now reaches as far as the marshes east of Poland. Its new members feel safer and pay more for their armies. On the other side of the border Moscow has built two new barracks.'
       - if: { flag: nato_studied_again }
-        text: >-
-          The study on NATO's future in the east is in its fourth edition. In Poland they have stopped reading it, and bought a second squadron.
+        text: 'NATO is still studying whether to take in the countries of the east. In Poland they no longer wait for the answer, and have bought a second squadron of fighter aircraft.'
       - if: { flag: nato_no_2008 }
-        text: >-
-          NATO's plain no of 2008 is still quoted, in Moscow with respect and in Tbilisi without. Nobody has been deceived. That is what can be said for it.
+        text: 'NATO''s plain no of 2008 is still in force. Moscow respects it, and many in Tbilisi feel abandoned by it. But nobody there has been given false hopes.'
   - title: Belgrade and Pristina
     texts:
       - if: { flag: kosovo_partitioned }
-        text: >-
-          The line at the river Ibar is in its fourth year. On each side there is a school, a mayor and a memorial. The bridge is open to everybody, and used by the postman.
+        text: 'The river Ibar has been a border since 2008. There is a school, a mayor and a memorial to the dead on each side. The bridge is open to everybody, and hardly anyone crosses it.'
       - if: { flag: kosovo_unrecognised }
-        text: >-
-          Kosovo declared itself a state, and Washington has still not said yes. Its ministers travel on the passports of other countries, and are met at the airport by the deputy of a deputy.
+        text: 'Kosovo declared itself a state in 2008, and Washington has still not recognised it. Its ministers travel on the passports of other countries, and few governments receive them officially.'
       - if: { flag: belgrade_faced_past }
-        text: >-
-          Belgrade opened its archives, and the trials have been on television for three years. Fewer people watch each year. The mothers still come. In the schools there is a new chapter, and teachers say that it is the quietest lesson.
+        text: 'Belgrade opened its archives, and the trials have been on television for three years. Fewer people watch each year, but the mothers of the dead still come. In the schools children now learn what was done in their country''s name.'
       - if: { flag: belgrade_with_moscow }
-        text: >-
-          Moscow's pipeline is still drawn on many maps, and Belgrade's oil company has been sold. Once a year a list comes with the resolutions on which Moscow would value its support.
+        text: 'Moscow''s pipeline has still not been built, and Belgrade''s oil company has been sold. In return Moscow expects Belgrade to vote with it at the United Nations.'
       - if: { flag: belgrade_alone }
-        text: >-
-          Belgrade still belongs to nobody. It trades with everyone, and has the longest queues at the consulates.
+        text: 'Belgrade still belongs to no bloc. It trades with everyone and owes nobody anything. Many of its young people have left for the West.'
   - title: Kabul and Kandahar
     texts:
       - if: { flag: taliban_office_2009 }
         text: >-
           The American office in Kandahar has a second room now. The Taliban still rule, a little less strictly in the towns that have a clinic. The families in New York have received a file with nine names.
       - if: { flag: taliban_schools_2009 }
-        text: >-
-          There are two hundred and six schools for girls in the west of Afghanistan. They are called grain stores in the government's papers.
+        text: 'There are two hundred and six schools for girls in the west of Afghanistan. In the Taliban''s papers they are listed as grain stores, so that nobody has to admit that they were allowed.'
       - if: { flag: taliban_unanswered_2009 }
-        text: >-
-          The Taliban have ruled for fifteen years, and have not written again. There is copper on the ships that leave Karachi, and it goes to China.
+        text: 'The Taliban have ruled for fifteen years, and have not written to Washington again. China mines their copper and pays for it. Girls are still not allowed to go to school.'
       - if: { flag: afghan_talks_2009 }
         text: >-
           The truce in Afghanistan is in its second winter. Two flags hang in the governors' offices in the south. Women there have asked who spoke for them in the talks, and are still waiting to hear.
       - if: { flag: afghan_small_force_2009 }
-        text: >-
-          America has a small force in Afghanistan and a large number of aircraft without pilots. Kabul is lit at night. The south belongs to whoever is there after dark.
+        text: 'America has a small force in Afghanistan and a large number of drones. The government holds Kabul. In the south the Taliban come back every night.'
   - title: Abbottabad
     texts:
       - if: { flag: bin_laden_caught_2011 }
@@ -269,36 +251,28 @@ epilogue:
   - title: Baghdad
     texts:
       - if: { flag: iraq_neighbours_2011 }
-        text: >-
-          Iraq is nobody's, and six countries have signed it. Their diplomats watch each other in the one hotel in Baghdad with a working lift.
+        text: 'Six countries have signed that no foreign army may enter Iraq, and none has. Their diplomats watch each other closely in Baghdad, and most of them pay one party or another.'
       - if: { flag: iraq_small_force_2011 }
         text: >-
           Some thousand American trainers have stayed in Iraq. They teach, and they are shot at now and then. Parliament is to vote on them every year. The first vote was close.
       - if: { flag: iraq_lights_2011 }
-        text: >-
-          The lights along the Tigris are promised for June. The oil accounts still hang on the ministry's door, and somebody has begun to correct the spelling.
+        text: 'The government of Iraq has promised electricity for all of Baghdad by June. The oil accounts are still public, and people check them. Several officials are in prison.'
       - if: { flag: iraq_square_heard_2011 }
-        text: >-
-          Five people from the square sit in Iraq's cabinet. The youngest is twenty-three. She has found eleven thousand soldiers who draw pay and do not exist.
+        text: 'Five people from the square sit in Iraq''s cabinet. The youngest is twenty-three. She has found eleven thousand soldiers who draw pay and do not exist.'
       - if: { flag: iraq_square_cleared_2011 }
-        text: >-
-          The square in Baghdad is empty, and there are flowers by the wall with the names every Friday. The guards have orders to remove them. They do it in the evening, when the flowers have been seen.
+        text: 'The square in Baghdad is empty. Every Friday there are flowers by the wall with the names of the dead. The guards have orders to remove them, and wait until the evening to do it.'
   - title: Cairo
     texts:
       - if: { flag: egypt_civilians_2011 }
-        text: >-
-          Egypt will vote on its constitution in spring. The clause on religion has been rewritten nineteen times. Taxi drivers know it by heart, in all the versions.
+        text: 'Egypt will vote on its constitution in spring. The article on religion has been rewritten nineteen times, and the whole country argues about it. The army has stayed in its barracks and kept its factories.'
       - if: { flag: egypt_square_cleared_2011 }
-        text: >-
-          Mubarak's term ended in September. He is still president of Egypt, and is seldom seen. There are soldiers in front of the schools. The names of those who died in the square are passed on by hand.
+        text: 'Mubarak''s term ended in September, and he is still president of Egypt. There are soldiers in front of the schools. Lists of those who died in the square are passed on in secret.'
   - title: Tripoli and Benghazi
     texts:
       - if: { flag: libya_divided_2011 }
-        text: >-
-          Libya has two governments and one pipeline. It is guarded by both, and it is the only thing in the country that has not been shot at.
+        text: 'Libya has two governments and one pipeline. Both need its money, and so neither has attacked it. The ceasefire holds on most days.'
       - if: { flag: benghazi_fell_2011 }
-        text: >-
-          Gaddafi has ruled for forty-two years. In Benghazi the street signs have been changed, and whole families are missing. In the camps on the Egyptian side lists are kept, in school exercise books.
+        text: 'Gaddafi has ruled for forty-two years. In Benghazi whole families are missing. In the camps on the Egyptian side refugees write down the names, so that nobody can deny it later.'
   - title: Damascus
     texts:
       - if: { flag: syria_table_2011 }
@@ -310,51 +284,39 @@ epilogue:
   - title: The Holy Land
     texts:
       - if: { flag: gaza_handed_over_2005 }
-        text: >-
-          Gaza was handed over by agreement in 2005 and has been governed badly and without a war ever since. Its harbour sends strawberries to Rotterdam. People in Tel Aviv have almost stopped looking for shelters.
+        text: 'Gaza was handed over by agreement in 2005. It has been governed badly, but there has been no war. Its harbour is open and its farmers sell strawberries in Europe, and people in Tel Aviv have almost stopped looking for shelters.'
       - if: { flag: gaza_kept_2005 }
         text: >-
           Israeli soldiers still guard the settlements in Gaza, more soldiers than settlers. Each year there is a debate in the Knesset about it, and each year it is postponed.
       - if: { flag: holy_land_saudi_page }
-        text: >-
-          The page that the Saudis wrote has grown to three hundred. Nobody has signed it, and nobody has left the table. The maps are getting better.
+        text: 'The Saudi plan has grown from one page to three hundred. Nobody has signed it, and nobody has left the talks. On the borders the two sides are closer than they have ever been.'
       - if: { flag: holy_land_harbour }
-        text: >-
-          The harbour that Washington paid for is working, and so is the university. Its first graduates have written a petition, against almost everybody.
+        text: 'The harbour that Washington paid for is working, and so is the university. Its first graduates, Arabs and Jews, have called on both leaderships together to make peace.'
       - if: { flag: holy_land_abandoned }
-        text: >-
-          America's envoys have not been back since 2005. Others have come, with other maps. The two peoples have gone on living next to each other, and burying their dead on different days.
+        text: 'America''s envoys have not been back since 2005. Others have tried to mediate, without success. The two peoples go on living next to each other, and there are dead on both sides every year.'
   - title: Lebanon
     texts:
       - if: { flag: lebanon_exchange_2006 }
         text: >-
           The two soldiers came home from Lebanon in coffins, for a price that is still disputed. The south has been quiet, and Hezbollah has more rockets than before.
       - if: { flag: lebanon_short_reply_2006 }
-        text: >-
-          After Israel's two days of bombing in 2006 the border with Lebanon has been quiet. Both sides call it a victory, and neither has asked the people who live there.
+        text: 'After Israel''s two days of bombing in 2006 the border with Lebanon has been quiet. Both sides call it a victory. Many of the villages that were hit have still not been rebuilt.'
   - title: Korea
     texts:
       - if: { flag: one_korea_markets }
-        text: >-
-          Korea is one state, communist and busy. In Pyongyang one can buy anything, and in Seoul one can say almost anything about prices.
+        text: 'Korea is one state, communist and busy. In Pyongyang one can buy almost anything. In Seoul people may complain about prices in public, and about the party only at home.'
       - if: { flag: one_korea_army_first }
-        text: >-
-          Korea is one state, and its army has eaten first for almost nine years. The river is still closed. On clear nights the Chinese side can be seen from every hill, because it is lit.
+        text: 'Korea is one state, and its army has come first for almost nine years. The river is still closed. On clear nights people on the Korean side sit in the dark and see the lights of the Chinese towns.'
       - if: { flag: one_korea_letter }
-        text: >-
-          The American embassy in Pyongyang has a library. It is always full, and none of the readers looks up when somebody comes in.
+        text: 'There is an American embassy in Pyongyang, and it has a library that is always full. The readers know that they are being watched, and come all the same.'
       - if: { flag: korea_two_for_good }
-        text: >-
-          The two Korean states have ambassadors in each other's capitals. The one in Pyongyang has learned to cook the northern noodles, and has been asked back.
+        text: 'The two Korean states have ambassadors in each other''s capitals, and nobody shoots at the fence any more. Families may write to each other. Few people still expect to live in one country again.'
       - if: { flag: korea_took_them_in }
-        text: >-
-          Seoul still takes in everyone who gets across the fence. Thousands have come since 2003, and others were shot on the way. There are villages in the north without a baker, and schools in the south with a second bell.
+        text: 'Seoul still takes in everyone who gets across the fence. Thousands have come since 2003, and others were shot on the way. Some villages in the north are half empty, and schools in the south have opened extra classes.'
       - if: { flag: korea_rice_for_visits }
-        text: >-
-          Rice goes north, and families go for visits, as they have since 2003. There are now marriages. The offices have no form for that and use the one for rice.
+        text: 'Rice goes north, and families go for visits, as they have since 2003. Some couples from the two states have married. The law has no rules for that, and they do not know where they may live.'
       - if: { flag: korea_north_tax }
-        text: >-
-          The south of Korea is still paying for the north. The north has railways now and the south has a word for it, which is not printed.
+        text: 'The south of Korea is still paying for the north, and people grumble about the tax every year. The north has railways and power stations now, and fewer young people leave it.'
       - if: { flag: korea_north_firms }
         text: >-
           In the north of Korea there are more factories than schools. The young go south as soon as they can, and the wages have begun to rise at last.
@@ -365,123 +327,94 @@ epilogue:
         text: >-
           There is little light at night in North Korea. Since China closed the pipeline in 2006 it has not tested another bomb, and it has not said how many people starved.
       - if: { flag: china_shielded_korea }
-        text: >-
-          China still stands in front of North Korea in the Security Council. In Pyongyang there is a second bomb. In Beijing nobody claims to have been asked about it.
+        text: 'China still protects North Korea in the Security Council. In Pyongyang there is a second bomb. Beijing had not been asked about it, and cannot say so in public.'
       - if: { flag: seoul_paid_2006 }
-        text: >-
-          Seoul still pays, and still asks to see more. It has seen eleven buildings so far. The twelfth is always the interesting one.
+        text: 'Seoul still pays the North, and still asks to see more. Its inspectors have been shown eleven buildings so far, and nothing forbidden in any of them. They doubt that they have been shown everything.'
       - if: { flag: seoul_people_first }
-        text: >-
-          Nine hundred families have met since Seoul asked the North for people and not for weapons. The weapons have not gone away. The families say that they had not expected that.
+        text: 'Nine hundred families have met since Seoul asked the North for people and not for weapons. The weapons have not gone away. For those who have seen a brother or a mother again, it was worth it.'
       - if: { flag: seoul_silent_2006 }
-        text: >-
-          Seoul never answered the North's letter. No second one has come. On the line there is so little noise that one can hear the cranes.
+        text: 'Seoul never answered the North''s letter, and no second one has come. Nobody talks across the line, and nobody shoots. Nobody in the South knows how many people went hungry in the North.'
       - if: { flag: atom_korea_railway }
         text: >-
           The railway between the two Koreas runs once a day. Its passengers have an hour to change trains and three to see their families. The letter to the Authority still lies unanswered in Vienna.
       - if: { flag: atom_korea_ring }
-        text: >-
-          The inspectors are back in North Korea, in the same rooms. In the provinces people remember the two winters, and nobody asks them about it.
+        text: 'The inspectors are back in North Korea. In the provinces thousands of people starved in the two winters before that, and it is forbidden to speak of them.'
       - if: { flag: atom_korea_tunnel }
-        text: >-
-          The tunnel in North Korea is still lit, and still empty. Journalists are shown it on request.
+        text: 'The inspectors found an empty tunnel in North Korea in 2003, and nothing since. Two of them died for it. Whether there was ever a bomb is still disputed.'
   - title: South Asia
     texts:
       - if: { flag: india_seat_demanded }
-        text: >-
-          India is still asking for its seat in the Security Council. It has more people than any of the five who have one. Every year there is a longer speech and a shorter answer.
+        text: 'India is still asking for its seat in the Security Council. It has more people than any of the five who have one. The five listen every year, and change nothing.'
       - if: { flag: india_southern_table }
-        text: >-
-          India's table of the southern states meets every autumn, and has eighty-one chairs. The newspapers in London have begun to send someone.
+        text: 'The council that India founded meets every autumn, and has eighty-one members by now. When they vote together at the United Nations, they often win.'
       - if: { flag: india_villages_first }
-        text: >-
-          The money that undivided India did not spend on glory has gone to its villages. Six in ten have clean water. In Delhi some still say that a great power would have done something else with it.
+        text: 'The money that undivided India did not spend on winning a seat in the Security Council has gone to its villages. Six in ten have clean water. In Delhi some still say that a great power needs more than that.'
       - if: { flag: kashmir_strike_2002 }
         text: >-
           The line in Kashmir has not been quiet since India's strike of 2002. The orchards nearest to it have not been picked for nine years.
       - if: { flag: kashmir_talks_2002 }
-        text: >-
-          India and Pakistan have been talking about Kashmir since 2002. The bus over the line runs every week. The talks themselves have moved about as far.
+        text: 'India and Pakistan have been talking about Kashmir since 2002. The bus over the line runs every week, and there has been no war. On who should own the valley they are no closer than before.'
   - title: Aceh
     texts:
       - if: { flag: aceh_war_goes_on }
         text: >-
           In Aceh the houses that foreigners built after the wave are full of soldiers. The war is thirty-five years old. The army has announced its end four times.
       - if: { flag: aceh_vote_promised }
-        text: >-
-          Aceh was promised a vote in 2005, and has it on paper. The date has been moved twice. In the coffee houses they bet on the third.
+        text: 'Aceh was promised a vote in 2005. The date has been moved twice, and many no longer believe in it. But there has been no war since the promise was made.'
   - title: Darfur and the two Sudans
     texts:
       - if: { flag: darfur_un_force }
         text: >-
           The blue helmets have been in Darfur for six years. They have not made a peace. In the villages near their camps people have begun to plant trees, which one does not do for one year.
       - if: { flag: south_sudan_guarded }
-        text: >-
-          A force of the UN stands between the two Sudans. The oil flows, and so far each side has counted the same number of barrels.
+        text: 'A force of the UN stands between the two Sudans. The oil flows through the north, and both sides live from it. So far neither has dared to stop it.'
       - if: { flag: south_sudan_late }
-        text: >-
-          South Sudan is a state, and remembers who told it to wait. The new road to the airport was built by others.
+        text: 'South Sudan is a state, and it remembers that Washington told it to wait. It buys its roads and its weapons from others.'
       - if: { flag: darfur_soft_words }
-        text: >-
-          Washington kept its voice down over Darfur in 2004, for the sake of the south. The south is free. In the camps in Chad they have heard about it.
+        text: 'Washington kept quiet about Darfur in 2004, for the sake of peace in the south. The south is free. The people of Darfur are still in the camps in Chad.'
   - title: Athens
     texts:
       - if: { flag: greece_debt_cut_2010 }
         text: >-
           Greece is poorer than it was, and it can count again. Two banks have new names. In Frankfurt they have written a rule that the next one will have to be saved by those who lent to it.
       - if: { flag: greece_left_euro_2010 }
-        text: >-
-          Greece has its drachma again. Half of the island hotels are owned by people from further north, and the young write home from Melbourne. In Lisbon they ask every week who is next.
+        text: 'Greece has its drachma again. The hotels are full, but many of them belong to foreigners now, and many young Greeks have left to find work. In Portugal and Ireland people are afraid that their country will be next.'
       - if: { flag: drachmas_accepted_2010 }
-        text: >-
-          Germany's banks still own a great many drachmas. They have been turned into a hotel on Crete, for deserving employees.
+        text: 'Germany''s banks lost half of what they had lent to Greece, and the taxpayer helped them out. Greece has paid the rest in drachmas. Some of the banks have bought hotels on Crete with them.'
       - if: { flag: piraeus_leased_2010 }
-        text: >-
-          The port of Piraeus works like a clock, and the clock is German. The dockers have won back their Sundays.
+        text: 'The port of Piraeus works well under German managers, and earns more than it ever did. Little of that stays in Greece. The dockers have won back their free Sundays.'
       - if: { flag: common_money_planned_2010 }
-        text: >-
-          Europe's finance ministers have been discussing one currency for a year and a half. The coins have been designed. What happens when somebody cannot pay is item nine.
+        text: 'Europe''s finance ministers have been discussing one currency for a year and a half. They have agreed on the coins. They have not agreed on who pays when a member cannot.'
   - title: The climate
     texts:
       - if: { flag: climate_law_2009 }
-        text: >-
-          The treaty of Copenhagen is law in a hundred and twenty countries, and in America it is a draft. For one year the world's smoke did not grow.
+        text: 'The treaty of Copenhagen is law in a hundred and twenty countries. America has still not approved it. In one year since then the world''s emissions did not grow.'
       - if: { flag: climate_islands_2009 }
-        text: >-
-          A hundred and thirty states have agreed on one and a half degrees. China and India have not. Tuvalu has bought land on another island, to be on the safe side.
+        text: 'A hundred and thirty states have agreed on one and a half degrees. China and India have not. Tuvalu has bought land in another country, in case its people have to leave.'
   - title: Libya's laboratories
     texts:
       - if: { all: [{ flag: libya_refused }, { flag: libya_bombed_2011 }] }
-        text: >-
-          Inspectors have found what Washington would not take from Gaddafi in 2003, in crates in the desert, under a sign that says "medicine". They are not sure that they have found all of it.
+        text: 'Gaddafi is gone, and inspectors have found crates in the desert with what Washington would not take from him in 2003. They are not sure that they have found all of it.'
   - title: Washington
     texts:
       - if: { flag: evening_debts_2011 }
-        text: >-
-          The president has said on New Year's Eve who paid for the crisis and who did not. The towers in New York have changed hands, and stand.
+        text: 'On New Year''s Eve the president said who had paid for the crisis and who had not. People expect a law from him now. The two towers in New York have been sold, but they still stand.'
       - if: { flag: evening_world_2011 }
-        text: >-
-          The president has made thirty promises for the new year. A school in Ohio has put them on a website, with an empty box beside each.
+        text: 'The president has made thirty promises to the world for the new decade. A school in Ohio has put them on a website, and will tick off each one that is kept.'
       - if: { flag: evening_quiet_2011 }
-        text: >-
-          The president's speech on the last evening of 2011 took two minutes. In New York two towers are dark until morning, and the lift attendants have the day off.
+        text: 'The president''s speech on the last evening of 2011 took two minutes. In New York the two towers still stand, and the new year begins without a war.'
       - if: { flag: banks_nationalised_2008 }
-        text: >-
-          The state has sold the last of the banks that it took over in 2008, at a small profit. Nobody has thanked it. The new managers are paid well, and look over their shoulders.
+        text: 'The state has sold the last of the banks that it took over in 2008, at a small profit. The new managers are more careful than the old ones. In Congress they still argue about whether the state should have done it.'
       - if: { flag: banks_guaranteed_2008 }
-        text: >-
-          The guarantee of 2008 is still in force, because nobody knows what would happen without it. The banks are doing well. It has been noticed.
+        text: 'The guarantee of 2008 is still in force, because nobody dares to end it. The banks are earning well again. Many voters ask why the state bears the losses and others keep the profits.'
   - title: The kingdom of Goguryeo
     texts:
       - if: { flag: korea_and_china_scholars }
-        text: >-
-          The institute of Korean and Chinese scholars has published its second volume. It has reached the second king. At this speed it will come to the present in about three hundred years, and nobody is in a hurry.
+        text: 'The institute of Korean and Chinese scholars has published its second volume. They still disagree about whose kingdom it was. But they argue in footnotes now, and trade has never been larger.'
       - if: { flag: korea_looked_for_friends }
-        text: >-
-          Korea has new friends in Tokyo, Delhi and Washington, and an elephant in the zoo. In China the old kingdom is hardly mentioned any more. The elephant has had a calf.
+        text: 'Korea has treaties with new friends in Tokyo, Delhi and Washington. China hardly mentions the old kingdom any more, and Koreans believe that this is why. The elephant from India is the most popular animal in the zoo.'
       - if: { flag: korea_built_statue }
-        text: >-
-          The bronze king still looks north over the river. The birds do not distinguish. Chinese tourists have themselves photographed in front of him, and buy the small version.
+        text: 'The bronze king still looks north over the river. Koreans are proud of him, and Chinese tourists have themselves photographed in front of him. The two countries have never settled whose king he was.'
   - title: Santiago
     texts:
       - if: { flag: chile_voted_1973 }
@@ -490,124 +423,91 @@ epilogue:
   - title: Tehran
     texts:
       - if: { flag: iran_martial_law_1978 }
-        text: >-
-          Iran is a noisy country of many parties again, but every year on one Friday it is quiet. Then the names from the square are read out in the parliament, and the generals' chairs stay empty.
+        text: 'Iran has many parties again and a parliament that argues loudly. But every year on one Friday the names of those who were shot in the square in 1978 are read out there. The generals stay away.'
       - if: { flag: iran_kept_parliament }
-        text: >-
-          Iran has had thirty-one governments since Mosaddegh, and he hangs on the wall behind every one of them. Women argue in its parliament with and without a headscarf. Foreigners find it exhausting. Iranians say that this is the point.
+        text: 'Iran has had thirty-one governments since Mosaddegh, and none was brought in by a coup. Women sit in its parliament with and without a headscarf. Foreigners complain that nothing is ever decided. Iranians answer that at least everybody is heard.'
   - title: Beijing
     texts:
       - if: { flag: china_letters_page }
-        text: >-
-          Every newspaper in China has a page of readers' letters. It is the only page that is read by the government and the governed, and both complain about it.
+        text: 'Every newspaper in China has a page of readers'' letters. People complain there about prices and officials, and the government reads it carefully. Criticism of the party itself is still not printed.'
       - if: { flag: china_steady }
-        text: >-
-          China never leapt, and had no Cultural Revolution. It has grown a little more slowly and buried far fewer of its people. In the museum with the fourteen rooms school classes are told that patience is also a revolution. They yawn.
+        text: 'China never made the Great Leap and had no Cultural Revolution. It has grown a little more slowly at times, and has buried far fewer of its people. Schoolchildren learn little about what was avoided, because it never happened.'
       - if: { flag: china_wall_summer }
-        text: >-
-          The summer in which one could read Beijing on foot is forty-five years ago. The paper is kept in an archive that may be visited on application. There are more applications every year.
+        text: 'It is forty-five years since the people of Beijing could write on the walls what they thought. The papers are kept in an archive. More people ask to see them every year.'
       - if: { flag: china_left_alone_1971 }
-        text: >-
-          On the maps of American airlines there was a hole for a generation. By now they fly around it, and more and more often over it. Taipei sent flowers for many years.
+        text: 'For a generation America had almost nothing to do with China. Since then the airlines have begun to fly there, and trade is growing. Taiwan has never forgotten that Washington stood by it for so long.'
   - title: The road through Afghanistan
     texts:
       - if: { flag: afghan_road_built }
-        text: >-
-          The road through Kabul still has its bend of eleven metres. The daughters of the tea house's owner are an engineer and a judge. On the wall hangs a photograph of the day on which the two halves missed each other.
+        text: 'The road through Kabul still has its bend of eleven metres where the two halves missed each other. The tolls have paid for schools. The two daughters of the tea house''s owner are an engineer and a judge.'
       - if: { flag: afghan_wells }
-        text: >-
-          Afghanistan is poor, stubborn and at peace. Its teachers are paid in the third week of every month. In Kabul tourists photograph the street lamps, because their parents did.
+        text: 'Afghanistan is poor and at peace. Its teachers are paid, though often late, and most villages have a well and a school. Tourists come to Kabul again and again, as their parents did.'
       - if: { flag: afghan_road_guarded }
-        text: >-
-          The guarded road through Afghanistan has become shorter every year, at both ends. The barracks along it stand empty. Goats live in them, and seem to be content.
+        text: 'The Soviet garrison along the road through Afghanistan became smaller every year, and has gone. The barracks stand empty. The road is still used, and the villages along it have their school back.'
   - title: Havana
     texts:
       - if: { flag: cuba_treaty_1961 }
-        text: >-
-          The treaty between Washington and Havana is fifty years old. There was never a crisis over missiles. Two old men in Miami still burn a flag each spring, and then go to lunch with their cousins.
+        text: 'The treaty between Washington and Havana is fifty years old. There was never a crisis over missiles. In Miami a few old men still protest against it every spring, while their families travel to Cuba on holiday.'
       - if: { flag: cuba_vote_1961 }
-        text: >-
-          Cuba votes every five years, with one list and a great many independents. Last time ninety of them really were. The government has begun to read what they say.
-  - title: The village behind Kazan
+        text: 'Cuba votes every five years. There is only one party, but many independents may stand, and at the last vote ninety of them really were independent. The government has begun to listen to them.'
+  - title: The film from the hospital
     texts:
       - if: { flag: union_net_drowned }
-        text: >-
-          In the Union everyone may say everything, and nobody believes a word. A teacher from a village behind Kazan has given up filming. She writes letters by hand now, and people keep them.
+        text: 'In the Union everyone may say everything, and hardly anybody believes a word. The teacher from the village behind Kazan has given up filming. The hospital is in the same state as before.'
       - if: { flag: union_net_open }
-        text: >-
-          The district hospital behind Kazan has a new roof. The teacher who filmed it has been asked to stand for parliament. She has said that she would rather have a second roof.
+        text: 'The district hospital behind Kazan has a new roof. The teacher who filmed it has been asked to stand for parliament. She has refused, and goes on filming what does not work.'
   - title: Berlin
     texts:
       - if: { flag: court_of_neighbours }
-        text: >-
-          In Nuremberg there is a street with the names of nine judges from nine countries. School classes come from all of them. In the visitors' book somebody has written that it was late, and somebody else that it was not too late.
+        text: 'In Nuremberg a street is named after the nine judges from nine countries who tried the crimes of the Nazis. School classes come from all nine. Some visitors write that it came too late, and others that it was better than never.'
       - if: { flag: germany_blue_helmets }
-        text: >-
-          In a village on a distant border there is a stone with two German names. An old woman used to put an onion there every autumn. Her granddaughter does it now, and could not say exactly why.
+        text: 'In a village on a distant border there is a stone with the names of two German soldiers who died there. The old woman who was afraid of them at first used to leave an onion on it every autumn. Her granddaughter still does.'
       - if: { flag: german_corridor }
-        text: >-
-          The sky over Germany, in which nothing may fly that has a warhead, has been closed for more than twenty-five years. Migrating birds use it. Two generals who were against it have become its patrons.
+        text: 'For more than twenty-five years nothing carrying a warhead has been allowed to fly over Germany, and both powers have kept to it. Two generals who were once against the agreement now speak in favour of it.'
       - if: { flag: germany_forgot }
-        text: >-
-          In a cellar in Frankfurt there are files that nobody was allowed to use. A student has begun to copy them out by hand, one name after another. She has reached the letter K.
+        text: 'In a cellar in Frankfurt there are files on crimes that were never tried. A student has begun to copy out the names of the victims by hand. She has reached the letter K.'
       - if: { flag: pipe_with_neighbours }
-        text: >-
-          On cold days five governments still telephone about the temperature of a pipe. A German, a Pole and an Estonian have written a book about it. It is read in schools in all three countries.
+        text: 'Five countries run the pipeline together, and on cold days they have to agree on who gets how much. It has worked. None of them can be cut off without the others.'
       - if: { flag: baltic_pipe }
-        text: >-
-          Under the Baltic the gas flows past all the neighbours, and in Berlin it is warm. The maps in Warsaw show the pipe as a thick red line. There is an argument about whether it is a line or a leash.
+        text: 'The gas flows under the Baltic past all the neighbours, and German homes are warm and cheap to heat. In Warsaw many say that Moscow can now cut off Poland without losing its German customers.'
       - if: { flag: germany_windmills }
-        text: >-
-          Along the German coast the windmills stand in rows, and on windy days they turn for the neighbours as well. In the pubs behind the dyke people complain about the sight and live from the rent.
+        text: 'Along the German coast the windmills stand in rows, and on windy days Germany sells electricity to its neighbours. In the villages people complain about the sight, and live from the rent.'
   - title: Robben Island
     texts:
       - if: { flag: mandela_freed_late }
-        text: >-
-          The island where Mandela was kept is a museum. The guides are former prisoners, and one is a former guard. They have divided the rooms between them, and do not agree on the size of the cell.
+        text: 'The island where Mandela was kept is a museum. The guides are former prisoners, and one is a former guard. They tell the story of the same years differently, and visitors hear both.'
       - if: { flag: mandela_refused_1992 }
-        text: >-
-          The paper that Mandela would not sign hangs in the parliament in Cape Town, with the comma that he corrected. New members are taken past it on their first day.
+        text: 'The paper that Mandela would not sign hangs in the parliament in Cape Town, with the comma that he corrected. New members are shown it on their first day, to remind them what the vote cost.'
       - if: { flag: apartheid_held_1992 }
-        text: >-
-          South Africans of every colour have voted since the end of the nineties. It came seven years after the government had refused it, and there is a wall with the names of those who died in between. It is a long wall, and people walk along it slowly.
+        text: 'South Africans of every colour have voted since the end of the nineties. It came seven years after the government had refused it. A long wall bears the names of those who died in between.'
   - title: Delhi, Lahore and Dhaka
     texts:
       - if: { flag: india_took_turns }
-        text: >-
-          India's two great parties have handed power to each other thirteen times. The ceremony lasts for eleven minutes, and there are two bands. Tourists book it together with the Taj Mahal.
+        text: 'India''s two great parties have handed power to each other thirteen times, and it has always been peaceful. Schoolchildren take it for granted. Older people remember that in 1984 many had expected a civil war.'
       - if: { flag: india_lahore_premier }
-        text: >-
-          There is a statue of the man from Lahore in Delhi. He is holding an onion, because he cared more about the price of onions than about anything else. Children of all religions climb on him.
+        text: 'There is a statue in Delhi of the prime minister from Lahore. He is holding an onion, because he cared most about the price of food. Since then nobody has asked whether a Muslim can govern India.'
       - if: { flag: india_winter_of_lists }
-        text: >-
-          Every winter candles are lit in four Indian cities for those who stood on the lists of 1984. The trials are not over yet. The country is still one, and it knows what that has cost.
+        text: 'Every winter candles are lit in four Indian cities for those who were murdered in 1984. The trials are not over yet. The country is still one, but many families in those cities have moved away.'
   - title: The bridge over the Padma
     texts:
       - if: { flag: bengal_voted_1971 }
-        text: >-
-          On the bridge over the Padma there is a sign with the result of the vote of 1971. Somebody corrects the last digit now and then. Nobody has ever proposed to vote again.
+        text: 'On the bridge over the Padma there is a sign with the result of the vote of 1971, in which Bengal chose to stay in India. It was close, and some still doubt the count. Nobody has proposed to vote again.'
   - title: Seoul, Nagoya and Pyongyang
     texts:
       - if: { flag: one_korea_torch }
-        text: >-
-          The street in Seoul through which the torch ran in 1988 has no name on any map. Everyone who lives there will show it to you, and tell you where he was standing.
+        text: 'The street in Seoul through which the Olympic torch ran in 1988 has no sign to say so. But everyone who lives there can show it to you. It was the first time that they had seen so many foreigners, and that the foreigners had seen them.'
       - if: { flag: one_korea_medals }
-        text: >-
-          Of the seven athletes who did not fly home in 1988, one runs a restaurant in Nagoya. Two chairs at the window are always reserved, for his parents, in case they come.
+        text: 'Of the seven athletes who did not fly home in 1988, one runs a restaurant in Nagoya. He keeps two chairs free for his parents, who were sent away to a village in the north. He has never heard from them.'
       - if: { flag: one_korea_stadium }
-        text: >-
-          The largest stadium in the world stands in Pyongyang. Cabbages grew on its field for years. The seats still have the numbers that people were given so that it would be full.
-  - title: Milk teeth
+        text: 'The largest stadium in the world stands in Pyongyang. It was built for the rival Games of 1988 and cost as much as a year''s oil. In the hungry years cabbages were grown on its field.'
+  - title: The end of nuclear tests
     texts:
       - if: { flag: tests_ended_for_good }
-        text: >-
-          None of the countries that signed the treaty of 1963 has tested a nuclear weapon since. The inspectors still travel twelve times a year. The youngest of them have never seen anything but earthquakes, and hope that it stays so.
+        text: 'None of the countries that signed the treaty of 1963 has tested a nuclear weapon since. The inspectors still travel twelve times a year, and have found nothing but earthquakes.'
       - if: { flag: mothers_received_1963 }
-        text: >-
-          In a cellar in St. Louis lie the milk teeth of children who are grandparents today. They are sorted by year of birth. One can see from them when the rain became only rain again.
+        text: 'In a cellar in St. Louis lie the milk teeth of children who are grandparents today. Scientists used them to show how much radiation from the tests had got into the milk. In the later teeth there is hardly any.'
       - if: { flag: tests_ended_1960 }
-        text: >-
-          Twelve inspections a year were agreed on in Paris in 1960. For as long as they lasted, the inspectors found earthquakes and one tractor factory. Science is grateful to them.
+        text: 'In Paris in 1960 the powers agreed on twelve inspections a year. For as long as the agreement lasted, the inspectors found earthquakes and no secret test. What they measured is still used to study earthquakes.'
   - title: The atom
     texts:
       - if: { all: [{ flag: atom_authority_armed }, { any: [{ flag: atom_for_ever }, { flag: atom_reformed }] }] }
@@ -620,14 +520,12 @@ epilogue:
         text: >-
           No country has nuclear weapons. A few old ones lie behind locks, and those who guard them are relieved every six months.
       - if: { all: [{ flag: atom_britain_hid_it }, { any: [{ flag: atom_for_ever }, { flag: atom_reformed }] }] }
-        text: >-
-          Nobody has nuclear weapons, says the Authority. In Berkshire a tarpaulin is lifted once by every new prime minister.
+        text: 'The Authority says that nobody has nuclear weapons. That is not true. Britain has kept one hidden in Berkshire since the forties, and only the prime minister and a few officials know of it.'
       - if: { flag: atom_for_ever }
         text: >-
           Nobody has nuclear weapons. The treaty on the atom has no date any more. The inspectors go on travelling, and hardly anybody knows their names.
       - if: { flag: atom_reformed }
-        text: >-
-          Nobody has nuclear weapons. The inspectors of the Authority are now inspected themselves, and complain about it in the same words as everybody else.
+        text: 'Nobody has nuclear weapons. The inspectors of the Authority are now inspected themselves. They work more slowly than before, and more countries believe what they report.'
       - if: { flag: atom_treaty_ran_out }
         text: >-
           Nobody is known to have nuclear weapons. Since 2010 there has been no one whose task it would be to know.
@@ -636,35 +534,24 @@ epilogue:
       - if: { any: [{ var: YUG.nuclear, eq: true }, { var: TUR.nuclear, eq: true }, { var: TWN.nuclear, eq: true }, { var: EGY.nuclear, eq: true }, { var: ARG.nuclear, eq: true }, { var: IRN.nuclear, eq: true }, { var: KOR.nuclear, eq: true }] }
         text: The bomb has spread further in your world than in history. So far it has not been used against anyone. The neighbours have built halls without windows as well.
       - if: { flag: square_cleared }
-        text: >-
-          A square was cleared at night in your world, and the stones were washed. Every year somebody lays a flower there for the dead. The guard always happens to look the other way.
+        text: 'In one country of your world soldiers cleared a square at night, and the stones were washed. Every year somebody lays a flower there for the dead. How many there were has never been announced.'
       - if: { flag: army_took_over }
-        text: >-
-          In one country more than in history the portraits in the offices have worn uniforms. The colonels said that it was for a short time. Families still ask where their sons were taken.
+        text: 'In one country more than in history officers took power, and said that it was only for a short time. They stayed for years. Families still ask where their sons were taken.'
       - if: { flag: square_heard }
-        text: >-
-          Somewhere in your world a government without opposition sat down with its critics, and lost. The round table is in a museum. School classes are allowed to touch it.
+        text: 'In one country of your world a government without opposition sat down with its critics at a round table, and lost the election that followed. The table stands in a museum. Power changed hands without a shot.'
       - if: { flag: small_state_mediated }
-        text: >-
-          The hall in which a country outside the quarrel once brought the great powers together is used for trade fairs. On one wall is a photograph that nobody can explain to the tractor dealers.
+        text: 'A country outside the quarrel once brought the great powers together in your world. The hall where they met is used for trade fairs now. The agreement that was signed there is still quoted by people who demand their rights.'
       - if: { flag: state_carried_messages }
-        text: >-
-          Somebody once carried messages between the great powers in your world, forty flights in one winter. The files are still closed. In a ministry of a country outside the quarrel there is a plant on a windowsill, and it is watered.
+        text: 'Somebody once carried messages between the great powers in your world, forty flights in one winter. The files are still closed. Only the woman who organised it, and a few others in one ministry, know how close to a war it had been.'
       - if: { flag: small_state_held_out }
-        text: >-
-          A small country said no to a great power in your world, and is still there. Its schoolchildren learn the date. The envoy's hat, which he forgot, is in the national museum.
+        text: 'A small country said no to a great power in your world, and is still there. It had some hard years because of it. Its schoolchildren learn the date.'
       - if: { flag: disease_ended_together }
-        text: >-
-          There is one disease fewer in your world. The doctors who ended it, two and two, one from each side, are old now. They still write to each other, mostly about their grandchildren.
+        text: 'There is one disease fewer in your world. Doctors from both sides ended it together, village by village. They are old now, and many of them still write to each other.'
       - if: { flag: province_occupied }
-        text: >-
-          In one province of your world the streets have two names. The soldiers use one, and everybody else the other. The empty ballot boxes are kept in the cellar of a ministry.
+        text: 'One province of your world wanted to vote on independence and was occupied instead. The soldiers are still there. Its streets have two names, one for the soldiers and one for everybody else.'
       - if: { flag: province_left }
-        text: >-
-          There is one country more in your world, and nobody was shot for it. Its team has lost to its old capital almost every time. The one time it won, people danced on both sides of the line.
+        text: 'There is one country more in your world, and nobody was shot for it. It trades with the country that it left, and families on both sides visit each other. When their football teams meet, people on both sides celebrate.'
       - if: { flag: border_war_lost }
-        text: >-
-          On a strip of land that was conquered in one night and lost in nine days the roofs are back on the houses. On one wall somebody has painted the old map. It is used for target practice, with a ball.
+        text: 'A strip of land was conquered in one night in your world and lost again in nine days. The houses have been rebuilt. The dead of both sides lie in its cemeteries, and nobody talks of the old map any more.'
       - if: { flag: line_at_sea }
-        text: >-
-          Two navies that could not stand each other still use the signals they agreed on after a collision. The telephone on the bridge has rung four times. Each time it was answered.
+        text: 'Two hostile navies in your world still use the signals that they agreed on after a collision. They have telephoned each other four times to prevent another one, and it has worked each time.'

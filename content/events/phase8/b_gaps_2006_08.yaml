@@ -10,17 +10,17 @@ events:
     summary: 'Chinese scholars have written that Goguryeo, the kingdom that ruled northern Korea and Manchuria until the year 668, was a part of China. In your world no nuclear quarrel holds Korea in its grip, and people are furious about it. Some fear that China is preparing a claim to Korean land. The government must decide how to answer.'
     inYourWorld:
       - if: { flag: korea_north_tax }
-        text: The south has paid for the north since 2003. People there ask whether China would like to have the bill as well.
+        text: 'The south has paid for the north since 2003, and most people there feel that the north belongs to them. The Chinese claim offends them all the more.'
       - if: { flag: korea_north_firms }
-        text: The factories in the north sell most of what they make to China. Their owners have asked the historians to be brief.
+        text: 'The factories in the north sell most of what they make to China. Their owners ask the government not to let the quarrel hurt trade.'
       - if: { flag: korea_chinese_port }
-        text: China leased a port on Korea's eastern coast in 2003. That was a contract, people say now, and this is a claim.
+        text: 'China has leased a port on Korea''s eastern coast since 2003. Many Koreans now ask whether that was the first step to more.'
       - if: { flag: korea_rice_for_visits }
-        text: The two Korean states that were founded in 1994 agree on this one thing. Their historians have met for the first time.
+        text: 'There have been two Korean states since 1994, and they agree on little else. But both reject the Chinese claim, and their historians have met for the first time.'
       - if: { flag: korea_took_them_in }
-        text: The two Korean states still shoot at each other's fence. On the old kingdom they say the same thing, in the same words.
+        text: 'Soldiers of the two Korean states still shoot at each other at the fence. But both governments reject the Chinese claim in almost the same words.'
       - if: { flag: korea_two_for_good }
-        text: The two Korean states have had ambassadors in each other's capitals since 2003. Both have been called home from Beijing on the same day.
+        text: 'The two Korean states recognised each other in 2003. Both have called their ambassadors home from Beijing, on the same day.'
     context:
       whyNow: >-
         Students have burned a flag, and a film about an ancient general has sold twelve million tickets. The Chinese foreign ministry has changed a page on its website. Trade between the two countries has never been larger.
@@ -79,11 +79,11 @@ events:
     summary: 'Chinese scholars have written that Goguryeo, the kingdom that ruled northern Korea and Manchuria until the year 668, was a part of China. In your world one communist state rules all of Korea, and that kingdom is on its banknotes. Some in the leadership fear that China is preparing a claim to Korean land. They must decide how to answer.'
     inYourWorld:
       - if: { flag: one_korea_markets }
-        text: Korea has followed China's road since 2003. Half of the goods in its markets come over the river, and so did the scholars' book.
+        text: 'Korea has followed China''s road since 2003, and half of the goods in its markets come from there. A quarrel with Beijing would be felt in every shop.'
       - if: { flag: one_korea_army_first }
-        text: Korea's army has run the country since 2003. It has found the enemy that it needed, in a footnote.
+        text: 'Korea''s army has run the country since 2003, and needs a reason for its cost. The Chinese claim gives it one.'
       - if: { flag: one_korea_letter }
-        text: Korea wrote to Washington in 2003, and there is an American embassy in Pyongyang now. In Beijing they draw conclusions from that.
+        text: 'Korea wrote to Washington in 2003, and there is an American embassy in Pyongyang now. Beijing does not like it, and some see the book as an answer.'
     context:
       whyNow: >-
         Students have been told to burn a flag, and have done it gladly. The Chinese foreign ministry has changed a page on its website. Trade over the river, allowed or not, has never been larger.
@@ -145,15 +145,15 @@ events:
       In your world NATO has not become what it became in history. In the countries between it and Russia people have waited for almost twenty years for someone to tell them where they belong. The allies meet this spring, and Washington must say something at last.
     inYourWorld:
       - if: { flag: nato_partnership_only }
-        text: Since 1997 the countries of the east have been partners and not members. The Polish delegation has brought its own chairs, as a joke, for the eleventh time.
+        text: 'Since 1997 the countries of the east have been NATO''s partners and not its members. The Poles have asked to join at every summit since then, and have been put off each time.'
       - if: { all: [{ flag: germany_unified }, { not: { var: DEU.alignment, eq: west } }] }
-        text: Germany is united and belongs to no alliance. The allies have to fly around it.
+        text: 'Germany is united and belongs to no alliance. NATO''s troops could reach Poland only by sea or with Berlin''s consent.'
       - if: { flag: germany_neutral_1952 }
         text: Germany has been neutral since 1952 and is rich and content. It is the example that Moscow likes to mention.
       - if: { flag: orange_revolution }
-        text: Ukraine voted for the West in 2004. It has sent a delegation in orange scarves, which nobody invited.
+        text: 'Ukraine voted for a president who looks to the West in 2004. It has sent a delegation without being invited, and wants to be treated like the others.'
       - if: { flag: ukraine_kept_missiles }
-        text: Ukraine kept part of its missiles in 1994. Its delegates say that they are not asking for protection, but offering some.
+        text: 'Ukraine kept part of its missiles in 1994. It says that it could help to defend Europe. Some allies find that thought alarming.'
       - if: { flag: ukraine_treaty_1995 }
         text: Ukraine has had a treaty since 1995 that binds the great powers to meet if it is threatened. Poland and the Baltic states ask for one like it.
     context:
@@ -218,13 +218,13 @@ events:
       NATO has grown to the east, and Georgia wants to be next. It is small, it lies on Russia's southern border, and in your world hardly anyone in the alliance speaks for it. President Bush likes its young president. What will he offer him?
     inYourWorld:
       - if: { flag: maidan_cleared_2004 }
-        text: Ukraine's government shot its way to power in 2004 and does not want to join anything. The Georgians have come without their neighbours.
+        text: 'Ukraine''s government crushed the protests in Kiev by force in 2004, and does not want to join NATO. Georgia has to ask alone.'
       - if: { flag: orange_revolution }
         text: Ukraine would like to join too, and has been asked to wait. The Georgians would not wait.
       - if: { flag: germany_neutral_1952 }
         text: Germany has been neutral since 1952. On the map the alliance has a hole in the middle, and Georgia would be a dot at the edge.
       - if: { flag: united_germany_western }
-        text: Germany is united and has a treaty with the West, but no seat in NATO. Its ambassador sits in the visitors' row and shakes his head.
+        text: 'Germany is united and has a defence treaty with the Western powers, but no seat in NATO. Its ambassador has made it known that Berlin thinks Georgia''s membership too dangerous.'
       - if: { all: [{ not: { flag: germany_unified } }, { not: { flag: germany_neutral_1952 } }] }
         text: Germany is still two states, and the western one is afraid of every quarrel with Moscow.
     context:

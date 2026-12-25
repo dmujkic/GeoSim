@@ -14,15 +14,15 @@ events:
       Whom should Warsaw ask?
     inYourWorld:
       - if: { flag: soviet_half_army_1983 }
-        text: 'Moscow brought half its soldiers back from Eastern Europe in 1983. The officers who were left over have not forgotten it, and some of them sit in the Duma.'
+        text: 'Moscow brought half its soldiers back from Eastern Europe in 1983. Many officers lost their posts and have not forgiven it. Some of them sit in the Duma, and want Russia to be feared again.'
       - if: { flag: colonel_in_chita }
-        text: 'The colonel who wrote in 1983 that the West had no alliance has come back from Chita. He is a general and sits in the Duma. He says that he has been right for fourteen years.'
+        text: 'The Soviet officer who reported in 1983 that the West had no alliance was sent to Siberia for it. He sits in the Duma now, and says that nobody would fight for Poland today either.'
       - if: { flag: moscow_price_list_1983 }
-        text: 'In 1983 Moscow sent price lists to Western Europe. In Warsaw one can still buy copies of them, as a warning or as a sample.'
+        text: 'In 1983 Moscow told Western Europe what it would have to pay for gas and peace, and Bonn paid. In Warsaw many doubt that Western Europe would stand up to Moscow for Poland.'
       - if: { flag: western_army_1966 }
-        text: 'Western Europe has had a common command since 1966. It was made for the Elbe, and has no maps of the Vistula.'
+        text: 'Western Europe has had a common army since 1966. It was made to defend the Elbe, and nobody there has ever planned to defend Poland.'
       - if: { all: [{ flag: european_bomb_1957 }, { not: { flag: european_bomb_dissolved } }] }
-        text: 'There is a bomb in Alsace that belongs to Paris, Bonn and Rome. A Polish newspaper has asked whether one can buy shares in it.'
+        text: 'France, Germany and Italy have shared an atomic bomb since 1957. Some in Warsaw ask whether it could protect Poland too.'
     context:
       whyNow: >-
         In 1939 Poland had promises from the West, and nobody came in time. The new army

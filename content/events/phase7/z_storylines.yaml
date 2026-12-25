@@ -11,15 +11,15 @@ events:
       For forty-three years no German soldier has left the country in your world. Now the Secretary-General of the United Nations has written to Berlin. He needs a battalion that no side is afraid of, for a village on a border far away. The letter says that neutrality must be good for something. Berlin reads it twice.
     inYourWorld:
       - if: { flag: germany_faced_past }
-        text: The crimes of Germany's past were tried in the sixties. Both sides in the debate quote the files, and both can.
+        text: 'The crimes of Germany''s past were tried in the sixties, and everybody knows them. Some say that Germans must therefore never go abroad in uniform again. Others say that they must therefore help when people are being murdered.'
       - if: { flag: germany_forgot }
-        text: Germany let the crimes of its past lapse in 1965. Several governments have asked the Secretary-General whether he could find somebody else.
+        text: 'Germany stopped prosecuting the crimes of its past in 1965. Several governments therefore distrust German soldiers, and have asked the Secretary-General to look for others.'
       - if: { flag: neutral_germany_mediates }
-        text: Germany has carried messages between Europe's quarrels since 1990. Its diplomats say that a messenger needs no rifle.
+        text: 'Germany has mediated in Europe''s quarrels since 1990. Its diplomats fear that nobody would trust a mediator who sends soldiers.'
       - if: { flag: neutral_germany_joins_europe }
-        text: Germany is negotiating with the European Community. Paris would like to know whether it is getting a partner or a rich aunt.
+        text: 'Germany is negotiating with the European Community. Paris wants to see whether it will share the risks as well as the trade.'
       - if: { flag: germany_armed_neutrality }
-        text: Germany has had a strong army since 1958, and has never used it. The soldiers have begun to wonder what for.
+        text: 'Germany has had a strong army since 1958 to protect its neutrality, and has never used it. Its soldiers are well trained, and many would volunteer.'
     context:
       whyNow: >-
         The United Nations needs soldiers in several places at once, and does not always find them in time. Austrians and Finns have worn blue helmets for decades. When a camera crew asks people in the streets of Berlin, half of them say never again war, and the other half say never again looking on.
@@ -78,11 +78,11 @@ events:
       The Union in Moscow lives from oil, and a barrel costs less this summer than for many years. The state owes its own miners half a year's wages, and the banks of the West forty billion dollars. The miners have come to Moscow. They sit on the bridge in front of the government's house and beat on the stones with their helmets.
     inYourWorld:
       - if: { flag: union_western_loans_1992 }
-        text: Moscow has lived on Western loans since 1992. The lenders have inspectors in the ministries, and the inspectors have begun to pack.
+        text: 'Moscow has lived on Western loans since 1992. The lenders know its accounts, and their inspectors have begun to leave.'
       - if: { flag: union_market_1992 }
-        text: Prices have been free since 1992, and a few people have become very rich. Their cars cannot get over the bridge.
+        text: 'Prices have been free since 1992, and a few people have become very rich. The miners on the bridge see their cars every day.'
       - if: { flag: union_rationing_1992 }
-        text: Ration cards came back in 1992 and never quite went away. The miners have brought theirs, and are building a small tower of them.
+        text: 'Ration cards came back in 1992 and have never been abolished. For the miners they are proof that six years of promises have changed nothing.'
       - if: { flag: union_treaty_signed_1993 }
         text: Most of the taxes have stayed in the republics since 1993. They have some money, and Moscow has none, and everyone knows it.
       - if: { flag: caucasus_union_war }
@@ -142,11 +142,11 @@ events:
       No reformer came to power in Moscow in the eighties in your world, and in South Africa white rule has not ended. Nelson Mandela has been a prisoner for thirty years. He is 74, wears a suit, and is brought to see ministers in an official car, and is then brought back. The factories stand still every other month, and the banks abroad have stopped lending. The government must decide what to do with a prisoner who is stronger than it is.
     inYourWorld:
       - if: { flag: south_africa_talked_to }
-        text: 'The army still flies American helicopters, which Washington began to sell again after 1977. They circle over the townships whenever the factories stand still.'
+        text: 'Washington began to sell South Africa helicopters again after 1977. The army uses them over the townships whenever there is a strike.'
       - if: { flag: bloc_released_1990 }
-        text: Moscow let Eastern Europe go in 1990. In Pretoria the line against Moscow has become hard to find on the map.
+        text: 'Moscow let Eastern Europe go in 1990. Pretoria can hardly claim any longer that it is defending the West against Moscow.'
       - if: { flag: sanctions_signed }
-        text: Reagan himself signed the American sanctions of 1986. Since then no president in Washington has wanted to be photographed with Pretoria.
+        text: 'Reagan himself signed the American sanctions of 1986. Since then no president in Washington has stood up for Pretoria, and none is likely to.'
       - if: { flag: sanctions_veto_overridden }
         text: Congress passed the American sanctions of 1986 against the president's will. In Pretoria they still hope for a friendlier Congress. It has not come.
     context:

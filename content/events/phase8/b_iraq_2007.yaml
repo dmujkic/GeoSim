@@ -11,13 +11,13 @@ events:
       Almost four years after the invasion Iraqis are killing each other by the thousand every month, Sunni against Shia. Voters in America have punished President Bush for it. He must decide whether to send more soldiers, or to begin bringing them home.
     inYourWorld:
       - if: { flag: iraq_army_kept }
-        text: The old army was kept in 2003, and parts of it have held. In Baghdad each part holds something different.
+        text: 'Iraq''s old army was called back in 2003, and parts of it have held. But in Baghdad some units protect Sunnis and others Shia, and each side fears the other''s soldiers.'
       - if: { flag: iraq_early_handover }
-        text: Iraq was handed to Iraqis in 2003. There have been five governments since, and three of them still have offices.
+        text: 'Iraq was handed to Iraqis in 2003. There have been five governments since then, and none has controlled the whole country.'
       - if: { flag: britain_out_of_iraq }
         text: Britain never sent soldiers. Militias have ruled Basra since the Americans left it to them in 2004.
       - if: { flag: guantanamo_geneva }
-        text: America has kept to the Geneva Conventions since 2002. There are fewer photographs that Iraqis hold up, and there is hatred enough without them.
+        text: 'America has treated its prisoners according to the Geneva Conventions since 2002. That has spared it one scandal, but the occupation is hated all the same.'
     context:
       whyNow: >-
         In February 2006 a bomb wrecked the golden-domed Askari shrine in Samarra, one of the holiest places of the Shia. Since then death squads have emptied whole quarters of Baghdad. A commission under James Baker and Lee Hamilton advised in December to begin moving combat troops out and to talk to Iran and Syria.
@@ -97,20 +97,19 @@ events:
       In your world America never marched on Baghdad. But the man who ruled Iraq for a generation is no longer in his palace, or hardly able to leave it. Iraq is finding out what it is without him, and Washington must decide whether to help.
     inYourWorld:
       - if: { flag: saddam_exile_2003 }
-        text: Saddam left for a villa by the sea in 2003. The generals who followed him have ruled by turns, and the turns are getting shorter.
+        text: 'Saddam went into exile in 2003. The generals who followed him have overthrown one another, each after a shorter time than the last.'
       - if: { flag: iraq_inspected_2003 }
-        text: The inspectors found nothing in 2003 and have stayed. They were the only foreigners in the room when Saddam Hussein had his stroke.
+        text: 'The UN''s inspectors found no weapons in 2003 and have stayed in Iraq. They saw Saddam Hussein after his stroke, and it was through them that the world learned of it.'
       - if: { flag: kurdish_state_built }
         text: The Kurds of the north have had their own state in all but name since 2003. They say that they will not come back for anybody.
       - if: { flag: saddam_coup_failed }
-        text: The generals who might have followed him were shot in 2003. Those who are left were chosen because nobody could imagine them there.
+        text: 'The generals who might have followed Saddam were shot in 2003. Those who are left were chosen because they were no danger to him, and none of them has much authority.'
       - if: { flag: saddam_waited_out }
-        text: The plan for this day has eighteen volumes by now. The first page says that everything depends on the first week.
+        text: 'Washington has prepared a plan for this day since 2003. It says that everything depends on the first week, and that Iraq must not be left without police and pay.'
       - if: { flag: kuwait_given_up }
-        text: Nobody knows who commands the garrison in Kuwait. Its people have hung blankets in their windows in four colours, and wait.
+        text: 'Iraq still holds Kuwait, and nobody knows whom the garrison there obeys now. The Kuwaitis hope to be free soon, and fear a fight in their streets.'
     context:
-      whyNow: >-
-        There are checkpoints in Baghdad whose men do not know whose they are. The Shia of the south have begun to hold their processions again. Iran has moved two divisions, and Turkey has moved three.
+      whyNow: 'At some checkpoints in Baghdad even the soldiers do not know who commands them. The Shia of the south have begun to hold their religious processions again. Iran and Turkey have moved troops to the border.'
       actors: [the president of the United States, Iraq's generals, Kurdish and Shia leaders, Iran, Turkey]
     historiansDebate: >-
       This is a speculative variant. In real history Saddam Hussein was overthrown by an invasion in 2003 and hanged in December 2006, while Iraq was in a civil war. Whether his fall by other means would have cost fewer lives is a question without an answer.

@@ -42,6 +42,15 @@ How GeoSim events and encyclopedia entries are written, sourced and checked. The
 - `outcomeText` of a non-historical option describes a plausible consequence; it must not contradict the
   sources. Variant and systemic events say in `whatHappened` that they did not happen.
 
+### Say what it means (asked for by the owner in December 2026)
+
+- **The label says what the player does,** so that it can be understood without the description: "Raise the price in steps over five years", not "Five years' time". No riddles, no quotations, no images.
+- **The description says how, and what for,** in one or two sentences: who does what, by when, in return for what. No quip in place of an explanation ("Oil is oil"). It is shown beside the label at once.
+- **The outcome says what follows:** who gains, who loses, what is different now. One concrete human detail is welcome beside that, never instead of it. An ending that is only a joke has to go.
+- **A note about an earlier decision** (`inYourWorld`) says what was decided and what it means for the choice now.
+- **The title names the subject,** without giving away what history decided.
+- All options of one event are written alike in length, detail and tone, so that none stands out as history's.
+
 ## Sensitive topics (spec §6.6)
 
 - Partitions, massacres, colonial wars and purges are described seriously and factually.

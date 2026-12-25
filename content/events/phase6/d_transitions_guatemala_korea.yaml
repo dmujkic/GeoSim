@@ -163,9 +163,9 @@ events:
       Chun Doo-hwan, a general, must choose: send in the army, or give way?
     inYourWorld:
       - if: { flag: manila_second_vote }
-        text: 'Last year Washington wanted to let Manila vote a second time, and the crowd would not hear of it. The students in Seoul have understood that one must not leave the square before somebody has packed.'
+        text: 'Last year Washington proposed a second vote in Manila, and the crowd stayed in the streets until Marcos had gone. The students in Seoul want to do the same, and not to go home for a promise.'
       - if: { flag: korea_vote_promised }
-        text: 'Since 1956 a commission in a hut between the lines has printed papers for a vote of all Koreans. The students have a copy, and say that they would be content with a vote of half of them.'
+        text: 'Since 1956 a neutral commission has prepared a vote of all Koreans that has never been held. The students say that a free vote in the South would be a beginning.'
     context:
       whyNow: >-
         In April Chun suspended the debate on a new constitution until after the 1988 Seoul Olympics. In January

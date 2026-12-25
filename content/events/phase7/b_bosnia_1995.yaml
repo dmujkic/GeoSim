@@ -14,12 +14,12 @@ events:
       - if: { var: YUG.nuclear, eq: true }
         text: 'Belgrade has a few atomic bombs. It has never threatened anybody with them. The allies must reckon with them before they send an aircraft.'
       - if: { flag: nuremberg_joint_trial }
-        text: 'In 1948 the four powers gave a second verdict together in Nuremberg. The tribunal in The Hague likes to quote it. It has no police.'
+        text: 'In 1948 all four powers judged Nazi criminals together for a second time. The tribunal in The Hague follows that example, but it has no police to arrest anyone.'
       - if: { flag: rwanda_reinforced }
         text: >-
           In Rwanda last year reinforced UN troops saved many thousands of people. Nobody can say any longer that blue helmets can only watch.
       - if: { flag: rwanda_shelters_held }
-        text: Rwanda's shelters held last year because the UN stood in front of them. In Srebrenica it stepped aside.
+        text: 'In Rwanda last year the UN stayed at its shelters, and those inside survived. In Srebrenica its soldiers gave way, and the people who had trusted them are being murdered.'
       - if: { flag: somalia_reinforced }
         text: The long hunt in Mogadishu cost Clinton dearly. Congress has not forgotten it.
       - if: { not: { flag: soviet_union_dissolved } }
@@ -118,7 +118,7 @@ events:
       On an air base in Ohio the presidents of Serbia, Croatia and Bosnia are bargaining over a map. The American mediators must decide what kind of peace to ask for.
     inYourWorld:
       - if: { flag: algeria_power_shared }
-        text: 'In Algeria enemies have shared a government for three years. One of the American lawyers has the text of it with him, with many notes in the margin.'
+        text: 'In Algeria the army and the Islamists have shared power for three years, and the fighting has still not ended. One of the American lawyers is studying that agreement for its mistakes.'
     context:
       whyNow: >-
         A ceasefire has held since 12 October. Holbrooke has shut the three delegations up at Dayton, Ohio, since 1 November, away from the press. Nobody knows how long that will last if they
@@ -211,14 +211,14 @@ events:
       At the NATO summit in Madrid President Clinton must say which countries of the old Soviet bloc may join the alliance, or whether any should.
     inYourWorld:
       - if: { flag: nato_paper_1990 }
-        text: 'There is a paper of 1990 that says that no step to the east is intended. Moscow has sent copies. NATO''s lawyers explain that one may change one''s intentions. In Warsaw they were not asked in 1990.'
+        text: 'In 1990 the West gave Moscow a paper which says that no step to the east is intended. Moscow calls it a promise. NATO''s lawyers say that it does not bind the alliance, and Warsaw says that it was never asked.'
       - if: { flag: ukraine_kept_missiles }
         text: >-
           Ukraine still has part of its missiles and belongs to nobody's alliance. For its neighbours to the west that is one more reason to join, and for some in Washington one more reason to wait.
       - if: { flag: russia_vote_cancelled }
-        text: Yeltsin called off Russia's election last year. In Warsaw they say that they knew it all along.
+        text: 'Yeltsin called off Russia''s election last year and rules by decree. In Warsaw they say that this is why Poland needs protection.'
       - if: { flag: russia_zyuganov_president }
-        text: A communist was elected president of Russia last year. In Warsaw nobody needs more persuading.
+        text: 'A communist was elected president of Russia last year. In Poland hardly anyone still doubts that the country should join NATO.'
       - if: { flag: russia_double_elections }
         text: Russia's parliament, elected in 1994, has voted four times against a larger NATO, and it has not forgiven Yeltsin for the paper he signed in May.
       - if: { flag: bosnia_lift_strike }
@@ -312,15 +312,15 @@ events:
       The Union in Moscow has not gone away, but it is poorer and weaker than it was. NATO's leaders meet in Madrid and must decide whether to arm, to grow or to talk.
     inYourWorld:
       - if: { flag: nato_paper_1990 }
-        text: 'In a safe in Moscow lies a paper of 1990 that says that NATO does not intend to grow. The Union takes it out for every visitor. It has been framed twice.'
+        text: 'In 1990 the West gave Moscow a paper which says that NATO does not intend to grow to the east. The Union insists on it, and would call new members a breach of a promise.'
       - if: { flag: union_free_vote_1996 }
-        text: The Union held a free election last year. It is hard to be afraid of voters.
+        text: 'The Union held a free election last year. Many in the West find it hard to go on seeing it as an enemy.'
       - if: { flag: union_managed_vote_1996 }
-        text: Last year's election in the Union was decided before it was held. Its winner has come to Madrid in person to say that all is well.
+        text: 'Last year''s election in the Union was rigged. Its winner has come to Madrid and asks to be treated as an equal partner.'
       - if: { flag: union_no_vote_1996 }
-        text: Moscow called off its election last year. Its neighbours have not slept well since.
+        text: 'Moscow called off its election last year. Its neighbours are afraid, and ask NATO for protection.'
       - if: { flag: caucasus_union_war }
-        text: The Union's army has been bogged down in Chechnya for two and a half years. It frightens nobody and could do anything.
+        text: 'The Union''s army has been tied down in Chechnya for two and a half years. It looks weak, but nobody can say what its leaders might do next.'
       - if: { flag: ukraine_independent }
         text: Ukraine is outside the Union now, and lies between two worlds with a very long border on each side.
     context:
