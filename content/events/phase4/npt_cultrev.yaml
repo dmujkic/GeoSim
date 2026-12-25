@@ -10,14 +10,13 @@ events:
     summary: After years of talks, a treaty to stop the spread of nuclear weapons is ready. Should Washington sign it?
     inYourWorld:
       - if: { flag: two_promises_1957 }
-        text: 'France could have had a bomb since 1960 and has none, because Washington and Moscow guaranteed its borders. The states without the bomb like to quote it.'
+        text: 'France has no bomb, because Washington and Moscow guaranteed its borders in 1958. Other states without the bomb ask for such guarantees too, before they sign.'
       - if: { flag: warheads_off_1960s }
-        text: 'The bombs of both powers lay beside the aircraft for ninety days, with tags on them. The states without the bomb ask why it could not stay that way.'
+        text: 'In 1963 both powers stored the bombs for their aircraft separately for ninety days. The states without the bomb ask why the powers cannot do so permanently, if they expect others to do without.'
       - if: { flag: testing_chosen_1963 }
-        text: 'In 1963 America went on testing in the air, because its laboratories wished it. The other countries have kept the milk figures, and have brought them along.'
+        text: 'In 1963 America went on testing in the air, and the fallout has been measured in milk ever since. Other countries ask why they should give up the bomb while the powers go on testing theirs.'
       - if: { flag: another_bomb_built }
-        text: >-
-          In your world one more country has built the bomb, and nobody stopped it. Its delegate has asked for a chair on the side of those who have one.
+        text: 'In your world one more country has built the bomb, and nobody stopped it. It wants to be named in the treaty as a nuclear power. Others would then ask for the same.'
       - if: { flag: bomb_stopped }
         text: >-
           Washington has already stopped a secret bomb in your world. Those who were stopped would like the rule to be written down for everybody.
@@ -107,7 +106,7 @@ events:
     summary: Mao says bourgeois elements have infiltrated the government and society. Should he launch a revolution against his own party?
     inYourWorld:
       - if: { flag: peng_garden }
-        text: 'Marshal Peng was dismissed in 1959 for having been right too early. He has since been given a small post in Sichuan, far from Beijing. The young people whom Mao is calling have been given his address.'
+        text: 'Marshal Peng was dismissed in 1959 because he had asked for the change of course that Mao then made. Officials have learned that criticism is dangerous even when it is right. Few will warn Mao openly now.'
       - if: { flag: leap_slowed_1959 }
         text: >-
           Mao retreated from the Great Leap at Lushan in 1959. The famine stayed smaller, but the party's

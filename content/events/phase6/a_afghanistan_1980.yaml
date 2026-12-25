@@ -109,12 +109,12 @@ events:
         description: 'Boycott nothing yet, and propose with the Europeans that Afghanistan be neutral, with guarantees from all its neighbours.'
         plausibility: speculative
         plausibilityNote: 'Speculative as the only answer; Britain did propose a neutral Afghanistan that February, and the foreign ministers of the Nine took the idea up.'
-        outcomeText: 'Moscow calls the plan unrealistic, but keeps the paper in a drawer. Its troops stay in Afghanistan, and the war goes on. The Europeans are glad to have been asked, Pakistan wants more money for the refugees and the insurgents, and politicians of both American parties call Carter weak. The arms treaty stays unratified in the Senate.'
+        outcomeText: 'Moscow calls the plan unrealistic, but keeps the paper in a drawer. Its troops stay in Afghanistan, and the war goes on. The Europeans are glad to have been asked, the neighbours want more money for the refugees and the insurgents, and politicians of both American parties call Carter weak. The arms treaty stays unratified in the Senate.'
         effects: { world.tension: 0, relations.SUN:USA: -6, USA.stability: -5, relations.PAK:USA: 5, relations.GBR:USA: 3 }
         setFlags: [afghan_neutral_plan_1980, salt_ii_shelved]
         branches:
           - if: { not: { flag: salt_ii_signed } }
-            outcomeText: 'Moscow calls the plan unrealistic, but keeps the paper in a drawer. Its troops stay in Afghanistan, and the war goes on. The Europeans are glad to have been asked, Pakistan wants more money for the refugees and the insurgents, and politicians of both American parties call Carter weak.'
+            outcomeText: 'Moscow calls the plan unrealistic, but keeps the paper in a drawer. Its troops stay in Afghanistan, and the war goes on. The Europeans are glad to have been asked, the neighbours want more money for the refugees and the insurgents, and politicians of both American parties call Carter weak.'
             clearFlags: [salt_ii_shelved]
 
   - id: salt_ii_senate_1980

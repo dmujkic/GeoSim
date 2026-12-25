@@ -15,9 +15,9 @@ events:
       last week. Can water be divided?
     inYourWorld:
       - if: { flag: palestine_districts }
-        text: 'The federation''s council is responsible for ports, roads and stamps. Water was forgotten in 1959. Each of the eleven districts has its own opinion on it.'
+        text: 'The federation''s council is responsible for ports, roads and stamps, but nobody thought of water in 1959. The eleven districts cannot agree on who should decide about it.'
       - if: { flag: palestine_equal_seats }
-        text: 'The parliament has debated a law on water for six years. It has a majority in both halves, but not on the same day.'
+        text: 'Every law needs a majority among the Arab members and among the Jewish ones. The parliament has debated a law on water for six years, and has never had both at once.'
       - if: { flag: palestine_railway_governor }
         text: 'The Canadian governor left railways, schools and a good hospital. The wells belong to those who dug them. He called it the one thing that he never dared to touch.'
     context:

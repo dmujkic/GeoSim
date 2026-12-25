@@ -8,9 +8,9 @@ events:
     summary: The Marxist Salvador Allende has won the most votes in Chile's presidential election. Congress must choose between him and the runner-up. Should Washington try to stop him?
     inYourWorld:
       - if: { flag: brazil_stayed_free }
-        text: 'Brazil has an elected government, because Washington warned the generals off in 1964. In Santiago the officers have asked whether that would hold for them too.'
+        text: 'In 1964 Washington warned Brazil''s generals against a coup, and Brazil still has an elected government. Chile''s officers ask whether Washington would oppose them too.'
       - if: { flag: brazil_coup_alone }
-        text: 'In 1964 Washington stayed out when the generals took Brazil. They took it anyway. Both sides in the White House use this as an argument.'
+        text: 'In 1964 Washington stayed out when Brazil''s generals planned a coup, and they took power anyway. In the White House some conclude that America need not act, and others that it should have done so and gained a friend.'
     context:
       whyNow: >-
         In the September 1970 election Allende, candidate of the leftist Popular Unity coalition, won over a
@@ -188,9 +188,9 @@ events:
       - if: { flag: tibet_government_recognised }
         text: 'For years India has armed Tibetan fighters, and Washington has helped. The Chinese want to know whether this will stop.'
       - if: { flag: mao_list_1949 }
-        text: 'In an archive somebody has found the list that an American consul was given in Beijing in 1949. The first point is Taiwan. It is still the first point.'
+        text: 'In 1949 an American consul was given a list of demands in Beijing. The first was to end all help to Chiang on Taiwan. Washington never answered it, and it is still Beijing''s first demand.'
       - if: { flag: ussuri_concrete }
-        text: 'For two years the Soviet Union has been pouring concrete along the Chinese border. Zhou Enlai has let it be known that he would like to speak to somebody who does not live behind it.'
+        text: 'For two years the Soviet Union has been building fortifications along the Chinese border, with forty divisions behind them. Beijing is looking for support against Moscow.'
       - if: { flag: se_asia_troops_thailand }
         text: >-
           American troops have guarded Thailand since 1968, facing a communist Vietnam across Laos. Beijing
@@ -294,21 +294,20 @@ events:
     summary: After two and a half years of talks, Nixon and Brezhnev can sign agreements limiting nuclear missiles. Is it a good deal?
     inYourWorld:
       - if: { flag: vienna_four_powers }
-        text: 'Much of the treaty was prepared in Vienna, where all four powers still have an office and each knows where the others eat.'
+        text: 'Vienna has been under all four powers since 1955 and has become the usual place for talks between East and West. Many of the negotiators have known each other for years.'
       - if: { flag: moon_together }
-        text: 'Last year an American and a Russian walked on the Moon together. In the talks about missiles each side has people who know how the other one''s rockets are built.'
+        text: 'Last year an American and a Russian walked on the Moon together. Engineers from both countries know each other''s rockets now, and that makes it easier to check what the other side says.'
       - if: { flag: soviet_door_shut }
-        text: 'Since last year nobody has been allowed to leave the Soviet Union. In the Senate they ask how one checks missiles in a country in which one cannot even check the passengers.'
+        text: 'Moscow stopped all emigration last year. Senators ask how a country that lets nobody out can be trusted to let anybody check its missiles.'
       - if: { flag: soviet_computers_1965 }
-        text: 'The Soviet Union has connected its factories by computer. The Americans at the table would like to know what else is connected to them.'
+        text: 'Since 1965 the Soviet Union has connected its factories by computer. The Americans suspect that the army uses the network too, and want to know how it changes the balance.'
       - if: { flag: skies_opened_1960 }
-        text: American and Soviet crews have photographed each other's country from the air since 1960. Both sides know what they are counting.
+        text: 'American and Soviet crews have photographed each other''s country from the air since 1960. Both sides know fairly well how many missiles there are, and checking a limit would be easier.'
       - if: { flag: missiles_limited_early }
         text: >-
           The two powers have signed a treaty on missiles before, when one of them could not pay. This one goes further.
       - if: { flag: arms_bluff }
-        text: >-
-          One side has not had as many missiles as it showed for years. Its negotiators become strangely nervous when anyone speaks of counting.
+        text: 'For years one side has claimed to have more missiles than it really had. An exact count would expose it, and its negotiators avoid the subject.'
       - if: { flag: yemen_saudis_backed }
         text: >-
           Washington and Moscow backed opposite sides in Yemen in 1967, and the quarrel still colours the

@@ -15,11 +15,11 @@ events:
       - if: { flag: western_union_pact }
         text: 'America is bound to Britain, France and the Low Countries by the small pact of 1949. West Germany is not in it.'
       - if: { flag: edc_ratified }
-        text: 'Since 1954 there has been a European army, with German soldiers in it. It has everything that an army needs, except for the weapon that everyone is talking about.'
+        text: 'Since 1954 there has been a European army, with German soldiers in it. It has no nuclear weapons, and its generals ask how it is to stand up to an enemy who has them.'
       - if: { flag: france_blocks_german_army }
-        text: 'France''s parliament wanted no German soldiers in 1954, and there are none. Bonn points out politely that somebody else would then have to do the defending.'
+        text: 'France''s parliament wanted no German soldiers in 1954, and there are none. Western Europe has fewer troops because of it. Bonn asks who is to defend it, and offers money for a joint bomb instead.'
       - if: { flag: europe_arms_itself }
-        text: 'Five countries have shared a staff in Fontainebleau since 1948. It has been asked for its opinion about the bomb, and has five.'
+        text: 'Five countries have shared a staff in Fontainebleau since 1948. It has been asked about the bomb, and the five do not agree.'
     context:
       whyNow: >-
         America has given Bonn and Rome no promise, and Paris is not sure what a promise would be worth. Everybody asks who would answer a Soviet threat. Bonn has money and engineers and may not build such weapons itself. Rome
@@ -92,10 +92,7 @@ events:
       - if: { flag: korea_river_strip }
         text: 'There is a strip along the Yalu without American soldiers, as Beijing had wanted. The Korean police patrol it alone, and this spring they were the ones who fired.'
     context:
-      whyNow: >-
-        Seven years after the war four of the five governors in the north are men from the south. In
-        the spring there was shooting in a village near Sinuiju, and across the river people had chairs
-        brought out to watch.
+      whyNow: 'Seven years after the war four of the five governors in the north are men from the south. In the spring there was shooting in a village near Sinuiju, on the Chinese border. Seoul fears that Beijing will use the peasants'' anger.'
       actors: ['Syngman Rhee', 'the peasants of Hwanghae', 'the landlords who had fled south']
     historiansDebate: >-
       How firmly the communists were rooted in the north is disputed. Their land reform was popular with those who got land, and many of the former landowners were among the hundreds of thousands who went south.

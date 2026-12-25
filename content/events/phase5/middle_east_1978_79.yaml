@@ -9,13 +9,13 @@ events:
     summary: Sadat went to Jerusalem, but direct talks between Egypt and Israel are deadlocked over the West Bank and Gaza. Should Carter stake his presidency on a summit?
     inYourWorld:
       - if: { flag: syria_armed_by_moscow_1973 }
-        text: 'Syria has a great army from Moscow and says that it will never sign anything. Sadat has asked the Americans whether he may sign without Syria.'
+        text: 'Syria has received a great army from Moscow and refuses any peace with Israel. Sadat has to decide whether he will sign without Syria, and be called a traitor for it.'
       - if: { flag: soviet_troops_cairo_1973 }
-        text: 'In 1973 Soviet soldiers brought water to a surrounded Egyptian army. Sadat has not forgotten it, and that has not made him easier for the Americans to persuade.'
+        text: 'In 1973 Soviet soldiers saved a surrounded Egyptian army. Sadat has not forgotten it. He can still turn to Moscow if the Americans offer too little.'
       - if: { flag: egypt_armed_for_talks }
-        text: 'In 1970 Egyptians and Israelis sat in a tent beside the Suez Canal. Two of them are here again.'
+        text: 'In 1970 Egyptian and Israeli officers met in a tent beside the Suez Canal. They reached no agreement, but some of those who took part are advising the two sides now.'
       - if: { flag: third_army_fed }
-        text: 'In October 1973 Washington had water sent through the Israeli lines to an Egyptian army that was dying of thirst. Sadat has not forgotten it. Neither have the Israeli officers who had to wave the lorries through.'
+        text: 'In October 1973 Washington made Israel let water and food through to a surrounded Egyptian army. Sadat trusts the Americans more because of it, and many Israelis trust them less.'
       - if: { flag: joint_force_egypt }
         text: >-
           Soviet and American soldiers kept the 1973 ceasefire side by side in Egypt, and Moscow has been back in
@@ -108,11 +108,9 @@ events:
     summary: A broad uprising has paralysed Iran. The American ambassador says the Shah cannot survive. Carter's advisers are split on what to do.
     inYourWorld:
       - if: { flag: petrol_rationed_1973 }
-        text: 'The petrol coupons of 1973 are still lying in many American kitchens. If Iran''s oil stops flowing, people say, at least one knows how it works.'
+        text: 'America rationed its petrol in 1973 and got through the winter. If Iran''s oil stops flowing now, Washington knows that the country can live with less for a while.'
       - if: { flag: oil_producer_deals_1973 }
-        text: >-
-          Since 1973 Washington has paid for steady oil with weapons and favours to the Shah. The crowds
-          know where his tanks were made.
+        text: 'Since 1973 Washington has sold the Shah large numbers of weapons in return for steady oil. The crowds see American tanks in the streets, and blame America along with him.'
     context:
       whyNow: >-
         By the end of 1978 the revolution against the Shah had become a broad uprising that paralysed the country.

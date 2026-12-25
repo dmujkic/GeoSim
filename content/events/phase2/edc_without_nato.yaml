@@ -13,11 +13,9 @@ events:
       army, comes before the French National Assembly.
     inYourWorld:
       - if: { flag: europe_arms_itself }
-        text: 'Five countries of Western Europe have shared a staff since 1948, and lately two telephones. France''s officers like it, because neither of them rings in German.'
+        text: 'Five countries of Western Europe have shared a staff since 1948, and it has American weapons. Many French officers would rather build on that than share an army with West Germany.'
       - if: { flag: aid_without_alliance }
-        text: >-
-          Because Washington sent weapons in 1949 but no treaty, French officers have American guns
-          and no American word.
+        text: 'In 1949 Washington sent weapons, but signed no treaty. France''s officers have American guns, and no promise that American soldiers would come. Some want German soldiers to fill the gap.'
       - if: { flag: western_union_pact }
         text: >-
           The compact alliance of 1949 has American backing, but it is small. Without West Germany,

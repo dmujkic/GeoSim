@@ -88,7 +88,7 @@ events:
       and the accounts of 227 others. It has just appeared in Paris. Newspapers and radio stations in the West are full of it. In the Soviet Union it is banned. The Politburo must decide what to do with its author.
     inYourWorld:
       - if: { flag: soviet_station_1967 }
-        text: 'For seven years there have always been two or three Soviet citizens in orbit. The secret police has read the writer''s letters to one of them.'
+        text: 'The Soviet Union has had crews in orbit since 1967 and is admired for it abroad. The leadership fears that a trial of a famous writer would damage that reputation.'
     context:
       whyNow: >-
         The secret police questioned a woman who had typed the manuscript. After five days she told them where a copy was. Soon afterwards she was found hanged. Solzhenitsyn then had the book printed abroad. He lives in Moscow, receives foreign
@@ -170,7 +170,7 @@ events:
       faster.
     inYourWorld:
       - if: { flag: soviet_troops_cairo_1973 }
-        text: 'In 1973 Soviet airborne troops landed in Cairo, and the world did not end. The general staff says so in every meeting about Africa.'
+        text: 'In 1973 Soviet airborne troops landed in Cairo, and it did not lead to a war with America. The general staff uses this as an argument for sending aircraft to Africa now.'
     context:
       whyNow: >-
         Portugal hands the country over on 11 November. Three movements want it, and all of them get weapons
@@ -248,9 +248,9 @@ events:
       Lisbon to Oslo. Leonid Brezhnev must decide whether and how it is deployed.
     inYourWorld:
       - if: { flag: neto_exiled_1976 }
-        text: 'In January Luanda fell, and Neto is living in Lisbon. In the leadership somebody says that at least the rockets do not depend on a poet.'
+        text: 'In January Moscow''s friends in Angola lost Luanda, and Neto went into exile. Some in the leadership conclude that money is better spent on weapons than on friends in Africa.'
       - if: { flag: moon_together }
-        text: 'Since the flight to the Moon American engineers have known the factory in Votkinsk from the inside. The army wants to know what they are to be told about the new rocket.'
+        text: 'Since the joint flight to the Moon American engineers have known many Soviet rocket factories. The new missile will be hard to keep secret, and the army asks what the Americans may be told.'
     context:
       whyNow: >-
         The army and Dmitri Ustinov, who is responsible for the arms industry in the party leadership, call it ordinary modernisation. The treaties
@@ -325,7 +325,7 @@ events:
       himself a Marxist and is asking for help. Leonid Brezhnev must decide between the two.
     inYourWorld:
       - if: { flag: moscow_held_back_1973 }
-        text: 'In 1973 Moscow lost Egypt because it did nothing. In the foreign ministry they count which harbours are left.'
+        text: 'In 1973 Moscow did not come to Egypt''s aid, and lost it as a friend. The foreign ministry warns that the harbour in Somalia must not be lost as well.'
       - if: { flag: angola_shared_1976 }
         text: 'In Angola Moscow once made three enemies share a government. Castro says that it could be done again in the Horn of Africa. The generals ask how long it will hold.'
     context:
@@ -408,7 +408,7 @@ events:
       President Carter must decide what his friendship is worth.
     inYourWorld:
       - if: { flag: somalia_kept_1977 }
-        text: 'Somalia holds the Ogaden with Soviet weapons. The front runs west of Harar.'
+        text: 'Somalia still has Moscow''s support, and holds most of the Ogaden with Soviet weapons. Without help from somebody else, Mengistu cannot win the land back.'
     context:
       whyNow: >-
         Mengistu calls himself a Marxist and has had thousands of opponents murdered. Ethiopia was one of America's closest friends in Africa until 1974. Somalia, which attacked, still has a Soviet harbour. Several
@@ -475,10 +475,7 @@ events:
       forty years there have been plans for a second one further north, through frozen ground, over seven
       mountain ranges. The leadership must decide whether to build it.
     context:
-      whyNow: >-
-        The generals want a line that nobody can cut. In the ground along it there are copper, coal and
-        iron. The planners have calculated the price and asked that it should not be read out. In Moscow the
-        congress of the youth league is meeting, with thousands of delegates.
+      whyNow: 'The generals want a line that nobody can cut. In the ground along the northern route there are copper, coal and iron. The planners have calculated the price, and it is so high that the leadership keeps it secret. In Moscow the congress of the youth league is meeting, with thousands of delegates who could be called on to volunteer.'
       actors: ['Leonid Brezhnev', 'the youth league', 'the railway ministry']
       background: >-
         In the 1930s prisoners from Stalin's camps built the first piece. In 1938 about 200,000 people were held there; how many of them died is not known exactly.
@@ -614,7 +611,7 @@ events:
       must decide.
     inYourWorld:
       - if: { flag: angola_embargo_tried }
-        text: 'In the summer Washington asked all states to send no weapons to Angola. Moscow did not say no. Since then crates have been arriving from many places, and nobody has packed them.'
+        text: 'In the summer Washington asked all states to send no weapons to Angola. Moscow did not refuse. Since then weapons have been arriving from many countries, and none of them admits to it.'
     context:
       whyNow: >-
         Zaire supports one of his rivals with troops, and South African soldiers are marching on the capital from the south. Most of the Portuguese, several hundred thousand people, have left, and with them those who could drive the trains. There is oil in the north and there are diamonds in the east.
@@ -683,10 +680,7 @@ events:
       Mohammed Daoud has put down a coup by the Afghan communists and still rules in Kabul. America's money and teachers have made him more independent of Moscow. For twenty-five years the Soviet Union has been his country's largest helper. The leadership must decide what it wants from the neighbour with whom it
       shares 2,000 kilometres of border.
     context:
-      whyNow: >-
-        Soviet engineers built Afghanistan's roads and find gas there, which flows north. In April 1977
-        Daoud told Leonid Brezhnev to his face that he would not let foreigners prescribe to him whom he
-        employs. Thousands of Afghan officers have studied in the Soviet Union. Some of them write letters.
+      whyNow: 'Soviet engineers built many of Afghanistan''s roads and found the gas that now flows north. In April 1977 Daoud told Leonid Brezhnev to his face that he would not let foreigners prescribe to him whom he employs. Thousands of Afghan officers have studied in the Soviet Union, and some of them write to Moscow to ask for help against him.'
       actors: ['Leonid Brezhnev', 'Mohammed Daoud', 'the Afghan officers']
     historiansDebate: >-
       This is a speculative variant. In real history historians argue about whether Moscow had a hand in the

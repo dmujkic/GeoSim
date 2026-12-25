@@ -11,14 +11,13 @@ events:
       China never made its great leap. It has had ten years of dull plans and full storehouses, under Liu Shaoqi and Zhou Enlai. Mao Zedong is 72, honoured everywhere and asked about nothing. Now he has written a wall newspaper. The party's leadership must decide what to do with it, and with him.
     inYourWorld:
       - if: { flag: leap_trial_1958 }
-        text: 'In 1958 two provinces were allowed to leap, and people starved there. The report has one page. Mao keeps it in his desk, and his ministers know that he does.'
+        text: 'In 1958 two provinces were allowed to try Mao''s great leap, and people starved there. The ministers know the report. It is their strongest argument against another of his campaigns, and he resents it.'
       - if: { flag: moscow_beijing_allied }
         text: Soviet engineers are still working in China, and their children go to Chinese schools. Mao's text says that they are the problem.
       - if: { flag: china_bomb_struck }
-        text: American aircraft destroyed China's nuclear sites in 1964. Mao says that this is what comes of being careful.
+        text: 'American aircraft destroyed China''s nuclear sites in 1964. Mao says that a party of cautious officials cannot protect the country.'
     context:
-      whyNow: >-
-        Students have copied the text and hung it up all over Beijing's universities. It says that the revolution has fallen asleep in the arms of accountants. Some of them have begun to wear armbands.
+      whyNow: 'Students have copied Mao''s text and hung it up all over Beijing''s universities. It says that the officials care only about their plans and have forgotten the revolution. Some students have begun to wear armbands and call for action.'
       actors: [Mao Zedong, Liu Shaoqi, Zhou Enlai, Deng Xiaoping, the students of Beijing, the army]
     historiansDebate: >-
       This is a speculative variant. In history Mao lost influence after the famine that his Great Leap had caused, and many historians see the Cultural Revolution as his way back to power. Others stress that he really feared China would go the way of Khrushchev's Russia. Without the famine he would have had less to win back.
@@ -74,19 +73,19 @@ events:
       In your world Moscow and Beijing never broke with each other. There has been no war on their border and no secret message to Washington. President Nixon believes that a quarter of mankind cannot be ignored for ever. But nobody in Beijing is waiting for his call.
     inYourWorld:
       - if: { flag: amur_towers_1969 }
-        text: 'On the Ussuri three men were shot last year. Both governments speak of a hunting accident. In the State Department somebody has underlined the word both.'
+        text: 'On the Ussuri three men were shot in the quarrel over the islands. Moscow and Beijing both called it a hunting accident. In Washington some conclude that the two want no quarrel, and others that there is one to use.'
       - if: { flag: amur_dam_1969 }
-        text: 'On the Amur 20,000 Chinese and Soviet workers are building a dam together. American satellites photograph it every week. It is growing.'
+        text: 'Chinese and Soviet workers, 20,000 of them, are building a dam on their border river together. American satellites show how fast it grows. Nothing suggests that Moscow and Beijing are drifting apart.'
       - if: { flag: amur_border_drawn }
-        text: 'Last year Moscow gave China half of the islands in their border rivers. American diplomats have asked for the new maps, and have not been given any.'
+        text: 'Moscow has given China about four hundred islands in their border rivers. The quarrel that Washington might have used has been settled, at least for now.'
       - if: { flag: moscow_beijing_allied }
-        text: The two communist giants renewed their alliance in 1960. Their maps show one red surface from the edge of Europe to the South China Sea.
+        text: 'The two communist powers renewed their alliance in 1960. Beijing has no need of America as a protector.'
       - if: { flag: sino_soviet_frost }
-        text: Moscow and Beijing have been cool to each other for ten years, and polite. It is not a quarrel that one could use.
+        text: 'Moscow and Beijing have been cool to each other for ten years, but they have never broken. Washington sees some distrust between them, and no open quarrel that it could use.'
       - if: { flag: sino_soviet_patched }
-        text: Khrushchev patched up his quarrel with Mao in 1960. It has held, as patches do, as long as nobody pulls at it.
+        text: 'Khrushchev patched up his quarrel with Mao in 1960, and the peace has held. Whether it would survive pressure from outside, nobody in Washington knows.'
       - if: { flag: china_steady }
-        text: China did without a great leap and without a cultural revolution. It is poor, orderly and self-confident, and would rather sell something than be visited.
+        text: 'China has had neither a great leap nor a cultural revolution. It is poor, but stable and self-confident. It wants to sell its goods, and sees little need for an American visit.'
     context:
       whyNow: >-
         Washington's quarrel with communism in Asia is more than twenty years old. American firms look at the size of the market. American generals look at the length of the front.

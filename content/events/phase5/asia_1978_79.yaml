@@ -10,7 +10,7 @@ events:
     summary: Communist soldiers have killed President Daoud and his family, and Nur Muhammad Taraki rules in Kabul. Should Washington recognise the new regime?
     inYourWorld:
       - if: { flag: shah_paid_kabul }
-        text: 'The Shah''s railway to Kabul was never finished. The surveyors'' posts stand in a line across the desert. The new rulers have announced that Afghanistan will need nobody''s railway.'
+        text: 'In 1973 the Shah promised Daoud a railway and a great deal of money, and only a small part ever came. The Shah''s plan to draw Kabul away from Moscow has died with Daoud, and the new rulers want nothing from Iran.'
     context:
       whyNow: >-
         On 28 April 1978 soldiers of the Khalq faction of the People's Democratic Party of Afghanistan stormed the
@@ -180,7 +180,7 @@ events:
       - if: { all: [{ flag: vietnam_lost_paracels }, { any: [{ flag: vietnam_neutral_1960 }, { flag: vietnam_sides_beijing }] }] }
         text: 'Vietnam let China keep the Paracel Islands in 1974 and went on trading with it. It has since allied itself with Moscow. In Beijing they believe all the same that Hanoi gives way when it is pushed.'
       - if: { flag: saigon_brought_out }
-        text: 'America flew two hundred thousand people out of Saigon in 1975. Hanoi suspects a spy behind every letter from California. The letters from China, it thinks, are worse.'
+        text: 'America flew two hundred thousand people out of Saigon in 1975. Hanoi suspects those who had ties to them of spying, and it suspects its Chinese minority even more. Many of them have fled to China, and Beijing is angry about it.'
       - if: { all: [{ flag: vietnam_neutral_1960 }, { not: { flag: vietnam_lost_paracels } }] }
         text: 'Vietnam kept its distance from both giants in 1960. After China seized the Paracel Islands in 1974, it turned to Moscow for protection.'
       - if: { all: [{ flag: vietnam_sides_beijing }, { not: { flag: vietnam_lost_paracels } }] }
@@ -274,17 +274,17 @@ events:
     summary: After years of talks, a strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
     inYourWorld:
       - if: { flag: twelve_ships_1975 }
-        text: 'Since 1975 each side has had only twelve warships in the Mediterranean. The admirals of both countries say that it is a disgrace, and the finance ministers that it is a model.'
+        text: 'Since 1975 each side has kept only twelve warships in the Mediterranean, and both have kept to it. Supporters of the treaty use it as proof that limits work, and admirals in both countries want to be rid of it.'
       - if: { flag: horn_peace_1978 }
-        text: 'Last year Moscow stopped a war in the Horn of Africa by turning off the ammunition for both sides. In the Senate the friends of the treaty have found a use for it.'
+        text: 'Last year Moscow stopped a war in the Horn of Africa by giving ammunition to neither side. Supporters of the treaty say in the Senate that it can act responsibly.'
       - if: { flag: angola_shared_1976 }
-        text: 'In Angola Moscow held its friends back in 1975, and three enemies formed a government. It did not last long, but Carter has it in his speech.'
+        text: 'In 1975 Moscow pressed its friends in Angola to share power with two rivals. The government lasted only two years. Carter still cites it as a sign that Moscow can hold back.'
       - if: { flag: angola_split_1976 }
-        text: 'In 1975 Moscow did not carry Castro''s soldiers to Angola. In the Senate those who are for the treaty mention it, and those who are against it ask what Moscow has carried elsewhere.'
+        text: 'In 1975 Moscow refused to transport Castro''s soldiers to Angola, though it sent weapons. Supporters of the treaty call this restraint, and its opponents point to the weapons.'
       - if: { flag: austria_divided_1955 }
-        text: 'The two leaders are to meet in divided Vienna, in a palace whose back door opens onto the other side.'
+        text: 'Vienna, where the two leaders are to meet, has been divided since 1955. Critics of the treaty ask what an agreement is worth with a power that still holds half of the city.'
       - if: { flag: missile_pause_1970s }
-        text: 'At one point in this decade America stopped building missiles, and the Soviet Union hardly built any either. The negotiators have the figures on the table. It is the only page on which nothing has been crossed out.'
+        text: 'In the seventies America stopped building missiles for a year, and the Soviet Union followed without any treaty. The negotiators can use these figures as a starting point.'
       - if: { flag: helsinki_failed }
         text: >-
           Ford put off the Helsinki summit in 1975 to bargain for more, and the Final Act was signed months late
@@ -375,19 +375,19 @@ events:
     summary: Islamic rebels are nearing Kabul, the Afghan army is mutinying, and Amin, who murdered Taraki, rules alone. Should the Soviet Army go in?
     inYourWorld:
       - if: { flag: soviet_instructors_angola }
-        text: 'In Angola four hundred instructors have become three thousand in four years. The general staff mentions it, and in the leadership nobody wants to hear the word instructors.'
+        text: 'In Angola four hundred Soviet instructors have become three thousand in four years. Those who are against sending troops warn that a small operation in Afghanistan could grow in the same way.'
       - if: { flag: siberia_with_japan }
-        text: 'Japanese banks have lent Moscow two billion dollars for its railway. The minister of finance has asked what they will say if there is a war.'
+        text: 'Japanese banks have lent Moscow two billion dollars for its railway. The minister of finance warns that they may lend no more if there is a war.'
       - if: { flag: soviet_trucks_1966 }
         text: 'Since 1966 the Soviet Union has built more trucks than any other country. The general staff has calculated that they can be in Kabul in three days.'
       - if: { flag: cotton_bought_1960 }
-        text: 'Since cotton no longer had to be grown there, tens of thousands of young men have left Central Asia for the north. The army finds it harder to get soldiers who speak the languages of the south.'
+        text: 'Since cotton no longer had to be grown there, tens of thousands of young men have left Central Asia for work in the north. The army finds it harder to raise soldiers near the border who speak the languages of Afghanistan.'
       - if: { flag: china_vietnam_border_1979 }
-        text: 'China and Vietnam settled their quarrel this autumn, in a railway carriage. In the Politburo they have noticed that China''s generals have time again to look north.'
+        text: 'China and Vietnam settled their quarrel this autumn. China''s army is no longer tied down in the south, and the Politburo has to reckon with it on the Soviet border.'
       - if: { flag: cambodia_blue_helmets }
-        text: 'This summer blue helmets landed in Cambodia, at Vietnam''s request. In the Politburo one member asks whether that would not be a way for Kabul as well. The others take it for a joke.'
+        text: 'This year UN soldiers landed in Cambodia, after Vietnam had asked for them. One member of the Politburo proposes the same for Kabul. The others do not want foreign soldiers so close to the Soviet border.'
       - if: { flag: kabul_neutral_offer }
-        text: 'In 1978 Washington offered Kabul money for staying neutral. Amin kept a copy of the letter. Moscow now has a copy of the copy, and somebody has underlined his name.'
+        text: 'In 1978 Washington offered Kabul money for staying neutral, and Amin kept a copy of the letter. Moscow has learned of it, and suspects that he might change sides.'
       - if: { flag: afghan_ties_cut }
         text: >-
           Washington closed its embassy in Kabul in 1978, and the regime has leaned on Moscow alone since. No

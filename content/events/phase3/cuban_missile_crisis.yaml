@@ -12,7 +12,7 @@ events:
       - if: { flag: checkpoint_ours_first }
         text: 'In Berlin a year ago Kennedy had his tanks roll back first. In Moscow some took it for good sense, and others for weakness. Both are looking at Cuba now.'
       - if: { flag: cuba_neighbours_asked }
-        text: 'In 1960 Washington asked the states of the Americas what to do about Castro. They remember it now. When the President needs their votes for whatever he decides, he will have them by the evening.'
+        text: 'In 1960 Washington tried to act on Cuba only together with the states of the Americas. They remember that they were asked. Kennedy can count on more of their votes now, whatever he decides.'
       - if: { flag: bay_of_pigs_cancelled }
         text: >-
           Kennedy called off the exile invasion in 1961. Moscow cannot point to an American attack on Cuba to
@@ -119,7 +119,7 @@ events:
     summary: The quarantine holds, American forces are at DEFCON 2, and a U-2 has been shot down over Cuba. How will Khrushchev end it?
     inYourWorld:
       - if: { flag: rockets_only_1957 }
-        text: 'The Soviet Union put its long rockets before its satellites. It has more of them than Washington would like, and fewer than it says.'
+        text: 'In 1957 the Soviet Union decided to build long-range rockets before satellites. It has more of them than it would otherwise have, but far fewer than America. That is one reason why Khrushchev wants missiles in Cuba.'
     context:
       whyNow: >-
         Some Soviet ships have turned back from the quarantine line; the missile sites are nearly operational.

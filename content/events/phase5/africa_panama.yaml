@@ -7,9 +7,9 @@ events:
     decider: USA
     inYourWorld:
       - if: { flag: portugal_generals_back }
-        text: 'General Spínola governs in Lisbon again, with American help. He would like to keep a part of Angola, and his officers would like to go home.'
+        text: 'General Spínola governs in Lisbon again, with American help. He would like to keep a part of Angola, but his army is tired of fighting in Africa and wants to go home.'
       - if: { flag: portugal_written_off }
-        text: 'Communists sit in the government in Lisbon, because Washington gave Portugal up in the spring. They are handing Angola''s harbours over to the MPLA, with lists and keys.'
+        text: 'Washington isolated Portugal in the spring, and Communists now govern in Lisbon. They favour the MPLA as they leave, and Washington has no influence over how Angola is handed over.'
       - if: { flag: biafra_relief_defied_lagos }
         text: Nigeria has not forgotten that Washington flew food into Biafra against its will, and Lagos warns African governments against any American role in Angola.
       - if: { flag: biafra_lagos_backed }
@@ -191,9 +191,9 @@ events:
     summary: Somalia invaded Ethiopia's Ogaden. Now a massive Soviet airlift is turning the war in Ethiopia's favour. Carter's advisers are split on how to answer.
     inYourWorld:
       - if: { flag: angola_list_bought }
-        text: 'Washington has friends in Luanda and pays for their war. In Congress they want to know, before the next one, what it will cost.'
+        text: 'In 1975 Washington helped two movements in Angola to win an election, and it has paid for their war against the third ever since. Congress asks what another such ally in Africa would cost.'
       - if: { flag: angola_voted_1975 }
-        text: 'Angola voted in 1975, with ships full of ballot boxes. In the State Department somebody asks whether one could not send some to the Horn of Africa. Nobody laughs, but nobody orders any either.'
+        text: 'In 1975 the United Nations held an election in Angola between three armed movements. Some in the State Department would like a vote on the Ogaden too. But neither Ethiopia nor Somalia has agreed to one.'
       - if: { flag: angola_embargo_tried }
         text: 'In 1975 Washington asked everyone to send no weapons to Angola, and kept a list of those who did. The same ships are now calling at the ports of Ethiopia.'
       - if: { all: [{ flag: angola_stayed_out }, { not: { flag: angola_shared_1976 } }] }

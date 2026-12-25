@@ -11,7 +11,7 @@ events:
       - if: { all: [{ flag: kim_refused_1950 }, { not: { flag: korea_partisans_1950 } }] }
         text: 'Because there was no war in Korea, Beijing tried to cross to Taiwan in 1950. The attempt failed for lack of ships. It has been building them since.'
       - if: { flag: korea_armed_1950 }
-        text: 'In Korea America has kept the fuel for its friend''s tanks since 1950. Chiang Kai-shek has heard of it, and has filled his own stores.'
+        text: 'Since 1950 America has given South Korea tanks, but so little fuel that it cannot attack the North. Chiang Kai-shek fears the same conditions, if he signs a treaty with Washington.'
       - if: { flag: china_last_aid }
         text: >-
           Because Washington poured its last aid into Chiang's armies in 1949, Beijing sees the United States

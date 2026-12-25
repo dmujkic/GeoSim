@@ -9,9 +9,9 @@ events:
     summary: Nixon expected to end the war within a year. Pressure on Hanoi and negotiation have brought no settlement. What next?
     inYourWorld:
       - if: { flag: us_cities_rebuilt }
-        text: 'America is rebuilding its burnt cities. A foreman has written to the President that he would need the men who are in Vietnam.'
+        text: 'America is spending a great deal on rebuilding its burnt cities. Every month of war takes money and men away from them, and mayors press Nixon to bring the soldiers home.'
       - if: { flag: all_bombing_ended_1968 }
-        text: 'The bombs on the North stopped in March 1968, and in Paris there has been a chair for everyone since May of that year. Hanoi has got used to both, and asks what else is on offer.'
+        text: 'The bombs on the North stopped in March 1968, and talks with all sides have been going on in Paris since May of that year. Hanoi has already got what it wanted first, and Washington has less left to offer.'
       - if: { flag: tet_escalation }
         text: >-
           Johnson sent the generals the troops they asked for after Tet, and the war widened. Nixon has
@@ -93,9 +93,9 @@ events:
     summary: Chinese and Soviet troops have fought on the Ussuri River and in Xinjiang. The world's two largest communist states are close to war.
     inYourWorld:
       - if: { flag: shelepin_led }
-        text: 'Shelepin had begun to talk with Beijing before he was overthrown. The Chinese ask with whom they are dealing now.'
+        text: 'Alexander Shelepin, who led the Soviet Union until 1967, had begun to talk with Beijing before he was overthrown. The Chinese are not sure whether his successors mean to go on.'
       - if: { flag: asked_moscow_1964 }
-        text: 'In 1964 Washington asked whether the two powers should stop China''s bomb together. The question is still in the safe in Moscow. Somebody has taken it out this week.'
+        text: 'In 1964 Washington asked whether the two powers should stop China''s bomb together, and Moscow gave no answer. The generals who want to strike now recall it, and hope that Washington would look away.'
       - if: { all: [{ flag: china_rectification }, { not: { flag: china_steady } }] }
         text: >-
           China's party kept Mao's campaign against "bourgeois elements" inside its own channels in 1966. The

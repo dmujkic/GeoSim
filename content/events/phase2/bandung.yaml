@@ -9,13 +9,13 @@ events:
     summary: Twenty-nine Asian and African governments meet in Indonesia. Nehru wants them to stand apart from both Cold War blocs.
     inYourWorld:
       - if: { flag: balkan_federation_1948 }
-        text: 'Tito founded a federation of the Balkans in 1948, and speaks for three peoples who do not all want him to. He has not been invited, and has sent a long telegram about independence.'
+        text: 'Tito founded a federation of the Balkans in 1948, and speaks for several peoples who did not all want to join. He has not been invited to Bandung, but would like to be heard as a leader outside both blocs.'
       - if: { flag: tito_sold_border }
-        text: 'Tito, who has not been invited, once closed a border for dollars and wheat. Several delegations have asked their ambassadors in Belgrade how much it was.'
+        text: 'In 1949 Tito closed the Greek border in return for American dollars and wheat. Several delegations see in him an example of how a country between the blocs can be paid by one of them, and others see a warning.'
       - if: { flag: delhi_carried_letters }
-        text: 'India carried the letters that ended the war scare of the superpowers. Nehru does not mention it, and everyone else does.'
+        text: 'India carried the messages that ended the war scare between the superpowers. That gives Nehru''s voice more weight in Bandung, and his advice to stay out of both blocs more credit.'
       - if: { flag: dutch_federal_states }
-        text: 'The federation that the Dutch had built around the Indonesian Republic joined it in one evening. Sukarno tells the story to every delegation that still has a colonial power to deal with.'
+        text: 'The federation that the Dutch had built around the Indonesian Republic voted to join the Republic. Sukarno tells delegations that still have a colonial power to deal with how the plan failed.'
       - if: { flag: india_transfer_1948 }
         text: >-
           Because Britain kept to its June 1948 deadline, India's independence came only after a slower

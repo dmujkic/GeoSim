@@ -8,18 +8,15 @@ events:
     summary: Sandinista guerrillas and the moderate opposition have formed a provisional government. Somoza, long an American ally, is losing his war. How should Washington shape what comes next?
     inYourWorld:
       - if: { flag: cuba_soviet_garrison }
-        text: 'Soviet soldiers have been in Cuba since 1962. In Washington they have looked up how far it is from there to Nicaragua.'
+        text: 'Soviet soldiers have been in Cuba since 1962. Many in Washington fear that Nicaragua could be next, if the Sandinistas win and ask Moscow for protection.'
       - if: { flag: canal_shared }
-        text: 'Panama has had half of its canal since 1977, and no date for the rest. General Torrijos is bored with committees. He is sending the rebels in Nicaragua rifles.'
+        text: 'Since 1977 Panama has shared the canal with America, without a date for the rest. General Torrijos is impatient with Washington, and is sending the rebels in Nicaragua rifles.'
       - if: { flag: chile_voted_1973 }
-        text: >-
-          Chile voted its president out, or in, in 1973, and has stayed a democracy. The opposition in Nicaragua asks why that should only be possible in cold countries.
+        text: 'In 1973 Chile settled its quarrel by a vote and has stayed a democracy. The moderate opposition in Nicaragua says that this should be possible in its country too.'
       - if: { flag: cuba_treaty_1961 }
-        text: >-
-          America has had a treaty with Castro since 1961. He sells sugar, and gives advice to rebels only in private.
+        text: 'America has had a treaty with Castro since 1961. He sells sugar to it and helps other countries'' rebels only in secret, so as not to lose the trade. Washington can put pressure on him over Nicaragua.'
       - if: { flag: cuba_vote_1961 }
-        text: >-
-          Cuba has held elections of its own kind since the sixties. The Sandinistas have asked Havana how one wins them, and what one does if one does not.
+        text: 'Since the sixties Cuba has held elections in which the government decides who may win. The Sandinistas promise elections too, and the moderates ask which kind they mean.'
       - if: { flag: chile_junta_distanced }
         text: >-
           Washington kept its distance from Chile's junta in 1973. Some Latin American governments remember it,

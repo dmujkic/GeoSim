@@ -11,10 +11,9 @@ events:
       There was no war over the Suez Canal in your world, and Nasser is one powerful neighbour among several. In Beirut there is trouble all the same. President Camille Chamoun would like a second term. The constitution does not allow it. He has asked Washington for help against his opponents, and calls them communists.
     inYourWorld:
       - if: { flag: aswan_funded }
-        text: America is paying for Nasser's dam at Aswan. In Cairo they listen when the ambassador clears his throat.
+        text: 'America is paying for Nasser''s dam at Aswan. Cairo needs the money, and so Washington can ask Nasser for a favour.'
     context:
-      whyNow: >-
-        His term ends in September. In Baghdad the king is still on his throne. Half of the country has closed its shops in protest. The American ambassador has counted the communists among the shopkeepers and has not got very far.
+      whyNow: 'His term ends in September. In Baghdad the king is still on his throne. Half of Lebanon has closed its shops in protest. The American ambassador reports that few of the president''s opponents are really communists.'
       actors: [Camille Chamoun, the opposition in Beirut and Tripoli, Dwight Eisenhower, Gamal Abdel Nasser]
     historiansDebate: >-
       This is a speculative variant. How much of the crisis came from outside, from Nasser's fame after Suez and his union with Syria, and how much from Lebanon itself, where power was shared out among the religious communities? In this world the first part is smaller. But the quarrel over a second term was Lebanon's own, and nobody can say that the officers in Baghdad would have stayed in their barracks without Suez.
@@ -73,10 +72,9 @@ events:
       - if: { flag: algeria_talks }
         text: 'Algeria was settled without a war in your world. But France''s parties wore each other out, and in the end they called de Gaulle back.'
       - if: { flag: prc_proclaimed }
-        text: In Beijing they do not like this summit at all, and say so.
+        text: 'Beijing does not want Moscow to come to terms with Washington, and says so openly. Khrushchev has to show that he gains something by it.'
     context:
-      whyNow: >-
-        Khrushchev visited America last autumn. Eisenhower has eight months left in office and would like to leave something behind. The interpreters have been told to bring spare shirts.
+      whyNow: 'Khrushchev visited America last autumn and speaks of peaceful coexistence. Eisenhower has eight months left in office and would like to leave an agreement behind.'
       actors: [Dwight Eisenhower, Nikita Khrushchev, Harold Macmillan, Charles de Gaulle]
     historiansDebate: >-
       This is a speculative variant. Would the summit of Paris have brought anything if the plane had not been shot down? Some see a lost chance for a ban on nuclear tests. The flights went on because Moscow refused all inspection, and a softer tone might not have stopped them. Others point out that the four agreed on nothing about Berlin, and that Khrushchev may have been looking for a reason to leave.
@@ -140,7 +138,7 @@ events:
       India was never divided in your world. It is governed from Delhi, but not very much: under the bargain that kept it whole, the capital has the army, foreign affairs, money and the railways, and three groups of provinces, in the west, in the east, and in the middle and south, have everything else. Now the constitution says that one language must take the place of English. Delhi has printed the question in fourteen languages, and has received answers in all of them.
     inYourWorld:
       - if: { flag: bandung_nonalignment }
-        text: At Bandung India spoke for half of mankind. Its ministers find it harder to speak for India.
+        text: 'At Bandung India spoke for the new states of Asia and Africa. At home its government cannot even agree with the provinces on a common language, and its critics abroad notice it.'
     context:
       whyNow: >-
         The date for the change is six years away, and the schools must know what to teach. In Madras people have painted over the signs at the railway stations. In Dhaka students have hung a banner across the street, and in Lahore they have hung a longer one, and ask why it should be Hindi and not Urdu.

@@ -15,13 +15,13 @@ events:
       used.
     inYourWorld:
       - if: { flag: atom_britain_confessed }
-        text: 'In 1957 Britain showed three secret bombs and was forgiven for it. Delhi has pointed out that it has shown one, and out of doors.'
+        text: 'In 1957 Britain admitted that it had built three secret bombs, had them destroyed and was forgiven. Delhi asks to be treated no worse.'
       - if: { not: { flag: india_partitioned } }
-        text: 'India was never divided. Three groups of provinces have asked who holds the key to the second device.'
+        text: 'India was never divided. Its three groups of provinces have wide powers of their own, and some of them ask who in Delhi controls the bomb.'
       - if: { flag: atom_britain_hid_it }
-        text: 'A retired inspector has published his memoirs. One chapter is about a store for furniture in Berkshire. London calls it a novel.'
+        text: 'In 1957 Britain hid the parts of three bombs in Berkshire. A retired inspector has now written about it in his memoirs, and London denies it. Delhi says that others have broken the treaty in secret.'
       - if: { flag: atom_british_key }
-        text: 'Since 1958 a British officer has guarded three atomic bombs, because London had once built three. Delhi has asked what one gets for one.'
+        text: 'Britain handed over three secret bombs in 1958 and was allowed to help guard them. Delhi has understood that a country with a bomb can bargain, and asks what it would be offered.'
     context:
       whyNow: >-
         For twenty-five years nobody has broken the great prohibition openly. India never signed the treaty,

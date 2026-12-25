@@ -19,15 +19,13 @@ events:
       - if: { flag: western_union_pact }
         text: 'America is bound to Britain, France and the Low Countries by the small pact of 1949. West Germany is not in it.'
       - if: { flag: european_bomb_1957 }
-        text: 'France, West Germany and Italy have a bomb between them. London was not asked at the time and has one of its own. Nobody has decided which of the two protects the Rhine army.'
+        text: 'France, West Germany and Italy have a bomb between them, and Britain has one of its own. Nobody has decided which of the two protects the British soldiers on the Rhine.'
       - if: { flag: two_promises_1957 }
-        text: 'Since 1958 Washington and Moscow have both guaranteed Western Europe''s borders, on a page and a half. The Treasury has read the page. It says nothing about fifty-five thousand British soldiers.'
+        text: 'Since 1958 Washington and Moscow have both guaranteed Western Europe''s borders in writing. The Treasury in London asks why fifty-five thousand British soldiers are still needed there.'
       - if: { flag: french_bomb_alone }
-        text: 'France has its own bomb, with a circle on the map. London''s officers have asked in Paris whether the Rhine army stands inside the circle. The answer was very polite.'
+        text: 'France has its own bomb and decides alone when to use it. London has asked whether it also protects the British soldiers on the Rhine, and has received no clear answer.'
     context:
-      whyNow: >-
-        In your world the British soldiers stand under no command but London's, and no American general has a say. They are there because they were there yesterday. Their wages are paid in marks, which London
-        has to buy with pounds that nobody wants.
+      whyNow: 'In your world the British soldiers stand under no command but London''s, and no treaty says how long they must stay. They are paid in marks, and London has to buy these with pounds that are losing value.'
       actors: ['Harold Wilson', 'Ludwig Erhard', 'the soldiers of the Rhine army']
     historiansDebate: >-
       Was the army on the Rhine a burden that a weak pound could not carry, or the price for being asked about Europe at all? London never quite decided, and so it stayed and shrank.
@@ -91,9 +89,9 @@ events:
       - if: { flag: landlords_came_back }
         text: 'The landlords got their land back in the north. Many of their former peasants now live in the shanty towns of P''yŏngyang and are looking for work.'
       - if: { flag: north_has_assemblies }
-        text: 'The northern provinces have had assemblies of their own since 1957. Two of them have voted against the treaty and one has asked where the steelworks will stand.'
+        text: 'The northern provinces have had assemblies of their own since 1957. Two of them have voted against the treaty, and a third supports it if the new steelworks is built there.'
       - if: { flag: north_kept_its_land }
-        text: 'The peasants of the north have kept their fields. They would like tractors, and they do not mind where these come from.'
+        text: 'The peasants of the north have kept their fields since 1957. They need tractors and fertiliser, and many of them would accept Japanese money for these.'
     context:
       whyNow: >-
         Washington would like Seoul and Tokyo to speak to each other at last. Tokyo would like to have the
@@ -168,12 +166,9 @@ events:
       that the bomb in Alsace is nobody's business. What should Washington propose?
     inYourWorld:
       - if: { flag: western_army_1966 }
-        text: 'Since 1966 Western Europe has also had one command. Nobody has told the general whether the bomb in Alsace belongs to him.'
+        text: 'Since 1966 Western Europe has also had one military command. It is not settled whether its general has any say over the bomb in Alsace. Moscow wants to know.'
     context:
-      whyNow: >-
-        The whole treaty rests on a simple list: who had the bomb before 1967 and who did not. The three in
-        Alsace had it, and they had it as three. The lawyers have been looking for a word for this for four
-        months.
+      whyNow: 'The whole treaty rests on a simple list: who had the bomb before 1967 and who did not. France, West Germany and Italy had one, but only together. For four months the lawyers have been arguing about whether that makes one nuclear power, three or none.'
       actors: ['Lyndon B. Johnson', 'Alexei Kosygin', 'Willy Brandt']
     historiansDebate: >-
       In real history the question of a German finger on the trigger held up the treaty for years.
