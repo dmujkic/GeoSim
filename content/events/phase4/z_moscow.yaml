@@ -181,6 +181,9 @@ events:
     summary: >-
       Within six days Israel has defeated the armies of Egypt, Syria and Jordan, and has destroyed or captured a large part of the Soviet weapons that Egypt and Syria had been given. President Gamal Abdel Nasser asks Moscow for new ones. The Soviet
       leaders must decide what this friend is still worth to them.
+    inYourWorld:
+      - if: { flag: cotton_bought_1960 }
+        text: 'Since 1960 the Soviet Union has got a good part of its cotton from Egypt. If Cairo falls, Moscow will be short of friends and of shirts.'
     context:
       whyNow: >-
         President Nikolai Podgorny is flying to Cairo. Egypt has lost most of its aircraft and more than ten
@@ -406,3 +409,79 @@ events:
           room. The result is in Pravda, with figures. In Prague and Warsaw it is cut out and kept.
         effects: { SUN.stability: -3, SUN.freedom: 5, POL.stability: -1 }
         setFlags: [brezhnev_leader, soviet_vote_1964]
+
+  - id: cars_1966
+    type: anchor
+    window: { from: 1966-05, to: 1966-05 }
+    location: { point: [49.35, 53.51] }
+    decider: SUN
+    title: 'A car for everyone?'
+    summary: >-
+      In the Soviet Union there is one private car for about two hundred people. Now the Italian company
+      Fiat offers to build a factory for 600,000 cars a year, for hundreds of millions of dollars. The
+      leadership must decide what the country is to do with its steel and its roads.
+    context:
+      whyNow: >-
+        Ministers have been to Turin and have been driven round a test track on the roof of a factory. The
+        generals ask why the country needs family cars when it is short of trucks. Alexei Kosygin, who is
+        responsible for the economy, thinks that people work better if there is something to buy.
+      actors: ['Alexei Kosygin', 'Vittorio Valletta of Fiat', 'people on the waiting lists']
+      background: >-
+        The country has rockets that fly to the moon, and outside the towns hardly a paved road. Nikita
+        Khrushchev found private cars wasteful and wanted hired cars for everybody. In the shops there is
+        little to buy, and people keep their money at home. On the Volga there is a town that was named
+        after Italy's Communist leader Togliatti in 1964.
+    historiansDebate: >-
+      Did the car change the Soviet Union? Some say that it gave people a place of their own for the first
+      time, with doors that close. Others point to the waiting lists, the bribes and the spare parts, from
+      which a whole second economy grew.
+    before: [kosygin_reform_1965]
+    inShort: 'In May 1966 the Soviet Union had Fiat build it a car factory in Tolyatti on the Volga. From 1970 on hundreds of thousands of cars a year were made there. People still waited for years to get one.'
+    whatHappened: >-
+      On 4 May 1966 Moscow signed the contract with Fiat. A giant factory was built in Tolyatti, and in
+      April 1970 the first cars left it, heavier than the Italian ones and with a crank for cold mornings.
+      By 1975 there were 750,000 a year. People waited for years for one, and paid several annual wages.
+      Under the name of Lada they were sold in the West as well.
+    sources:
+      - citation: 'Wikipedia, "AvtoVAZ"'
+        url: https://en.wikipedia.org/wiki/AvtoVAZ
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "VAZ-2101"'
+        url: https://en.wikipedia.org/wiki/VAZ-2101
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: sign_with_fiat
+        label: 'Sign with Fiat'
+        description: 'One giant factory with foreign machines. Who works well is to be able to buy one.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Moscow did.'
+        outcomeText: >-
+          The machines come from Turin and Detroit, and the interpreters learn swear words. A town for half
+          a million people rises out of the steppe. The first owners sleep in their cars for the first week,
+          for fear of thieves. Windscreen wipers are taken into the flat at night.
+        effects: { SUN.stability: 1 }
+        setFlags: [soviet_cars_1966]
+      - id: buses_and_metros
+        label: 'Buses and metros'
+        description: 'No private cars. For the same money every town gets trams, buses and hired cars for holidays.'
+        plausibility: speculative
+        plausibilityNote: 'Khrushchev had wanted something like this; most Soviet citizens did travel by public transport.'
+        outcomeText: >-
+          There are metros in thirty cities, and they are on time. For the holidays one can hire a car, if
+          one applies in March. Young men repair old motorcycles and dream aloud. Visitors from the West
+          photograph the empty avenues and envy them, and cannot understand why nobody is pleased.
+        effects: { SUN.economy: 1, SUN.stability: -2 }
+        setFlags: [soviet_metros_1966]
+      - id: trucks_first
+        label: 'Trucks first'
+        description: 'Half of the harvest rots because nothing can carry it. The steel goes into trucks and roads.'
+        plausibility: speculative
+        plausibilityNote: 'The ministry of agriculture and the generals argued in this direction.'
+        outcomeText: >-
+          The trucks roll, and so does the harvest. In the shops there is bread every day and meat twice a
+          week. The generals take every third truck. At the car dealer's the waiting list is nine years
+          long. It is said that people are born onto it.
+        effects: { SUN.economy: 3, SUN.military: 3, SUN.stability: -1 }
+        setFlags: [soviet_trucks_1966]

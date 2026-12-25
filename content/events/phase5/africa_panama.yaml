@@ -181,10 +181,12 @@ events:
         setFlags: [canal_shared]
 
   - id: ogaden_war
+    slot: ogaden_1978
     type: anchor
     window: { from: 1978-02, to: 1978-02 }
     location: { country: SUN, point: [42.13, 7.5] }
     decider: USA
+    requires: { flag: soviet_airlift_ethiopia }
     title: The Ogaden war
     summary: Somalia invaded Ethiopia's Ogaden. Now a massive Soviet airlift is turning the war in Ethiopia's favour. Carter's advisers are split on how to answer.
     inYourWorld:

@@ -34,7 +34,7 @@ export interface StartRequest {
           <legend>Who do you decide for?</legend>
           <label><input type="radio" name="role" [checked]="role() === null" (change)="role.set(null)" /> <strong>Every country.</strong> You make every decision, whoever really faced it.</label>
           @for (country of playable(); track country.id) {
-            <label><input type="radio" name="role" [checked]="role() === country.id" (change)="role.set(country.id)" /> <strong>{{ named(country) }}.</strong> The other countries decide for themselves. You read what they do, and can answer when it touches you.</label>
+            <label><input type="radio" name="role" [checked]="role() === country.id" (change)="role.set(country.id)" /> <strong>{{ named(country) }}.</strong> The other countries decide for themselves. You read what they do, and can answer when it touches you.{{ country.playNote ? ' ' + country.playNote : '' }}</label>
           }
           <p class="hint">This counts for a new world. A world that you continue keeps its choice.</p>
         </fieldset>

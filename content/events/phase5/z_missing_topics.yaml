@@ -179,6 +179,8 @@ events:
       Steve Biko, the best known young black leader in South Africa, has died in police custody. Last year the police shot schoolchildren in Soweto. The African states ask the Security Council for sanctions.
       President Carter must decide how far he goes.
     inYourWorld:
+      - if: { flag: angola_split_1976 }
+        text: 'South Africa''s army has been in the south of Angola since 1975 and has raised a flag there. The delegates in New York have brought a map.'
       - if: { flag: britain_stopped_arms_1960 }
         text: 'Britain stopped selling arms to South Africa in 1960. France took over the business. The Security Council would now have to stop Paris.'
       - if: { flag: britain_vetoed_1960 }

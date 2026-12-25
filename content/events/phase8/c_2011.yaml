@@ -177,6 +177,10 @@ events:
     summary: >-
       Libya has risen against Muammar Gaddafi, and he is winning. His tanks are near Benghazi, a city of 700,000 people, and he has said that there will be no mercy. France and Britain want to bomb. President Obama does not want another war. What will he do?
     inYourWorld:
+      - if: { flag: moscow_joined_libya }
+        text: 'Moscow is ready to vote for it, if Russian officers sit at the table where the targets are chosen. The Pentagon has asked what a table is.'
+      - if: { flag: moscow_vetoed_libya }
+        text: 'Moscow has vetoed the resolution. Whoever bombs now does it without the Security Council.'
       - if: { flag: libya_refused }
         text: Washington refused a deal with Gaddafi in 2003, and he kept his weapons programmes. In the Security Council somebody asks quietly what is still in the desert.
       - if: { flag: libya_prisoners_freed }
@@ -240,6 +244,11 @@ events:
           The tanks burn on the road before the city. Benghazi does not fall. The war goes on for seven months. In October Gaddafi is captured in Sirte and killed. The aircraft go home. The armed groups do not.
         effects: { LBY.stability: -25, LBY.economy: -12, LBY.freedom: 10, LBY.military: -8, relations.LBY:USA: 10, relations.SUN:USA: -8, relations.CHN:USA: -4, world.tension: 1 }
         setFlags: [libya_bombed_2011]
+        branches:
+          - if: { flag: moscow_vetoed_libya }
+            outcomeText: >-
+              There is no mandate, because Moscow has vetoed it. The aircraft fly all the same, on the request of the Arab League, as they say. The columns before Benghazi burn. In the summer the front stands still, and in August Tripoli falls. Gaddafi is caught and killed in October. Each lawyer in New York has an opinion about it.
+            effects: { relations.SUN:USA: -8, world.tension: 3 }
         setCountry: { LBY: { government: transitional council and armed groups } }
       - id: halt_and_talk
         label: Stop the tanks, and then negotiate
@@ -352,6 +361,12 @@ events:
     summary: >-
       In March boys in the Syrian town of Daraa wrote on a wall that the regime must fall, and were tortured for it. Since then hundreds of thousands have marched, and soldiers have shot at them. President Bashar al-Assad speaks of terrorists. President Obama must decide what America will say, and what it will do.
     inYourWorld:
+      - if: { flag: georgia_rebuked_2008 }
+        text: 'In 2008 Washington told a friend publicly that he had begun a war. In Damascus they wonder what it says to those who are not its friends.'
+      - if: { flag: moscow_joined_libya }
+        text: 'In Naples Russian and American officers have been choosing targets in Libya together since March. Somebody has asked whether the room is free when they have finished.'
+      - if: { flag: moscow_vetoed_libya }
+        text: 'In March Moscow vetoed the resolution on Libya. Nobody in New York is wasting paper on Syria.'
       - if: { flag: contras_boots_only }
         text: 'In 1984 America gave a rebel army boots and blankets, and no weapons. Some in the White House want to do the same for Syria. Others remember what can be done in boots.'
       - if: { flag: libya_divided_2011 }
@@ -448,6 +463,10 @@ events:
     summary: >-
       By an agreement of 2008 the last American soldier must leave Iraq by the end of this year. Washington has asked to keep some of them there. Iraq will not protect them from its courts. President Obama must decide whether to go on asking.
     inYourWorld:
+      - if: { flag: russia_open_race_2012 }
+        text: 'In Russia nine people are running for president, and nobody knows who will win. The Americans who are packing in Baghdad have the debates on, with subtitles.'
+      - if: { flag: medvedev_stayed_2012 }
+        text: 'Medvedev will stand again in Russia. In Washington they have asked who is to be telephoned in future, and have been given two numbers.'
       - if: { flag: iraq_army_kept }
         text: Iraq's army was not dissolved in 2003. It has officers who have served under three governments, and they say that they can count to thirty-one December.
       - if: { flag: iraq_early_handover }

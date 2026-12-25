@@ -163,6 +163,12 @@ events:
     title: The Helsinki bargain
     summary: After two years of talks, 35 nations are ready to sign the Final Act of the European security conference. Moscow gains recognition of its borders, and accepts human rights commitments. Should President Ford go to Helsinki and sign?
     inYourWorld:
+      - if: { flag: gulag_book_printed }
+        text: 'The Gulag Archipelago is for sale in Moscow, if one knows somebody. Brezhnev says that he has nothing to fear from a paragraph on the freedom of information. His allies ask him not to say it so loudly.'
+      - if: { flag: solzhenitsyn_imprisoned }
+        text: 'Solzhenitsyn has been in a camp since last year. Every delegation that speaks about the third basket has his photograph in its folder, and lays it on the table by accident.'
+      - if: { flag: moscow_held_back_1973 }
+        text: 'In 1973 Moscow kept still while Washington stopped the war in the Middle East. The Americans at the table have remembered it, and so have the Arabs.'
       - if: { flag: soviet_door_shut }
         text: 'The chapter on human contacts has cost the negotiators more nights than all the borders. Moscow lets nobody out, and has explained in eleven drafts why this is no contradiction.'
       - if: { flag: soviet_door_open }

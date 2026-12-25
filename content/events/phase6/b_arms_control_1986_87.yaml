@@ -8,6 +8,12 @@ events:
     title: Reykjavík
     summary: In a house in Iceland's capital, Reagan and Gorbachev are talking about getting rid of nuclear weapons altogether. One condition stands in the way. Will Reagan confine his missile defence to the laboratory?
     inYourWorld:
+      - if: { flag: old_rockets_kept_1983 }
+        text: 'In Europe the old missiles are standing where they always stood. Two have caught fire. It is the first thing on which both delegations agree.'
+      - if: { flag: europe_without_rockets_1985 }
+        text: 'Last year the old missiles in Europe were cut up under the eyes of inspectors. Both men have seen the photographs, and both have begun to like the idea.'
+      - if: { flag: missiles_after_all_1983 }
+        text: 'The new missiles in Europe have been standing for only three years, on both sides. Neither side has got used to them.'
       - if: { flag: chernobyl_help_asked }
         text: 'In April Moscow asked the West for help with the burning reactor, and got it. Gorbachev has brought the American doctor''s report on the injured. He has read it to Reagan, slowly.'
       - if: { flag: salt_ii_by_word }
@@ -96,7 +102,7 @@ events:
     window: { from: 1987-02, to: 1987-02 }
     location: { country: SUN, point: [37.62, 55.75] }
     decider: SUN
-    requires: { all: [{ flag: gorbachev_leader }, { flag: reykjavik_summit }, { not: { flag: sdi_confined } }] }
+    requires: { all: [{ flag: ss20_deployed }, { all: [{ flag: gorbachev_leader }, { flag: reykjavik_summit }, { not: { flag: sdi_confined } }] }] }
     title: Untying the package
     summary: Since Reykjavík, Moscow has insisted that missiles in Europe, strategic arms and space defence be settled together. The Politburo must decide whether to offer a separate deal on the European missiles.
     inYourWorld:

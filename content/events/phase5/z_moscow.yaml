@@ -1,0 +1,482 @@
+# 0.38.0: what Moscow decided (plan 15).
+events:
+  - id: suez_troops_1973
+    type: anchor
+    window: { from: 1973-10, to: 1973-10 }
+    location: { point: [32.55, 29.97] }
+    decider: SUN
+    requires: { flag: yom_kippur_war }
+    title: 'A letter in the night'
+    summary: >-
+      Israel's army has crossed the Suez Canal and surrounded a whole Egyptian army, although the Security
+      Council has ordered a ceasefire. President Sadat is asking Moscow and Washington to send soldiers.
+      Leonid Brezhnev must decide what the Soviet Union does for a friend who is losing.
+    context:
+      whyNow: >-
+        Brezhnev and Henry Kissinger agreed on the ceasefire in Moscow a few days ago. Since then the
+        Israelis have gone on advancing. Seven Soviet airborne divisions are on alert, and Soviet ships are
+        in the Mediterranean in large numbers. Tens of thousands of Egyptians have water for a few days.
+      actors: ['Leonid Brezhnev', 'Anwar Sadat', 'Henry Kissinger']
+      background: >-
+        On 6 October Egypt and Syria attacked in order to win back the land that Israel has occupied since
+        1967. At first they advanced. Both sides have lost thousands of men and are being supplied with
+        weapons from outside. In Moscow they had learned of the attack only shortly before.
+    historiansDebate: >-
+      Would the Soviet divisions have come? Most Russian witnesses say no, and that the letter was meant to
+      press Washington to hold Israel back. In Washington some took it seriously, and others were glad of a
+      chance to look strong. Papers that could settle it are still closed.
+    before: [yom_kippur_airlift]
+    inShort: 'In October 1973 Brezhnev threatened to send Soviet troops to Egypt, because Israel went on advancing after a ceasefire. Washington raised its nuclear alert. Moscow sent no troops, and UN soldiers separated the armies.'
+    whatHappened: >-
+      On the evening of 24 October Brezhnev wrote to Nixon that they should send troops together, and that
+      otherwise the Soviet Union would have to consider acting alone. Soviet troops were not sent. About 2,700 Israelis and between 10,000 and 16,000 Egyptians and Syrians had been
+      killed, by most estimates.
+    sources:
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume XXV, "Arab-Israeli Crisis and War, 1973"'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v25
+        accessed: 2026-12-25
+      - citation: 'National Security Archive, "The October War and U.S. Policy"'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB98/
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Yom Kippur War"'
+        url: https://en.wikipedia.org/wiki/Yom_Kippur_War
+        accessed: 2026-12-25
+    codexLinks: [leonid_brezhnev, anwar_sadat, henry_kissinger]
+    review: { status: draft }
+    options:
+      - id: together_or_alone
+        label: 'Together, or else alone'
+        description: 'Write to Nixon: soldiers from both countries. If he does not want to, we shall have to consider it by ourselves.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Brezhnev did.'
+        outcomeText: >-
+          The letter is read out over the telephone at half past nine in the evening, slowly. The last sentence but one contains the word "unilaterally". In Moscow they have argued for an hour about whether it should. In Washington lights go on.
+        effects: { relations.SUN:USA: -3, world.tension: 1 }
+        setFlags: [soviet_letter_1973]
+      - id: fly_them_in
+        label: 'Fly them in'
+        description: 'Two airborne divisions to Cairo tonight. Whoever stands between the armies decides about the ceasefire.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; the divisions were on alert.'
+        outcomeText: >-
+          Eleven thousand men land in Cairo in thirty hours. Israel does not shoot at them, except once, by
+          mistake, and 23 are dead. The surrounded army gets water. American marines land in Haifa. For a
+          week Soviet and American patrols count each other through field glasses. Then both go home, in the
+          same week, and each says that the other went first.
+        effects: { relations.SUN:USA: -14, relations.EGY:SUN: 18, relations.ISR:SUN: -8, SUN.economy: -1, world.tension: 7, world.nuclearRisk: 5 }
+        setFlags: [soviet_troops_cairo_1973]
+      - id: leave_it_to_kissinger
+        label: 'Leave it to Kissinger'
+        description: 'No letter and no threat. Whoever sold the Israelis their tanks may stop them.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; some in Moscow were tired of paying for Arab defeats.'
+        outcomeText: >-
+          Kissinger telephones Jerusalem four times, and the fourth time he is loud. The ring opens after
+          five days. By then some hundreds of the surrounded are dead of thirst and wounds. In Cairo they
+          have noticed who telephoned. Sadat has the Soviet embassy moved to a smaller building.
+        effects: { relations.SUN:USA: 9, relations.EGY:SUN: -20, relations.EGY:USA: 14, SUN.economy: 1, world.tension: -4 }
+        setFlags: [moscow_held_back_1973]
+
+  - id: solzhenitsyn_1974
+    type: anchor
+    window: { from: 1974-02, to: 1974-02 }
+    location: { point: [37.61, 55.77] }
+    decider: SUN
+    title: 'The writer'
+    summary: >-
+      Alexander Solzhenitsyn has written a history of the Soviet camps, in secret, from his own years there
+      and the accounts of 227 others. It has just appeared in Paris. The whole world is reading it, except
+      the Soviet Union. The Politburo must decide what to do with its author.
+    context:
+      whyNow: >-
+        The secret police found one copy of the manuscript, and the woman who had led them to it hanged
+        herself. Solzhenitsyn then had the book printed abroad. He lives in Moscow, receives foreign
+        journalists and has said that he is ready for anything. He won the Nobel Prize in 1970.
+      actors: ['Alexander Solzhenitsyn', 'Yuri Andropov', 'Leonid Brezhnev']
+      background: >-
+        He was an artillery officer in the war and spent eight years in camps and prisons for a remark about
+        Stalin in a letter. Millions of people went through these camps. Officially there is a sentence
+        about "violations of the law". Moscow is negotiating with the West about borders, trade and
+        missiles.
+    historiansDebate: >-
+      Did the book weaken the Soviet Union? In the West many who had believed in it stopped doing so. At
+      home it passed from hand to hand, copied on typewriters. Some Russians honour him, others hold his
+      later nationalism against him.
+    inShort: 'In February 1974 the Soviet Union arrested the writer Alexander Solzhenitsyn, who had described Stalin''s camps, and flew him out of the country. His book could appear at home only in 1989.'
+    whatHappened: >-
+      In the Politburo some wanted to send him to Siberia. Yuri Andropov, the head of the secret police, had
+      found a country that would take him. On 12 February 1974 Solzhenitsyn was arrested, deprived of his
+      citizenship and flown to West Germany the next day. He lived in America until 1994 and then returned
+      to Russia. The Gulag Archipelago was printed in the Soviet Union in 1989.
+    sources:
+      - citation: 'Wikipedia, "Aleksandr Solzhenitsyn"'
+        url: https://en.wikipedia.org/wiki/Aleksandr_Solzhenitsyn
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "The Gulag Archipelago"'
+        url: https://en.wikipedia.org/wiki/The_Gulag_Archipelago
+        accessed: 2026-12-25
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume XV, Soviet Union'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v15
+        accessed: 2026-12-25
+    codexLinks: [leonid_brezhnev, yuri_andropov]
+    review: { status: draft }
+    options:
+      - id: put_him_on_a_plane
+        label: 'Put him on an aircraft'
+        description: 'Take away his passport, and give him to the West. There he will soon be forgotten.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what the Politburo decided.'
+        outcomeText: >-
+          He is given a new suit and a fur hat, and learns only over the clouds that he is not being flown
+          to a camp. In Frankfurt a crowd is waiting. His books are taken out of the libraries at night and
+          entered in a list. The typewriters go on working.
+        effects: { relations.SUN:USA: -1, SUN.freedom: 0 }
+        setFlags: [solzhenitsyn_expelled]
+      - id: put_him_on_trial
+        label: 'Put him on trial'
+        description: 'He has broken the law, and the law is the same for everyone.'
+        plausibility: speculative
+        plausibilityNote: 'Several members of the Politburo demanded this.'
+        outcomeText: >-
+          The trial lasts for two days, and the public is chosen by lot from a list. Seven years, and five
+          of exile. In the camp the other prisoners stand up when he comes in. In Paris and Rome Communists
+          tear up their party cards. He dies there in 1979. His cell number is painted on walls in eleven
+          countries.
+        effects: { SUN.stability: 1, SUN.freedom: -2, relations.SUN:USA: -10, relations.FRA:SUN: -8, relations.DEU:SUN: -8, world.tension: 2 }
+        setFlags: [solzhenitsyn_imprisoned]
+      - id: print_it_here
+        label: 'Print it here'
+        description: 'A small edition, with a preface. Whoever has nothing to hide does not need to burn anything.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; the first edition at home came in 1989.'
+        outcomeText: >-
+          Thirty thousand copies are gone in an hour, and the price on the black market is a month's wages.
+          In the villages people recognise names. Guards and prisoners who have been neighbours for twenty
+          years no longer greet each other. Old generals write to the Central Committee. Nobody has been
+          overthrown, and hardly anyone sleeps well.
+        effects: { SUN.stability: -8, SUN.freedom: 7, relations.SUN:USA: 10, relations.DEU:SUN: 5, world.tension: -3 }
+        setFlags: [gulag_book_printed]
+
+  - id: angola_moscow_1975
+    type: anchor
+    window: { from: 1975-11, to: 1975-11 }
+    location: { point: [13.25, -8.82] }
+    decider: SUN
+    requires: { any: [{ flag: cubans_in_angola }, { flag: angola_stayed_out }] }
+    title: 'Castro has not asked'
+    summary: >-
+      Fidel Castro has sent soldiers to Angola, in old propeller aircraft and on cargo ships, and told
+      Moscow afterwards. South African troops are advancing on the capital, Luanda, where Moscow's friends
+      of the MPLA want to govern. Leonid Brezhnev must decide whether the Soviet Union gets the Cubans there
+      faster.
+    inYourWorld:
+      - if: { flag: soviet_troops_cairo_1973 }
+        text: 'In 1973 Soviet airborne troops landed in Cairo, and the world did not end. The general staff says so in every meeting about Africa.'
+    context:
+      whyNow: >-
+        Portugal hands the country over on 11 November. Three movements want it, and all of them get weapons
+        from abroad. The South Africans are there with armoured cars, and Zaire's army is in the north. For
+        Moscow this comes at a bad time: it has just signed the treaty of Helsinki and wants another one on
+        missiles.
+      actors: ['Leonid Brezhnev', 'Fidel Castro', 'Agostinho Neto']
+      background: >-
+        Moscow has supported the MPLA for years, on and off, because it did not trust its leader Agostinho
+        Neto. Cuba has had advisers there since the summer. Many Cubans have forefathers who were taken from
+        Angola as slaves. China and some African states support the other side.
+    historiansDebate: >-
+      Who was leading whom? For a long time Washington believed that Castro was fighting for Moscow. Cuban
+      papers show that he decided by himself and that the Kremlin was not pleased. For many Africans it was
+      above all the first time that South Africa's army was stopped.
+    before: [angola_1975, portugal_1975]
+    inShort: 'At the end of 1975 Cuba sent soldiers to Angola, and the Soviet Union armed and carried them. They stopped South Africa''s army and helped the MPLA to power. The civil war lasted until 2002.'
+    whatHappened: >-
+      At first Moscow helped only with weapons. From January 1976 on Soviet aircraft and ships carried
+      Cubans to Angola, about 36,000 by the spring. The South Africans withdrew, and the MPLA governed. The
+      war against UNITA lasted, with interruptions, until 2002 and killed more than half a million people.
+      In Washington the word détente went out of use.
+    sources:
+      - citation: 'Wikipedia, "Cuban intervention in Angola"'
+        url: https://en.wikipedia.org/wiki/Cuban_intervention_in_Angola
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Angolan Civil War"'
+        url: https://en.wikipedia.org/wiki/Angolan_Civil_War
+        accessed: 2026-12-25
+      - citation: 'Foreign Relations of the United States, 1969–1976, Volume XXVIII, "Angola"'
+        url: https://history.state.gov/historicaldocuments/frus1969-76v28/ch3
+        accessed: 2026-12-25
+    codexLinks: [leonid_brezhnev, fidel_castro]
+    review: { status: draft }
+    options:
+      - id: carry_the_cubans
+        label: 'Carry the Cubans'
+        description: 'Large aircraft, tanks and rocket launchers. Whoever wins in Luanda is to know who helped him.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Moscow did, after some hesitation.'
+        outcomeText: >-
+          The Cubans climb out of the aircraft in summer shirts, with their weapons in suitcases. South of
+          Luanda the rocket launchers stop the armoured cars. Neto is president, and thanks Havana first. In
+          the general staff they put a pin into a map on which there had never been one.
+        effects: { AGO.stability: 0, relations.CUB:SUN: 2, relations.SUN:USA: -2 }
+        setFlags: [cubans_in_angola, soviet_airlift_angola]
+      - id: only_weapons
+        label: 'Weapons, and no more'
+        description: 'What has been promised is delivered. Castro may see how he gets his soldiers there, and back.'
+        plausibility: speculative
+        plausibilityNote: 'Moscow kept to something like this until the end of 1975.'
+        outcomeText: >-
+          The Cubans come by ship, three weeks at sea below deck, and fewer of them. Luanda holds, just. The
+          south does not. South Africa stays there and hoists a flag that nobody recognises. Castro is not
+          on the telephone for Moscow for a month. In Washington they notice that something did not happen,
+          and do not know whom to thank.
+        effects: { AGO.stability: -6, AGO.economy: -2, relations.CUB:SUN: -14, relations.SUN:USA: 7, world.tension: -2 }
+        setFlags: [angola_split_1976]
+      - id: one_government
+        label: 'Press for one government'
+        description: 'Tell Neto that there will be tanks only for a cabinet with all three movements.'
+        plausibility: speculative
+        plausibilityNote: 'The Organisation of African Unity asked for this; Moscow had favoured it at the beginning of the year.'
+        outcomeText: >-
+          Neto calls it treason and signs in January. The three share the ministries and the diamonds, and
+          each keeps his army. Castro flies his men home with music. It holds for two years. Then there is
+          shooting in Luanda again, for a week, and at the end two are left of the three. The oil flows the
+          whole time.
+        effects: { AGO.stability: 6, AGO.economy: 4, relations.CUB:SUN: -10, relations.SUN:USA: 12, relations.CUB:USA: 5, world.tension: -5 }
+        setFlags: [angola_shared_1976]
+
+  - id: ss20_1976
+    type: anchor
+    window: { from: 1976-03, to: 1976-03 }
+    location: { point: [37.63, 55.76] }
+    decider: SUN
+    requires: { not: { flag: atom_under_control } }
+    title: 'Rockets on lorries'
+    summary: >-
+      The Soviet rockets that are aimed at Western Europe are old and stand in the open. Now there is a new
+      one. It drives through the forest on a lorry, can be fired within minutes and hits any city from
+      Lisbon to Oslo. Leonid Brezhnev must decide whether and how it is deployed.
+    context:
+      whyNow: >-
+        The army and the minister of defence, Dmitri Ustinov, call it ordinary modernisation. The treaties
+        with Washington do not mention rockets of this range. In the foreign ministry some have asked how
+        Bonn will take it. They have been told that this is not their concern.
+      actors: ['Leonid Brezhnev', 'Dmitri Ustinov', 'Andrei Gromyko']
+      background: >-
+        About five hundred of the old rockets have been standing there since the sixties. On the other side
+        there are American aircraft in Europe that can reach the Soviet Union with nuclear bombs, and the
+        rockets of Britain and France. Moscow wanted to talk about these aircraft for years, and Washington
+        refused.
+    historiansDebate: >-
+      Why did Moscow do it? Its generals said: because the old ones were old. Many in the West saw an
+      attempt to frighten Europe and separate it from America. Later Soviet diplomats called it one of the
+      most expensive mistakes of the Brezhnev years.
+    before: [salt_i]
+    inShort: 'From 1976 on the Soviet Union aimed new mobile SS-20 missiles at Western Europe. NATO answered in 1979 with the decision to set up American missiles there. In 1987 both sides agreed to scrap them all.'
+    whatHappened: >-
+      From March 1976 on the Soviet Union deployed the new rocket, called SS-20 in the West. Later models
+      carried three warheads. In October 1977 Helmut Schmidt warned of it in a speech in London. In 1979
+      NATO decided to set up American missiles in Western Europe if Moscow did not give in. Hundreds of
+      thousands demonstrated against both. In 1987 Reagan and Gorbachev agreed to scrap all of them.
+    sources:
+      - citation: 'Wikipedia, "RSD-10 Pioneer"'
+        url: https://en.wikipedia.org/wiki/RSD-10_Pioneer
+        accessed: 2026-12-25
+      - citation: 'National Security Archive, "Anatoly S. Chernyaev Diary, 1976"'
+        url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB550-Chernyaev-Diary-1976-gives-close-up-view-of-Soviet-system/
+        accessed: 2026-12-25
+    codexLinks: [leonid_brezhnev, andrei_gromyko, helmut_schmidt, inf_treaty]
+    review: { status: draft }
+    options:
+      - id: replace_quietly
+        label: 'Replace the old ones'
+        description: 'One after another, without announcing it. The West will find out from its satellites.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Moscow did.'
+        outcomeText: >-
+          The first lorries roll into the forests in the spring. The old rockets are taken away more slowly
+          than the new ones come. In Moscow nobody has to give an explanation, because nobody has asked in
+          the leadership what the explanation would be.
+        effects: { SUN.military: 1, world.nuclearRisk: 1 }
+        setFlags: [ss20_deployed]
+      - id: count_openly
+        label: 'One for one, in public'
+        description: 'For every new rocket two old ones go, and Western officers may watch.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Moscow did not allow such inspections until 1987.'
+        outcomeText: >-
+          Belgian and Dutch officers stand in a forest near Minsk and tick off a list. They are given tea.
+          There are fewer warheads than before, and they are better. In Bonn Schmidt says that fewer is a
+          good word and better a bad one. The speech that he gives about it is shorter than planned.
+        effects: { SUN.stability: -1, relations.DEU:SUN: 8, relations.SUN:USA: 5, world.tension: -4, world.nuclearRisk: -2 }
+        setFlags: [ss20_deployed, ss20_counted]
+      - id: leave_it_in_the_shed
+        label: 'Leave it in the shed'
+        description: 'Offer it for the American aircraft in Europe. As long as there are talks, none is deployed.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Moscow had failed to bring these aircraft into the talks.'
+        outcomeText: >-
+          Washington answers that aircraft are aircraft. But in Bonn, Rome and Oslo they have read the
+          offer, and ask twice a year what has become of it. The old rockets rust in the open. Ustinov does
+          not greet the foreign minister in the corridor. In eleven years a third of the aircraft go home.
+        effects: { SUN.military: -3, SUN.economy: 1, relations.DEU:SUN: 14, relations.SUN:USA: 3, relations.DEU:USA: -5, world.tension: -5, world.nuclearRisk: -4 }
+        setFlags: [ss20_held_back]
+
+  - id: horn_1977
+    type: anchor
+    window: { from: 1977-09, to: 1977-09 }
+    location: { point: [43.8, 9.35] }
+    decider: SUN
+    requires: { flag: castro_cuba }
+    title: 'Two friends at war'
+    summary: >-
+      Somalia has been Moscow's friend for years. The Soviet navy has a harbour there, and Soviet officers
+      have trained its army. Now this army has invaded Ethiopia, where a colonel named Mengistu calls
+      himself a Marxist and is asking for help. Leonid Brezhnev must decide between the two.
+    inYourWorld:
+      - if: { flag: moscow_held_back_1973 }
+        text: 'In 1973 Moscow lost Egypt because it did nothing. In the foreign ministry they count which harbours are left.'
+      - if: { flag: angola_shared_1976 }
+        text: 'In Angola Moscow once made three enemies share a government. Castro says that it could be done again in the Horn of Africa. The generals remind him how it ended.'
+    context:
+      whyNow: >-
+        The Somalis have taken nine tenths of the Ogaden and are standing before the city of Harar. In March
+        Fidel Castro tried to unite both in one federation, and failed. Ethiopia has ten times as many
+        people. American advisers have been sent home by Mengistu, and Somalia's president, Siad Barre, is
+        already looking for other friends.
+      actors: ['Leonid Brezhnev', 'Mengistu Haile Mariam', 'Siad Barre', 'Fidel Castro']
+      background: >-
+        The Ogaden belongs to Ethiopia, and Somalis live there. European powers and Ethiopia's emperors drew
+        the border at the end of the nineteenth century without asking them. In Addis Ababa thousands of
+        opponents have been murdered since the spring. The government itself calls it the Red Terror.
+    historiansDebate: >-
+      Was Ethiopia worth it? Moscow gained a large country and lost a good harbour. It helped a man whose
+      rule cost hundreds of thousands of lives. Others point out that Somalia had attacked, and that hardly
+      an African state supported it.
+    before: [angola_moscow_1975]
+    inShort: 'In 1977 Somalia attacked Ethiopia. The Soviet Union, a friend of both until then, decided for Ethiopia and saved it with weapons, advisers and Cuban soldiers. Somalia was beaten and turned to Washington.'
+    whatHappened: >-
+      Moscow decided for Ethiopia. From the end of September on aircraft and ships brought weapons worth a
+      billion dollars, 1,500 Soviet advisers and more than 12,000 Cubans. In November Siad Barre expelled
+      the Soviets. By March 1978 the Somalis had been beaten. Tens of thousands of soldiers had been killed,
+      and several hundred thousand people fled. In the Ogaden Ethiopia's army killed thousands of Somali
+      civilians in the following years.
+    sources:
+      - citation: 'Wikipedia, "Ogaden War"'
+        url: https://en.wikipedia.org/wiki/Ogaden_War
+        accessed: 2026-12-25
+      - citation: 'Foreign Relations of the United States, 1977–1980, Volume XVII, Part 1, "Horn of Africa"'
+        url: https://history.state.gov/historicaldocuments/frus1977-80v17p1/comp1
+        accessed: 2026-12-25
+    codexLinks: [leonid_brezhnev, mengistu_haile_mariam, fidel_castro]
+    review: { status: draft }
+    options:
+      - id: save_ethiopia
+        label: 'Save Ethiopia'
+        description: 'It was attacked, it is large, and it calls itself Marxist. Weapons, advisers and Cubans.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Moscow decided.'
+        outcomeText: >-
+          Every twenty minutes a transport aircraft lands in Addis Ababa. A Soviet general plans the battle,
+          and he knows the Somali officers by name, because he trained them. Siad Barre throws the advisers
+          out within a week. In the streets of Addis Ababa the shooting goes on at night.
+        effects: { relations.SUN:USA: -3, world.tension: 1 }
+        setFlags: [soviet_airlift_ethiopia]
+      - id: stay_with_somalia
+        label: 'Stay with Somalia'
+        description: 'One does not leave an old friend, and one does not give up a harbour.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; some in the navy argued for it.'
+        outcomeText: >-
+          The Somalis take Harar in October. Then the rains come, and the front stays where it is. Somalia
+          is twice as large as before and just as poor. Mengistu burns the Soviet flag and hangs up an older
+          one. In the villages of the Ogaden there is dancing, and in the Ethiopian towns there are lines of
+          refugees. The navy gets a second pier.
+        effects: { SUN.economy: -1, SUN.military: 1, relations.SUN:USA: -2, world.tension: 2 }
+        setFlags: [somalia_kept_1977]
+      - id: no_shells_for_either
+        label: 'No shells for either'
+        description: 'Whoever goes on shooting gets no more ammunition. Castro may try his federation again.'
+        plausibility: speculative
+        plausibilityNote: 'Moscow and Havana had tried to mediate until the summer.'
+        outcomeText: >-
+          It takes six weeks until both sides notice that they are running out. The front freezes in the
+          desert. They talk in Aden until the spring, about grazing land, wells and maps. The Ogaden gets a
+          government of its own that depends on both. Mengistu goes on murdering at home, and Moscow says
+          that this is another matter. The Soviet navy keeps its harbour and pays more for it.
+        effects: { SUN.stability: -1, relations.SUN:USA: 11, world.tension: -5 }
+        setFlags: [horn_peace_1978]
+
+  - id: horn_without_moscow_1978
+    slot: ogaden_1978
+    type: variant
+    window: { from: 1978-02, to: 1978-02 }
+    location: { country: USA, point: [42.8, 9.31] }
+    decider: USA
+    requires: { not: { flag: soviet_airlift_ethiopia } }
+    title: 'Colonel Mengistu changes his mind'
+    summary: >-
+      Moscow has not come to Ethiopia's aid. The war for the Ogaden stands still in the desert, and Colonel
+      Mengistu Haile Mariam, who sent the American advisers home a year ago, is asking for them back.
+      President Carter must decide what his friendship is worth.
+    inYourWorld:
+      - if: { flag: somalia_kept_1977 }
+        text: 'Somalia holds the Ogaden with Soviet weapons. The front runs just outside Harar.'
+    context:
+      whyNow: >-
+        Mengistu calls himself a Marxist and has had thousands of opponents murdered. Ethiopia was America's
+        oldest ally in Africa until 1974. Somalia, which attacked, still has a Soviet harbour. Several
+        hundred thousand people have fled in both directions.
+      actors: ['Jimmy Carter', 'Mengistu Haile Mariam', 'Siad Barre']
+    historiansDebate: >-
+      This is a speculative variant. In real history Washington and Moscow exchanged their clients in the
+      Horn of Africa within a year. Critics in both countries asked afterwards what either had gained.
+    whatHappened: >-
+      This did not happen. In history the Soviet Union saved Ethiopia with a great airlift from September
+      1977 on. Carter helped neither side with weapons at first, and later armed Somalia in return for the
+      harbour that the Soviets had left.
+    sources:
+      - citation: 'Wikipedia, "Ogaden War"'
+        url: https://en.wikipedia.org/wiki/Ogaden_War
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Ethiopia–United States relations"'
+        url: https://en.wikipedia.org/wiki/Ethiopia%E2%80%93United_States_relations
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: arm_mengistu
+        label: 'Send weapons'
+        description: 'He is a murderer, but the border is a border, and Somalia crossed it.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          The aircraft land in Addis Ababa where they used to land. The Somalis are pushed back by the
+          summer. In Congress photographs of the dead in the streets are passed around, and nobody asks who
+          took them. The word human rights does not appear in the president's speeches for some weeks.
+        effects: { USA.stability: -5, relations.SUN:USA: -6, world.tension: 2 }
+        setFlags: [mengistu_armed_by_us]
+      - id: food_for_prisoners
+        label: 'Grain for prisoners'
+        description: 'No weapons. Wheat, trade and credit, and for each shipload a list of people who are released.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          The first ship brings 20,000 tons, and 1,400 people walk out of the prisons, some of them on
+          crutches. Mengistu keeps to the letter of it and has others arrested. The front stays where it is.
+          In the relief agencies they learn how to count both, sacks and prisoners.
+        effects: { USA.stability: 1, USA.economy: -1, relations.SUN:USA: 1, world.tension: -1 }
+        setFlags: [ethiopia_lists_1978]
+      - id: stay_away_horn
+        label: 'Stay away'
+        description: 'Two dictators, one desert. Whoever takes sides there will be sorry.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          Washington sends regrets and a delegation that counts refugees. Both armies buy from dealers in
+          Brussels. The war becomes a habit, with a season for it after each harvest. In 1980 nobody can say
+          any more how it had begun, except the people who live there.
+        effects: { USA.stability: 0, relations.SUN:USA: 3, world.tension: 1 }
+        setFlags: [horn_left_alone_1978]

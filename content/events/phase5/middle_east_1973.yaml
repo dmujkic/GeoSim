@@ -33,6 +33,7 @@ events:
       The war made the Nixon administration realise that Arab frustration over the occupied territories could
       have major strategic consequences for the United States, and paved the way for Kissinger's "shuttle
       diplomacy" and the Egyptian–Israeli peace treaty of 1979.
+    ledTo: [suez_troops_1973, oil_embargo, camp_david]
     before: [six_day_war, egypt_rearmed_1967]
     inShort: 'In October 1973 Egypt and Syria attacked Israel''s forces in the Sinai and the Golan, which Israel had occupied since 1967. The Soviet Union sent weapons to Egypt and Syria, and the United States sent them to Israel. In January 1974, after a ceasefire, Egypt and Israel moved their armies apart.'
     whatHappened: >-
@@ -97,7 +98,7 @@ events:
     priority: -1
     location: { country: EGY, point: [32.3, 30.0] }
     decider: USA
-    requires: { flag: yom_kippur_airlift }
+    requires: { all: [{ flag: soviet_letter_1973 }, { flag: yom_kippur_airlift }] }
     title: Brezhnev's warning
     summary: Israel keeps advancing despite the ceasefire. Brezhnev proposes sending Soviet and American troops to Egypt, and threatens to act alone.
     context:
@@ -113,7 +114,7 @@ events:
     historiansDebate: >-
       The war did not scuttle détente, but it brought the United States closer to nuclear confrontation with
       the Soviet Union than at any time since the Cuban Missile Crisis.
-    before: [six_day_war, yom_kippur_airlift]
+    before: [suez_troops_1973, yom_kippur_airlift]
     inShort: 'Late in October 1973, as Israel advanced in spite of the ceasefire, Brezhnev threatened to send troops to Egypt, and the United States put its nuclear forces on alert. The crisis eased the same day.'
     whatHappened: >-
       The United States put its nuclear forces on worldwide alert on 25 October. The crisis eased the same day,

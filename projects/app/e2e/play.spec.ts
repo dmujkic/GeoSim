@@ -419,3 +419,18 @@ test('real content: playing as the United States, the others follow history as l
   await page.locator('.report-actions').getByRole('button', { name: 'Start screen' }).click();
   await expect(page.locator('.save-name').first()).toContainText('as the United States');
 });
+
+test('real content: playing as the Soviet Union, only Moscow decides, and Washington follows history as long as the player does', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.goto('/');
+  await showHistoricalOption(page);
+  await page.getByRole('radio', { name: /The Soviet Union/ }).check();
+  await page.getByRole('button', { name: /^Begin in / }).click();
+  // Washington decides twice before Moscow's first decision.
+  await expect(page.getByRole('heading', { name: 'Meanwhile in the world' })).toBeVisible();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await expect(page.locator('app-event-window .decider')).toContainText('Soviet Union');
+  await followHistoryToReport(page);
+  await page.locator('.report-actions').getByRole('button', { name: 'Start screen' }).click();
+  await expect(page.locator('.save-name').first()).toContainText('as the Soviet Union');
+});

@@ -81,4 +81,14 @@ describe('StartScreen', () => {
     button('Begin in September 1945')!.click();
     expect(starts).toEqual([{ phaseId: 1, mode: 'historical', role: 'USA' }]);
   });
+
+  it('says what a player should know before choosing a country', async () => {
+    const { fixture, el } = await setup();
+    fixture.componentRef.setInput('countries', [{ id: 'USA', name: 'United States', playable: true }, { id: 'SUN', name: 'Soviet Union', playable: true, playNote: 'If the Union ends in your world, you go on as Russia.' }]);
+    await fixture.whenStable();
+    const labels = [...el.querySelectorAll('.role label')].map((l) => l.textContent);
+    expect(labels).toHaveLength(3);
+    expect(labels[1]).not.toContain('Russia');
+    expect(labels[2]).toContain('you go on as Russia');
+  });
 });

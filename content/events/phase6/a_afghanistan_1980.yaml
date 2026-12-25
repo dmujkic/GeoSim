@@ -8,6 +8,8 @@ events:
     title: The answer to Afghanistan
     summary: Soviet troops have overrun Afghanistan. Carter wants Moscow's adventure to be painful and brief. Should he cut off the grain the Soviet Union has ordered from American farmers?
     inYourWorld:
+      - if: { flag: ss20_held_back }
+        text: 'Moscow kept its new rockets for Europe in the shed. In Bonn and Rome they say that one should not forget this now, and in Washington they ask what a shed has to do with Kabul.'
       - if: { flag: salt_ii_held }
         text: >-
           Carter held off signing the strategic arms treaty in 1979, so there is no treaty in the Senate to

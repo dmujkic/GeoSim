@@ -108,6 +108,8 @@ events:
     title: Poland on the edge
     summary: Solidarity has millions of members, the economy is collapsing, and Moscow has pressed for more than a year for a crackdown. General Jaruzelski must choose.
     inYourWorld:
+      - if: { flag: ss20_held_back }
+        text: 'There are no new rockets in Eastern Europe, neither in the forests nor on the posters. The marchers in Bonn have turned to Poland.'
       - if: { flag: helsinki_office_1975 }
         text: 'An office in Washington has counted the broken promises of Helsinki since 1975. It has a drawer for Poland, and it is a large one. The general''s lawyers have asked for a copy of the index.'
       - if: { flag: grain_sales_kept }

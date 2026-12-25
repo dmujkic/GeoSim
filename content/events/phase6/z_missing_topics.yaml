@@ -93,6 +93,13 @@ events:
       In the north of Ethiopia hundreds of thousands are starving, and a BBC film from the camp at Korem has
       shown it to Britain. The government in Addis Ababa is at war with rebels in the same hills. Margaret
       Thatcher must decide how help is to get there.
+    inYourWorld:
+      - if: { flag: horn_left_alone_1978 }
+        text: 'The war for the Ogaden never ended, because nobody outside cared for it. The army that is needed there eats before the hungry do.'
+      - if: { flag: ethiopia_lists_1978 }
+        text: 'Since 1978 American grain has come to Ethiopia in return for prisoners. The lists are getting shorter, and the ships were never enough for a famine.'
+      - if: { flag: mengistu_armed_by_us }
+        text: 'Mengistu''s army has had American weapons since 1978. In London they are asking why Washington does not see to the roads.'
     context:
       whyNow: >-
         Since the broadcast the relief agencies have been flooded with calls and donations.
@@ -102,7 +109,7 @@ events:
       background: >-
         The rains have failed for several years. But the war is starving people as well: the army burns
         fields and bombs markets, and the rebels attack transports. Mengistu Haile Mariam, a Marxist
-        officer, has ruled since the seventies and gets his weapons from Moscow. He has just celebrated ten
+        officer, has ruled since the seventies. He has just celebrated ten
         years of the revolution.
     historiansDebate: >-
       Did the aid save lives or prolong the war? Both, many say. It fed millions. The army also used it: it
@@ -131,7 +138,7 @@ events:
         plausibility: real
         plausibilityNote: 'This is broadly what Britain did; a smaller part went through private agencies, also into the rebels'' regions.'
         outcomeText: >-
-          The transport planes land on a runway of gravel, between Soviet helicopters. Millions are fed.
+          The transport planes land on a runway of gravel, between military helicopters. Millions are fed.
           Where the rebels rule, much less arrives. In some places the army stands beside the sacks with
           lorries, and whoever comes for food is driven to the south. Tens of thousands die of these resettlements. For hundreds of thousands the food comes too late.
         effects: { GBR.stability: 1, world.tension: 0 }

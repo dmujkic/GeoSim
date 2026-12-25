@@ -1,0 +1,71 @@
+# 0.38.0: worlds in which Moscow decided otherwise (plan 15).
+events:
+  - id: quiet_autumn_1983
+    slot: euromissiles_1983
+    type: variant
+    window: { from: 1983-11, to: 1983-11 }
+    location: { country: DEU, point: [7.1, 50.73] }
+    decider: DEU
+    requires: { all: [{ flag: ss20_held_back }, { not: { flag: atom_under_control } }, { flag: germany_divided }] }
+    title: 'An autumn without rockets'
+    summary: >-
+      Moscow never aimed its new rockets at Western Europe, and so no American ones have come either. The
+      old ones on both sides are rusting. In Washington President Reagan wants to replace his, new against
+      old, now. Chancellor Helmut Kohl must decide whether West Germany is ready for it.
+    context:
+      whyNow: >-
+        The offer of 1976 still stands: Moscow will not deploy its new rocket as long as there are talks
+        about American aircraft. The talks have been going on for seven years, and nobody can name a result.
+        Relations between the great powers are as bad as they have been for a long time.
+      actors: ['Helmut Kohl', 'Ronald Reagan', 'Yuri Andropov']
+    historiansDebate: >-
+      This is a speculative variant. In real history historians argue about whether the American missiles of
+      1983 brought Moscow to the table or nearly brought about a war. In a world without them neither could
+      be shown.
+    whatHappened: >-
+      This did not happen. The Soviet Union deployed several hundred SS-20 missiles from 1976 on. In
+      November 1983 the Bundestag voted for American missiles in West Germany, while hundreds of thousands
+      demonstrated. In 1987 both sides agreed to scrap them.
+    sources:
+      - citation: 'Wikipedia, "RSD-10 Pioneer"'
+        url: https://en.wikipedia.org/wiki/RSD-10_Pioneer
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "NATO Double-Track Decision"'
+        url: https://en.wikipedia.org/wiki/NATO_Double-Track_Decision
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: take_the_new_ones
+        label: 'Take the new ones'
+        description: 'An ally does not say no when Washington asks. It is only replacement.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          The first Pershings arrive in the winter, in crates. Moscow opens the shed the same week. By the
+          summer both sides have what they had done without for seven years. In front of the gates people
+          sit in the rain with candles. Kohl says that he is certain, and does not say of what.
+        effects: { DEU.stability: -4, relations.DEU:USA: 8, relations.DEU:SUN: -14, relations.SUN:USA: -8, world.tension: 6, world.nuclearRisk: 5 }
+        setFlags: [missiles_after_all_1983, euromissiles_deployed]
+      - id: make_it_a_treaty
+        label: 'Make a treaty of it'
+        description: 'Nothing new on either side, and the old ones go. In writing, with inspectors.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          Kohl flies to Moscow, where the leader is ill and receives him in bed, and then to Washington,
+          where he is received coolly. It takes until 1985. Then three hundred old rockets are cut up on
+          each side. The generals of both alliances say in almost the same words that they have been left
+          out in the rain.
+        effects: { DEU.stability: 2, relations.DEU:USA: -6, relations.DEU:SUN: 12, relations.SUN:USA: 5, world.tension: -6, world.nuclearRisk: -5 }
+        setFlags: [europe_without_rockets_1985]
+      - id: leave_as_it_is
+        label: 'Leave everything as it is'
+        description: 'No new ones, and no paper either. What holds should not be touched.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          Nothing happens, and this is celebrated by nobody. In the spring one of the old rockets catches
+          fire in its shed in Swabia, and three soldiers are dead. In the Soviet Union something of the same
+          kind happens, and it becomes known in 1990. The talks enter their eighth year.
+        effects: { DEU.stability: 0, relations.DEU:USA: -2, relations.DEU:SUN: 3, world.nuclearRisk: 1 }
+        setFlags: [old_rockets_kept_1983]

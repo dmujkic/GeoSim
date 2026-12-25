@@ -109,6 +109,10 @@ events:
       Eighteen American soldiers and hundreds of Somalis have died in one battle in Mogadishu. The pictures are on every screen.
       President Clinton must decide whether to stay in Somalia.
     inYourWorld:
+      - if: { flag: horn_peace_1978 }
+        text: 'In 1978 a war between Somalia and Ethiopia was ended at a table in Aden, because both had run out of shells. Somebody at the UN has asked who sells them now.'
+      - if: { flag: somalia_kept_1977 }
+        text: 'In 1977 Somalia conquered the Ogaden with Soviet weapons, and has not been able to pay for it since. The weapons on the streets of Mogadishu are of the same age.'
       - if: { flag: panama_neighbours_1990 }
         text: 'In 1990 Panama''s neighbours settled the matter of a general without American soldiers. In Congress they ask where Somalia''s neighbours are.'
       - if: { flag: ethiopia_fed_both_1984 }
