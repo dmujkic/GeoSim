@@ -163,7 +163,7 @@ events:
         description: 'Move the embassy, and leave American officials in Taiwan under an American flag.'
         plausibility: speculative
         plausibilityNote: 'Speculative; in history Beijing accepted only an unofficial institute.'
-        outcomeText: 'Beijing says that the flag must go. For eleven months the two governments argue about it. In the end the office stays and the flag hangs inside, in the corridor, where nobody sees it from the street. Beijing sends its ambassador a year late, and he raises the matter at every meeting. Taiwan feels a little safer.'
+        outcomeText: 'Beijing says that the flag must go. For eleven months the two governments argue about it. In the end the office stays and the flag hangs inside, in the corridor, where nobody sees it from the street. Beijing sends its ambassador a year late, and he raises the matter at every meeting. Taiwan has lost the embassy, and has kept an official tie to Washington.'
         effects: { relations.CHN:USA: 14, relations.TWN:USA: -6, relations.SUN:USA: -2, TWN.stability: -2 }
         setFlags: [flag_in_the_corridor, us_china_relations]
 

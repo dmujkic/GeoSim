@@ -297,7 +297,7 @@ events:
         description: 'Do it in public, and let Western officers watch.'
         plausibility: speculative
         plausibilityNote: 'Speculative; Moscow did not allow such inspections until 1987.'
-        outcomeText: 'Belgian and Dutch officers stand in a forest near Minsk and tick off a list. There are fewer warheads than before, but the new missiles are faster and hit more accurately. In Bonn Schmidt welcomes the smaller number and warns of the better weapon. Without a secret to reveal, he finds it harder to win support for new American missiles.'
+        outcomeText: 'Belgian and Dutch officers stand in a forest near Minsk and tick off a list. There are fewer missiles than before, but the new ones are faster and hit more accurately. In Bonn Schmidt welcomes the smaller number and warns of the better weapon. Without a secret to reveal, he finds it harder to win support for new American missiles.'
         effects: { SUN.stability: -1, relations.DEU:SUN: 8, relations.SUN:USA: 5, world.tension: -4, world.nuclearRisk: -2 }
         setFlags: [ss20_deployed, ss20_counted]
       - id: leave_it_in_the_shed
