@@ -8,6 +8,10 @@ events:
     title: Closing the border in Berlin
     summary: East Germans keep leaving through West Berlin. Ulbricht wants to close the city. Will Khrushchev let him?
     inYourWorld:
+      - if: { flag: berlin_free_city_1948 }
+        text: 'Berlin has had one mayor and one currency since 1948. It also has a hole through which a country is running out.'
+      - if: { flag: berlin_shop_window_1948 }
+        text: 'For thirteen years West Berlin has been a shop window. Two and a half million people have looked into it and not gone home again.'
       - if: { flag: soviet_missile_drive_1961 }
         text: 'Khrushchev answered the loss of Cuba with a crash programme of armament. Money is short, and he wants no costly showdown in Berlin before it is finished.'
       - if: { flag: soviet_berlin_pressure_1961 }

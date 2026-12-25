@@ -1,11 +1,16 @@
 events:
   - id: tito_stalin_split
+    slot: tito_1948
     type: anchor
     window: { from: 1948-06, to: 1948-06 }
     location: { country: YUG, point: [20.46, 44.8] }
     decider: YUG
+    requires: { flag: tito_charged }
     title: Stalin turns on Tito
     summary: Moscow has summoned Yugoslavia's communists to answer charges before the Cominform. Tito must decide whether to submit.
+    inYourWorld:
+      - if: { flag: tito_threatened }
+        text: 'In March thirty divisions stood at the border for three days. They have not gone far. Tito''s generals sleep in their boots.'
     context:
       whyNow: >-
         Yugoslavia's communists had won power by their own partisan war and pursued their own goals in the
@@ -22,7 +27,7 @@ events:
       Both sides presented the conflict as an ideological dispute, partly to avoid the impression of a power
       struggle inside the Eastern Bloc. Historians see it as just as much a geopolitical struggle over the
       Balkans, involving Albania, Bulgaria and the Greek insurgency.
-    before: [marshall_plan]
+    before: [tito_charged_1948]
     inShort: 'In June 1948 Tito defied Stalin, and Yugoslavia was cast out of the Soviet bloc. It turned to the United States for help, and imprisoned suspected supporters of Stalin.'
     whatHappened: >-
       The Yugoslav party refused to attend. On 28 June 1948 the Cominform published a resolution condemning it,

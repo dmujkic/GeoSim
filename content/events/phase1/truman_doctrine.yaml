@@ -6,6 +6,9 @@ events:
     decider: USA
     title: Britain pulls out of Greece
     summary: Britain can no longer pay to support Greece against a communist insurgency. Will the United States take over?
+    inYourWorld:
+      - if: { flag: soviets_left_iran }
+        text: 'Last year Soviet troops left Iran on the agreed day. In Congress they ask what has happened since then that the world must be saved this week.'
     context:
       whyNow: >-
         The British government told Washington that from 31 March it would stop its military

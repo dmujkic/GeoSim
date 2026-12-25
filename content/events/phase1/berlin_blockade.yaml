@@ -5,7 +5,7 @@ events:
     window: { from: 1948-06, to: 1948-07 }
     location: { country: DEU, point: [13.4, 52.5] }
     decider: USA
-    requires: { flag: occupation_zones }
+    requires: { all: [{ flag: berlin_roads_closed }, { flag: occupation_zones }] }
     title: Berlin Blockade
     summary: The Soviet Union has cut all road, rail and canal access to West Berlin.
     context:
@@ -26,7 +26,7 @@ events:
       state, or to force the Western powers out of Berlin. Clay put the chance that a convoy would lead to
       conventional war at about 25 per cent; Truman thought that too high. The United States also sent B-29
       bombers capable of carrying nuclear weapons to Britain.
-    before: [germany_policy, marshall_plan, czech_coup]
+    before: [berlin_road_1948, marshall_plan, czech_coup]
     inShort: 'In June 1948 the Soviet Union cut all land and water routes to West Berlin. American and British aircraft supplied the city until Stalin lifted the blockade in May 1949.'
     whatHappened: >-
       Rejecting both force and withdrawal, the United States and Britain began an airlift on 26 and 28 June.

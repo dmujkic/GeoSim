@@ -7,6 +7,12 @@ events:
     title: Iran nationalises its oil
     summary: Iran's parliament has nationalised the Anglo-Iranian Oil Company, Britain's largest overseas asset. How should London respond?
     inYourWorld:
+      - if: { flag: iran_oil_shared_1946 }
+        text: 'In the north Moscow has been paying Iran more for its oil since 1946 than London pays in the south. Everybody in Abadan knows the figure.'
+      - if: { flag: iran_provinces_1946 }
+        text: 'Since 1946 Iran''s provinces have had councils of their own. The one with the oil has just written to London itself.'
+      - if: { flag: tabriz_retaken_1946 }
+        text: 'In 1946 Iran''s army took back the north by force, and the Shah rode in on a white horse. He would like to have the south on his side now, and the oil workers remember the pictures.'
       - if: { flag: iran_soviet_sphere }
         text: 'The north of Iran has stood under Soviet protection since 1946. The oil lies in the south.'
       - if: { any: [{ flag: sterling_devalued }, { flag: sterling_defended }] }

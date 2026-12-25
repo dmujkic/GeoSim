@@ -8,6 +8,8 @@ events:
     title: Crisis in Prague
     summary: Twelve non-communist ministers have resigned, expecting the Communists to give way. Communist leader Klement Gottwald must decide how to answer.
     inYourWorld:
+      - if: { flag: poland_voted_freely }
+        text: 'In Warsaw a government that was really elected is in office, with Communists in the police. Prague looks across the border and sees itself.'
       - if: { flag: marshall_soviet_join }
         text: >-
           With the Soviet Union inside the Marshall Plan in your world, American aid is starting to reach

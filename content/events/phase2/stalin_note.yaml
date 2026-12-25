@@ -7,6 +7,10 @@ events:
     title: The Stalin Note
     summary: Stalin offers a reunited, neutral Germany. Is it a real chance for unity, or a trap to stop West German rearmament?
     inYourWorld:
+      - if: { flag: kim_refused_1950 }
+        text: 'In 1950 Stalin held Kim Il Sung back from a war. The diplomats who believe in this offer mention it first.'
+      - if: { flag: germany_offer_1948 }
+        text: 'Stalin has made this offer before, in the summer of 1948. This time there is a map with it.'
       - if: { flag: germany_neutral_talks }
         text: >-
           Washington itself sought a neutral, united Germany in 1946. Those talks went nowhere, but Stalin's

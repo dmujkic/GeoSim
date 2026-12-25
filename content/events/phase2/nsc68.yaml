@@ -7,6 +7,10 @@ events:
     title: NSC-68
     summary: The State Department's planners say the Soviet threat demands a massive military build-up. Should Truman adopt their programme?
     inYourWorld:
+      - if: { flag: atomic_line_1949 }
+        text: 'Last autumn the president drew a line from Norway to Japan. The planners have calculated what it costs.'
+      - if: { flag: america_raced_alone_1949 }
+        text: 'Nobody else has the bomb yet, and America is already building the next one. The planners ask for more all the same.'
       - if: { flag: atom_under_control }
         text: 'The American bombs have been taken apart. The planners write that this leaves the divisions to be compared, and that Moscow has more of them.'
       - if: { flag: atom_treaty_broken }

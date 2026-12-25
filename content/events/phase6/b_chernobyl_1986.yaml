@@ -7,6 +7,8 @@ events:
     title: Chernobyl
     summary: A reactor has exploded at the Chernobyl nuclear power plant in Soviet Ukraine, and radiation alarms are ringing in Sweden. What should Moscow tell its people and the world?
     inYourWorld:
+      - if: { flag: soviet_computers_1965 }
+        text: 'The computers of the planning network have shown since half past one in the morning that a reactor is no longer delivering. Four hundred offices know it. All of them are waiting for somebody else to say it.'
       - if: { flag: bhopal_trial_1985 }
         text: 'India has just shown in court, valve by valve, how a disaster comes about. Soviet engineers have read the record. Their ministers have been told that it concerns capitalism.'
       - if: { flag: bhopal_settled_1985 }

@@ -7,6 +7,8 @@ events:
     title: The Gdańsk strikes
     summary: Shipyard workers in Gdańsk and Szczecin are on strike and demand unions free of party control. Poland's leaders meet to decide whether to sign or to crush them.
     inYourWorld:
+      - if: { flag: poland_voted_freely }
+        text: 'In 1947 Poland once elected a government freely. It lasted two years. In the shipyard somebody has hung up a copy of the results, with the figures by district.'
       - if: { flag: bloc_on_credit_1970s }
         text: 'Moscow let its allies buy on credit in the West. Now the interest is due, and the oranges are gone. The shipyard workers have been told that everybody must save.'
       - if: { flag: poland_kept_marshal }

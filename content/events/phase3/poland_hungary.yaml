@@ -5,9 +5,14 @@ events:
     location: { country: POL, point: [21.01, 52.23] }
     decider: SUN
     requires: { flag: secret_speech }
+    regardless: [tito_split]
     title: Gomułka returns
     summary: Polish communists want Władysław Gomułka as their leader, against Moscow's wishes. Soviet troops are on the move.
     inYourWorld:
+      - if: { flag: tito_left_alone }
+        text: 'Since Stalin let Tito have his way in 1948 there has been a word for it in Warsaw: the Yugoslav holiday. Gomułka would like one.'
+      - if: { flag: polish_peasants_in_office }
+        text: 'Poland''s farmers kept their land, because Stalin shared the government with their party for two years after 1947. There is less anger in the villages than elsewhere, and more memory.'
       - if: { flag: bloc_minutes_1956 }
         text: 'Earlier this year Moscow asked its allies what they wanted. The Poles had said then that they wanted Gomułka. It stands in the minutes, on page 212.'
       - if: { flag: stalin_denounced_openly }
@@ -33,7 +38,7 @@ events:
       Some social scientists call it the Polish October Revolution: less dramatic than the Hungarian
       Revolution, it may have had an even deeper effect on the Eastern Bloc and on Moscow's relations with its
       satellites.
-    before: [secret_speech]
+    before: [secret_speech, poland_vote_1947]
     inShort: 'In October 1956 Poland''s communists made Władysław Gomułka their leader against Moscow''s wishes. Khrushchev gave way, and Poland gained some freedom of its own.'
     whatHappened: >-
       The negotiations during the party plenum of 19–21 October were tense. The Soviets compromised: Gomułka was confirmed as First
@@ -96,6 +101,16 @@ events:
     title: Revolution in Hungary
     summary: Imre Nagy's new government has declared Hungary's withdrawal from the Warsaw Pact. Should Moscow crush the revolution?
     inYourWorld:
+      - if: { flag: yugoslavia_built_1948 }
+        text: 'Yugoslavia has been trading with both sides since 1948, and in Budapest they know what shoes cost there.'
+      - if: { flag: austria_waited_1955 }
+        text: 'Austria is still occupied, because Moscow is waiting for something from the Germans. The refugees at the bridge do not know into whose zone they are running.'
+      - if: { flag: austria_divided_1955 }
+        text: 'The Red Army never left Vienna. It has a shorter way to Budapest from there, and Hungarians who want to flee have a longer one.'
+      - if: { flag: tito_threatened }
+        text: 'In 1948 thirty divisions stood at Yugoslavia''s border, and Tito did not give way. In Budapest everybody knows the story. They have no mountains.'
+      - if: { flag: tito_left_alone }
+        text: 'Belgrade has been stubborn since 1948 and is still in the family. In Budapest they ask why this should not be possible for them.'
       - if: { flag: czech_shared_police }
         text: 'In Prague the Communists gave up the police in 1948 and have governed with others ever since. In Budapest the students say that they would like to be asked, too.'
       - if: { flag: poland_invaded }

@@ -92,6 +92,37 @@ describe('the real content', () => {
     }
   });
 
+  it("lets the answers to Moscow's moves come only if Moscow made them, and has another event if not", async () => {
+    const { bundle } = await loadContent(root('content'));
+    const content = bundle as ContentBundle;
+    const met = (phase: number, choices: Record<string, string>) => {
+      let world = createWorld(content, phase);
+      const ids: string[] = [];
+      for (let next = findNextEvent(world, content); next; next = findNextEvent(world, content)) {
+        const { event } = next;
+        ids.push(event.id);
+        const id = choices[event.id] ?? (event.options.find((o) => o.historical) ?? event.options.find((o) => optionAvailable(next!.world, o))!).id;
+        world = choose(next.world, event, id);
+      }
+      return ids;
+    };
+    for (const [phase, move, option, answer, instead] of [
+      [1, 'soviet_troops_iran_1946', 'leave_on_time', 'iran_crisis', 'iran_alone_1946'],
+      [1, 'tito_charged_1948', 'swallow_it', 'tito_stalin_split', 'tito_unpunished_1948'],
+      [1, 'berlin_road_1948', 'change_the_money', 'berlin_blockade', 'berlin_two_moneys_1948'],
+      [1, 'stalin_bomb_1946', 'bread_first', 'soviet_bomb', 'monopoly_1949'],
+      [2, 'kim_request_1950', 'refuse_again', 'korean_war', 'korea_quiet_1950'],
+    ] as const) {
+      const history = met(phase, {});
+      expect(history.indexOf(move)).toBeGreaterThanOrEqual(0);
+      expect(history.indexOf(answer)).toBeGreaterThan(history.indexOf(move));
+      expect(history).not.toContain(instead);
+      const other = met(phase, { [move]: option });
+      expect(other).not.toContain(answer);
+      expect(other.indexOf(instead)).toBeGreaterThan(other.indexOf(move));
+    }
+  });
+
   it('lives: whole games meet every kind of event that can happen to any country, and history meets none', async () => {
     const { bundle } = await loadContent(root('content'));
     // The rarest kind comes up in about one random game in six, so it takes this many to meet all of them.

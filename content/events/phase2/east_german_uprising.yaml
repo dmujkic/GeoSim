@@ -7,6 +7,9 @@ events:
     requires: { flag: germany_divided }
     title: Uprising in East Germany
     summary: Workers in East Berlin have struck against higher work norms, and protests are spreading across East Germany. Moscow must decide how to respond.
+    inYourWorld:
+      - if: { flag: germany_offer_1948 }
+        text: 'Since 1948 there have been posters in Germany saying that all armies should leave. The workers in East Berlin have brought some of the old ones with them.'
     context:
       whyNow: >-
         On 16 June 1953 workers in East Berlin rose in protest against demands for higher productivity. Within

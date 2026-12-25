@@ -41,8 +41,6 @@ events:
           The treaty is signed in October and fits on five pages. The tests go on under the desert, where they rattle the crockery of Las Vegas. In St. Louis the teeth become cleaner from year to year. The laboratory sends each child a badge.
         effects: { world.nuclearRisk: -4, world.tension: -3, relations.SUN:USA: 8 }
         setFlags: [test_ban_treaty]
-        later:
-          - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
       - id: ban_them_all
         label: End them altogether
         description: Ban every test, and let Moscow have as few inspections as it wants, if it is not none.
@@ -52,8 +50,6 @@ events:
           Moscow offers three inspections a year, and Washington had wanted seven. Five would have been the answer, but no one says the number first. The mothers are asked to be patient. They come back every Friday.
         effects: { world.nuclearRisk: 1, relations.SUN:USA: -2, USA.stability: -2 }
         setFlags: [test_ban_stalled]
-        later:
-          - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
       - id: receive_the_mothers
         label: Receive the mothers
         description: Ask them in, listen to the figures, and stop the tests in the air on your own. Then wait for Moscow.
@@ -63,8 +59,6 @@ events:
           They stay for two hours, and one of the prams leaves tracks on the carpet. The president promises to go first. For ten weeks nothing comes from Moscow. Then the evening news there shows a woman in Minsk with a milk tooth in the palm of her hand. The treaty is signed before Christmas.
         effects: { world.nuclearRisk: -4, world.tension: -3, relations.SUN:USA: 8, USA.stability: 1 }
         setFlags: [test_ban_treaty, mothers_received_1963]
-        later:
-          - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
 
   - id: one_india_1971
     slot: bengal_1971
@@ -254,8 +248,6 @@ events:
           The Senate debates for three weeks whether an earthquake can be trusted. Then it agrees. In both countries there are people who have built bombs all their lives and are now given clocks. The inspectors order warmer boots, because it is going to take longer.
         effects: { world.nuclearRisk: -5, world.tension: -3, relations.SUN:USA: 8 }
         setFlags: [test_ban_treaty, tests_ended_for_good]
-        later:
-          - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
       - id: underground_only
         label: Allow them under the ground
         description: Keep the air clean, send the inspectors home, and let the laboratories have their desert.
@@ -265,8 +257,6 @@ events:
           The air stays clean. Under the desert of Nevada the first bomb goes off in the autumn, and in Las Vegas the glasses ring. The inspectors go home and send each other postcards. The lists of the generals have become no shorter.
         effects: { world.nuclearRisk: 1, relations.SUN:USA: 2 }
         setFlags: [test_ban_treaty]
-        later:
-          - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
       - id: let_it_lapse
         label: Let it lapse
         description: Say that Moscow will break it anyway, and be the first.
@@ -276,5 +266,3 @@ events:
           The first explosion turns the evening sky over the Pacific green. Moscow answers with a larger one nine days later. In the spring the milk in Minnesota is measured, and the figure is not published. A newspaper publishes it.
         effects: { world.nuclearRisk: 7, world.tension: 5, relations.SUN:USA: -12, USA.stability: -2 }
         setFlags: [tests_resumed_1963]
-        later:
-          - { in: 15m, clearFlags: [khrushchev_leader], setFlags: [brezhnev_leader] }
