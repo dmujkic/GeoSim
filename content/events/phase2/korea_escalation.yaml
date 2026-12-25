@@ -138,7 +138,7 @@ events:
           into a long, bloody struggle.
         effects: { CHN.stability: -3, CHN.military: 5, PRK.stability: 10, world.tension: 4, world.nuclearRisk: 3, relations.CHN:USA: -30 }
         setFlags: [china_in_korea]
-        addCasualties: { korean_war: 1500000 }
+        addCasualties: { korean_war: 1900000 }
       - id: hold_back
         label: Hold the border and stay out
         description: Defend China's frontier on the Yalu but let North Korea fall.

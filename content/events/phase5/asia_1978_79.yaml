@@ -83,7 +83,7 @@ events:
     summary: Secret talks in Beijing are ready to conclude. Full relations with the People's Republic mean ending recognition of Taiwan and any promise to defend it.
     inYourWorld:
       - if: { var: TWN.nuclear, eq: true }
-        text: 'Taiwan has an atomic bomb. The Chinese negotiators have asked three times who will have the key to it when the Americans are gone.'
+        text: 'Taiwan has built an atomic bomb of its own. The Chinese negotiators have asked three times what Washington means to do about it.'
       - if: { flag: jiang_qing_ruled }
         text: >-
           Jiang Qing ruled China for more than a year after Mao and called his meeting with Nixon a
@@ -180,7 +180,7 @@ events:
     summary: Vietnam has invaded Cambodia and overthrown the Khmer Rouge, China's ally. Deng Xiaoping wants to punish Hanoi. President Carter has urged him not to.
     inYourWorld:
       - if: { all: [{ flag: vietnam_lost_paracels }, { any: [{ flag: vietnam_neutral_1960 }, { flag: vietnam_sides_beijing }] }] }
-        text: 'Vietnam let China keep the Paracel Islands in 1974 and went on trading with it. In Beijing they believe that Hanoi gives way when it is pushed.'
+        text: 'Vietnam let China keep the Paracel Islands in 1974 and went on trading with it. It has since allied itself with Moscow. In Beijing they believe all the same that Hanoi gives way when it is pushed.'
       - if: { flag: saigon_brought_out }
         text: 'America flew two hundred thousand people out of Saigon in 1975. Hanoi suspects a spy behind every letter from California. The letters from China, it thinks, are worse.'
       - if: { all: [{ flag: vietnam_neutral_1960 }, { not: { flag: vietnam_lost_paracels } }] }
@@ -233,7 +233,7 @@ events:
         outcomeText: >-
           Chinese columns take the border towns and then withdraw, declaring victory. Tens of thousands of soldiers and villagers are dead on both sides, by most estimates. Hanoi keeps
           Cambodia, but Moscow did nothing to help it.
-        effects: { CHN.military: -2, VNM.stability: -5, relations.CHN:SUN: -5, world.tension: 2 }
+        effects: { CHN.military: -2, VNM.stability: -5, relations.CHN:SUN: -5, world.tension: 2, relations.CHN:VNM: -45 }
         startWar: { id: sino_vietnamese_war, sides: [[CHN], [VNM]], casualties: 56000 }
         setFlags: [china_attacked_vietnam]
         branches:

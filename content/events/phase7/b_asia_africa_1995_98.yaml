@@ -92,7 +92,7 @@ events:
       answer.
     inYourWorld:
       - if: { var: TWN.nuclear, eq: true }
-        text: 'Taiwan has an atomic bomb of its own. Beijing says that it does not believe in it. In Washington nobody wants to find out who is right.'
+        text: 'Taiwan has an atomic bomb of its own. Beijing says that this changes nothing. In Washington nobody wants to find out whether that is true.'
       - if: { flag: china_stood_at_border }
         text: 'In 1979 China sent an army to the Vietnamese border and left it there for years without a shot. Taipei''s generals have studied it. Their conclusion has one line: it can last.'
       - if: { flag: flag_in_the_corridor }

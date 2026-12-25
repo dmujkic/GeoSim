@@ -12,7 +12,7 @@ events:
       Bosnian Serb forces have taken Srebrenica, a town under UN protection, and are murdering its Bosniak men and boys. President Clinton and his allies must decide what to do now.
     inYourWorld:
       - if: { var: YUG.nuclear, eq: true }
-        text: 'Belgrade has atomic bombs. It has never threatened anybody with them. It mentions at every meeting that it has never threatened anybody with them.'
+        text: 'Belgrade has a few atomic bombs. It has never threatened anybody with them. The allies must reckon with them before they send an aircraft.'
       - if: { flag: nuremberg_joint_trial }
         text: 'In 1948 the four powers gave a second verdict together in Nuremberg. The tribunal in The Hague likes to quote it. It has no police.'
       - if: { flag: rwanda_reinforced }

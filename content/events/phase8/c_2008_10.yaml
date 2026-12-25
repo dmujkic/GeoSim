@@ -183,6 +183,7 @@ events:
         outcomeText: >-
           It takes a year to agree on who may sit at the table, and in that year the shooting goes on. Then there is a truce for one winter, and another. Girls' schools stay open in the towns. In the villages it depends on whom you ask, and who is listening.
         effects: { AFG.stability: 4, AFG.freedom: -6, USA.stability: 1, relations.PAK:USA: 6, world.tension: -3 }
+        addCasualties: { afghanistan_war_2001: 8000 }
         later:
           - { in: 12m, endWar: afghanistan_war_2001 }
         setFlags: [afghan_talks_2009]
@@ -397,9 +398,8 @@ events:
       - if: { flag: alarm_hidden_2009 }
         text: >-
           Last year a false alarm was kept secret in Washington. Moscow has heard of it all the same, and would like to know what else there is.
-      - if: { flag: another_bomb_built }
-        text: >-
-          In your world one country more has the bomb than in history. It has asked what it will be offered.
+      - if: { any: [{ var: YUG.nuclear, eq: true }, { var: TUR.nuclear, eq: true }, { var: TWN.nuclear, eq: true }, { var: EGY.nuclear, eq: true }, { var: ARG.nuclear, eq: true }, { var: IRN.nuclear, eq: true }, { var: KOR.nuclear, eq: true }] }
+        text: In your world the bomb has spread further than in history. The newcomers have asked what they will be offered.
       - if: { flag: georgia_tunnel_struck }
         text: American bombs fell on Russian soldiers in Georgia in 2008. Both sides have since looked at how close it was, and that is why they are here.
       - if: { flag: georgia_traded_2008 }

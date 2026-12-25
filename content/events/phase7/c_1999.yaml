@@ -76,7 +76,7 @@ events:
         branches:
           - if: { var: YUG.nuclear, eq: true }
             outcomeText: >-
-              It was to last days, and it lasts eleven weeks. On the ninth night instruments in six countries record a tremor in a mountain in southern Serbia. Nobody is hurt, and everybody has understood. For two days no aircraft flies. Then the bombing goes on, further from Belgrade. Kosovo is emptied of its people. Milošević gives in when Moscow offers to look after the bombs. Hundreds of thousands walk home to burnt houses, and more than a hundred thousand Serbs leave in their turn. Thousands of Albanians have been killed, and at least five hundred civilians under NATO's bombs.
+              It was to last days, and it lasts eleven weeks. On the ninth night instruments in six countries record a tremor, because Belgrade has tested an atomic bomb in a mountain in southern Serbia. Nobody is hurt, and everybody has understood. For two days no aircraft flies. Then the bombing goes on, further from Belgrade. Serbian forces drive the Albanians out of Kosovo. Milošević gives in when Moscow offers to look after the bombs. Hundreds of thousands walk home to burnt houses, and more than a hundred thousand Serbs leave in their turn. Serbian forces have killed thousands of Albanians, and NATO's bombs at least five hundred civilians.
             effects: { world.nuclearRisk: 10, world.tension: 6 }
             setCountry: { YUG: { nuclear: false } }
         setFlags: [kosovo_war_nato, kosovo_un_rule]
@@ -105,7 +105,7 @@ events:
         branches:
           - if: { var: YUG.nuclear, eq: true }
             outcomeText: >-
-              The army is ready by July. Before the first tank crosses the border, instruments in six countries record a tremor in a mountain in southern Serbia. The tanks wait for nine days, while telephones ring in Moscow. Then they drive, and no bomb falls on them. Many soldiers die in the passes, and more Serbs. By September the Yugoslav army has left Kosovo, and Russian officers have fetched the bombs. The Albanians walk home, and many of Kosovo's Serbs leave in the other direction.
+              The army is ready by July. Before the first tank crosses the border, instruments in six countries record a tremor, because Belgrade has tested an atomic bomb in a mountain in southern Serbia. The tanks wait for nine days, while telephones ring in Moscow. Then they drive, and no atomic bomb falls on them. Many soldiers die in the passes, and more Serbs. By September the Yugoslav army has left Kosovo, and Russian officers have fetched the bombs. The Albanians walk home, and many of Kosovo's Serbs leave in the other direction.
             effects: { world.nuclearRisk: 14, world.tension: 8 }
             setCountry: { YUG: { nuclear: false } }
         setFlags: [kosovo_war_nato, kosovo_ground_war, kosovo_un_rule]

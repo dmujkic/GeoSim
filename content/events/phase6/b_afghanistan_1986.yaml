@@ -86,7 +86,7 @@ events:
           More Soviet soldiers come home in coffins, and the Geneva talks stall. The war that was meant to end
           becomes Gorbachev's war.
         effects: { world.tension: 2, SUN.stability: -3, SUN.economy: -3, relations.SUN:USA: -5 }
-        startWar: { id: soviet_afghan_war, sides: [[SUN, AFG], [AFG]], casualties: 1200000 }
+        startWar: { id: soviet_afghan_war, sides: [[SUN, AFG], [AFG]], casualties: 1300000 }
         endWar: soviet_afghan_war
         setFlags: [afghan_war_prolonged]
         later:
