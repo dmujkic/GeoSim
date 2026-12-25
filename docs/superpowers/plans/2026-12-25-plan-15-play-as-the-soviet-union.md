@@ -2,7 +2,7 @@
 
 **Asked for by the owner on 2026-12-25:** "more playable countries, start with the Soviet Union". Continues plan 13; its rules for choosing a country, for how the others decide and for answers stay as they are.
 
-**Status:** 0.37.0 released; 0.38.0 built on 2026-12-25, with the owner's word to open and merge its pull request. Baseline: `main` at content 0.36.0, 414 events.
+**Status:** 0.37.0 released; 0.38.0 released; 0.39.0 built on 2026-12-25, its pull request needs the owner's word. Baseline: `main` at content 0.36.0, 414 events.
 
 ## Where the game stands (measured on 0.36.0)
 
@@ -91,6 +91,14 @@ The country can be chosen only with 0.38.0, because a game runs through all phas
 - **Washington decided by the game** (240 random games as Moscow): along history the others do what they did, 204 decisions of 204. In changed worlds Washington departs from history in a little under half of its decisions, takes the hardest option about as often as by lot (slightly less) and the mildest slightly more often.
 - **Own decisions for a random Moscow player:** on average 6, 4.8, 6.2, 6.3, 4.6, 7.5, 6 and 4.8 per phase. The plan asked for at least four in every phase and six on average. The averages hold for the four, and the mean of all phases is just under six; but single games go down to two in 1973–79 and to three in four other phases. More events for changed worlds would help there.
 - **Not in the encyclopedia:** Khodorkovsky and Medvedev. Entries can be read before the decision and would give it away.
+
+**0.39.0 as built** (asked for by the owner on 2026-12-25: "continue 0.39.0 for moscow")
+
+- **Why:** in changed worlds many of Moscow's decisions never come. In random games the treaty for Austria came in 24 per cent, the surrounded army of 1973 in 29, Beslan in 3 and the presidency of 2012 in 6, and nothing took their place.
+- **Fifteen events:** five decisions of history (the first satellite, the Moon, the second railway through Siberia, the rouble in 1998, the airport of Pristina) and ten for changed worlds, nine of them for Moscow and one for a Washington that is first in orbit.
+- **Own decisions for a random Moscow player** (240 games): at least four in every phase of every game (before: two or three in the thinnest). Averages per phase: 6, 5.5, 7.4, 7.7, 7.2, 7.3, 6.9 and 5.4 (before: 6, 4.8, 6.2, 6.3, 4.6, 7.5, 6 and 4.8).
+- **Washington's answer to Sputnik** comes only if Moscow launched it.
+- **Pristina is rare in changed worlds** (about one random game in a hundred), because it needs Yeltsin, the war over Kosovo and Russian soldiers in Bosnia. On history's path it always comes.
 
 After that, as the owner decides: the United Kingdom, China or India; aims for a country (plan 13, section 3).
 

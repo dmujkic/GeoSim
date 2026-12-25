@@ -6,16 +6,16 @@ events:
     window: { from: 1998-08, to: 1998-08 }
     location: { point: [37.62, 55.75] }
     decider: SUN
-    requires: { flag: soviet_union_dissolved }
+    requires: { all: [{ flag: soviet_union_dissolved }, { not: { flag: russia_zyuganov_president } }] }
     title: 'The rouble'
     summary: >-
       Russia is borrowing money at more than a hundred per cent in order to pay back what it borrowed in the
       spring. It has promised that a dollar will not cost more than seven roubles. The reserves are running
-      out. The government of the 35-year-old Sergei Kiriyenko must decide by Monday what gives way.
+      out. The government of Sergei Kiriyenko, who is 36, must decide by Monday what gives way.
     context:
       whyNow: >-
         In July the International Monetary Fund and others promised 22 billion dollars, and the first five
-        are already gone. Oil has never been so cheap in years. Miners who have not been paid have blocked
+        are already gone. Oil has not been so cheap for years. Miners who have not been paid have blocked
         the railways. Boris Yeltsin said on Friday that there would be no devaluation.
       actors: ['Sergei Kiriyenko', 'Boris Yeltsin', 'the International Monetary Fund']
       background: >-
@@ -34,13 +34,16 @@ events:
       Prices rose by 84 per cent that year, and large banks collapsed. Kiriyenko was dismissed after six
       days. From 1999 on the economy grew.
     sources:
+      - citation: 'National Security Archive, "The Clinton-Yeltsin Relationship in Their Own Words", 2 October 2018'
+        url: https://nsarchive.gwu.edu/briefing-book/russia-programs/2018-10-02/clinton-yeltsin-relationship-their-own-words
+        accessed: 2026-12-25
       - citation: 'Wikipedia, "1998 Russian financial crisis"'
         url: https://en.wikipedia.org/wiki/1998_Russian_financial_crisis
         accessed: 2026-12-25
       - citation: 'Wikipedia, "Sergey Kiriyenko"'
         url: https://en.wikipedia.org/wiki/Sergey_Kiriyenko
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: both_at_once
         label: 'Let go of everything'
@@ -75,8 +78,7 @@ events:
         outcomeText: >-
           Tax officers with masks stand in the lobbies of six companies. Four pay, one flees to Spain, and
           one owns a television station. For three weeks it broadcasts films about the tax officers. The
-          rouble holds until the spring. The wages are paid. Yeltsin's daughter is told by friends what this
-          could cost her father.
+          rouble holds until the spring. The wages are paid. People around Yeltsin tell him what this could cost him.
         effects: { SUN.economy: 2, SUN.stability: -3, SUN.freedom: -1, relations.SUN:USA: 1 }
         setFlags: [oil_taxed_1998]
 
@@ -85,16 +87,16 @@ events:
     window: { from: 1999-06, to: 1999-06 }
     location: { point: [21.03, 42.57] }
     decider: SUN
-    requires: { all: [{ flag: soviet_union_dissolved }, { flag: kosovo_war_nato }, { not: { flag: kosovo_ground_war } }] }
+    requires: { all: [{ all: [{ all: [{ flag: soviet_union_dissolved }, { flag: kosovo_war_nato }, { not: { flag: kosovo_ground_war } }] }, { not: { flag: russia_zyuganov_president } }] }, { any: [{ flag: dayton_peace }, { flag: bosnia_frozen_1995 }] }] }
     regardless: [tito_split]
-    title: 'Two hundred men in Bosnia'
+    title: 'A sector for Russia'
     summary: >-
       The war over Kosovo is over. Tomorrow NATO's troops will march in. Russia helped to bring about the
       peace and wants a sector of its own there; NATO says no. In Bosnia, a day's drive away, there are
       Russian soldiers. Moscow must decide what they are to do.
     context:
       whyNow: >-
-        The generals have prepared something and have not told everybody. The airport of Pristina has the
+        The generals and the diplomats have different plans, and not everybody knows of both. The airport of Pristina has the
         only long runway. Whoever holds it can land others there. In the north of Kosovo there are Serbs who
         are afraid of the revenge of the Albanians who are coming home.
       actors: ['Boris Yeltsin', 'the general staff', 'NATO''s commander Wesley Clark']
@@ -113,13 +115,16 @@ events:
       refused. Bulgaria, Hungary and Romania did not let Russian aircraft through. After talks Russian
       soldiers served in Kosovo beside the others, without a sector of their own. They left in 2003.
     sources:
+      - citation: 'NATO, "Russian troops leave KFOR", 2 July 2003 (summary read)'
+        url: https://www.nato.int/en/news-and-events/articles/news/2003/07/02/russian-troops-leave-kfor
+        accessed: 2026-12-25
       - citation: 'Wikipedia, "Incident at Pristina airport"'
         url: https://en.wikipedia.org/wiki/Incident_at_Pristina_airport
         accessed: 2026-12-25
       - citation: 'Wikipedia, "Kosovo War"'
         url: https://en.wikipedia.org/wiki/Kosovo_War
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: drive_through_the_night
         label: 'Drive there tonight'
@@ -130,8 +135,7 @@ events:
         outcomeText: >-
           They paint new letters on their vehicles and drive off. In Pristina Serbs throw flowers, and
           Albanians close their shutters. In the morning a British general sits in the ruined terminal with
-          a Russian one, and it rains in. The Englishman has whisky with him. The aircraft with the others
-          do not come.
+          a Russian one, and the roof leaks. The Englishman has whisky with him. The aircraft with the reinforcements do not come.
         effects: { SUN.stability: 1, world.tension: 1 }
         setFlags: [pristina_airport_1999]
       - id: land_two_regiments
@@ -141,8 +145,7 @@ events:
         plausibilityNote: 'Paratroopers had been put on standby; neighbouring countries closed their skies.'
         outcomeText: >-
           The aircraft fly without asking, and nobody shoots at them. By the evening there are 2,000
-          Russians north of the river. Serbs flee to them, and Albanians away from them; in two villages
-          people are killed before anybody has drawn a line. NATO puts up its tents on the southern bank.
+          Russians north of the river. Serbs flee to them, and Albanians away from them; in two villages Serbs and Albanians kill one another before anybody has drawn a line. NATO puts up its tents on the southern bank.
           Now there is a bridge with two armies.
         effects: { SUN.military: 1, SUN.economy: -2, SUN.stability: 2, relations.SUN:USA: -14, relations.SUN:YUG: 10, world.tension: 7, world.nuclearRisk: 2 }
         setFlags: [russian_sector_kosovo]

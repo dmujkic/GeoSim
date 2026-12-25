@@ -587,8 +587,7 @@ events:
       whyNow: >-
         Preachers who have studied abroad say that the old men have sold themselves. The police beat people
         whom they find with a beard, and some of them do not come home. The governors want money and ask
-        that nobody should enquire about it. In your world Chechnya has gone its own way, for better or
-        worse, and everybody here has a cousin there.
+        that nobody should enquire about it. Since 1991 Chechnya has been through more than any of the others, and everybody here has a cousin there.
       actors: ['the president in Moscow', 'the governors of the North Caucasus', 'the mothers of arrested men']
     historiansDebate: >-
       This is a speculative variant. In real history observers argue about whether poverty, religion or the
@@ -605,7 +604,7 @@ events:
       - citation: 'Wikipedia, "2005 raid on Nalchik"'
         url: https://en.wikipedia.org/wiki/2005_raid_on_Nalchik
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: more_police
         label: 'More police'
@@ -613,10 +612,10 @@ events:
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
-          In a year four hundred men are killed in the mountains. The newspapers call all of them bandits,
+          In a year the police kill four hundred men in the mountains. The newspapers call all of them bandits,
           and the mothers of ninety say otherwise. There are fewer bombs in the markets and more on the
           roads. The police get better cars. In the villages people greet them and do not say anything else.
-        effects: { SUN.military: 1, SUN.stability: -3, SUN.freedom: -5, relations.SUN:USA: -1 }
+        effects: { SUN.military: 1, SUN.stability: 1, SUN.freedom: -5, relations.SUN:USA: -1 }
         setFlags: [mountains_policed_2004]
       - id: work_first
         label: 'Hotels and orchards'
@@ -632,13 +631,13 @@ events:
         setFlags: [mountains_orchards_2004]
       - id: judges_and_elections
         label: 'Judges from elsewhere'
-        description: 'Let them elect their governors, and try policemen before a court in another city.'
+        description: 'Count the votes for governor honestly, and try policemen before a court in another city.'
         plausibility: speculative
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
           In Rostov 26 policemen are sentenced, and in Nalchik there is dancing. In three republics a new
           man is elected, and one of them is worse than the old one. The police say that nobody can work
-          like this, and for a summer they do not. Nineteen people are killed in it. In the autumn fewer
+          like this, and for a summer they do not. Attackers kill nineteen people in those months. In the autumn fewer
           sons are missing.
         effects: { SUN.freedom: 7, SUN.stability: -2, relations.SUN:USA: 5 }
         setFlags: [mountains_judges_2004]
@@ -653,15 +652,13 @@ events:
     title: 'A friend who pays little'
     summary: >-
       Ukraine did not vote again in 2004 in your world. In Kiev there are people with whom Moscow can talk.
-      They pay 50 dollars for gas that brings more than 200 in the West, and they would like it to stay that
-      way. The Russian president must decide what a friend has to pay.
+      They pay 50 dollars for a thousand cubic metres of gas. In the West the same amount brings more than 200. They would like it to stay that way. The Russian president must decide what a friend has to pay.
     context:
       whyNow: >-
-        Four fifths of the gas that Russia sells to Western Europe flows through Ukraine. Gazprom loses
-        billions with the price. Some of the gas disappears on the way, and people on both sides of the
-        border have got rich with it. In the port of Sevastopol Russia's Black Sea Fleet has a lease until
+        Four fifths of the gas that Russia sells to Western Europe flows through Ukraine. Gazprom loses billions at this price. Some of the gas disappears on the way, and people on both sides of the
+        border have got rich from it. In the port of Sevastopol Russia's Black Sea Fleet has a lease until
         2017.
-      actors: ['Alexei Miller of Gazprom', 'the government in Kiev', 'the Black Sea Fleet']
+      actors: ['the head of Gazprom', 'the government in Kiev', 'the Black Sea Fleet']
     historiansDebate: >-
       This is a speculative variant. In real history the argument is about whether Moscow raised the price
       of gas for reasons of business or of politics. In this world politics speak against it and business
@@ -677,7 +674,7 @@ events:
       - citation: 'Wikipedia, "Kharkiv Pact"'
         url: https://en.wikipedia.org/wiki/Kharkiv_Pact
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: gas_for_the_fleet
         label: 'Cheap gas for the harbour'
@@ -697,8 +694,7 @@ events:
         plausibilityNote: 'Speculative in this world.'
         outcomeText: >-
           In Kiev they had not expected it from this side. The government pays for two months and then no
-          longer. Ukrainians put on sweaters and close steelworks. In spring the friend of Moscow loses the
-          election to somebody who speaks of independence. At Gazprom they show the president a very good
+          longer. Ukrainians put on sweaters and close steelworks. In spring Moscow's friends lose a third of their seats in parliament. They stay in office, and speak of Moscow less often. At Gazprom they show the president a very good
           balance sheet.
         effects: { SUN.economy: 4, relations.SUN:UKR: -14, UKR.economy: -5, UKR.stability: -3 }
         setFlags: [friends_pay_too_2006]
@@ -706,11 +702,10 @@ events:
         label: 'Meters at the border'
         description: 'Up to now nobody has known how much gets lost. Put in meters, publish the figures, and then raise the price a little each year.'
         plausibility: speculative
-        plausibilityNote: 'European companies had long asked for meters.'
+        plausibilityNote: 'Speculative in 2006; in the dispute of 2009 the European Union sent observers to watch the gas flow.'
         outcomeText: >-
           It turns out that a fifth does not arrive, and that it did not disappear in Ukraine alone. Two
-          directors go on holiday and do not come back. The price rises by thirty dollars a year, and one
-          can plan with that. The figures are on the internet every morning. For some weeks this is the most
+          directors go on holiday and do not come back. The price rises by thirty dollars a year, and people can plan for it. The figures are on the internet every morning. For some weeks this is the most
           read page in both countries.
         effects: { SUN.economy: 1, SUN.freedom: 2, SUN.stability: -1, relations.SUN:UKR: 6, UKR.economy: 1 }
         setFlags: [gas_meters_2006]
@@ -724,9 +719,7 @@ events:
     requires: { all: [{ flag: soviet_union_dissolved }, { not: { flag: putin_president } }] }
     title: 'An empty chair'
     summary: >-
-      Russia's president may not stand again next year; the constitution says so. In your world nobody has
-      been in the Kremlin for long enough to feel at home there. The people around him have three names and
-      a proposal: one could change the constitution. He must decide by the party congress.
+      In your world Russia's constitution has allowed a president only one term since 2008, so that nobody should feel at home in the Kremlin. The present one came in that year, and next spring his time is over. The people around him have three names and a proposal: that sentence could be struck out. He must decide by the party congress.
     context:
       whyNow: >-
         The price of oil is high, and there are more cars than ever in the streets. In the provinces people
@@ -738,7 +731,7 @@ events:
       free elections because of one man, or whether another in his place would have done the same. This
       world gives an answer that proves nothing about ours.
     whatHappened: >-
-      In history Vladimir Putin succeeded Boris Yeltsin. In September 2011 he and Dmitry Medvedev announced
+      In history the constitution allowed a president two terms in a row. Vladimir Putin succeeded Boris Yeltsin, and after his two terms Dmitry Medvedev followed in 2008. In September 2011 he and Dmitry Medvedev announced
       that they would change places, after a parliamentary election tens of thousands protested, and in
       March 2012 Putin was elected president for the third time.
     sources:
@@ -748,7 +741,7 @@ events:
       - citation: 'Wikipedia, "President of Russia"'
         url: https://en.wikipedia.org/wiki/President_of_Russia
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: name_an_heir
         label: 'Name an heir'
@@ -768,9 +761,8 @@ events:
         plausibilityNote: 'Rulers in several countries of the former Soviet Union have done this.'
         outcomeText: >-
           Parliament needs an afternoon. On the squares there are people in the evening, first with candles
-          and then with drums, for eleven weeks. A student is killed by a stun grenade in Yekaterinburg. The
-          president wins with 53 per cent. He had not looked tired on the posters.
-        effects: { SUN.stability: -6, SUN.freedom: -8, relations.SUN:USA: -5, world.tension: 1 }
+          and then with drums, for eleven weeks. In Yekaterinburg a police grenade kills a student. The president wins with 53 per cent. Contracts and offices stay in the same hands, and pensions rise in January.
+        effects: { SUN.stability: -6, SUN.economy: 2, SUN.freedom: -8, relations.SUN:USA: -5, world.tension: 1 }
         setFlags: [russia_no_limit_2012]
       - id: empty_chair_open
         label: 'Leave the chair empty'

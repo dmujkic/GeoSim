@@ -495,11 +495,12 @@ events:
     title: 'Who goes to the Moon?'
     summary: >-
       President Kennedy promised in 1961 that an American would walk on the Moon before 1970. Factories all
-      over America are working on it. The Soviet Union has sent the first human being into space and has
-      said nothing about the Moon. Now the leadership must decide whether it wants to go there as well.
+      over America are working on it. The Soviet Union has sent the first human being into space. Last autumn Nikita Khrushchev said in public that it had no plans to send anybody to the Moon. Now the leadership must decide whether it wants to go there as well.
     inYourWorld:
+      - if: { flag: rockets_only_1957 }
+        text: 'In 1957 the big rocket was for the army alone. Two years later Moscow changed its mind, and Yuri Gagarin flew on it.'
       - if: { flag: us_space_left_small }
-        text: 'America was the first in orbit and has spent little on it since. Kennedy''s promise surprised his own engineers most of all. In Moscow they think that he can still be overtaken.'
+        text: 'America was the first in orbit and spent little on it for three years. Kennedy''s promise surprised his own engineers most of all. In Moscow they think that he can still be overtaken.'
     context:
       whyNow: >-
         Sergei Korolev wants to build a giant rocket for it. His rival Vladimir Chelomei has a design of his
@@ -508,7 +509,7 @@ events:
       actors: ['Sergei Korolev', 'Vladimir Chelomei', 'the cosmonauts']
       background: >-
         In April 1961 Yuri Gagarin circled the earth. In September 1963 Kennedy proposed at the UN that both
-        countries should go to the Moon together, and got no clear answer. Rockets for bombs and rockets for
+        countries should go to the Moon together, and Moscow did not take it up. Rockets for bombs and rockets for
         space come from the same factories.
     historiansDebate: >-
       Could Moscow have won? Most historians say that it began three years too late, divided its money
@@ -520,8 +521,11 @@ events:
       In August 1964 Moscow ordered two programmes at once: Chelomei was to fly round the Moon, and Korolev
       was to land on it. In public it denied taking part in a race. Korolev died in 1966. His giant rocket
       was launched four times from 1969 on and failed each time. In July 1969 Americans walked on the Moon.
-      The programme was ended in 1974 and kept secret until 1990.
+      The programme was stopped in 1974, and its details were kept secret until 1989.
     sources:
+      - citation: 'Foreign Relations of the United States, 1961–1963, Volume XXV, Document 407'
+        url: https://history.state.gov/historicaldocuments/frus1961-63v25/d407
+        accessed: 2026-12-25
       - citation: 'Wikipedia, "Soviet crewed lunar programs"'
         url: https://en.wikipedia.org/wiki/Soviet_crewed_lunar_programs
         accessed: 2026-12-25
@@ -531,7 +535,7 @@ events:
       - citation: 'Wikipedia, "Space Race"'
         url: https://en.wikipedia.org/wiki/Space_Race
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: two_programmes
         label: 'Both of them, in secret'
@@ -582,7 +586,7 @@ events:
       force, and it asks to whom the islands in the river belong. The leadership must decide what to answer.
     context:
       whyNow: >-
-        Under the old treaties the border runs along the Chinese bank, so that all the islands are Russian.
+        Moscow reads the old treaties to mean that the border runs along the Chinese bank, so that all the islands are Russian. Beijing says that the treaties say nothing of the kind.
         Elsewhere borders run down the middle of a river. The islands are flooded in spring; fishermen and
         cows use them. The generals say that whoever gives away an island is asked for a city next.
       actors: ['Alexei Kosygin', 'Zhou Enlai', 'the border guards']
@@ -601,7 +605,7 @@ events:
       - citation: 'Wikipedia, "Zhenbao Island"'
         url: https://en.wikipedia.org/wiki/Zhenbao_Island
         accessed: 2026-12-25
-    review: { status: draft }
+    review: { status: ai-verified, checkedAt: 2026-12-25, notes: "Checked by two independent agents, one for the facts against the sources, one for fairness and consequences; both read the corrected texts again. See docs/research/living-events-fact-check.md (0.39.0)." }
     options:
       - id: middle_of_the_river
         label: 'The middle of the river'

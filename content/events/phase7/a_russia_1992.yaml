@@ -161,7 +161,7 @@ events:
           SUN: { government: elected president and parliament, alignment: nonaligned, alignmentStrength: 20, population: 148.5 }
           UKR: { government: elected president and parliament, alignment: nonaligned, alignmentStrength: 20 }
         branches:
-          - if: { flag: saur_revolution }
+          - if: { any: [{ flag: saur_revolution }, { flag: kabul_coup_1980 }] }
             setCountry: { AFG: { government: communist regime cut off from Soviet aid, alignment: nonaligned, alignmentStrength: 30 } }
       - id: refound
         label: Found a smaller union
@@ -192,7 +192,7 @@ events:
         setCountry: { SUN: { government: "elected president and parliament", alignment: nonaligned, alignmentStrength: 20, population: 148.5 }, UKR: { government: "elected president and parliament", alignment: nonaligned, alignmentStrength: 20 } }
         clearFlags: [soviet_afghan_war]
         branches:
-          - if: { flag: saur_revolution }
+          - if: { any: [{ flag: saur_revolution }, { flag: kabul_coup_1980 }] }
             setCountry: { AFG: { alignment: nonaligned, alignmentStrength: 30, government: communist regime cut off from Soviet aid } }
 
   - id: bread_and_roubles_1992

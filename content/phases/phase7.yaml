@@ -67,7 +67,7 @@ transition:
     - if: { all: [{ flag: soviet_union_dissolved }, { var: CUB.government, eq: revolutionary government }, { not: { any: [{ flag: cuba_treaty_1961 }, { flag: cuba_vote_1961 }] } }] }
       effects: { CUB.economy: -7, CUB.stability: -5, relations.CUB:SUN: -20 }
     # Kabul's communists lost the Soviet aid their army lived on.
-    - if: { all: [{ flag: soviet_union_dissolved }, { flag: saur_revolution }] }
+    - if: { all: [{ flag: soviet_union_dissolved }, { any: [{ flag: saur_revolution }, { flag: kabul_coup_1980 }] }] }
       setCountry: { AFG: { government: communist regime cut off from Soviet aid, alignment: nonaligned, alignmentStrength: 30 } }
     # A world where Moscow was still fighting in Afghanistan when the Union ended: the troops went home with it.
     - if: { all: [{ flag: soviet_union_dissolved }, { flag: soviet_afghan_war }] }
