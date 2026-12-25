@@ -68,6 +68,8 @@ events:
         outcomeText: >-
           Millions have marched against the war in other countries. Saddam is given 48 hours to leave, and stays. The inspectors fly out, and the soldiers move up to the border. In Baghdad people wait for the bombs.
         effects: { USA.stability: -2, USA.military: -2, IRQ.stability: -25, IRQ.economy: -10, IRQ.military: -10, relations.FRA:USA: -20, relations.DEU:USA: -15, relations.SUN:USA: -7, relations.GBR:USA: 5, world.tension: 6 }
+        later:
+          - { in: 15m, effects: { relations.IRQ:USA: 55, relations.IRN:IRQ: 35 } }
         setFlags: [iraq_invaded_2003]
       - id: more_time
         label: Give the inspectors more time
@@ -143,7 +145,7 @@ events:
           He wins the vote at ten at night, against the largest revolt in his party that anyone can remember. The first missiles fall on Baghdad on 20 March, and British soldiers advance on Basra. By 9 April Baghdad has fallen, and thousands of Iraqi civilians are dead.
         effects: { GBR.stability: -7, GBR.military: -2, relations.GBR:USA: 8, relations.FRA:GBR: -12, relations.DEU:GBR: -8 }
         setFlags: [britain_in_iraq]
-        startWar: { id: iraq_war_2003, sides: [[USA, GBR], [IRQ]], casualties: 65000 }
+        startWar: { id: iraq_war_2003, sides: [[USA, GBR], [IRQ]], casualties: 90000 }
       - id: bases_only
         label: Lend the bases, keep the soldiers home
         description: Let the Americans fly from Britain, send ships and hospitals, and leave the fighting to them.
@@ -153,7 +155,7 @@ events:
           The bombers take off from Gloucestershire over the heads of people with candles. In the Gulf 46,000 servicemen and women pack. American soldiers take Baghdad in three weeks, and Basra too. Thousands of Iraqi civilians are dead. Blair keeps his office, and loses the look of a man who is sure.
         effects: { GBR.stability: -2, relations.GBR:USA: -6, relations.FRA:GBR: 3 }
         setFlags: [britain_bases_only]
-        startWar: { id: iraq_war_2003, sides: [[USA], [IRQ]], casualties: 65000 }
+        startWar: { id: iraq_war_2003, sides: [[USA], [IRQ]], casualties: 90000 }
       - id: stay_out
         label: Stay out
         description: Say that without the UN there is no case for war, and that a friend may say no.
@@ -164,7 +166,7 @@ events:
           Washington is polite about it, which is worse than anger. The Americans take Baghdad in three weeks without the British, and thousands of Iraqi civilians are dead. There are no coffins at Brize Norton that spring, and no British voice in Baghdad.
         effects: { GBR.stability: 4, relations.GBR:USA: -22, relations.FRA:GBR: 15, relations.DEU:GBR: 12 }
         setFlags: [britain_out_of_iraq]
-        startWar: { id: iraq_war_2003, sides: [[USA], [IRQ]], casualties: 65000 }
+        startWar: { id: iraq_war_2003, sides: [[USA], [IRQ]], casualties: 90000 }
 
   - id: iraq_army_2003
     type: echo

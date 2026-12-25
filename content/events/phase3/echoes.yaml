@@ -167,6 +167,7 @@ events:
           The fighting grinds on. Two years later a weary France withdraws, and the Viet Minh take the whole
           country.
         effects: { FRA.economy: -4, FRA.stability: -3, world.decolonization: -2 }
+        addCasualties: { first_indochina_war: 150000 }
         setFlags: [indochina_fought_on]
         later:
           - { in: 24m, endWar: first_indochina_war, setFlags: [vietnam_united_communist], effects: { FRA.stability: -5, world.decolonization: 5, world.tension: 2 }, setCountry: { VNM: { alignment: east, alignmentStrength: 60, government: communist }, RVN: { alignment: east, alignmentStrength: 40, government: communist } } }
@@ -301,6 +302,7 @@ events:
           The war goes on into its eighth year. France is isolated at the United Nations, and by the end of 1962
           a worn-out Paris gives up; Algeria becomes independent anyway.
         effects: { FRA.economy: -5, FRA.stability: -4, world.decolonization: -3, relations.FRA:USA: -5 }
+        addCasualties: { algerian_war: 40000 }
         setFlags: [algeria_fought_on]
         later:
           - { in: 18m, endWar: algerian_war, setFlags: [algeria_independent], effects: { FRA.stability: -3, world.decolonization: 5 }, setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: one-party state } } }
@@ -312,6 +314,7 @@ events:
         outcomeText: >-
           The map is drawn in Paris, and it looks tidy there. A million people live on the wrong side of the line, and set out. The columns meet on the same roads. After a year the line is held by the same soldiers who were to come home, and Paris gives up the coast as well.
         effects: { FRA.stability: -8, FRA.economy: -4, DZA.stability: -10, world.tension: 1, world.decolonization: -2, relations.FRA:USA: -6 }
+        addCasualties: { algerian_war: 60000 }
         setFlags: [algeria_divided_1961]
         later: [{ in: 18m, endWar: algerian_war, setFlags: [algeria_independent], effects: { FRA.stability: -3, world.decolonization: 5 }, setCountry: { DZA: { alignment: nonaligned, alignmentStrength: 30, government: "one-party state" } } }]
 

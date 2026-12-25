@@ -230,7 +230,7 @@ events:
           The accords are signed, and within a year the last Soviet columns cross the Amu Darya home. Kabul's
           government is left to fight alone, with Soviet weapons.
         effects: { world.tension: -2, SUN.stability: 1, relations.SUN:USA: 3 }
-        startWar: { id: soviet_afghan_war, sides: [[SUN, AFG], [AFG]], casualties: 1100000 }
+        startWar: { id: soviet_afghan_war, sides: [[SUN, AFG], [AFG]], casualties: 1000000 }
         endWar: soviet_afghan_war
         setFlags: [old_guard_afghan_exit]
         later:

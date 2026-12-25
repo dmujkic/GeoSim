@@ -79,7 +79,7 @@ events:
           The council meets in a former casino. The Viet Cong send a lawyer and a poet, and the generals send people who report on both. It does not agree on anything. But for a year each side knows where the other one has lunch, and in some provinces the shooting stops for the harvest.
         effects: { USA.stability: 5, world.tension: -5, RVN.stability: -4, RVN.freedom: 4, relations.CHN:USA: 3, relations.SUN:USA: 3 }
         setFlags: [saigon_council_1973, paris_accords]
-        startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 80000 }
+        startWar: { id: vietnam_final_war, sides: [[RVN], [VNM]], casualties: 70000 }
         endWar: vietnam_war
 
   - id: chile_coup_1973

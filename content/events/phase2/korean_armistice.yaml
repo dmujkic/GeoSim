@@ -62,6 +62,7 @@ events:
               With Moscow keeping Stalin's hard line, the Communist side haggles over every point. The ceasefire comes
               at last, but months later and after more deaths.
             effects: { world.tension: 2, USA.stability: -2 }
+            addCasualties: { korean_war: 50000 }
       - id: back_rhee
         label: Back Rhee and fight on to unify Korea
         description: Refuse the armistice and keep fighting to unify Korea by force, as Rhee wanted.

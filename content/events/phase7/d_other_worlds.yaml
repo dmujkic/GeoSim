@@ -442,6 +442,8 @@ events:
     summary: >-
       Serbian forces are burning villages in Kosovo and driving out the Albanians who live there. In your world there is no NATO, and no alliance of the whole West that could act as one. President Clinton must decide what America will do, and with whom.
     inYourWorld:
+      - if: { var: YUG.nuclear, eq: true }
+        text: 'Milošević has a few atomic bombs. Washington has been told where they are believed to lie. The word "believed" is underlined.'
       - if: { flag: western_army_1966 }
         text: 'Western Europe has had one command since 1966, for the case of a war on the Elbe. The general has looked for Priština in his plans. He commands divisions. The aircraft have stayed with their own governments.'
       - if: { flag: alliance_between_the_seas }
@@ -495,6 +497,12 @@ events:
         outcomeText: >-
           Four air forces with four commands bomb Yugoslavia, and nobody keeps a common list of targets. It takes until August. Kosovo has been emptied and half filled again by then, and thousands of its people are dead.
         effects: { YUG.stability: -12, YUG.economy: -14, YUG.military: -10, USA.stability: -2, relations.USA:YUG: -40, relations.SUN:USA: -15, world.tension: 6 }
+        branches:
+          - if: { var: YUG.nuclear, eq: true }
+            outcomeText: >-
+              Four air forces with four commands bomb Yugoslavia. On the ninth night instruments in six countries record a tremor, because Belgrade has tested an atomic bomb in a mountain in southern Serbia. For two days no aircraft flies, and one of the four governments wants to stop. Then the bombing goes on, further from Belgrade. It takes until August, when Moscow offers to look after the bombs. Kosovo has been emptied and half filled again by then, and thousands of its people are dead.
+            effects: { world.nuclearRisk: 10, world.tension: 6 }
+            setCountry: { YUG: { nuclear: false } }
         setFlags: [kosovo_coalition_war]
         startWar: { id: kosovo_war, sides: [[USA, GBR, FRA, ITA], [YUG]], casualties: 16000 }
         later:
@@ -530,7 +538,7 @@ events:
       In your world Washington still calls the government in Taipei the government of China. Now Taiwan wants to vote for a president of its own, and Beijing is firing missiles into the sea nearby. President Clinton must decide what America stands for there.
     inYourWorld:
       - if: { var: TWN.nuclear, eq: true }
-        text: 'Taiwan has an atomic bomb of its own. Beijing says that it does not believe in it. Its missiles fall into the sea a little further from the coast than the generals had planned.'
+        text: 'Taiwan has an atomic bomb of its own. Beijing says that this changes nothing. China''s missiles fall into the sea a little further from the coast than the generals had planned.'
     context:
       whyNow: >-
         A president elected only by the people of Taiwan can hardly claim to speak for all of China. Some in Taipei say openly that this is the point. Beijing has no embassy in Washington through which to complain, and has chosen another way.

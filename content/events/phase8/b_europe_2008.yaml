@@ -12,7 +12,7 @@ events:
       For almost nine years the UN has governed Kosovo. On 17 February its parliament declared it an independent state. Serbia and Moscow say that this breaks international law. President Bush must decide whether to recognise it.
     inYourWorld:
       - if: { var: YUG.nuclear, eq: true }
-        text: 'Serbia still has a few atomic bombs. Its ministers have said that they have nothing to do with Kosovo, and that they are saying so without having been asked.'
+        text: 'Serbia has a few atomic bombs. It built them after it had lost the war of 1999. Its ministers say, without having been asked, that they have nothing to do with Kosovo.'
       - if: { flag: kosovo_joint_patrols }
         text: 'In Kosovo Russian and NATO soldiers have patrolled together since 1999. The Russian colonel has asked Moscow what he is to do on Monday, and has had no answer.'
       - if: { flag: russian_sector_kosovo }
@@ -102,7 +102,7 @@ events:
       In your world the UN never governed Kosovo. Belgrade has had to live with what was done there in 1999. Now some of its neighbours are growing richer beside Western Europe, and Belgrade must decide what it will give to follow them.
     inYourWorld:
       - if: { var: YUG.nuclear, eq: true }
-        text: 'The country still has a few atomic bombs from earlier times. Every guest offers to take them away, and none offers the same price.'
+        text: 'The country has a few atomic bombs. Every guest offers to take them away, and none offers the same price.'
       - if: { flag: kosovo_talks_only }
         text: Hundreds of thousands of Kosovo's Albanians are still in camps abroad. Western Europe has put their return at the top of its list.
       - if: { flag: kosovo_coalition_war }

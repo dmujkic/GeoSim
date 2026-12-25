@@ -20,13 +20,15 @@ transition:
   conditional:
     # What grew or healed between the events, where the reasons for it are given.
     - if: { flag: west_germany_in_nato }
-      effects: { relations.DEU:USA: 50 }
+      effects: { relations.DEU:USA: 50, relations.DEU:GBR: 40 }
     - if: { all: [{ flag: japan_treaty }, { not: { flag: japan_strict_peace } }] }
       effects: { relations.JPN:USA: 45 }
-    - if: { flag: korea_intervention }
+    - if: { any: [{ flag: korea_intervention }, { flag: korea_us_alone }] }
       effects: { relations.KOR:USA: 50, relations.PRK:USA: -65, relations.KOR:PRK: -60 }
     - if: { flag: nato_founded }
-      effects: { relations.NLD:USA: 55 }
+      effects: { relations.NLD:USA: 55, relations.FRA:GBR: 50 }
+    - if: { all: [{ flag: nato_founded }, { var: TUR.alignment, eq: west }] }
+      effects: { relations.TUR:USA: 45 }
     # Britain tested its bomb in 1952, unless there are none (never in history).
     - if: { not: { flag: atom_under_control } }
       setCountry: { GBR: { nuclear: true } }
@@ -44,7 +46,7 @@ transition:
 historicalStart:
   world: { tension: 60, nuclearRisk: 34, decolonization: 50 }
   flags: [algerian_war, austria_neutral_1955, bandung_nonalignment, baruch_plan, berlin_airlift, berlin_roads_closed, bomb_at_any_price, british_withdrawal_palestine, china_aid_ended, china_in_korea, china_mediation, czech_coup, dien_bien_phu_fallen, doctors_accused, dutch_police_action, dutch_second_offensive, east_german_rising_crushed, ecsc_founded, edc_rejected, elysee_accords, germany_divided, germany_rebuilding, greek_border_closed, guatemala_coup, hbomb_program, human_rights_declared, india_partitioned, indochina_war, indonesia_independent, iran_coup_1953, iran_crisis_un, iran_oil_boycott, israel_armistice, israel_founded, italy_us_intervention, japan_emperor_retained, japan_treaty, kashmir_ceasefire, kashmir_war, kenya_emergency, khrushchev_leader, kim_allowed_1950, korea_crossed_38th, korea_intervention, korea_occupation_zones, korea_separate_elections, korean_armistice, macarthur_relieved, marshall_plan, marshall_soviet_boycott, nato_founded, nsc68_adopted, nuremberg_twelve_trials, occupation_zones, polish_vote_rigged, prc_proclaimed, soviet_bomb, soviet_thaw, soviets_stayed_iran, stalin_note_rejected, taiwan_treaty, tito_charged, tito_split, truman_doctrine, vietnam_partitioned, warsaw_pact, west_germany_in_nato]
-  relations: { "SUN:USA": -20, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": -25, "CHN:USA": -70, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": 40, "CHN:SUN": 70, "TWN:USA": 70, "GBR:IRN": -30, "PRK:SUN": 3, "ISR:SUN": -10, "JPN:USA": 45, "KOR:PRK": -60, "DEU:USA": 50, "KOR:USA": 50, "PRK:USA": -65 }
+  relations: { "SUN:USA": -20, "GBR:USA": 80, "FRA:USA": 60, "GBR:SUN": -25, "CHN:USA": -70, "SUN:YUG": -10, "IND:PAK": -30, "NLD:USA": 40, "CHN:SUN": 70, "TWN:USA": 70, "GBR:IRN": -30, "PRK:SUN": 3, "ISR:SUN": -10, "JPN:USA": 45, "KOR:PRK": -60, "DEU:USA": 50, "KOR:USA": 50, "PRK:USA": -65, "DEU:GBR": 40, "FRA:GBR": 50, "TUR:USA": 45 }
   wars:
     - { id: mau_mau_war, sides: [[GBR], [GBR]], start: 1952-10, casualties: 25000 }
     - { id: algerian_war, sides: [[FRA], [FRA]], start: 1954-11, casualties: 501000 }

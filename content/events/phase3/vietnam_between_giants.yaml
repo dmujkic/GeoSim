@@ -8,7 +8,7 @@ events:
     requires: { all: [{ flag: prc_proclaimed }, { not: { flag: moscow_beijing_allied } }, { any: [{ flag: vietnam_independent }, { flag: vietnam_unity_agreed }, { flag: vietnam_united_communist }] }] }
     title: Between two giants
     summary: >-
-      In your world Vietnam is one country, ruled from Hanoi. Moscow and Beijing no longer agree on everything, in public or behind closed doors, and both expect its support. Whom does Hồ Chí Minh offend?
+      In your world Vietnam is one country, ruled from Hanoi. Moscow and Beijing no longer agree on everything, and both expect its support. Whom does Hồ Chí Minh offend?
     inYourWorld:
       - if: { flag: vietnam_french_partner }
         text: >-

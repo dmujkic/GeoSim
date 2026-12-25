@@ -203,6 +203,7 @@ events:
           The canal is taken, but the Arab world and much of Asia turn against the West, and Moscow claims to be
           the friend of the colonised.
         effects: { relations.GBR:USA: 10, relations.EGY:USA: -30, world.tension: 6, world.decolonization: -5, relations.EGY:SUN: 20 }
+        addCasualties: { suez_war: 2000 }
         setFlags: [suez_backed]
         later:
           - { in: 4m, endWar: suez_war, effects: { GBR.economy: -5 } }
@@ -215,6 +216,7 @@ events:
         outcomeText: >-
           The fighting goes on for weeks before exhaustion and world opinion end it. No one thanks Washington.
         effects: { world.tension: 3, relations.EGY:USA: -5, relations.GBR:USA: -3 }
+        addCasualties: { suez_war: 1000 }
         setFlags: [suez_us_neutral]
         later:
           - { in: 2m, endWar: suez_war, effects: { GBR.economy: -3, EGY.stability: 5 } }

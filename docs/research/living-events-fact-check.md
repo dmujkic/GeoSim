@@ -208,3 +208,16 @@ Two independent readers as before, one for facts and one for fairness, consequen
 - **Changed worlds.** The presidents of a Russia without Putin follow a calendar that older events had fixed, and the text on 2011 ignored it. The rouble and Pristina had Yeltsin in office in worlds with President Zyuganov. A coup in Kabul left the government of the old president in place.
 - **Tilt.** Force had only losses in the North Caucasus, in Kabul and in the presidency of 2011, and the repaired railway only gains. Four texts did not say who had killed.
 - **Sources.** The number of prisoners who died on the first railway through Siberia is not known exactly, and the text says so. Two pages were read only as summaries of a search engine and are marked.
+
+## 0.40.0: what the simulations found
+
+After 0.39.0 the owner asked for simulations "to make sure they make sense": about 470 whole games as every country, as Washington and as Moscow, with random, gentle and harsh players, and two of them read from beginning to end. The stories held together. The numbers did not always.
+
+- **War dead.** The game counted 15,000 for Vietnam and 430,000 for Korea. Both now follow the estimates on the wars' Wikipedia pages, like the other wars that the game tracks; the dead of famines and massacres outside these wars are told in the texts and not counted. The Soviet war in Afghanistan was not counted at all. The weight in the peace score was changed with the numbers (one point for a million instead of a quarter of one).
+- **Relations.** Only events moved them, so that West Germany and America, Japan and America or Israel and America were hardly friends in 2011, and Russia and America stood at -70. Quiet changes now come at the start of a phase, each with its reason as a condition.
+- **Forgotten bombs.** Taiwan, Turkey and Yugoslavia can build an atomic bomb in changed worlds. Later events about them now know it, and the war over Kosovo takes another course.
+- **False claims.** Moscow and Beijing "have quarrelled" in worlds in which they had not, and Hanoi turned to Moscow after it had let the Paracel Islands go.
+- **Repetition.** Living events have more versions, by region and by what has happened before.
+- **Left as they are, by the owner's word:** changed worlds are often calmer and richer than history, and very gentle or very harsh players reach the ends of the scales. What is possible may happen.
+
+Two independent readers checked the numbers and the texts, and both read the corrections again. They found the dead of Indochina counted too early, longer wars that cost no lives, a joke beside Srebrenica, and options that no longer fitted the new texts.
