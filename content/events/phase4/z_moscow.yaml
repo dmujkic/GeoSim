@@ -97,6 +97,8 @@ events:
       Kosygin, who is responsible for the economy, wants to try it. The leadership must decide how far to
       go.
     inYourWorld:
+      - if: { flag: soviet_laboratory_1958 }
+        text: 'The space laboratory of 1958 had been late, and it had worked. Alexei Kosygin likes to mention it when somebody asks for a record.'
       - if: { flag: brezhnev_quiet_1964 }
         text: 'Brezhnev was chosen a year ago because he offends nobody. This reform will offend somebody, whatever becomes of it.'
     context:
@@ -484,3 +486,155 @@ events:
           long. It is said that people are born onto it.
         effects: { SUN.economy: 3, SUN.military: 3, SUN.stability: -1 }
         setFlags: [soviet_trucks_1966]
+
+  - id: moon_1964
+    type: anchor
+    window: { from: 1964-08, to: 1964-08 }
+    location: { point: [37.8, 55.92] }
+    decider: SUN
+    title: 'Who goes to the Moon?'
+    summary: >-
+      President Kennedy promised in 1961 that an American would walk on the Moon before 1970. Factories all
+      over America are working on it. The Soviet Union has sent the first human being into space and has
+      said nothing about the Moon. Now the leadership must decide whether it wants to go there as well.
+    inYourWorld:
+      - if: { flag: us_space_left_small }
+        text: 'America was the first in orbit and has spent little on it since. Kennedy''s promise surprised his own engineers most of all. In Moscow they think that he can still be overtaken.'
+    context:
+      whyNow: >-
+        Sergei Korolev wants to build a giant rocket for it. His rival Vladimir Chelomei has a design of his
+        own, and good friends. The country's best engine builder refuses to work with Korolev. The ministry
+        of finance asks what there is on the Moon.
+      actors: ['Sergei Korolev', 'Vladimir Chelomei', 'the cosmonauts']
+      background: >-
+        In April 1961 Yuri Gagarin circled the earth. In September 1963 Kennedy proposed at the UN that both
+        countries should go to the Moon together, and got no clear answer. Rockets for bombs and rockets for
+        space come from the same factories.
+    historiansDebate: >-
+      Could Moscow have won? Most historians say that it began three years too late, divided its money
+      between rivals and saved on tests. Khrushchev's son says that his father had been ready to accept
+      Kennedy's offer; there is no paper that proves it.
+    before: [sputnik]
+    inShort: 'In August 1964 the Soviet Union secretly decided to send people to the Moon, with two rival programmes. Its giant rocket failed four times. Americans landed there in July 1969.'
+    whatHappened: >-
+      In August 1964 Moscow ordered two programmes at once: Chelomei was to fly round the Moon, and Korolev
+      was to land on it. In public it denied taking part in a race. Korolev died in 1966. His giant rocket
+      was launched four times from 1969 on and failed each time. In July 1969 Americans walked on the Moon.
+      The programme was ended in 1974 and kept secret until 1990.
+    sources:
+      - citation: 'Wikipedia, "Soviet crewed lunar programs"'
+        url: https://en.wikipedia.org/wiki/Soviet_crewed_lunar_programs
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "N1 (rocket)"'
+        url: https://en.wikipedia.org/wiki/N1_(rocket)
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Space Race"'
+        url: https://en.wikipedia.org/wiki/Space_Race
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: two_programmes
+        label: 'Both of them, in secret'
+        description: 'Chelomei flies round it, Korolev lands on it. If it works, the world will hear of it.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Moscow did.'
+        outcomeText: >-
+          Two design offices build two spaceships and do not talk to each other. In the steppe a hall is put
+          up in which a church would fit. Foreigners who ask are told that Soviet science has other aims.
+          The cosmonauts practise with a helicopter how to land with the engine off.
+        effects: { SUN.economy: -1 }
+        setFlags: [moon_two_rockets]
+      - id: together_with_them
+        label: 'Together with the Americans'
+        description: 'Take up the offer that Kennedy made. One ship, two flags, half the bill.'
+        plausibility: speculative
+        plausibilityNote: 'Kennedy proposed it at the UN in 1963. Whether Khrushchev wanted to accept is disputed.'
+        outcomeText: >-
+          It takes a year until both sides have agreed which way the hatch opens. The generals of both
+          countries count what the others could learn. In 1971 a man from Ohio and a woman from Yaroslavl
+          climb down the same ladder. They have been told to step off it at the same moment, and they do.
+        effects: { SUN.economy: 1, SUN.military: -2, SUN.stability: 2, relations.SUN:USA: 12, world.tension: -5 }
+        setFlags: [moon_together]
+      - id: a_house_in_orbit
+        label: 'A house in orbit'
+        description: 'Leave the Moon to them. We build a station round the earth, where people can stay.'
+        plausibility: speculative
+        plausibilityNote: 'Moscow took this road later: its first space station flew in 1971.'
+        outcomeText: >-
+          The Americans land in 1969. In Moscow the news comes after the harvest report. Two years earlier
+          three cosmonauts have moved into something the size of a bus, with a table and a pot of onions.
+          They stay for four weeks, then others for three months. One of them has forgotten how to walk.
+        effects: { SUN.economy: 1, SUN.stability: 1, relations.SUN:USA: 1 }
+        setFlags: [soviet_station_1967]
+
+  - id: ussuri_quiet_1969
+    slot: border_1969
+    type: variant
+    window: { from: 1969-09, to: 1969-09 }
+    location: { country: SUN, point: [133.8, 46.5] }
+    decider: SUN
+    requires: { all: [{ flag: prc_proclaimed }, { not: { flag: sino_soviet_split } }] }
+    title: 'A river with two banks'
+    summary: >-
+      Moscow and Beijing have not broken with each other in your world. Nobody is shooting on the Ussuri.
+      But China has unrolled an old map. It says that the tsars took a million square kilometres from it by
+      force, and it asks to whom the islands in the river belong. The leadership must decide what to answer.
+    context:
+      whyNow: >-
+        Under the old treaties the border runs along the Chinese bank, so that all the islands are Russian.
+        Elsewhere borders run down the middle of a river. The islands are flooded in spring; fishermen and
+        cows use them. The generals say that whoever gives away an island is asked for a city next.
+      actors: ['Alexei Kosygin', 'Zhou Enlai', 'the border guards']
+    historiansDebate: >-
+      This is a speculative variant. In real history historians argue about whether the shooting of 1969 was
+      about islands at all, or whether Mao needed an enemy. In a world without the quarrel only the islands
+      are left.
+    whatHappened: >-
+      In history Moscow withdrew its experts from China in 1960, and the two became enemies. In March 1969
+      Chinese and Soviet soldiers killed each other on the island of Zhenbao. In 1991 the Soviet Union
+      recognised that it belonged to China, and in 2008 the last pieces of the border were settled.
+    sources:
+      - citation: 'Wikipedia, "Sino-Soviet border conflict"'
+        url: https://en.wikipedia.org/wiki/Sino-Soviet_border_conflict
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Zhenbao Island"'
+        url: https://en.wikipedia.org/wiki/Zhenbao_Island
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: middle_of_the_river
+        label: 'The middle of the river'
+        description: 'Draw the line where the water is deepest. What lies on the other side is theirs.'
+        plausibility: speculative
+        plausibilityNote: 'This is how the border was drawn in 1991.'
+        outcomeText: >-
+          Boats from both sides measure the depth for a summer. Four hundred islands change their owner, and
+          eleven cows. In Khabarovsk an old man spits into the river. Beijing rolls up the map with the
+          million square kilometres and puts it into a cupboard, not into the stove. The generals make a
+          note of the cupboard.
+        effects: { SUN.stability: -1, SUN.military: -1, relations.CHN:SUN: 14, world.tension: -3 }
+        setFlags: [amur_border_drawn]
+      - id: dam_together
+        label: 'Build a dam together'
+        description: 'Not a word about lines. A power station that belongs to both, with lights on both banks.'
+        plausibility: speculative
+        plausibilityNote: 'Both countries had studied dams on the Amur together in the fifties.'
+        outcomeText: >-
+          Twenty thousand workers of both countries live in one town with two clocks. The dam is ready in
+          1977 and has two flags and one switch. Several villages are under water, on both sides, and nobody
+          has asked them. Since then it has been inconvenient to shoot at one another.
+        effects: { SUN.economy: 2, CHN.economy: 4, relations.CHN:SUN: 10, world.tension: -2 }
+        setFlags: [amur_dam_1969]
+      - id: guard_the_islands
+        label: 'Guard the islands'
+        description: 'The treaties are valid. A tower on each island, and tea for whoever comes in peace.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          Two hundred towers are built, and in each of them four young men are bored. In winter they play
+          football with the Chinese on the ice, until a captain hears of it. One night somebody shoots at a
+          light. There are three dead, and both governments speak of a hunting accident. The map in Beijing
+          remains on the wall.
+        effects: { SUN.military: 2, SUN.economy: -1, relations.CHN:SUN: -14, world.tension: 2 }
+        setFlags: [amur_towers_1969]

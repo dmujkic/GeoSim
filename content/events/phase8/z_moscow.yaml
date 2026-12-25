@@ -11,6 +11,11 @@ events:
       Mikhail Khodorkovsky heads the oil company Yukos, is its largest owner and the richest man in Russia. He gives money to
       opposition parties and is negotiating with American companies about selling them a share. Prosecutors
       want to arrest him. Russia's president must decide how much power money may have.
+    inYourWorld:
+      - if: { flag: oil_taxed_1998 }
+        text: 'In 1998 the state made the oil companies pay once already. They have paid ever since. All the more people in the Kremlin wonder what one of them still wants with a parliament.'
+      - if: { flag: rouble_slid_1998 }
+        text: 'Russia has not missed a payment since 1998. Its bonds are popular in London. The bankers ask what an arrest would do to them.'
     context:
       whyNow: >-
         In December a new parliament will be elected. In February Khodorkovsky contradicted the president in
@@ -79,6 +84,7 @@ events:
         setFlags: [khodorkovsky_minister]
 
   - id: after_beslan_2004
+    slot: caucasus_2004
     type: anchor
     window: { from: 2004-09, to: 2004-09 }
     location: { point: [44.54, 43.18] }
@@ -158,6 +164,7 @@ events:
         setFlags: [chechnya_peace_2006]
 
   - id: ukraine_gas_2006
+    slot: gas_2006
     type: anchor
     window: { from: 2006-01, to: 2006-01 }
     location: { point: [31.6, 51.9] }
@@ -248,6 +255,16 @@ events:
       peacekeepers are stationed there, and some are dead. Russian columns are waiting at the tunnel through
       the Caucasus. The leadership in Moscow must decide how far they go.
     inYourWorld:
+      - if: { flag: fleet_for_gas_2006 }
+        text: 'Russia''s fleet may stay in Sevastopol until 2042. From there it is a night to the Georgian coast.'
+      - if: { flag: mountains_judges_2004 }
+        text: 'Russia has tried its own policemen for what they did in the mountains. Some in Moscow say that one could demand the same of Tbilisi, before a court.'
+      - if: { flag: mountains_orchards_2004 }
+        text: 'In Russia''s own mountains it has become quieter, since there is a road and some work. On the road the tanks could be at the tunnel in a night.'
+      - if: { flag: mountains_policed_2004 }
+        text: 'In Russia''s own mountains the police and the underground have been killing each other for four years. The generals have few soldiers to spare, and say that this is one more reason to hurry.'
+      - if: { flag: kosovo_joint_patrols }
+        text: 'In Kosovo Russians and Americans guarded the same villages for years. Somebody in the ministry asks whether that could not be done here.'
       - if: { flag: chechnya_peace_2006 }
         text: 'Since 2006 Chechnya has governed itself, by treaty. In Moscow the generals say that one gives away nothing more in the mountains. Others say that it has been quiet there for two years.'
     context:
@@ -398,6 +415,7 @@ events:
         setFlags: [moscow_joined_libya]
 
   - id: president_2012
+    slot: moscow_2011
     type: anchor
     window: { from: 2011-09, to: 2011-09 }
     location: { point: [37.56, 55.72] }
@@ -552,3 +570,217 @@ events:
           ammunition. In the spring Georgia elects somebody who speaks more quietly.
         effects: { relations.GEO:USA: -10, relations.SUN:USA: 7, GEO.stability: -3, GEO.freedom: 3, world.tension: -4 }
         setFlags: [georgia_rebuked_2008]
+
+  - id: mountains_quiet_2004
+    slot: caucasus_2004
+    type: variant
+    window: { from: 2004-09, to: 2004-09 }
+    location: { country: SUN, point: [43.61, 43.49] }
+    decider: SUN
+    requires: { all: [{ flag: soviet_union_dissolved }, { not: { all: [{ flag: chechnya_war }, { flag: putin_president }] } }] }
+    title: 'The young men in the mountains'
+    summary: >-
+      Seven small republics lie on the northern side of the Caucasus, and in some of them two young men out
+      of three have no work. A bomb has gone off in the market of Nalchik, and eleven people are dead. The
+      police have closed the mosques. The president in Moscow must decide what he sends to the mountains.
+    context:
+      whyNow: >-
+        Preachers who have studied abroad say that the old men have sold themselves. The police beat people
+        whom they find with a beard, and some of them do not come home. The governors want money and ask
+        that nobody should enquire about it. In your world Chechnya has gone its own way, for better or
+        worse, and everybody here has a cousin there.
+      actors: ['the president in Moscow', 'the governors of the North Caucasus', 'the mothers of arrested men']
+    historiansDebate: >-
+      This is a speculative variant. In real history observers argue about whether poverty, religion or the
+      violence of the police drove young people in the North Caucasus into the underground. Most name all
+      three, in a different order.
+    whatHappened: >-
+      In history the second war in Chechnya spread over the whole North Caucasus. In September 2004
+      terrorists took a school in Beslan; more than 330 people died. In October 2005 gunmen attacked
+      Nalchik, and at least 80 people were killed. Moscow did away with the election of governors.
+    sources:
+      - citation: 'Wikipedia, "Insurgency in the North Caucasus"'
+        url: https://en.wikipedia.org/wiki/Insurgency_in_the_North_Caucasus
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "2005 raid on Nalchik"'
+        url: https://en.wikipedia.org/wiki/2005_raid_on_Nalchik
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: more_police
+        label: 'More police'
+        description: 'Whoever hides them goes with them. Order first, and then we shall see.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          In a year four hundred men are killed in the mountains. The newspapers call all of them bandits,
+          and the mothers of ninety say otherwise. There are fewer bombs in the markets and more on the
+          roads. The police get better cars. In the villages people greet them and do not say anything else.
+        effects: { SUN.military: 1, SUN.stability: -3, SUN.freedom: -5, relations.SUN:USA: -1 }
+        setFlags: [mountains_policed_2004]
+      - id: work_first
+        label: 'Hotels and orchards'
+        description: 'A road, a university and ski lifts. A man who has to get up in the morning does not go into the forest.'
+        plausibility: speculative
+        plausibilityNote: 'Moscow did found a company for ski resorts in the Caucasus in 2010.'
+        outcomeText: >-
+          Of each rouble thirty kopecks arrive. For these there are a road, half a university and a ski lift
+          that belongs to a governor's nephew. All the same, buses go to work in the morning. A bomb kills
+          four people in the second year, and none in the third. The apples are sold in Moscow under a
+          foreign name.
+        effects: { SUN.economy: -2, SUN.stability: 4, SUN.freedom: 0 }
+        setFlags: [mountains_orchards_2004]
+      - id: judges_and_elections
+        label: 'Judges from elsewhere'
+        description: 'Let them elect their governors, and try policemen before a court in another city.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          In Rostov 26 policemen are sentenced, and in Nalchik there is dancing. In three republics a new
+          man is elected, and one of them is worse than the old one. The police say that nobody can work
+          like this, and for a summer they do not. Nineteen people are killed in it. In the autumn fewer
+          sons are missing.
+        effects: { SUN.freedom: 7, SUN.stability: -2, relations.SUN:USA: 5 }
+        setFlags: [mountains_judges_2004]
+
+  - id: kiev_gas_other_2006
+    slot: gas_2006
+    type: variant
+    window: { from: 2006-01, to: 2006-01 }
+    location: { country: SUN, point: [30.52, 50.45] }
+    decider: SUN
+    requires: { all: [{ flag: soviet_union_dissolved }, { not: { flag: orange_revolution } }] }
+    title: 'A friend who pays little'
+    summary: >-
+      Ukraine did not vote again in 2004 in your world. In Kiev there are people with whom Moscow can talk.
+      They pay 50 dollars for gas that brings more than 200 in the West, and they would like it to stay that
+      way. The Russian president must decide what a friend has to pay.
+    context:
+      whyNow: >-
+        Four fifths of the gas that Russia sells to Western Europe flows through Ukraine. Gazprom loses
+        billions with the price. Some of the gas disappears on the way, and people on both sides of the
+        border have got rich with it. In the port of Sevastopol Russia's Black Sea Fleet has a lease until
+        2017.
+      actors: ['Alexei Miller of Gazprom', 'the government in Kiev', 'the Black Sea Fleet']
+    historiansDebate: >-
+      This is a speculative variant. In real history the argument is about whether Moscow raised the price
+      of gas for reasons of business or of politics. In this world politics speak against it and business
+      for it.
+    whatHappened: >-
+      In history Ukraine voted again after the Orange Revolution, and Viktor Yushchenko won. On 1 January
+      2006 Gazprom turned off Ukraine's gas for three days over the price, and several countries in Europe
+      got less. In 2010 a later president extended the lease of the fleet to 2042 for cheaper gas.
+    sources:
+      - citation: 'Wikipedia, "Russia–Ukraine gas disputes"'
+        url: https://en.wikipedia.org/wiki/Russia%E2%80%93Ukraine_gas_disputes
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Kharkiv Pact"'
+        url: https://en.wikipedia.org/wiki/Kharkiv_Pact
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: gas_for_the_fleet
+        label: 'Cheap gas for the harbour'
+        description: 'The price stays. For that the fleet may stay in Sevastopol for another 25 years.'
+        plausibility: speculative
+        plausibilityNote: 'In 2010 the two countries did make such a bargain.'
+        outcomeText: >-
+          In parliament in Kiev they throw eggs and smoke bombs, and vote in favour under umbrellas. The gas
+          costs 80 dollars. The steelworks in the east are glad of it, and nobody insulates a house. In the
+          west of the country the word fleet is painted on the walls, and next to it a price.
+        effects: { SUN.economy: -3, SUN.military: 2, relations.SUN:UKR: 8, UKR.economy: 3, UKR.stability: -4, relations.SUN:USA: -3 }
+        setFlags: [fleet_for_gas_2006]
+      - id: same_price_for_all
+        label: 'The same price for everybody'
+        description: '230 dollars, for friends too. Business is business.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          In Kiev they had not expected it from this side. The government pays for two months and then no
+          longer. Ukrainians put on sweaters and close steelworks. In spring the friend of Moscow loses the
+          election to somebody who speaks of independence. At Gazprom they show the president a very good
+          balance sheet.
+        effects: { SUN.economy: 4, relations.SUN:UKR: -14, UKR.economy: -5, UKR.stability: -3 }
+        setFlags: [friends_pay_too_2006]
+      - id: meters_at_the_border
+        label: 'Meters at the border'
+        description: 'Up to now nobody has known how much gets lost. Put in meters, publish the figures, and then raise the price a little each year.'
+        plausibility: speculative
+        plausibilityNote: 'European companies had long asked for meters.'
+        outcomeText: >-
+          It turns out that a fifth does not arrive, and that it did not disappear in Ukraine alone. Two
+          directors go on holiday and do not come back. The price rises by thirty dollars a year, and one
+          can plan with that. The figures are on the internet every morning. For some weeks this is the most
+          read page in both countries.
+        effects: { SUN.economy: 1, SUN.freedom: 2, SUN.stability: -1, relations.SUN:UKR: 6, UKR.economy: 1 }
+        setFlags: [gas_meters_2006]
+
+  - id: moscow_chair_2011
+    slot: moscow_2011
+    type: variant
+    window: { from: 2011-09, to: 2011-09 }
+    location: { country: SUN, point: [37.62, 55.75] }
+    decider: SUN
+    requires: { all: [{ flag: soviet_union_dissolved }, { not: { flag: putin_president } }] }
+    title: 'An empty chair'
+    summary: >-
+      Russia's president may not stand again next year; the constitution says so. In your world nobody has
+      been in the Kremlin for long enough to feel at home there. The people around him have three names and
+      a proposal: one could change the constitution. He must decide by the party congress.
+    context:
+      whyNow: >-
+        The price of oil is high, and there are more cars than ever in the streets. In the provinces people
+        complain about officials who own half a town. In the Arab countries several rulers did not want to
+        leave this year. The president has a dacha, a book that he has begun, and a son with a company.
+      actors: ['the president', 'the governors', 'the voters']
+    historiansDebate: >-
+      This is a speculative variant. In real history political scientists argue about whether Russia lacked
+      free elections because of one man, or whether another in his place would have done the same. This
+      world gives an answer that proves nothing about ours.
+    whatHappened: >-
+      In history Vladimir Putin succeeded Boris Yeltsin. In September 2011 he and Dmitry Medvedev announced
+      that they would change places, after a parliamentary election tens of thousands protested, and in
+      March 2012 Putin was elected president for the third time.
+    sources:
+      - citation: 'Wikipedia, "2012 Russian presidential election"'
+        url: https://en.wikipedia.org/wiki/2012_Russian_presidential_election
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "President of Russia"'
+        url: https://en.wikipedia.org/wiki/President_of_Russia
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: name_an_heir
+        label: 'Name an heir'
+        description: 'One of the three, on television, at the desk. Then people know whom to vote for.'
+        plausibility: speculative
+        plausibilityNote: 'This is how Yeltsin did it in 1999.'
+        outcomeText: >-
+          It is the governor with the good teeth. He wins with 58 per cent, and in two regions with 104. The
+          old president keeps his dacha. In the first month the heir dismisses his friends, and in the
+          second he has the son's company examined. The book about it is finished sooner than planned.
+        effects: { SUN.stability: 3, SUN.freedom: -4, relations.SUN:USA: -1 }
+        setFlags: [russia_heir_2012]
+      - id: one_more_time
+        label: 'One more time'
+        description: 'The constitution was written by people, and people can change it.'
+        plausibility: speculative
+        plausibilityNote: 'Rulers in several countries of the former Soviet Union have done this.'
+        outcomeText: >-
+          Parliament needs an afternoon. On the squares there are people in the evening, first with candles
+          and then with drums, for eleven weeks. A student is killed by a stun grenade in Yekaterinburg. The
+          president wins with 53 per cent. He had not looked tired on the posters.
+        effects: { SUN.stability: -6, SUN.freedom: -8, relations.SUN:USA: -5, world.tension: 1 }
+        setFlags: [russia_no_limit_2012]
+      - id: empty_chair_open
+        label: 'Leave the chair empty'
+        description: 'No heir and no advice. He goes on holiday until the election.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          For the first time nobody in the ministries knows what is expected, and some work better for it.
+          Fourteen people stand. There are three debates, and in one of them a candidate cries. In the
+          second round a woman from Novosibirsk wins by 200,000 votes. The loser counts for four days, and
+          then he calls her.
+        effects: { SUN.stability: -2, SUN.freedom: 14, relations.SUN:USA: 9, world.tension: -3 }
+        setFlags: [russia_open_vote_2012]

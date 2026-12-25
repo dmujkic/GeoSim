@@ -101,6 +101,12 @@ events:
     title: Revolution in Hungary
     summary: Imre Nagy's new government has declared Hungary's withdrawal from the Warsaw Pact. Should Moscow crush the revolution?
     inYourWorld:
+      - if: { flag: pact_without_reason }
+        text: 'The eastern alliance is a year and a half old. Its treaty speaks of attacks from outside. In Budapest people quote it.'
+      - if: { flag: austria_kept_zone }
+        text: 'Behind Hungary''s western border Soviet soldiers stand as well, in their zone of Austria. Nobody can flee that way.'
+      - if: { flag: austria_free_1955 }
+        text: 'A year ago the Red Army left Austria. In Budapest everybody knows it. The border is an hour and a half from the parliament.'
       - if: { flag: yugoslavia_built_1948 }
         text: 'Yugoslavia has been trading with both sides since 1948, and in Budapest they know what shoes cost there.'
       - if: { flag: austria_waited_1955 }
@@ -202,6 +208,14 @@ events:
     title: Revolution in Hungary, without a Warsaw Pact
     summary: In this world there is no Warsaw Pact. Hungarians have risen against their communist government. Should Moscow crush them?
     inYourWorld:
+      - if: { flag: soviet_troops_fewer_1955 }
+        text: 'A year ago Moscow brought a quarter of its soldiers home. In Budapest two of the barracks are a hospital now, and both sides bring their wounded there.'
+      - if: { flag: eastern_market_1955 }
+        text: 'For a year Moscow has paid Hungary fair prices for its bauxite. The shops are a little fuller. Nobody on the streets of Budapest is shouting about bauxite.'
+      - if: { flag: austria_kept_zone }
+        text: 'Behind Hungary''s western border Soviet soldiers stand as well, in their zone of Austria. Nobody can flee that way.'
+      - if: { flag: austria_free_1955 }
+        text: 'A year ago the Red Army left Austria. In Budapest everybody knows it. The border is an hour and a half from the parliament.'
       - if: { flag: poland_invaded }
         text: >-
           Soviet troops have been holding Poland down since last month's intervention. Hungarians know what

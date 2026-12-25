@@ -80,6 +80,7 @@ events:
         setFlags: [us_date_1970, vietnamization]
 
   - id: border_clash_1969
+    slot: border_1969
     type: anchor
     window: { from: 1969-09, to: 1969-09 }
     location: { country: CHN, point: [133.86, 46.49] }

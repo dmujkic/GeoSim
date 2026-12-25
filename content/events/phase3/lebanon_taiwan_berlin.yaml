@@ -208,6 +208,8 @@ events:
     title: Khrushchev's Berlin ultimatum
     summary: Khrushchev demands that the Western powers leave West Berlin within six months. How should Washington respond?
     inYourWorld:
+      - if: { flag: vienna_four_powers }
+        text: 'In Vienna officers of all four powers have been driving round in one jeep since the war. In the Kremlin somebody has asked why that should not do for Berlin.'
       - if: { flag: austria_divided_1955 }
         text: 'Vienna has been divided since 1955, like Berlin. Khrushchev has two cities to talk about, and mentions the smaller one first.'
       - if: { flag: berlin_roads_open }

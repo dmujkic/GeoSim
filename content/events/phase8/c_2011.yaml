@@ -365,6 +365,10 @@ events:
     summary: >-
       In March boys in the Syrian town of Daraa wrote on a wall that the regime must fall, and were tortured for it. Since then hundreds of thousands have marched, and soldiers have shot at them. President Bashar al-Assad speaks of terrorists. President Obama must decide what America will say, and what it will do.
     inYourWorld:
+      - if: { flag: syria_dam_1973 }
+        text: 'Thousands of Syrian doctors and engineers studied in Moscow. Some are now treating the wounded in cellars, and some are ministers.'
+      - if: { flag: syria_armed_by_moscow_1973 }
+        text: 'Assad''s father got his army from Moscow for a harbour in 1973. The tanks in front of Hama are the grandchildren of those tanks.'
       - if: { flag: georgia_rebuked_2008 }
         text: 'In 2008 Washington told a friend publicly that he had begun a war. In Damascus they wonder what it says to those who are not its friends.'
       - if: { all: [{ flag: moscow_joined_libya }, { flag: libya_bombed_2011 }] }
@@ -467,6 +471,12 @@ events:
     summary: >-
       By an agreement of 2008 the last American soldier must leave Iraq by the end of this year. Washington has asked to keep some of them there. Iraq will not protect them from its courts. President Obama must decide whether to go on asking.
     inYourWorld:
+      - if: { flag: russia_open_vote_2012 }
+        text: 'Russia''s president is leaving without naming an heir. In Baghdad an American general says that this is what one had come here for.'
+      - if: { flag: russia_no_limit_2012 }
+        text: 'In Russia the constitution has been changed so that the president can stay. People are standing on the squares every evening. The Kremlin says that Washington is paying for the drums.'
+      - if: { flag: russia_heir_2012 }
+        text: 'In Russia the president has shown the country his heir on television. In Washington they are looking for somebody who has met the man.'
       - if: { flag: russia_open_race_2012 }
         text: 'In Russia both leaders have withdrawn, and anybody may stand for president. The Americans who are packing in Baghdad follow it on television.'
       - if: { flag: medvedev_stayed_2012 }

@@ -1,0 +1,160 @@
+# 0.39.0: what Moscow decided (plan 15).
+events:
+  - id: rouble_1998
+    slot: moscow_1998
+    type: anchor
+    window: { from: 1998-08, to: 1998-08 }
+    location: { point: [37.62, 55.75] }
+    decider: SUN
+    requires: { flag: soviet_union_dissolved }
+    title: 'The rouble'
+    summary: >-
+      Russia is borrowing money at more than a hundred per cent in order to pay back what it borrowed in the
+      spring. It has promised that a dollar will not cost more than seven roubles. The reserves are running
+      out. The government of the 35-year-old Sergei Kiriyenko must decide by Monday what gives way.
+    context:
+      whyNow: >-
+        In July the International Monetary Fund and others promised 22 billion dollars, and the first five
+        are already gone. Oil has never been so cheap in years. Miners who have not been paid have blocked
+        the railways. Boris Yeltsin said on Friday that there would be no devaluation.
+      actors: ['Sergei Kiriyenko', 'Boris Yeltsin', 'the International Monetary Fund']
+      background: >-
+        Since the crash in Asia last year investors have been taking their money out of poor countries. In
+        Russia the state owes its own workers billions in wages. Banks have borrowed dollars and lent them
+        to the state. Many families have only just begun to trust a savings bank again.
+    historiansDebate: >-
+      Was it a catastrophe or a cure? Many Russians lost their savings a second time in seven years and did
+      not forgive the reformers. Economists point out that the cheap rouble and dearer oil brought the
+      longest boom in the country's modern history.
+    before: [shock_therapy_1992]
+    inShort: 'On 17 August 1998 Russia devalued the rouble and stopped paying its debts. People lost their savings, and banks collapsed. From 1999 on the economy grew again.'
+    whatHappened: >-
+      On 17 August 1998 Russia let the rouble fall, stopped paying its debts at home and forbade its banks
+      to pay theirs abroad for ninety days. Within five weeks a dollar cost 21 roubles instead of six.
+      Prices rose by 84 per cent that year, and large banks collapsed. Kiriyenko was dismissed after six
+      days. From 1999 on the economy grew.
+    sources:
+      - citation: 'Wikipedia, "1998 Russian financial crisis"'
+        url: https://en.wikipedia.org/wiki/1998_Russian_financial_crisis
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Sergey Kiriyenko"'
+        url: https://en.wikipedia.org/wiki/Sergey_Kiriyenko
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: both_at_once
+        label: 'Let go of everything'
+        description: 'Devalue, and stop paying. Better one terrible Monday than another year like this.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what the government did.'
+        outcomeText: >-
+          On Monday there are queues at the banks, and on Tuesday at the shops. People buy washing machines
+          so as to have something. A teacher in Perm works out what is left of her savings: a coat. In the
+          offices of foreign banks telephones ring until midnight. In the autumn Russian cheese is suddenly
+          cheaper than Dutch.
+        effects: { SUN.stability: -1 }
+        setFlags: [rouble_fell_1998]
+      - id: devalue_and_pay
+        label: 'Let the rouble fall, but pay'
+        description: 'Cheaper money, and every creditor gets what he was promised, only later and in roubles.'
+        plausibility: speculative
+        plausibilityNote: 'Economists such as Andrei Illarionov had urged the government to let the rouble go.'
+        outcomeText: >-
+          The rouble falls to fifteen and stays there. The savings banks remain open. The state pays its
+          debts with money that is worth half, and calls it paying. Foreign bankers sit in Moscow for two
+          years and negotiate over tea that gets worse. The miners get their wages, and with them they can
+          buy half as much.
+        effects: { SUN.stability: 4, SUN.economy: -3, relations.SUN:USA: 2 }
+        setFlags: [rouble_slid_1998]
+      - id: the_oil_men_pay
+        label: 'The oil men pay'
+        description: 'They got the wells for next to nothing. Now they pay their taxes, all of them, this month.'
+        plausibility: speculative
+        plausibilityNote: 'The government had tried in vain to collect the tax debts of the big companies.'
+        outcomeText: >-
+          Tax officers with masks stand in the lobbies of six companies. Four pay, one flees to Spain, and
+          one owns a television station. For three weeks it broadcasts films about the tax officers. The
+          rouble holds until the spring. The wages are paid. Yeltsin's daughter is told by friends what this
+          could cost her father.
+        effects: { SUN.economy: 2, SUN.stability: -3, SUN.freedom: -1, relations.SUN:USA: 1 }
+        setFlags: [oil_taxed_1998]
+
+  - id: pristina_1999
+    type: anchor
+    window: { from: 1999-06, to: 1999-06 }
+    location: { point: [21.03, 42.57] }
+    decider: SUN
+    requires: { all: [{ flag: soviet_union_dissolved }, { flag: kosovo_war_nato }, { not: { flag: kosovo_ground_war } }] }
+    regardless: [tito_split]
+    title: 'Two hundred men in Bosnia'
+    summary: >-
+      The war over Kosovo is over. Tomorrow NATO's troops will march in. Russia helped to bring about the
+      peace and wants a sector of its own there; NATO says no. In Bosnia, a day's drive away, there are
+      Russian soldiers. Moscow must decide what they are to do.
+    context:
+      whyNow: >-
+        The generals have prepared something and have not told everybody. The airport of Pristina has the
+        only long runway. Whoever holds it can land others there. In the north of Kosovo there are Serbs who
+        are afraid of the revenge of the Albanians who are coming home.
+      actors: ['Boris Yeltsin', 'the general staff', 'NATO''s commander Wesley Clark']
+      background: >-
+        NATO bombed Yugoslavia for eleven weeks without asking the Security Council. Serbian forces drove
+        hundreds of thousands of Albanians out and murdered thousands. In Moscow people threw eggs and paint
+        at the American embassy. Russia has no money and an army that has not been paid for months.
+    historiansDebate: >-
+      How dangerous was it? A British general said that he would not start the Third World War for his
+      American superior. Others say that two hundred men without supplies were never more than a picture for
+      television. In Russia many were proud of them.
+    inShort: 'In June 1999 Russian soldiers from Bosnia occupied the airport of Pristina before NATO''s troops arrived. A clash was avoided. The Russians stayed until 2003, without a sector of their own.'
+    whatHappened: >-
+      On 11 June 1999 about 250 Russian soldiers drove from Bosnia to Pristina and occupied the airport
+      before NATO arrived. Wesley Clark wanted the runway blocked; the British commander Mike Jackson
+      refused. Bulgaria, Hungary and Romania did not let Russian aircraft through. After talks Russian
+      soldiers served in Kosovo beside the others, without a sector of their own. They left in 2003.
+    sources:
+      - citation: 'Wikipedia, "Incident at Pristina airport"'
+        url: https://en.wikipedia.org/wiki/Incident_at_Pristina_airport
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Kosovo War"'
+        url: https://en.wikipedia.org/wiki/Kosovo_War
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: drive_through_the_night
+        label: 'Drive there tonight'
+        description: 'Be at the airport before them. Then they will have to talk to us.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Moscow did.'
+        outcomeText: >-
+          They paint new letters on their vehicles and drive off. In Pristina Serbs throw flowers, and
+          Albanians close their shutters. In the morning a British general sits in the ruined terminal with
+          a Russian one, and it rains in. The Englishman has whisky with him. The aircraft with the others
+          do not come.
+        effects: { SUN.stability: 1, world.tension: 1 }
+        setFlags: [pristina_airport_1999]
+      - id: land_two_regiments
+        label: 'Fly in two regiments as well'
+        description: 'The aircraft are ready. A sector in the north, whether they like it or not.'
+        plausibility: speculative
+        plausibilityNote: 'Paratroopers had been put on standby; neighbouring countries closed their skies.'
+        outcomeText: >-
+          The aircraft fly without asking, and nobody shoots at them. By the evening there are 2,000
+          Russians north of the river. Serbs flee to them, and Albanians away from them; in two villages
+          people are killed before anybody has drawn a line. NATO puts up its tents on the southern bank.
+          Now there is a bridge with two armies.
+        effects: { SUN.military: 1, SUN.economy: -2, SUN.stability: 2, relations.SUN:USA: -14, relations.SUN:YUG: 10, world.tension: 7, world.nuclearRisk: 2 }
+        setFlags: [russian_sector_kosovo]
+      - id: come_in_with_them
+        label: 'Come in together with them'
+        description: 'No race. Our battalion drives in beside theirs, on the same morning, with the same orders.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Russian and American soldiers did serve together in Bosnia.'
+        outcomeText: >-
+          A Russian and a British column stand in the same traffic jam. In a mixed town a sergeant from Tula
+          and one from Leeds guard the same church and the same mosque in turns. In Moscow newspapers write
+          of surrender. In the autumn fewer Serbs have fled than had been feared, and fewer houses have
+          burned.
+        effects: { SUN.stability: -3, relations.SUN:USA: 10, world.tension: -3 }
+        setFlags: [kosovo_joint_patrols]

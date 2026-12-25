@@ -192,6 +192,10 @@ events:
     decider: SUN
     requires: { all: [{ flag: czech_coup }, { not: { flag: warsaw_pact } }] }
     inYourWorld:
+      - if: { flag: soviet_troops_fewer_1955 }
+        text: 'In 1955 Moscow brought a quarter of its soldiers home. In Prague they say that one can live with such a neighbour. In Moscow the marshals say that this is what comes of it.'
+      - if: { flag: eastern_market_1955 }
+        text: 'For thirteen years Czechoslovakia has been paid world prices for its trams and turbines. Its reformers say that they want only the rest of it.'
       - if: { flag: hungary_crushed }
         text: >-
           Soviet tanks crushed Hungary's revolution in 1956 with no alliance to cover them. Prague's reformers

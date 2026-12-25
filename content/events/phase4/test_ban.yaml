@@ -9,6 +9,10 @@ events:
     title: A ban on nuclear tests
     summary: Washington, Moscow and London are close to a treaty on nuclear tests. How far should it go?
     inYourWorld:
+      - if: { flag: open_sky_treaty_1958 }
+        text: 'In 1958 both powers agreed to keep weapons out of space. It is the only treaty that neither has broken so far.'
+      - if: { flag: soviet_laboratory_1958 }
+        text: 'Since 1958 Soviet and American scientists have exchanged what their satellites measure. They know each other''s handwriting.'
       - if: { flag: bomb_by_scientists }
         text: 'In Moscow the physicists have had a voice of their own since they built the bomb their way. They were for this treaty before the ministers were.'
       - if: { flag: two_promises_1957 }

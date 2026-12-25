@@ -1,6 +1,7 @@
 # 0.38.0: what Moscow decided (plan 15).
 events:
   - id: suez_troops_1973
+    slot: levant_1973
     type: anchor
     window: { from: 1973-10, to: 1973-10 }
     location: { point: [32.55, 29.97] }
@@ -85,6 +86,9 @@ events:
     summary: >-
       Alexander Solzhenitsyn has written a history of the Soviet camps, in secret, from his own years there
       and the accounts of 227 others. It has just appeared in Paris. Newspapers and radio stations in the West are full of it. In the Soviet Union it is banned. The Politburo must decide what to do with its author.
+    inYourWorld:
+      - if: { flag: soviet_station_1967 }
+        text: 'For seven years there have always been two or three Soviet citizens in orbit. The secret police has read the writer''s letters to one of them.'
     context:
       whyNow: >-
         The secret police questioned a woman who had typed the manuscript. After five days she told them where a copy was. Soon afterwards she was found hanged. Solzhenitsyn then had the book printed abroad. He lives in Moscow, receives foreign
@@ -152,6 +156,7 @@ events:
         setFlags: [gulag_book_printed]
 
   - id: angola_moscow_1975
+    slot: luanda_1975
     type: anchor
     window: { from: 1975-11, to: 1975-11 }
     location: { point: [13.25, -8.82] }
@@ -242,6 +247,11 @@ events:
       The Soviet rockets that are aimed at Western Europe are old and stand in the open. Now there is a new
       one. It drives through the forest on a lorry, can be fired within minutes and hits any city from
       Lisbon to Oslo. Leonid Brezhnev must decide whether and how it is deployed.
+    inYourWorld:
+      - if: { flag: neto_exiled_1976 }
+        text: 'In January Luanda fell, and Neto is living in Lisbon. In the leadership somebody says that at least the rockets do not depend on a poet.'
+      - if: { flag: moon_together }
+        text: 'Since the flight to the Moon American engineers have known the factory in Votkinsk from the inside. The army wants to know what they are to be told about the new rocket.'
     context:
       whyNow: >-
         The army and Dmitri Ustinov, who is responsible for the arms industry in the party leadership, call it ordinary modernisation. The treaties
@@ -460,3 +470,298 @@ events:
           any more how it had begun, except the people who live there.
         effects: { USA.stability: 0, relations.SUN:USA: 3, world.tension: 1 }
         setFlags: [horn_left_alone_1978]
+
+  - id: siberian_railway_1974
+    type: anchor
+    window: { from: 1974-04, to: 1974-04 }
+    location: { point: [124.72, 55.15] }
+    decider: SUN
+    title: 'Four thousand kilometres of railway'
+    summary: >-
+      Only one railway line connects Moscow with the Pacific, and it runs close to the Chinese border. For
+      forty years there have been plans for a second one further north, through frozen ground, over seven
+      mountain ranges. The leadership must decide whether to build it.
+    context:
+      whyNow: >-
+        The generals want a line that nobody can cut. In the ground along it there are copper, coal and
+        iron. The planners have calculated the price and asked that it should not be read out. In Moscow the
+        congress of the youth league is meeting, with thousands of delegates.
+      actors: ['Leonid Brezhnev', 'the youth league', 'the railway ministry']
+      background: >-
+        In the 1930s prisoners from Stalin's camps built the first piece, and a great many of them died.
+        Then the war came, and rails were taken up again and laid at Stalingrad. The country earns more with
+        its oil than ever before, since the price has risen.
+    historiansDebate: >-
+      Was it a waste? In the eighties it was called the longest monument to the years of standstill. Others
+      say that a line like this cannot be measured in ten years: since then the traffic has grown so much
+      that a second track is being laid.
+    inShort: 'In 1974 the Soviet Union began to build a second railway through Siberia to the Pacific, with young volunteers. The rails met in 1984; the longest tunnel was opened only in 2003.'
+    whatHappened: >-
+      In 1974 Brezhnev called it the building project of the century and said that it was to be built with
+      clean hands only, without prisoners. By the end of the year 50,000 young people had gone there. The
+      two ends met in 1984, and much of the line could not be used yet. The longest tunnel was opened in
+      2003. It had cost 14 billion dollars by 1991.
+    sources:
+      - citation: 'Wikipedia, "Baikal–Amur Mainline"'
+        url: https://en.wikipedia.org/wiki/Baikal%E2%80%93Amur_Mainline
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Trans-Siberian Railway"'
+        url: https://en.wikipedia.org/wiki/Trans-Siberian_Railway
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: building_of_the_century
+        label: 'The building project of the century'
+        description: 'Call up the young. Triple pay, a car after three years, and songs.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Moscow did.'
+        outcomeText: >-
+          The first train of volunteers leaves the congress hall with a brass band. In the winter it is
+          fifty degrees below zero, and the steel of the excavators breaks like glass. People marry there
+          and plant potatoes on the station platforms. The songs are good. Water comes in a lorry.
+        effects: { SUN.economy: -1 }
+        setFlags: [siberian_railway_built]
+      - id: japanese_partners
+        label: 'With Japanese money'
+        description: 'Japan lends the machines and gets coal and copper for it for twenty years.'
+        plausibility: speculative
+        plausibilityNote: 'Moscow and Tokyo did talk about Siberian coal, gas and oil in these years.'
+        outcomeText: >-
+          Engineers from Osaka measure the frozen ground and bow to it. There are two of everything: two
+          canteens, two plans, and two kinds of tea. The line is shorter and is ready in nine years. In
+          Beijing they look at the map for a long time. In the army a general asks whose railway it is now.
+        effects: { SUN.economy: 3, SUN.stability: -1, relations.JPN:SUN: 14, relations.CHN:SUN: -4 }
+        setFlags: [siberia_with_japan]
+      - id: mend_the_old_one
+        label: 'Mend the old one'
+        description: 'A second track, new bridges and wagons that close. For half the money, where people already live.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; railway engineers did complain that the old lines were worn out.'
+        outcomeText: >-
+          There are no songs about it. In four years the trains are on time as far as Irkutsk, and grain
+          arrives that used to run out through the floor. The youth league looks for another adventure and
+          does not find one. The generals move two more divisions to the border, because the only line still
+          runs along it.
+        effects: { SUN.economy: 4, SUN.stability: 1, SUN.military: -1, relations.CHN:SUN: -1 }
+        setFlags: [old_railways_mended]
+
+  - id: tartus_1973
+    slot: levant_1973
+    type: variant
+    window: { from: 1973-12, to: 1973-12 }
+    location: { country: SUN, point: [35.89, 34.89] }
+    decider: SUN
+    requires: { not: { flag: yom_kippur_airlift } }
+    title: 'A harbour in warm water'
+    summary: >-
+      Hafez al-Assad has ruled Syria for three years. He has let Soviet ships use the harbour of Tartus
+      since 1971, and now he would like to have something for it: missiles, tanks and three thousand
+      advisers. The leadership must decide how much a harbour is worth.
+    context:
+      whyNow: >-
+        The Mediterranean fleet has to sail through the straits that Turkey controls before it can refuel at
+        home. Assad pays late and does not take advice. His prisons are full of people who were his friends.
+        The price of oil has gone up, and Moscow has more to spend than in other years.
+      actors: ['Hafez al-Assad', 'Admiral Sergei Gorshkov', 'the general staff']
+    historiansDebate: >-
+      This is a speculative variant. In real history historians argue about who used whom: Moscow got a
+      harbour and an ally, and Assad got an army and did with it what he liked.
+    whatHappened: >-
+      In history the Soviet Union armed Egypt and Syria for the war of October 1973 and made good Syria's
+      losses afterwards. In 1980 it signed a treaty of friendship with Assad. Tartus remained Russia's only
+      naval base in the Mediterranean.
+    sources:
+      - citation: 'Wikipedia, "Russia–Syria relations"'
+        url: https://en.wikipedia.org/wiki/Russia%E2%80%93Syria_relations
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Hafez al-Assad"'
+        url: https://en.wikipedia.org/wiki/Hafez_al-Assad
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: pay_his_price
+        label: 'Pay his price'
+        description: 'Missiles and tanks. A fleet without a harbour is an excursion.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          The crates are unloaded at night, and by noon everybody in Tartus knows what is in them. The
+          admirals have a pier, a canteen and a view of a crusader castle. Assad's army becomes the second
+          largest among the Arabs. With what it learns it also shoots at Syrians, and several hundred are
+          killed in Hama a few years later.
+        effects: { SUN.military: 3, SUN.economy: -3, relations.SUN:USA: -5, world.tension: 3 }
+        setFlags: [syria_armed_by_moscow_1973]
+      - id: a_dam_and_a_school
+        label: 'A dam and a school'
+        description: 'Engineers and doctors, no missiles. For that the ships may take on water.'
+        plausibility: speculative
+        plausibilityNote: 'The Soviet Union did help to build a great dam on the Euphrates in these years.'
+        outcomeText: >-
+          The dam on the Euphrates is finished a year early. Seven thousand Syrians study in Moscow and come
+          back with diplomas and wives. Assad buys his missiles in smaller numbers elsewhere. The admirals
+          get water and dates. They write that dates cannot be fired.
+        effects: { SUN.economy: -1, relations.SUN:USA: 3, world.tension: -1 }
+        setFlags: [syria_dam_1973]
+      - id: fleet_goes_home
+        label: 'Take the fleet home'
+        description: 'If the Americans also withdraw theirs. The Mediterranean is a sea for bathing.'
+        plausibility: speculative
+        plausibilityNote: 'Moscow did propose several times that both fleets should leave the Mediterranean.'
+        outcomeText: >-
+          Washington answers that this is an interesting thought. After two years of talks both sides may
+          have twelve ships there, and count each other's every morning. In Naples and in Tartus landladies
+          complain. Admiral Gorshkov gets a medal and a smaller budget. In summer the sea is as warm as
+          ever.
+        effects: { SUN.military: -3, SUN.economy: 2, relations.SUN:USA: 8, world.tension: -4, world.nuclearRisk: -1 }
+        setFlags: [twelve_ships_1975]
+
+  - id: luanda_calls_1975
+    slot: luanda_1975
+    type: variant
+    window: { from: 1975-11, to: 1975-11 }
+    location: { country: SUN, point: [13.23, -8.84] }
+    decider: SUN
+    requires: { all: [{ not: { all: [{ any: [{ flag: cubans_in_angola }, { flag: angola_stayed_out }] }, { flag: castro_cuba }, { not: { flag: cuba_treaty_1961 } }] } }, { not: { flag: un_wall_of_dates } }] }
+    title: 'A poet asks for shells'
+    summary: >-
+      Angola becomes independent on Tuesday, and three movements are fighting for it. The one that holds the
+      capital is led by Agostinho Neto, a doctor and poet who has known Moscow for years. In your world
+      Fidel Castro is not sending him an army. Neto asks the Soviet Union for everything. The leadership
+      must decide.
+    inYourWorld:
+      - if: { flag: angola_embargo_tried }
+        text: 'In the summer Washington asked all states to send no weapons to Angola. Moscow did not say no. Since then crates have been arriving from many places, and nobody has packed them.'
+    context:
+      whyNow: >-
+        Zaire supports one of his rivals with troops. Two hundred thousand Portuguese have left, and with
+        them those who could drive the trains. There is oil in the north and there are diamonds in the east.
+        The minister of defence asks who is to fire what Neto wants to have.
+      actors: ['Agostinho Neto', 'Andrei Grechko', 'Holden Roberto', 'Jonas Savimbi']
+    historiansDebate: >-
+      This is a speculative variant. In real history historians argue about whether Moscow or Havana decided
+      on the war in Angola. Without Cuba's army the question of what Moscow wanted there of its own accord
+      would have had an answer.
+    whatHappened: >-
+      In history Cuba sent soldiers in November 1975, about 36,000 in the end, and the Soviet Union armed
+      them. Neto's movement won the capital. The civil war went on with interruptions until 2002, and more
+      than half a million people were killed.
+    sources:
+      - citation: 'Wikipedia, "Angolan Civil War"'
+        url: https://en.wikipedia.org/wiki/Angolan_Civil_War
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Soviet Union–Africa relations"'
+        url: https://en.wikipedia.org/wiki/Soviet_Union%E2%80%93Africa_relations
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: send_the_instructors
+        label: 'Weapons and instructors'
+        description: 'Rocket launchers, and four hundred men to show how they are used. They wear no badges.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          The rocket launchers stop the men from the north twenty kilometres outside the city. Among the
+          dead there are Angolans, Zaireans and eleven instructors, who are said to have died of malaria.
+          Neto holds Luanda, and half of the country. The war goes on, and each year Moscow is asked for
+          more instructors.
+        effects: { SUN.military: 1, SUN.economy: -2, AGO.stability: -8, relations.AGO:SUN: 14, relations.SUN:USA: -8, world.tension: 3 }
+        setFlags: [soviet_instructors_angola]
+      - id: buy_the_diamonds
+        label: 'A ship with flour and drivers'
+        description: 'No shells. Engine drivers, doctors and a contract for the diamonds, with whoever governs.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          The trains run again, with Uzbeks in front. Luanda falls in January, and a thousand people are
+          shot in the weeks after. Neto goes into exile and writes. Those who have won honour the contract
+          for the diamonds. In the east they quarrel among themselves a year later. In Moscow the doctor who
+          has saved Neto's books is reprimanded.
+        effects: { SUN.economy: 1, AGO.stability: -4, relations.SUN:USA: 3, relations.AGO:SUN: -3, world.tension: -1 }
+        setFlags: [neto_exiled_1976]
+      - id: africans_decide
+        label: 'Let the Africans decide'
+        description: 'Pay for soldiers of the African Union of states: Nigerians, Algerians, Tanzanians, between all three.'
+        plausibility: speculative
+        plausibilityNote: 'The Organisation of African Unity did try to bring the three movements together.'
+        outcomeText: >-
+          It takes until March for the first of them to arrive, and before that several thousand people are
+          killed. Then 9,000 men from eleven countries stand between the lines, in Soviet trucks. They are
+          shot at by all sides equally. An election is held in 1978. The loser goes back into the bush, but
+          with fewer people than he had hoped for.
+        effects: { SUN.economy: -1, SUN.stability: 1, AGO.stability: 6, relations.AGO:SUN: 6, relations.SUN:USA: 5, world.tension: -3, world.decolonization: 1 }
+        setFlags: [african_force_angola]
+
+  - id: kabul_quiet_1979
+    slot: kabul_1979
+    type: variant
+    window: { from: 1979-11, to: 1979-11 }
+    location: { country: SUN, point: [69.18, 34.53] }
+    decider: SUN
+    requires: { not: { flag: saur_revolution } }
+    title: 'The neighbour to the south'
+    summary: >-
+      Mohammed Daoud has put down a coup by the Afghan communists and still rules in Kabul. Iran's money and
+      America's weapons have made him more independent of Moscow. For sixty years the Soviet Union has been
+      his country's largest helper. The leadership must decide what it wants from the neighbour with whom it
+      shares 2,000 kilometres of border.
+    context:
+      whyNow: >-
+        Soviet engineers built Afghanistan's roads and find gas there, which flows north. In April 1977
+        Daoud told Leonid Brezhnev to his face that he would not let foreigners prescribe to him whom he
+        employs. Thousands of Afghan officers have studied in the Soviet Union. Some of them write letters.
+      actors: ['Leonid Brezhnev', 'Mohammed Daoud', 'the Afghan officers']
+    historiansDebate: >-
+      This is a speculative variant. In real history historians argue about whether Moscow had a hand in the
+      coup that killed Daoud in 1978. Most say that it was surprised by it, and then believed that it had to
+      defend what it had not wanted.
+    whatHappened: >-
+      In history communist officers killed Daoud and his family in April 1978. At the end of 1979 the Soviet
+      army marched in. The war lasted until 1989 and cost the lives of about 15,000 Soviet soldiers and of
+      hundreds of thousands of Afghans, by some estimates of more than a million.
+    sources:
+      - citation: 'Wikipedia, "Mohammad Daoud Khan"'
+        url: https://en.wikipedia.org/wiki/Mohammad_Daoud_Khan
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Afghanistan–Russia relations"'
+        url: https://en.wikipedia.org/wiki/Afghanistan%E2%80%93Russia_relations
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Soviet–Afghan War"'
+        url: https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: gas_and_a_bridge
+        label: 'A bridge over the river'
+        description: 'Pay a fair price for the gas, and build the bridge on the Amu Darya. A friend who is not bought stays longer.'
+        plausibility: speculative
+        plausibilityNote: 'Moscow paid Afghanistan less for its gas than others, and a bridge was built in 1982.'
+        outcomeText: >-
+          The bridge has two lanes and a customs house on each side. Uzbeks and Afghans find out that they
+          have the same grandmother. Daoud uses the money for the gas to buy tractors from Moscow and radar
+          from America. In the Kremlin they call him ungrateful, and leave the bridge open.
+        effects: { SUN.economy: -1, AFG.economy: 6, AFG.stability: 4, relations.AFG:SUN: 14, world.tension: -2 }
+        setFlags: [friendship_bridge_1979]
+      - id: answer_the_letters
+        label: 'Answer the letters'
+        description: 'Not with an army. With money and radios, for the officers who think as we do.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          On a Thursday in spring there are tanks in front of the palace again. This time they win. Daoud is
+          shot with eighteen members of his family. The new men embrace the ambassador and begin to arrest
+          each other in the autumn. In the villages the first teachers are killed. In Moscow they ask who
+          answered the letters.
+        effects: { SUN.military: 1, SUN.economy: -3, SUN.stability: -4, AFG.stability: -16, AFG.freedom: -6, relations.AFG:SUN: 10, relations.SUN:USA: -10, world.tension: 6 }
+        setFlags: [kabul_coup_1980]
+      - id: neutral_like_finland
+        label: 'Neutral like Finland'
+        description: 'A treaty with Kabul and Washington: no foreign soldiers, no foreign weapons, and trade with everybody.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          It takes until the summer of 1980. America sends no more radar, and the Soviet advisers go home,
+          all but the geologists. Daoud says that he could have written the treaty himself, only shorter.
+          Hippies and engineers stay in the same hotel in Kabul. It snows on both of them.
+        effects: { SUN.stability: 1, SUN.military: -1, AFG.stability: 6, relations.AFG:SUN: 8, relations.SUN:USA: 8, world.tension: -5 }
+        setFlags: [afghanistan_like_finland]

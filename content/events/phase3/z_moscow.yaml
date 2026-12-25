@@ -77,3 +77,146 @@ events:
           Aralsk do not know that anything has been decided about them.
         effects: { SUN.economy: -3, EGY.economy: 3, IND.economy: 1, relations.EGY:SUN: 6, relations.IND:SUN: 4 }
         setFlags: [cotton_bought_1960]
+
+  - id: sputnik_moscow_1957
+    type: anchor
+    window: { from: 1957-02, to: 1957-02 }
+    location: { point: [63.3, 45.92] }
+    decider: SUN
+    title: 'What the big rocket is for'
+    summary: >-
+      In the steppe of Kazakhstan the Soviet Union is building a rocket for the army that can fly as far as America. Its designer, Sergei Korolev, says that it could also carry something round the earth. The
+      leadership must decide whether he may try it.
+    context:
+      whyNow: >-
+        For a year Korolev's people have been working on a satellite of more than a ton, a flying
+        laboratory. It will not be ready before the spring of 1958. Korolev has another proposal: a small,
+        simple one with a radio in it. The rocket itself has never flown.
+      actors: ['Sergei Korolev', 'the marshals', 'scientists of the Academy']
+      background: >-
+        Korolev was tortured in 1938 and spent years in Stalin's camps. His name is a state secret. The
+        rocket is meant to replace bombers, of which America has many more. In 1955 Washington announced
+        that it would launch a satellite during the International Geophysical Year, which lasts until the
+        end of 1958.
+    historiansDebate: >-
+      Did Moscow know what it was starting? Many historians say no: the leaders saw a by-product of the
+      rocket and were surprised by the noise. Others point to Korolev, who had warned them for years that
+      the Americans might be first.
+    inShort: 'In February 1957 Moscow allowed its rocket builder Sergei Korolev to launch a small, simple satellite with the new long-range rocket. On 4 October 1957 Sputnik was the first satellite to circle the earth.'
+    whatHappened: >-
+      In February 1957 the government approved two simple satellites. The rocket failed several times before
+      it flew 6,000 kilometres in August. On 4 October 1957 it carried Sputnik into orbit, a polished ball
+      of 84 kilograms that beeped for three weeks. The laboratory followed in May 1958.
+    sources:
+      - citation: 'Wikipedia, "Sputnik 1"'
+        url: https://en.wikipedia.org/wiki/Sputnik_1
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Space Race"'
+        url: https://en.wikipedia.org/wiki/Space_Race
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: the_simple_ball
+        label: 'Let him launch the small one'
+        description: 'A ball with a radio. It costs little, and the rocket has to be tested anyway.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Moscow did.'
+        outcomeText: >-
+          In October radio amateurs all over the world hear it beep. The newspaper Pravda reports it in a
+          few lines, and prints a whole front page two days later, when the foreign papers have come in.
+          Korolev's name is not mentioned. The leadership asks him whether he has something for the holiday
+          in November.
+        effects: { SUN.stability: 1 }
+        setFlags: [sputnik_flew]
+      - id: wait_for_the_laboratory
+        label: 'Wait for the laboratory'
+        description: 'No beeping toy. The first Soviet satellite is to be one that science can use.'
+        plausibility: speculative
+        plausibilityNote: 'The big satellite had been approved first, and the Academy of Sciences wanted it.'
+        outcomeText: >-
+          It flies in May 1958 and weighs more than a ton. It measures rays, dust and the earth's magnetism,
+          and the results are printed in twelve languages. The Americans have had one the size of a
+          grapefruit up there since March. In Moscow they say that theirs is heavier. That is true.
+        effects: { SUN.economy: 1, relations.SUN:USA: 2 }
+        setFlags: [soviet_laboratory_1958]
+      - id: the_warhead_only
+        label: 'The army''s rocket and nothing else'
+        description: 'The rocket belongs to the army. Whoever wants to look at the stars can buy a telescope.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; some in the army did see satellites as a distraction.'
+        outcomeText: >-
+          The rocket flies in August and hits Kamchatka. A year earlier than planned four of them stand ready in the northern forests, and each needs a day to be fuelled. Korolev asks once more in writing. The
+          answer says that the matter is closed. In March the radio reports that America has a satellite.
+        effects: { SUN.military: 3, SUN.stability: -1, world.nuclearRisk: 2, relations.SUN:USA: -2 }
+        setFlags: [rockets_only_1957]
+
+  - id: first_in_orbit_1958
+    slot: orbit_1957
+    type: variant
+    window: { from: 1958-03, to: 1958-03 }
+    location: { country: USA, point: [-80.6, 28.45] }
+    decider: USA
+    requires: { not: { flag: sputnik_flew } }
+    title: 'A grapefruit in orbit'
+    summary: >-
+      The first satellite in history is American. It weighs a kilogram and a half and has a small radio that
+      runs on sunlight. No other country has one yet. President Eisenhower has to decide to whom the space
+      above the earth is to belong.
+    context:
+      whyNow: >-
+        The generals would like to photograph the Soviet Union from up there, where nobody can shoot. The
+        scientists want to give away everything that they measure. In the Senate Lyndon Johnson says that
+        whoever controls space controls the world. In Moscow a rocket is standing that could carry far more.
+      actors: ['Dwight D. Eisenhower', 'Lyndon B. Johnson', 'the scientists of the navy laboratory']
+    historiansDebate: >-
+      This is a speculative variant. In real history Eisenhower was criticised for having let the Soviet
+      Union be first. Some historians think that he did not mind: Sputnik had flown over America, and so
+      America could fly over the Soviet Union.
+    whatHappened: >-
+      In history the Soviet Union launched Sputnik in October 1957. The first American attempt burned on the
+      launch pad in December. Explorer 1 flew in January 1958 and the little Vanguard 1 in March. The shock
+      led to the founding of NASA.
+    sources:
+      - citation: 'Wikipedia, "Vanguard 1"'
+        url: https://en.wikipedia.org/wiki/Vanguard_1
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Space Race"'
+        url: https://en.wikipedia.org/wiki/Space_Race
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: everybodys_sky
+        label: 'A sky for everybody'
+        description: 'No weapons up there, and every country may launch and look.'
+        plausibility: speculative
+        plausibilityNote: 'Eisenhower did propose to Moscow in January 1958 that space be used only for peace.'
+        outcomeText: >-
+          Moscow signs after ten months and two hundred changes. Weather maps from orbit are printed in the
+          newspapers of both countries. A farmer in Kansas and one near Kursk learn on the same day that it
+          will rain. The generals look down as well. The treaty does not say that one may not look.
+        effects: { USA.stability: 1, USA.military: -1, relations.SUN:USA: 8, world.tension: -4, world.nuclearRisk: -2 }
+        setFlags: [open_sky_treaty_1958]
+      - id: eyes_for_the_generals
+        label: 'Eyes for the generals'
+        description: 'The next one carries a camera. Nobody has to know more than that.'
+        plausibility: speculative
+        plausibilityNote: 'America did begin to photograph the Soviet Union from space in 1960.'
+        outcomeText: >-
+          In 1959 a capsule with film falls from the sky, and an aircraft catches it in a net. The pictures
+          show far fewer Soviet rockets than the air force had said. Eisenhower puts them in his desk
+          drawer. In public nobody can explain why he is so calm.
+        effects: { USA.military: 3, relations.SUN:USA: -3, world.tension: 1, world.nuclearRisk: -1 }
+        setFlags: [us_spy_satellites_1959]
+      - id: back_to_the_laboratory
+        label: 'Science, and no fuss'
+        description: 'It was a year of research, and it was successful. The money goes back to the schools and the roads.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative in this world.'
+        outcomeText: >-
+          The little ball goes on beeping. The army's rocket builder Wernher von Braun writes a letter to
+          the president and gets a kind answer. Children collect cards with its picture for a summer, and
+          then cards with baseball players again. In the steppe of Kazakhstan Sergei Korolev is reading the
+          news very carefully.
+        effects: { USA.economy: 2, USA.stability: 1, relations.SUN:USA: 2 }
+        setFlags: [us_space_left_small]

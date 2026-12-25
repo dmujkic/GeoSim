@@ -1,9 +1,11 @@
 events:
   - id: sputnik
+    slot: orbit_1957
     type: anchor
     window: { from: 1957-10, to: 1957-10 }
     location: { country: SUN, point: [63.3, 45.9] }
     decider: USA
+    requires: { flag: sputnik_flew }
     title: Sputnik
     summary: The Soviet Union has put the first artificial satellite into orbit. Americans fear they have fallen behind. How should Washington answer?
     inYourWorld:
@@ -35,7 +37,7 @@ events:
     historiansDebate: >-
       Sputnik fuelled both the space race and the arms race. Fear of a "missile gap" between the American and
       Soviet nuclear arsenals was exploited in the 1960 election, which brought John F. Kennedy to power.
-    before: [soviet_bomb]
+    before: [soviet_bomb, sputnik_moscow_1957]
     inShort: 'In October 1957 the Soviet Union launched Sputnik, the first artificial satellite. The United States poured money into its space programme and founded NASA in 1958.'
     whatHappened: >-
       Eisenhower tried to play down the launch, but poured money into the space programme. The first American
