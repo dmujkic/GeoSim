@@ -7,6 +7,10 @@ events:
     title: A new General Secretary
     summary: Konstantin Chernenko has died after barely a year in office. The Politburo must choose his successor, and fast.
     inYourWorld:
+      - if: { flag: soviet_trucks_1966 }
+        text: 'The harvest gets to the towns, because trucks and roads were built in the sixties. In the leadership they agree that this is something. The youngest member asks what people are to do on Sundays.'
+      - if: { flag: solzhenitsyn_imprisoned }
+        text: 'Solzhenitsyn died in a camp in 1979. His book is in the safe of the Central Committee. The youngest member has borrowed it and not given it back yet.'
       - if: { flag: soviet_vote_1964 }
         text: 'In 1964 the Central Committee chose the leader by secret vote. The curtain is still in the cellar, and somebody has asked for the key.'
       - if: { flag: soviet_terms_1964 }

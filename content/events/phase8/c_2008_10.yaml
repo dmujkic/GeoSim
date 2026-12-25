@@ -8,6 +8,8 @@ events:
     summary: >-
       Lehman Brothers, one of the great investment banks of New York, will be out of money on Monday. For a weekend the heads of Wall Street have sat in one building and looked for a buyer. There is none left. President Bush's government must decide whether to let it fall.
     inYourWorld:
+      - if: { flag: russia_taxed_the_rich_2003 }
+        text: 'In 2003 Russia made its richest men pay once for what they had bought cheaply. In New York a banker calls it Bolshevism, and another has asked for the figures.'
       - if: { flag: bank_of_england_freed_1992 }
         text: 'The Bank of England has decided by itself since 1992. Its governor is on the telephone tonight, and for once he would like to have a minister beside him.'
       - if: { flag: carbon_tax_1998 }
@@ -260,6 +262,10 @@ events:
     summary: >-
       Almost all the states of the world are in Copenhagen to agree on how to slow the warming of the earth. It is the last evening, and there is no agreement. President Obama walks into a room where the leaders of China, India, Brazil and South Africa are already sitting. What will he settle for?
     inYourWorld:
+      - if: { flag: soviet_metros_1966 }
+        text: 'In the seventies Moscow built metros in thirty cities and no private cars. Its delegation has just discovered that this can be counted.'
+      - if: { flag: aral_saved }
+        text: 'The Aral Sea is where it always was, because in 1960 somebody took less than he could have. The delegation from Kazakhstan has brought a photograph of it and holds it up at every opportunity.'
       - if: { flag: aids_mothers_first }
         text: 'South Africa began with the mothers in 2000, and with the rest three years later. Its president knows what it means when somebody proposes a first step.'
       - if: { flag: aids_drugs_copied }
@@ -362,6 +368,14 @@ events:
     summary: >-
       The last treaty that let Americans and Russians count each other's long-range missiles has run out. President Obama wants a new one, and a better start with Moscow. After the war in Georgia many in Washington think that it is too soon. What will he sign?
     inYourWorld:
+      - if: { flag: georgia_us_treaty_2008 }
+        text: 'Since 2008 America has had a treaty with Georgia, and a radar on a hill there. The Russians have begun every session with the hill.'
+      - if: { flag: georgia_joint_patrols }
+        text: 'American and Russian officers have been driving through South Ossetia in one jeep since 2008. Two of them are in the delegations, and sit next to each other.'
+      - if: { flag: russia_stayed_out_of_georgia }
+        text: 'In 2008 Moscow kept its troops out of Georgia. In the Senate even old enemies of Russia say that one can sign something with these people.'
+      - if: { flag: russia_stopped_at_the_line }
+        text: 'In 2008 Russian tanks stopped at the last house of South Ossetia. The Americans have a photograph of it, with the driver looking at his watch.'
       - if: { flag: iran_left_npt_2003 }
         text: 'Iran left the treaty on nuclear weapons in 2003, and since then nobody has seen its centrifuges. The generals of both sides ask whether this is the time for counting downwards.'
       - if: { flag: iran_grand_bargain_2003 }

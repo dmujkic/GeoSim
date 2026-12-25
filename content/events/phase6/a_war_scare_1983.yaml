@@ -103,14 +103,17 @@ events:
         setFlags: [able_archer_phoned]
 
   - id: euromissiles_1983
+    slot: euromissiles_1983
     type: anchor
     window: { from: 1983-11, to: 1983-11 }
     location: { country: DEU, point: [7.1, 50.73] }
     decider: DEU
-    requires: { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: nato_founded }, { flag: germany_divided }, { flag: west_germany_in_nato }] }] }
+    requires: { all: [{ flag: ss20_deployed }, { all: [{ not: { flag: atom_under_control } }, { all: [{ flag: nato_founded }, { flag: germany_divided }, { flag: west_germany_in_nato }] }] }] }
     title: The missile vote
     summary: Two years of talks in Geneva have failed, and the four-year deadline NATO set in 1979 has come. The Bundestag must vote on stationing American Pershing II and cruise missiles in West Germany.
     inYourWorld:
+      - if: { flag: ss20_counted }
+        text: 'Since 1976 Western officers have been allowed to count the Soviet rockets. In the Bundestag both sides quote the same number, and draw opposite conclusions from it.'
       - if: { flag: portugal_written_off }
         text: 'Since 1975 NATO has had a member that is led by Communists. It has not been shown a map for eight years.'
       - if: { flag: salt_ii_kept_unratified }

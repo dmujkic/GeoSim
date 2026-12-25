@@ -271,6 +271,12 @@ events:
     title: SALT II
     summary: After years of talks, a strategic arms treaty is ready. Should Carter sign it with Brezhnev in Vienna and fight for it in the Senate?
     inYourWorld:
+      - if: { flag: horn_peace_1978 }
+        text: 'Last year Moscow stopped a war in the Horn of Africa by turning off the ammunition for both sides. In the Senate the friends of the treaty have found a use for it.'
+      - if: { flag: angola_shared_1976 }
+        text: 'In Angola Moscow held its friends back in 1975, and three enemies formed a government. It did not last long, but Carter has it in his speech.'
+      - if: { flag: angola_split_1976 }
+        text: 'In 1975 Moscow did not carry Castro''s soldiers to Angola. In the Senate those who are for the treaty mention it, and those who are against it ask about Afghanistan''s new friends.'
       - if: { flag: austria_divided_1955 }
         text: 'The two leaders are to meet in divided Vienna, in a palace whose back door opens onto the other side.'
       - if: { flag: missile_pause_1970s }
@@ -363,6 +369,10 @@ events:
     title: The decision on Afghanistan
     summary: Islamic rebels are nearing Kabul, the Afghan army is mutinying, and Amin, who murdered Taraki, rules alone. Should the Soviet Army go in?
     inYourWorld:
+      - if: { flag: soviet_trucks_1966 }
+        text: 'Since 1966 the Soviet Union has built more trucks than any other country. The general staff has calculated that they can be in Kabul in three days.'
+      - if: { flag: cotton_bought_1960 }
+        text: 'Since cotton no longer had to be grown there, tens of thousands of young men have left Central Asia for the north. The army finds it harder to get soldiers who speak the languages of the south.'
       - if: { flag: china_vietnam_border_1979 }
         text: 'China and Vietnam settled their quarrel this autumn, in a railway carriage. In the Politburo they have noticed that China''s generals have time again to look north.'
       - if: { flag: cambodia_blue_helmets }

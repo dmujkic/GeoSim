@@ -290,6 +290,8 @@ export interface CountryInfo {
   fromPhase?: number;
   /** A player can choose to decide for this country alone, because it has enough decisions of its own in every phase. */
   playable?: boolean;
+  /** What a player should know before choosing it, in one sentence. */
+  playNote?: string;
 }
 
 export interface CodexEntry {

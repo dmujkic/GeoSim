@@ -1,0 +1,79 @@
+# 0.38.0: what Moscow decided (plan 15).
+events:
+  - id: aral_1960
+    type: anchor
+    window: { from: 1960-03, to: 1960-03 }
+    location: { point: [59.0, 44.5] }
+    decider: SUN
+    title: 'White gold'
+    summary: >-
+      Moscow wants to be independent of foreign cotton. In Central Asia there is sun enough, and two great
+      rivers cross the desert and flow into the Aral Sea. If they are led to the fields, the cotton will
+      grow and the sea will shrink. The Soviet leadership must decide what is worth more.
+    context:
+      whyNow: >-
+        The party leaders in Uzbekistan and Turkmenistan promise record harvests and need water for them.
+        The Karakum Canal is already being dug, through sand. The engineers have calculated what the sea
+        will lose. Some call it an error of nature that only evaporates.
+      actors: ['the planners in Moscow', 'the party leaders in Central Asia', 'the fishermen of Aralsk']
+      background: >-
+        The Aral Sea is the fourth largest lake in the world. Some 40,000 people live from its fish, and its
+        harbour towns have canneries and a steamship line. Cotton has been grown along the rivers for
+        thousands of years, on fields by the banks. In the last decade the state has had huge areas of
+        steppe ploughed up in Kazakhstan.
+    historiansDebate: >-
+      Did Moscow know what it was doing? The shrinking was calculated beforehand and accepted. The salt
+      storms and the illnesses were hardly thought of. After 1991 the new states went on growing cotton,
+      because they lived from it.
+    inShort: 'From the 1960s on the Soviet Union led the water of two rivers to cotton fields instead of the Aral Sea. The sea, once the fourth largest lake in the world, shrank to a tenth of its size by 2007.'
+    whatHappened: >-
+      The canals were built, many of them without a lining, so that a great part of the water seeped away.
+      Cotton production grew, and the Soviet Union became an exporter. From 1961 on the sea fell, at first
+      by 20 centimetres a year and later by more than half a metre. By 2007 it had a tenth of its old size.
+      The fish died, the harbours lay in the desert, and the wind carried salt and pesticides into the
+      villages, where many fell ill. In the north Kazakhstan has saved a part with a dam since 2005.
+    sources:
+      - citation: 'Wikipedia, "Aral Sea"'
+        url: https://en.wikipedia.org/wiki/Aral_Sea
+        accessed: 2026-12-25
+      - citation: 'Wikipedia, "Karakum Canal"'
+        url: https://en.wikipedia.org/wiki/Karakum_Canal
+        accessed: 2026-12-25
+    review: { status: draft }
+    options:
+      - id: dig_the_canals
+        label: 'Dig the canals'
+        description: 'As much water as the fields need. A lake can be replaced, and foreign cotton costs dollars.'
+        historical: true
+        plausibility: real
+        plausibilityNote: 'This is what Moscow did.'
+        outcomeText: >-
+          The excavators work in two shifts. The first harvests are celebrated in Tashkent with flags. In
+          Aralsk the fishermen drag their boats a little further each spring. They write to Moscow and get a
+          friendly answer about the interest of the whole.
+        effects: { SUN.economy: 1 }
+        setFlags: [aral_drained]
+      - id: half_and_lined
+        label: 'Half as much, and in concrete'
+        description: 'Line the canals, plant half of it, and leave the sea as much as it needs to stay where it is.'
+        plausibility: speculative
+        plausibilityNote: 'Engineers did ask for lined canals; it was considered too slow and too expensive.'
+        outcomeText: >-
+          It takes ten years longer and costs three times as much for each kilometre. The cotton is enough
+          for shirts and not for export. The sea falls by a metre and then stands still. In Moscow a planner
+          is demoted because of the missing dollars. In Aralsk they put up a mark on the quay, and go to
+          look at it on Sundays.
+        effects: { SUN.economy: -2, SUN.stability: 1 }
+        setFlags: [aral_saved]
+      - id: buy_the_cotton
+        label: 'Buy the cotton'
+        description: 'Egypt and India have cotton and want machines. Central Asia grows fruit and grain on the old fields.'
+        plausibility: speculative
+        plausibilityNote: 'Speculative; Moscow did buy Egyptian cotton in return for arms.'
+        outcomeText: >-
+          The ships bring cotton from Alexandria and take tractors there. In Tashkent the party leaders have
+          fewer records to report, and more melons. There is work for fewer people than planned, and many of
+          the young move north. In the Kremlin they add up the bill each year and grumble. The fishermen of
+          Aralsk do not know that anything has been decided about them.
+        effects: { SUN.economy: -3, EGY.economy: 3, IND.economy: 1, relations.EGY:SUN: 6, relations.IND:SUN: 4 }
+        setFlags: [cotton_bought_1960]
